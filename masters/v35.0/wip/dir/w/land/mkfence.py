@@ -73,5 +73,15 @@ if 'NOTHING TO SEE' not in u:
 v=rd(L+P+'b_worldv_village.js'); m="const w = 0.20 + r() * 0.30, h = 0.045 + r() * 0.075, q = d + r() * 1.3,"
 if m in v and 'q + w / 2 > kerb' not in v:
     i=v.index(m); w0="for (const j of [0, 1, 2, 0, 2, 3]) { Bb.p.push(...P[j]);"; j=v.index(w0,i); v=v[:j]+"if (!(q + w / 2 > kerb)) "+v[j:]; wr(L+P+'b_worldv_village.js',v)      # (1) of the judge's list: the last tuft hung over the road
-# ---- 5. the staging: compiled
-r=subprocess.run([sys.executable,'-I','tools/assemble.py','--chapter','e5c4','--over'],cwd=L,capture_output=True,text=True); print('ground:',(r.stdout+r.stderr).strip().split('\n')[-1][:200])
+# ---- 5. the staging: compiled against the live chapter as it stood before any of this (w/land/ground.now.js), laid as a part of its own; what it takes the place of leaves c_yfilm.js; what is of the opening's own and has gone on since is brought up to it in c_yopen.js
+W=D+'w/land/'; G=W+'ground.now.js'; wr(G,subprocess.run(['git','show','HEAD:src/chapters/e5/e5c4.js'],cwd=L,capture_output=True,text=True,check=True).stdout)
+e=dict(os.environ,SKIP='stalls54v,lampK,lightK,LOOKS_ON,f1Track,stubFilm'); r=subprocess.run(['node',W+'compile2.mjs',G,T+'src/chapters/e5/e5c4.js','picFence,picTurn' if TURN else 'picFence',W+'fence.json','Open'],cwd=W,capture_output=True,text=True,env=e); assert r.returncode==0,r.stderr[-900:]; print(r.stdout[:2600])
+d=json.loads(rd(W+'fence.json'))
+# (what the endings alone will want goes in with them: their ways into the village, reached only through one row of a table)
+V={'VILLAT','VILLRY','VILLFIRST','VWAYS','villageWays'}; o0=len(d['out']); d['out']=[o for o in d['out'] if not (o['names'] and set(o['names'])<=V)]; n=0
+for o in d['out']:
+    t2=re.sub(r",\n(?:\s*/\*[^\n]*\*/\n)?\s*village: \(T, k\) => \{[^\n]*\n(?=    \};)","\n",o['text']); n+=t2!=o['text']; o['text']=t2
+assert n==1 and len(d['out'])<o0 and not [o['names'] for o in d['out'] if re.search(r'\b(VILLAT|VILLRY|VILLFIRST|VWAYS|villageWays)\b',o['text'])],(n,o0,len(d['out'])); wr(W+'fence.json',json.dumps(d))
+if not os.path.exists(L+P+'c_yopenf.js'):
+    r=subprocess.run(['node',W+'lay2.mjs',G,W+'fence.json',L+P],cwd=W,capture_output=True,text=True); assert r.returncode==0,r.stderr[-900:]; print(r.stdout.strip())
+r=subprocess.run([sys.executable,'-I','tools/assemble.py','--chapter','e5c4','--over'],cwd=L,capture_output=True,text=True); print('laid:',(r.stdout+r.stderr).strip().split('\n')[-1][:300]); sys.exit(r.returncode)

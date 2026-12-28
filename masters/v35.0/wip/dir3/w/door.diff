@@ -1,0 +1,1450 @@
+diff --git a/build.py b/build.py
+index f0e2aa70..384c8ac4 100644
+--- a/build.py
++++ b/build.py
+@@ -1079,11 +1079,10 @@ ASSETS = {
+     # >>> e5c3 keys: written by masters/v31.0/keys.py from its table (edit the table, not these rows) >>>
+     # e5c3 (people): people
+     'p53desmond':   ('assets/p53desmond.glb', True, False),     # Desmond, the devotee: the near body (Meshy's own remesh at 40,000 laid on his 24-joint rig, NO finger bones), with Meshy's own takes on his own rig: Walking, Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, Chair_Sit_Idle_M; 1.70 m, feet at 0, facing +z; P.ht = null (no code bends his hands); masters/v31.0/people/RECORD.md
+-    'p53desmondh':  ('assets/p53desmondh.glb', True, False),     # Desmond's full body (300,000 triangles, every one the generator made), drawn within 2.2 m and in close shots; no takes of its own: bound at run time to p53desmond's bones by name (v26.5)
+     'p53pim':       ('assets/p53pim.glb', True, False),     # Pim, the night receptionist: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open; 1.58 m, feet at 0, facing +z; P.ht = null
+     'p53pimhf':     ('assets/p53pimhf.glb', True, False),     # Pim's FULL body with a face that moves (v35.0, 28 Dec 2026, R291): p53pimh.glb itself, at rest the same person, with the finale's 73 movements, real teeth and a tongue (masters/v31.0/people/heads.sh pim); bound at run time to p53pim's bones by name; drawn whenever she is near enough to be read (c_zzface.js)
+     'p53lily':      ('assets/p53lily.glb', True, False),     # Auntie Lily, a devotee in her sixties: the near body (Meshy's remesh at 40,000 on her 24-joint rig, NO finger bones), Meshy's own takes on her own rig: Walking, Idle_3, Stand_and_Chat, Talk_with_Right_Hand_Open, Sitting_Answering_Questions, Chair_Sit_Idle_M; 1.53 m, feet at 0, facing +z; P.ht = null
+-    'p53lilyh':     ('assets/p53lilyh.glb', True, False),     # Auntie Lily's full body (300,000 triangles), drawn within 2.2 m and in close shots; bound at run time to p53lily's bones by name
++    'p53faces':     ('assets/faces-e5c3.json', True, False),     # every line's face in this chapter: the lips from its own words, what each speaker feels: Desmond, Auntie Lily, Pim, and Master Zavier for the pictures he is seen in (R291); masters/v34.0/faces/chapter.sh e5c3 (notes/e5c3.txt)
+     # e5c3 (props): things
+     'w53spirit':    ('assets/w53spirit.glb', True, False),     # the hotel's spirit house (san phra phum), Meshy from a picture made on two real hotel spirit houses' photographs (docs/research/V31.0-SPIRITHOUSE.md): 2.60 m tall, its platform at 1.19 m, its front +z; 100,000 triangles (Meshy's remesh), sheets 2048
+     'w53trolley':   ('assets/w53trolley.glb', True, False),     # the housekeeping trolley left outside 506, Meshy: 1.32 x 1.05 x 0.41, its open shelves of towels and sheets on its -z side (stood with them toward the corridor); 40,000 triangles
+@@ -1167,7 +1166,6 @@ ASSETS = {
+     'p55zav':       ('assets/p55zav.glb', True, False),     # Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig
+     'p55zavh':      ('assets/p55zavh.glb', True, False),     # Zavier's FULL body (p5zavierh) in three pieces: the rest, his face with eleven shapes, his mouth and lashes (tools/face); bound to the near body's bones by name
+     'p55zavn':      ('assets/p55zavn.glb', True, False),     # Zavier's near body for the films of older chapters (R291): p55zavh cut by a third of a millimetre, its movements packed (masters/v35.0/him/near.sh)
+-    'p53faces':     ('assets/faces-e5c3.json', True, False),
+     'p55drv':       ('assets/p55drv.glb', True, False),     # the taxi's driver seated: episode 4 chapter 3's devotee H (e4devh) with the library's Sitting_Answering_Questions laid on his rig
+     'p55sta':       ('assets/p55sta.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4deva for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+     'p55stb':       ('assets/p55stb.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devb for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+@@ -1433,10 +1431,9 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
+            'w52grinder', 'w52monstera', 'w52pothos', 'w52rubber', 'w52mrtlead', 'w52mrtmid', 'w52signs',
+            # <<< e5c2 keys <<<
+            # >>> e5c3 keys (masters/v31.0/keys.py) >>>
+-           'p53desmond', 'p53desmondh', 'p53pim', 'p53pimhf', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley',
+-           'w53plant', 'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b',
+-           'w53fmart', 'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
+-           'p53faces', 'p55zav', 'p55zavn', 'p55zavsk',
++           'p53desmond', 'p53pim', 'p53pimhf', 'p53lily', 'p53faces', 'w53spirit', 'w53trolley', 'w53plant',
++           'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart',
++           'w53ftown', 'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
+            # <<< e5c3 keys <<<
+            # >>> e5c4 keys (masters/v32.0/keys.py) >>>
+            'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',
+diff --git a/docs/FACE-STANDARD.md b/docs/FACE-STANDARD.md
+index 3cffb711..fe75ea6f 100644
+--- a/docs/FACE-STANDARD.md
++++ b/docs/FACE-STANDARD.md
+@@ -86,15 +86,17 @@ SINCE BUILD 175 (24 Dec 2026, R180: "this current state is still not good enough
+ 5. ITS SKIN (`masters/v33.0/people/skins.sh`, `surface/skinsheet.py`; `SKIN55` in `c_zface.js` is the shape): lines that come with the muscles, the blood's colour, wet lids, a mouth lit through its lips. A face that asks for none is drawn as before, letter for letter.
+ 6. THE QUIET FACE (build 177, 24 Dec 2026, R184 to R187; docs/V34.0-FACES-PLAN.md section 8.4): `ease`, `hold`, `lids`, `bed`, `smile`, `blood` in `FACE.person`, a person's own; eyes open, both sides of the mouth the same, nothing that the story did not move; lips made
+    from the words (`tools/face/voice/lips.py`), timed by the sound's own clock. The motion check refuses a face that is not still.
+-8. AND TWO MORE, WITH THE CHAPTER'S OWN PART GROWN SMALL (e5c3's Pim, e5c2's Darren, 28 Dec 2026): the whole way from the body to the files the game carries is one command, `masters/v31.0/people/heads.sh pim|darren <folder>`; what a chapter has to say about its faces is one call, `ctx.faces.folk` (docs/SEAMS.md, the hundred-and-twenty-fifth;
+-   `masters/v31.0/parts/c_zzface.js` and `masters/v30.0/parts/c_zface.js` are the patterns). BEFORE A HEAD IS MADE ITS PAINT IS READ FROM NEAR: loose strands painted as skin (`tools/face/strands.py`), a fringe's locks with skin down their middle and a pale line across a forehead (`tools/face/locks.py`), nostrils (`facefix.py nostrils`):
+-   a face that moves is looked at, and these are what is seen first. NOBODY LOOKS AT ANYBODY FROM UNDER A BROW: the head goes most of the way to what the eyes look at, the eyes the rest (`nod`). SHEETS WITH EYES PAINTED ROLLED UP (Darren): the lids hang over them, so the eyes stand lower while such a sheet is on (`P.faceRoll`), or his ruling's
+-   dark crescent (R19 of docs/V30.0-E5C2-PLAN.md) is under the lid and the eye is blank. A GLOW LAID ON A BODY (`ctx.spiritAura`) is laid on its lighter skin while the fuller one is drawn, two millimetres apart: `slack` 0.010, or it is torn into flakes (and both bodies through `jawties.py`, or the throat has a hole in it). TEETH AND THE POINT OF LIGHT ARE SET BY THE PLACE (`teeth`, `glint`): in a dim warm room
+-   the lobby's numbers are a white bar and two white dots.
+ 7. AND A PERSON DELIVERED LONG AGO, IN AN OLDER CHAPTER (e5c4's nine, 28 Dec 2026, R200, R291): the head is `masters/v32.0/people/heads.sh`, and what makes it fit to be seen near is `finish.sh` beside it, one command for all:
+    the MOUTH (`tools/face/mouthnew.mjs`: two level rows of teeth, their gums, a tongue, one bag sewn to the lips' own edge, set by real moments of that very face; the old teeth were pegs a millimetre under the lip, and from aside one looked past them out through the far cheek), what one person alone needed
+    (`ryanhead.py` his brows and lids; `softfold.py` her cheek's fold by its light; `necktone.py` a neck of another colour than its face; `jawties.py` the skin under a jaw that tore as the head turned), the EYES (`eyewhole.py`, `eyes.json`: a look carries the whole of a painted iris; carried by its middle alone its rim stood on the white as a grey disc), the shirt (`mend.sh`), and the LIST (`listpack.mjs`: a phone summed 73 movements to a list a point at every loading; it is summed once and kept in the file).
+    LOOK AT IT FROM HALF A METRE, in the film's own light, speaking and silent, from in front and from aside: every one of these faults had passed 42 numbers and pictures of whole heads.
++8. AND TWO MORE, WITH THE CHAPTER'S OWN PART GROWN SMALL (e5c3's Pim, e5c2's Darren, 28 Dec 2026): the whole way from the body to the files the game carries is one command, `masters/v31.0/people/heads.sh pim|darren <folder>`; what a chapter has to say about its faces is one call, `ctx.faces.folk` (docs/SEAMS.md, the hundred-and-twenty-sixth;
++   `masters/v31.0/parts/c_zzface.js` and `masters/v30.0/parts/c_zface.js` are the patterns). BEFORE A HEAD IS MADE ITS PAINT IS READ FROM NEAR: loose strands painted as skin (`tools/face/strands.py`), a fringe's locks with skin down their middle and a pale line across a forehead (`tools/face/locks.py`), nostrils (`facefix.py nostrils`):
++   a face that moves is looked at, and these are what is seen first. NOBODY LOOKS AT ANYBODY FROM UNDER A BROW: the head goes most of the way to what the eyes look at, the eyes the rest (`nod`). SHEETS WITH EYES PAINTED ROLLED UP (Darren): the lids hang over them, so the eyes stand lower while such a sheet is on (`P.faceRoll`), or his ruling's
++   dark crescent (R19 of docs/V30.0-E5C2-PLAN.md) is under the lid and the eye is blank. A GLOW LAID ON A BODY (`ctx.spiritAura`) is laid on its lighter skin while the fuller one is drawn, two millimetres apart: `slack` 0.010, or it is torn into flakes (and both bodies through `jawties.py`, or the throat has a hole in it). TEETH AND THE POINT OF LIGHT ARE SET BY THE PLACE (`teeth`, `glint`): in a dim warm room
++   the lobby's numbers are a white bar and two white dots.
++9. A LINE JUST RECORDED GETS ITS FACE BY ONE COMMAND (28 Dec 2026, R300: every older chapter's talk grows): `/home/user/mpenv/bin/python masters/v34.0/faces/newlines.py <chapter>`, after the line has gone in (`tools/talkland.py`) and before the build: its sounds timed off the take, how it is said moved from `notes/<chapter>-new.txt` (written with the talk) into
++   `notes/<chapter>.txt`, the chapter's file of faces made again. `chaptertest` refuses a chapter where somebody whose face moves says a line nobody gave a face. THE NEAREST ANY FACE IN THE GAME IS SEEN IS IN PLAY, not in a film: Desmond in the lift, two hands' breadths off for half a minute (`tools/gpu/playlook.mjs`: a phone's own page, played by the clock).
+ 
+ BEFORE IT (a chapter on a head of eleven movements), GENERAL, copied whole from `masters/v33.0/parts`: in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`, `mouthHook`,
+ `lidLine`, `filmLightHook`, `facePlace`; in `c_zface.js` `FM`, `lipsAt`, `lidK`, `blinkAt`, `eyesGo`, `faceOf`, `faceLay`, `feelW`,
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index b74bb8fc..93b8bdad 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -131,6 +131,26 @@
+   {
+    "what": "word gone: assets.3: \"p53pimh\" (now \"p53pimhf\")",
+    "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
++  },
++  {
++   "what": "file gone: p53desmondh (p53desmondh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53desmondhf), at rest the same person (masters/v32.0/people/heads.sh)"
++  },
++  {
++   "what": "file gone: p53lilyh (p53lilyh.glb)",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": the same body with a face that moves in its place (p53lilyhf), at rest the same person (masters/v32.0/people/heads.sh)"
++  },
++  {
++   "what": "word gone: assets.1: \"p53desmondh\" (now \"p53pim\")",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
++  },
++  {
++   "what": "word gone: assets.3: \"p53pimh\" (now \"p53lily\")",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
++  },
++  {
++   "what": "word gone: assets.5: \"p53lilyh\" (now \"w53spirit\")",
++   "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": it is the list of files this chapter asks for, not a word anybody reads: the same body with a face that moves stands in its place"
+   }
+  ],
+  "ch4": [
+diff --git a/masters/v31.0/parts/a_head.js b/masters/v31.0/parts/a_head.js
+index 86a97d1a..eb0c3f00 100644
+--- a/masters/v31.0/parts/a_head.js
++++ b/masters/v31.0/parts/a_head.js
+@@ -199,14 +199,16 @@
+ 
+     assets: [
+       /* >>> this chapter's own keys: written by masters/v31.0/keys.py (edit its table, not this list) >>> */
+-      'p53desmond', 'p53desmondh', 'p53pim', 'p53pimhf', 'p53lily', 'p53lilyh', 'w53spirit', 'w53trolley', 'w53plant',
+-      'w53bag', 'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown',
+-      'w53fsign', 'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
++      'p53desmond', 'p53pim', 'p53pimhf', 'p53lily', 'p53faces', 'w53spirit', 'w53trolley', 'w53plant', 'w53bag',
++      'w53bed', 'w53fhotel', 'w53frow3a', 'w53frow3b', 'w53frow2a', 'w53frow2b', 'w53fmart', 'w53ftown', 'w53fsign',
++      'w53ffascia', 'w53fsky', 'w53signs', 'w53petals', 'w53alms', 'w53lt',
+       /* <<< this chapter's own keys <<< */
+       /* the models of episode 4 the places stand, declared in `reuseInEpisode` (b_world.js WORLD_REUSE adds its own) */
+       'e4dog', 'e4buddha', 'w4garland',
+       /* Master Zavier himself, for the pictures of the opening that are not his own eyes (c_zzahim.js; declared in `reuseInEpisode`) */
+-      'p53faces', 'p55zav', 'p55zavn', 'p55zavsk'
++      'p55zav', 'p55zavn', 'p55zavsk',
++      /* Desmond and Auntie Lily with faces that move: the next chapter's own full bodies of the same two (their rows: masters/v32.0/people/keys.json; declared in `reuseInEpisode`) */
++      'p53desmondhf', 'p53lilyhf'
+     ],
+     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
+     reuse: {},
+@@ -217,7 +219,9 @@
+       w4garland: "the jasmine and marigold garlands on the reception shelf's Buddha and on the spirit house: episode 4 chapter 4's garland",
+       p55zav: "Master Zavier himself, the body of episode 5 chapter 5 (R73): in the films' pictures that are not his own eyes (v35.0, R291); never in play",
+       p55zavn: "his full body with a face that moves, the same way (the finale's, its cloth cut for a phone's film)",
+-      p55zavsk: "his skin's own lines and shine" },
++      p55zavsk: "his skin's own lines and shine",
++      p53desmondhf: "Desmond himself with a face that moves: the full body episode 5 chapter 4 wears for the same man (v35.0, R291)",
++      p53lilyhf: "Auntie Lily herself with a face that moves: the full body episode 5 chapter 4 wears for the same woman" },
+     placeholders: {},
+     /* (R34: his LP Phiboon, given in his room where he has none: the curtain warms its model) */
+     items: ['amulet'],
+diff --git a/masters/v31.0/parts/a_twins.js b/masters/v31.0/parts/a_twins.js
+index 1c7c4f94..9aefbe14 100644
+--- a/masters/v31.0/parts/a_twins.js
++++ b/masters/v31.0/parts/a_twins.js
+@@ -1,13 +1,15 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, p53desmond 410755053b57, p53desmondh 84fc0ee54ef1, p53lily e1c47cd95f0b, p53lilyh 1805e9d41f3f, p53pim 5d170ba45b96, p53pimh 68ce7fa72433, p53pimhf 6ff0448fb2ff, p55zav fbb0e10c990c, p55zavh 8687b1ca54ba, p55zavn dfe1826f5dcf, w53alms 99d23ac36891 */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, p53desmond 410755053b57, p53desmondh 84fc0ee54ef1, p53desmondhf 181806dbaaba, p53lily e1c47cd95f0b, p53lilyh 1805e9d41f3f, p53lilyhf e25fae3cf76f, p53pim 5d170ba45b96, p53pimh 68ce7fa72433, p53pimhf 6ff0448fb2ff, p55zav fbb0e10c990c, p55zavh 8687b1ca54ba, p55zavn dfe1826f5dcf, w53alms 99d23ac36891 */
+     const TWINS53 = {
+       e4dog: { 0: [3990346950, [-0.29984435560167244, -0.7234717856379894, -1, 0.29984435560167244, 0.7234717856379894, 1], 2726, 2725, 3727, 3731, 17726, 8750, 17731, 8691, 17737, 8526, 17738, 8514, 17739, 8695, 17860, 8476, 17865, 8636, 17868, 8435, 18015, 8435, 18016, 8634] },
+       p53desmond: { 0: [1135343255, [-0.575518051698355, -1, -0.18640705587939085, 0.575518051698355, 1, 0.18640705587939085]] },
+       p53desmondh: { 0: [3664413896, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
++      p53desmondhf: { 0: [3946474301, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]], 1: [2628391978, [-0.10498367259743034, 0.6142155217139195, -0.038087099826044496, 0.10376293221839046, 0.912961210974456, 0.1434369945371868]], 2: [330681846, [-0.12042603839228494, 0.6260261848811307, -0.08087405011139254, 0.12079226050599687, 0.9531846064638202, 0.2540360728782007]], 3: [1878375500, [-0.05270546586504715, 0.8238166447950682, 0.07876827295754875, 0.051789910580767234, 0.8533585619678336, 0.10644856105227822]] },
+       p53lily: { 0: [2785932401, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
+       p53lilyh: { 0: [3736010093, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
++      p53lilyhf: { 0: [1144672662, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]], 1: [3981409815, [-0.09546189764091922, 0.5966368602557451, -0.033570360423596915, 0.12158574175237281, 0.8791467024750511, 0.12244026001770074]], 2: [47439960, [-0.11474959562974944, 0.5927915280617698, -0.09701834162419505, 0.13855403302102726, 0.9356669820245977, 0.24341563158055354]], 3: [3106657437, [-0.042817468794824065, 0.7938474684896389, 0.06799523911252174, 0.0663472396008179, 0.825586718344676, 0.08929715872676779]] },
+       p53pim: { 0: [919599561, [-0.5304727317117832, -1, -0.18079165013580736, 0.5304727317117832, 1, 0.18079165013580736]] },
+       p53pimh: { 0: [1689916072, [-0.5304727317117832, -1, -0.18091372417371135, 0.5304727317117832, 1, 0.18091372417371135]] },
+       p53pimhf: { 0: [845988523, [-0.5304727317117832, -1, -0.18091372417371135, 0.5304727317117832, 1, 0.18091372417371135]], 1: [356539807, [-0.08948026978362376, 0.6260567033906064, 0.01489303262428663, 0.08740501113925596, 0.9116183965575121, 0.16882839442121647]], 2: [3087413785, [-0.12002929776909697, 0.6371349223303937, -0.05273598437452312, 0.11603137302774132, 0.9502853480636004, 0.2850428785058137]], 3: [740513280, [-0.054872280037842946, 0.8230536820581683, 0.11664174321726127, 0.05288857692190314, 0.8605914487136449, 0.14413892025513472]] },
+diff --git a/masters/v31.0/parts/c_yfilm.js b/masters/v31.0/parts/c_yfilm.js
+index 86840985..1be02d80 100644
+--- a/masters/v31.0/parts/c_yfilm.js
++++ b/masters/v31.0/parts/c_yfilm.js
+@@ -29,6 +29,7 @@
+     /* (R24: `post`, laid on the lens AFTER the track has written it (the door's shake, a function of the clock like everything
+        else: the track writes the lens whole each frame, so nothing is left behind); `onEnd`, what the film gives back as it
+        ends) */
++    const SILL53 = [FL5.x + 0.70, 1.62, FL5.z + doorZ(3)];      // (his eyes on 508's sill, looking in: the door's film)
+     const shotF = (name, t) => SHOTS53.at(name, t, camera.aspect < 1), ownF = (name, t) => SHOTS53.eyes(name, t, camera.aspect < 1);
+     function lightF(name) { const L = LIGHT53[name]; if (!L) { f1Look(name); return; } if (F1.lit !== name) { F1.lit = name; if (kit && kit.daylight) kit.daylight(L, 0); } }
+     function stubFilm(name, keys, looks, onFrame, post, onEnd) {
+@@ -39,7 +40,7 @@
+           let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
+           /* (R46: a look may be a function of the film's clock: a light flickering, frame by frame, as a pure function of t) */
+           /* (v35.0, z_shots.js) in a film shot again a picture of the list may say its own light */
+-          if (name === 'open') { const q = shotF(name, t); lightF(q && q.light ? q.light : typeof lk === 'function' ? lk(t) : lk); } else f1Look(typeof lk === 'function' ? lk(t) : lk);
++          const q = shotF(name, t); if (q) lightF(q.light ? q.light : typeof lk === 'function' ? lk(t) : lk); else f1Look(typeof lk === 'function' ? lk(t) : lk);
+           if (onFrame) onFrame(t);
+           f1Track(t, keys);
+           if (post) post(t);
+@@ -222,11 +223,11 @@
+       if (!on) return false;
+       camera.updateMatrixWorld(); camera.getWorldPosition(_svE);
+       const v = { r };
+-      doorPuffs(D, false, t, v, 1);
+-      const P0 = { x: D.x + 1.1, z: D.z - 0.15 }, P1 = { x: D.x - 0.1, z: D.z + 0.05 }, P2 = { x: eye[0] + 0.05, z: eye[2] + 0.1 }, P3 = { x: eye[0], z: eye[2] + 1.4 };
+-      const t0 = T.visOn + 0.05, t1 = T.force + 0.12, t2 = T.hit, t3 = T.hit + 0.28;
++      /* (28 Dec 2026: he stands on the sill and looks in, so it is seen whole, in the room: it stands behind the beds before the shut window, as somebody stands; it is a step nearer; and it comes) */
++      const P0 = { x: D.x + 4.1, z: D.z + 0.62 }, P1 = { x: D.x + 3.3, z: D.z + 0.45 }, P2 = { x: eye[0] + 0.18, z: eye[2] }, P3 = { x: eye[0] - 1.2, z: eye[2] };
++      const t0 = T.visOn + 0.05, t1 = T.force, t2 = T.strike, t3 = T.strike + 0.12;
+       let at = null, k = 0, sw = 1;
+-      if (t >= t0 && t < t1) { const u = smo(c01((t - t0) / (t1 - t0))); at = { x: P0.x + (P1.x - P0.x) * u, z: P0.z + (P1.z - P0.z) * u }; k = 0.6 + 0.4 * u; }
++      if (t >= t0 && t < t1) { const u = smo(c01((t - t0) / (t1 - t0))); at = { x: P0.x + (P1.x - P0.x) * u, z: P0.z + (P1.z - P0.z) * u }; k = 0.85 + 0.15 * u; }
+       else if (t >= t1 && t < t2) { const u = c01((t - t1) / (t2 - t1)), e = u * u; at = { x: P1.x + (P2.x - P1.x) * e, z: P1.z + (P2.z - P1.z) * e }; k = 1; sw = 1 + 0.9 * e; }
+       else if (t >= t2 && t < t3) { const u = c01((t - t2) / (t3 - t2)); at = { x: P2.x + (P3.x - P2.x) * u, z: P2.z + (P3.z - P2.z) * u }; k = 1 - u; sw = 1.9; }
+       entityAt(at, k, t, v, sw);
+@@ -264,7 +265,7 @@
+         keyAt(T.blow, 'blow', [eyeBack[0], eyeBack[1], eyeBack[2] - 0.6], [D.x + 0.6, 1.25, D.z], { fp: 56, fd: 46 }),
+         keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 3, 1.3, A.z - Math.cos(A.ry) * 3], { fp: 72, fd: 72 })
+       ];
+-      const blowEye = [eyeBack[0], eyeBack[1], eyeBack[2] - 0.6], blowAt = [D.x + 0.6, 1.25, D.z];
++      const blowEye = [FL5.x - 0.50, 0.93, D.z - 0.06], blowAt = [D.x + 0.6, 1.25, D.z];      // (from where he sits against the shut door opposite)
+       /* (R24: the shake as it hits him, on the lens after its track: a roll and a tip, dying over 0.9 s) */
+       const post = (t) => { const [r, p] = shakeOf(t - T.hit, 0.075, 0.9); if (r || p) { camera.rotation.z += r; pitch.rotation.x += p; } };
+       const onEnd = () => { EDGE.film = false; edgeK(0); if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false;
+@@ -272,8 +273,8 @@
+       return stubFilm('door', keys, [[0, 'HALL']], (t) => {
+         standF(cast.desmond, FL5.x - 0.5, D.z + 3.4, Math.PI - 0.2, t); hideF(cast.pim); hideF(cast.lily);
+         /* (R24) his sight forced open on it as it comes out at him; the red edge as it hits; his breath gold at the blow */
+-        svDoorFilm(t, T, D, [eye0[0], eye0[1], eye0[2] + 0.2]);
+-        EDGE.film = true; edgeK(edgeOf(t - (T.hit + 0.04), 0.95));
++        if (ownF('door', t)) svDoorFilm(t, T, D, [SILL53[0], SILL53[1], SILL53[2]]); else { if (SV.g) SV.g.visible = false; if (kit && kit.vision) { const q = kit.vision(); if (q && t >= T.strike && t < T.strike + 0.5) kit.vision({ r: 0 }); else if (q && q.held) kit.vision(null); } }      // (his sight is shut on the cut: from inside the room nobody looks through it)
++        EDGE.film = true; edgeK(ownF('door', t) ? edgeOf(t - (T.strike - 0.10), 0.95) : 0);
+         goldFilm(t, T, blowEye, blowAt);
+         if (t >= T.zv53e1) back.firstSaid = true;                  // (his line on first seeing it: said here, not again in play)
+         cardF(t, RD, sideR); WORLD.doorLed(5, 508, t >= CARD53.beep && t < T.open + 2.6);
+@@ -283,14 +284,17 @@
+         WORLD.curtainsAt('r508', Math.max(0, cur), t);
+         /* the tubes going out toward the lens in a wave from the door, back on (flickering) after the blow */
+         const F = WORLD.FLOORS[5];
+-        if (F) for (let i = 0; i < F.tubes.length; i++) { const tz = F.tubes[i].z, reach = D.z + (t - T.force) * 7;
+-          let k = 1; if (t >= T.force && tz < reach + 0.5) k = 0.06;
+-          if (t >= T.blow) { const u = (t - T.blow) * 3 - Math.abs(tz - D.z) * 0.12; k = u < 0 ? 0.06 : u < 1 ? (Math.sin(u * 40) > 0 ? 1 : 0.2) : 1; }
++        if (F) for (let i = 0; i < F.tubes.length; i++) { const tz = F.tubes[i].z, reach = D.z + (t - T.hit - 0.30) * 7;
++          let k = 1; if (t >= T.hit + 0.30 && tz < reach + 0.5) k = 0.06;
++          if (t >= T.hit + 0.6 && t < T.blow + 1.1 && Math.abs(tz - D.z) < 1.3) k = 0.07 + 0.26 * Math.max(0, Math.sin(t * 23) * Math.sin(t * 7.1 + 1.3));      // (the tube over 508's door will not quite die)
++          if (i === F.tubes.length - 1) k = Math.max(k, 0.5);                                  // (the one by the lift stays: how far it is)
++          /* (after his breath they come back from the lift's end, one after the other, to where he sits) */
++          if (t >= T.blow + 1.1) { const u = (t - T.blow - 1.1) * 3 - Math.max(0, FL5.z + COR.zl - tz) * 0.20; if (u >= 0) k = u < 1 ? (Math.sin(u * 40) > 0 ? 1 : 0.2) : 1; }
+           if (t >= T.gather) k = Math.min(k, 0.4 + 0.6 * (1 - c01((t - T.gather) / 1.2)) * (tz < D.z + 3 ? 0.3 : 1));
+           WORLD.tubeK(5, i, k); }
+         /* the pressure in from the picture's edges (the eighty-first seam, asked by the film), easing after the blow */
+         /* (R24: pressed in the moment it hits him) */
+-        if (kit && kit.press) kit.press(c01((t - (T.hit - 0.05)) / 0.25) * (1 - 0.7 * c01((t - T.blow) / 0.6)) * (t < T.end - 0.4 ? 0.7 : 0.3), { cine: true });
++        if (kit && kit.press) kit.press(ownF('door', t) ? c01((t - (T.strike - 0.15)) / 0.15) * (1 - 0.7 * c01((t - T.blow) / 0.6)) * (t < T.end - 0.4 ? 0.7 : 0.3) : 0, { cine: true });
+         WORLD.liftDoors(5, 0); WORLD.liftNum('G');
+       }, post, onEnd);
+     }
+@@ -367,17 +371,19 @@
+         key0(T.lobby, 'carL', FP.carL, { fp: 66, fd: 56 }),
+         keyAt(T.end, 'carL', [STATION.lift.at.x, EYE, STATION.lift.at.z], [LOB.x - 1.2, 1.35, LOB.z - 4.0], { fp: 72, fd: 72 })
+       ];
++      /* (28 Dec 2026: told again. They stand side by side with their backs to the car's wall; his friend turns to him where he asks him something, and back to the doors where he only says it; from T.three the car is the third floor's own: its doors open on the corridor of the opening, lit, long, nobody in it) */
++      const TURNS = [[0, 0], [T.ds53l1 - 0.35, 1], [T.ds53l2 - 0.4, 0.25], [T.zv53l3 + 0.5, 1], [T.zv53l4 + 1.2, 0], [T.ds53l4 - 0.5, 1], [T.ds53l5 + 1.1, 0], [T.zv53l6 + 0.3, 0.6]];
++      const turned = (t) => { let k = 0, was = 0; for (const [a, b] of TURNS) { if (t < a) break; k = was + (b - was) * smo(c01((t - a) / 0.75)); was = b; } return k; };
+       return stubFilm('lift', keys, [[0, 'HALL'], [T.lobby, 'LOBBY']], (t) => {
+-        if (t >= FACE && t < T.down) { talkF(cast.desmond, DB.x, DB.z, RB, t, T, ['ds53l1'], { talk: null }); hideF(cast.pim); WORLD.liftDoors(5, 0); }
+-        /* (v35.0: 7 cm nearer the car's middle, where he stands in it on the ride up: his elbow was 6 cm through its wall as he breathed; until his face is shown, beside the lens and clear of its picture) */
+-        else if (t < T.lobby) { standF(cast.desmond, FL5.x + 0.35, FL5.z + CAR.z0 + (t < FACE ? 0.87 : 0.65), Math.PI, t); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); }
++        const three = t >= T.three - 0.9 && t < T.lobby, FF = three ? FL3 : FL5;
++        if (t < T.lobby) { const z = FF.z + CAR.z0 + (t < 2.9 ? 0.87 : 0.86), x = FF.x + 0.35, to = faceTo(x, z, FF.x - 0.32, FF.z + CAR.z0 + 0.60); let d = to - Math.PI; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
++          talkF(cast.desmond, x, z, Math.PI + d * 0.72 * turned(t), t, T, ['ds53l1', 'ds53l2', 'ds53l3', 'ds53l4', 'ds53l5'], { talk: null }); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); if (WORLD.FLOORS[3]) WORLD.liftDoors(3, smo(c01((t - T.opens) / 1.2)) - smo(c01((t - T.shuts) / 1.2))); }
+         else { standF(cast.desmond, STATION.lift.desmond.x, STATION.lift.desmond.z, STATION.lift.desmond.ry, t);
+                standF(cast.pim, STATION.lift.pim.x, STATION.lift.pim.z, STATION.lift.pim.ry, t);
+                WORLD.liftDoors('L', smo(c01((t - T.lobby - 0.6) / 1.2))); }
+-        hideF(cast.lily); steelAt(t < T.lobby ? 0.46 * smo(c01((t - 1.15) / 0.9)) : 0);
+-        const u = c01((t - T.down) / Math.max(0.5, T.lobby - T.down));
+-        WORLD.liftNum(t < T.down ? '5' : u < 0.2 ? '4' : u < 0.4 ? '3' : u < 0.6 ? '2' : u < 0.8 ? '1' : 'G', t < T.lobby ? -1 : 0);
+-        WORLD.tubesAll(5, 1); WORLD.fanAt(t); WORLD.clock('11:58');
++        hideF(cast.lily); steelAt(0);
++        WORLD.liftNum(t < T.three - 1.6 ? '5' : t < T.three - 0.1 ? '4' : t < T.down + 2.4 ? '3' : t < T.down + 6.4 ? '2' : t < T.lobby - 0.9 ? '1' : 'G', t < T.lobby ? (t > T.three - 0.1 && t < T.shuts + 1.2 ? 0 : -1) : 0);
++        WORLD.tubesAll(5, 1); if (WORLD.FLOORS[3]) WORLD.tubesAll(3, 1); WORLD.fanAt(t); WORLD.clock('11:58');
+       }, null, () => steelAt(0));
+     }
+ 
+diff --git a/masters/v31.0/parts/c_zzahim.js b/masters/v31.0/parts/c_zzahim.js
+index 3085c4e4..99e9772c 100644
+--- a/masters/v31.0/parts/c_zzahim.js
++++ b/masters/v31.0/parts/c_zzahim.js
+@@ -8,14 +8,14 @@
+     /* a breath drawn and blown: the lips part, then a small round, the cheeks behind it, six tenths of a second */
+     const BLOWN53 = (t) => [{ t: t - 0.34, to: t - 0.04, a: 0.16, b: 0.10, v: { jawOpen: 0.13, mouthFunnel: 0.10 } }, { t, to: t + 0.6, a: 0.09, b: 0.22, v: { mouthPucker: 0.62, mouthFunnel: 0.34, jawOpen: 0.07, cheekPuff: 0.28 } }];
+     const HIM53 = cast.zavier ? ctx.lib.himself(THREE, { P: cast.zavier, put, pose, look: lookNow, back: lookBack, save: (P) => lookSave(P), image: DATA.assets.includes('p55zavsk') ? (k, m) => ctx.loadImageTexture(k, m).then(t => { if (t) madeTex.push(t); return t; }) : null, yaw, pitch, camera, lines: LINES, secs: SECS, who: { ds: 'desmond', pm: 'pim', ly: 'lily' }, person: (n) => cast[n], all: ['desmond', 'pim', 'lily'],
+-      films: [FILMSAPI.films, ['open'], FILMSAPI], way: himWay53, life: LIFE53, shot: () => F1.shot, ground: (x, z) => flatGround(x, z), solids,
++      films: [FILMSAPI.films, ['open', 'door', 'lift'], FILMSAPI], way: himWay53, life: LIFE53, shot: () => F1.shot, ground: (x, z) => flatGround(x, z), solids,
+       /* WHERE HE IS WHEN THE LENS IS NOT (the director's own places, docs/V35.0-E5C3.md 7: in this chapter it often is not). The force shoves him off his feet and throws him against the wall: no take of his does that, so nobody may be shown him from the blow until he stands again */
+       marks: {
+         open: (T) => [[0, { go: [[0, 9.35, 64.9], [4.6, 3.75, 64.9], [5.0, 3.35, 64.85]] }], [5.1, { cut: false, x: 3.35, z: 64.85, ry: Math.PI }], [14.98, { go: [[14.98, 2.05, 64.2], [16.3, 0.55, 63.32], [16.7, 0.46, 63.0], [17.3, 0.42, 62.25], [19.05, 0.15, 59.75], [20.1, 0, 58.3]] }], [T.lift + 0.67, { x: 0.12, z: 4.64, ry: Math.PI, at: [0, 2.25, 3.3] }],
+           [T.lift + 2.8, { x: 0.12, z: 4.12, ry: Math.PI, at: CARNO(FL3) }], [T.lift + 4.3, { cut: false, go: [[T.lift + 4.40, 0.12, 4.12], [T.lift + 5.7, 0.05, 2.4]] }],
+           [T.room - 0.53, { go: [[24.91, 0.42, -5.6], [25.5, 0.42, -5.6], [26.3, 1.05, -5.58], [27.1, 2.0, -5.15], [27.8, 2.58, -4.45], [28.4, 3.2, -3.78], [29.6, 4.80, -3.80], [29.9, 5.0, -3.84]] }], [T.window - 0.3, { x: 5.1, z: -4.1, ry: 1.93 }], [T.window + 1.95, null]],
+-        door: (T) => [[T.open - 0.24, { x: 0.62, z: -73.6, ry: Math.PI / 2, at: [3, 1.1, -73.6] }], [T.force - 0.24, null], [T.hit - 0.05, { x: -0.55, z: -73.68, ry: Math.PI / 2, at: [1, 1.35, -73.6] }], [T.zv53d1 - 0.18, { x: -0.62, z: -73.85, ry: Math.PI / 2, look: [3, 1.1, -73.6] }], [T.chant - 0.17, { x: -0.30, z: -73.6, ry: 1.95, look: [1.0, 1.35, -74.1] }], [T.blow - 0.15, { x: -0.37, z: -73.6, ry: Math.PI / 2, look: [1.0, 1.38, -73.6] }], [T.blow + 0.97, { x: -0.37, z: -73.6, ry: Math.PI / 2, look: [1.0, 1.35, -73.6] }], [T.zv53d2 + 2.2, { x: -0.30, z: -73.6, ry: 1.95, look: [1.0, 1.3, -74.1] }], [T.gather - 0.1, null]],
+-        lift: (T) => [[2.90, { x: -0.32, z: -55.82, ry: Math.PI, at: CARNO(FL5) }], [T.down, { x: -0.31, z: -56.30, ry: Math.PI, at: CARNO(FL5) }], [T.lobby, { x: 0.14, z: 50.5, ry: 0, at: [-2.2, 1.5, 56.0] }], [T.lobby + 1.75, { cut: false, go: [[T.lobby + 1.75, 0.14, 50.5], [T.lobby + 3.1, 0.10, 52.1]] }]],
++        door: (T) => [[T.open - 0.24, { x: 0.62, z: -73.6, ry: Math.PI / 2, at: [3, 1.1, -73.6] }], [T.open + 2.75, null], [T.strike, { x: 0.62, z: -73.6, ry: Math.PI / 2, at: [5, 1.35, -72.8] }], [T.hit, { x: -0.55, z: -73.68, ry: Math.PI / 2, bent: true }], [T.ds53d2 - 0.1, null], [T.pull + 0.75, { x: 0.02, z: -73.7, ry: Math.PI / 2 }], [T.gather - 0.1, null]],
++        lift: (T) => [[2.90, { x: -0.32, z: -55.82, ry: Math.PI, at: CARNO(FL5), dust: 1 }], [T.three - 0.9, { x: -0.32, z: 4.18, ry: Math.PI, at: CARNO(FL3) }], [T.ds53l4 - 0.4, { cut: false, x: -0.32, z: 4.18, ry: Math.PI, at: CARNO(FL3), shake: 1 }], [T.lobby, { x: 0.14, z: 50.5, ry: 0, at: [-2.2, 1.5, 56.0], dust: 1 }], [T.lobby + 1.75, { cut: false, go: [[T.lobby + 1.75, 0.14, 50.5], [T.lobby + 3.1, 0.10, 52.1]] }]],
+         A: (T) => [[0, { x: -2.95, z: 56.45, ry: -Math.PI / 2, at: WHO53('pim') }], [T.r214, { x: 0.55, z: -5.6, ry: Math.PI / 2, at: [2.35, 1.5, -4.85] }], [T.window, { x: 5.1, z: -4.1, ry: 1.9, at: [30, 3, -13.5] }], [T.dawn, { x: 1.35, z: 64.7, ry: Math.PI, at: [3.4, 1.4, 64.0] }], ...[[T.ds53A4 - 0.1, 1.56], [T.ds53A5 - 0.07, 0.43], [T.ds53A5 + 1.2, 1.56]].map(([a, y], i) => [a, { cut: !i, go: [[0, 2.05, 64.62], [T.end, 2.05, 64.62]], ry: -2.1, look: y > 1 ? [1.28, y, 64.18] : [1.77, y, 64.46] }]), [T.walk - 0.25, { go: [[T.walk - 0.25, 4.9, 64.45], [T.walk + 4.42, 11.0, 64.17]], ry: Math.PI / 2, look: [40, 1.6, 64.3] }]],
+         B: (T) => [[0, { x: -2.95, z: 56.45, ry: -Math.PI / 2, at: WHO53('pim') }], [T.phone, null], [T.ly53B1 - 0.09, { x: 3.32, z: -3.2, ry: Math.PI, at: PHONE53 }], [T.vn53B1 - 0.16, null], [T.ly53B2 - 0.29, { go: [[T.ly53B2 - 0.29, 2.95, -4.74], [T.ly53B2 + 0.72, 2.06, -4.74]], look: [1.05, 1.35, -5.6]}], [T.lobby, { x: 3.6, z: 56.0, ry: -Math.PI / 2, sit: 0.47, eye: 1.2, at: WHO53('lily') }], [T.dawn, { x: 2.05, z: 64.75, ry: -2.2, at: WHO53('lily') }], [T.zv53B2 - 0.43, { go: [[T.zv53B2 - 0.43, 2.9, 66.3], [T.dawn + 16.45, -10.0, 68.0]] }]],
+         C: (T) => [[T.door - 2.86, { cut: false, go: [[T.door - 2.86, 0.12, -70.35], [T.door - 2.05, 0.12, -70.35], [T.door - 1.8, 0.13, -70.47], [T.door - 0.7, 0.3, -72.35], [T.door + 0.2, 0.62, -73.20], [T.door + 0.6, 0.76, -73.49]], ry: Math.PI / 2 }], [T.zv53C2 + 3.28, null], [T.hit - 0.05, { x: -0.57, z: -73.5, ry: Math.PI / 2, at: [1, 1.2, -73.6] }], [T.lobby, { x: -2.95, z: 56.45, ry: -Math.PI / 2, at: WHO53('pim') }], [T.after, { go: [[T.after, -1.5, 55.3], [T.after + 1.7, 0, 53.75]] }], [T.after + 2.2, { cut: false, x: 0, z: 53.75, ry: Math.PI, at: [0, 1.5, 51.0] }]],
+@@ -23,15 +23,15 @@
+       /* what he looks at, said outright where the words do not say it */
+       looks: {
+         open: (T) => [[4.4, 6.35, [3.42, 1.55, 63.95]], [6.35, 7.25, [3.40, 1.02, 64.05]], [7.25, 11.35, [3.4, 0.55, 64.35]], [11.6, 14.5, [1.4, 13.7, 62.6]], [15.3, 18.6, 'pim'], [T.room + 0.45, T.room + 1.0, [4.2, 0.9, -6.4]], [T.window - 1.6, T.window + 0.5, [12, 0.2, -6.5]], [T.window + 0.5, T.window + 1.7, [30, 3, -13.5]]],
+-        door: (T) => [[T.hit + 1.18, T.end, [1.0, 1.35, -73.6]]],
+-        lift: (T) => [[0, T.zv53l2 + 0.2, CARNO(FL5)], [T.zv53l2 + 0.2, T.zv53l2 + 1.36, 'desmond'], [T.zv53l2 + 1.46, T.zv53l2 + 2.46, 'down:desmond'], [T.zv53l2 + 2.46, T.down - 0.06, 'desmond'], [T.down - 0.06, T.lobby, CARNO(FL5)]],
++        door: (T) => [[T.open - 0.3, T.open + 1.75, [3.6, 0.8, -73.3]], [T.open + 1.75, T.open + 2.75, [5.2, 1.3, -72.7]], [T.strike, T.hit + 0.1, [5.0, 1.36, -72.8]], [T.hit + 3.0, T.pull + 2.6, [1.0, 1.35, -73.6]], [T.pull + 2.6, T.end, [1.5, 1.62, -73.4]]],
++        lift: (T) => [[0, T.zv53l2 + 0.2, CARNO(FL5)], [T.zv53l2 + 0.2, T.zv53l2 + 1.36, 'desmond'], [T.zv53l2 + 1.46, T.zv53l2 + 2.46, 'down:desmond'], [T.zv53l2 + 2.46, T.ds53l2 + 0.6, 'desmond'], [T.ds53l2 + 0.6, T.ds53l2 + 2.2, CARNO(FL5)], [T.ds53l2 + 2.2, T.zv53l4 + 1.4, 'desmond'], [T.zv53l4 + 1.4, T.opens - 0.1, CARNO(FL3)], [T.opens - 0.1, T.shuts + 1.2, [0.0, 1.45, -12]], [T.shuts + 1.2, T.ds53l4 + 0.9, CARNO(FL3)], [T.ds53l4 + 0.9, T.zv53l5 + 0.3, 'desmond'], [T.zv53l5 + 0.3, T.ds53l5 + 0.4, [-0.3, 2.35, 3.3]], [T.ds53l5 + 0.4, T.zv53l6 + 0.4, 'desmond'], [T.zv53l6 + 0.4, T.lobby, CARNO(FL3)]],
+         A: (T) => [[0, T.ds53A1 + 0.15, 'pim'], [T.ds53A1 + 0.15, T.r214, 'desmond'], [T.r214, T.window, [2.35, 1.5, -4.85]], [T.window, T.dawn, [30, 3, -13.5]], [T.dawn, T.ds53A4 - 0.1, [3.4, 1.4, 64.0]], [T.ds53A4 - 0.1, T.ds53A5 - 0.07, 'desmond'], [T.ds53A5 - 0.07, T.ds53A5 + 1.2, 'down:desmond'], [T.ds53A5 + 1.2, T.walk - 0.25, 'desmond']],
+         B: (T) => [[T.ly53B1 - 0.09, T.vn53B1 - 0.2, PHONE53], [T.lobby, T.whisper - 0.2, 'lily'], [T.whisper - 0.2, T.blow, [2.7, 0.72, 56.0]], [T.blow, T.dawn, 'lily']],
+         C: (T) => [[0, T.up, 'desmond'], [T.near + 0.15, T.near + 1.9, [0.3, 2.45, -71.6]], [T.lobby, T.after, 'pim'], [T.after, T.zv53C4 + 0.97, [0, 1.35, 51.0]], [T.zv53C4 + 0.97, T.end, [0, 2.3, 51.3]]],
+         D: (T) => [[0, T.zv53D1 - 0.25, 'desmond'], [T.zv53D1 - 0.25, T.up, CARNO(FL5)], [T.whisp + 0.15, T.strike - 0.02, [0.6, 1.5, -73.6]], [T.lobby, T.pm53D1 - 0.2, 'desmond'], [T.street + 14.6, T.street + 15.3, [-3, 1.0, 66]], [T.street + 15.3, T.zv53D8 + 1.9, 'lens'], [T.zv53D8 + 1.9, T.zv53D8 + 4.1, [1.4, 13.7, 62.6]], [T.zv53D8 + 4.1, T.end, 'lens']] },
+-      to: { zv53A1: 'pim', zv53A2: 'pim', zv53A3: 'desmond', zv53A5: 'desmond', zv53A6: 'desmond', zv53C1: 'desmond', zv53C3: 'pim', zv53D1: 'desmond', zv53D4: 'desmond', zv53D5: 'desmond', zv53l2: 'desmond' }, thinks: /^zv53(o1|o2|o3|e1|d1|d2|l1|A4|B2|C4|C6|C7|D3|D6|D7|D8)$/,
++      to: { zv53A1: 'pim', zv53A2: 'pim', zv53A3: 'desmond', zv53A5: 'desmond', zv53A6: 'desmond', zv53C1: 'desmond', zv53C3: 'pim', zv53D1: 'desmond', zv53D4: 'desmond', zv53D5: 'desmond', zv53l2: 'desmond', zv53l3: 'desmond', zv53l4: 'desmond', zv53l5: 'desmond', zv53l6: 'desmond', zv53d3: 'desmond', zv53d4: 'desmond' }, thinks: /^zv53(o1|o2|o3|e1|d1|d2|l1|A4|B2|C4|C6|C7|D3|D6|D7|D8)$/,
+       /* what his face does on its own (R291's readers, 28 Dec 2026). THE SPIRIT HOUSE: his eyes go down before his head does, and stay shut while it is down ("he bows staring into the lens, white lamps in his pupils: possessed, not praying") */
+-      deeds: { open: () => [{ t: 6.36, to: 11.15, a: 0.62, b: 0.75, v: { eyeBlinkLeft: 0.95, eyeBlinkRight: 0.95 } }] },
++      deeds: { door: (T, F) => [...F.fear(T.strike + 0.02, T.hit - T.strike + 0.12), ...F.hurt(T.hit + 0.35, T.chant - 0.3), ...F.hurt(T.blow + 1.4, T.gather, 0.6)], lift: (T, F) => [...F.hurt(2.9, T.zv53l5 - 0.2, 0.35), ...F.hurt(T.zv53l5 - 0.2, T.ds53l5 + 1.0, 0.8), ...F.hurt(T.ds53l5 + 1.0, T.end, 0.35)], open: () => [{ t: 6.36, to: 11.15, a: 0.62, b: 0.75, v: { eyeBlinkLeft: 0.95, eyeBlinkRight: 0.95 } }] },
+       faces: ctx.faces && DATA.assets.includes('p53faces') ? { key: 'p53faces', load: () => ctx.faces.load('p53faces'), moods: { door: ['concerned', 0.5], lift: ['pensive', 1], D: ['pensive', 1] },
+         /* THE CHANT THROUGH HIM (wordless, never captioned): its own small quick sounds on his lips, and nothing else of his face knows why (the director: "the mouth is busy and the rest of the face does not know why"). And the breath he blows after it */
+         also: /^u53chant/, says: { door: [[(T) => T.chant, 0, 'u53chant', (T) => T.blow]], B: [[(T) => T.whisper, 0, 'u53chant', (T) => T.blow]] },
+diff --git a/masters/v31.0/parts/c_zzface.js b/masters/v31.0/parts/c_zzface.js
+index 7b61c018..aec6dd51 100644
+--- a/masters/v31.0/parts/c_zzface.js
++++ b/masters/v31.0/parts/c_zzface.js
+@@ -12,13 +12,16 @@
+       films: [FILMSAPI.films, ['open', 'door', 'lift'], FILMSAPI], on: () => !!F1.film, seg: (n) => { F1.seg = n; }, cuts: (n) => { const L = LIFE53[n === 'open' ? 'intro' : /^[A-D]$/.test(n) ? 'end' + n : n]; return L && L.shots ? L.shots.filter(q => !q.only || (q.only === 'phone') === isNarrow()).map(q => q.t) : null; },
+       camera, lookSave: (P) => lookSave(P), levels: () => f1Levels(), wait: (d) => { parsePend += d; }, made: (t) => madeTex.push(t), held: (g) => owned.push(g),
+       /* where he stands: a mark of his where the film's lens is not his eyes (c_zzahim.js), else the lens */
+-      me: (n, T, t) => { const m = typeof HIM53 !== 'undefined' && HIM53 && HIM53.at && !SHOTS53.eyes(/^[A-D]$/.test(n) ? 'end' + n : n, t, camera.aspect < 1) ? HIM53.at(n, T, t) : null; return !m ? null : Array.isArray(m) ? [m[0], 1.62, m[1]] : Number.isFinite(m.x) ? [m.x, (m.y || 0) + 1.62, m.z] : null; },
++      me: (n, T, t) => { const m = typeof HIM53 !== 'undefined' && HIM53 && HIM53.at && !SHOTS53.eyes(/^[A-D]$/.test(n) ? 'end' + n : n, t, camera.aspect < 1) ? HIM53.at(n, T, t) : null;      /* (a picture that is his own eyes, and a film not shot again, has him at the lens; every other where the shots' list stands him) */ return !m ? null : Array.isArray(m) ? [m[0], 1.62, m[1]] : Number.isFinite(m.x) ? [m.x, (m.y || 0) + 1.62, m.z] : null; },
+       land: (P, n) => { if (n === 'desmond' && P.lv[0]) for (const q of P.lv[0]) if (([].concat(q.material)[0] || {}).name === 'face') noseDark(q, [-0.000244, 0.796625, 0.143437]);      /* (the hollow of his nostrils, dark as it is on the body he had: c_cast.js) */
+         const F = PITS53[n]; if (F) for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.name !== 'lid' && m.name !== 'mouth') foldLit(m, F[0], F[1]); },
+       self: { desmond: { seed: 27, lead: 'left', frown: 0.25, knit: 0.3, blink: 4.8, low: 0.28, side: 0.78, rest: { eyeWideLeft: 0.28, eyeWideRight: 0.28 }, made: { browInnerUpLeft: 1.4, browInnerUpRight: 1.4, browOuterUpLeft: -0.9, browOuterUpRight: -0.9 }, leaves: { frightened: 1.6, uneasy: 1.2, concerned: 1.1, ashamed: 0.8, puzzled: 0.4 } },      /* (he was modelled with his brows drawn up in the middle, "one frozen face from midnight to dawn", ten silent readers said of him: the worry is his while the night frightens him, and gone when it is over) */
+         lily: { seed: 22, lead: 'right', frown: 0.45, blink: 5.2, low: 0.45, side: 0.7 }, pim: { seed: 33, lead: 'right', shows: 0.35, smile: 0.1, frown: 0.1, knit: 0, bed: 0.1, hold: 0.3, blink: 5.6, apart: 2.4, side: 1, low: 0.6, voice: 0.62, rest: { browInnerUpLeft: 0.08, browInnerUpRight: 0.08 }, made: { mouthSmile: [0.85, 0.79], browDown: [0.75, 0.75] } } },      /* (`made`: she was modelled with a small smile, its corners 5.7 and 5.2 mm up, and her brows a little drawn: at rest both are taken back, so that nothing on her face says anything; three fifths of the smile taken back still read as "a small knowing smile throughout; I suspected her": nearly all of it is, but for where she is glad: `moods`; `voice`: she speaks low, as one does at a desk at one in the morning) */
+       hair: { ball: { lily: 0.20 }, asis: ['pim'] }, glint: () => 0.45, glintWide: true,      /* (a point of light in every eye, small and soft: an eye with none is a hole in a night's face) */
+       awake: { A: { pim: [['zv53A1', 1.6, 4.2]] }, B: { pim: [['zv53A1', 1.6, 4.2]] }, C: { pim: [['lobby', 0, 1.4]] } },
++      /* WHAT A FACE IS HELD AT OVER SECONDS OF A FILM, whatever it says or feels meanwhile: [{ t, to, a, b, v, h }], from `t` coming on over `a` seconds, from `to` going again over `b`; `v` the movements, 0 to 1; `h` the head's own [nod, turn, tilt], degrees (as `deeds` is Master Zavier's: c_zzahim.js). "I'm not looking. I'm not looking!": his eyes are pressed shut from a quarter of a
++         second before the first word until half a second after the last */
++      keeps: (film, who, T) => who === 'desmond' && film === 'door' && Number.isFinite(T.ds53d3) ? [{ t: T.ds53d3 - 0.45, to: T.ds53d3 + (SECS.ds53d3 || 2.62) + 0.5, a: 0.2, b: 0.5, v: { eyeBlinkLeft: 1, eyeBlinkRight: 1, eyeSquintLeft: 1, eyeSquintRight: 1, cheekSquintLeft: 0.85, cheekSquintRight: 0.85, browDownLeft: 1, browDownRight: 1, browInnerUpLeft: 0.1, browInnerUpRight: 0.1, browOuterUpLeft: 0, browOuterUpRight: 0, noseSneerLeft: 0.5, noseSneerRight: 0.5 }, h: [6, 0, 0] }] : [],
+       /* WHERE THE WORDS DO NOT SAY IT. Hers, above; "Five oh eight I close tonight": down to her ledger, and up for the bag. He whom the room has frightened looks back at what is behind him before he can say it */
+       looks: {
+         /* (her book; he pushes the door and her eyes go up to him, a breath before her head does (c_yfilm.js); she knows him, she nods; and her eyes leave him first, for the board of keys) */
+diff --git a/masters/v31.0/parts/z_shots.js b/masters/v31.0/parts/z_shots.js
+index 4a2e8bab..5bc5036c 100644
+--- a/masters/v31.0/parts/z_shots.js
++++ b/masters/v31.0/parts/z_shots.js
+@@ -3,11 +3,13 @@
+      THE CHAPTER'S WORD IS HIS OWN, "welcome": a house lets one in or it does not. ONE PICTURE COMES BACK ALL THROUGH IT, the same to the centimetre (DOORIN): from inside a room, square to its door, dead still, the door opens and somebody stands in it. And she at the desk has one picture, the same in all four answers (HER).
+      Two kinds of lens: with people it breathes as they do; the house's own does not (`hand: 0`). Beside the language's words a shot may say `light` (LIGHT53, below: this chapter carries no lamp to stand as a key, so a near picture turns the place's own three lights). */
+   /* (28 Dec 2026: THE OPENING GOES LIVE FIRST, by itself: a film whose name is not in here is as it was, out of his own eyes; the others are switched on as each of them beats what is live) */
+-  const ON53 = ['open'];
++  const ON53 = ['open', 'door', 'lift'];
+   const SHOTS53 = (() => {
+     const X = 0, LZ = 60, Z5 = -60, H0 = { hand: 0, float: 0 };
+     /* THE PICTURE OF A WELCOME: room 304's corner (z0 0), 508's the same 68 metres on; `at` its door */
+     const DOORIN = (z0) => Object.assign({ wide: [5.2, 1.3, -4.7 + z0], at: [1.0, 1.15, -5.5 + z0], fov: [62, 46], focus: null }, H0);
++    /* the same as the opening left it: whoever stands in the door from his belt up, the door the frame round him */
++    const WELCOME = (z0) => Object.assign(DOORIN(z0), { at: [1.0, 1.565, -5.5 + z0], fov: 23 });
+     /* and the house's own door, the hall's, seen the same way from where its lift is: square to it, dead still, so far off that the little house outside stands in the picture beside him (a phone's too); on a wide page along her counter, she at its end */
+     const HALLIN = Object.assign({ wide: [[X - 0.6, 1.3, 51.6], [X - 2.0, 1.74, 51.6]], at: [[X + 1.42, 1.24, LZ + 2.5], [X - 1.72, 1.42, LZ + 2.5]], fov: [40, 32], focus: null }, H0);
+     /* HER PICTURE, taken anew (a reader: "a head on a shelf"): from the end of her counter toward the door, along it, over its ledge: she from the hip up, and right by her head the end of the board where 508's hook is empty, its number over it. The same in the opening and in all four answers. (She stands a step nearer the board for it) */
+@@ -55,25 +57,43 @@
+       /* ---------------------------------------------------------------- "IT DID NOT WELCOME ME." He opens a door as he has opened doors all night; it does not let him in; and what answers it is not he either */
+       door: (T) => [
+         { t: 0, eyes: true, why: '508. The card, the beep, the green lamp: the player has pressed it (R20). The door says yes' },
+-        Object.assign({ t: T.open - 0.24, light: 'DARK508', stand: { desmond: [-0.12, -3.22, -79] }, why: 'THE PICTURE OF A WELCOME, 304\'s to the centimetre, and no lamp in it: black; a line of light; it widens over the tiles to a bed. He stands in the door; a good step behind him his friend, who will come no nearer. We know what comes next in this picture. It does not come' }, DOORIN(-68)),
+-        { t: T.force - 0.24, eyes: true, why: 'it comes out at him: his own sight, forced open (R18, R24)' },
+-        { t: T.hit + 0.07, wide: [[X - 0.02, 0.34, Z5 - 16.5], [X - 0.22, 0.42, Z5 - 15.75]], at: [[X - 0.02, 1.24, Z5 - 13.4], [X + 0.02, 1.16, Z5 - 12.6]], fov: [72, 54], to: { eye: [[X - 0.04, 0.38, Z5 - 16.72], [X - 0.26, 0.46, Z5 - 15.98]] }, starts: 0.2, ends: 0.55, hand: 1.5, focus: null, why: 'THE BLOW, seen: from the corridor\'s floor, low and near: a man is thrown across it, his back meets the far wall and the breath goes out of him; his friend\'s arms are before his face; and over them the tubes die one after the other toward the lift: something has gone by. It has sent him back' },
+-        DEAD(T.hit + 1.35, { at: [[X + 0.30, 1.32, Z5 - 11.0], [X + 0.1, 0.92, Z5 - 9.0]], push: 1.08, light: 'DEEP5', why: 'from the dead end, dead still, slowly nearer: a door open on nothing; he bent against the far wall getting his breath; his friend comes back to him and stops short, and looks from him to the door; and behind them, how far it is to the one light left' }),
+-        Object.assign({ t: T.zv53d1 - 0.18, why: '"It did not welcome me": THE PICTURE OF A WELCOME a third time in the same night, and he is outside it: as far from the sill as a corridor lets him, under a tube that will not quite die, his friend at the picture\'s edge. He looks in. He is afraid, and ashamed to be' }, DOORIN(-68)),
+-        TWO(T.chant - 0.17, { push: 1.05, light: 'LIPS', why: 'the nearest face of the chapter: his lips begin without him, and he hears them. A step behind him, soft, his friend' }),
+-        { t: T.blow - 0.15, wide: [[X - 0.30, 1.54, Z5 - 14.95], [X - 0.15, 1.52, Z5 - 15.2]], at: [[X - 0.225, 1.50, Z5 - 13.6], [X + 0.16, 1.42, Z5 - 13.6]], fov: [48, 46], focus: 'zavier', light: 'GOLD0', why: 'from the side: his profile, and the breath that leaves it, gold, over to the black door; by its light one sees his face, and how black that is. The room swallows it' },
+-        DEAD(T.blow + 0.97, { push: 1.04, why: 'the dead end again: and tube after tube comes back, all the long way to the lift. Nobody has moved' }),
+-        TWO(T.zv53d2 + 2.2, { rack: [[1.15, 'desmond']], why: 'the two again, not cut: he has heard his own mouth ("they simply came out"); then what is sharp is the one behind him: "Brother...!" His friend is afraid of him too' }),
++        Object.assign({ t: T.open - 0.24, light: 'LOOKIN', stand: { desmond: [0.05, -3.16, -79] }, why: 'THE PICTURE OF A WELCOME, 304\'s to the centimetre, and no lamp in it: black; a line of light; it widens; he stands in it, his friend\'s face behind his shoulder. At 304 he came straight in. Here he stops. He looks the room over; his eyes pass across us, and come back' }, WELCOME(-68)),
++        { t: T.open + 2.75, his: true, wide: [X + 0.70, 1.62, Z5 - 13.6], at: [[X + 4.3, 0.70, Z5 - 13.2], [X + 4.3, 0.85, Z5 - 13.2]], fov: [60, 46], out: ['zavier'], focus: null, hand: 0.8, light: 'DARK508', to: { at: [[X + 4.8, 1.18, Z5 - 13.05], [X + 4.8, 1.12, Z5 - 13.05]] }, starts: 0.55, ends: 1.45, why: 'what he sees: nothing. A room like his own: two beds, towels folded on them, a curtain that lifts though the window is shut. Then his sight is forced open, and somebody has been standing there all the time; and it comes (R18, R24)' },
++        /* IT, SEEN FROM WHERE IT CAME: the house's own picture has stood still all night; now it moves. One take in two: the lens goes at him, and stops dead on the sill as he is torn away from it */
++        Object.assign({ t: T.strike, light: 'SILL', why: 'the picture that never moves goes at him. The nearest his fear is ever seen: he has understood that he is being looked at' }, DOORIN(-68), { at: [X + 1.0, 1.565, Z5 - 13.5], fov: 23, to: { eye: [X + 1.2, 1.45, Z5 - 13.575], at: [X + 0.525, 1.509, Z5 - 13.625], fov: [44.25, 36.75] }, starts: 0, ends: 0.77 }),
++        Object.assign({ t: T.hit, wide: [X + 2.0, 1.42, Z5 - 13.4], at: [X + 0.62, 1.52, Z5 - 13.6], fov: [40, 34], to: { at: [X - 0.62, 0.86, Z5 - 13.68], fov: [58, 46] }, starts: 0, ends: 0.62, focus: null, light: 'SILL', why: 'THE BLOW, cause and body in one picture: he is torn away from us, out of the door, across the corridor; a shut door stops him; he goes down it. It does not follow: it stands on its sill. He has been put out' }, H0),
++        DEAD(T.hit + 1.75, { at: [[X - 0.05, 1.12, Z5 - 11.0], [X + 0.0, 1.10, Z5 - 9.0]], push: 1.06, light: 'DEEP5', why: 'from the dead end, dead still: a man on the floor; a door open on nothing; his friend, an arm before his face, going backwards from it; and how far it is to the one light left' }),
++        { t: T.zv53e1 + 2.15, wide: [X + 0.38, 0.60, Z5 - 13.02], at: [X - 0.60, 0.90, Z5 - 13.68], fov: [34, 26], push: 1.05, focus: 'zavier', light: 'LIPS', why: '"I\'m not able to make out fully what it is": his face, from the floor: hurt; he gets his breath; he lifts his eyes to the door, and does not look away again' },
++        Object.assign({ t: T.zv53d1 - 0.2, light: 'SILL', why: '"It did not welcome me. It was chasing me away": THE PICTURE OF A WELCOME a third time in the same night, and he is a small man on a floor outside it. And it is not still: it is coming nearer again, slowly' }, DOORIN(-68), { at: [X + 0.4, 0.92, Z5 - 13.6], fov: [30, 26], to: { eye: [X + 3.7, 1.22, Z5 - 13.02] }, starts: 0.6, ends: 5.2 }),
++        { t: T.chant - 0.17, wide: [X - 0.02, 0.86, Z5 - 14.80], at: [[X - 0.48, 0.95, Z5 - 13.1], [X - 0.40, 0.95, Z5 - 13.1]], fov: [40, 30], push: 1.04, focus: 'zavier', stand: { desmond: [0.75, 0, 0] }, light: 'LIPS', why: 'the nearest face of the chapter: his lips begin without him, and he hears them. Down the corridor, soft, his friend hears them too' },
++        { t: T.blow - 0.12, wide: [[X + 0.08, 0.92, Z5 - 16.5], [X + 0.10, 0.92, Z5 - 16.0]], at: [[X + 0.06, 1.02, Z5 - 13.6], [X + 0.12, 1.0, Z5 - 13.6]], fov: [62, 42], focus: 'zavier', light: 'GOLD0', why: 'from the side: the breath leaves him, gold, up from the floor and over to the black door; by its light one sees his face, and how black that is' },
++        Object.assign({ t: T.blow + 0.62, light: 'DARK508', why: 'and from inside, what it does: it is the picture that is thrown back, through the room to where it always stood; the beds gold for a breath, and nobody by them; and he behind his light, small, on the floor. It is still again' }, DOORIN(-68), { wide: [X + 3.7, 1.22, Z5 - 13.02], at: [X + 0.4, 0.92, Z5 - 13.6], fov: [30, 26], to: { eye: [X + 5.2, 1.3, Z5 - 12.7] }, starts: 0, ends: 0.6 }),
++        { t: T.blow + 1.75, wide: [X - 0.02, 0.86, Z5 - 14.80], at: [[X - 0.48, 0.95, Z5 - 13.1], [X - 0.40, 0.95, Z5 - 13.1]], fov: [40, 30], focus: 'zavier', stand: { desmond: [0.75, 0, 0] }, rack: [[T.ds53d1 - T.blow - 1.85, 'desmond']], light: 'DIM5', why: 'the two again: the tubes come back, one after the other, down the corridor to him. His lips are his own; he has heard what they said ("they simply came out"). Then what is sharp is his friend: "Brother...!" And he comes' },
++        { t: T.ds53d2 - 0.1, wide: [X - 0.52, 0.94, Z5 - 13.66], at: [[X + 0.50, 1.36, Z5 - 13.92], [X + 0.50, 1.34, Z5 - 13.86]], fov: [46, 34], out: ['zavier'], focus: 'desmond', hand: 0.9, light: 'DIM5D', why: '"You okay? Can you stand?": what he sees from the floor: his friend\'s face, come back for him; and right behind it, open, black, the door. His friend has turned his back on it' },
++        { t: T.pull + 0.75, wide: [[X + 0.12, 1.02, Z5 - 11.1], [X + 0.05, 1.05, Z5 - 11.3]], at: [[X + 0.16, 0.95, Z5 - 13.8], [X + 0.18, 0.95, Z5 - 13.8]], fov: [60, 42], focus: 'zavier', light: 'DIM5', why: '"Come, hold my arm": he is pulled up. The only hand anybody gives him in this corridor (in C he will sit in this same place, and nobody comes)' },
++        { t: T.zv53d3 - 0.12, wide: [X + 1.62, 1.64, Z5 - 13.22], at: [[X + 0.02, 1.56, Z5 - 13.70], [X + 0.05, 1.56, Z5 - 13.72]], fov: [36, 27], focus: 'zavier', light: 'LOOKIN2', why: '"Don\'t look inside": from inside, past his friend\'s shoulder: he is looking at us' },
++        { t: T.ds53d3 - 0.15, wide: [X - 0.42, 1.60, Z5 - 13.36], at: [[X + 0.60, 1.57, Z5 - 13.93], [X + 0.56, 1.57, Z5 - 13.86]], fov: [36, 27], push: 1.05, focus: 'desmond', out: ['zavier'], light: 'DIM5D', why: '"I\'m not looking. I\'m not looking!": his friend\'s face, his eyes shut tight, and behind his shoulder what he is not looking at' },
++        DEAD(T.zv53d4 - 0.15, { at: [[X + 0.15, 1.22, Z5 - 11.0], [X + 0.05, 1.22, Z5 - 9.0]], light: 'DIM5', why: '"The lift. Go": the dead end again: his friend runs for the light. He does not: he stays between him and the door' }),
+         { t: T.gather - 0.1, eyes: true, why: 'it gathers in the doorway again: the player\'s own eyes, and into play' }
+       ],
+ 
+       /* ---------------------------------------------------------------- THE SMALLEST ROOM IN THE HOUSE. The only one nobody can be chased out of; and one of the two has to say that he does not know */
+       lift: (T) => [
+         Object.assign({ t: 0, wide: [[X - 0.35, 1.1, Z5 - 15.6], [X - 0.30, 1.15, Z5 - 8.6]], at: [X, 1.35, Z5 + 3.2], fov: [34, 22], focus: null, light: 'OUT', why: 'from beside 508\'s door, dead still: the whole dark corridor, and at its far end a small bright box with two men in it. It closes to a line; the line goes. Then the tubes come on again, one by one, quietly. It does not come after them: it has what it wanted' }, H0),
+-        { t: 2.91, only: 'desktop', wide: [X + 0.02, 1.55, Z5 + 3.38], at: [X + 0.01, 1.48, Z5 + 4.6], fov: 58, push: 1.05, focus: null, light: 'CAR', why: 'two men side by side, a foot apart, their eyes on the doors, as people stand in any lift; and then one of them turns to the other. Only now does the fear come. He does not turn' },
+-        { t: 2.91, only: 'phone', wide: [X - 0.10, 1.52, Z5 + 2.42], at: [X + 0.005, 1.46, Z5 + 4.15], fov: 68, push: 1.0, focus: null, light: 'CAR', why: 'two men side by side, a foot apart, their eyes on the doors (the lens stands outside, where the doors are: nobody could stand so far off within), as people stand in any lift; and then one of them turns to the other. Only now does the fear come. He does not turn' },
++        { t: 2.91, only: 'desktop', wide: [X + 0.02, 1.55, Z5 + 3.38], at: [X + 0.01, 1.48, Z5 + 4.6], fov: 58, push: 1.05, focus: null, light: 'CAR', why: 'two men side by side, a foot apart, their eyes on the doors, as people stand in any lift; and then one of them turns to the other: "Brother... what was that?" He does not turn' },
++        { t: 2.91, only: 'phone', wide: [X - 0.10, 1.52, Z5 + 2.42], at: [X + 0.005, 1.46, Z5 + 4.15], fov: 68, push: 1.0, focus: null, light: 'CAR', why: 'two men side by side, a foot apart, their eyes on the doors (the lens stands outside, where the doors are: nobody could stand so far off within), as people stand in any lift; and then one of them turns to the other: "Brother... what was that?" He does not turn' },
+         { t: T.zv53l2 - 0.2, wide: [[X + 0.74, 1.64, Z5 + 4.46], [X + 0.72, 1.62, Z5 + 3.50]], at: [[X - 0.308, 1.56, Z5 + 4.112], [X - 0.143, 1.555, Z5 + 4.334]], fov: [60, 34], push: 1.02, focus: 'zavier', light: 'CAR', why: 'past his friend\'s shoulder and ear: he is asked, and does not know, and says so; and at "it doesn\'t want us there" his eyes shut for a breath, and open' },
+-        { t: T.down, wide: [X + 0.0, 1.70, Z5 + 4.84], at: [X + 0.0, 1.86, Z5 + 3.2], fov: [72, 50], focus: [X, 2.2, Z5 + 3.36], light: 'CAR', why: 'from behind them: two heads, their two shapes in the steel, and over them the number coming down: with each one farther from it one may breathe' },
++        { t: T.ds53l2 - 0.15, wide: [[X - 0.36, 1.58, Z5 + 3.52], [X - 0.42, 1.58, Z5 + 3.48]], at: [[X + 0.30, 1.50, Z5 + 4.17], [X + 0.22, 1.50, Z5 + 4.17]], fov: [40, 28], push: 1.05, focus: 'desmond', light: 'CAR', why: '"I was sitting on that bed. I even took my shoes off": he says it to the doors, not to him: he is only now sitting there again' },
++        { t: T.zv53l3 - 0.12, wide: [[X + 0.40, 1.60, Z5 + 3.50], [X + 0.46, 1.60, Z5 + 3.48]], at: [[X - 0.28, 1.56, Z5 + 4.18], [X - 0.20, 1.56, Z5 + 4.18]], fov: [40, 28], push: 1.04, focus: 'zavier', light: 'CAR', why: '"Did you say anything in there? Touch anything?": the one who has done this before asks what matters' },
++        { t: T.ds53l3 - 0.12, wide: [[X - 0.36, 1.58, Z5 + 3.52], [X - 0.42, 1.58, Z5 + 3.48]], at: [[X + 0.30, 1.50, Z5 + 4.17], [X + 0.22, 1.50, Z5 + 4.17]], fov: [36, 26], push: 1.04, focus: 'desmond', light: 'CAR', why: '"No! I only said, wah, so cold. That\'s all.": like a boy who is asked who broke it' },
++        { t: T.ds53l3 + 3.72, wide: [[X + 0.40, 1.60, Z5 + 3.50], [X + 0.46, 1.60, Z5 + 3.48]], at: [[X - 0.28, 1.56, Z5 + 4.18], [X - 0.20, 1.56, Z5 + 4.18]], fov: [35, 25], focus: 'zavier', light: 'CAR', why: '"Is that bad?": on the one who has to answer. He takes a moment too long. "No, no. That\'s fine"' },
++        Object.assign({ t: T.three - 0.9, wide: [X + 0.0, 1.66, 4.86], at: [[X + 0.0, 1.72, 3.2], [X + 0.0, 1.78, 3.2]], fov: [74, 52], focus: null, light: 'CAR', why: 'from behind them: the number, 4, 3; and there it stops, by itself. Nobody has pressed it. The doors open: a long lit corridor, the third floor\'s, and nobody in it' }, H0),
++        Object.assign({ t: T.opens + 1.75, wide: [[X - 0.2, 1.38, -5.2], [X - 0.3, 1.38, -9.5]], at: [X, 1.40, 4.0], fov: [30, 17], focus: null, light: 'DIM5', why: 'and from the corridor, as this house looks at everybody: two men in a small bright box, looking at us. Nobody gets in. The doors shut on them' }, H0),
++        { t: T.ds53l4 - 0.2, wide: [[X - 0.36, 1.58, 3.52], [X - 0.42, 1.58, 3.48]], at: [[X + 0.30, 1.48, 4.17], [X + 0.22, 1.48, 4.17]], fov: [36, 26], focus: 'desmond', light: 'CAR', why: '"Then why is your hand shaking?": he has been looking at the floor; and there he has seen it' },
++        { t: T.ds53l4 + 1.15, wide: [X + 0.12, 0.90, 3.46], at: [X - 0.06, 0.78, 4.14], fov: [26, 20], focus: [X - 0.06, 0.78, 4.14], hand: 0.3, light: 'CAR', why: 'his hand. That is all of it: the only thing on him that has not lied' },
++        { t: T.zv53l5 - 0.15, wide: [[X + 0.20, 1.36, 3.46], [X + 0.24, 1.36, 3.46]], at: [[X - 0.26, 1.60, 4.18], [X - 0.20, 1.58, 4.18]], fov: [46, 34], push: 1.05, focus: 'zavier', light: 'CARD', why: '"It hit me quite hard. Give me a minute": the opening\'s picture of a tired man in this same steel box, his head back against its wall; and what the night has made of him. For the first time tonight he says how it is' },
++        { t: T.ds53l5 - 0.15, only: 'desktop', wide: [X + 0.02, 1.55, 3.38], at: [X + 0.01, 1.48, 4.6], fov: 58, push: 1.05, focus: null, light: 'CAR', why: 'the two again, side by side, a little nearer to one another than before: "Take your time." Then he remembers his bag. They both look at the doors' },
++        { t: T.ds53l5 - 0.15, only: 'phone', wide: [X - 0.10, 1.52, 2.42], at: [X + 0.005, 1.46, 4.15], fov: 68, focus: null, light: 'CAR', why: 'the two again, side by side, a little nearer to one another than before: "Take your time." Then he remembers his bag. They both look at the doors' },
+         { t: T.lobby, only: 'phone', wide: [X - 4.93, 1.62, LZ - 1.7], at: [X - 1.57, 1.25, LZ - 8.96], fov: 58, focus: null, hand: 0.4, light: 'LOBBY', stand: { pim: [0.2, -0.35, 0], desmond: [0.16, 0.15, 0] }, why: 'the first picture\'s other end: past her at her desk: the same bright box opens on an empty hall; she looks up from her book; and they come out of it' },
+         { t: T.lobby, only: 'desktop', wide: [X - 4.95, 1.62, LZ - 2.0], at: [X - 0.9, 1.30, LZ - 9.0], fov: 36, focus: null, hand: 0.4, light: 'LOBBY', stand: { pim: [0, -0.35, 0], desmond: [0.16, 0.15, 0] }, why: 'the first picture\'s other end: past her at her desk: the same bright box opens on an empty hall; she looks up from her book; and they come out of it' }
+       ],
+@@ -166,7 +186,7 @@
+     const CLOCK = () => ({ open: OP53, door: DR53, lift: LF53, endA: END53.A, endB: END53.B, endC: END53.C, endD: END53.D }), kept = {};
+     const listOf = (name) => { const T = CLOCK()[name]; return ON53.includes(name) && SHOTS[name] && T ? SHOTS[name](T) : null; };
+     function at(name, t, narrow) { const k = name + (narrow ? ':p' : ':d'); let L = kept[k]; if (L === undefined) { L = listOf(name); L = kept[k] = L ? L.filter(q => !q.only || (q.only === 'phone') === !!narrow).sort((a, b) => a.t - b.t) : null; } if (!L) return null; let c = null; for (const q of L) { if (q.t > t + 1e-6) break; c = q; } return c; }
+-    return { of: listOf, at, eyes: (name, t, narrow) => { const q = at(name, t, narrow); return !q || !!q.eyes; } };
++    return { of: listOf, at, eyes: (name, t, narrow) => { const q = at(name, t, narrow); return !q || !!q.eyes || !!q.his; } };
+   })();
+ 
+   /* THE LIGHT OF A NEAR PICTURE: the place's own preset with its three lights turned (nothing added: v15.1), so a face is lit by where it is going. Its background's colour stays the place's own, by which the world knows where the lens is (b_world.js worldTick) */
+@@ -220,6 +240,10 @@
+     };
+     /* the tube over 508's door that will not quite die, on whoever stands outside looking in: from over his brow, on the lift's side */
+     for (const [n, k] of [['SILL', 1], ['SILLLOW', 0.34]]) L[n] = of('DARK508', { hemi: [0xa8b4d0, 0x181820, 0.10 + 0.08 * k], key: [0xdfe8ff, 0.95 * k, 0.75, 0.85, 0.9], fill: [0x4a5468, 0.04] });
++    /* the town's light through 508's curtains, faint, on whoever looks in out of the corridor: his face darker than the wall behind him, a light in his eyes (LOOKIN); and when he knows what he is looking at (LOOKIN2) */
++    for (const [n, k] of [['LOOKIN', 1], ['LOOKIN2', 1.7]]) L[n] = of('DARK508', { hemi: [0xa4b0cc, 0x181820, 0.15 + 0.03 * k], key: [0xc4d2f0, 0.42 * k, 1.5, 0.55, 0.85], fill: [0x4a5468, 0.05] });
++    /* the corridor's tubes, come back, on his friend's face as he bends to him with his back to the door */
++    L.DIM5D = Object.assign({}, mix(OUT, PRESETS.HALL, 0.42), { key: [0xe8f0ff, 0.86, -0.95, 1.25, 0.95] });
+     /* his own breath's light on his face, as it leaves it */
+     for (let i = 0; i <= 4; i++) L['GOLD' + i] = of('HALLOUT', { hemi: [0xc8d4e8, 0x202022, 0.13 + 0.015 * i], key: [i ? 0xffbe5a : 0xe4ecfa, i ? 0.35 + 0.28 * i : 0.45, 1.5, -0.12, -0.35], fill: [0x6a7884, 0.05] });
+     /* the hall by night on one who stands before its lift: the counter's lamp far to his side; and the red number over the doors, a little more of it with every floor */
+diff --git a/masters/v31.0/parts/z_tail.js b/masters/v31.0/parts/z_tail.js
+index d4823c94..1e6d225a 100644
+--- a/masters/v31.0/parts/z_tail.js
++++ b/masters/v31.0/parts/z_tail.js
+@@ -60,10 +60,13 @@
+     /* (R24: his sight forced open for a moment as it comes out at him, T.visOn to T.visOff; it hits him at T.hit; his first
+        line on seeing it, "For the first time, I'm not able to make out fully what it is.", once the shove has settled) */
+     /* (R41: his grunt as it hits him, T.hit, before his line: the line 0.25 s later than it was, clear of the grunt) */
+-    const T = tl(2.55, [['@open'], [1.8], ['@force'], [1.95], ['zv53e1', 0.5], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [0.6], ['zv53d2', 0.4], ['ds53d1', 0.4],
++    /* (28 Dec 2026, Chad's R300 and R301, "fuller dialogue to feel more like a movie": the film told again round every word of it. WHAT IS NEW: the door stands open on nothing for five seconds before it comes (his R301's "fear held back": he looks in, and there is a bed with his friend's bag on it, and a curtain that lifts behind a shut window);
++       it is seen standing (T.visOn) before it comes (T.force); it reaches his eyes (T.strike), and the same half second is seen once more from where it came, his face in it (to T.hit): the blow; he goes down; his chant and his breath go out from the floor; and his friend comes back for him, "Can you stand? Come, hold my arm.", with his own back to the open door.
++       T.pull his friend's hands on his arm, T.go his friend sent to the lift) */
++    const T = tl(2.55, [['@open'], [5.2], ['@force'], [0.42], ['@strike'], [0.55], ['@hit'], [2.2], ['zv53e1', 0.4], ['zv53d1', 0.6], ['@chant'], [2.6], ['@blow'], [1.9], ['zv53d2', 0.5], ['ds53d1', 0.45], ['ds53d2', 0.75], ['zv53d3', 0.4], ['ds53d3', 0.5], ['zv53d4', 0.6],
+                        ['@gather'], [1.8], ['@stop']]);
+     T.end = T.stop + 0.2;
+-    T.visOn = T.force - 0.18; T.hit = T.force + 0.42; T.visOff = T.force + 0.95;
++    T.visOn = T.force - 0.75; T.visOff = T.strike + 0.12; T.pull = T.ds53d2 + 0.9; T.go = T.zv53d4 + 0.75;
+     return T;
+   })();
+   function filmDoor(c, s, api) {
+@@ -78,7 +81,7 @@
+     sfx(T.open - 0.2, 'u53latch', 0.55);                                     // the lever, the door swinging in
+     sfx(T.visOn, 'u53vison', 0.75);                                         // (R24) his sight forced open as it comes
+     sfx(T.force - 0.15, 'u53rush', 0.85);                                    // THE FORCE: it comes out of the room at him
+-    sfx(T.visOn + 0.05, 'u53wail', 0.9);                                    // (R24) its own voice: a woman's wail, rushing at him
++    sfx(T.force - 0.13, 'u53wail', 0.9);                                    // (R24) its own voice: a woman's wail, rushing at him
+     sfx(T.force, 'u53roar', 0.7);
+     sfx(T.hit, 'u53hit', 0.95);                                              // (R24) it hits him: the shove
+     sfx(T.hit + 0.02, 'zv53g3', 1);                                          // (R41) "Agh!": his grunt as it lands
+@@ -88,7 +91,12 @@
+       const san = K.stat ? K.stat('sanity') : NaN;
+       if (K.award && Number.isFinite(san) && san > 25) K.award('sanity', -Math.min(6, san - 25));
+       if (K.buzz) K.buzz([90, 40, 140]); });
+-    sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds to the end)
++    sfx(T.force + 11.4, 'u53roar', 0.7);                                     // (a second pass: the roar holds until his breath has thrown it back)
++    sfxFade(T.blow + 0.35, T.blow + 1.7, 'u53roar');                         // (and then it is quiet: two men, their breath and the tubes; until it gathers again)
++    sfx(T.gather - 0.15, 'u53roar', 0.7);
++    sfx(T.hit + 0.40, 'u53thud', 0.95);                                      // the shut door across the corridor stops him
++    sfx(T.hit - 0.26, 'u53slide', 0.6);                                      // and down it
++    for (const q of [2.9, 3.95, 5.0, 6.05]) sfx(T.hit + q, 'u53heart', 0.45);      // (his heart, where he sits)
+     sfx(T.force + 0.4, 'u53heart', 0.6);
+     /* (R26: a sting as he first sees it, under his line) */
+     sfx(T.zv53e1 - 0.35, 'u53ssee', 0.7);
+@@ -99,16 +107,22 @@
+     sfx(T.blow + 0.2, 'u53push', 0.75);                                      // and it is pushed back
+     sfx(T.blow + 0.15, 'u53shriek', 0.8);                                    // (R24) its cry as it is thrown back
+     sfxFade(T.gather, T.end, 'u53roar');                                     // (play's own beds take over: c_play.js bedsTick)
+-    sfxFade(T.gather, T.end, 'u53chant');
++    sfxFade(T.blow - 0.12, T.blow + 0.1, 'u53chant');                        // (it stops as he blows: it is over)
+     sfx(T.zv53d2, 'zv53d2', 1);                                              // "I was not choosing the words; they simply came out."
+     sfx(T.ds53d1, 'ds53d1', 1);                                              // "Brother...!"
++    sfx(T.ds53d2, 'ds53d2', 1);                                              // "You okay? Can you stand? Come, hold my arm."
++    sfx(T.zv53d3, 'zv53d3', 1);                                              // "Don't look inside."
++    sfx(T.ds53d3, 'ds53d3', 1);                                              // "I'm not looking. I'm not looking!"
++    sfx(T.zv53d4, 'zv53d4', 1);                                              // "The lift. Go."
+     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+   }
+ 
+   /* THE LIFT (the plan's 5, beat 7): the doors close, the roar cut dead; his line; Desmond's question, his answer; the numbers
+      down; the lobby; the decision opens from the lift (c_play.js liftBegin) */
+   const LF53 = (() => {
+-    const T = tl(0.8, [['zv53l1', 0.8], ['ds53l1', 0.5], ['zv53l2', 0.6], ['@down'], [3.2], ['@lobby'], [2.2], ['@stop']]);
++    /* (28 Dec 2026, R300, R301: told again whole. TWO MEN IN A LIT BOX, NOBODY ELSE: what was that; what did you do in there; is that bad. On its way down the lift stops by itself at the third floor (T.three): its doors open on a long lit corridor and nobody; the two of them look at it; the doors close. And only then does his friend see his hand) */
++    const T = tl(0.8, [['zv53l1', 0.9], ['ds53l1', 0.6], ['zv53l2', 0.9], ['ds53l2', 0.5], ['zv53l3', 0.35], ['ds53l3', 0.5], ['zv53l4', 0.7], ['@three'], [5.6], ['ds53l4', 0.7], ['zv53l5', 0.6], ['ds53l5', 0.9], ['zv53l6', 0.5], ['@lobby'], [2.4], ['@stop']]);
++    T.opens = T.three + 0.9; T.shuts = T.three + 4.0; T.down = T.zv53l5;      // (T.down: the ride goes on; the number falls from here)
+     T.end = T.stop + 0.2;
+     return T;
+   })();
+@@ -122,16 +136,28 @@
+     sfx(T.zv53l1, 'zv53l1', 1);                                              // "The moment the doors closed, the pressure was gone."
+     sfx(T.ds53l1, 'ds53l1', 1);                                              // "Brother... what was that?"
+     sfx(T.zv53l2, 'zv53l2', 1);                                              // "I don't know. But whatever it is, it doesn't want us there."
+-    sfx(T.down + 0.2, 'u53click', 1);                                        // the numbers counting down
+-    sfx(T.down + 1.0, 'u53click', 1);
+-    sfx(T.down + 1.8, 'u53click', 1);
+-    sfx(T.down + 2.6, 'u53click', 1);
++    sfx(T.ds53l2, 'ds53l2', 1);                                              // "I was sitting on that bed. I even took my shoes off."
++    sfx(T.zv53l3, 'zv53l3', 1);                                              // "Did you say anything in there? Touch anything?"
++    sfx(T.ds53l3, 'ds53l3', 1);                                              // "No! I only said, wah, so cold. That's all. Is that bad?"
++    sfx(T.zv53l4, 'zv53l4', 1);                                              // "No, no. That's fine."
++    sfx(T.three - 1.6, 'u53click', 1);                                       // the number: four
++    sfx(T.three - 0.1, 'u53click', 1);                                       // and three, and there it stops, by itself
++    sfx(T.three + 0.35, 'u53ding', 0.5);
++    sfx(T.opens, 'u53lopen', 0.5);
++    sfx(T.shuts, 'u53lshut', 0.55);
++    sfx(T.ds53l4, 'ds53l4', 1);                                              // "Then why is your hand shaking?"
++    sfx(T.zv53l5, 'zv53l5', 1);                                              // "It hit me quite hard. Give me a minute."
++    sfx(T.ds53l5, 'ds53l5', 1);                                              // "Take your time. ...My bag is still inside."
++    sfx(T.zv53l6, 'zv53l6', 1);                                              // "Leave it. We'll ask the hotel."
++    sfx(T.down + 2.4, 'u53click', 1);                                        // the numbers counting down
++    sfx(T.down + 6.4, 'u53click', 1);
++    sfx(T.lobby - 0.9, 'u53click', 1);
+     sfx(T.lobby - 0.3, 'u53ding', 0.5);                                      // the lobby
+     sfx(T.lobby, 'u53lopen', 0.5);
+     sfxFade(T.lobby, T.lobby + 1.0, 'u53blift');
+     /* (R56: from the doors closing, not at the film's end: the ride down had no music; its low note now carries the lift down
+        to the lobby, and play's own (his room's music under the question, c_play.js bedsTick) comes in as the film ends) */
+-    sfx(0.3, 'u53mlift', 1);                                                 // M4: one low note under the ride down and the question (R58: the music up where it is heard, about -19 dBFS on a phone with nobody speaking: tools/probes/mixrender.mjs)
++    for (const q of [0.3, 19.6, 38.9]) sfx(q, 'u53mlift', 1);                                                 // M4: one low note under the ride down and the question (R58: the music up where it is heard, about -19 dBFS on a phone with nobody speaking: tools/probes/mixrender.mjs)
+     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+   }
+ 
+@@ -146,8 +172,8 @@
+     const O = OP53, A = END53.A, C = END53.C, X = END53.D, still = { hand: 0, float: 0, focus: null, place: 0, look: null }, talk = { hand: 0.5, float: 1, focus: true, place: 6 };
+     return {
+       intro: { shots: SHOTS53.of('open'), hand: 0.6, float: 1, look: { name: 'street', k: 0.4 }, focus: [[0, null], [O.spirit, { on: 'spirit', k: 0.8 }], [O.glass, null]], at: [[15.0, { look: 'film' }], [O.lift + 0.67, { look: 'film', hand: 0.3, float: 0 }], [O.room - 0.53, { look: 'film' }], [O.window - 0.29, { hand: 0.3, look: 'plain' }]] },      // (in the lift's car the lens stands dead before the doors: the lit line between them as they part is the picture)
+-      door: { blur: [[DR53.hit, DR53.hit + 0.6, thrown]] },
+-      lift: { hand: 1, float: 1, focus: true, place: 6, look: 'film' },
++      door: { shots: SHOTS53.of('door'), hand: 0.7, float: 1, look: { name: 'corridor', k: 0.35 }, blur: [[DR53.strike + 0.1, DR53.hit + 0.02, { k: 1.0, far: 2.4 }], [DR53.hit + 0.05, DR53.hit + 0.42, { who: ['zavier'], k: 1.2 }]] },
++      lift: { shots: SHOTS53.of('lift'), hand: 0.8, float: 1, focus: true, place: 6, look: 'film' },
+       endA: { hand: 0.8, float: 1, focus: true, place: 6, look: 'film', at: [[A.r214, { hand: 0.65 }], [A.window, { hand: 0.45, look: 'plain' }], [A.dawn, { hand: 0.4 }], [A.ds53A4, { hand: 0.4, float: 0 }], [A.zv53A6, { hand: 0.3 }]] },      // (while he stands before the lobby's clock the lens does not sway: the clock stood at the picture's edge, and slid out of it and back)
+       endB: { hand: 0.6, float: 1, focus: true, place: 6, look: 'film' },
+       endC: Object.assign({}, talk, { blur: [[C.hit, C.wall + 0.15, thrown]], at: [[C.up, still], [C.lobby, talk]] }),
+diff --git a/masters/v31.0/script/lines.json b/masters/v31.0/script/lines.json
+index 105fed96..227bfbcf 100644
+--- a/masters/v31.0/script/lines.json
++++ b/masters/v31.0/script/lines.json
+@@ -234,6 +234,38 @@
+       "text": "Brother...!",
+       "secs": 1.13
+     },
++    {
++      "key": "ds53d2",
++      "who": "ds",
++      "at": "door",
++      "where": "the door film: Desmond pulling him up",
++      "text": "You okay? Can you stand? Come, hold my arm.",
++      "secs": 3.24
++    },
++    {
++      "key": "zv53d3",
++      "who": "zv",
++      "at": "door",
++      "where": "the door film",
++      "text": "Don't look inside.",
++      "secs": 1.37
++    },
++    {
++      "key": "ds53d3",
++      "who": "ds",
++      "at": "door",
++      "where": "the door film",
++      "text": "I'm not looking. I'm not looking!",
++      "secs": 2.62
++    },
++    {
++      "key": "zv53d4",
++      "who": "zv",
++      "at": "door",
++      "where": "the door film, into the retreat",
++      "text": "The lift. Go.",
++      "secs": 1.45
++    },
+     {
+       "key": "zv53e1",
+       "who": "zv",
+@@ -412,6 +444,70 @@
+       "text": "I don't know. But whatever it is, it doesn't want us there.",
+       "secs": 4.97
+     },
++    {
++      "key": "ds53l2",
++      "who": "ds",
++      "at": "lift",
++      "where": "the lift going down",
++      "text": "I was sitting on that bed. I even took my shoes off.",
++      "secs": 3.96
++    },
++    {
++      "key": "zv53l3",
++      "who": "zv",
++      "at": "lift",
++      "where": "the lift going down",
++      "text": "Did you say anything in there? Touch anything?",
++      "secs": 2.73
++    },
++    {
++      "key": "ds53l3",
++      "who": "ds",
++      "at": "lift",
++      "where": "the lift going down",
++      "text": "No! I only said, wah, so cold. That's all. Is that bad?",
++      "secs": 5.03
++    },
++    {
++      "key": "zv53l4",
++      "who": "zv",
++      "at": "lift",
++      "where": "the lift going down",
++      "text": "No, no. That's fine.",
++      "secs": 1.77
++    },
++    {
++      "key": "ds53l4",
++      "who": "ds",
++      "at": "lift",
++      "where": "the lift going down; he looks down at it, we do not",
++      "text": "Then why is your hand shaking?",
++      "secs": 2.18
++    },
++    {
++      "key": "zv53l5",
++      "who": "zv",
++      "at": "lift",
++      "where": "the lift going down",
++      "text": "It hit me quite hard. Give me a minute.",
++      "secs": 3.19
++    },
++    {
++      "key": "ds53l5",
++      "who": "ds",
++      "at": "lift",
++      "where": "the lift going down",
++      "text": "Take your time. ...My bag is still inside.",
++      "secs": 3.32
++    },
++    {
++      "key": "zv53l6",
++      "who": "zv",
++      "at": "lift",
++      "where": "the lift, the doors open on the hall",
++      "text": "Leave it. We'll ask the hotel.",
++      "secs": 2.09
++    },
+     {
+       "key": "zv53A1",
+       "who": "zv",
+diff --git a/masters/v31.0/sound/encode.py b/masters/v31.0/sound/encode.py
+index e5ce3d09..6f01d139 100644
+--- a/masters/v31.0/sound/encode.py
++++ b/masters/v31.0/sound/encode.py
+@@ -109,6 +109,16 @@ def cutout(w, cuts):
+         j = x[ia:ia + k] * np.cos(f * np.pi / 2) + x[ib:ib + k] * np.sin(f * np.pi / 2)
+         x = np.concatenate([x[:ia], j, x[ib + k:]])
+     wavfile.write(w, sr, x); print(f'  cut {cuts}: now {len(x)/sr:.2f} s', flush=True)
++def laid(w, pieces):
++    # (28 Dec 2026) a piece longer than its take, from the take's own body: [[from, to, dB, d], ...] in the take's own seconds, one after another, each join an equal-power crossfade over d (into the piece after it)
++    from scipy.io import wavfile
++    sr, x = wavfile.read(w); x = x.astype(np.float32) / (32768.0 if x.dtype == np.int16 else 1.0); y, at = None, []
++    for i, (a, b, g, d) in enumerate(pieces):
++        q = x[int(round(a * sr)):int(round(b * sr))] * 10 ** (g / 20)
++        if y is None: y = q; at.append(0.0)
++        else:
++            k = int(pieces[i - 1][3] * sr); f = np.linspace(0, 1, k, dtype=np.float32); f = f[:, None] if x.ndim > 1 else f; at.append(len(y) / sr - pieces[i - 1][3]); y = np.concatenate([y[:-k], y[-k:] * np.cos(f * np.pi / 2) + q[:k] * np.sin(f * np.pi / 2), q[k:]])
++    wavfile.write(w, sr, y.astype(np.float32)); print(f'  laid {len(pieces)} times over itself: {len(y) / sr:.2f} s; its pieces begin at ' + ', '.join(f'{v:.2f}' for v in at), flush=True)
+ def fadein(w, secs):
+     # (R68, 1 Dec 2026) a piece that now begins inside a phrase (a cut from another's body): its first `secs` raised on a
+     # quarter sine, so it enters under what it takes over from instead of on a hard edge
+@@ -135,8 +145,9 @@ def loud(w, G, ceil=-3.0):
+     r1 = 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-12)
+     print(f'  louder by {G} dB under the limiter at {ceil} dBFS: it took {-20 * np.log10(gg.min()):.1f} dB at most, over 1 dB for {100 * (gg < 10 ** (-1 / 20)).mean():.1f} % of the piece; peak {20 * np.log10(np.abs(y).max()):.2f} dBFS', flush=True)
+     wavfile.write(w, sr, (y if x.ndim > 1 else y[:, 0]).astype(np.float32))
+-def mus(n, src, af, fc=None, cuts=None, lim=None, out=None, fin=None, gain=None):
++def mus(n, src, af, fc=None, cuts=None, lim=None, out=None, fin=None, gain=None, lay=None):
+     w = pre(src, n, af, fc); x = os.path.join(TMP, n + '_x.wav')
++    if lay: laid(w, lay)
+     if out: cutout(w, out)
+     if fin: fadein(w, fin)
+     if cuts: splice(w, cuts)
+@@ -176,7 +187,7 @@ for n, o in PICKS.items():
+     elif k == 'loop': fx(n, src, o.get('level', -14), af, fc, loop=True)
+     elif k == 'bed': bed(n, src, t=o.get('level', -30), fc=o.get('fc') or fc)   # (R58: a bed may name its own RMS, its `level`)
+     # (R181: a piece cut and joined: its `splice`, or a graph of its own, its `fc`)
+-    elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'), o.get('fadein'), o.get('gain'))
++    elif k == 'music': mus(n, src, af or 'anull', o.get('fc'), o.get('splice'), o.get('lim'), o.get('cut'), o.get('fadein'), o.get('gain'), o.get('lay'))
+     elif k == 'mbed': mbed(n, src, o['secs'], o['start'], af or 'anull', fc)
+     elif k in ('stem', 'note'): flat(n, os.path.join(os.environ.get('MADE', ''), o['wav']), 2 if k == 'stem' else 1, '128k' if k == 'stem' else '96k')
+ shutil.rmtree(TMP, ignore_errors=True)
+diff --git a/masters/v31.0/sound/picks.json b/masters/v31.0/sound/picks.json
+index e6b480db..04279294 100644
+--- a/masters/v31.0/sound/picks.json
++++ b/masters/v31.0/sound/picks.json
+@@ -372,24 +372,42 @@
+   "take": "u53mdoor_a",
+   "where": "M11 The door: 508 opened, the force rushes out (the door film) (R26)",
+   "why": "a: 19 % where a phone plays, median -23.7 dBFS, holes in its body none (b 16 %, holes [2])",
+-  "cut": [
++  "fadein": 0.8,
++  "gain": 4.0,
++  "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1); the door's swell held to +4 dB: at +6.1 the limiter took over 1 dB for 13 % of the piece (its swell squashed), at +4 for less",
++  "lay": [
+    [
+-    0.0,
+-    4.2
+-   ]
+-  ],
+-  "fadein": 1.2,
+-  "why_cut": "R26 (11 Dec 2026): its swell begins at 7.9 s (-20 dB to -9 by 9.4 s, measured a tenth of a second at a time); its first 4.2 s (the slow drone) taken off and the rest faded in over 1.2 s, so cued at the door film’s 0.55 s the swell lands as the force comes out (T.force, 4.35 s)",
+-  "splice": [
++    1.2,
++    14.8,
++    0,
++    1.4
++   ],
+    [
+-    7.3,
+-    13.3,
+-    2.0
++    0.3,
++    7.8,
++    4,
++    1.2
++   ],
++   [
++    13.15,
++    22.4,
++    0,
++    1.6
++   ],
++   [
++    0.4,
++    7.8,
++    7,
++    1.4
++   ],
++   [
++    0.0,
++    9.8,
++    5,
++    0
+    ]
+   ],
+-  "why_splice": "R56 (12 Dec 2026, \"There must always be some music at any point in this chapter\"): the door film 25.4 s and the piece fading out from its 19 s (its take's own seconds), the film's last four seconds with no music: its take's 11.5 to 17.5 heard twice (7.3 to 13.3 once its head is cut: the splice reads the cut piece's seconds), its body on to 25 s",
+-  "gain": 4.0,
+-  "why_gain": "R58 (12 Dec 2026, Chad: \"The background music is all too soft\"): every film's music set to about -19 dBFS where a phone plays (two 150 Hz high-passes), with nobody speaking, rendered as the game plays it (tools/probes/mixrender.mjs); its cue at 1 and the rest made here, louder by its average under the limiter (v23.1); the door's swell held to +4 dB: at +6.1 the limiter took over 1 dB for 13 % of the piece (its swell squashed), at +4 for less"
++  "why_lay": "v35.0 (28 Dec 2026, R300, R301): the door film told again is 42.3 s. The take laid five times over itself (its own seconds): 1.2 to 14.8 (its swell, 7.9 s, begins just before the thing comes, T.force 7.75), 0.3 to 7.8 (its drone and ticking under what he thinks), 13.15 to 22.4 (its second swell on his breath, T.blow 22.3), 0.4 to 7.8 (the drone again, under the two of them), 0 to 9.8 (and its first swell once more as it gathers, T.gather 40.3, into play). The quiet pieces lifted 4 to 7 dB, so that it is heard under talk (R58)"
+  },
+  "u53gecko": {
+   "kind": "copy",
+diff --git a/masters/v32.0/people/finish.sh b/masters/v32.0/people/finish.sh
+index e7ec32e1..d46a3ac9 100644
+--- a/masters/v32.0/people/finish.sh
++++ b/masters/v32.0/people/finish.sh
+@@ -7,6 +7,7 @@
+ #   2d Auntie Lily alone  tools/face/necktone.py: her neck and chest, painted the colour of sand under a pink face, take the hue of her cheeks
+ #   3 the shirt       mend.sh: armpits, collar and sleeves (tools/cloth.py; a file that has been through is left as it is)
+ #   3b the jaw        tools/face/jawties.py: the skin under it follows the head as one piece (it tore into shards as a head turned: 100 to 730 square millimetres a head, now 11 to 240), and the pit of the throat hangs on the chest, not on the shoulders (as an arm rose to speak it folded over: a black slit)
++#   3c Desmond alone   tools/face/nearpaint.sh: seen from two hands' breadths, in the lift of episode 5 chapter 3 (HEADS2, 28 Dec 2026): the shade of his glasses' arms, painted as a black wire at each temple, and the nicks under his brows' ends made the skin beside them; the edge of his shirt drawn finer than the sheet's dots
+ #   4 the list        tools/face/listpack.mjs: what a phone draws its movements from, summed here once and kept in the file, so that nobody waits for it to be summed again. `W`: movements nobody of theirs ever makes
+ # Then: cp <out>/*.glb assets/, tools/face/facecheck on each (it opens a packed file by itself), and tools/face/pass.json goes in with them.
+ #   PY: a python with numpy, scipy and cv2; ENC_DEPS and FACE_ND: the folder whose node_modules hold meshoptimizer and gltf-transform
+@@ -27,5 +28,6 @@ for p in ${@:-ryan lily rose benny jason meiling desmond mala ravi}; do set -- $
+   if [ $p = lily ]; then $PY tools/face/necktone.py "$T/$f.glb" "$T/$f.neck"; mv "$T/$f.neck" "$T/$f.glb"; fi
+   if [ -f "$MEND" ]; then PY=$PY sh "$MEND" "$T/$f.glb"; fi
+   $PY tools/face/jawties.py "$T/$f.glb" "$T/$f.jaw"; mv "$T/$f.jaw" "$T/$f.glb"
++  if [ $p = desmond ]; then PY=$PY FACE_ND=$FACE_ND bash tools/face/nearpaint.sh "$T/$f.glb" "$T/$f.near" masters/v34.0/faces/rig/eyes/desmond54-lm.npy 49.5,17.4,7,1.7,-20 56,14.6,3.2,2 57,-0.5,4.5,2.8 72,6.2,14,3,17 -68,6.4,15,3.4,-17 -55.5,13.6,6,1.7 -49.5,-1.2,5,1.8 -45,17.9,4.5,1.0; mv "$T/$f.near" "$T/$f.glb"; fi
+   case $p in mala|ravi) N=$W,$MUTE;; *) N=$W;; esac; node tools/face/listpack.mjs "$T/$f.glb" "$OUT/$f.glb" --without=$N
+ done
+diff --git a/masters/v34.0/faces/chapters/e5c3.json b/masters/v34.0/faces/chapters/e5c3.json
+index a4670f5c..712aa2d7 100644
+--- a/masters/v34.0/faces/chapters/e5c3.json
++++ b/masters/v34.0/faces/chapters/e5c3.json
+@@ -1,6 +1,6 @@
+ {
+  "about": "whose faces this chapter has, for chapter.sh (masters/v34.0/faces/chapters/e5c4.json says what each word means). ONE PAGE FOR EVERYBODY: Master Zavier, the finale's own head and marks, for the pictures that are not his own eyes (R291; only the lines he says aloud have rows); Desmond and Auntie Lily, the next chapter's own heads of the same two; Pim at her desk (masters/v31.0/people/heads.sh)",
+- "unseen": "^zv53(?!(A1|A2|A3|A5|C1|C2|C3|C5|D1|D2|D4|D5|D9|l2)$)",
++ "unseen": "^zv53(?!(A1|A2|A3|A5|C1|C2|C3|C5|D1|D2|D4|D5|D9|d3|d4|l2|l3|l4|l5|l6)$)",
+  "talk": "masters/v31.0/script/talk2.json",
+  "heads": {
+   "zavier": {
+diff --git a/masters/v34.0/faces/newlines.py b/masters/v34.0/faces/newlines.py
+new file mode 100644
+index 00000000..291e23b5
+--- /dev/null
++++ b/masters/v34.0/faces/newlines.py
+@@ -0,0 +1,31 @@
++#!/usr/bin/env python3
++"""newlines.py <chapter> · FACES FOR LINES JUST RECORDED, ONE COMMAND (28 Dec 2026, Chad's R300: fuller talk in every older chapter; HEADS2). Run after a scene's new lines have gone in (tools/talkland.py, whose registry it reads), before the chapter is built:
++      /home/user/mpenv/bin/python masters/v34.0/faces/newlines.py e5c3
++   For every line of the chapter said by somebody whose face moves (masters/v34.0/faces/chapters/<chapter>.json: `heads`, less what `unseen` names) that has no face yet: its sounds timed off the take itself (tools/face/voice/wordrows.py, a second or two a line, kept in data/<chapter>-rows.json.gz);
++   how it is said, moved from notes/<chapter>-new.txt (written beforehand, with the talk) into notes/<chapter>.txt; then chapter.sh, and assets/faces-<chapter>.json put in its place. A take said again: name it after the chapter and its sounds are timed anew. Nobody forgets a line this way: one with no note is said aloud (its lips move all the same,
++   its brows are a person's who says something of that length), and chaptertest refuses a chapter whose seen line has no face."""
++import gzip, json, os, re, subprocess, sys, tempfile
++F = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(F, '../../..')); K = sys.argv[1]; again = sys.argv[2:]
++sys.path.insert(0, os.path.join(R, 'tools/face/voice')); from speak import registry
++C = json.load(open(f'{F}/chapters/{K}.json', encoding='utf-8')); who = {h['lines'] for h in C['heads'].values()}; un = re.compile(C['unseen']) if C.get('unseen') else None; V = registry()
++want = [k for k, r in V.items() if r.get('ch') == K and k[:2] in who and not (un and un.search(k))]
++gz = f'{F}/data/{K}-rows.json.gz'; rows = json.load(gzip.open(gz)) if os.path.exists(gz) else {}; new = [k for k in want if k not in rows or k in again]
++W = tempfile.mkdtemp(); rf = f'{W}/rows.json'; json.dump({k: v for k, v in rows.items() if k not in new}, open(rf, 'w'))
++if new:
++    r = subprocess.run([sys.executable, f'{R}/tools/face/voice/wordrows.py', rf] + new, cwd=R, capture_output=True, text=True); print(r.stdout.strip()[-1500:]); assert r.returncode == 0, r.stderr[-800:]
++    rows = json.load(open(rf)); gone = [k for k in new if k not in rows]; assert not gone, 'no take in assets for ' + ' '.join(gone)
++    with open(gz + '.t', 'wb') as f, gzip.GzipFile(filename='', mode='wb', fileobj=f, mtime=0, compresslevel=9) as g: g.write(json.dumps(rows).encode())
++    os.replace(gz + '.t', gz)
++# how they are said
++nf, wf = f'{F}/notes/{K}.txt', f'{F}/notes/{K}-new.txt'; N = open(nf, encoding='utf-8').read().rstrip('\n'); HEAD = re.compile(r'(?m)^(?=# [a-z]{2}[0-9]\S* \|)'); have = set(re.findall(r'(?m)^# ([a-z]{2}[0-9]\S*) \|', N)); moved = []
++if os.path.exists(wf):
++    P = HEAD.split(open(wf, encoding='utf-8').read()); keep = [P[0].rstrip('\n')]
++    for b in P[1:]:
++        k = b.split()[1]
++        if k in V and k not in have: N += '\n\n' + b.strip('\n'); have.add(k); moved.append(k)
++        elif k not in have: keep.append(b.strip('\n'))
++    open(nf + '.t', 'w', encoding='utf-8').write(N + '\n'); os.replace(nf + '.t', nf); open(wf + '.t', 'w', encoding='utf-8').write('\n\n'.join(keep) + '\n'); os.replace(wf + '.t', wf); print(len(moved), 'notes moved in:', ' '.join(moved), '|', len(keep) - 1, 'wait for their takes')
++bare = [k for k in want if k not in have]
++if bare: print('NO NOTE (the lips move, nothing is felt):', ' '.join(bare))
++r = subprocess.run(['sh', f'{F}/chapter.sh', K, W], cwd=R, capture_output=True, text=True, env={**os.environ, 'PY': sys.executable}); print((r.stdout + r.stderr).strip()[-700:]); src = f'{W}/faces-{K}.json'; assert os.path.exists(src), 'chapter.sh made nothing'
++to = f'{R}/assets/faces-{K}.json'; open(to + '.t', 'wb').write(open(src, 'rb').read()); os.replace(to + '.t', to); J = json.load(open(to)); L = J.get('lines') or J; print(f'assets/faces-{K}.json: {len(L)} lines, {len(new)} of them new or timed again'); left = [k for k in want if k not in L]; assert not left, 'still without a face: ' + ' '.join(left)
+diff --git a/masters/v34.0/faces/notes/e5c3-new.txt b/masters/v34.0/faces/notes/e5c3-new.txt
+new file mode 100644
+index 00000000..beae2a1d
+--- /dev/null
++++ b/masters/v34.0/faces/notes/e5c3-new.txt
+@@ -0,0 +1,275 @@
++# THE HOTEL CHAPTER'S NEW TALK (masters/v31.0/script/talk2.py, its words as mended at 17:12 of the same day, Chad's R300 and R301: fuller talk, people who answer one another): how DESMOND, AUNTIE LILY AND PIM say it, for their faces (HEADS2, 28 Dec 2026). Master Zavier's are HIM's.
++# NOT READ BY chapter.sh YET: a block goes into e5c3.txt the day its line is recorded (`python3 -I masters/v34.0/faces/notes/newtalk.py e5c3`, which moves every block whose line the registry has).
++# WHO THEY ARE: Desmond begins the night as the easiest man in the group, he laughs at his own words; from the knock on he is ashamed of being frightened; he comes back to himself by morning, and in D he is the one who sees through his friend. Auntie Lily jokes when all is well and says it straight when it is not.
++# Pim knows, and the one thing that ever shows is relief: "You sleep there already? Or not yet?"
++
++# ly53o1 | Lily | she complains because it is her part to
++Feels: disbelieving, a little; amused, a little.
++On "six": lifts her brows.
++On "early": shakes her head.
++On "old": nods.
++
++# ly53o2 | Lily | caught, and not sorry
++Feels: amused, clearly.
++On "free": lifts her brows.
++On "course": nods.
++After: 1 second.
++
++# pm53o1 | Pim | she counts two keys, and the second is that one
++Feels: polite, a trace.
++Then from "and": uneasy, a little.
++Hides: most of it.
++After: 1 second.
++
++# ds53o1 | Desmond | the easiest man in the group
++Feels: amused, a little.
++On "floor": lifts his brows.
++On "okay": nods.
++
++# pm53o2 | Pim | she does not let go of the key at once
++Feels: ashamed, a little.
++Hides: some of it.
++On "sorry": blinks.
++After: 1.5 seconds.
++
++# ds53o2 | Desmond | nothing troubles him
++Feels: amused, a little.
++On "never": shakes his head.
++On "right": lifts his brows.
++
++# pm53o3 | Pim | two beds, one guest: she says it and no more
++Feels: uneasy, a little.
++Hides: most of it.
++After: 1 second.
++
++# ds53o3 | Desmond | walking backwards to the lift, pleased with the world
++Feels: amused, clearly.
++On "okay": nods.
++On "bang": lifts his brows.
++After: 1 second.
++
++# ds53d2 | Desmond | on his knees beside him, the nearest his face ever comes
++Feels: concerned, strongly; frightened, clearly.
++On "you": sucks in a breath, a little.
++On "okay": pleads.
++On "stand": lifts his brows.
++On "come": breathes in.
++On "hold": nods.
++
++# ds53d3 | Desmond | his eyes pressed shut through all of it (c_zzface.js `keeps`)
++Feels: terrified, clearly.
++On "looking": shakes his head.
++On "looking" (2): shakes his head.
++
++# ds53l2 | Desmond | he tells it to the lift's doors
++Feels: frightened, a little; tired, a trace.
++On "bed": shakes his head.
++On "shoes": swallows.
++After: 1 second.
++
++# ds53l3 | Desmond | was it his fault
++Feels: frightened, clearly.
++On "no": shakes his head.
++On "cold": frowns, a little.
++On "bad": pleads, a little.
++After: 1 second.
++
++# ds53l4 | Desmond | he has seen the hand
++Feels: concerned, clearly.
++On "hand": frowns.
++After: 1.5 seconds.
++
++# ds53l5 | Desmond | gentle, and then he remembers
++Feels: concerned, a little.
++On "time": nods.
++Then from "bag": ashamed, a little.
++On "inside": blinks.
++
++# ds53A6 | Desmond | nobody gives a room that fast
++Feels: puzzled, clearly; disbelieving, a trace.
++On "ask": lifts his brows.
++After: 1 second.
++
++# pm53A3 | Pim | the one thing she must know
++Feels: concerned, a little.
++Hides: some of it.
++On "yet": lifts her brows.
++After: 1 second.
++
++# ds53A7 | Desmond | what he left up there
++Feels: uneasy, a little.
++On "yet": shakes his head.
++On "bag": frowns, a little.
++
++# pm53A5 | Pim | then he is all right
++Feels: relieved, a little.
++Hides: some of it.
++On "okay": nods.
++On "good": breathes out.
++
++# ds53A15 | Desmond | it is not good at all that it is good
++Feels: uneasy, clearly.
++On "good": frowns.
++On "why": lifts his brows.
++After: 1.5 seconds.
++
++# ds53A16 | Desmond | only a bag
++Feels: puzzled, clearly.
++On "tomorrow": lifts his brows.
++
++# pm53A4 | Pim | nobody goes up there in the dark, and that is all she says
++Feels: calm, clearly.
++Hides: some of it.
++On "not": shakes her head.
++After: 1 second.
++
++# ds53A8 | Desmond | the first breath he lets out since the knock
++Feels: relieved, a little; amused, a trace.
++On "good": nods.
++On "don't": shakes his head.
++
++# ds53A9 | Desmond | a grown man on the edge of a bed
++Feels: frightened, a little; ashamed, a trace.
++On "first": lifts his brows.
++
++# ds53A10 | Desmond | he waits for the answer with his whole face
++Feels: frightened, a little.
++On "and": lifts his brows.
++After: 1 second.
++
++# ds53A11 | Desmond | he had thought it would be like in the films
++Feels: puzzled, a little.
++On "chase": lifts his brows.
++
++# ds53A12 | Desmond | he asks it as a boy asks it
++Feels: ashamed, a little; amused, a trace.
++On "light": lifts his brows.
++After: 1 second.
++
++# ds53A13 | Desmond | daylight, and he is himself again
++Feels: amused, clearly.
++On "pig": nods.
++
++# ds53A14 | Desmond | it was funny until he said it
++Feels: amused, a little.
++Then from "floor": uneasy, a little.
++On "ran": shakes his head.
++On "even": lifts his brows.
++
++# ds53B2 | Desmond | he sees what his friend is typing
++Feels: uneasy, a little; disbelieving, a little.
++On "everybody": lifts his brows.
++On "now": frowns.
++
++# ds53B3 | Desmond | for once he is the sensible one
++Feels: doubtful, clearly.
++On "midnight": lifts his brows.
++On "nobody": shakes his head.
++
++# ly53B5 | Lily | she is frightened, and she is right
++Feels: frightened, clearly.
++On "why": lifts her brows.
++On "amulet": swallows.
++After: 1.5 seconds.
++
++# pm53B2 | Pim | one in the morning
++Feels: tired, clearly.
++Hides: some of it.
++
++# ds53B4 | Desmond | in his slippers, his hair on end
++Feels: tired, clearly; amused, a little.
++On "phone": lifts his brows.
++On "ding" (3): shakes his head.
++
++# ly53B6 | Lily | as she would ask it in a temple
++Feels: frightened, a little.
++On "something": lifts her brows.
++On "maybe": nods.
++
++# ly53B7 | Lily | herself again
++Feels: amused, clearly.
++On "three": lifts her brows.
++After: 1 second.
++
++# vn53B2 | another of the group | a voice in his telephone: nobody's face is there
++Heard.
++
++# ds53C2 | Desmond | he cannot have heard right
++Feels: disbelieving, clearly.
++On "talk": lifts his brows.
++Then from "threw": frightened, clearly.
++On "corridor": shakes his head.
++
++# ds53C3 | Desmond | his friend's own words against him
++Feels: frightened, clearly.
++On "yourself": pleads.
++
++# ds53C4 | Desmond | he has waited by that lift, counting
++Feels: concerned, strongly.
++On "brother": eyes widen, a little.
++On "happened": frowns.
++After: 1 second.
++
++# ds53C5 | Desmond | he does not want to know, and he asks
++Feels: frightened, clearly.
++On "anything": swallows.
++After: 1.5 seconds.
++
++# ds53D2 | Desmond | nobody has asked him to be brave
++Feels: concerned, clearly.
++On "so": lifts his brows.
++On "enough": shakes his head.
++
++# ds53D3 | Desmond | a lock would do it
++Feels: frightened, clearly.
++On "lock": pleads.
++
++# ds53D6 | Desmond | angry because he was frightened for him
++Feels: concerned, strongly; near tears, a little.
++On "don't": shakes his head.
++After: 1 second.
++
++# ds53D7 | Desmond | very quietly
++Feels: frightened, a little.
++On "still": lifts his brows.
++After: 1.5 seconds.
++
++# ds53D8 | Desmond | he sees through him, and is kind about it
++Feels: concerned, a little.
++On "act": shakes his head.
++After: 1 second.
++
++# ds53D9 | Desmond | the only thing left to do for him
++Feels: warm, a little.
++On "bag": nods.
++
++## HIS OWN, WHERE HE IS SEEN SAYING THEM (the door and the lift, as DIR3 shoots them; R184: calm, little shown)
++
++# zv53d3 | Zavier | low; his eyes do not leave the dark doorway over the other's shoulder
++Feels: uneasy, a little.
++Hides: some of it.
++On "don't": goes still.
++After: 1 second.
++
++# zv53d4 | Zavier | he has breath for three words
++Feels: uneasy, a little; tired, a trace.
++Hides: some of it.
++On "go": nods.
++
++# zv53l3 | Zavier | he has to know, and asks it without blame
++Feels: concerned, a little.
++On "say": frowns, a little.
++On "touch": frowns, a little.
++
++# zv53l4 | Zavier | it was nobody's fault
++Feels: calm, a little.
++On "no": shakes his head, a little.
++
++# zv53l5 | Zavier | he had not noticed his own hand; he says it as it is
++Feels: tired, a little; ashamed, a trace.
++On "hard": breathes out.
++After: 1.5 seconds, breathes in.
++
++# zv53l6 | Zavier | nobody is going back up
++Feels: tired, a little; calm, a little.
++On "leave": shakes his head, a little.
+diff --git a/masters/v34.0/faces/notes/e5c3.txt b/masters/v34.0/faces/notes/e5c3.txt
+index 3891eb71..9f41e8f6 100644
+--- a/masters/v34.0/faces/notes/e5c3.txt
++++ b/masters/v34.0/faces/notes/e5c3.txt
+@@ -196,17 +196,29 @@ On "everybody": nods.
+ 
+ ## THE TALK WRITTEN AGAIN WHOLE (R300): Desmond, on the way to his room
+ 
+-# ds53k2 | Desmond | at Master Zavier's door, in the corridor of the third floor
+-Feels: ashamed, a trace; frightened, a little.
++# ds53k2 | Desmond | ashamed before he is frightened
++Feels: ashamed, clearly; frightened, a trace.
++On "know": shakes his head.
++On "laugh": swallows.
+ 
+-# ds53k3 | Desmond | at his door still
+-Feels: frightened, a little.
++# ds53k3 | Desmond | it is out, and he hears it himself
++Feels: frightened, clearly.
++On "behind": eyes widen, a little.
++On "nobody": shakes his head.
++After: 1.5 seconds, swallows.
+ 
+-# ds53u3 | Desmond | in the lift going up
+-Feels: frightened, a little.
++# ds53u3 | Desmond | nothing at all, and that is the worst of it
++Feels: uneasy, clearly.
++On "nothing": shakes his head.
++Then from "scared": frightened, clearly.
++After: 1 second, swallows.
+ 
+-# ds53u4 | Desmond | in the lift going up, of his room
+-Feels: puzzled, a little; uneasy, a trace.
++# ds53u4 | Desmond | he goes through the room again in his head
++Feels: puzzled, clearly.
++On "nothing": lifts his brows.
++On "cannot": shakes his head.
+ 
+-# ds53f2 | Desmond | on the fifth floor, a step behind him
+-Feels: puzzled, a trace; frightened, a little.
++# ds53f2 | Desmond | he had not thought of that
++Feels: puzzled, clearly; frightened, a little.
++On "huh": lifts his brows.
++On "where": frowns.
+diff --git a/src/main.js b/src/main.js
+index db1faef7..15966764 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -17370,12 +17370,12 @@ const ADULT_TAKES = new Set([
+   /* E5C2 ADULT END */
+   /* E5C3 ADULT BEGIN: v31.0, episode 5 chapter 3 (masters/v31.0/voices/install.py) */
+   'zv53o1', 'zv53o2', 'zv53o3', 'zv53k2', 'zv53k3', 'zv53r1', 'zv53k1', 'zv53u1', 'zv53u2', 'zv53u3',
+-  'zv53u4', 'zv53f1', 'zv53f2', 'zv53d1', 'zv53d2', 'zv53e1', 'zv53g1', 'zv53g2', 'zv53g3', 'zv53g4',
+-  'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5', 'zv53b6', 'zv53l1',
+-  'zv53l2', 'zv53A1', 'zv53A2', 'zv53A3', 'zv53A4', 'zv53A5', 'zv53A6', 'zv53B2', 'zv53C1', 'zv53C2',
+-  'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2', 'zv53D4', 'zv53D3', 'zv53g5', 'zv53A', 'zv53B', 'zv53C',
+-  'zv53D', 'zv53D9', 'zv53D5', 'zv53D6', 'zv53D7', 'zv53D8', 'zv53C5', 'zv53C6', 'zv53C7', 'zv53g6',
+-  'zv53g7', 'zv53g8',
++  'zv53u4', 'zv53f1', 'zv53f2', 'zv53d1', 'zv53d2', 'zv53d3', 'zv53d4', 'zv53e1', 'zv53g1', 'zv53g2',
++  'zv53g3', 'zv53g4', 'zv53h1', 'zv53h2', 'zv53h3', 'zv53b1', 'zv53b2', 'zv53b3', 'zv53b4', 'zv53b5',
++  'zv53b6', 'zv53l1', 'zv53l2', 'zv53l3', 'zv53l4', 'zv53l5', 'zv53l6', 'zv53A1', 'zv53A2', 'zv53A3',
++  'zv53A4', 'zv53A5', 'zv53A6', 'zv53B2', 'zv53C1', 'zv53C2', 'zv53C3', 'zv53C4', 'zv53D1', 'zv53D2',
++  'zv53D4', 'zv53D3', 'zv53g5', 'zv53A', 'zv53B', 'zv53C', 'zv53D', 'zv53D9', 'zv53D5', 'zv53D6',
++  'zv53D7', 'zv53D8', 'zv53C5', 'zv53C6', 'zv53C7', 'zv53g6', 'zv53g7', 'zv53g8',
+   /* E5C3 ADULT END */
+   /* E5C4 ADULT BEGIN: v32.0, episode 5 chapter 4 (masters/v32.0/voices/install.py) */
+   'zv54o1', 'zv54o2', 'zv54o3', 'zv54o4', 'zv54i1', 'zv54i2', 'zv54i3', 'zv54i4', 'zv54i5', 'zv54i6',
+@@ -17548,9 +17548,9 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
+   /* E5C2 CAST END */
+   /* E5C3 CAST BEGIN: v31.0, episode 5 chapter 3: Desmond, Pim, Auntie Lily, the voice note (masters/v31.0/voices/install.py) */
+   'ds53k1', 'ds53k2', 'ds53k3', 'ds53u1', 'ds53u3', 'ds53u4', 'ds53u2', 'ds53f1', 'ds53f2', 'ds53d1',
+-  'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'ds53l1', 'pm53A1', 'pm53A2', 'ds53A1', 'ds53A2', 'ds53A4',
+-  'ds53A5', 'ly53B1', 'vn53B1', 'ly53B2', 'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'ds53C1', 'pm53C1',
+-  'ds53D1', 'ds53D4', 'pm53D1', 'ds53D5',
++  'ds53d2', 'ds53d3', 'ds53b1', 'ds53b2', 'ds53b3', 'ds53b4', 'ds53l1', 'ds53l2', 'ds53l3', 'ds53l4',
++  'ds53l5', 'pm53A1', 'pm53A2', 'ds53A1', 'ds53A2', 'ds53A4', 'ds53A5', 'ly53B1', 'vn53B1', 'ly53B2',
++  'pm53B1', 'ly53B4', 'ds53B1', 'ly53B3', 'ds53C1', 'pm53C1', 'ds53D1', 'ds53D4', 'pm53D1', 'ds53D5',
+   /* E5C3 CAST END */
+   /* E5C4 CAST BEGIN: v32.0, episode 5 chapter 4: Ryan, Jason, Auntie Lily, Desmond, Uncle Benny, Auntie Rose, Mei Ling (masters/v32.0/voices/install.py) */
+   'bn54o1', 'rs54o1', 'ly54o1', 'ry54o1', 'ly54o2', 'js54o1', 'ml54o1', 'js54o2', 'ds54o1', 'js54o3',
+@@ -23284,21 +23284,23 @@ const STING_SAMPLE = {
+   zv53u1: ['zv53u1', 1], ds53u1: ['ds53u1', 1], zv53u2: ['zv53u2', 1], ds53u3: ['ds53u3', 1], zv53u3: ['zv53u3', 1],
+   ds53u4: ['ds53u4', 1], ds53u2: ['ds53u2', 1], zv53u4: ['zv53u4', 1], ds53f1: ['ds53f1', 1], zv53f1: ['zv53f1', 1],
+   ds53f2: ['ds53f2', 1], zv53f2: ['zv53f2', 1], zv53d1: ['zv53d1', 1], zv53d2: ['zv53d2', 1], ds53d1: ['ds53d1', 1],
+-  zv53e1: ['zv53e1', 1], ds53b1: ['ds53b1', 1], ds53b2: ['ds53b2', 1], ds53b3: ['ds53b3', 1], ds53b4: ['ds53b4', 1],
+-  zv53g1: ['zv53g1', 1], zv53g2: ['zv53g2', 1], zv53g3: ['zv53g3', 1], zv53g4: ['zv53g4', 1], zv53h1: ['zv53h1', 1],
+-  zv53h2: ['zv53h2', 1], zv53h3: ['zv53h3', 1], zv53b1: ['zv53b1', 1], zv53b2: ['zv53b2', 1], zv53b3: ['zv53b3', 1],
+-  zv53b4: ['zv53b4', 1], zv53b5: ['zv53b5', 1], zv53b6: ['zv53b6', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1],
+-  zv53l2: ['zv53l2', 1], zv53A1: ['zv53A1', 1], pm53A1: ['pm53A1', 1], pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1],
+-  zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1], zv53A3: ['zv53A3', 1], zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1],
+-  zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1], ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1],
+-  ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], ly53B4: ['ly53B4', 1], ds53B1: ['ds53B1', 1], ly53B3: ['ly53B3', 1],
+-  zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1], zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1],
+-  zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1], zv53D1: ['zv53D1', 1], zv53D2: ['zv53D2', 1],
+-  ds53D4: ['ds53D4', 1], zv53D4: ['zv53D4', 1], pm53D1: ['pm53D1', 1], ds53D5: ['ds53D5', 1], zv53D3: ['zv53D3', 1],
+-  zv53g5: ['zv53g5', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1], zv53C: ['zv53C', 1], zv53D: ['zv53D', 1],
+-  zv53D9: ['zv53D9', 1], zv53D5: ['zv53D5', 1], zv53D6: ['zv53D6', 1], zv53D7: ['zv53D7', 1], zv53D8: ['zv53D8', 1],
+-  zv53C5: ['zv53C5', 1], zv53C6: ['zv53C6', 1], zv53C7: ['zv53C7', 1], zv53g6: ['zv53g6', 1], zv53g7: ['zv53g7', 1],
+-  zv53g8: ['zv53g8', 1],
++  ds53d2: ['ds53d2', 1], zv53d3: ['zv53d3', 1], ds53d3: ['ds53d3', 1], zv53d4: ['zv53d4', 1], zv53e1: ['zv53e1', 1],
++  ds53b1: ['ds53b1', 1], ds53b2: ['ds53b2', 1], ds53b3: ['ds53b3', 1], ds53b4: ['ds53b4', 1], zv53g1: ['zv53g1', 1],
++  zv53g2: ['zv53g2', 1], zv53g3: ['zv53g3', 1], zv53g4: ['zv53g4', 1], zv53h1: ['zv53h1', 1], zv53h2: ['zv53h2', 1],
++  zv53h3: ['zv53h3', 1], zv53b1: ['zv53b1', 1], zv53b2: ['zv53b2', 1], zv53b3: ['zv53b3', 1], zv53b4: ['zv53b4', 1],
++  zv53b5: ['zv53b5', 1], zv53b6: ['zv53b6', 1], zv53l1: ['zv53l1', 1], ds53l1: ['ds53l1', 1], zv53l2: ['zv53l2', 1],
++  ds53l2: ['ds53l2', 1], zv53l3: ['zv53l3', 1], ds53l3: ['ds53l3', 1], zv53l4: ['zv53l4', 1], ds53l4: ['ds53l4', 1],
++  zv53l5: ['zv53l5', 1], ds53l5: ['ds53l5', 1], zv53l6: ['zv53l6', 1], zv53A1: ['zv53A1', 1], pm53A1: ['pm53A1', 1],
++  pm53A2: ['pm53A2', 1], ds53A1: ['ds53A1', 1], zv53A2: ['zv53A2', 1], ds53A2: ['ds53A2', 1], zv53A3: ['zv53A3', 1],
++  zv53A4: ['zv53A4', 1], ds53A4: ['ds53A4', 1], zv53A5: ['zv53A5', 1], ds53A5: ['ds53A5', 1], zv53A6: ['zv53A6', 1],
++  ly53B1: ['ly53B1', 1], vn53B1: ['vn53B1', 1], ly53B2: ['ly53B2', 1], pm53B1: ['pm53B1', 1], ly53B4: ['ly53B4', 1],
++  ds53B1: ['ds53B1', 1], ly53B3: ['ly53B3', 1], zv53B2: ['zv53B2', 1], ds53C1: ['ds53C1', 1], zv53C1: ['zv53C1', 1],
++  zv53C2: ['zv53C2', 1], pm53C1: ['pm53C1', 1], zv53C3: ['zv53C3', 1], zv53C4: ['zv53C4', 1], ds53D1: ['ds53D1', 1],
++  zv53D1: ['zv53D1', 1], zv53D2: ['zv53D2', 1], ds53D4: ['ds53D4', 1], zv53D4: ['zv53D4', 1], pm53D1: ['pm53D1', 1],
++  ds53D5: ['ds53D5', 1], zv53D3: ['zv53D3', 1], zv53g5: ['zv53g5', 1], zv53A: ['zv53A', 1], zv53B: ['zv53B', 1],
++  zv53C: ['zv53C', 1], zv53D: ['zv53D', 1], zv53D9: ['zv53D9', 1], zv53D5: ['zv53D5', 1], zv53D6: ['zv53D6', 1],
++  zv53D7: ['zv53D7', 1], zv53D8: ['zv53D8', 1], zv53C5: ['zv53C5', 1], zv53C6: ['zv53C6', 1], zv53C7: ['zv53C7', 1],
++  zv53g6: ['zv53g6', 1], zv53g7: ['zv53g7', 1], zv53g8: ['zv53g8', 1],
+   /* E5C3 VOICES END */
+   /* E5C3 FX BEGIN: v31.0, episode 5 chapter 3's effects, beds and music (masters/v31.0/sound/STING_ROWS.txt; every pick and why in masters/v31.0/sound/picks.json) */
+   u53amulet: ['u53amulet', 1],      // fx, 2.57 s, cue ~0.8: his LP Phiboon amulet put on: BLOW appears (R34); its hit at 0.06 s
+diff --git a/src/voicelines.js b/src/voicelines.js
+index 8897fbeb..24db0912 100644
+--- a/src/voicelines.js
++++ b/src/voicelines.js
+@@ -3194,6 +3194,14 @@
+       text: "I was not choosing the words; they simply came out.", secs: 3.13 },
+     { id: "ds53d1", who: "desmond53", ch: "e5c3", where: "the door film, behind him",
+       text: "Brother...!", secs: 1.13 },
++    { id: "ds53d2", who: "desmond53", ch: "e5c3", where: "the door film: Desmond pulling him up",
++      text: "You okay? Can you stand? Come, hold my arm.", secs: 3.24 },
++    { id: "zv53d3", who: "jamesAdult", ch: "e5c3", where: "the door film",
++      text: "Don't look inside.", secs: 1.37 },
++    { id: "ds53d3", who: "desmond53", ch: "e5c3", where: "the door film",
++      text: "I'm not looking. I'm not looking!", secs: 2.62 },
++    { id: "zv53d4", who: "jamesAdult", ch: "e5c3", where: "the door film, into the retreat",
++      text: "The lift. Go.", secs: 1.45 },
+     { id: "zv53e1", who: "jamesAdult", ch: "e5c3", where: "BACK AWAY: the first time he sees the thing through Spirit Vision (R24, his words)",
+       text: "For the first time, I'm not able to make out fully what it is.", secs: 4.49 },
+     { id: "ds53b1", who: "desmond53", ch: "e5c3", where: "BACK AWAY: at the lift, the numbers climbing",
+@@ -3236,6 +3244,22 @@
+       text: "Brother... what was that?", secs: 2.23 },
+     { id: "zv53l2", who: "jamesAdult", ch: "e5c3", where: "the lift going down",
+       text: "I don't know. But whatever it is, it doesn't want us there.", secs: 4.97 },
++    { id: "ds53l2", who: "desmond53", ch: "e5c3", where: "the lift going down",
++      text: "I was sitting on that bed. I even took my shoes off.", secs: 3.96 },
++    { id: "zv53l3", who: "jamesAdult", ch: "e5c3", where: "the lift going down",
++      text: "Did you say anything in there? Touch anything?", secs: 2.73 },
++    { id: "ds53l3", who: "desmond53", ch: "e5c3", where: "the lift going down",
++      text: "No! I only said, wah, so cold. That's all. Is that bad?", secs: 5.03 },
++    { id: "zv53l4", who: "jamesAdult", ch: "e5c3", where: "the lift going down",
++      text: "No, no. That's fine.", secs: 1.77 },
++    { id: "ds53l4", who: "desmond53", ch: "e5c3", where: "the lift going down; he looks down at it, we do not",
++      text: "Then why is your hand shaking?", secs: 2.18 },
++    { id: "zv53l5", who: "jamesAdult", ch: "e5c3", where: "the lift going down",
++      text: "It hit me quite hard. Give me a minute.", secs: 3.19 },
++    { id: "ds53l5", who: "desmond53", ch: "e5c3", where: "the lift going down",
++      text: "Take your time. ...My bag is still inside.", secs: 3.32 },
++    { id: "zv53l6", who: "jamesAdult", ch: "e5c3", where: "the lift, the doors open on the hall",
++      text: "Leave it. We'll ask the hotel.", secs: 2.09 },
+     { id: "zv53A1", who: "jamesAdult", ch: "e5c3", where: "A: at the counter (also B's room change)",
+       text: "Sorry, miss. Room five oh eight. Can we change his room?", secs: 3.69 },
+     { id: "pm53A1", who: "pim53", ch: "e5c3", where: "A: Pim, a key off the board (also B's)",
+diff --git a/tools/face/lates/e5c3.mjs b/tools/face/lates/e5c3.mjs
+index 89c4989f..1396d718 100644
+--- a/tools/face/lates/e5c3.mjs
++++ b/tools/face/lates/e5c3.mjs
+@@ -3,6 +3,6 @@ import fs from 'node:fs'; import { fromFolk } from './fromfolk.mjs';
+ export const source = 'src/chapters/e5/e5c3.js', lines = 'assets/faces-e5c3.json', heads = Object.fromEntries(Object.entries({ desmond: 'p53desmondhf.glb', lily: 'p53lilyhf.glb', pim: 'p53pimhf.glb' }).filter(([, f]) => fs.existsSync(new URL('../../../assets/' + f, import.meta.url)))), key = (w) => heads[w].slice(0, -4);
+ export const timed = ['open', 'door', 'lift', 'endA', 'endB', 'endC', 'endD'], film = (id) => /^end/.test(id) ? id[3] : id;
+ /* what Desmond says in play, in the order it is heard */
+-const SAID = /^(ds53(k1|u1|u2|f1|b1|b2|b3|b4))$/; export const playLines = (src, w) => (w === 'desmond' ? [...new Set([...src.matchAll(/(?:say|sayFrom|backSay|queueLine)\((?:P, )?'(ds53\w+)'/g)].map(m => m[1]))].filter(k => SAID.test(k)) : []);
++const SAID = /^ds53[kufb]\d+$/; export const playLines = (src, w) => (w === 'desmond' ? [...new Set([...src.matchAll(/(?:say|sayFrom|backSay|queueLine)\((?:P, )?'(ds53\w+)'/g)].map(m => m[1]))].filter(k => SAID.test(k)) : []);
+ export const asks = (R) => fromFolk({ what: 'e5c3', from: 'const FACED53 = [', to: '/* (by this name the standing motion check reads every face of a chapter', play: heads.desmond ? { desmond: 1 } : {},
+   give: { FULL53: (n) => (heads[n] || n + '.none').slice(0, -4), DATA: { assets: ['p53faces'] }, LIFE53: {}, noseDark() {}, PITS53: {}, foldLit() {}, phase: 'knock' } }, R);
+diff --git a/tools/face/lates/rig.mjs b/tools/face/lates/rig.mjs
+index c712ab8a..19e7a8bf 100644
+--- a/tools/face/lates/rig.mjs
++++ b/tools/face/lates/rig.mjs
+@@ -9,7 +9,7 @@ async function headOf(file) {
+   const acc = (i) => { const a = J.accessors[i], S = SIZE[a.type], v = a.bufferView === undefined ? null : J.bufferViews[a.bufferView], o = v ? pull(a.bufferView, a.byteOffset || 0, a.count, S, a.componentType, a.normalized, v.byteStride) : new Float32Array(a.count * S), p = a.sparse; if (p) { const at = pull(p.indices.bufferView, p.indices.byteOffset || 0, p.count, 1, p.indices.componentType, false, 0), to = pull(p.values.bufferView, p.values.byteOffset || 0, p.count, S, a.componentType, a.normalized, 0); for (let k = 0; k < p.count; k++) for (let c = 0; c < S; c++) o[at[k] * S + c] = to[k * S + c]; } return new THREE.BufferAttribute(o, S); };
+   const me = J.meshes.find(m => m.extras && (m.extras.targetNames || []).includes('foldNasoLeft')); if (!me) throw new Error(file + ': no face made by the recipe in it'); const p = me.primitives[0], g = new THREE.BufferGeometry(); g.setAttribute('position', acc(p.attributes.POSITION)); const { targetNames, ...user } = me.extras; if (p.targets) { g.morphAttributes.position = p.targets.map(t => acc(t.POSITION)); return { g, names: targetNames, user }; }
+   /* (28 Dec 2026: a head whose movements stand in its file as the list the card draws from, tools/face/listpack.mjs: opened by the game's own reader) */
+-  const d = J.meshes.find(m => m.name === 'fxd'); if (!d) throw new Error(file + ': a face without its movements'); const raw = (i, T) => { const a = J.accessors[i], u = view(a.bufferView); return new THREE.BufferAttribute(new T(u.buffer, u.byteOffset + (a.byteOffset || 0), a.count * 4), 4); }, o = new THREE.Mesh(new THREE.BufferGeometry()), box = new THREE.Group(); o.name = 'fxd'; o.userData = d.extras; o.geometry.setAttribute('_a', raw(d.primitives[0].attributes._A, Int16Array)); o.geometry.setAttribute('_b', raw(d.primitives[0].attributes._B, Int8Array)); box.add(o); const K = FACES.kept(box); return { g, names: K.names, user: { ...user, fxL: K.L } };
++  const d = J.meshes.find(m => m.name === 'fxd'); if (!d) throw new Error(file + ': a face without its movements'); const raw = (i, T) => { const a = J.accessors[i], u = view(a.bufferView); return new THREE.BufferAttribute(new T(u.buffer, u.byteOffset + (a.byteOffset || 0), a.count * 4), 4); }, o = new THREE.Mesh(new THREE.BufferGeometry()), box = new THREE.Group(); o.name = 'fxd'; o.userData = d.extras; o.geometry.setAttribute('_a', raw(d.primitives[0].attributes._A, Int16Array)); o.geometry.setAttribute('_b', raw(d.primitives[0].attributes._B, Int8Array)); box.add(o); const K = await FACES.kept(box, false); return { g, names: K.names, user: { ...user, fxL: K.L } };
+ }
+ export async function rig(CH) {
+   const C = await import('./' + CH + '.mjs'), src = fs.readFileSync(path.join(ROOT, C.source), 'utf8'), BOOK = FACES.book(JSON.parse(fs.readFileSync(path.join(ROOT, C.lines), 'utf8'))), times = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/face/lates', CH + '.json'), 'utf8'));
+diff --git a/tools/face/mouthnew.mjs b/tools/face/mouthnew.mjs
+index a1514b04..f4df8aa1 100644
+--- a/tools/face/mouthnew.mjs
++++ b/tools/face/mouthnew.mjs
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env node
+-/* tools/face/mouthnew.mjs <head .glb> <out .glb> <moments .json> [--show=3.0] [--low=1.2] [--teeth=1] · ANOTHER INSIDE FOR A HEAD'S MOUTH, EVERYTHING ELSE OF ITS FILE BIT FOR BIT AS IT WAS (HEADS, 28 Dec 2026).
++/* tools/face/mouthnew.mjs <head .glb> <out .glb> <moments .json> [--show=3.0] [--low=1.2] [--teeth=1] [--held=0] · ANOTHER INSIDE FOR A HEAD'S MOUTH, EVERYTHING ELSE OF ITS FILE BIT FOR BIT AS IT WAS (HEADS, 28 Dec 2026).
+    WHY: two judges who did not know which was new, of nine people of episode 5 chapter 4 whose mouths had just been given to them: "grey jagged shards like torn paper, uneven, sitting low in the mouth and slanting"; "a flat black slot with three white specks"; "only a flat strip of lower teeth, no
+    upper teeth and no tongue". Measured on their own lines (163 of them): the upper teeth's edge stood a millimetre under the lip or behind it, so they were hardly ever seen, while whatever draws the lower lip down (an "oh", an "eh") bared the lower ones to their necks, each a peg of fifty points by
+    itself, the side ones let down for a jaw opened far wider than speech ever opens it (a line's jaw stands at a fifth, not at half).
+@@ -82,9 +82,15 @@ const np = V.length, KM = [...new Set([...MV, ...Object.keys(JAW)])], TG = []; f
+ const LF = (() => { let z = -1e9; for (let i = 0; i < n; i++) if (Math.abs(P[i * 3] - XM) < 6 && Math.abs(P[i * 3 + 1] - YL) < 11) z = Math.max(z, P[i * 3 + 2]); return z; })(), outward = (F) => { const d = new Float64Array(np * 3); for (let i = ROW0; i < np; i++) { const far = Math.abs(V[i][1] - YL), sk = far > 5 ? skinAt(V[i][0], V[i][1]) - 1.4 - V[i][2] : 1e9, side = 1 - 0.55 * sst(8, 24, Math.abs(V[i][0] - XM)); d[i * 3 + 2] = Math.max(0, Math.min(F * side, sk)); } return d; }, FWD = opt('out', -1) < 0 ? 0 : Math.max(0, Math.min(6, LF - opt('out', 4.5) - ZU));
+ const GAP = FA.extras.gap || {}, GAP0 = FA.extras.gap0 || [0, 0, 0, 0, 0], open3 = (w) => { let g = 0; for (let j = 1; j < 4; j++) { g += GAP0[j]; Q.names.forEach((k, i) => { if (w[i] && GAP[k]) g += w[i] * GAP[k][j]; }); } return sst(0.8, 3.0, g / 3); };
+ /* THE PROOF, over real moments of this face (`all`: some two hundred, the furthest of every movement among them), from in front and from forty degrees either side: how much of the inside is seen where skin should cover it, and how much of an open mouth looks past the bag at nothing (square millimetres, the worst) */
+-const PROOF = (() => { if (!Q.all) return null; const only = (OUTD) => { const ids = [], ren = new Int32Array(n).fill(-1); for (let i = 0; i < n; i++) if (Math.abs(P[i * 3] - XM) < HW + 26 && Math.abs(P[i * 3 + 1] - YL) < 46 && P[i * 3 + 2] > ZL - 60) { ren[i] = ids.length; ids.push(i); } const fi = acc(fp.indices), F = []; for (let i = 0; i < fi.length; i += 3) if (ren[fi[i]] >= 0 && ren[fi[i + 1]] >= 0 && ren[fi[i + 2]] >= 0) F.push([ren[fi[i]], ren[fi[i + 1]], ren[fi[i + 2]]]);
++const HELDBY = {}, PROOF = (() => { if (!Q.all) return null; const only = (OUTD) => { const ids = [], ren = new Int32Array(n).fill(-1); for (let i = 0; i < n; i++) if (Math.abs(P[i * 3] - XM) < HW + 26 && Math.abs(P[i * 3 + 1] - YL) < 46 && P[i * 3 + 2] > ZL - 60) { ren[i] = ids.length; ids.push(i); } const fi = acc(fp.indices), F = []; for (let i = 0; i < fi.length; i += 3) if (ren[fi[i]] >= 0 && ren[fi[i + 1]] >= 0 && ren[fi[i + 2]] >= 0) F.push([ren[fi[i]], ren[fi[i + 1]], ren[fi[i + 2]]]);
+   const M = ids.length, FP = new Float32Array(M * 3), FD = Q.names.map(k => { const t = fn.includes(k) ? acc(fp.targets[fn.indexOf(k)].POSITION) : null, o = new Float32Array(M * 3); if (t) ids.forEach((i, j) => { for (let c = 0; c < 3; c++) o[j * 3 + c] = t[i * 3 + c] * K; }); return o; }); ids.forEach((i, j) => { for (let c = 0; c < 3; c++) FP[j * 3 + c] = P[i * 3 + c]; }); const mi = TG.map(([k]) => Q.names.indexOf(k)), px = 3, Wd = 200, Hd = 200, zs = new Float32Array(Wd * Hd), zm = new Float32Array(Wd * Hd), sg = new Int8Array(Wd * Hd);
+   const ras = (A, Tn, Z, G) => { for (const [a, c, d] of Tn) { const ax = A[a * 3], ay = A[a * 3 + 1], bx = A[c * 3], by = A[c * 3 + 1], cx = A[d * 3], cy = A[d * 3 + 1], ar = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (Math.abs(ar) < 1e-6) continue; const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)), x1 = Math.min(Wd - 1, Math.floor(Math.max(ax, bx, cx) - 0.5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)), y1 = Math.min(Hd - 1, Math.floor(Math.max(ay, by, cy) - 0.5)); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const u = x + 0.5, v = y + 0.5, w0 = ((bx - u) * (cy - v) - (by - v) * (cx - u)) / ar, w1 = ((cx - u) * (ay - v) - (cy - v) * (ax - u)) / ar, w2 = 1 - w0 - w1; if (w0 < 0 || w1 < 0 || w2 < 0) continue; const z = w0 * A[a * 3 + 2] + w1 * A[c * 3 + 2] + w2 * A[d * 3 + 2], q = y * Wd + x; if (z > Z[q]) { Z[q] = z; if (G) G[q] = ar > 0 ? 1 : -1; } } } };
++  /* AND AT EVERY REAL MOMENT, where asked (`--held=1.5`, 28 Dec 2026, e5c3's Pim): a face made smiling whose smile is taken back (mix.mjs `made`) draws its chin in over the piece, and the lowest edge of the lower gum, clear of the skin at rest, stood out under her lip as a small black slot. So whatever of the bag, a gum or the
++     tongue comes nearer to the skin before it than this, seen from in front at any of them, goes back by what it lacks. Not asked, nothing here runs and the piece is the same to the last bit */
++  const HELD = opt('held', 0); if (HELD) { const rims = NBAG + rim[0].length + rim[1].length, firm = V.map((p, i) => C[i][1] > 0.2 || (i >= NBAG && i < rims) || (i < NBAG && Math.floor(i % (RING.length * NCOL) / NCOL) < 2)), soft = T.filter(t => !t.some(i => firm[i])); let went = 0;
++    for (let pass = 0; pass < 6; pass++) { const back = new Float32Array(np); for (const w of Q.all) { const A = FP.slice(), D = new Float32Array(np * 3); w.forEach((v, k) => { if (Math.abs(v) > 0.004) { const d = FD[k]; for (let i = 0; i < A.length; i++) A[i] += v * d[i]; } }); for (let i = 0; i < np; i++) for (let c = 0; c < 3; c++) D[i * 3 + c] = V[i][c]; TG.forEach(([k, d], q) => { const v = mi[q] < 0 ? 0 : w[mi[q]]; if (Math.abs(v) > 0.004) for (let i = 0; i < D.length; i++) D[i] += v * d[i]; }); for (const B of [A, D]) for (let i = 0; i < B.length; i += 3) { B[i] = (B[i] - XM) * px + Wd / 2; B[i + 1] = -(B[i + 1] - YL + 6) * px + Hd / 2; B[i + 2] -= ZL - 12; } zs.fill(-1e9); sg.fill(0); ras(A, F, zs, sg);
++        for (const t of soft) { const [a, c, d] = t, ax = D[a * 3], ay = D[a * 3 + 1], bx = D[c * 3], by = D[c * 3 + 1], cx = D[d * 3], cy = D[d * 3 + 1], ar = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (Math.abs(ar) < 1e-6) continue; const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)), x1 = Math.min(Wd - 1, Math.floor(Math.max(ax, bx, cx) - 0.5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)), y1 = Math.min(Hd - 1, Math.floor(Math.max(ay, by, cy) - 0.5)); let need = 0; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const u = x + 0.5, v = y + 0.5, w0 = ((bx - u) * (cy - v) - (by - v) * (cx - u)) / ar, w1 = ((cx - u) * (ay - v) - (cy - v) * (ax - u)) / ar, w2 = 1 - w0 - w1, q = y * Wd + x; if (w0 < 0 || w1 < 0 || w2 < 0 || sg[q] >= 0 || zs[q] < -14) continue; need = Math.max(need, w0 * D[a * 3 + 2] + w1 * D[c * 3 + 2] + w2 * D[d * 3 + 2] - zs[q] + HELD); } if (need > 0) for (const i of t) back[i] = Math.max(back[i], need); } }
++      let most = 0; for (let i = 0; i < np; i++) if (back[i] > 0) { V[i][2] -= back[i]; most = Math.max(most, back[i]); went = Math.max(went, back[i]); } if (most < 0.05) break; } HELDBY.went = went; }
+   let out = [0, ''], hole = [0, '']; for (const yaw of [0, 40, -40]) { const cs = Math.cos(yaw * Math.PI / 180), sn = Math.sin(yaw * Math.PI / 180), turn = (A) => { for (let i = 0; i < A.length; i += 3) { const x = A[i] - XM, y = A[i + 1] - YL, z = A[i + 2] - ZL + 12; A[i] = (x * cs - z * sn) * px + Wd / 2; A[i + 1] = -(y + 6) * px + Hd / 2; A[i + 2] = x * sn + z * cs; } return A; }; Q.all.forEach((w, s) => { if (yaw && s % 3) return; const A = FP.slice(), D = new Float32Array(np * 3); w.forEach((v, k) => { if (Math.abs(v) > 0.004) { const d = FD[k]; for (let i = 0; i < A.length; i++) A[i] += v * d[i]; } }); for (let i = 0; i < np; i++) for (let c = 0; c < 3; c++) D[i * 3 + c] = V[i][c]; TG.forEach(([k, d], q) => { const v = mi[q] < 0 ? 0 : w[mi[q]]; if (Math.abs(v) > 0.004) for (let i = 0; i < D.length; i++) D[i] += v * d[i]; }); if (OUTD) { const k = open3(w); if (k > 1e-3) for (let i = 2; i < D.length; i += 3) D[i] += k * OUTD[i]; } turn(A); turn(D); zs.fill(-1e9); zm.fill(-1e9); sg.fill(0); ras(A, F, zs, sg); ras(D, T, zm, null);
+       let o1 = 0; for (let q = 0; q < zs.length; q++) if (zm[q] > zs[q] + 0.05 && zs[q] > -14 && sg[q] < 0) o1++; o1 /= px * px; if (o1 > out[0]) out = [o1, `${yaw} degrees, moment ${s}`]; let h = 0; for (let y = 2; y < Hd - 2; y++) for (let x = 2; x < Wd - 2; x++) { const q = y * Wd + x; if (zs[q] < -1e8 && zm[q] < -1e8) { let l = 0, r = 0, u = 0, d = 0; for (let i = 1; i < 60 && x - i >= 0; i++) if (zs[q - i] > -1e8) { l = 1; break; } for (let i = 1; i < 60 && x + i < Wd; i++) if (zs[q + i] > -1e8) { r = 1; break; } for (let i = 1; i < 60 && y - i >= 0; i++) if (zs[q - i * Wd] > -1e8) { u = 1; break; } for (let i = 1; i < 60 && y + i < Hd; i++) if (zs[q + i * Wd] > -1e8) { d = 1; break; } if (l && r && u && d) h++; } } h /= px * px; if (h > hole[0]) hole = [h, `${yaw} degrees, moment ${s}`]; }); } return { out, hole }; };
+   const flat = only(null); if (!FWD) return flat; let a = 0, b = FWD, best = flat; const cap = Math.max(0.6, flat.out[0] + 0.3); for (let t = 0; t < 4 && b > 0.4; t++) { const F = t ? (a + b) / 2 : b, d = outward(F), r = only(d); if (r.out[0] <= cap) { a = F; best = { ...r, fwd: F, d }; if (!t) break; } else b = F; } if (best.d) TG.push(['~out', best.d]); return best; })();
+@@ -105,4 +111,4 @@ const used = new Set(), mark = (a) => { if (a !== undefined) used.add(a); }; for
+ J.accessors.forEach((a, i) => { if (!used.has(i)) return; amap.set(i, AC.length); AC.push({ ...a, bufferView: vmap.get(a.bufferView) }); }); NEW.forEach(([a, pi], q) => { amap.set(J.accessors.length + q, AC.length); AC.push({ ...a, bufferView: pv[pi] }); }); const re = (a) => amap.get(a);
+ for (const m of J.meshes) for (const p of m.primitives) { for (const k in p.attributes) p.attributes[k] = re(p.attributes[k]); p.indices = re(p.indices); for (const t of p.targets || []) for (const k in t) t[k] = re(t[k]); } for (const s of J.skins || []) s.inverseBindMatrices = re(s.inverseBindMatrices); for (const q of J.animations || []) for (const s of q.samplers) { s.input = re(s.input); s.output = re(s.output); } for (const i of J.images || []) if (i.bufferView !== undefined) i.bufferView = vmap.get(i.bufferView);
+ J.bufferViews = BV; J.accessors = AC; const tail = (4 - o % 4) % 4; if (tail) { segs.push(Buffer.alloc(tail)); o += tail; } J.buffers[0].byteLength = o; J.buffers[1].byteLength = fb; let js = Buffer.from(JSON.stringify(J), 'utf8'); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 32)]); const hd = Buffer.alloc(20), ch = Buffer.alloc(8); hd.writeUInt32LE(0x46546c67, 0); hd.writeUInt32LE(2, 4); hd.writeUInt32LE(28 + js.length + o, 8); hd.writeUInt32LE(js.length, 12); hd.writeUInt32LE(0x4e4f534a, 16); ch.writeUInt32LE(o, 0); ch.writeUInt32LE(0x004e4942, 4); fs.writeFileSync(OUT, Buffer.concat([hd, js, ch, ...segs]));
+-if (!QUIET) console.log(`${OUT.split('/').pop()}: ${(b.length / 1e6).toFixed(2)} -> ${((28 + js.length + o) / 1e6).toFixed(2)} MB; the lips ${(2 * HW).toFixed(0)} mm wide, ${S.length} places; ${np} points (${OP.length / 3} before), ${TG.length} movements (${mn.length} before); the upper edge ${(YL - yU).toFixed(1)} mm under the lips' line, its front ${(ZL - ZU).toFixed(1)} mm behind it; the lower ${(YL - yB).toFixed(1)} under it at rest, ${(FO * 100).toFixed(0)} % of the way with a lip drawn down\n   ` + seen.join(' | ') + `\n   behind the skin by ${CLEAR} mm: moved back ${moved.toFixed(1)} at the most` + (PROOF ? `; over ${Q.all.length} real moments: through the skin at the worst ${PROOF.out[0].toFixed(2)} sq mm (${PROOF.out[1]}), past the bag ${PROOF.hole[0].toFixed(2)} (${PROOF.hole[1]}); open, the rows come ${(PROOF.fwd || 0).toFixed(1)} mm forward` : ''));
++if (!QUIET) console.log(`${OUT.split('/').pop()}: ${(b.length / 1e6).toFixed(2)} -> ${((28 + js.length + o) / 1e6).toFixed(2)} MB; the lips ${(2 * HW).toFixed(0)} mm wide, ${S.length} places; ${np} points (${OP.length / 3} before), ${TG.length} movements (${mn.length} before); the upper edge ${(YL - yU).toFixed(1)} mm under the lips' line, its front ${(ZL - ZU).toFixed(1)} mm behind it; the lower ${(YL - yB).toFixed(1)} under it at rest, ${(FO * 100).toFixed(0)} % of the way with a lip drawn down\n   ` + seen.join(' | ') + `\n   behind the skin by ${CLEAR} mm: moved back ${moved.toFixed(1)} at the most` + (HELDBY.went !== undefined ? `, and ${HELDBY.went.toFixed(1)} more at a step to stand ${opt('held', 0)} behind it at every moment` : '') + (PROOF ? `; over ${Q.all.length} real moments: through the skin at the worst ${PROOF.out[0].toFixed(2)} sq mm (${PROOF.out[1]}), past the bag ${PROOF.hole[0].toFixed(2)} (${PROOF.hole[1]}); open, the rows come ${(PROOF.fwd || 0).toFixed(1)} mm forward` : ''));
+diff --git a/tools/face/pass.json b/tools/face/pass.json
+index e1714b7f..e5c38a46 100644
+--- a/tools/face/pass.json
++++ b/tools/face/pass.json
+@@ -3136,5 +3136,53 @@
+    "pinholes": 0,
+    "threads": 0
+   }
++ },
++ "cbeb529d491ed22b031e89365ebbd6ab65deaf80de3007e64ba55f432473d599": {
++  "file": "p53desmondhf.glb",
++  "on": "2026-12-28",
++  "read": {
++   "shapes": 0,
++   "sheets": 0,
++   "two_sets": 0,
++   "hole": 0.194,
++   "inside": 0.005,
++   "mouth_hole": 0.312,
++   "mouth_shut": 0.062,
++   "teeth": 0.377,
++   "seam": 0.0,
++   "between": -0.002,
++   "nostril": 0.058,
++   "over_eyes": 0.045,
++   "under_eyes": 0.66,
++   "brow_gap": -9.524,
++   "lid_tone": 0.643,
++   "lid_tone_high": 0.695,
++   "lid_rough": 3.444,
++   "lid_red": 0.986,
++   "lash_even": 0.142,
++   "eye_high": 7.521,
++   "eyes_alike": 0.21,
++   "eye_wide": 24.363,
++   "eyes_alike_wide": 0.675,
++   "depth": 6.239,
++   "depth_most": 6.944,
++   "ball": 0.754,
++   "foremost": 0.928,
++   "hood": 22.143,
++   "lash_root": 0.6,
++   "lash_sunk": 0.233,
++   "lash_off": 0.905,
++   "lash_kept": 0.707,
++   "lash_much": 8.008,
++   "lash_reach": 0.059,
++   "dots": 0.0,
++   "outline": 0.25,
++   "white": 0.001,
++   "lash_brown": 0.452,
++   "lash_dark": 0.228,
++   "light": 9.972,
++   "pinholes": 0,
++   "threads": 0
++  }
+  }
+ }
+\ No newline at end of file
+diff --git a/tools/face/standard.json b/tools/face/standard.json
+index 1aa02b78..a6d941a0 100644
+--- a/tools/face/standard.json
++++ b/tools/face/standard.json
+@@ -422,17 +422,6 @@
+     "pinholes": "the check opens his mouth, and his file carries no movement of a voice: he says nothing in this chapter and his lips never part (c_zzface.js MUTE54; finish.sh) (5.00 dots, at most 4)"
+    }
+   },
+-  "0ba5aba05f2e41ab": {
+-   "file": "p53desmondhf.glb",
+-   "limits": {
+-    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.52 mm, at least 8)",
+-    "hood": "the glasses' frame stands over the lid: the bare twin has no such step (22.14 mm, at most 2.8)",
+-    "hole": "a fifth of a square millimetre between the glasses and the skin, not seen in the near pictures (0.19 sq mm, at most 0.05)",
+-    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.44 of 100, at most 2.5)",
+-    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.04 times, at least 0.6)",
+-    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.66 times, at least 0.7)"
+-   }
+-  },
+   "2659dfedf81bf0b3": {
+    "file": "p53lilyhf.glb",
+    "limits": {
+@@ -505,6 +494,17 @@
+     "nostril": "the nostrils' paint as delivered (R200); darkened at run time where the chapter does so (0.80 times, at most 0.45)",
+     "light": "the light of a strong anger at the outer end of his right lid, where the shelf over the eye was made one skin (ryanhead.py): one point in 250 more than 30 degrees off; drawn as the chip draws it no edge is seen (anger, fear, half a blink), and he is never angry here (18.24 degrees, at most 12)"
+    }
++  },
++  "cbeb529d491ed22b": {
++   "file": "p53desmondhf.glb",
++   "limits": {
++    "eye_high": "the eye as delivered (R200: nobody is rebuilt) (7.52 mm, at least 8)",
++    "hood": "the glasses' frame stands over the lid: the bare twin has no such step (22.14 mm, at most 2.8)",
++    "hole": "a fifth of a square millimetre between the glasses and the skin, not seen in the near pictures (0.19 sq mm, at most 0.05)",
++    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye at 1,688 points (near pictures, half down and shut) (3.44 of 100, at most 2.5)",
++    "over_eyes": "the shade painted over the eyes as delivered (R200: not a point of paint changed) (0.04 times, at least 0.6)",
++    "under_eyes": "the shade painted under the eyes as delivered (R200: not a point of paint changed) (0.66 times, at least 0.7)"
++   }
+   }
+  }
+ }
+\ No newline at end of file
+diff --git a/tools/filmcheck/e5c3/allow.json b/tools/filmcheck/e5c3/allow.json
+index 101d97f1..2c3acd2d 100644
+--- a/tools/filmcheck/e5c3/allow.json
++++ b/tools/filmcheck/e5c3/allow.json
+@@ -138,5 +138,15 @@
+   "t1": 38.97,
+   "worst": 34.7,
+   "why": "508's door slams shut by itself across the corridor and the floor he lies on takes the knock (R53: \"creepy and scary\"); it dies in half a second"
++ },
++ {
++  "film": "open",
++  "kind": "face",
++  "who": "zavier",
++  "note": "per cent of the eye shut, and no blink: half closed",
++  "t0": 7.6,
++  "t1": 11.8,
++  "worst": 95.0,
++  "why": "HE GREETS THE LITTLE HOUSE: his eyes go down before his head does and stay shut while it is down (c_zzahim.js; two readers of the opening, 28 Dec 2026: \"he bows staring into the lens, white lamps in his pupils: possessed, not praying\"). Seen by this check since it reads the faces of a chapter whose people are ctx.faces.folk's too"
+  }
+ ]
+diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
+index eef1f9f7..48e36fb9 100644
+--- a/tools/filmcheck/page.js
++++ b/tools/filmcheck/page.js
+@@ -174,7 +174,7 @@
+       /* (R184 to R186, 24 Dec 2026, of builds 175 and 176, which had passed everything here: "Cheryl's eyes are always half closed all the time and overly twitchy and overly dramatic. Zavier's eyes also have that problem plus ... a smirk and smug for no
+          reason"; "extremely rigid and stiff looking") A FACE IS STILL AND ITS EYES ARE OPEN. Read off the engine's own face, asleep, taken and crying left out: an eye less than four fifths open for longer than a blink and a glance (what the upper lid comes down with a look downward is the look's, a quarter of the eye for the whole look, as on real people); one side of a mouth
+          by itself; brows, lids, cheeks and corners turning back on themselves too often; any of them thrown. On build 176 her eyes failed it for 99 % of the opening and a mouth went one-sided for 85 to 91 % of the night */
+-      const QI = typeof FACE !== 'undefined' && FACE.I, a = P.fv; if (QI && a && !(F.as > 0.02 || F.tk > 0.02 || F.cr > 0.02)) { const m = (n) => 0.5 * (a[QI[n + 'Left']] + a[QI[n + 'Right']]), d = (n) => Math.abs(a[QI[n + 'Left']] - a[QI[n + 'Right']]);
++      const QI = (typeof FACE !== 'undefined' && FACE.I) || (typeof ctx !== 'undefined' && ctx.faces && ctx.faces.I), a = P.fv; if (QI && a && !(F.as > 0.02 || F.tk > 0.02 || F.cr > 0.02)) { const m = (n) => 0.5 * (a[QI[n + 'Left']] + a[QI[n + 'Right']]), d = (n) => Math.abs(a[QI[n + 'Left']] - a[QI[n + 'Right']]);
+         const op = (1 - Math.max(0, m('eyeBlink') - 0.26 * m('eyeLookDown'))) * (1 - 0.235 * m('eyeSquint') - 0.10 * m('cheekSquint') - 0.073 * m('noseSneer')); if (op > 0.80 || c.op == null) c.op = t; else if (t - c.op > 1.1) fault('face', w, t, (1 - op) * 100, 'per cent of the eye shut, and no blink: half closed');
+         const sd = Math.max(d('mouthSmile'), d('mouthDimple'), d('mouthFrown'), d('mouthPress'), a[QI.mouthLeft], a[QI.mouthRight]); if (sd < 0.06 || c.sd == null) c.sd = t; else if (t - c.sd > 0.4) fault('face', w, t, sd, 'of one side of the mouth by itself: a smirk');
+         /* (24 Dec 2026, R185: "he keeps having a smirk and smug for no reason") AND NO SMILE ON HIM AT ALL, on both corners alike too: a filmed person's tucked corners came in with build 179 through the one layer his ruling did not stand at, and the line above, which reads one side against the other, was blind to it */

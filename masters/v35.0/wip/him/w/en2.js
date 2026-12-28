@@ -1,1 +1,0 @@
-const J = (o) => JSON.stringify(o, (k, v) => typeof v === 'number' ? +v.toFixed(1) : typeof v === 'function' ? undefined : v); return ['A', 'B', 'C', 'D'].map(k => k + ' ' + J(EN2[k]).slice(0, 1900)).join('\n');

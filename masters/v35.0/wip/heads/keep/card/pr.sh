@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/q; for b in p q; do ENC_DIST=/root/heads/$b/dist timeout 300 node tools/gpu/progs.mjs > /root/heads/progs-$b.txt 2>&1; done; cp /root/heads/lp-q.txt /root/heads/lp-q-old.txt; bash /root/heads/lp.sh > /dev/null 2>&1; echo OK > /root/heads/pr.done

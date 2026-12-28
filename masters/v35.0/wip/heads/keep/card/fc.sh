@@ -1,0 +1,1 @@
+. /root/faceenv/on.sh; cd /root/heads; rm -rf fc; mkdir -p fc; cd q; ls assets/p5*hf.glb assets/p4malahf.glb assets/p4ravihf.glb | nice xargs -P 3 -I{} sh -c 'FACE_JOBS=3 sh tools/face/facecheck {} --no-pass > ../fc/$(basename {} .glb).txt 2>&1'; echo FC_DONE > ../fc/done

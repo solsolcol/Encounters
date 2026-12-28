@@ -43,7 +43,8 @@ s=one(s,"[T.js54f2 - 0.15, null], [T.back + 0.02,","[T.js54f2 - 0.15, null], [T.
 wr('c_zzahim.js',s)
 # ---------------- their faces
 s=rd('c_zzface.js')
-s=one(s,"fence: { ryan: [['bn54f1', 3.9, 6.7]] }","fence: { ryan: [['laugh', -0.2, 2.3], ['ry54f1', -0.7, 3.2]] }")
+s=one(s,"fence: { ryan: [['bn54f1', 3.9, 6.7]] }","fence: { ryan: [['laugh', -0.2, 2.3], ['ry54f1', -0.7, 3.2]], meiling: [['ml54f2', -0.5, 1.2], ['ml54f3', -0.6, 1.0]], desmond: [['ds54f2', -0.5, 1.0], ['ds54f1', -0.5, 1.0]], jason: [['js54f5', -0.5, 1.0], ['js54f3', -0.5, 1.0]], lily: [['ly54f2', -0.6, 1.2]], benny: [['bn54f1', -0.6, 1.0], ['bn54f3', -0.6, 1.2]] }")
 s=one(s,"fence: { ryan: [['js54f2', 0.9, 'js54f3', 0.4, HELD54, 0.7, 0.9],","fence: { ryan: [['js54f2', 0.9, 'zv54f9', 0.4, HELD54, 0.7, 0.9],")
-s=one(s,"        fence: { ...hall, ryan:","        fence: { ...hall, benny: [back, ['ry54f1', 1.7, 'frightened', 0.35]], rose: [back, ['ry54f1', 1.6, 'frightened', 0.45]], lily: [['uneasy', 0.4], ['js54f2', 1.0, 'frightened', 0.6], ['ry54f1', 1.5, 'frightened', 0.8]], meiling: [back, ['ml54f2', 0.2, 'uneasy', 0.6], ['ml54f3', 0.2, 'frightened', 0.6]], ryan:")
+s=one(s,"        fence: { ...hall, ryan:","        fence: { ...hall, benny: [back, ['ry54f1', 1.7, 'frightened', 0.55]], rose: [back, ['ry54f1', 1.6, 'frightened', 0.45]], lily: [['uneasy', 0.4], ['js54f2', 1.0, 'frightened', 0.6], ['ry54f1', 1.5, 'frightened', 0.8]], meiling: [back, ['ml54f2', 0.2, 'uneasy', 0.6], ['ml54f3', 0.2, 'frightened', 0.6]], ryan:")
+s=one(s,"jason: [back, ['js54f3', 0.4, 'doubtful', 0.4]]","jason: [back, ['js54f3', 0.4, 'doubtful', 0.4], ['zv54f4', 0.6, 'uneasy', 0.7]]")
 wr('c_zzface.js',s); print('ok')

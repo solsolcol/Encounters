@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/n; for b in ${@:-o n}; do CH=e5c4 SLOW=4 FROM=e5c3 LIMIT=1500 ENC_DIST=/root/heads/$b/dist OUT=/root/heads/wait/$b node tools/probes/startwait.mjs > /root/heads/wait/$b.txt 2>&1; echo DONE >> /root/heads/wait/$b.txt; done; echo ALL > /root/heads/wait/done

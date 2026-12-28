@@ -1,7 +1,0 @@
-import sys,os
-R=sys.argv[1].rstrip('/')+'/'; f='src/light/index.mjs'; p=R+f; s=open(p,encoding='utf-8').read()
-a="    function person(name, who) {"; assert s.count(a)==1
-s=s.replace(a,"    /* (28 Dec 2026, a judge who did not know: \"neither shoe touches the floor, and the black smudge under him lies apart from the front shoe\": his heel is down, his toe ten centimetres up, and the dark stood under the toe as if it lay on the tile). The shade under each end of a shoe goes by how high THAT end is held: the finale's law has it for the heel alone. For whoever asks it (`toesUp` on the person: src/people/himself.mjs) */\n    const _toe = new THREE.Vector3(); function toes(X) { const P = X.P || X.src(), F = X.plF; if (!P || !P.toesUp || !F || !F.u || !F.toe) return; const C = F.u.uC.value, G = F.u.uG.value, T = F.u.uT.value; for (let i = 0; i < 2; i++) { const b = F.toe[i], B = T[i * 2 + 1]; if (!b) continue; _toe.setFromMatrixPosition(b.matrixWorld); B.y = 0.04 + Math.max(0, _toe.y - (C.y - 0.014 + B.x * G.x + B.z * G.y) - 0.045); } }\n"+a)
-for a,b in (("if (X.floor) L.plFloor(X, U, false, 1); else","if (X.floor) { L.plFloor(X, U, false, 1); toes(X); } else"),("if (X.floor) { L.plFloor(X, U, false, 1); if (K.shadeOrder","if (X.floor) { L.plFloor(X, U, false, 1); toes(X); if (K.shadeOrder")):
-    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
-open(p+'.new','w',encoding='utf-8').write(s); os.replace(p+'.new',p); print('ok',f)

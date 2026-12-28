@@ -1,0 +1,1 @@
+cd /root/heads; while ! grep -q WT_DONE wt.txt; do sleep 2; done; bash mk8.sh "https://d2ol7oe51mr4n9.cloudfront.net/user_3J53F2X7lSuZflZy3TcZYKjTgSA/<id>.tar" d99e0e16812f4464156271a1d4338a0950dd69b8; bash jp5.sh g5; bash fc2.sh > fc2.log 2>&1; bash chk.sh c15

@@ -1,0 +1,4 @@
+. /root/env.sh; cd /root/heads; exec > mk.log 2>&1; date
+rm -rf o n; cp -al /root/enc o; cd o; rm -f .git/index.lock; git fetch -q --depth 1 origin claude/vigilant-maxwell-frsy11 && git checkout -q -f FETCH_HEAD; git log --oneline -1; rm -rf dist; cd ..; cp -al o n
+cd /root/heads/n; for f in .git/index .git/HEAD; do cp --remove-destination $f $f.x && mv $f.x $f; done; git apply --whitespace=nowarn /root/heads/n1.diff && echo LAID; for f in /workspace/fcast/keep3/heads/*.glb /workspace/fcast/keep3/heads/faces-e5c4.json; do cp --remove-destination $f assets/; done; sha256sum assets/p54ryanhf.glb | cut -c1-16
+(cd /root/heads/o; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../o.log 2>&1; echo O_BUILT $? >> ../o.log) & (cd /root/heads/n; python3 -I tools/assemble.py --chapter e5c4 > ../n.log 2>&1; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build >> ../n.log 2>&1; echo N_BUILT $? >> ../n.log) & wait; date; echo MK_DONE

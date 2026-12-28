@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/q; for D in "" 1; do DESK=$D ENC_DIST=/root/heads/p/dist timeout 900 node tools/gpu/latefirsts.mjs e5c4 0.5 > /root/heads/late-p-${D:-0}.txt 2>&1; done; echo ALL > /root/heads/late2.done

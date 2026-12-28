@@ -1,0 +1,6 @@
+# mk8.sh <address of the pack> <whole commit> : p = the tip, q = my first piece on it
+. /root/env.sh; cd /root/heads; exec > mk8.log 2>&1; date; rm -rf up; mkdir up; curl -sSf -o up.tar "$1" && tar xf up.tar -C up; T=$2
+for b in p q; do (cd $b; rm -f .git/index.lock; git checkout -q -f HEAD; git clean -fdq -e node_modules -e dist .; [ "$(git rev-parse HEAD)" = "$T" ] || { git fetch -q --depth 1 origin $T && git checkout -q -f FETCH_HEAD; echo NEW > ../$b.new; }; git log --oneline -1 | cut -c1-90); done
+[ -f p.new ] && (cd p; rm -rf dist dist.refused; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../p.log 2>&1; echo "p BUILT $?"; cd ..; node door1.mjs /root/heads/p /root/heads/p/dist ch-p.js; rm -f p.new q.new) &
+(cd q; git apply --whitespace=nowarn --exclude='masters/v32.0/people/*' ../up/h6.diff && echo LAID; for f in ../up/*.glb ../up/faces-e5c4.json; do cp --remove-destination $f assets/; done; cp ../up/standard.json tools/face/standard.json; cp ../in/e5c4-3.json tools/net/allow/ 2>/dev/null; python3 -I tools/assemble.py --chapter e5c4 2>&1 | tail -1 | cut -c60-240; cp ../hvar.mjs tools/gpu/; cp ../in/pagemem.mjs.txt tools/gpu/pagemem.mjs; rm -rf dist dist.refused; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../q.log 2>&1; echo "q BUILT $?"; cd ..; node door1.mjs /root/heads/q /root/heads/q/dist ch-q.js) &
+wait; date; echo MK_DONE

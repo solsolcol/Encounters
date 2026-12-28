@@ -1,5 +1,0 @@
-#!/bin/bash
-# nearmake.sh · on a free machine: his near body made there from the finale's own (a patch over 2 MB is not sent), then the build. Said in one line
-set -e; W=$PWD; D=/tmp/deps; mkdir -p $D; cd $D; [ -d node_modules/sharp ] || npm i --no-audit --no-fund --silent @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 sharp@0.35.5
-python3 -m venv /tmp/fp 2>/dev/null || python3 -m pip install -q --break-system-packages virtualenv && [ -x /tmp/fp/bin/python ] || python3 -m virtualenv -q /tmp/fp; /tmp/fp/bin/python -m pip install -q numpy==2.5.5 scipy==1.18.1 opencv-python-headless pillow || /tmp/fp/bin/python -m pip install -q numpy scipy opencv-python-headless pillow
-cd $W; [ -f assets/p55zavn.glb ] || ENC_DEPS=$D FACE_PY=/tmp/fp/bin/python sh masters/v35.0/him/near.sh; echo "near body $(sha256sum assets/p55zavn.glb | cut -c1-16)"; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /tmp/build.txt 2>&1 || { tail -5 /tmp/build.txt; exit 1; }; [ -f dist/index.html ]

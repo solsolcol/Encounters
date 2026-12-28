@@ -1,0 +1,871 @@
+diff -ruN tree/masters/v32.0/parts/a_head.js open-src/masters/v32.0/parts/a_head.js
+--- tree/masters/v32.0/parts/a_head.js	2026-12-28 16:33:39.285664867 +0000
++++ open-src/masters/v32.0/parts/a_head.js	2026-12-28 15:51:36.764351241 +0000
+@@ -192,7 +192,6 @@
+        preview chapter, v27.0. Until then nothing of it is deployed: the tracker's rule 1) */
+ 
+     assets: [
+-      'slipper',      // (episode 3's flip-flop, Chad's own model: the one Uncle Benny loses in ending D: c_yfilm.js SLIP54)
+       /* >>> this chapter's own keys: written by masters/v32.0/keys.py (edit its table, not this list) >>> */
+       'p54ryan', 'p54jason', 'p54benny', 'p54rose', 'p54meiling', 'p54lily', 'p54desmond', 'p54ravi', 'p54mala',
+       'p54ryanhf', 'p54jasonhf', 'p53lilyhf', 'p53desmondhf', 'p54bennyhf', 'p54rosehf', 'p54meilinghf', 'p4ravihf',
+@@ -211,7 +210,6 @@
+     ],
+     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
+     reuse: {
+-      slipper: "the rubber slipper that comes off Uncle Benny's foot as he falls (ending D): Chad's own flip-flops, met by the dozen at the temples' doors of episode 3 (chapters 1, 2 and 5), here one, in his dark blue; a thing, not a place or a person, and the one real model of a slipper the game has",
+       flashlight: "Ryan's torch, fallen on the path at his feet under the tree and still on: Chad's own flashlight of episode 2 chapter 3, the torch the player picked up there; a torch, not a place or a person, and the one real model of one the game has (his R57: a pool of light with nothing to cast it)" },
+     /* what it takes from episodes 4 and 5, declared all the same (v17.4: any reuse is declared); b_world.js and c_cast.js
+        add theirs (WORLD_REUSE, CAST_REUSE) */
+diff -ruN tree/masters/v32.0/parts/a_twins.js open-src/masters/v32.0/parts/a_twins.js
+--- tree/masters/v32.0/parts/a_twins.js	2026-12-28 17:15:14.644064561 +0000
++++ open-src/masters/v32.0/parts/a_twins.js	2026-12-28 15:53:12.149747539 +0000
+@@ -1,7 +1,7 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf d8d5a5e8cff5, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf e623e2e2f35a, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 1aca0dcaee78, p53lilyh 1805e9d41f3f, p53lilyhf e25fae3cf76f, p54benny 431d84df35d0, p54bennyh c1b4bec48d64, p54bennyhf b60096a661a7, p54desmond c230b2b0284d, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 13a437352e03, p54jasonh 825cf5460a0a, p54jasonhf b5ebc9a11748, p54lily facb11346218, p54mala dc639d9926c9, p54meiling 2c8ab8642fda, p54meilingh 95b9c5147b97, p54meilinghf e18642a0a963, p54ravi 6bb411b946f9, p54rose 5c0f6cc425ca, p54roseh de1abd6021f2, p54rosehf 6d0156c2f71f, p54ryan 8640f9522bca, p54ryanh 242b99d91848, p54ryanhf 3e5ee4f53add, p55zav fbb0e10c990c, p55zavn dfe1826f5dcf */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf d8d5a5e8cff5, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf e623e2e2f35a, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 1aca0dcaee78, p53lilyh 1805e9d41f3f, p53lilyhf e25fae3cf76f, p54benny 5e0fbd0a6930, p54bennyh c1b4bec48d64, p54bennyhf b60096a661a7, p54desmond f18106de5ec2, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 55904768d115, p54jasonh 825cf5460a0a, p54jasonhf b5ebc9a11748, p54lily 5f309919fd9d, p54mala dc639d9926c9, p54meiling 2c8ab8642fda, p54meilingh 95b9c5147b97, p54meilinghf e18642a0a963, p54ravi 6bb411b946f9, p54rose 07a89750a177, p54roseh de1abd6021f2, p54rosehf 6d0156c2f71f, p54ryan 0d8efad4954d, p54ryanh 242b99d91848, p54ryanhf 3e5ee4f53add, p55zav fbb0e10c990c, p55zavn dfe1826f5dcf */
+     const TWINS54 = {
+       p4malah: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]] },
+       p4malahf: { 0: [210757671, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [3588168921, [-0.07300027466658529, 0.620075075533311, -0.037110507522812586, 0.1119418927579577, 0.9050263985106968, 0.14539017914365063]], 2: [1147578894, [-0.09555345316934723, 0.6296578875087746, -0.07007049775688953, 0.13458662678914762, 0.9564806054872279, 0.25583666493728446]], 3: [1073847151, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
+diff -ruN tree/masters/v32.0/parts/b_yhill.js open-src/masters/v32.0/parts/b_yhill.js
+--- tree/masters/v32.0/parts/b_yhill.js	2026-12-28 17:54:45.910878507 +0000
++++ open-src/masters/v32.0/parts/b_yhill.js	2026-12-28 13:59:04.071981613 +0000
+@@ -291,10 +291,6 @@
+         quad(mSlope, L3(-92, -0.06, -6), L3(92, -0.06, -6), L3(92, -0.06, 72), L3(-92, -0.06, 72));
+         /* the end wall he looks up at; its other three walls; the dark behind the long sides' openings, 2.6 m in */
+         quadUV(mEnd, L3(-W2, 0, 0), L3(W2, 0, 0), L3(W2, EV, 0), L3(-W2, EV, 0));
+-        /* (28 Dec 2026, the fence shot to the talk of R300: "Eh, that window still got curtain." "Where got curtain?" In one of the tall windows of the end wall, the nearest to the board, something pale hangs, a hand inside the opening, for the four seconds in which a light comes to it first; when it is looked for the window is as black as the others. Nobody speaks of it again) */
+-        { const u0 = 4.17, [c, x] = wCanvas(96, 192), r = rng(54991); x.clearRect(0, 0, 96, 192); for (let i = 0; i < 96; i++) { const f = 0.62 + 0.26 * Math.sin(i * 0.31) + 0.12 * Math.sin(i * 0.83 + 1), low = 178 - 9 * Math.abs(Math.sin(i * 0.12 + 0.6)) - r() * 5, v = 150 * f + 46; x.fillStyle = `rgba(${v | 0},${v * 0.97 | 0},${v * 0.88 | 0},${i < 3 || i > 92 ? 0.5 : 0.96})`; x.fillRect(i, 0, 1, low); }
+-          const mC = M({ map: tex(done(THREE, c, false)), transparent: true, roughness: 1, depthWrite: false }); mC.color.setRGB(0.62, 0.62, 0.60); const g = new THREE.BufferGeometry(), q4 = [L3(u0 + 0.05, 4.24, -0.02), L3(u0 + 0.50, 4.24, -0.02), L3(u0 + 0.50, 5.97, -0.02), L3(u0 + 0.05, 5.97, -0.02)]; g.setAttribute('position', new THREE.Float32BufferAttribute([0, 1, 2, 0, 2, 3].flatMap(i => q4[i]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Array.from({ length: 6 }, () => [-TB.tz, 0, TB.tx]).flat(), 3));
+-          const cl = new THREE.Mesh(g, mC); cl.name = 'the pale cloth'; cl.visible = false; cl.renderOrder = 1; gR.add(cl); HILL54.cloth = cl; HILL54.win = L3(u0 + 0.44, 5.1, 0); }
+         quadUV(mSide, L3(-W2, 0, DEP), L3(-W2, 0, 0), L3(-W2, EV, 0), L3(-W2, EV, DEP));
+         quadUV(mSide, L3(W2, 0, 0), L3(W2, 0, DEP), L3(W2, EV, DEP), L3(W2, EV, 0));
+         quad(mWhite, L3(W2, 0, DEP), L3(-W2, 0, DEP), L3(-W2, EV, DEP), L3(W2, EV, DEP));
+diff -ruN tree/masters/v32.0/parts/c_yfilm.js open-src/masters/v32.0/parts/c_yfilm.js
+--- tree/masters/v32.0/parts/c_yfilm.js	2026-12-28 17:54:46.225808499 +0000
++++ open-src/masters/v32.0/parts/c_yfilm.js	2026-12-28 15:24:05.240284842 +0000
+@@ -351,60 +351,48 @@
+     const FENCE = (() => {
+       const order = ['jason', 'rose', 'benny', 'meiling', 'lily', 'desmond', 'ryan', 'ravi', 'mala'], at = {};
+       /* (28 Dec 2026: the same twos as at the supper, who had been set down here and there: metres along the road from the stair's foot, metres across it, and how far each is turned from looking up at it, degrees. The boy has turned half away, back down the road) */
+-      const FENCEAT = { jason: [-2.6, 0.9, -12], meiling: [-3.35, 0.55, 12], rose: [-5.3, 0.35, -12], benny: [-6.1, 0.6, 12], desmond: [-4.4, -1.6, 6], lily: [-8.0, 0.3, -10], ryan: [-8.75, 0.75, 120], ravi: [-6.95, 1.75, 10], mala: [-7.65, 1.5, 16] };
++      const FENCEAT = { jason: [-2.6, 0.9, -12], meiling: [-3.35, 0.55, 12], rose: [-5.3, 0.35, -12], benny: [-6.1, 0.6, 12], desmond: [-4.4, -1.6, 6], lily: [-8.0, 0.3, -10], ryan: [-8.75, 0.75, 64], ravi: [-7.2, 2.4, 10], mala: [-7.95, 2.15, 16] };
+       order.forEach((n) => { const [a, d, deg] = FENCEAT[n], [x, z] = roadPos(RS.stair + a, d), top = roadPos(RS.stair, XS.left - 6);
+         at[n] = { x, z, ry: Math.atan2(top[0] - x, top[1] - z) + rad54(deg) }; });
+       return { at, order };
+     })();
+     /* (28 Dec 2026: nine people who did not move for sixty-six seconds, and he walked through them. At "We go back the same way" they turn for home, one after another: Desmond first, who has waited for nothing else; Auntie Lily with her boy; the old couple; Uncle Benny, and Auntie Rose at his side; Mei Ling; and Jason last, who looks up at it once more. Then he looks back, and the
+-       picture is his own eyes on the house (T.vision, a cut): while nobody sees them they have stopped and wait for him, two by two, each at the very place play has them walk from (c_play.js folSet: LINE.back, STATION.fence.line); he goes past them to the front, and play begins there.
++       picture is his own eyes on the house (T.vision, a cut): while nobody sees them they have come back to him, and stand behind him two by two; and at "Walk faster" they walk in after him, each to the very place play has them walk from (c_play.js folSet: LINE.back, STATION.fence.line): nobody is before him in the film's last picture and behind him in play's first, as they were.
+        `go` the second they begin to turn, after the line's own; `v` metres a second; `d` metres across the road, where they walk) */
+-    const FGO = { desmond: { go: 0.45, v: 1.40, d: -1.05 }, lily: { go: 0.85, v: 1.20, d: -0.15 }, ryan: { go: 1.0, v: 1.24, d: 0.66 }, mala: { go: 1.25, v: 1.17, d: 0.72 }, ravi: { go: 1.4, v: 1.19, d: 1.45 }, rose: { go: 1.55, v: 1.15, d: -0.25 }, benny: { go: 1.75, v: 1.13, d: 0.55 }, meiling: { go: 2.2, v: 1.16, d: 0.6 }, jason: { go: 3.4, v: 1.05, d: 0.35 } };
+-    const FWAYS = new WeakMap();
+-    /* WHAT THEY DO BEFORE THEY GO HOME (28 Dec 2026, to the talk written again whole, R300). JASON cannot stand still: he comes round to Uncle Benny's shoulder to ask it ("Got see anything or not, that time?"), has his laugh, and goes back to the stair; sets one foot for it, and "We stop here. Nobody goes up."; he calls from there, and at his name comes off it. DESMOND has turned his back to the house before
+-       the second joke, and looks at the road home: he asks about the curtain so; half round as Jason shouts; and round to Master Zavier for "Can go?". At "flowers" they stop, all of them; the first who moves is AUNTIE LILY: she comes to her boy, and her hand is on his arm. UNCLE BENNY turns to the boy to say his line; AUNTIE ROSE has turned for home before he says it */
+-    const FJB = [1.26, -171.08], FACTS = {
+-      jason: (T, q) => [{ t: T.bn54f1 + 0.5, go: [[-0.45, -173.95], [0.85, -172.5], [1.42, -171.66], FJB], v: 1.35, up: 0.5, down: 0.8, then: -1.25 }, { t: T.laugh + 0.8, go: [[1.3, -171.75], [0.8, -172.6], [-0.4, -173.95], [q.x, q.z]], v: 1.3, up: 0.6, down: 0.8, then: q.ry },
+-        { t: T.zv54f1 - 0.6, step: [-0.44, 0.10], secs: 0.75 }, { t: T.ly54f1 + 0.45, step: [0.44, -0.10], secs: 0.9 }],
+-      desmond: (T, q) => [{ t: T.js54f4 + 0.9, face: 0.42 }, { t: T.js54f2 + 0.45, face: 1.7 }, { t: T.zv54f2 + 1.3, face: 0.42 }, { t: T.js54f3 - 0.3, face: -2.55 }],
+-      lily: (T) => [{ t: T.ly54f2 - 1.55, face: 1.10 }, { t: T.ly54f2 - 1.45, step: [0.16, 0.05], secs: 0.95 }], benny: (T) => [{ t: T.ry54f2 - 0.6, face: 0.70 }], rose: (T) => [{ t: T.bn54f3 - 1.0, face: 0.62 }] };
+-    const FTAKES = {
+-      jason: (T) => [['Tell_4', T.js54f4 + 0.1, T.bn54f2 - 0.3, 2.5, 0.4], ['Away_1', T.js54f5 - 0.25, T.js54f5 + 2.9], ['Tell_2', T.js54f3 - 0.75, T.ds54f1 + 0.2, 0.3]],
+-      benny: (T) => [['Tell_3', T.bn54f1 + 0.1, T.js54f4 - 0.7], ['Listen_F1', T.js54f4 - 0.1, T.laugh + 1.9, 0, 0.8]],
+-      ryan: (T) => [['Listen_3', T.ml54f1, T.zv54f9 + 0.6], ['Tell_3', T.ry54f1 - 0.1, T.nobody + 1.2, 0.1]],
+-      lily: (T) => [['Take_Hand', T.ly54f2 - 0.35, T.ry54f2 + 0.9, 0, 0.3, 0.6]], desmond: (T) => [['Tell_1', T.ds54f1 + 1.2, T.ds54f1 + 2.6, 0, 0.3, 0.4]] };
++    const FGO = { desmond: { go: 0.95, v: 1.40, d: -1.05 }, lily: { go: 1.55, v: 1.20, d: -0.15 }, ryan: { go: 1.75, v: 1.24, d: 0.66 }, mala: { go: 2.2, v: 1.17, d: 0.72 }, ravi: { go: 2.35, v: 1.19, d: 1.45 }, benny: { go: 2.8, v: 1.13, d: 0.55 }, rose: { go: 3.0, v: 1.15, d: -0.25 }, meiling: { go: 3.95, v: 1.16, d: 0.6 }, jason: { go: 5.7, v: 1.05, d: 0.35 } };
++    const FWAYS = new WeakMap(), FBACK = 2.4;      // (metres further from home than play's own places: what they walk in)
+     function fenceWays(T) { if (FWAYS.has(T)) return FWAYS.get(T); const t0 = T.zv54f4, cut = T.vision != null ? T.vision : T.end, st = STATION.fence.line, N = LINE.back.length, OUT = {}, IN = {};
+       const go = waysApart(FENCE.order.slice().sort((a, b) => FGO[a].go - FGO[b].go).map(n => { const q = FENCE.at[n], F = FGO[n], [s0, d0] = roadOf(q.x, q.z);
+-          return journey(n, { at: [q.x, q.z], ry: q.ry, from: 0, to: cut + 0.1, off: FENCE.order.indexOf(n) * 0.43, beat: 0, side: d0 > 0 ? -1 : 1, takes: FTAKES[n] ? FTAKES[n](T) : null, acts: (FACTS[n] ? FACTS[n](T, q) : []).concat([{ t: t0 + F.go, go: roadWay(s0, s0 - F.v * (cut - t0 - F.go) - 1.5, d0, F.d, 3), v: F.v, up: 0.8 }]) }); }), 0.7, cut, 'the fence, going');
+-      /* (while his own eyes are on the house they have stopped and wait for him, two by two, where play has them walk from: each a little turned to the one beside them, heads back to him; as he goes past them to the front they come round to the way home) */
+-      LINE.back.forEach((n, k) => { const p = lineSpot(k, N, st.s, st.dir), [x, z] = roadPos(p.s, p.d), turned = (k % 2 ? 1 : -1) * (0.22 + 0.07 * (k % 3)); IN[n] = journey(n, { at: [x, z], ry: p.ry + turned, from: cut - 0.05, to: T.end + 0.2, off: k * 0.43, beat: 0.5 * (k % 2), acts: [{ t: T.end - 1.5 + 0.11 * k, face: p.ry }] }); });
++          return journey(n, { at: [q.x, q.z], ry: q.ry, from: 0, to: cut + 0.1, off: FENCE.order.indexOf(n) * 0.43, beat: 0, side: d0 > 0 ? -1 : 1, acts: [...(n === 'jason' && T.zv54f1 != null ? [{ t: T.zv54f1 - 0.6, step: [-0.32, 0.08], secs: 0.7 }, { t: T.ly54f1 + 0.45, step: [0.25, -0.05], secs: 0.8 }] : []), { t: t0 + F.go, go: roadWay(s0, s0 - F.v * (cut - t0 - F.go) - 1.5, d0, F.d, 3), v: F.v, up: 0.8 }] }); }), 0.7, cut, 'the fence, going');
++      LINE.back.forEach((n, k) => { const p = lineSpot(k, N, st.s, st.dir), row = Math.floor(k / 2); IN[n] = journey(n, { at: roadPos(p.s + FBACK, p.d), ry: faceOut(p.s + FBACK), from: cut - 0.05, to: T.end + 0.2, off: k * 0.43, beat: 0.5 * (k % 2), acts: [{ t: (T.zv54f7 != null ? T.zv54f7 : T.end - 3.2) + 0.1 + 0.16 * row + 0.09 * (k % 2), go: [roadPos(p.s, p.d)], v: 1.3, up: 0.7, down: 0.8, then: p.ry }] }); });
+       const W = { go, IN, cut }; FWAYS.set(T, W); return W; }
+-    /* THEIR TELEPHONES ARE LIT (28 Dec 2026, MAIN's decision after two strangers read the storyboard: "whose torch? Nobody carries one", "nobody points, huddles or lifts a phone", "80 to 90 % black"): Jason's, Mei Ling's and Desmond's, from the first picture on, held up (c_yphone.js). What each lights says who they are (DIR's): JASON's goes all over the house, up past whoever looks down from it at "Hello? Anybody home?" (the picture from
+-       above: it passes over the lens), drops at his name, and is up there again with "Nothing happen leh"; MEI LING's goes up the stair a step at a time and finds the board's words; DESMOND's never leaves the ground at his own feet, but for once Jason's back, and is on the road home before anybody has said so. Going home each lights the path before their own feet, and while they wait for him. Made of points and seconds: [second,
+-       point], each gone over to in the time before it; 'go': three metres before their feet */
+-    const FPHONE = ['jason', 'meiling', 'desmond'], FPT = new WeakMap();
+-    function fencePts(T) { const S = RS.stair, L = XS.left, on = (d) => P3(S, d, slopeAt(d)), foot = P3(S, L - 0.6, 0.3), low = on(L - 5.5), top = on(L - 0.4 - HILLTOP.run + 0.6), one = on(L - 1.9), two = on(L - 8.5), three = on(L - 11.5), wall = P3(S - HILLTOP.blk, L - 0.4 - HILLTOP.run - 7, HILLTOP.rise + 5.2), up = [-22.9, 13.75, -157.7], bd = HILL54.at ? [HILL54.at.x, HILL54.at.y, HILL54.at.z] : top, js = FENCE.at.jason, ds = FENCE.at.desmond, ml = FENCE.at.meiling, own = (q, k, ry = q.ry) => [q.x + Math.sin(ry) * k, 0.03, q.z + Math.cos(ry) * k], home = P3(S - 9, -0.4, 0.03), jb = own({ x: FJB[0], z: FJB[1] }, 1.5, -1.25), dh = own(ds, 1.15, 0.42), win = HILL54.win || top;
+-      return { jason: [[0, one], [1.4, one], [3.0, two], [4.8, three], [T.js54f1 + 1.6, two], [T.bn54f1 + 0.3, two], [T.bn54f1 + 1.5, jb], [T.laugh + 0.9, jb], [T.laugh + 2.2, own(js, 1.3, 0.6)], [T.ml54f2, own(js, 1.3)], [T.ds54f2, three], [T.panes + 0.55, three], [T.panes + 1.25, win], [T.panes + 2.0, win], [T.ml54f3 + 1.0, two], [T.zv54f1 - 0.5, one], [T.zv54f1 + 1.6, one], [T.js54f2 - 0.1, two], [T.js54f2 + 0.35, wall], [T.js54f2 + 1.05, up], [T.js54f2 + 1.35, up], [T.ly54f1 + 0.1, wall], [T.ly54f1 + 0.75, own(js, 1.3)], [T.js54f3 - 0.35, own(js, 1.3)], [T.js54f3 + 0.45, two], [T.zv54f4 + 0.4, one], [T.zv54f4 + 1.5, own(js, 1.2)]],
+-        meiling: [[0, foot], [2.4, foot], [5.0, low], [T.rs54f1, low], [T.bn54f1 + 1.5, top], [T.ml54f1 - 0.35, top], [T.ml54f1 + 0.5, bd], [T.ml54f1 + 1.9, bd], [T.ml54f1 + 3.2, win], [T.ml54f3 + 0.5, win], [T.ml54f3 + 2.0, own(ml, 1.2)], [T.zv54f1 + 0.9, own(ml, 1.2)], [T.zv54f1 + 2.0, foot], [T.nobody + 0.8, foot], [T.nobody + 2.2, own(ml, 1.1)], [T.zv54f4 + 1.5, own(ml, 1.2)]],
+-        desmond: [[0, own(ds, 1.0)], [T.js54f4 + 0.9, own(ds, 1.0)], [T.js54f4 + 2.0, dh], [T.js54f2 + 0.3, dh], [T.js54f2 + 1.3, own(ds, 1.15, 1.7)], [T.zv54f2 + 1.3, own(ds, 1.15, 1.7)], [T.zv54f2 + 2.3, dh], [T.js54f3 - 0.3, dh], [T.js54f3 + 0.9, own(ds, 1.1, -2.55)], [T.zv54f4 + 0.6, own(ds, 1.1, -2.55)], [T.zv54f4 + 1.8, home]] }; }
+-    /* how far each arm is up: Jason's high and careless, Mei Ling's at her chest, Desmond's low and close to him; let sink while the picture is on Master Zavier's face (the two friends and Desmond are seen near after it, from the chest up, lit from under by what they hold, and no hand), the two up again behind Desmond's picture; and all three down as he says "We go back the same way.", where ROAD's light of a phone that hangs takes over */
+-    const FPUP = { jason: [1, (T) => [[T.bn54f1 + 0.4, T.ds54f2 - 0.9], [T.zv54f2 + 0.7, T.js54f3 - 0.5]]], meiling: [0.88, (T) => [[T.ml54f3 + 1.1, T.zv54f1 + 0.9], [T.nobody + 0.7, 1e9]]], desmond: [0.62, (T) => [[T.nobody + 2.4, 1e9]]] }, FPLOW = 0.26;      // ([from, to] in which the arm is let sink)
+-    const BOARDN = () => { const a = P3(RS.stair + 2, -26, 0), b = P3(RS.stair + 2, -20, 0), d = Math.hypot(b[0] - a[0], b[2] - a[2]); return [(b[0] - a[0]) / d, 0, (b[2] - a[2]) / d]; };      // (it looks at the road)
+-    const slopePt = (s, d) => { const at = (a, b) => P3(RS.stair + a, b, slopeAt(b)), p = at(s, d), a = at(s + 0.4, d), b = at(s - 0.4, d), c = at(s, d + 0.4), e = at(s, d - 0.4), x1 = a[0] - b[0], y1 = a[1] - b[1], z1 = a[2] - b[2], x2 = c[0] - e[0], y2 = c[1] - e[1], z2 = c[2] - e[2], n = [y1 * z2 - z1 * y2, z1 * x2 - x1 * z2, x1 * y2 - y1 * x2]; if (n[1] < 0) for (let i = 0; i < 3; i++) n[i] = -n[i]; return [p[0], p[1], p[2], n]; };
+-    function fencePhones(t) { const T = FN54; if (!FPT.has(T)) FPT.set(T, fencePts(T)); const L = FPT.get(T); phonesUpClear(); HILL54.lit = 0; const all = 1 - smo(c01((t - T.zv54f4 - 0.35) / 1.1)); DBM.few = all > 0;      // (`few`: only these three are held up; the others' hang: c_castlight.js)
+-      ['desmond', 'jason', 'meiling'].forEach((n, i) => { const P = cast[n], K = L[n]; if (!P || !P.group || !(all > 0.01)) { phoneBeam(n, null); return; } const g = P.group.position, ry = P.group.rotation.y, pt = (p) => p, [hi, F] = FPUP[n];
+-        const up = F(T).reduce((u, [s0, s1]) => u * (1 - smo(c01((t - s0) / 0.9)) * (1 - smo(c01((t - s1) / 0.9)))), 1), k = lp(FPLOW, hi, up) * all;
+-        let q = 0; while (q < K.length - 1 && t >= K[q + 1][0]) q++; const a = pt(K[q][1]), b = K[q + 1], u = b ? rtEase(c01((t - K[q][0]) / Math.max(0.05, b[0] - K[q][0]))) : 0, e = b ? pt(b[1]) : a, sway = n === 'desmond' ? 0.05 : 0.16, w = Math.hypot(a[0] - g.x, a[2] - g.z) > 8 ? 2.2 : 1;
+-        let to = [lp(a[0], e[0], u) + sway * w * Math.sin(t * 1.1 + i * 2.1), lp(a[1], e[1], u) + (a[1] < 0.2 && e[1] < 0.2 ? 0 : sway * w * 0.7 * Math.sin(t * 0.8 + i)), lp(a[2], e[2], u) + sway * w * Math.sin(t * 0.9 + i * 1.3)];
+-        /* (no further round than an arm and a wrist go: his own body is not lit through) */
+-        { const dx = to[0] - g.x, dz = to[2] - g.z, r = Math.hypot(dx, dz), a0 = Math.atan2(dx, dz) - ry, da = Math.atan2(Math.sin(a0), Math.cos(a0)), m = Math.max(-1.0, Math.min(1.0, da)); if (m !== da) { const rr = Math.min(r, 3.6); to = [g.x + Math.sin(ry + m) * rr, to[1] < 1 ? to[1] : 1.2, g.z + Math.cos(ry + m) * rr]; } }
+-        /* what it lies on: the hill or the path, as far as the light is near it; the board */
+-        const [s, d] = roadOf(to[0], to[2]), off = Math.abs(to[1] - slopeAt(d)), on = d > XS.left - 0.4 - HILLTOP.run - 0.5 ? 1 - smo(c01((off - 0.5) / 1.4)) : 0, G = on > 0.02 ? slopePt(s - RS.stair, d) : null, bd = n === 'meiling' && HILL54.at ? smo(c01(1 - Math.hypot(to[0] - HILL54.at.x, to[1] - HILL54.at.y, to[2] - HILL54.at.z) / 3.2)) : 0;
+-        if (bd > 0) HILL54.lit = 0.85 * bd;      // (the board answers whoever's light is on it: b_yhill.js hillTick)
+-        const N = bd > 0.02 ? BOARDN() : null, w0 = phoneHeld(n, k, t + i * 1.7, to, all, N ? [to[0] + N[0] * 0.12, to[1], to[2] + N[2] * 0.12, N, 1.7, 0.8 * bd] : G ? [G[0], G[1], G[2], G[3], 0, on] : null); phoneBeam(n, w0 ? to : null, n === 'desmond' ? 0.012 : 0.019, 0.085); }); phonesUpLay(); }
+-    function fenceF(t) { armsGiven(); const W = fenceWays(FN54), J = t < W.cut ? W.go : W.IN; for (const n of FENCE.order) journeyF(cast[n], J[n], t); waysLay('fence', t, FN54); fencePhones(t); if (HILL54.cloth) HILL54.cloth.visible = t > FN54.ml54f1 + 0.4 && t < FN54.ml54f2 - 0.1; }
++    function fenceF(t) { const W = fenceWays(FN54), J = t < W.cut ? W.go : W.IN; for (const n of FENCE.order) journeyF(cast[n], J[n], t); }
++    /* THEIR TELEPHONES ARE LIT (28 Dec 2026, MAIN's decision after two strangers read the storyboard: "whose torch? Nobody carries one", "nobody points, huddles or lifts a phone", "80 to 90 % black"): Jason's, Mei Ling's and Desmond's, from the first picture on, drawn as in ending D (beamAt, lensAt, poolAt; whoever stands before one is lit by it: c_castlight.js). What each lights says
++       who they are: JASON's goes all over the house, up past whoever looks down from it at "Hello? Anybody home?" (the picture from above: it passes over the lens), drops at his name, and is up there again with "Nothing happen leh"; MEI LING's goes up the stair a step at a time and finds the board's words; DESMOND's never leaves the ground at his own feet, but for once Jason's back, and is on the
++       road home before anybody has said so. Going home each lights the path before their own feet. Made of points and seconds: [second, point], each gone over to in the time before it */
++    const FPHONE = ['jason', 'meiling', 'desmond'];
++    function fencePts(T) { const S = RS.stair, L = XS.left, foot = P3(S, L - 0.6, 0.55), low = P3(S, L - 5.5, 3.1), top = P3(S, L - 0.4 - HILLTOP.run + 0.6, HILLTOP.rise + 1.0), wall = P3(S - HILLTOP.blk, L - 0.4 - HILLTOP.run - 7, HILLTOP.rise + 5.2), win = P3(S - HILLTOP.blk - 5, L - 0.4 - HILLTOP.run - 7, HILLTOP.rise + 2.2), up = [-22.9, 13.75, -157.7], bd = HILL54.at ? [HILL54.at.x, HILL54.at.y, HILL54.at.z] : top, js = FENCE.at.jason, ds = FENCE.at.desmond, own = (q, k) => [q.x + Math.sin(q.ry) * k, 0.03, q.z + Math.cos(q.ry) * k], home = P3(S - 9, -0.4, 0.05);
++      const one = P3(S, L - 1.9, 1.15), two = P3(S, L - 8.5, 4.7), three = P3(S, L - 11.5, 6.4);
++      return { jason: [[0, one], [1.4, one], [3.0, two], [4.8, three], [T.js54f1 + 1.6, two], [T.bn54f1 + 2, three], [T.ml54f1 + 1.2, three], [T.zv54f1 - 0.5, one], [T.zv54f1 + 1.6, one], [T.js54f2 - 0.1, two], [T.js54f2 + 0.35, wall], [T.js54f2 + 0.95, up], [T.js54f2 + 1.75, up], [T.ly54f1 + 0.1, wall], [T.ly54f1 + 0.75, own(js, 1.3)], [T.js54f3 - 0.35, own(js, 1.3)], [T.js54f3 + 0.45, two], [T.zv54f4 + 0.4, one], [T.zv54f4 + 1.5, own(js, 1.2)]],
++        meiling: [[0, foot], [2.4, foot], [5.0, low], [T.rs54f1, low], [T.bn54f1 + 1.5, top], [T.ml54f1 - 0.35, top], [T.ml54f1 + 0.5, bd], [T.zv54f1 + 0.9, bd], [T.zv54f1 + 2.0, foot], [T.zv54f4 + 0.4, foot], [T.zv54f4 + 1.5, own(FENCE.at.meiling, 1.2)]],
++        desmond: [[0, own(ds, 1.0)], [T.js54f2 + 0.2, own(ds, 1.0)], [T.js54f2 + 0.75, [js.x, 1.35, js.z]], [T.ly54f1 + 1.2, [js.x, 1.2, js.z]], [T.zv54f2 + 1.6, own(ds, 1.1)], [T.ds54f1 + 0.6, own(ds, 1.1)], [T.ds54f1 + 1.7, home], [T.zv54f4 + 0.4, home], [T.zv54f4 + 1.5, own(ds, 1.2)]] }; }
++    /* (what a light falls on: a patch of what is there made brighter by it, as ROAD's on the path are: two laid over each other, for a picture's colour cannot be more than one; it faces the lens and stands a hand before what it lights. A telephone reaches a stair, never a wall thirty metres off: it falls off as light does) */
++    const FSPOT = [], FPT = new WeakMap(), _fsM = new THREE.Vector3();
++    function spotsMake() { if (FSPOT.length) return; const pic = blackPic54(64, 64, (u, v) => Math.pow(Math.max(0, 1 - Math.hypot(u, v * 2 - 1)), 1.25)), g = new THREE.PlaneGeometry(1, 1); owned.push(g);
++      for (let i = 0; i < 3; i++) FSPOT.push([0, 1].map(k => { const q = new THREE.Mesh(g, litMat54(pic, 0xffffff)); q.visible = false; q.frustumCulled = false; q.renderOrder = 5; q.name = "a telephone's light on the stair"; gR.add(q); return q; })); }
++    function spotAt(i, to, k, size) { for (const q of FSPOT[i] || []) { q.visible = k > 0.01; if (!q.visible) continue; camera.getWorldPosition(_fsM); const d = Math.hypot(_fsM.x - to[0], _fsM.y - to[1], _fsM.z - to[2]) || 1, u = Math.min(0.6, size * 0.4) / d; q.position.set(to[0] + (_fsM.x - to[0]) * u, to[1] + (_fsM.y - to[1]) * u, to[2] + (_fsM.z - to[2]) * u); q.lookAt(_fsM); q.scale.setScalar(size); q.material.color.setRGB(0.86 * k, 0.93 * k, 1.0 * k); } }
++    function fencePhones(t, T) { beamsMake(); spotsMake(); if (!FPT.has(T)) FPT.set(T, fencePts(T)); const L = FPT.get(T), up = 1 - smo(c01((t - T.zv54f4 - 0.35) / 1.1)); DBM.few = up > 0;      // (`few`: only these three are held up; the others' hang and light the path: c_castlight.js. Theirs go down as he says "We go back the same way.")
++      FPHONE.forEach((n, i) => { const P = cast[n], M = DBM.list[i], K = L[n]; if (!P || !P.group || !M) return; P.noPhone54 = up > 0; if (!(up > 0)) { M.visible = false; DBM.lens[i].visible = false; spotAt(i, [0, 0, 0], 0, 1); return; } const g = P.group.position, ry = P.group.rotation.y;
++        let k = 0; while (k < K.length - 1 && t >= K[k + 1][0]) k++; const a = K[k][1], b = K[k + 1], u = b ? rtEase(c01((t - K[k][0]) / Math.max(0.05, b[0] - K[k][0]))) : 0, q = b ? b[1] : a, sway = n === 'desmond' ? 0.05 : 0.16, w = Math.hypot(a[0] - g.x, a[2] - g.z) > 8 ? 2.2 : 1;
++        const to = [lp(a[0], q[0], u) + sway * w * Math.sin(t * 1.1 + i * 2.1), lp(a[1], q[1], u) + sway * w * 0.7 * Math.sin(t * 0.8 + i), lp(a[2], q[2], u) + sway * w * Math.sin(t * 0.9 + i * 1.3)];
++        const from = handROf(P, { x: g.x, z: g.z, ry }), far = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]), op = up * (n === 'desmond' ? 0.055 : 0.075);
++        if (n === 'meiling') HILL54.lit = HILL54.at ? 0.85 * smo(c01(1 - Math.hypot(to[0] - HILL54.at.x, to[1] - HILL54.at.y, to[2] - HILL54.at.z) / 3.2)) : 0;      // (the board answers whoever's light is on it: b_yhill.js hillTick)
++        /* (the shaft of it in the damp air: seen, and no more; it goes out before it reaches what it falls on) */
++        const st = 0.86; beamAt(M, from, [from[0] + (to[0] - from[0]) * st, from[1] + (to[1] - from[1]) * st, from[2] + (to[2] - from[2]) * st], op * (far < 4 ? 0.10 : 0.22)); lensAt(i, from, op); DBM.pool[i].visible = false; spotAt(i, to, up * (n === 'desmond' ? 0.7 : 1) * Math.min(1, 140 / (far * far)), Math.min(4.5, 0.8 + 0.30 * far));
++        /* (it passes over whoever looks down from the top: a point that opens to a glare as it comes round to the lens) */
++        if (DBM.lens[i].visible) { camera.getWorldPosition(_fvC); const dx = _fvC.x - from[0], dy = _fvC.y - from[1], dz = _fvC.z - from[2], d = Math.hypot(dx, dy, dz) || 1, c = ((to[0] - from[0]) * dx + (to[1] - from[1]) * dy + (to[2] - from[2]) * dz) / (d * far), h = Math.pow(Math.max(0, c), 90); DBM.lens[i].scale.setScalar(0.085 + 0.004 * d + 0.10 * d * h); } }); }
++    function fencePhonesOff() { beamsOff(); DBM.few = false; HILL54.lit = 0; for (const [a, b] of FSPOT) a.visible = b.visible = false; for (const n of FPHONE) if (cast[n]) cast[n].noPhone54 = false; }
+     function picFence(T) {
+-      beamsMake(); phonesUpMake();
+       const eye = P3(RS.stair - 1.4, -0.5, EYE), dA = XS.left - 0.6, dB = XS.left - 0.4 - HILLTOP.run;
+       const foot = P3(RS.stair, dA, 0.5), top = P3(RS.stair, dB + 0.4, HILLTOP.rise + 1.2), wall = P3(RS.stair - HILLTOP.blk, dB - 7, HILLTOP.rise + 5.5);
+       const grp = P3(RS.stair - 4.6, 1.0, 1.4), A = stationAt(STATION.fence.at);
+@@ -433,7 +421,7 @@
+       if (T.past != null) keys.push(keyAt(T.past, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72, cut: true }));      // (from T.home to here the picture is not his eyes: he goes past them to the front)
+       keys.push(keyAt(T.end, 'hand', [A.x, EYE, A.z], [A.x - Math.sin(A.ry) * 4, 1.4, A.z - Math.cos(A.ry) * 4], { fp: 72, fd: 72, turn: true }));
+       keys.sort((a, b) => a.t - b.t);
+-      return stubFilm('fence', keys, [[0, 'HILLFILM'], ...(T.past != null ? [[T.past, 'HILL']] : [])], (t) => { fenceF(t); fenceLooks(t, T); }, PA ? (t) => premF(t, T, PA.VR) : null, () => { premOff(); beamsOff(); phonesUpOff(); HILL54.lit = 0; DBM.few = false; if (HILL54.cloth) HILL54.cloth.visible = false; });
++      return stubFilm('fence', keys, [[0, 'HILLFILM'], ...(T.past != null ? [[T.past, 'HILL']] : [])], (t) => { fenceF(t); fenceLooks(t, T); fencePhones(t, T); }, PA ? (t) => premF(t, T, PA.VR) : null, () => { premOff(); fencePhonesOff(); });
+     }
+     /* (R101) where his eyes go on the buildings, from their outline (b_yhill.js HILL54.sil: the main block's points first, then
+        the wing's, then the slab's): the main block's middle, its foot and its ridge; the middle of all three, as his eye sees
+@@ -478,23 +466,19 @@
+     function turnF(t) {
+       turnStopF(t);
+       standF(cast.ryan, TURNAT.ryan.x, TURNAT.ryan.z, TURNAT.ryan.ry, t);
+-      boyUp(1, 0.9 + 0.1 * smo(c01(t / 30))); torchFell(t, TN54.fell); turnLooks(t, TN54);
++      boyUp(1, 0.9 + 0.1 * smo(c01(t / 16)));
+     }
+-    /* HIS TORCH FALLS (28 Dec 2026): till then the light in his hand hangs like the others'; it is on the path with the sound, and rolls a hand's breadth more to where play has it lie (c_zgame.js bossMake), its light with it. Nothing else of the tree's hold is seen here */
+-    function torchFell(t, t0) { if (t < t0) { if (RB.g) { RB.g.visible = false; RB.g.position.set(0, 0, 0); } return; } bossMake(); RB.g.visible = true; for (const S of RB.strands) { S.st = 'off'; smokeHide(S); } for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
+-      const u = c01((t - t0) / 0.9), k = 0.24 * (1 - u) * (1 - u) * (1 - u), R = TURNAT.ryan.ry; RB.g.position.set(Math.cos(R) * -k, 0, Math.sin(R) * k); }
+     /* (28 Dec 2026, MAIN and five strangers: HIS FACE IS LIFTED TO IT, as in endings B, C and D it was already: from above one saw his hair, and from in front a boy who looked at the ground before him. `k`: how far; all through the film a finger's breadth more) */
+     function boyUp(k, more = 1) { const P = cast.ryan; if (P && P.ready && k > 0.002) lookNow(P, crownPt(), k * more, 0.95, 0); }
+     function picTurn(T) {
+       const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
+       /* (v35.0: 21 degrees to the left of him, the old tree standing in the picture) */
+       const treeAt = (() => { const a = 21 * Math.PI / 180, x = R.x - A.x, z = R.z - A.z; return [A.x + x * Math.cos(a) + z * Math.sin(a), 1.75, A.z - x * Math.sin(a) + z * Math.cos(a)]; })();
+-      const E0 = T.ry54t1 - 2.5;      // (Chad's own picture of the boy's back stays to the frame what it was, on a clock that begins later: he spoke at 2.5)
+       const keys = [
+         /* (half round, back down the path. It was done in 0.3 s from the film's first frame; drawn out, it went past a tree trunk nobody should look at. It begins on the old tree itself now and comes the last of the way to him, who stands under it) */
+-        keyAt(0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }), keyAt(E0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }),
+-        keyAt(E0 + 1.5, 'ryan', eye, rface, { fp: 58, fd: 48, turn: true }),
+-        keyAt(E0 + 6.95, 'ryan', eye, rface, { fp: 52, fd: 42 }),
++        keyAt(0, 'tree', eye, treeAt, { cut: true, fp: 66, fd: 56 }),
++        keyAt(1.5, 'ryan', eye, rface, { fp: 58, fd: 48, turn: true }),
++        keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
+         /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
+            plumb line so his face is seen and not the top of his head) */
+         keyAt(T.above, 'above', [R.x + 0.5, 6.4, R.z + 0.9], rface, { cut: true, fp: 38, fd: 30 }),
+@@ -502,7 +486,7 @@
+         keyAt(T.back, 'ryan', eye, rface, { cut: true, fp: 54, fd: 44 }),
+         keyAt(T.end, 'hand', eye, rface, { fp: 72, fd: 72 })
+       ];
+-      return stubFilm('turn', keys, [[0, 'TREE']], (t) => { turnF(t); }, null, () => { if (RB.g) RB.g.position.set(0, 0, 0); });
++      return stubFilm('turn', keys, [[0, 'TREE']], (t) => { turnF(t); });
+     }
+ 
+     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 11; their clocks
+@@ -605,14 +589,6 @@
+     function wkRyanAt() { const e = smo(c01((WLK.at - 0.02) / 0.25)); return [lp(RS.ryan, wkS() + 0.3, e), lp(STATION.turn.ryan.d, -0.95, e)]; }
+     /* after the hold: the last of its way run out as the film goes on, `u` seconds after it */
+     function wkAfter(u) { const O = WLK.over; if (!O) return; WLK.at = 1 - wkLeft(O.at, u / WLKP.lag); WLK.rMove = wkLeft(O.r, u / WLKP.soft); WLK.eMove = wkLeft(O.e, u / WLKP.soft); WLK.eyeUp = wkLeft(O.up, u / WLKP.eyes); WLK.eyePull = wkLeft(O.pull, u / WLKP.eyes); }
+-    /* ENDING A IS A WALK (28 Dec 2026, MAIN's decision after five strangers: "nine pictures of people standing": "it is a walk: Desmond herds them along it, Jason talks over his shoulder going backwards a step, 'Walk first.' is said walking"): from the end of the player's hold he and the boy go on, slowly, behind the others, and from "Walk first." at a pace of people going home.
+-       `aOut`: how many road metres he has gone since the hold; every body and his own eyes go by it */
+-    const AWK = { v: 0.86, on: 1.35, s: 1.2 };
+-    /* (what is left of the hold's own walk runs out over three small lags, wkAfter: this one comes in as that one goes, so whoever walked walks on and whoever skipped it sets off) */
+-    const holdOut = (u) => { const X = Math.max(0, u) / WLKP.lag; return X > 40 ? 0 : (1 + X + X * X / 2) * Math.exp(-X); };
+-    const aOut = (t, T) => { const u = Math.max(0, t - T.hold - 0.02), X = u / WLKP.lag; return AWK.v * (u - WLKP.lag * (3 - (X > 40 ? 0 : Math.exp(-X) * (3 + 2 * X + X * X / 2)))) + (AWK.on - AWK.v) * rampBy(t - T.zv54A3 - 0.3, AWK.s); };
+-    function aWalkEye(T) { const s = () => WLKP.s1 - aOut(FT54, T), eye = () => { const [x, z] = roadPos(s(), lp(WLKP.d1, 0.1, smo(c01((FT54 - T.hold) / 4)))); return [x, EYE, z]; }, D = aOut(T.village + 0.3, T), a = roadPos(WLKP.s1, WLKP.d1), b = roadPos(WLKP.s1 - D, 0.1), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+-      eye.s = s; eye.walk = { t0: T.hold, t1: T.village + 0.3, ta: 0.02, td: 0.02, dist: D, hx: (b[0] - a[0]) / l, hz: (b[1] - a[1]) / l }; return eye; }
+     /* RYAN THROUGH THE ENDING'S FIRST SCENE: facing the tree, turning to him on "Look at me", then at his side on the walk */
+     function wkRyan(t, T) {
+       const P = cast.ryan, R = TURNAT.ryan; if (!P) return;
+@@ -620,9 +596,6 @@
+         const tk = T.zv54A2 != null ? smo(c01((t - T.zv54A2 - 0.6) / 1.0)) : 0, ry = R.ry + angTo(R.ry, faceOut(RS.ryan)) * tk;
+         standF(P, R.x, R.z, ry, t); boyUp(T.zv54A2 != null ? 1 - smo(c01((t - T.zv54A2 - 0.45) / 1.0)) : 1); return;      // (his face up at it, until he is told: "Ryan. Look at me.")
+       }
+-      if (t > T.hold + 0.01) {      // (and on, at his side: a little behind his shoulder at the hold's end, half a step before him from there on, where he can see him)
+-        const go = aOut(t, T), e = smo(c01((t - T.hold) / 3.5)), [s, d] = wkRyanAt(), [x, z, out] = roadSoft(s - 0.72 * e - go, lp(d, -0.74, e)), G = goesOf('ryan', P); P.hidden = false; put(P, x, z, out, 0); if (P.ready) P.group.visible = true;
+-        if (G) legsF(P, G, (WLK.rDist + go + 0.72 * e) / G.w.stride, ((m) => m + (1 - m) * (1 - holdOut(t - T.hold - 0.02)))(WLK.over ? c01(WLK.over.r[2]) : 0), 0, restSec(P, t)); else standF(P, x, z, out, t); return; }
+       const [s, d] = wkRyanAt(), [x, z] = roadPos(s, d);
+       const G = goesOf('ryan', P); P.hidden = false; put(P, x, z, faceOut(s), 0); if (P.ready) P.group.visible = true;
+       if (G) legsF(P, G, WLK.rDist / G.w.stride, WLK.rMove, 0, restSec(P, t)); else standF(P, x, z, faceOut(s), t);
+@@ -638,8 +611,6 @@
+     }
+     /* how far one goes by tau seconds after setting off at v, picking up over A seconds and, where `L` is given, easing to a stop
+        at L over D seconds (pure; its end the time it arrives) */
+-    /* (and who goes on faster, from a second on, picking it up over `s` seconds: the ground that adds, metres for a metre a second more) */
+-    const rampBy = (x, s) => { if (x <= 0) return 0; const k = x / s; return k < 1 ? s * (k * k * k - k * k * k * k / 2) : x - s / 2; };
+     function goneBy(tau, v, A, L, D = 0.8) {
+       if (tau <= 0) return 0;
+       if (L == null) return tau < A ? v * tau * tau / (2 * A) : v * (tau - A / 2);
+@@ -669,13 +640,13 @@
+        feet (src/people/feet.mjs) take real steps under him, the outer foot first; a hundred and forty degrees a second, no more. THE WALK BEGINS AND ENDS WITH THE FEET SIDE BY SIDE: its first step is the foot he turned toward, its strides a little longer or shorter all the way (never by more than a fifth) so that the last of them ends as one foot comes up
+        beside the other: so every way is walked through twice here, once to count its steps) */
+     function walkedOut(n, o) {
+-      const G = o.run && GOES54[n].r ? { w: GOES54[n].w, h: GOES54[n].r } : GOES54[n], N = Math.max(2, Math.ceil((o.to - o.from) * JH) + 1), own = G.w.pace, near = (a, b, most) => a + Math.max(-most, Math.min(most, b - a)), CUT = []; let J = null;
++      const G = GOES54[n], N = Math.max(2, Math.ceil((o.to - o.from) * JH) + 1), own = G.w.pace, near = (a, b, most) => a + Math.max(-most, Math.min(most, b - a)), CUT = []; let J = null;
+       for (let round2 = 0; round2 < 2; round2++) {
+       const A = new Float32Array(N * JC), acts = o.acts.slice().sort((p, q) => p.t - q.t); let seg = -1, was = 0; const SEG = [], begin = (p) => { end(p); seg++; SEG[seg] = [p, p]; was = p; }, end = (p) => { if (seg >= 0 && SEG[seg][2] == null) { SEG[seg][1] = p; SEG[seg][2] = 1; } };
+       let x = o.at[0], z = o.at[1], ry = o.ry, step = null, w = 0, ph = Math.round((o.beat || 0) * 2) / 2, mv = 0, mw = 0, v = 0, s = 0, way = null, stop = null, face = null, k = 0, arrive = null, still = null;
+       for (let i = 0; i < N; i++) { const t = o.from + i / JH;
+         while (k < acts.length && t >= acts[k].t - 1e-6) { const a = acts[k++];
+-          if (a.go) { const path = bRound([[x, z]].concat(a.go)); way = { path, L: path.L[path.L.length - 1], on: a.on, v: a.v, up: a.up || 0.8, down: a.down || 0.9, then: a.then, t0: null, flee: a.flee ? 0.35 : 0, t1: t }; way.v = Math.min(way.v, 1.98 * way.L / (way.up + way.down));   // (a short way is gone slowly: it has no room to get up to its pace)
++          if (a.go) { const path = bRound([[x, z]].concat(a.go)); way = { path, L: path.L[path.L.length - 1], v: a.v, up: a.up || 0.8, down: a.down || 0.9, then: a.then, t0: null, flee: a.flee ? 0.35 : 0, t1: t }; way.v = Math.min(way.v, 1.98 * way.L / (way.up + way.down));   // (a short way is gone slowly: it has no room to get up to its pace)
+             stop = null; face = null; s = 0; arrive = null; still = null; }
+           if (a.stop != null) { stop = { t: t - 1 / JH, v, s, D: a.stop }; begin(ph); }                 // (from the moment before: they are already slowing at this one)
+           if (a.step) step = { t, secs: a.secs || 0.9, d: a.step, k: 0 };                       // (a step back, or aside, facing as they face: [metres, metres] of the ground; the engine's feet step under it)
+@@ -685,7 +656,7 @@
+           if (way.t0 == null) { to = h0; const e0 = angTo(ry, h0); if (way.side == null && Math.abs(e0) > 0.35) way.side = e0 > 0 ? 0 : 0.5;      // (the foot on the side they come round to goes first)
+             if (Math.abs(e0) < (way.flee ? 125 : 50) * JD) { way.t0 = t; if (v < 0.05 && !way.flee) { if (way.side != null) ph = Math.floor(ph) + way.side; begin(ph); } } }
+           if (way.t0 != null) { const u = stop ? Math.min(stop.D, t - stop.t) : 0;
+-            s = stop ? Math.min(way.L, stop.s + stop.v * u - stop.v * u * u / (2 * stop.D)) : Math.min(way.L, goneBy(t - way.t0, way.v, way.up, way.L, way.down) + (way.on || []).reduce((g, [tq, vq, sq], i, L) => g + (vq - (i ? L[i - 1][1] : way.v)) * rampBy(t - tq, sq), 0));
++            s = stop ? Math.min(way.L, stop.s + stop.v * u - stop.v * u * u / (2 * stop.D)) : goneBy(t - way.t0, way.v, way.up, way.L, way.down);
+             [x, z] = bPt(way, s); if (!(stop && t > stop.t + stop.D * 0.6)) to = bHead(way, s);
+             if (!stop && s > way.L - 0.12) { if (way.then != null) { face = way.then; to = null; } if (arrive == null && s > way.L - 0.004) { arrive = t; end(ph); } } } }
+         v = i ? (s - s0) * JH : 0; if (v < 0) v = 0;                 // (a new way begins at nought)
+@@ -699,20 +670,17 @@
+         ph += Math.max(v / (ground * short) * fit, 1.15 * fl / G.h.cyc * 0.7) / JH;
+         if (arrive != null && still == null && mv < 0.004) still = t;
+         A.set([x, z, ry, ph, mv, b, v, s], i * JC); }
+-      end(ph); J = { n, takes: o.takes || null, run: !!(o.run && GOES54[n].r), leaves: acts.reduce((m, a) => a.go ? Math.max(m, a.t) : m, -1), from: o.from, off: o.off || 0, N, A, arrive, still, legs: round2 ? (o.stood && TWOLEGS[n] ? legTimes(n, 0, 200).map(c => c - (o.off || 0)).filter(c => c <= o.from) : []).concat(legTimes(n, o.from, o.to, (a, c) => { for (let i = Math.max(0, Math.floor((a - o.from) * JH)); i < Math.min(N, (c - o.from) * JH); i++) if (A[i * JC + 4] > 0.001) return true; return false; })).map(c => c - o.from) : [] };       // (arrive: at the way's end; still: come round there and standing)
++      end(ph); J = { n, leaves: acts.reduce((m, a) => a.go ? Math.max(m, a.t) : m, -1), from: o.from, off: o.off || 0, N, A, arrive, still, legs: round2 ? (o.stood && TWOLEGS[n] ? legTimes(n, 0, 200).map(c => c - (o.off || 0)).filter(c => c <= o.from) : []).concat(legTimes(n, o.from, o.to, (a, c) => { for (let i = Math.max(0, Math.floor((a - o.from) * JH)); i < Math.min(N, (c - o.from) * JH); i++) if (A[i * JC + 4] > 0.001) return true; return false; })).map(c => c - o.from) : [] };       // (arrive: at the way's end; still: come round there and standing)
+       if (!round2) SEG.forEach((q, i) => { const d = q[1] - q[0]; if (d < 0.2) { CUT[i] = 1; return; } const goal = Math.max(0.5, Math.round((q[0] + d) * 2) / 2 - q[0]); CUT[i] = Math.max(0.8, Math.min(1.25, goal / d)); });
+       }
+       return J;
+     }
+     /* where they are at the film's moment t: [x, z, ry, the cycle, how much of the legs, the run's share, metres a second, metres along the way they are on] */
+     function journeyAt(J, t) { const u = Math.max(0, Math.min(J.N - 1.001, (t - J.from) * JH)), i = Math.floor(u), f = u - i, A = J.A, R = []; for (let c = 0; c < JC; c++) R.push(A[i * JC + c] + (A[i * JC + JC + c] - A[i * JC + c]) * f); return R; }
+-    function takeOn(P, J, t) { for (const [take, a, b, at = 0, inn = 0.6, out = 0.7] of J.takes) if (t > a && t < b + out && P.acts[take]) { const k = smo(c01((t - a) / inn)) * (1 - smo(c01((t - b) / out))); if (k > 0.002) return [take, k, Math.min(t - a + at, P.acts[take].getClip().duration - 0.01)]; } return null; }
+     function journeyF(P, J, t) {
+-      if (!P || !J) return; const [x, z, ry, ph, mv, b] = journeyAt(J, t), G = J.run ? runsOf(J.n, P) : goesOf(J.n, P), rk = onTwo(P) ? 'Stand_L' : (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts && P.acts[rk];
++      if (!P || !J) return; const [x, z, ry, ph, mv, b] = journeyAt(J, t), G = goesOf(J.n, P), rk = onTwo(P) ? 'Stand_L' : (P.takes54 && P.takes54.rest) || 'Idle_3', R = P.acts && P.acts[rk];
+       P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true; if (!R) return;
+       if (!G) { pose(P, rk, restSec(P, t + J.off), true); return; }
+-      /* (RECORDED PEOPLE: while somebody stands, a take of a real person who listens, answers, is caught out may be on them (MOVE's, masters/v32.0/people/moves.sh; `takes`: [the take, from which second, to which, from which second of it, in, out]); never while the legs go) */
+-      { const q = J.takes && mv < 0.002 ? takeOn(P, J, t) : null; if (q) { if (onTwo(P)) restF(P, restSec(P, t + J.off), J.legs.length ? legK(J.legs, t - J.from) : 0, q[0], q[1], q[2]); else pose(P, rk, restSec(P, t + J.off), true, q[0], q[1], q[2]); return; } }
+       legsF(P, G, ph, mv, b, restSec(P, t + J.off), J.legs.length ? legK(J.legs, t - J.from) : 0);
+     }
+     /* the road's own line from s0 to s1 (road metres), at d0 and over to d1 in its first `over` metres: points for a way */
+@@ -743,8 +711,9 @@
+        to be home, past two of them on the hill's side; and Jason last, by himself, with a look back up at it. `go`: seconds after "Walk first." they begin to come round; `v`, metres a second; `to`: [metres on, metres across the road], where they are by then. Nobody is on the grass by more than a hand) */
+     let SEES54 = {}, RUNS54 = null;      // (ending D, for their eyes, c_zzface.js: the second at which each begins to run, and the one at which each has come round to Uncle Benny on the road)
+     const LWAYS = new WeakMap(), HOME54 = {
+-      rose: { out: 0.05, go: 0.0, v: 1.30, to: [[3, -0.5]] }, lily: { out: 0.15, go: 0.25, v: 1.30, to: [[3, 0.38]] }, mala: { out: 0.3, go: 0.35, v: 1.35, to: [[4, -0.36]] }, meiling: { out: 0.4, go: 0.5, v: 1.36, to: [[4, 0.52]] },
+-      ravi: { out: 0.55, go: 0.62, v: 1.43, to: [[4, -0.3]] }, benny: { out: 0.7, go: 0.8, v: 1.395, to: [[4, 0.6]] }, desmond: { out: 0.0, go: 0.5, v: 1.47, to: [[1.1, -1.9], [9, -1.75], [16, -1.3]] }, jason: { out: 0.35, go: 1.0, v: 1.43, to: [[1.6, 1.0], [10, 0.95], [17, 0.35]] } };      // (`out`: after Desmond's first word they turn; `go`: after "Walk first." they pick it up)
++      /* (28 Dec 2026, MAIN: "Desmond herds them along it": he is the first to turn his back on it, and comes at them; the nearest to him goes first, and so on to the two aunties; Jason waits for the two who come last) */
++      rose: { go: 0.9, v: 1.30, to: [[3, -0.5]] }, lily: { go: 1.15, v: 1.30, to: [[3, 0.38]] }, mala: { go: 0.6, v: 1.35, to: [[4, -0.36]] }, meiling: { go: 0.95, v: 1.36, to: [[4, 0.52]] },
++      ravi: { go: 0.45, v: 1.43, to: [[4, -0.3]] }, benny: { go: 0.7, v: 1.395, to: [[4, 0.6]] }, desmond: { go: 0.0, v: 1.5, to: [[1.6, -1.2]] }, jason: { go: 1.6, v: 1.44, to: [[5, 0.05]] } };
+     const HOME_ORDER = ['rose', 'lily', 'mala', 'meiling', 'desmond', 'ravi', 'benny', 'jason'];
+     function lineWays(order, s0, dir, T, t0) {
+       if (LWAYS.has(T)) return LWAYS.get(T);
+@@ -752,9 +721,8 @@
+       const J = waysApart(HOME_ORDER.filter(n => order.includes(n)).map(n => { const { i, q, x, z } = at(n), H = HOME54[n], s1 = q.s - H.v * (T.village - t0) - 2, pts = [], K = [[0, q.d]].concat(H.to);
+           for (let m = 1; m <= Math.ceil((q.s - s1) / 0.5); m++) { const on = m * 0.5; let j = 0; while (j < K.length - 1 && K[j + 1][0] < on) j++; const a = K[j], b = K[Math.min(j + 1, K.length - 1)], u = b[0] > a[0] ? smo(c01((on - a[0]) / (b[0] - a[0]))) : 1; pts.push(roadPos(q.s - on, lp(a[1], b[1], u))); }
+           /* (his aunt starts for him as Zavier goes, and stops: he is seeing to it) */
+-          const first = n === 'lily' ? [{ t: T.go + 0.55, go: [roadPos(q.s + 0.62, q.d - 0.08)], v: 1.0, up: 0.5, down: 0.6 }] : [], slow = (n === 'desmond' ? 0.86 : 1.05) * H.v / 1.38, tq = T.zv54A3 + 0.35 + 0.35 * H.go, o = (acts) => ({ at: [x, z], ry: q.ry, from: n === 'lily' ? T.go : t0 - 0.05, to: T.village + 0.1, off: i * 0.37, beat: 0, side: { rose: -1, lily: 1, mala: -1, meiling: 1, ravi: -1, benny: 1, desmond: -1, jason: 1 }[n] || 1, quick: 165, acts });
+-          /* (Jason lets the two come up beside him, and goes on half a step before them, on the road's side; Desmond on the grass side of them) */
+-          const js = n === 'jason'; return journey(n, o(first.concat([{ t: t0 + H.out, go: pts, v: js ? 0.6 : slow, up: 0.7, on: (js ? [[T.js54A1 - 0.8, 0.9, 0.8]] : []).concat([[tq, H.v, 1.2]]) }]))); }), 0.6, T.village, 'ending A, going home');
++          const first = n === 'lily' ? [{ t: T.go + 0.55, go: [roadPos(q.s + 0.62, q.d - 0.08)], v: 1.0, up: 0.5, down: 0.6 }] : [];
++          return journey(n, { at: [x, z], ry: q.ry, from: n === 'lily' ? T.go : t0 - 0.05, to: T.village + 0.1, off: i * 0.37, beat: 0, side: { rose: -1, lily: 1, mala: -1, meiling: 1, ravi: -1, benny: 1, desmond: -1, jason: 1 }[n] || 1, acts: first.concat([{ t: t0 + H.go, go: pts, v: H.v, up: 0.85 }]) }); }), 0.7, T.village, 'ending A, going home');
+       LWAYS.set(T, J); return J;
+     }
+     /* SEVERAL THINGS LOOKED AT, ONE GIVING WAY TO ANOTHER: `L`, [a point, how much] each; the face goes by the direction between them, never from one to the other in a picture */
+@@ -764,24 +732,15 @@
+       const d = Math.hypot(x, y, z); if (!(s > 0.002) || d < 1e-4) return; lookNow(P, [_lmA.x + x / d * 4, _lmA.y + y / d * 4, _lmA.z + z / d * 4], Math.min(1, s), reach, 0);
+     }
+     /* a look over a shoulder on the way home: Auntie Lily for her boy, a second and a half; Jason, last, up at it once more (the head and what a neck gives, no more) */
+-    function overShoulder(P, t, t0, secs, sg, up = 1.5, inn = 0.45, out = 0.6) { const k = smo(c01((t - t0) / inn)) * (1 - smo(c01((t - t0 - secs) / out))); if (!P || !P.ready || !(k > 0.002)) return; const p = P.group.position, y = P.group.rotation.y + sg * 2.2; lookNow(P, [p.x + Math.sin(y) * 4, up, p.z + Math.cos(y) * 4], k, 0.95, 0); }
+-    /* THEIR EYES, GOING HOME (ending A): Desmond over his shoulder to the two behind him as he says "Come, come.", and then not again; Jason, come round, to him who will not answer; and everybody's on the ground before their own feet, one after another, from "Walk first." on, but for Auntie Lily once, for her boy */
+-    function aLooks(t, T) {
+-      const down = (n, a, k = 0.55) => { const P = cast[n], q = k * smo(c01((t - a) / 1.0)); if (!P || !P.group || !(q > 0.002)) return null; const p = P.group.position, ry = P.group.rotation.y; return [[p.x + Math.sin(ry) * 1.9, 0.05, p.z + Math.cos(ry) * 1.9], q]; };
+-      const him = (() => { const [x, z] = roadPos(WLKP.s1 - aOut(t, T), 0.15); return [x, 1.62, z]; })(), t1 = T.zv54A3 + 0.7;
+-      LINE.back.filter(n => n !== 'ryan').forEach((n, i) => { const P = cast[n]; if (!P || !P.ready) return; const L = []; let d = down(n, n === 'desmond' ? T.ds54A1 + 1.75 : t1 + 0.17 * i, n === 'desmond' ? 0.7 : 0.55);
+-        const back = n === 'desmond' ? smo(c01((t - T.ds54A1 + 0.15) / 0.5)) * (1 - smo(c01((t - T.ds54A1 - 1.35) / 0.6))) : n === 'jason' ? smo(c01((t - T.js54A1 + 0.9) / 0.6)) * (1 - smo(c01((t - T.zv54A3 - 0.75) / 0.6))) : 0; if (d) L.push([d[0], d[1] * (1 - back)]);
+-        if (back > 0.002) { const p = P.group.position, ry = P.group.rotation.y, a0 = Math.atan2(him[0] - p.x, him[2] - p.z) - ry, sg = -1, w = Math.atan2(Math.sin(a0), Math.cos(a0)), a = ry + sg * Math.max(0, Math.min(1.7, w * sg < -1.3 ? 1.7 : w * sg)); L.push([[p.x + Math.sin(a) * 3, him[1], p.z + Math.cos(a) * 3], back]); }
+-        /* (over a shoulder on the way: Auntie Lily for her boy; Jason, last, up at it once more) */
+-        const O = { lily: [T.zv54A3 + 4.65, 1.4, 1, 1.5], jason: [T.zv54A3 + 5.95, 1.1, 1, 3.0] }[n]; if (O) { const k = smo(c01((t - O[0]) / 0.85)) * (1 - smo(c01((t - O[0] - O[1] - 0.35) / 1.15))); if (k > 0.002) { const p = P.group.position, a = P.group.rotation.y + O[2] * 1.3; if (L.length) L[0][1] *= 1 - k; L.push([[p.x + Math.sin(a) * 4, O[3], p.z + Math.cos(a) * 4], k]); } }
+-        if (L.length) lookMix(P, L, 0.95); });
+-    }
++    function overShoulder(P, t, t0, secs, sg, up = 1.5, most = 1) { const k = most * smo(c01((t - t0) / 0.45)) * (1 - smo(c01((t - t0 - secs) / 0.6))); if (!P || !P.ready || !(k > 0.002)) return; const p = P.group.position, y = P.group.rotation.y + sg * 2.2; lookNow(P, [p.x + Math.sin(y) * 4, up, p.z + Math.cos(y) * 4], k, 0.95, 0); }
++    function homeLooks(t, t0, T) { overShoulder(cast.lily, t, t0 + 4.3, 1.4, 1); if (T && T.js54A1 != null) { overShoulder(cast.jason, t, T.js54A1 - 0.35, 2.7, 1, 1.65); overShoulder(cast.jason, t, T.zv54A4 + 2.4, 0.9, 1, 3.4); overShoulder(cast.ryan, t, T.zv54A4 + 4.3, 0.55, 1, 2.2, 0.62); } else overShoulder(cast.jason, t, t0 + 5.6, 1.1, 1, 3.4); }
+     function picEndA(T) {
+       wkReset(); WLK.T = T;
+       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
+-      const others = LINE.back.filter(n => n !== 'ryan');
+-      const tGo = T.hold + 0.25, TL = STATION.turn.line, LW = lineWays(others, TL.s, TL.dir, T, tGo), endEye = aWalkEye(T), who = (n) => () => { const [x, z] = journeyAt(LW[n], FT54); return [x, 1.55, z]; };
+-      const ahead = () => P3(endEye.s() - 12, 0.2, 1.3);
++      const others = LINE.back.filter(n => n !== 'ryan'), dI = others.indexOf('desmond'), jI = others.indexOf('jason');
++      const spot = (i) => { const q = turnSpot(i), [x, z] = roadPos(q.s, q.d); return [x, 1.55, z]; };
++      const endEye = () => { const [x, z] = roadPos(WLKP.s1, WLKP.d1); return [x, EYE, z]; };
++      const ahead = () => P3(WLKP.s1 - 12, 0.2, 1.3);
+       const keys = [
+         keyAt(0, 'ryan', eye0, rface, { cut: true, fp: 56, fd: 46 }),
+         keyAt(T.ry54A1, 'ryan', eye0, rface, { fp: 56, fd: 46 }),
+@@ -791,9 +750,8 @@
+         /* the hold (the film waits here): the eye and its aim are the walk's own */
+         keyAt(T.hold, 'walk him out', wkEye, wkAt, { fp: 60, fd: 50 }),
+         keyAt(T.hold + 0.02, 'walk him out', wkEye, wkAt, { fp: 60, fd: 50 }),
+-        keyAt(T.hold + 0.04, 'walk him out', endEye, wkAt, { fp: 60, fd: 50 }),
+-        keyAt(T.ds54A1 + 0.75, 'desmond', endEye, who('desmond'), { fp: 60, fd: 50, turn: true }),
+-        keyAt(T.js54A1 + 0.3, 'jason', endEye, who('jason'), { fp: 58, fd: 48 }),
++        keyAt(T.ds54A1 + 0.75, 'desmond', endEye, spot(dI), { fp: 60, fd: 50, turn: true }),
++        keyAt(T.js54A1 + 0.3, 'jason', endEye, spot(jI), { fp: 58, fd: 48 }),
+         keyAt(T.zv54A3 + 0.2, 'the road', endEye, ahead, { fp: 64, fd: 54 }),
+         keyAt(T.walk - 0.01, 'the road', endEye, ahead, { fp: 64, fd: 54 })
+       ];
+@@ -801,10 +759,13 @@
+       for (let i = keys.length - 1; i >= 0; i--) if (keys[i].t >= T.walk - 0.005) keys.splice(i, 1);      // (from here his eyes walk: picEnd's)
+       for (const K of rest.keys) if (K.t >= T.walk) keys.push(K);
+       keys.sort((a, b) => a.t - b.t);
++      const tGo = T.sets != null ? T.sets : T.zv54A3 + 0.35, TL = STATION.turn.line, LW = lineWays(others, TL.s, TL.dir, T, tGo);
++      /* (the boy at his side, a step ahead of him, as the hold left the two: he is walked, and gathers his pace as he does) */
++      const bs = WLKP.s1 + 0.3, bat = roadPos(bs, -0.95), BOYW = journey('ryan', { at: bat, ry: faceOut(bs), from: T.walk - 0.1, to: T.village + 0.1, off: 0, beat: 0, side: 1, stood: true, acts: [{ t: T.walk + 0.1, go: roadWay(bs, bs - 1.4 * (T.village - T.walk) - 1.5, -0.95, -0.74, 4), v: 1.4, up: 0.9 }] });
+       return stubFilm('endA', keys, rest.looks, (t) => {
+         WLK.ft = t; if (t > T.hold + 0.01) wkAfter(t - T.hold);
+-        if (t < T.walk) { if (t >= tGo) { for (const n of others) journeyF(cast[n], LW[n], t); aLooks(t, T); } else { turnLineF(t); journeyF(cast.lily, LW.lily, t); } wkRyan(t, T); }
+-        else if (t < T.village) { for (const n of others) journeyF(cast[n], LW[n], t); aLooks(t, T); wkRyan(t, T); morningOff(); }      // (28 Dec 2026: the boy walks home at his side, where he had been hidden: every picture was his eyes')
++        if (t < T.walk) { if (t >= tGo) { for (const n of others) journeyF(cast[n], LW[n], t); } else { turnLineF(t); journeyF(cast.lily, LW.lily, t); } wkRyan(t, T); }
++        else if (t < T.village) { for (const n of others) journeyF(cast[n], LW[n], t); journeyF(cast.ryan, BOYW, t); homeLooks(t, tGo, T); morningOff(); }      // (28 Dec 2026: the boy walks home at his side, where he had been hidden: every picture was his eyes')
+         else rest.onFrame(t);
+       }, (t) => {
+         /* the hair: on him until the hold's first share draws it up (a skip or a seek past the hold: gone) */
+@@ -1067,11 +1028,9 @@
+           const v = V[n], end = T.village != null ? T.village : T.walk, pts = []; for (let m = 1; m <= Math.ceil((v * (end - go) + 2) / 0.75); m++) pts.push(roadPos(s0 - m * 0.75, lp(d0, LANE[n], smo(c01(m * 0.75 / 3)))));
+           acts.push({ t: go + GO[n], go: pts, v, up: 0.85 });
+           return journey(n, { at: [q.x, q.z], ry: q.ry, from: 0, to: end + 0.1, off: others.indexOf(n) * 0.41, beat: 0, side: others.indexOf(n) % 2 ? 1 : -1, quick: v2(n), acts }); }), 0, 0, 'ending C'); })();
+-      /* THE FACES GO OUT (28 Dec 2026, MAIN's direction after five strangers: "from above, held: all the pale faces turned up to us; and one after another they go out, until only hair is left; and one stays: the boy's"). Each goes up with the words, on their own moment, and stays up through "Enough. Stop."; "Eyes down." is said 3.25 s into his line: Auntie Lily first, who only wanted her boy
+-         to stop, Jason last, a fifth of a second apart; their chins down to the ground a pace before them, and so they go home. `DOWNC` */
+-      const DOWNC = ['lily', 'desmond', 'mala', 'ravi', 'rose', 'benny', 'meiling', 'jason'], downC = (n) => T.zv54C3 + 3.48 + 0.19 * DOWNC.indexOf(n);
+-      const cEight = (t) => others.forEach((n) => { const P1 = cast[n]; journeyF(P1, CWAYS[n], t); if (!P1 || !P1.group) return; const td = downC(n), up = smo(c01((t - tipAt[n]) / 1.1)) * (1 - smo(c01((t - td) / 0.5))), dn = smo(c01((t - td) / 0.55)) * (1 - 0.6 * smo(c01((t - td - 3.2) / 1.8))), p = P1.group.position, ry = P1.group.rotation.y;
+-        lookMix(P1, [[crownPt(), up], [[p.x + Math.sin(ry) * 1.5, 0.05, p.z + Math.cos(ry) * 1.5], dn]], 0.9); });
++      /* (their faces go up with the words, each on their own; and come down one after another once he has said "Stop.", to him, then to the ground before them) */
++      const cEight = (t) => others.forEach((n, i) => { const P1 = cast[n]; journeyF(P1, CWAYS[n], t); const td = T.zv54C3 + 0.6 + 0.3 * ((i * 3) % 8) + (n === 'jason' ? 0.4 : 0), up = smo(c01((t - tipAt[n]) / 1.1)) * (1 - smo(c01((t - td) / 0.95))), him = smo(c01((t - td - 0.05) / 0.95)) * (1 - smo(c01((t - T.zv54C3 - 3.45 - CGO[n]) / 1.1)));      // (they have let him go before they turn)
++        lookMix(P1, [[crownPt(), up], [[side[0], 1.55, side[2]], him]], 0.9); });
+       return stubFilm('endC', keys, rest.looks, (t) => {
+         WLK.ft = t;
+         if (t >= T.walk) { rest.onFrame(t); if (T.village != null && t < T.village) cEight(t); return; }
+@@ -1175,11 +1134,10 @@
+     /* HE SITS ON THE ROAD (28 Dec 2026: seen from outside, he ran, stopped upright, stood for a tenth of a second, sat down backwards into the air, and lay for ten seconds on his side with one hand under his head and both feet off the ground, like a man at the beach). His slipper goes from under him: Meshy's falling_down, out of his run, as far as the moment his seat
+        and his hands are down; and there he stays, as a recorded man sat who had been down and was getting his breath (CMU 140_04, Sit_Road: tools/groundsit.mjs): both feet and both hands on the road, his head hanging. Here, once, as the film is made: where the fall carries his hips (they are kept where they come down, whichever take has him), and the shadow he sits in */
+     const SITS = { from: 0.28, to: 1.02, a: 0.5, b: 1.06 };      // (the seconds of the fall that are played; and from when to when, after his foot goes, it gives way to the sitting)
+-    const SLIPAT = 0.17;      // (the second of his fall at which the foot that skids has left its slipper)
+     function satDown(P) {
+       if (!P || !P.ready || !P.acts || !P.acts.Fall_Down || !P.acts.Sit_Road || !P.hips || P.sat54) return; const v = new THREE.Vector3(), c = new THREE.Vector3(), q = new THREE.Quaternion(), was = Object.keys(P.acts).map(n => [n, P.acts[n].getEffectiveWeight(), P.acts[n].time]), stood = P.model.position.clone();
+       const only = (n) => { for (const k in P.acts) P.acts[k].setEffectiveWeight(k === n ? 1 : 0); }, hips = (n, t) => { only(n); P.acts[n].time = t; P.mixer.update(0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true); P.group.getWorldPosition(c); P.group.getWorldQuaternion(q).invert(); P.hips.getWorldPosition(v).sub(c).applyQuaternion(q); return [v.x, v.z]; };
+-      const s0 = hips('Sit_Road', 0.1), L = []; for (let i = 0; i <= 12; i++) { const h = hips('Fall_Down', SITS.from + (SITS.to - SITS.from) * i / 12); L.push([h[0] - s0[0], h[1] - s0[1]]); } P.sat54 = L; { let f = null; for (const q in P.bone) if (/^(mixamorig:?)?LeftToeBase$/.test(q)) f = P.bone[q]; hips('Fall_Down', SITS.from + SLIPAT); if (f) { f.getWorldPosition(v).sub(c).applyQuaternion(q); P.toe54 = [v.x, 0.05, v.z]; } }
++      const s0 = hips('Sit_Road', 0.1), L = []; for (let i = 0; i <= 12; i++) { const h = hips('Fall_Down', SITS.from + (SITS.to - SITS.from) * i / 12); L.push([h[0] - s0[0], h[1] - s0[1]]); } P.sat54 = L;
+       let o = null; P.model.traverse(x => { if (x.isSkinnedMesh && (!o || x.geometry.attributes.position.count > o.geometry.attributes.position.count)) o = x; }); if (o) shadeOwn(P, o, P.acts.Sit_Road, 0.101, () => only('Sit_Road')); fallCurve(P, 'Fall_Down');
+       for (const [n, w, t] of was) { P.acts[n].setEffectiveWeight(w); P.acts[n].time = t; } P.mixer.update(0); P.model.position.copy(stood);
+     }
+@@ -1201,24 +1159,8 @@
+       const px = new Uint8Array(W * W * 4); for (let i = 0; i < W * W; i++) px[i * 4 + 3] = Math.round(255 * Math.min(1, Math.max(0, D[i] - 0.05) / 0.95));
+       const tx = new THREE.DataTexture(px, W, W); tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true; owned.push(tx); S.material.map = tx; S.material.needsUpdate = true; DBM.print = { M, x: cx, z: cz };
+     }
+-    /* HIS SLIPPER (28 Dec 2026, five strangers who read this ending: "nobody saw the old man fall"; the plan's own beat: "Wait ah, my slipper."): the flip-flop of episode 3 (Chad's own model), in Uncle Benny's dark blue. It comes off the foot that skids, goes over in the air in front of him, comes down on its edge, and turns over on the road as the others run past; it lies there as long as he sits. All of it a function of the seconds since */
+-    const SLIP54 = { o: null, asked: false };
+-    function slipMake() { if (SLIP54.asked || !have('slipper')) return; SLIP54.asked = true;
+-      parseOnce('slipper').then(gltf => { if (!alive) return; let g = null; gltf.scene.updateMatrixWorld(true); gltf.scene.traverse(o => { if (o.isMesh && o.name === 'one') { g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); } }); if (!g) throw new Error('no single slipper in the file'); g.translate(0, -0.0155, 0); g.computeVertexNormals(); const m = new THREE.MeshStandardMaterial({ color: 0x24407c, roughness: 0.62 }); mats.push(m); owned.push(g);
+-        const o = new THREE.Mesh(g, m); o.name = "Uncle Benny's slipper"; o.visible = false; o.frustumCulled = false; world.add(o); SLIP54.o = o; }).catch(err => { console.warn('slipper failed to load', err); ctx.loadFail && ctx.loadFail('slipper', err); }); }
+-    /* `u` seconds since it came off, from [x, y, z] of a man who faces `ry`: [where it is, how it lies] */
+-    const _flipQ = new THREE.Quaternion(), _flipR = new THREE.Quaternion(), _flipX = new THREE.Vector3(1, 0, 0), _flipY = new THREE.Vector3(0, 1, 0), _flipZ = new THREE.Vector3(0, 0, 1);
+-    const slipLand = (p, ry) => [p[0] + 1.02 * Math.sin(ry) - 0.86 * Math.cos(ry), p[2] + 1.02 * Math.cos(ry) + 0.86 * Math.sin(ry)];
+-    function slipF(u, p, ry, on) {
+-      const o = SLIP54.o; if (!o) return; o.visible = !!on && u >= 0; if (!o.visible) return; const A = 0.42, L = slipLand(p, ry), k = c01(u / A), v = c01((u - A) / 0.46), roll = v < 1 ? rtEase(v) : 1, rock = v >= 1 ? 0.10 * Math.exp(-(u - A - 0.46) * 7) * Math.sin((u - A - 0.46) * 26) : 0;
+-      /* (in the air; then on its edge, 5 cm high, and over onto its face: its middle follows the edge down) */
+-      const edge = Math.PI / 2 * (1 + roll) + rock, y = k < 1 ? p[1] + (0.052 - p[1]) * k + 4 * 0.27 * k * (1 - k) : 0.0155 + 0.037 * Math.abs(Math.sin(edge)), on2 = 0.10 * rtEase(c01((u - A) / 0.6));
+-      o.position.set(lp(p[0], L[0], k) + on2 * Math.sin(ry - 0.6), y, lp(p[2], L[1], k) + on2 * Math.cos(ry - 0.6));
+-      _flipQ.setFromAxisAngle(_flipY, ry - 1.15 * k - 0.25 * on2 / 0.1); _flipR.setFromAxisAngle(_flipX, -2 * Math.PI * k); _flipQ.multiply(_flipR); _flipR.setFromAxisAngle(_flipZ, k < 1 ? Math.PI / 2 * k : edge); o.quaternion.copy(_flipQ).multiply(_flipR);
+-    }
+-    const FALL54 = (T) => T.js54D2 - 2.35;      // (Uncle Benny's slipper goes from under him: while Master Zavier is still calling, before Jason has turned round)
+     function picEndD(T) {
+-      WLK.ft = 0; beamsMake(); phonesUpMake(); satDown(cast.benny); slipMake();
++      WLK.ft = 0; beamsMake(); satDown(cast.benny);
+       const A = TURNAT.A, R = TURNAT.ryan, eye0 = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
+       const others = LINE.back.filter(n => n !== 'ryan'), spot = (n) => { const i = others.indexOf(n), q = turnSpot(i), [x, z] = roadPos(q.s, q.d); return { x, z, ry: q.ry, s: q.s, d: q.d }; };
+       const grp = (() => { const [x, z] = roadPos(STATION.turn.line.s - 1.2, 0.1); return [x, 1.45, z]; })(), grpUp = [grp[0], 2.9, grp[2]];
+@@ -1257,7 +1199,7 @@
+       const rest = picEnd('D', T, true);
+       for (const K of rest.keys) if (K.t >= T.village) keys.push(K);
+       keys.sort((a, b) => a.t - b.t);
+-      const tRun = T.rs54D1 + 0.18, tFall = FALL54(T);
++      const tRun = T.rs54D1 + 0.18, tFall = T.js54D2 - 1.0;
+       /* (R86's pictures, 16 Dec 2026: Uncle Benny vanished on the frame he went down, in plain sight ahead of the lens, and Jason turned
+          back to call to the empty road. Where he goes down is worked out once: where his run has him at tFall, in his lane; where he comes
+          to rest is his fall's own travel read from its keys (out-p54benny-fall.glb: at its end the hips 0.70 m behind him and 0.49 m to his
+@@ -1272,16 +1214,15 @@
+          and Desmond walk back and stand round him, AROUND54) */
+       /* (28 Dec 2026, seen from outside: eight people of eighteen to sixty-five on ONE boy's sprint, heels thrown up behind, at 3 to 3.9 metres a second, and gone within half a second of one another. Each has a recorded person's own hurry now (c_ygait.js), and goes as fast as they would: the two aunties and Uncle Benny two metres a second, small quick steps, their
+          arms close; Mala, with her husband beside her, who does not leave her; Mei Ling, Desmond and Jason run. `j`, the seconds after the scream begins: Desmond first, who has been waiting for it; Auntie Rose, who screamed, a step back first; Jason last: he is still looking. Jason passes Uncle Benny, hears him go down behind him, and is the one who turns back) */
+-      /* (28 Dec 2026, the same evening, five strangers who saw it in pictures: "nobody runs; they stroll at the camera like a tour group": at two metres a second they were people late for a bus. They run now, each on a recorded person's own run (Run_Own), as fast as somebody their age runs who is frightened: the old ones two and a half metres a second, the young three and a half and four) */
+-      const RUN54 = { desmond: { v: 3.35, j: 0.46, A: 0.7, r: 0.8, D: 1.0, d: -1.75, over: 1.5 }, rose: { v: 2.75, j: 0.6, A: 0.8, r: 1.0, D: 0.95, d: -0.72 }, meiling: { v: 3.25, j: 0.56, A: 0.65, r: 0.55, D: 1.1, d: 1.32 }, lily: { v: 2.55, j: 0.74, A: 0.6, r: 0.75, D: 0.9, d: 0.45 },
+-                      mala: { v: 2.35, j: 0.86, A: 0.65, r: 0.5, D: 1.2, d: 0.08 }, ravi: { v: 2.45, j: 0.94, A: 0.65, r: 0.4, D: 1.05, d: -0.74 }, benny: { v: 2.4, j: 0.84, A: 0.7, d: 0.5 }, jason: { v: 3.9, j: 1.02, A: 0.7, r: 0.3, D: 1.05, d: 1.42, over: 2 } };
++      const RUN54 = { desmond: { v: 2.8, j: 0.46, A: 0.85, r: 0.95, D: 1.0, d: -1.75, over: 1.5 }, rose: { v: 2.1, j: 0.66, A: 0.7, r: 0.9, D: 0.95, d: -0.72 }, meiling: { v: 2.3, j: 0.6, A: 0.75, r: 0.6, D: 1.1, d: 1.32 }, lily: { v: 1.98, j: 0.8, A: 0.7, r: 0.8, D: 0.9, d: 0.45 },
++                      mala: { v: 1.85, j: 0.92, A: 0.75, r: 0.5, D: 1.3, d: 0.08 }, ravi: { v: 2.1, j: 1.0, A: 0.75, r: 0.4, D: 1.05, d: -0.74 }, benny: { v: 1.7, j: 0.98, A: 0.8, d: 0.5 }, jason: { v: 2.85, j: 1.12, A: 0.75, r: 0.3, D: 0.85, d: 1.42, over: 2 } };
+       const RUN0 = { v: 2.4, j: 0.6, A: 0.6, r: 0.6, D: 0.9, d: 0 }, runOf = (n) => RUN54[n] || RUN0, startOf = (n) => T.rs54D1 + runOf(n).j;
+       /* (v35.0, the motion check, 167 faults in this film's ten seconds of running: everybody spun round in 0.4 s (672 degrees a second, Auntie Rose 2,707), ran on a run played at three quarters of its
+          beat or snapped from one pose into the next, and stopped, turned and set off again each with a jolt. Every way here is a journey now (c_yfilm.js, "A WAY GONE ON FOOT"): the half turn at the
+          scream takes half a second, a fright's own law, the first step in it; the legs run as fast as the ground asks; and Uncle Benny, going down, slides on a little as a running man does, his legs still
+          running into the fall) */
+       const RJ = {}, SLIDE = 0.85;
+-      const runWay = (n, i, q, acts) => journey(n, { at: [q.x, q.z], ry: q.ry, from: 0, to: T.village + 0.1, off: i * 0.41, beat: 0, run: true, side: (i % 2 ? 1 : -1) * (n === 'desmond' || n === 'meiling' ? -1 : 1), quick: 222, acts: (LOOK54[n] || []).concat(acts) });       // (not everybody round by the middle of the footway: two by the outside)
++      const runWay = (n, i, q, acts) => journey(n, { at: [q.x, q.z], ry: q.ry, from: 0, to: T.village + 0.1, off: i * 0.41, beat: 0, side: (i % 2 ? 1 : -1) * (n === 'desmond' || n === 'meiling' ? -1 : 1), quick: 222, acts: (LOOK54[n] || []).concat(acts) });       // (not everybody round by the middle of the footway: two by the outside)
+       /* (twenty seconds with ten lights up at a tree, and not a foot moved: Jason goes a step nearer, "See lah"; Mei Ling a step aside, to see past the branch; and Auntie Rose, as she screams, a step back from it, before she turns) */
+       const back54 = (m, side = 0) => { const f = faceIn(STATION.turn.line.s); return [-Math.sin(f) * m + Math.cos(f) * side, -Math.cos(f) * m - Math.sin(f) * side]; };
+       const LOOK54 = { jason: [{ t: T.beams + 1.05, step: back54(-0.31, 0.08), secs: 1.1 }], meiling: [{ t: T.bn54D1 + 0.2, step: back54(-0.05, -0.29), secs: 1.05 }], rose: [{ t: T.rs54D1 + 0.04, step: back54(0.34), secs: 0.55 }] };
+@@ -1293,8 +1234,7 @@
+       /* (Jason goes down on one knee at his side, on the road's side of him, his face to his) */
+       const benAt = { s: sB, d: dB }, jasAt = { s: benAt.s - 0.1, d: benAt.d + 1.02 }, chestAt = { s: benAt.s, d: benAt.d };
+       /* (three walk back to him, R88: where a lens before him or behind him sees him between them; each a metre and more from him, from Jason and from each other. `w`: when each sets off after turning. Not Mei Ling: her face smiles as it was made, and the shot held on him stood her smiling over a fallen man, the first pictures of R88) */
+-      const AROUND54 = { ravi: { s: benAt.s - 1.9, d: benAt.d - 1.3, w: 0.85 }, desmond: { s: benAt.s - 3.1, d: benAt.d - 1.55, w: 0.6 }, mala: { s: benAt.s - 2.45, d: benAt.d - 0.6, w: 0.5 } };      // (28 Dec 2026: before him, not beside him: his left is Jason's, his right Master Zavier's, who goes down on one knee there: benAt.s + 0.05, benAt.d - 0.95, from the moment he says he told them it was nothing)
+-      const [slipFrom, slipRy] = (() => { const q = downAt(tFall + SLIPAT), a = cast.benny && cast.benny.toe54 || [0.12, 0.05, 0.4]; return [[q.x + a[0] * Math.cos(q.ry) + a[2] * Math.sin(q.ry), 0.05, q.z - a[0] * Math.sin(q.ry) + a[2] * Math.cos(q.ry)], q.ry]; })(), slipAt = (() => { const L = slipLand(slipFrom, slipRy); return [L[0], 0.03, L[1]]; })();
++      const AROUND54 = { ravi: { s: benAt.s - 0.75, d: benAt.d - 1.2, w: 0.85 }, desmond: { s: benAt.s - 2.6, d: benAt.d - 1.5, w: 0.6 }, mala: { s: benAt.s - 1.65, d: benAt.d - 0.85, w: 0.5 } };
+       const benXZ = roadPos(chestAt.s, chestAt.d), benLook = () => [benXZ[0], 0.62, benXZ[1]];
+       const KNEEL_UP = 1.45, KNEEL_DOWN = 0.2, seesAt = SEES54 = {};
+       /* the eight: where they stood; their faces up with the beams; then they RUN (R86, 16 Dec 2026, Chad: "when they run they look
+@@ -1321,20 +1261,15 @@
+       { const tR = tFall + 0.5, sR = STATION.turn.ryan.s; seesAt.ryan = tR + 0.54;
+         RJ.ryan = journey('ryan', { at: [R.x, R.z], ry: R.ry, from: tRun - 0.4, to: T.village + 0.1, off: 0, beat: 0.1, quick: 222,
+           acts: [{ t: tRy, go: roadWay(sR, sR - 40, STATION.turn.ryan.d, -2.15, 5), v: 3.9, up: 0.6 }, { t: tR, stop: 0.9 }, { t: seesAt.ryan, face: benXZ }] }); }
+-      /* THEIR TORCHES ARE PHONES, AND THEY LIFT THEM (28 Dec 2026; Chad's R86: "there are no torches in their hands"): at "Everybody, torches." one after another, Jason first, who wants to show there is nothing; each light on as the arm comes up, pointed where the face goes: into the crown. They sink as each one runs; Auntie Rose's falls out of her hand at the scream. `UP54`: the second each arm sets off */
+-      const UP54 = { jason: 2.35, desmond: 3.05, benny: 3.5, meiling: 3.85, ravi: 4.35, mala: 4.85, lily: 5.3, rose: 5.75 }, UPFIRST = 2.35;
+-      const heldD = (n, t) => smo(c01((t - UP54[n]) / 0.8)) * (1 - (n === 'rose' ? smo(c01((t - T.rs54D1 + 0.05) / 0.3)) : smo(c01((t - startOf(n) + 0.18) / 0.55))));
+-      /* (each on its own part of the crown, so the lit patches are many and apart: R86's pictures, ten beams to one point made one white blot) */
+-      const aimD = (i, t) => { const cp = crownPt(), panic = c01((t - T.rs54D1) / 0.4), sw = 0.6 * Math.sin(t * 1.3 + i * 1.7) + panic * 3.5 * Math.sin(t * 7 + i), a = i * 0.79 + 0.4, r = 2.2 + 1.6 * ((i * 5) % 3) / 2; return [cp[0] + Math.cos(a) * r + sw, cp[1] - 2 + 1.4 * Math.sin(i * 1.3) + Math.cos(t * 0.9 + i) * 0.6, cp[2] + Math.sin(a) * r + sw * 0.6]; };
+       const ways = others.concat(['ryan']), BACK54 = { desmond: [0.85, 1], ravi: [1.95, -1] };       // (when after the cut to the road, and over which shoulder)
+       /* (v35.0: the road's light came at Uncle Benny's fall, in the middle of the shot: the whole picture grew lighter in one frame, as if a haze were switched off. It comes with the cut to the road, where the eye is on the road already) */
+       return stubFilm('endD', keys, rest.looks.map(q => q[1] === 'ROAD' ? [T.zv54D2, q[1]] : q), (t) => {
+-        WLK.ft = t; armsGiven(); phonesUpClear();
+-        if (t >= T.village) { rest.onFrame(t); beamsOff(); phonesUpLay(); fallShadow(null, 0, 0); slipF(0, slipFrom, slipRy, false); return; }
++        WLK.ft = t;
++        if (t >= T.village) { rest.onFrame(t); beamsOff(); fallShadow(null, 0, 0); return; }
+         if (t <= tFall) fallShadow(null, 0, 0);
+         ways.forEach((n, i) => { const P = cast[n], J = RJ[n], t0 = n === 'ryan' ? tRy : startOf(n); if (!P) return;
+           /* (Uncle Benny: his foot goes from under him, out of his hurried step; he sits down hard on the road, and stays there, breathing) */
+-          if (n === 'benny' && t > tFall && P.sat54) { const [, , ry, ph] = journeyAt(J, t), G = runsOf('benny', P), at = downAt(t), u = t - tFall, kg = 1 - rtEase(c01(u / 0.46)), was = journeyAt(J, tFall);
++          if (n === 'benny' && t > tFall && P.sat54) { const [, , ry, ph] = journeyAt(J, t), G = goesOf('benny', P), at = downAt(t), u = t - tFall, kg = 1 - rtEase(c01(u / 0.46)), was = journeyAt(J, tFall);
+             P.hidden = false; put(P, at.x, at.z, ry, 0); if (P.ready) P.group.visible = true;
+             /* (four takes at the most, each by its share: his steps, the fall, the sitting) */
+             const gw = kg * was[4], gb = Math.max(0, Math.min(1, was[5])), fall = Math.min(SITS.to, SITS.from + u), tb = G ? strideAt(G.h, ph) : 0;
+@@ -1343,7 +1278,7 @@
+             const O = DBM.print, op = 0.94 * smo(c01((u - 0.5) / 0.35)); if (O) fallShadow([at.x + O.x * Math.cos(ry) + O.z * Math.sin(ry), at.z - O.x * Math.sin(ry) + O.z * Math.cos(ry)], ry, op); else fallShadow([at.x, at.z], ry, 0.8 * op);
+             /* (his head hangs; he looks up as Jason comes down beside him, and lets it sink again) */
+             const J2 = cast.jason, up = smo(c01((u - 3.7) / 1.1)) * (1 - 0.75 * smo(c01((t - T.zv54D3 - 1.4) / 1.4)));
+-            const Z2 = cast.zavier, zk = Z2 && Z2.ready && Z2.group.visible && Z2.head ? smo(c01((t - T.zv54D3 + 0.5) / 0.9)) * (1 - 0.7 * smo(c01((t - T.zv54D3 - 3.4) / 1.4))) : 0, L2 = []; if (up > 0.002 && J2 && J2.ready && J2.head) { J2.head.getWorldPosition(_fvC); L2.push([[_fvC.x, _fvC.y, _fvC.z], up * (1 - zk)]); } if (zk > 0.002) { Z2.head.getWorldPosition(_fvC); if (Math.hypot(_fvC.x - at.x, _fvC.z - at.z) < 2.6) L2.push([[_fvC.x, _fvC.y, _fvC.z], zk]); } if (L2.length) lookMix(P, L2, 0.78);
++            if (up > 0.002 && J2 && J2.ready && J2.head) { J2.head.getWorldPosition(_fvC); lookMix(P, [[[_fvC.x, _fvC.y, _fvC.z], up]], 0.78); }
+             return; }
+           /* (Jason, a row behind him in his column, runs to him, comes to a stop at his side and turns to him, and as he calls to him goes
+              down on one knee beside him: Meshy's own kneel on his own rig (Kneel_on_One_Knee_and_Stand, library 365), its rising played
+@@ -1354,23 +1289,21 @@
+             if (Rk && k < 0.999) pose(P, 'Kneel_Stand', tk, false, rk, 1 - k, restSec(P, t + J.off) % Rk.getClip().duration); else pose(P, 'Kneel_Stand', tk, false); return; }
+           journeyF(P, J, t); if (!P.ready) return;
+           /* (their faces up, Ryan's from the first, theirs with the beams, and down again as they go; then to Uncle Benny as they come round to him) */
+-          const up = (n === 'ryan' ? 1 : smo(c01((t - UP54[n] - 0.15) / 0.85))) * (1 - (n === 'ryan' ? smo(c01((t - t0 + 0.1) / 0.4)) : smo(c01((t - t0 + 0.36) / 0.32)))), to = seesAt[n] != null ? smo(c01((t - seesAt[n] - 0.2) / 0.8)) : 0;
++          const up = (n === 'ryan' ? 1 : smo(c01((t - T.beams - 0.2 * i) / 0.7))) * (1 - (n === 'ryan' ? smo(c01((t - t0 + 0.1) / 0.4)) : smo(c01((t - t0 + 0.36) / 0.32)))), to = seesAt[n] != null ? smo(c01((t - seesAt[n] - 0.2) / 0.8)) : 0;
+           /* (the head goes first, where the body will face a fifth of a second later; and two of them look back over a shoulder as they run) */
+           const h1 = n === 'ryan' ? 0 : smo(c01((t - t0 + 0.3) / 0.24)) * (1 - smo(c01((t - t0 - 0.45) / 0.45))), BK = BACK54[n], b1 = BK ? smo(c01((t - T.zv54D2 - BK[0]) / 0.3)) * (1 - rtEase(c01((t - T.zv54D2 - BK[0] - 0.5) / 0.75))) : 0;
+           const p = P.group.position, y1 = journeyAt(J, t + 0.2)[2], y2 = P.group.rotation.y + (BK ? BK[1] : 0) * 0.95; lookMix(P, [[crownPt(), up], [benLook(), to], [[p.x + Math.sin(y1) * 4, 1.5, p.z + Math.cos(y1) * 4], h1], [[p.x + Math.sin(y2) * 4, 1.5, p.z + Math.cos(y2) * 4], b1]], 0.95); });
+-        /* (and when they run, the lights run: each swung by the arm that holds it, over the road, the trees, whoever looks at them; when they have stopped they hang from their hands. Ravi's finds the slipper, then the man) */
+-        if (t > UPFIRST) others.forEach((n, i) => { const k = heldD(n, t), t0 = startOf(n) + 0.1; let on = n === 'rose' ? 0 : smo(c01((t - t0) / 0.3)); if (n === 'benny') on *= 1 - smo(c01((t - tFall - 0.02) / 0.2));
+-          if (n === 'jason') { const tS = RJ.jason.still != null ? RJ.jason.still : 1e9, dn = smo(c01((t - tS - 0.5) / 0.3)); on *= 1 - smo(c01((t - tS - 0.2) / 0.3)); if (dn > 0.01) { const a = roadPos(benAt.s - 0.62, benAt.d + 0.42); phonePut(n, a[0], a[1], 0.7, dn); return; } }
+-          if (on > 0.01 && k < 0.4) phoneRun(n, on, n === 'ravi' ? (t < tFall + 1.6 ? slipAt : [benXZ[0], 0.5, benXZ[1]]) : null, n === 'ravi' ? 0.92 * smo(c01((t - tFall - 0.3) / 0.4)) : 0, k, t + i * 1.3); else if (k > 0.002) phoneHeld(n, k, t + i * 1.3, aimD(i, t)); });
+-        slipF(t - tFall - SLIPAT, slipFrom, slipRy, true);
+-        { const q = spot('rose'), ry = q.ry, td = T.rs54D1 + 0.15, u = Math.max(0, t - T.rs54D1); if (t > td) phoneFallen(t, td, [q.x - Math.cos(ry) * 0.27 + Math.sin(ry) * 0.06, 0.78, q.z + Math.sin(ry) * 0.27 + Math.cos(ry) * 0.06], [q.x + 0.4, q.z + 0.3], ry, 9 * Math.exp(-u * 0.9) * u); } phonesUpLay();
+       }, (t) => {
+         /* the beams: up from their hands toward the tree, swinging as they look; the dropped phone's beam spinning on the road */
+-        if (t < UPFIRST || t >= T.village) { beamsOff(); }
++        if (t < T.beams || t >= T.village) { beamsOff(); }
+         else {
+           const k = smo(c01((t - T.beams) / 0.5)), panic = c01((t - T.rs54D1) / 0.4), cp = crownPt();
+-          others.forEach((n, i) => { const P = cast[n], w = PH54.who[n], to = aimD(i, t); if (w) phoneBeam(n, w.to || to, w.op || 0.09, 0.09); else if (P && P.ready && !(P.acts && P.acts.Arm_Phone) && DBM.list[i]) { const op = 0.09 * heldD(n, t); beamAt(DBM.list[i], handROf(P, spot(n)), to, op); }      // (a body whose raised arm has not come with its file: at the hand that hangs)
+-            else phoneBeam(n, null); poolAt(i, to, 0.09 * (w && !w.to ? w.on : 0) * k); });
++          others.forEach((n, i) => { const q = spot(n), M = DBM.list[i]; if (!M) return;
++            /* (each on its own part of the crown, so the lit patches are many and apart: R86's pictures, ten beams to one point made one white blot) */
++            const sw = 0.6 * Math.sin(t * 1.3 + i * 1.7) + panic * 3.5 * Math.sin(t * 7 + i), a = i * 0.79 + 0.4, r = 2.2 + 1.6 * ((i * 5) % 3) / 2;
++            const to = [cp[0] + Math.cos(a) * r + sw, cp[1] - 2 + 1.4 * Math.sin(i * 1.3) + Math.cos(t * 0.9 + i) * 0.6, cp[2] + Math.sin(a) * r + sw * 0.6];
++            const from = handROf(cast[n], q), off = n === 'rose' ? panic : panic * c01((t - startOf(n)) / 0.6), op = 0.09 * k * (1 - off);
++            beamAt(M, from, to, op); lensAt(i, from, op); poolAt(i, to, op); });
+           /* (his own, the tenth, from under the lens) */
+           camera.getWorldPosition(_fvC); { const M = DBM.list[8], op = 0.06 * k * (1 - panic), to = [cp[0], cp[1] - 1.5, cp[2]]; if (M) beamAt(M, [_fvC.x + 0.25, _fvC.y - 0.35, _fvC.z], to, op); poolAt(8, to, op); }
+           /* (the dropped phone: its torch's light on the ground beside it, turning as the phone spins to a stop; its lens a point at the phone) */
+@@ -1380,7 +1313,7 @@
+             lensAt(9, [px, 0.06, pz], op * 0.2); }
+         }
+         hairFilm(t < T.walk, c01((t - (T.ry54D2 + 0.4)) / 0.8), t);
+-      }, () => { hairFilm(false); morningOff(); beamsOff(); phonesUpOff(); fallShadow(null, 0, 0); if (SLIP54.o) SLIP54.o.visible = false; });
++      }, () => { hairFilm(false); morningOff(); beamsOff(); fallShadow(null, 0, 0); });
+     }
+     function picEnd(k, T, parts) {
+       if (k === 'A' && !parts) return picEndA(T);
+@@ -1394,7 +1327,8 @@
+         /* the walk out: his eyes along the footway toward the village, at a walker's pace (1.4 m a second), a cut at each end */
+         const s0 = RS.lampA - (k === 'A' ? 0.9 : 2), v = 1.4;
+         /* (build 112: by walkProf, his look kept 12 m ahead of his feet: one smooth curve had peaked at 2.1 m/s over 3.3 s) */
+-        const wo = k === 'A' ? aWalkEye(T) : roadWalk(s0 + v * HOMEOUT, s0 - v * (T.village - T.walk + HOMEOUT), 0.1, 0.1, T.walk - HOMEOUT, T.village + HOMEOUT, HOMEEVEN), woAt = () => P3(wo.s() - 12, 0.2, 1.2);
++        /* (28 Dec 2026: in ending A no cut hides where the walk begins: he sets off from where the hold left him, and gathers his pace over nine tenths of a second) */
++        const wo = k === 'A' ? roadWalk(WLKP.s1, WLKP.s1 - v * (T.village - T.walk + HOMEOUT - 0.46), WLKP.d1, 0.1, T.walk, T.village + HOMEOUT, { ta: 0.9, td: 0.02 }) : roadWalk(s0 + v * HOMEOUT, s0 - v * (T.village - T.walk + HOMEOUT), 0.1, 0.1, T.walk - HOMEOUT, T.village + HOMEOUT, HOMEEVEN), woAt = () => P3(wo.s() - 12, 0.2, 1.2);
+         keys.push(keyAt(T.walk, 'walk out', wo, woAt, { cut: true, fp: 66, fd: 56 }));
+         keys.push(keyAt(T.village - 0.01, 'walk out', wo, woAt, { fp: 66, fd: 56 })); }
+       if (T.village != null) { keys.push(keyAt(T.village, 'village', vEye, vAt, { cut: true, fp: 64, fd: 54 }));
+diff -ruN tree/masters/v32.0/parts/c_ygait.js open-src/masters/v32.0/parts/c_ygait.js
+--- tree/masters/v32.0/parts/c_ygait.js	2026-12-28 17:54:46.220062100 +0000
++++ open-src/masters/v32.0/parts/c_ygait.js	2026-12-28 15:11:53.350488610 +0000
+@@ -3,14 +3,12 @@
+        (masters/v32.0/people/moves.sh says whose is whose), four strides and three that are not quite alike. Ryan alone sprints, on the run that came with his rig. Play keeps the walk and the run it always had (c_play.js GAIT54).
+        READ ON EACH BODY (28 Dec 2026): `stride`, the ground one stride covers, by the foot that bears as the other passes it; `secs` and `n`, how long the take is and how many strides it holds; `at`, the second of it at which the left foot passes the right, going forward: where a stride is counted from, here, in every take alike, so two of them crossed go on the same foot */
+     const GOES54 = (() => {
+-      const G = (take, stride, secs, n, at = 0) => ({ take, stride, secs, n, at, cyc: secs / n, pace: stride * n / secs }), W = (stride, secs) => G('Walk_Own', stride, secs, 4), H = (stride, secs) => G('Hurry_Own', stride, secs, 3), R = (stride, secs) => G('Run_Own', stride, secs, 2);
+-      return { ryan: { w: W(1.265, 4.3243), h: G('Running', 3.175, 0.6333, 1, 0.605) }, jason: { w: W(1.309, 4.2553), h: H(2.011, 2.2222), r: R(2.383, 1.3559) }, lily: { w: W(1.135, 3.6697), h: H(1.076, 2.0690), r: R(1.366, 1.2500) }, desmond: { w: W(1.294, 3.9024), h: H(1.892, 2.2642) }, benny: { w: W(1.161, 3.9604), h: H(1.060, 2.2222), r: R(1.528, 1.4035) },
+-               rose: { w: W(1.125, 3.6036), h: H(1.309, 2.3529), r: R(1.462, 1.3115) }, meiling: { w: W(1.321, 3.9409), h: H(1.65, 2.1818), r: R(1.909, 1.3559) }, ravi: { w: W(1.291, 4.1667), h: H(1.884, 2.1818) }, mala: { w: W(1.207, 3.9024), h: H(1.087, 2.1429), r: R(1.236, 1.2121) } }; })();
++      const G = (take, stride, secs, n, at = 0) => ({ take, stride, secs, n, at, cyc: secs / n, pace: stride * n / secs }), W = (stride, secs) => G('Walk_Own', stride, secs, 4), H = (stride, secs) => G('Hurry_Own', stride, secs, 3);
++      return { ryan: { w: W(1.265, 4.3243), h: G('Running', 3.175, 0.6333, 1, 0.605) }, jason: { w: W(1.309, 4.2553), h: H(2.011, 2.2222) }, lily: { w: W(1.135, 3.6697), h: H(1.076, 2.0690) }, desmond: { w: W(1.294, 3.9024), h: H(1.892, 2.2642) }, benny: { w: W(1.161, 3.9604), h: H(1.060, 2.2222) },
++               rose: { w: W(1.125, 3.6036), h: H(1.309, 2.3529) }, meiling: { w: W(1.321, 3.9409), h: H(1.65, 2.1818) }, ravi: { w: W(1.291, 4.1667), h: H(1.884, 2.1818) }, mala: { w: W(1.207, 3.9024), h: H(1.087, 2.1429) } }; })();
+     /* (a body whose own walk has not come with its file: the walk and the run that came with its rig, as before 28 Dec 2026) */
+     const goesOf = (n, P) => { const G = GOES54[n]; if (!G || !P || !P.acts) return null; if (P.acts.Walk_Own && P.acts[G.h.take]) return G; const O = GAIT54[n]; if (!O || !P.acts.Walking || !P.acts.Running) return null;
+       return G.old || (G.old = { w: { take: 'Walking', stride: O.w.pace * O.w.cyc, secs: O.w.cyc, n: 1, at: 0.012, cyc: O.w.cyc, pace: O.w.pace }, h: { take: 'Running', stride: O.r.pace * O.r.cyc, secs: O.r.cyc, n: 1, at: 0.605, cyc: O.r.cyc, pace: O.r.pace } }); };
+-    /* (WHO FLEES RUNS: 28 Dec 2026, five strangers of ending D: "nobody runs; they stroll at the camera like a tour group". The hurries above are people late for a bus, two metres a second and less, their arms hanging. `r`: a recorded person's own run, elbows bent, knees up, both feet off the ground between steps: Run_Own, on six of them; Desmond's and Ravi's hurries are runs already, and Ryan sprints) */
+-    const runsOf = (n, P) => { const G = goesOf(n, P), r = GOES54[n] && GOES54[n].r; if (!G || !r || G !== GOES54[n] || !P.acts[r.take]) return G; return G.run || (G.run = { w: G.w, h: r }); };
+     /* [how much of the hurry is in the legs at v metres a second, the ground a stride of them covers]: the walk alone up to a sixth over its own beat (people late for a bus step quicker before they step longer), then as much of the hurry as a faster pace needs */
+     function legsAt(G, v) {
+       const sw = G.w.stride, sr = G.h.stride, cw = 1.16 / G.w.cyc, cr = 1.06 / G.h.cyc, f = (b) => ((1 - b) * sw + b * sr) * ((1 - b) * cw + b * cr);
+@@ -43,15 +41,10 @@
+     const STOOD54 = { desmond: [0.15, -0.62, 7], jason: [-0.42, 0.55, -8], ravi: [-1.5, -0.86, 9], benny: [-1.85, 0.2, -4], mala: [-2.75, -0.4, 6], meiling: [-3.05, 0.8, -12], lily: [-4.15, 0.36, -5], rose: [-4.5, -0.62, 8] };
+     function turnSpot(i) { const n = LINE.back.filter(m => m !== 'ryan')[i], [a, d, deg] = STOOD54[n], s = STATION.turn.line.s + a; return { s, d, ry: faceIn(s) + deg * Math.PI / 180 }; }
+     function turnLineF(t) { LINE.back.filter(m => m !== 'ryan').forEach((n, i) => { const q = turnSpot(i), [x, z] = roadPos(q.s, q.d); standF(cast[n], x, z, q.ry, t + i * 0.37); }); }
+-/* NEARLY HOME (28 Dec 2026, to the talk written again whole, R300: "Tomorrow morning nobody call me before ten."). The film begins before the turn: the eight go home along the path, everybody talking; the boy has stopped, behind them, and we see it and they do not. At the sound of his torch on the path they stop one after another where they will stand (STOOD54), and come round: Auntie Lily first,
+-       who had called him and had no answer. TGO: [how long after the torch falls each stands, metres a second]. And MEI LING, when he has said it, comes a step behind Jason, where she was not before */
+-    const TGO = { lily: [0.40, 1.04], benny: [0.55, 1.02], desmond: [0.65, 1.0], jason: [0.8, 1.05], ravi: [0.95, 1.0], rose: [1.05, 1.03], mala: [1.2, 1.0], meiling: [1.3, 1.03] };
+-    const TSIDE = { lily: 0.34, rose: -0.27, benny: -0.2 };      // (metres across the path while they walk: the two aunties side by side, he behind them)
+-    let TSTOP = null, TSTOPT = null;
+-    function turnWays(T) { if (TSTOP && TSTOPT === T) return TSTOP; TSTOPT = T; TSTOP = {};
+-      LINE.back.filter(m => m !== 'ryan').forEach((n, i) => { const q = turnSpot(i), [late, v] = TGO[n], m = v * (T.fell + late + 0.75), s0 = q.s + m, d0 = TSIDE[n] != null ? TSIDE[n] : q.d * 0.8, way = []; for (let a = 1.4; a < m - 0.3; a += 1.4) way.push(roadPos(s0 - a, lp(d0, q.d, smo(c01((a - m + 3.2) / 2.6))))); way.push(roadPos(q.s, q.d)); const jq = turnSpot(LINE.back.filter(m => m !== 'ryan').indexOf('jason'));
+-        TSTOP[n] = journey(n, { at: roadPos(s0, d0), ry: faceIn(s0) + Math.PI, from: -1.2, to: T.end + 0.3, off: i * 0.37, beat: 0.5 * (i % 2), side: i % 2 ? 1 : -1, takes: n === 'jason' ? [['Away_1', T.ry54t2 + 0.2, T.ry54t2 + 3.3, 0, 0.5, 0.6]] : null,
+-          acts: [{ t: -1.15, go: way, v, up: 0.25, down: 0.7, then: q.ry }].concat(n === 'meiling' ? [{ t: T.ry54t1 + 0.3, go: [roadPos(jq.s - 1.0, jq.d - 0.34)], v: 0.95, up: 0.4, down: 0.6, then: jq.ry + 0.1 }] : []) }); });
+-      return TSTOP; }
+-    function turnStopF(t) { const W = turnWays(TN54); LINE.back.forEach((n) => { if (W[n]) journeyF(cast[n], W[n], t); }); }
++    /* THEY STOP INTO THE PICTURE (the turn's first second; it had them standing already, as if they had never walked): each comes the last step or two back up the path to where they will stand, one after another, and is still */
++    let TSTOP = null;
++    function turnStopF(t) {
++      if (!TSTOP) { const L = LINE.back.filter(m => m !== 'ryan'), ON = { desmond: [0.95, -0.55], jason: [1.05, -0.1], ravi: [0.85, -0.35], benny: [0.7, 0.05], mala: [0.8, -0.15], meiling: [0.9, 0.2], lily: [1.0, -0.4], rose: [0.75, 0.3] };
++        TSTOP = {}; L.forEach((n, i) => { const q = turnSpot(i), [m, at] = ON[n]; TSTOP[n] = journey(n, { at: roadPos(q.s - m, q.d * 0.9), ry: faceIn(q.s - m), from: at - 0.75, to: 3, off: i * 0.37, beat: 0.5 * (i % 2), side: i % 2 ? 1 : -1, acts: [{ t: at - 0.7, go: [roadPos(q.s, q.d)], v: 1.1, up: 0.3, down: 0.75, then: q.ry }] }); }); }
++      LINE.back.forEach((n) => { if (TSTOP[n]) journeyF(cast[n], TSTOP[n], t); }); }
+ 
+diff -ruN tree/masters/v32.0/parts/c_yhome.js open-src/masters/v32.0/parts/c_yhome.js
+--- tree/masters/v32.0/parts/c_yhome.js	2026-12-28 17:54:46.228421490 +0000
++++ open-src/masters/v32.0/parts/c_yhome.js	2026-12-28 15:11:53.334085189 +0000
+@@ -20,36 +20,19 @@
+ 
+     /* AT THE FENCE they look up at it, let down; at him when he speaks; Jason once more as he calls. THE BOY DOES NOT LOOK AT IT: he has half turned, and looks back down the road, the way they came (whoever sees the film without a word sees one who looks elsewhere, as at the supper; what he looks at is never shown) */
+     const FHIM = () => P3(RS.stair - 1.4, -0.5, 1.6), FWALL = () => P3(RS.stair - HILLTOP.blk, XS.left - 7.4 - HILLTOP.run, HILLTOP.rise + 6), FROADB = () => P3(RS.stair - 70, 1.6, 1.4);
+-    /* (28 Dec 2026, a stranger: "every chin tilts alike". The house has a roof, windows, a gate, a board and trees beside it: each looks at a part of it, from a moment of their own: [metres on from the main block's middle, metres up it], twenty to thirty degrees up, and four that look to each other, or down, between) */
+-    const FUPAT = { jason: [4.5, 8.4], rose: [6, 0.6], benny: [-2.5, 5.0], meiling: [7.6, 1.4], lily: [-7, 9.5], desmond: [6.4, 2.2], ravi: [1.5, 7.6], mala: [-5, 3.4] }, fwallOf = (n) => { const [a, h] = FUPAT[n] || [0, 6]; return P3(RS.stair - HILLTOP.blk + a, XS.left - 7.4 - HILLTOP.run, HILLTOP.rise + h); };
+-    /* (while they wait for him, two by two: Desmond and Jason, in front, look round for him, and after him as he comes past them on the grass; Auntie Lily for her boy, behind her; the others to the one beside them, or down the road. `FPAST`: where he goes past them: c_zzahim.js) */
+-    const FPAST = (t, T) => { const L = [[-0.1, -4.35, -174.2], [0.9, -3.4, -172.85], [2.2, -1.75, -171.95], [2.9, -0.76, -171.7]], u = t - T.home; let i = 0; while (i < L.length - 2 && u > L[i + 1][0]) i++; const a = L[i], b = L[i + 1], k = c01((u - a[0]) / (b[0] - a[0])); return [lp(a[1], b[1], k), 1.6, lp(a[2], b[2], k)]; };
+-    function fenceWaits(t, T) { const h = T.home != null ? T.home : T.end - 3.7; const see = (n, pt) => { const P = cast[n]; if (!P || !P.ready) return; const p = P.group.position, ry = P.group.rotation.y, a0 = Math.atan2(pt[0] - p.x, pt[2] - p.z) - ry, a = ry + Math.max(-1.7, Math.min(1.7, Math.atan2(Math.sin(a0), Math.cos(a0)))); lookNow(P, [p.x + Math.sin(a) * 3, pt[1], p.z + Math.cos(a) * 3], smo(c01((t - h + 2.6) / 0.8)), 0.95, 0); }; see('desmond', FPAST(t, { home: h })); see('jason', FPAST(t - 0.25, { home: h })); overShoulder(cast.lily, t, T.vision - 1, h + 1.0 - T.vision, -1, 1.45, 0.45, 1.1);
+-      lookIn('benny', 'ravi', t, h - 2, h + 1.1, 0.75); lookIn('meiling', 'mala', t, h - 2, h + 0.5, 0.7); lookIn('mala', 'meiling', t, h + 0.1, h + 3, 0.7); lookIn('rose', 'lily', t, h - 2, h + 0.8, 0.7); }
+-    /* WHERE EACH LOOKS, by the talk's own moments (28 Dec 2026, R300): [at whom or what, from, to, how far a neck goes, in, out]. The first half looks at the house, or at whoever has the joke; the boy down the road, all the while. "Flowers" turns every head to him; then nobody can look at anybody: the ground, or the road behind them. AUNTIE LILY looks past him, down it, and not at him, as she says it */
+-    const FLOOKS = new WeakMap(), fDown = (n) => { const q = FENCE.at[n], a = q.ry + 0.25; return [q.x + Math.sin(a) * 1.5, 0.35, q.z + Math.cos(a) * 1.5]; };
+-    function fenceSees(T) { if (FLOOKS.has(T)) return FLOOKS.get(T); const W = (n) => fwallOf(n), HIMs = FHIM(), ROAD = FROADB(), win = HILL54.win || W('meiling'), all = (n, w) => [[HIMs, T.zv54f1 + 0.15 + w, T.js54f2 - 0.6], [HIMs, T.zv54f2 + 0.1 + w, T.js54f5 - 0.1]], fl = T.ry54f1 + 1.25;
+-      const L = {
+-        jason: [[W('jason'), -2, T.rs54f1 - 0.6], ['meiling', T.rs54f1 - 0.6, T.rs54f1 + 1.6, 0.7], [W('jason'), T.rs54f1 + 2.5, T.bn54f1 + 0.4], ['benny', T.bn54f1 + 3.2, T.laugh + 0.8, 0.8], [win, T.panes - 0.4, T.ml54f3 + 1.6], [HIMs, T.zv54f1 + 0.4, T.js54f2 - 0.7, 0.8], [W('jason'), T.js54f2 - 0.45, T.ly54f1 + 0.3], ['lily', T.ly54f1 + 0.3, T.zv54f2 - 0.2, 0.9], ['zavier', T.zv54f2 - 0.1, T.zv54f3 + 0.2, 0.8], ['ryan', fl + 0.3, T.nobody + 0.6, 0.9], [fDown('jason'), T.nobody + 0.9, T.js54f3 - 0.5, 0.6], ['meiling', T.js54f3 + 0.1, T.ds54f1 + 0.6, 0.8], [W('jason'), T.zv54f4 + 3.4, T.zv54f4 + 5.2, 0.9, 0.7, 0.7]],
+-        meiling: [[W('meiling'), -2, T.ml54f1 + 1.6], [win, T.ml54f1 + 2.0, T.ml54f3 + 1.2], [fDown('meiling'), T.ml54f3 + 1.5, T.zv54f1, 0.6], ...all('meiling', 0.21), ['jason', T.js54f2 - 0.1, T.ly54f1 + 0.6, 0.8], ['jason', T.js54f5, T.zv54f8 + 1.0, 0.8], ['ryan', fl + 0.1, T.nobody + 0.9, 0.9], [fDown('meiling'), T.nobody + 1.2, T.js54f3 - 0.2, 0.6], ['jason', T.js54f3 + 0.35, T.ds54f1 + 1.0, 0.8]],
+-        rose: [[W('rose'), -2, T.js54f1 + 1.4], ['benny', T.bn54f1 + 2.2, T.js54f4 + 0.4, 0.8], ['jason', T.js54f4 + 0.6, T.js54f4 + 2.6, 0.9], ['benny', T.js54f4 + 2.9, T.ml54f1 + 0.4, 0.8], ...all('rose', 0.07), ['jason', T.js54f2 + 0.3, T.ly54f1 + 0.4, 0.8], ['ryan', fl, T.nobody + 0.7, 0.9], [fDown('rose'), T.nobody + 1.0, T.bn54f3 - 1.2, 0.6], [ROAD, T.bn54f3 - 0.6, T.zv54f4 + 2, 0.8]],
+-        benny: [[W('benny'), -2, T.bn54f1 + 2.0], ['rose', T.bn54f1 + 3.1, T.js54f4 - 0.1, 0.7], ['jason', T.js54f4 + 0.9, T.js54f4 + 2.2, 0.8], [W('benny'), T.js54f4 + 2.6, T.bn54f2 + 1.0, 0.8], ['jason', T.bn54f2 + 1.3, T.laugh + 1.6, 0.8], ...all('benny', 0.14), ['ryan', fl + 0.15, T.nobody + 4.4, 0.9], ['ryan', T.ry54f2 - 0.2, T.bn54f3 + 2.6, 0.8]],
+-        lily: [[W('lily'), -2, T.js54f1 + 2.2], ['ryan', T.rs54f1 + 0.2, T.rs54f1 + 2.6, 0.9], [W('lily'), T.bn54f1 + 0.6, T.bn54f1 + 4.6], ['benny', T.js54f4 + 0.4, T.laugh + 0.9, 0.8], ...all('lily', 0.28), ['jason', T.js54f2 + 0.2, T.zv54f2 - 0.2, 0.9], ['ryan', T.zv54f9 + 0.5, T.nobody + 0.8, 0.9], [ROAD, T.nobody + 1.2, T.ry54f2 - 0.1, 0.9], ['ryan', T.ry54f2 + 0.05, T.ry54f2 + 1.6, 0.8]],
+-        ryan: [[ROAD, -2, T.zv54f9 + 1.6, 0.85], [[ROAD[0], 9.5, ROAD[2]], T.laugh + 0.45, T.laugh + 2.1, 0.85, 0.6, 0.8], ['benny', T.ry54f1 + 0.85, T.ry54f1 + 3.0, 1.1, 0.6], [ROAD, T.nobody + 0.5, T.ry54f2 - 0.5, 0.85, 1.2], ['lily', T.ry54f2 - 0.3, T.ry54f2 + 0.9, 0.8, 0.5], ['benny', T.bn54f3 + 0.2, T.bn54f3 + 2.4, 1.0], [ROAD, T.js54f3, T.zv54f4 + 3.6, 0.85]],
+-        ravi: [[W('ravi'), -2, T.bn54f1 + 0.4], ['benny', T.bn54f1 + 1.2, T.laugh + 1.0, 0.9], ...all('ravi', 0.35), ['jason', T.js54f2 + 0.5, T.ly54f1 + 0.6, 0.9], ['ryan', fl + 0.35, T.nobody + 1.0, 0.9], ['mala', T.nobody + 1.3, T.ly54f2 + 1.6, 0.7]],
+-        mala: [['ravi', -2, T.rs54f1 - 0.4, 0.7], [W('mala'), T.rs54f1 + 0.2, T.bn54f1 + 0.2], ['benny', T.bn54f1 + 1.6, T.laugh + 1.3, 0.9], ...all('mala', 0.42), ['jason', T.js54f2 + 0.4, T.ly54f1 + 0.5, 0.9], ['ryan', fl + 0.2, T.nobody + 1.0, 0.9], ['ravi', T.nobody + 1.25, T.ly54f2 + 1.4, 0.7]],
+-        desmond: [[W('desmond'), -2, T.rs54f1 + 1.0], [ROAD, T.bn54f1 + 0.5, T.js54f2 + 0.2, 0.8], ['jason', T.js54f2 + 0.4, T.ly54f1 + 0.6, 0.9], [HIMs, T.zv54f2 + 0.3, T.zv54f2 + 2.0, 0.9], [ROAD, T.zv54f2 + 2.8, fl - 0.2, 0.8], ['ryan', fl + 0.25, T.nobody + 0.6, 0.9], [ROAD, T.nobody + 1.0, T.js54f3 - 0.3, 0.8], ['zavier', T.js54f3 + 0.7, T.zv54f4 + 0.5, 0.8]] };
+-      FLOOKS.set(T, L); return L; }
+-    /* THE TURN: going home nobody looks round; then all of them at the boy, and nobody up. "I'm not joking.": then they cannot look at him either */
+-    const TLOOKS = new WeakMap();
+-    function turnSees(T) { let L = TLOOKS.get(T); if (!L) { const st = (n) => T.fell + TGO[n][0] + 0.5, dn = (n) => { const q = turnSpot(LINE.back.filter(m => m !== 'ryan').indexOf(n)), [x, z] = roadPos(q.s + 1.4, q.d * 0.7); return [x, 0.3, z]; }, E = T.end + 1, z1 = T.ry54t2 + 1.0;
+-        L = { rose: [['benny', T.rs54t1 - 0.2, T.rs54t1 + 1.7, 0.6], ['ryan', st('rose'), E]], benny: [['rose', T.rs54t1 + 0.5, T.ly54t1 + 0.6, 0.6], ['ryan', st('benny'), E]], lily: [[[9.6, 1.3, 14], T.ly54t1 - 1, T.ly54t1 + 1.6, 0.5], ['ryan', T.fell - 0.35, E, 0.95, 0.5]],
+-          jason: [['ryan', st('jason'), z1 + 0.2], ['ryan', z1 + 3.4, E]], meiling: [['ryan', st('meiling'), z1], [dn('meiling'), z1 + 0.5, E, 0.6]], ravi: [['ryan', st('ravi'), E]], mala: [['ryan', st('mala'), z1 + 0.6], ['ravi', z1 + 1.0, E, 0.7]], desmond: [['ryan', st('desmond'), T.ry54t1 + 2.2], [dn('desmond'), T.ry54t1 + 2.7, E, 0.6]] }; TLOOKS.set(T, L); } return L; }
+-    function turnLooks(t, T) { const L = turnSees(T);
+-      for (const n in L) for (const [to, a, b, reach = 0.8, inn = 0.8, out = 0.9] of L[n]) lookIn(n, to, t, a, b, reach, inn, out); looksLay(); }
+     function fenceLooks(t, T) {
+-      if (T.vision != null && t >= T.vision) { fenceWaits(t, T); return; }
+-      const L = fenceSees(T); for (const n of FENCE.order) for (const [to, a, b, reach = 0.8, inn = 0.9, out = 1.0] of L[n]) lookIn(n, to, t, a, b, reach, inn, out);
++      FENCE.order.forEach((n, i) => { const w = 0.07 * i;
++        if (n === 'ryan') { lookIn(n, FROADB(), t, -2, T.zv54f4 + 3.6, 0.85); return; }
++        if (n === 'jason') lookIn(n, 'meiling', t, T.rs54f1 - 0.6, T.rs54f1 + 1.6, 0.7);
++        if (n !== 'benny' && n !== 'meiling') lookIn(n, FWALL(), t, n === 'jason' ? T.rs54f1 + 2.6 : -2, T.bn54f1 + 1.2 + w * 4);
++        if (n === 'benny') { lookIn(n, FWALL(), t, -2, T.bn54f1 + 2.0); lookIn(n, 'rose', t, T.bn54f1 + 3.1, T.ml54f1 - 0.2, 0.7); }
++        if (n === 'rose') lookIn(n, 'benny', t, T.bn54f1 + 2.4, T.ml54f1 - 0.1, 0.7);
++        if (n === 'meiling') lookIn(n, FWALL(), t, -2, T.zv54f1 - 0.2);
++        lookIn(n, FHIM(), t, T.zv54f1 + 0.15 + w, n === 'jason' ? T.js54f2 - 1.4 : T.zv54f2 + 6, 0.7);
++        if (n === 'jason') { lookIn(n, FWALL(), t, T.js54f2 - 0.45, T.ly54f1 + 0.35); lookIn(n, FHIM(), t, T.zv54f2 + 1.0, T.js54f3 - 1.4, 0.7); lookIn(n, 'meiling', t, T.js54f3 - 0.3, T.ds54f1 + 0.6, 0.7); }
++        if (n === 'meiling') lookIn(n, 'jason', t, T.js54f3 + 0.3, T.ds54f1 + 1.0, 0.7);
++        if (n === 'desmond') lookIn(n, FHIM(), t, T.ds54f1 - 0.4, T.zv54f4 + 0.35, 0.7);
++        if (n === 'jason') lookIn(n, FWALL(), t, T.zv54f4 + 3.4, T.zv54f4 + 5.2, 0.9, 0.7, 0.7); });      // (the last of them, once more)
+       looksLay();
+     }
+ 
+@@ -58,7 +41,7 @@
+     const HOMEAT = { B: { desmond: [3.5, -0.85, 1.47], jason: [3.3, 0.35, 1.42], ravi: [5.2, -0.72, 1.41], mala: [5.0, 0.2, 1.40], meiling: [6.8, 0.75, 1.39], lily: [6.9, -0.3, 1.40], benny: [8.3, 0.45, 1.36], rose: [8.6, -0.45, 1.38] } };
+     /* (28 Dec 2026: he and the boy set off as the picture cut to them and had stopped by its end, a start and a stop nobody has a reason for: they are on their way, before it and after) */
+     const HOMEEVEN = { ta: 0.02, td: 0.02 }, HOMEOUT = 0.3;      // (seconds of it before the cut and after)
+-    function homeGone(k, T, t) { const s0 = RS.lampA - 2, v = 1.4; return { s0, g: v * (t - T.walk), v }; }
++    function homeGone(k, T, t) { const s0 = RS.lampA - (k === 'A' ? 0.9 : 2), v = 1.4; return { s0, g: v * (t - T.walk), v }; }
+     /* (the road's direction goes from step to step: beside its middle a place went 4 mm on or back at every one, and who walked there turned a third of a degree in one picture. Read over a metre and a half about them instead) */
+     function roadSoft(s, d) { const a = roadPos(s - 0.75, 0), b = roadPos(s + 0.75, 0), m = roadPos(s, 0), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, tx = (b[0] - a[0]) / l, tz = (b[1] - a[1]) / l; return [m[0] - tz * d, m[1] + tx * d, Math.atan2(tx, tz) + Math.PI]; }
+     function homeBoy(k, T, t) { const H = homeGone(k, T, t), s = H.s0 - 0.42 - H.g, [x, z, out] = roadSoft(s, -0.74); gaitF(cast.ryan, 'ryan', x, z, out, H.g + 0.4, smo(c01(H.v / 0.7)), Math.max(0.6, H.v), t, 0.2); }
+@@ -76,7 +59,7 @@
+     const VILLFIRST = { A: ['lily', 'ryan'], B: ['rose', 'benny'], C: ['jason', 'meiling', 'rose'], D: ['lily', 'ryan'] }, VWAYS = new WeakMap();
+     function villageWays(k, T) { if (VWAYS.has(T)) return VWAYS.get(T); const F = VILLFIRST[k] || [], order = F.concat(['mala', 'desmond', 'lily', 'ravi', 'rose', 'benny', 'meiling', 'jason', 'ryan'].filter(n => !F.includes(n))), W = {};
+       order.forEach((n, i) => { const [a, d, deg] = VILLAT[n], own = VILLRY[k] && VILLRY[k][n], ry = rad54(own != null ? own : deg), s1 = RS.spawn - a, at = T.village + (i < F.length ? -1.15 + 0.12 * i : -0.75 + 0.24 * (i - F.length)), way = 1.9, v = 1.2, t0 = at - way / v - 0.45, from = roadPos(s1 + way, d * 0.92);
+-        W[n] = journey(n, { at: from, ry: faceOut(s1 + way), from: t0 - 0.05, to: T.morning + 0.1, off: i * 0.37, beat: 0.5 * (i % 2), side: i % 2 ? 1 : -1, acts: [{ t: t0, go: [roadPos(s1, d)], v, up: 0.5, down: 0.8, then: ry }] }); W[n].stops54 = at + 0.35; });
++        W[n] = journey(n, { at: from, ry: faceOut(s1 + way), from: t0 - 0.05, to: T.morning + 0.1, off: i * 0.37, beat: 0.5 * (i % 2), side: i % 2 ? 1 : -1, acts: [{ t: t0, go: [roadPos(s1, d)], v, up: 0.5, down: 0.8, then: ry }] }); });
+       VWAYS.set(T, W); return W; }
+     /* AT HIS DOOR, AND IN HIS ROOM (28 Dec 2026, DIR: a lens that sees them all saw faces that looked at nobody). A, the fever: the boy looks at the ground before his own feet the whole of his aunt's line; at "Come in. Ryan," his face comes up, for as long as it takes to be asked; she looks at him she has come to, and once round at the boy as she says it. The last time at the same
+        door he stands straight AND LOOKS AT HIM, and holds it: the first time in the chapter he has looked anybody in the eyes (MAIN's decision over five readers: "they leave looking as they came: did it work?") */
+@@ -90,7 +73,7 @@
+       looksLay();
+     }
+     function villageF(k, T, t) {
+-      const W = villageWays(k, T); NINE.forEach((n) => journeyF(cast[n], W[n], t)); waysLay('village', t, T, k);
++      const W = villageWays(k, T); NINE.forEach((n) => journeyF(cast[n], W[n], t));
+       if (k === 'A') { lookIn('lily', 'ryan', t, T.ly54A1 - 0.6, T.zv54A5 - 0.1, 0.95); lookIn('ryan', 'lily', t, T.ly54A1 + 0.7, T.zv54A5 - 0.4, 0.95); }
+       if (k === 'C') { const far = P3(RS.spawn + 70, 2.0, 2.2); lookIn('jason', 'meiling', t, T.js54C2 + 1.3, T.ml54C1 + 1.4, 0.95); lookIn('meiling', far, t, T.ml54C1 - 0.6, T.morning + 1, 0.6); lookIn('rose', far, t, T.rs54C1 - 0.6, T.morning + 1, 0.6); }
+       if (k === 'B') { lookIn('benny', 'rose', t, T.village - 1, T.bn54B1 - 0.5, 0.8); lookIn('rose', 'benny', t, T.bn54B1 + 0.6, T.zv54B5, 0.8); }
+diff -ruN tree/masters/v32.0/parts/c_yways.js open-src/masters/v32.0/parts/c_yways.js
+--- tree/masters/v32.0/parts/c_yways.js	2026-12-28 17:54:46.040795698 +0000
++++ open-src/masters/v32.0/parts/c_yways.js	2026-12-28 15:13:27.706894282 +0000
+@@ -16,8 +16,8 @@
+           desmond: wayRows('desmond', S, T, -9, at('ds54o1', -0.55), 'Phone').concat(wayRows('desmond', S, T, at('ds54o1', 0), at('ds54o2', -RMIDDLE.before - WAYDN), 'Fold'), [[at('ds54o2', 2.2), 1e6, 'Fold', 0]]),
+           ravi: [[-9, 1e6, 'Hip', 0]], mala: [[-9, X, 'Elbow', 2], [X, 1e6, 'Front', 1]], lily: wayRows('lily', S, T, -9, at('ds54o2', -0.45), 'Front', 2), benny: [[X, 1e6, 'Hip', 1]], rose: [[X, 1e6, 'Front', 1]],
+           ryan: [[at('zv54o3', -0.15), at('ry54o2', 0.9), 'Front', 1]] }; },
+-      /* THE FENCE: three of the ten have a way of standing with their arms, no two the same (a judge of the opening: "six people hold nearly the same crossed hands"): Auntie Lily's hands together till she goes to her boy, Mala's hand at her elbow, Ravi's on his belt; the others' hang, or a recorded take has them, or a telephone; and where they have stopped and wait for him, let go again before play has them */
+-      fence: (T) => { const t0 = T.zv54f4, cut = T.vision != null ? T.vision : T.end, W = { lily: [[-9, T.ly54f2 - 2.3, 'Front', 0]] }; for (const n of ['ravi', 'mala']) W[n] = [[-9, t0 + FGO[n].go - WAYDN - 0.1, WAY54[n], 0]]; if (T.end - cut > 4) for (const n of ['ravi', 'mala', 'rose']) (W[n] = W[n] || []).push([cut, T.end - WAYDN - 0.35, WAY54[n], 1]); return W; },
++      /* THE FENCE: who has no telephone in the hand, till they go home; and where they have stopped and wait for him, let go again before play has them */
++      fence: (T) => { const W = {}, t0 = T.zv54f4, cut = T.vision != null ? T.vision : T.end; for (const n of FENCE.order) { if (FPHONE.includes(n)) continue; W[n] = [[-9, t0 + FGO[n].go - WAYDN - 0.1, WAY54[n], 0]]; if (T.end - cut > 4) W[n].push([cut - 9, T.end - WAYDN - 0.35, WAY54[n], 1].map((q, i) => (i === 0 ? cut : q))); } return W; },
+       /* BACK UNDER THE VILLAGE'S LAST LAMP: once they have come and stand */
+       village: (T, k) => { const W = {}, V = villageWays(k, T); for (const n of NINE) { const b = V[n] && V[n].stops54 != null ? V[n].stops54 : T.village + 1.6; W[n] = [[Math.max(b, T.village - 0.4) + 0.5, 1e6, WAY54[n], 0]]; } return W; }
+     };
+diff -ruN tree/masters/v32.0/parts/c_zzahim.js open-src/masters/v32.0/parts/c_zzahim.js
+--- tree/masters/v32.0/parts/c_zzahim.js	2026-12-28 17:54:46.230494194 +0000
++++ open-src/masters/v32.0/parts/c_zzahim.js	2026-12-28 16:11:34.267927593 +0000
+@@ -13,9 +13,8 @@
+     /* (at his altar in all four mornings he stands still and faces it: looks at the Buddha's hands, and at half of it up into his face. Never down at the bowl: seen from in front a man who looks at a table is a man asleep) */
+     const himAltar54 = (T) => (T.altar == null || T.balcony == null ? [] : [[T.altar, (T.altar + T.balcony) / 2, [HX - 4.28, 1.46, 0.35]], [(T.altar + T.balcony) / 2, T.balcony, [HX - 4.28, 1.64, 0.35]]]);
+     /* THE FENCE, ELEVEN SECONDS ON HIS FACE (T.zv54f2: "Don't call out. We came, we saw the outside. Enough."): what he says he says to Jason; at "Enough." his eyes leave him and go up to the house, to the dark windows of its near end, and stay. He feels it, and tells nobody: the inner brow, a breath held, a swallow, the lips shut on it (R184: small, and all of it his) */
+-    const HIMHOUSE54 = [-21.7, 13.6, -150.9], himFence54 = (T) => [[T.zv54f2 - 0.2, T.zv54f3 - 0.16, 'jason'], [T.zv54f3 - 0.16, T.zv54f3 + 0.35, [-2.2, 0.9, -172.4]], [T.zv54f3 + 0.35, T.zv54f3 + 2.9, HIMHOUSE54], [T.zv54f3 + 2.9, T.zv54f3 + 3.6, [-1.4, 0.7, -171.6]], [T.zv54f3 + 3.6, T.js54f3 - 0.2, 'ryan'], [T.js54f3 - 0.2, T.zv54f4 - 0.2, 'desmond'], [T.zv54f4 - 0.2, T.back - 0.1, 'lily']];
+-    /* (what the house does to him, and he keeps it: his eyes go up to it and find nothing; a breath; he swallows; the mouth shut. Then they come down, and stop on the boy: the brow lets go) */
+-    const himFeels54 = (T) => { const u = T.zv54f3 + 0.35, e = T.zv54f3 + 3.5; return [{ t: u + 0.35, to: e, a: 0.9, b: 0.6, v: { browInnerUp: 0.30, browDownLeft: 0.12, browDownRight: 0.12 } }, { t: u + 0.7, to: u + 1.7, a: 0.6, b: 0.7, v: { jawOpen: 0.06, mouthFunnel: 0.04 } }, { t: u + 1.9, name: 'swallow', k: 1 }, { t: u + 2.2, to: e, a: 0.6, b: 0.6, v: { mouthPressLeft: 0.20, mouthPressRight: 0.20 } }, { t: T.zv54f9 - 0.5, to: T.zv54f9 + 1.9, a: 0.6, b: 0.8, v: { browInnerUp: 0.22 } }]; };
++    const HIMHOUSE54 = [-21.7, 13.6, -150.9], himFence54 = (T) => [[T.zv54f2 - 0.2, T.zv54f2 + 4.45, 'jason'], [T.zv54f2 + 4.45, T.js54f3 - 0.16, HIMHOUSE54]];
++    const himFeels54 = (T) => { const u = T.zv54f2 + 4.6, e = T.js54f3 - 0.2; return [{ t: u + 0.25, to: e, a: 0.9, b: 0.6, v: { browInnerUp: 0.30, browDownLeft: 0.12, browDownRight: 0.12 } }, { t: u + 0.55, to: u + 1.75, a: 0.6, b: 0.7, v: { jawOpen: 0.06, mouthFunnel: 0.04 } }, { t: T.zv54f3 + 1.05, name: 'swallow', k: 1 }, { t: T.zv54f3 + 2.0, to: e, a: 0.7, b: 0.6, v: { mouthPressLeft: 0.20, mouthPressRight: 0.20 } }]; };
+     const himMorning54 = (name) => (T) => { const R = MORNAT.stool, x = HX + 0.55, z = 3.02, by = { x, z, ry: Math.atan2(R[0] - x, R[1] - z), at: () => HIM54.spot('ryan') || [R[0], 1.1, R[1]] }, altar = [[T.altar, { x: HX - 3.55, z: 0.40, ry: -Math.PI / 2 }]];
+       /* (in C he sits down before the boy to say it, the film's eye as low as his: DIR's picture of "I should not have asked.", from the chest up) */
+       const sat = name === 'C' ? [[T.balcony + 7.7, { x: 300.55, z: 3.86, ry: Math.atan2(R[0] - 300.55, R[1] - 3.86), sit: true, eye: 1.2, at: by.at }]] : [];
+@@ -32,8 +31,8 @@
+          him: "Welcome, Ryan." There he is one of ten people: he looks at whoever speaks, at the boy, and once where the boy looks. When it has fallen to him he makes up his mind, goes through them out onto the path, where the film's own eyes have stood all along, says the first word with his last step and the rest to their faces (DIR's places and seconds, seen on both screens: ag/dir/OUT/PLACES-OPENING.md) */
+       marks: { open: (T) => [[0, { x: -1.6, z: 99.05, ry: Math.PI, sit: 0.445, eye: 1.2 }], [T.ly54o2 + 0.75, { go: [[T.ly54o2 + 0.75, -1.05, 99.42], [T.ly54o2 + 1.35, -0.42, 99.2], [T.ly54o2 + 2.2, 0.08, 98.3], [T.ly54o2 + 3.0, 0.42, 97.35], [T.ly54o2 + 3.7, 0.74, 96.8], [T.ly54o2 + 4.1, 0.88, 96.58], [T.ly54o2 + 4.85, 1.30, 95.95]] }], /* (one walk; and only an upright page cuts as he arrives: on a wide one he comes to a stand in the picture) */ [T.ly54o2 + 4.85, Object.assign({ x: 1.30, z: 95.95, ry: 1.03 }, camera.aspect < 1 ? {} : { cut: false })], [T.js54o2 - 0.11, { x: 1.301, z: 95.95, ry: 1.9 }], [T.js54o3 - 0.16, { x: 1.30, z: 95.95, ry: 1.75 }], [T.ly54o3 - 0.16, { x: 1.301, z: 95.95, ry: 2.3 }], [T.ly54o3 + 3.84, { x: 1.30, z: 95.95, ry: 3.35 }], [T.zv54o3 + 1.0, { cut: false, go: [[T.zv54o3 + 1.15, 1.30, 95.95], [T.zv54o4 + 0.35, 0.33, 92.60]] }], [T.zv54o4 + 0.5, { cut: false, x: 0.33, z: 92.60, ry: 0.12 }], [T.turn - 0.15, null]], turn: (T) => [[T.above, { out: true }], [T.back, null]],
+         /* (28 Dec 2026, DIR) "We stop here. Nobody goes up.": as Jason sets a foot for the stair he takes a step before him; he looks back at the house from where he stands; and at the end, when they have stopped and wait for him two by two, he goes past them along the hill's side to the front */
+-        fence: (T) => [[T.zv54f1 - 0.15, { x: -3.39, z: -174.18, ry: 1.6 }], [T.zv54f1 + 0.05, { cut: false, go: [[T.zv54f1 + 0.1, -3.39, -174.18], [T.zv54f1 + 0.7, -3.0, -174.12]] }], [T.zv54f1 + 0.85, { cut: false, x: -3.0, z: -174.12, ry: 1.6 }], [T.js54f2 - 0.15, null], [T.zv54f2 - 0.25, { x: -3.0, z: -174.12, ry: 1.64 }], [T.zv54f3 - 0.25, { x: -3.0, z: -174.12, ry: 0.10 }], [T.ry54f1 - 0.6, { x: -3.0, z: -174.12, ry: 0.86 }], [T.back + 0.02, { x: -3.3, z: -174.05, ry: -0.35 }], [T.vision - 0.02, null], [T.home - 0.15, { go: [[T.home - 0.1, -4.35, -174.2], [T.home + 0.9, -3.4, -172.85], [T.home + 2.2, -1.75, -171.95], [T.home + 2.9, -0.76, -171.7]] }], [T.past, null]], turn: (T) => { const A = TURNAT.A, R = TURNAT.ryan, home = faceIn(STATION.turn.at.s) + Math.PI, boy = Math.atan2(R.x - A.x, R.z - A.z); return [[T.fell - 0.4, { x: A.x, z: A.z, ry: home }], [T.fell + 0.1, { cut: false, x: A.x, z: A.z, ry: boy }]]; }, A: himMorning54('A'), B: himMorning54('B'), C: himMorning54('C'), D: himMorning54('D') }, looks: { open: (T) => [[0, 5.3, [-1.68, 0.76, 98.3]], [5.3, T.rs54o1 - 0.1, 'benny'], [T.rs54o1 - 0.1, T.ly54o1 - 0.1, 'rose'], [T.ly54o1 - 0.1, T.ry54o1, 'lily'], [T.ry54o1, T.ly54o2, 'ryan'], [T.ly54o2, T.zv54o2 - 0.65, 'lily'], [T.zv54o2 - 0.65, T.zv54o2 + 1.45, 'ryan'], [T.zv54o2 + 1.45, T.js54o1 + 0.3, [2.6, 1.3, 82]], [T.js54o1 + 0.3, T.ml54o1 + 0.5, 'jason'], [T.ml54o1 + 0.5, T.js54o2, [-1.2, 5.6, 109]], [T.js54o2, T.js54o2 + 2.0, [0.5, 1.4, 84]], [T.js54o2 + 2.0, T.ds54o1, 'ryan'], [T.ds54o1, T.js54o3 - 0.17, 'desmond'],
+-          [T.js54o3 - 0.17, T.js54o3 + 0.5, 'ryan'], [T.js54o3 + 0.5, T.js54o3 + 2.35, 'jason'], [T.js54o3 + 2.35, T.ly54o3 - 0.1, 'ryan'], [T.ly54o3 - 0.1, T.ly54o3 + 3.3, 'lily'], [T.ly54o3 + 3.3, T.js54o4 + 0.95, [2.6, 1.3, 82]], [T.js54o4 + 0.95, T.js54o4 + 2.5, [-0.9, 1.5, 95.55]], [T.js54o4 + 2.5, T.zv54o4 + 0.6, [1.6, 1.5, 82]], [T.zv54o4 + 0.6, T.zv54o4 + 1.9, 'lily'], [T.zv54o4 + 1.9, T.zv54o4 + 3.4, 'jason'], [T.zv54o4 + 3.4, T.zv54o4 + 5.4, 'jason'], [T.zv54o4 + 5.4, T.ds54o2, 'lily'], [T.ds54o2, T.ds54o2 + 2.6, 'desmond']], D: himAltar54, fence: himFence54, turn: (T) => [[T.fell + 0.05, T.zv54t1 + 1.55, 'ryan'], [T.zv54t1 + 1.55, T.zv54t1 + 2.55, [9.4, 6.4, -20.5]], [T.zv54t1 + 2.55, T.end, 'ryan']],
++        fence: (T) => [[T.zv54f1 - 0.15, { x: -3.39, z: -174.18, ry: 1.6 }], [T.zv54f1 + 0.05, { cut: false, go: [[T.zv54f1 + 0.1, -3.39, -174.18], [T.zv54f1 + 0.7, -3.0, -174.12]] }], [T.zv54f1 + 0.85, { cut: false, x: -3.0, z: -174.12, ry: 1.6 }], [T.js54f2 - 0.15, null], [T.back + 0.02, { x: -3.3, z: -174.05, ry: -0.35 }], [T.vision - 0.02, null], [T.home - 0.15, { go: [[T.home - 0.1, -4.35, -174.2], [T.home + 0.9, -3.4, -172.85], [T.home + 2.2, -1.75, -171.95], [T.home + 2.9, -0.76, -171.7]] }], [T.past, null]], A: himMorning54('A'), B: himMorning54('B'), C: himMorning54('C'), D: himMorning54('D') }, looks: { open: (T) => [[0, 5.3, [-1.68, 0.76, 98.3]], [5.3, T.rs54o1 - 0.1, 'benny'], [T.rs54o1 - 0.1, T.ly54o1 - 0.1, 'rose'], [T.ly54o1 - 0.1, T.ry54o1, 'lily'], [T.ry54o1, T.ly54o2, 'ryan'], [T.ly54o2, T.zv54o2 - 0.65, 'lily'], [T.zv54o2 - 0.65, T.zv54o2 + 1.45, 'ryan'], [T.zv54o2 + 1.45, T.js54o1 + 0.3, [2.6, 1.3, 82]], [T.js54o1 + 0.3, T.ml54o1 + 0.5, 'jason'], [T.ml54o1 + 0.5, T.js54o2, [-1.2, 5.6, 109]], [T.js54o2, T.js54o2 + 2.0, [0.5, 1.4, 84]], [T.js54o2 + 2.0, T.ds54o1, 'ryan'], [T.ds54o1, T.js54o3 - 0.17, 'desmond'],
++          [T.js54o3 - 0.17, T.js54o3 + 0.5, 'ryan'], [T.js54o3 + 0.5, T.js54o3 + 2.35, 'jason'], [T.js54o3 + 2.35, T.ly54o3 - 0.1, 'ryan'], [T.ly54o3 - 0.1, T.ly54o3 + 3.3, 'lily'], [T.ly54o3 + 3.3, T.js54o4 + 0.95, [2.6, 1.3, 82]], [T.js54o4 + 0.95, T.js54o4 + 2.5, [-0.9, 1.5, 95.55]], [T.js54o4 + 2.5, T.zv54o4 + 0.6, [1.6, 1.5, 82]], [T.zv54o4 + 0.6, T.zv54o4 + 1.9, 'lily'], [T.zv54o4 + 1.9, T.zv54o4 + 3.4, 'jason'], [T.zv54o4 + 3.4, T.zv54o4 + 5.4, 'jason'], [T.zv54o4 + 5.4, T.ds54o2, 'lily'], [T.ds54o2, T.ds54o2 + 2.6, 'desmond']], D: himAltar54, fence: himFence54, turn: (T) => [[0, T.zv54t1 + 1.55, 'ryan'], [T.zv54t1 + 1.55, T.zv54t1 + 2.55, [9.4, 6.4, -20.5]], [T.zv54t1 + 2.55, T.end, 'ryan']],
+           /* (A: they have gone: he turns round to the balcony, where the boy sat, and then to the trees beyond it, by daylight) */
+           A: (T) => [[T.zv54A3 - 0.35, T.zv54A3 + 1.5, 'jason'], [T.zv54A4 + 4.75, T.zv54A4 + 6.2, 'ryan'], ...himAltar54(T), [T.zv54A13 - 0.5, T.zv54A13 + 4.6, [MORNAT.stool[0], 0.9, MORNAT.stool[1]]], [T.zv54A13 + 4.6, T.black, [HX - 0.9, 1.5, 12]]],
+           /* (B: "Don't look up": his head comes up at the end of the picture from above, and his eyes go over the eight who do, and back to the boy; on the balcony the boy, then up and out over the rail as he thinks it: "Next time we walk away first") */
+diff -ruN tree/masters/v32.0/parts/c_zzface.js open-src/masters/v32.0/parts/c_zzface.js
+--- tree/masters/v32.0/parts/c_zzface.js	2026-12-28 17:54:46.235059885 +0000
++++ open-src/masters/v32.0/parts/c_zzface.js	2026-12-28 15:51:36.914322329 +0000
+@@ -33,8 +33,8 @@
+           jason: [rest, ...laugh('js54o1', -0.4, 0.8, 0.6), ...laugh('js54o2', -0.3, 0.3, 0.45), ...laugh('ds54o1', 0.8, 0.4, 0.55), ['js54o3', -0.2, 'polite', 0.4, 0.5], ['js54o3', said('js54o3') + 0.3, ...rest, 1.0], ...laugh('js54o4', -0.3, 0.5, 0.45)],
+           benny: [rest, ...laugh('bn54o1', -0.4, 0.2, 0.6), ...laugh('rs54o1', 0.9, 1.0, 0.5), ['js54o2', 2.2, 'doubtful', 0.35]], rose: [rest, ...laugh('rs54o1', 0.7, 0.9, 0.45), ['js54o2', 1.7, 'uneasy', 0.5]], meiling: [rest, ...laugh('ml54o1', -0.3, 0.5, 0.4), ['js54o2', 1.2, 'doubtful', 0.4]],
+           mala: [rest, ...laugh('rs54o1', 1.5, 0.7, 0.35), ['js54o2', 1.5, 'uneasy', 0.6]], ravi: [rest, ...laugh('rs54o1', 1.8, 0.6, 0.3), ['js54o2', 1.9, 'uneasy', 0.6]] },
+-        fence: { ...hall, benny: [back, ['ry54f1', 1.7, 'frightened', 0.55]], rose: [back, ['ry54f1', 1.6, 'frightened', 0.45]], lily: [['uneasy', 0.4], ['js54f2', 1.0, 'frightened', 0.6], ['ry54f1', 1.5, 'frightened', 0.8]], meiling: [back, ['ml54f2', 0.2, 'uneasy', 0.6], ['ml54f3', 0.2, 'frightened', 0.6]], ryan: [['frightened', 0.5], ['js54f2', 0.6, 'frightened', 0.8]], jason: [back, ['js54f3', 0.4, 'doubtful', 0.4], ['zv54f4', 0.6, 'uneasy', 0.7]], desmond: [['frightened', 0.6], ['js54f2', 1.0, 'frightened', 0.9]] },
+-        turn: { ...lag([['calm', 0.5], ['fell', 0.4, 'uneasy', 0.8], ['ry54t1', 1.6, 'frightened', 0.9]]), benny: [rest, ...laugh('bn54t1', -0.3, 0.5, 0.45), ['fell', 0.6, 'uneasy', 0.8], ['ry54t1', 1.9, 'frightened', 0.8]], rose: [rest, ...laugh('rs54t1', -0.2, 0.9, 0.45), ['fell', 0.9, 'uneasy', 0.8], ['ry54t1', 1.7, 'frightened', 0.9]], lily: [rest, ['ly54t1', 1.7, 'uneasy', 0.6], ['fell', 0.2, 'concerned', 0.9], ['ry54t1', 1.5, 'frightened', 1.0]], ryan: [['uneasy', 0.6], ['ry54t1', -1.5, 'puzzled', 0.9], ['above', 0.5, 'frightened', 0.9]] },
++        fence: { ...hall, ryan: [['frightened', 0.5], ['js54f2', 0.6, 'frightened', 0.8]], jason: [back, ['js54f3', 0.4, 'doubtful', 0.4]], desmond: [['frightened', 0.6], ['js54f2', 1.0, 'frightened', 0.9]] },
++        turn: { ...lag([['uneasy', 0.8], ['ry54t1', 1.6, 'frightened', 0.9]]), ryan: [['uneasy', 0.6], ['ry54t1', -1.5, 'puzzled', 0.9], ['above', 0.5, 'frightened', 0.9]] },
+         A: { ...lag([['uneasy', 0.8], ['go', 1.0, 'frightened', 0.8], ['village', 1.0, 'uneasy', 0.6], ['morning', 0, 'concerned', 0.7]]), ryan: [['frightened', 0.7], ['village', 1, 'tired', 0.44], ['morning', 0, 'tired', 0.66], ['later', 0, 'calm', 0.5]], lily: [['concerned', 0.8], ['go', 1.0, 'frightened', 0.7], ['village', 0.8, 'concerned', 0.9], ['later', 0, 'relieved', 0.6]] },
+         B: { ...lag([['uneasy', 0.8], ['rs54B1', 0.6, 'frightened', 0.9], ['village', 1.0, 'uneasy', 0.8], ['morning', 0, 'concerned', 0.7]]), ryan: [['calm', 0.3], ['ry54B1', -0.2, 'puzzled', 0.45], ['rs54B1', 1.2, 'uneasy', 0.9], ['morning', 0, 'tired', 0.66], ['later', 0, 'calm', 0.5]], lily: [['concerned', 0.8], ['rs54B1', 0.9, 'frightened', 0.8], ['village', 1.0, 'concerned', 0.8], ['later', 0, 'relieved', 0.6]] },
+         C: { ...lag([['uneasy', 0.8], ['ry54C2', 1.0, 'frightened', 1.0], ['village', 1.0, 'frightened', 0.6], ['morning', 0, 'concerned', 0.8]]), ryan: [['uneasy', 0.8], ['up', 0, 'frightened', 1.0], ['morning', 0, 'tired', 0.72], ['later', 0, 'tired', 0.33]] },
+@@ -58,17 +58,11 @@
+     const late54 = (n, k) => 0.16 + 0.5 * dice54(n + k), who54 = (k) => NAME54[LINES[k][0]] || 'me', LOOKS54 = new WeakMap();
+     function looks54(name, T) {
+       let M = LOOKS54.get(T); if (M) return M; const K = Object.keys(T).filter(k => LINES[k] && Number.isFinite(T[k])).sort((a, b) => T[a] - T[b]); M = {};
+-      /* (at the supper each has somebody to look at in every second, and the head has been given it: c_yfilm.js ringAims. The eyes go there too, a moment before it) */
+-      const HEAD = name === 'open' ? ringAims(T) : null;
+-      for (const n of NINE) { if (HEAD && HEAD[n] && HEAD[n].length) { const L = [[-1e4, 'ahead']]; for (const e of HEAD[n]) { const at = e.to == null || e.to === 'road' || e.to === 'us' || e.to === 'plate' ? 'ahead' : e.to; if (L[L.length - 1][1] !== at) L.push([Math.max(e.t, L[L.length - 1][0] + 0.05), at]); } M[n] = { seq: L }; continue; }
+-        const weak = (t) => n === 'ryan' && name === 'C' && t > T.balcony && t < T.later, L = [[-1e4, 'ahead']], road = (t) => name === 'D' && n !== 'benny' && t > T.walk && t < T.village, put = (t, at) => { if (weak(t) || (road(t) && at !== 'me')) at = 'ahead';      /* (the third morning he can hardly hold up his head: his eyes stay where it hangs; and in fright on the road home one looks where one goes) */ if (L[L.length - 1][1] !== at) L.push([Math.max(t, L[L.length - 1][0] + 0.05), at]); };
++      for (const n of NINE) { const weak = (t) => n === 'ryan' && name === 'C' && t > T.balcony && t < T.later, L = [[-1e4, 'ahead']], road = (t) => name === 'D' && n !== 'benny' && t > T.walk && t < T.village, put = (t, at) => { if (weak(t) || (road(t) && at !== 'me')) at = 'ahead';      /* (the third morning he can hardly hold up his head: his eyes stay where it hangs; and in fright on the road home one looks where one goes) */ if (L[L.length - 1][1] !== at) L.push([Math.max(t, L[L.length - 1][0] + 0.05), at]); };
+         K.forEach((k, i) => { const w = who54(k), t0 = T[k], end = t0 + (SECS[k] || 2.5), next = i + 1 < K.length ? T[K[i + 1]] : 1e9; if (w === n) put(t0 - 0.12, (name === 'open' && RING_TO[k]) || 'me'); else if ((SECS[k] || 2.5) > 1.3 || dice54(k + n) < 0.6) put(t0 + late54(n, k), w); if (next - end > 1.8) put(end + 0.5 + 0.9 * dice54(n + k + 'e'), 'ahead'); });
+-        if (name === 'D' && SEES54[n] != null) { const s = SEES54[n], r = Math.min(s - 0.1, RUNS54(n)), e = T.village, was = L.filter(q => q[0] <= e).pop(); L.splice(0, L.length, ...L.filter(q => q[0] < r), [r, 'ahead'], [s, 'benny'], [e, was ? was[1] : 'ahead'], ...L.filter(q => q[0] > e)); }      // (who runs looks where he runs, not at who shouts; and once they have seen him go down: him, till the village)
+         M[n] = { seq: L }; }
+       if (HIM54) M.zavier = { seq: HIM54.seq(name, T) }; LOOKS54.set(T, M); return M; }
+-    /* (28 Dec 2026: "him" was the lens: right while every picture was his own eyes'. A film is a list of shots now, taken from anywhere, and whoever looked at him looked at the viewer. His own face where he has a body in the picture; else where he stands: at the supper heAt (c_yfilm.js), in the others the film's own eye, which goes on under the shots) */
+-    const me54 = () => { const H = headPt54(cast.zavier); if (H) return H; if (!film54) return lens54(); if (film54.name === 'open') { const h = heAt(film54.t, film54.T); return [h[0], 1.62, h[1]]; } const p = yaw.position; return [p.x, p.y, p.z]; };
+-    const at54 = (n, at) => (at !== 'ahead' && ((at !== 'me' && headPt54(cast[at])) || me54())) || ahead54(cast[n]);
++    const at54 = (n, at) => (at !== 'ahead' && ((at !== 'me' && headPt54(cast[at])) || lens54())) || ahead54(cast[n]);
+     function eyes54(n) { if (!film54) return ahead54(cast[n]); let a = 'ahead'; for (const [t, at] of looks54(film54.name, film54.T)[n].seq) { if (t - 0.16 > film54.t) break; a = at; } return at54(n, a); }
+     /* (in play the same, by the last line said; one thing looked at is one array, whose numbers go with it: a new array is a new look to the engine) */
+     const GZ54 = {}; function gaze54(n) { let at = 'ahead'; const k = said54 && said54.key, u = k ? face54T - said54.t : 9; if (k && LINES[k] && four54.includes(n) && u < (SECS[k] || 2.5) + 0.9 + 0.9 * dice54(n + k + 'e')) { const w = who54(k); at = w === n ? 'me' : u > late54(n, k) ? w : (GZ54[n] || {}).at || 'ahead'; }
+@@ -81,10 +75,10 @@
+     /* (NO PICTURE OPENS ON SHUT EYES, mix.mjs blinkAt: since when the one on the screen has stood, by the film's last cut, or by the begin or the end of a close picture laid over it, or where a film is a list of shots by the last of them, z_tail.js LIFE54) */
+     const shotAt54 = () => { let s = F1.shot || 0; const n = film54 && film54.name, L = n ? LIFE54[n === 'open' ? 'intro' : /^[A-D]$/.test(n) ? 'end' + n : n] : null, t = film54 ? film54.t : 0; if (L) { for (const c of L.cut || []) for (let i = 0; i < 2; i++) if (c[i] <= t && c[i] > s) s = c[i]; for (const c of L.shots || []) if (c.t <= t && c.t > s) s = c.t; } return s; };
+     /* (WHERE A SCENE IS ABOUT THEIR EYES NOBODY BLINKS: the lie told looking at her, the face first seen from in front, the boy as he comes back to himself, what he answers, the look up, the scream. [a mark or a line of the film, seconds before it (minus) or after, and until]) */
+-    const AWAKE54 = { open: { ryan: [['ry54o2', -0.6, 1.8]] }, fence: { ryan: [['laugh', -0.2, 2.3], ['ry54f1', -0.7, 3.2]], meiling: [['ml54f2', -0.5, 1.2], ['ml54f3', -0.6, 1.0]], desmond: [['ds54f2', -0.5, 1.0], ['ds54f1', -0.5, 1.0]], jason: [['js54f5', -0.5, 1.0], ['js54f3', -0.5, 1.0]], lily: [['ly54f2', -0.6, 1.2]], benny: [['bn54f1', -0.6, 1.0], ['bn54f3', -0.6, 1.2]] }, turn: { ryan: [['back', 0, 3.6]] }, B: { ryan: [['ry54B1', -0.9, 1.9]] }, C: { ryan: [['ry54C1', -0.3, 1.4], ['up', -0.3, 1.6]] }, D: { ryan: [['ry54D1', -0.2, 1.5]], rose: [['rs54D1', -0.4, 1.7]] } };
++    const AWAKE54 = { open: { ryan: [['ry54o2', -0.6, 1.8]] }, fence: { ryan: [['bn54f1', 3.9, 6.7]] }, turn: { ryan: [['back', 0, 3.6]] }, B: { ryan: [['ry54B1', -0.9, 1.9]] }, C: { ryan: [['ry54C1', -0.3, 1.4], ['up', -0.3, 1.6]] }, D: { ryan: [['ry54D1', -0.2, 1.5]], rose: [['rs54D1', -0.4, 1.7]] } };
+     /* (HE IS AFRAID AND HIDES IT (28 Dec 2026, readers of the opening's last near picture: "more sulky than scared", "so stiff I couldn't tell shock from a dummy"): the inner ends of the brows up a little, the eyes a little too open, the lips parted for a breath he holds; and once he swallows: the lips close on it and part again. [from a mark, seconds after it, to a mark, seconds after it, the shapes, how long it takes to come and to go]) */
+     const HELD54 = { browInnerUp: 0.42, eyeWideLeft: 0.32, eyeWideRight: 0.26, jawOpen: 0.075, mouthStretchLeft: 0.10, mouthStretchRight: 0.08 }, GULP54 = { jawOpen: 0, mouthPressLeft: 0.35, mouthPressRight: 0.32, mouthShrugLower: 0.12 }, nothing54 = SECS.ry54o2 || 1.2;
+-    const KEEP54 = { open: { ryan: [['ry54o2', nothing54 + 0.35, 'ry54o2', nothing54 + 9, HELD54, 0.7, 0.6], ['ry54o2', nothing54 + 2.3, 'ry54o2', nothing54 + 2.62, GULP54, 0.2, 0.35]] }, turn: { ryan: [['ry54t1', 0.2, 'stop', 1.6, HELD54, 0.7, 0.6]] }, fence: { ryan: [['js54f2', 0.9, 'zv54f9', 0.4, HELD54, 0.7, 0.9], ['js54f2', 2.7, 'js54f2', 3.02, GULP54, 0.2, 0.35]] } };
++    const KEEP54 = { open: { ryan: [['ry54o2', nothing54 + 0.35, 'ry54o2', nothing54 + 9, HELD54, 0.7, 0.6], ['ry54o2', nothing54 + 2.3, 'ry54o2', nothing54 + 2.62, GULP54, 0.2, 0.35]] }, turn: { ryan: [['ry54t1', 0.2, 'stop', 1.6, HELD54, 0.7, 0.6]] }, fence: { ryan: [['js54f2', 0.9, 'js54f3', 0.4, HELD54, 0.7, 0.9], ['js54f2', 2.7, 'js54f2', 3.02, GULP54, 0.2, 0.35]] } };
+     const keep54 = (film, who, T) => ((KEEP54[film] || {})[who] || []).filter(q => Number.isFinite(T[q[0]]) && Number.isFinite(T[q[2]])).map(q => ({ t: T[q[0]] + q[1], to: T[q[2]] + q[3], v: q[4], a: q[5], b: q[6] }));
+     const BESIDE54 = !/[?&]opt=[^&]*faceBeside:0/.test(location.search);      // (what is summed of a face is summed by a second core: `?opt=faceBeside:0`, by the page)
+     /* (Master Zavier's own skin, the finale's: nobody else here has one yet. What shines on it here are the engine's moon and its fill) */
+diff -ruN tree/masters/v32.0/parts/y_endings.js open-src/masters/v32.0/parts/y_endings.js
+--- tree/masters/v32.0/parts/y_endings.js	2026-12-28 16:33:31.110758483 +0000
++++ open-src/masters/v32.0/parts/y_endings.js	2026-12-28 15:11:53.380220348 +0000
+@@ -65,7 +65,7 @@
+          go as they walk) */
+       /* (D's: its tone as Ryan says it is no longer sitting; the group's cry with her scream; the panic's sting; Uncle Benny
+          going down on the road ahead) */
+-      if (k === 'D') { api.sfx(T.ry54D2 + 0.3, 'u54far', 0.8); api.sfx(T.rs54D1 + 0.1, 'u54cry', 0.9); api.sfx(T.rs54D1 + 0.3, 'u54msting', 0.8); api.sfx(T.js54D2 - 2.25, 'u54pocland', 0.7); }
++      if (k === 'D') { api.sfx(T.ry54D2 + 0.3, 'u54far', 0.8); api.sfx(T.rs54D1 + 0.1, 'u54cry', 0.9); api.sfx(T.rs54D1 + 0.3, 'u54msting', 0.8); api.sfx(T.js54D2 - 0.9, 'u54pocland', 0.7); }
+       if (k === 'C') { api.sfx(T.up + 0.45, 'u54creak', 0.75); api.sfx(T.up + 1.35, 'u54seen', 0.95);      // (28 Dec 2026: 0.6 and 0.8 stood 7 and 8 dB under the music: R58, within 6)
+         api.sfx(T.ry54C3, 'u54cold', 0.6);
+         api.step(T.up + 1.35, () => { const K = api.kit; if (K && K.press) K.press(0.5, { secs: 0.35, cine: true }); });       // (v35.0: with the cut that tears his eyes away, c_yfilm.js picEndC)
+diff -ruN tree/masters/v32.0/parts/z_shots.js open-src/masters/v32.0/parts/z_shots.js
+--- tree/masters/v32.0/parts/z_shots.js	2026-12-28 17:54:46.237914930 +0000
++++ open-src/masters/v32.0/parts/z_shots.js	2026-12-28 16:11:07.995126202 +0000
+@@ -48,44 +48,29 @@
+         { t: O.road + 0.35, into: 'eyes', from: 'shoulder', secs: 1.85, why: 'THE LENS BECOMES HIS EYES: from behind his shoulder, the road before him, forward past his cheek; and it is his eyes. The first picture of the film again: and now we know what it is. The far lamp goes out, and the one before him; real dark' },
+         { t: O.road + 2.2, eyes: true, why: 'they are his own eyes now, and ours. The far lamp has gone out; the one before him goes. Real dark' }
+       ],
+-      /* ---------------------------------------------------------------- NOTHING TO SEE. Ten people come to look at a house. They all look UP. What there is stands behind them, on the road they must walk home by; one boy smells it, and says so. The first half looks at the house, and laughs. One word turns the film round: from then on nobody looks at the house, and nobody laughs. (To the talk
+-         written again whole, R300; docs/V35.0-E5C4.md 8 has the page.) THE SAME PLACE TWICE: from the trees by the road (TREES), the lens dead still: they have stopped, their backs to us, and only the boy's face looks this way; and again as "We go back the same way.": the way is where we stand */
+-      fence: (F) => { const TREES = { wide: [[7.0, 0.85, -162.2], [7.4, 0.85, -162.0]], at: [[0.7, 1.4, -171.4], [0.2, 1.4, -171.6]], fov: [41, 24], hand: 0 }, HER = [0.0, 1.55, -170.2], PANES = [-29.7, 15.2, -152.6], HERS = { at: [-1.2, 1.35, -173.2], far: 40, wide: 6, k: 2.4, color: PHONE }; return [
++      /* ---------------------------------------------------------------- NOTHING TO SEE. They came to see something, there is nothing to see, and that is when they stop being careful. Of the ten only two do not look at it: he, who stands with his back to it; and the boy, who looks back down the road */
++      fence: (F) => [
+         { t: 0, eyes: true, why: 'the place itself: his torch goes up the stair to the fence, the wall, the name; and three more lights come up it after his' },
+-        { t: F.js54f1 - 0.2, wide: [[-5.7, 1.5, -175.9], [-6.0, 1.45, -175.7]], at: [[-0.7, 1.0, -172.55], [-0.6, 1.16, -172.3]], fov: [45, 27], key: WALLS, focus: ['jason', 'meiling', 'rose', 'benny'], out: ['zavier'], why: 'an audience: all their faces, one behind another, tipped up to it, lit by what they hold; and at the far end of them, small, a back: one who does not look at it' },
+-        { t: F.bn54f1 - 0.25, wide: [[-2.35, 1.42, -174.45], [-2.5, 1.4, -174.3]], at: [[0.35, 1.34, -171.5], [0.3, 1.44, -171.55]], fov: [34, 19], to: { eye: [[-1.9, 1.42, -173.98], [-2.0, 1.41, -173.8]] }, starts: 1.0, ends: 5.8, key: WALLS, focus: ['benny', 'rose'], out: ['desmond', 'jason', 'meiling', 'zavier'], why: 'the one kind move of the film: he sees a hospital, where people were looked after; and she, who knows all his stories, listens to this one' },
+-        { t: F.js54f4 - 0.15, wide: [[-1.0, 1.43, -170.9], [-1.95, 1.42, -170.35]], at: [[0.96, 1.45, -171.3], [0.38, 1.42, -171.5]], fov: [44, 21], key: WALLS, focus: ['benny', 'jason'], out: ['meiling', 'desmond', 'zavier', 'ravi', 'mala', 'lily'], why: 'ONE PICTURE FOR A JOKE, which lives by its pause: Jason leans in past the old man\'s shoulder, all teeth; the old man lets him wait, not a muscle; "Got. The queue. Four hours."; and she laughs' },
+-        { t: F.laugh + 0.15, face: 'ryan', eye: [[3.05, 1.5, -167.95], [3.2, 1.5, -168.1]], size: [0.25, 0.31], key: HOMELAMP, why: 'their laugh goes on over him: one who has not heard it. His head comes up, and he breathes in, twice. We are not told what for: the word comes forty seconds from here' },
+-        { t: F.ml54f1 - 0.2, wide: HER, at: [-25.6, 12.7, -157.2], fov: [13, 8.5], to: { at: PANES }, starts: 1.75, ends: 3.2, key: HERS, why: 'her light finds the words, the line they do not cross; and goes on up, to the dark windows. In one of them something pale hangs' },
+-        { t: F.ml54f2 - 0.15, only: 'desktop', wide: [-1.85, 1.45, -169.5], at: [-1.76, 1.47, -173.4], fov: 21, key: UPLIT(24, 0), focus: 'meiling', rack: [[F.ds54f2 - F.ml54f2 + 0.05, 'desmond']], out: ['zavier', 'jason', 'rose', 'benny'], why: 'two of them, and one window: she looks up at it, and says what she sees; he, his back to the house, asks it without turning round. He does not want to know' },
+-        { t: F.ml54f2 - 0.15, only: 'phone', face: 'meiling', eye: [-2.0, 1.28, -172.05], size: 0.23, key: UPLIT(-20, -10), out: ['desmond'], why: 'her eyes have gone up her own light to it: she says what she sees' },
+-        { t: F.ds54f2 - 0.12, only: 'phone', wide: [-2.4, 1.42, -169.6], at: [-1.93, 1.4, -172.4], fov: 41, key: UPLIT(34, -4), focus: 'desmond', out: ['zavier', 'jason', 'rose', 'benny'], why: 'and he, his back to the house, asks it without turning round. He does not want to know' },
+-        { t: F.panes - 0.1, wide: HER, at: PANES, fov: [13, 8.5], key: HERS, why: 'her look is answered: the same windows, the same lights. All black, all alike. There is no curtain' },
+-        { t: F.ml54f3 - 0.25, face: 'meiling', eye: [[-2.15, 1.3, -172.35], [-2.2, 1.3, -172.2]], size: [0.25, 0.3], push: 1.1, key: UPLIT(-20, -10), out: ['desmond', 'jason'], why: 'her light goes down by itself: she has stopped enjoying it' },
++        { t: F.js54f1 - 0.2, wide: [[-6.4, 1.5, -176.2], [-6.0, 1.45, -175.7]], at: [[-0.6, 0.84, -172.5], [-0.6, 1.16, -172.3]], fov: [52, 27], key: WALLS, focus: ['jason', 'meiling', 'rose', 'benny'], out: ['zavier'], why: 'all their faces, one behind another, turned up to it, lit by what they hold; and at the far end of them, small, a back: one who does not look at it. He looks down the road they came by, where one lamp burns. As at the supper: they all look one way, and he the other' },
++        { t: F.bn54f1 - 0.25, wide: [[-2.35, 1.42, -174.45], [-2.5, 1.4, -174.3]], at: [[0.35, 1.34, -171.5], [0.3, 1.44, -171.55]], fov: [34, 19], key: WALLS, focus: ['benny', 'rose'], out: ['desmond', 'jason', 'meiling', 'zavier'], why: 'the one kind move of the film: he sees a hospital, where people were looked after; and she, who knows all his stories, listens to this one' },
++        { t: F.bn54f1 + 4.05, face: 'ryan', eye: [[3.0, 1.5, -168.05], [3.15, 1.5, -168.2]], size: [0.27, 0.32], key: HOMELAMP, why: 'and one who hears nothing of it: he looks down the road they came by, and he is afraid. We are not shown of what' },
++        { t: F.ml54f1 - 0.2, wide: [0.0, 1.55, -170.2], at: [-25.0, 10.9, -161.4], fov: [13, 8.5], to: { at: [-23.2, 11.2, -158.4] }, starts: 0.1, ends: 1.5, key: { at: [-1.2, 1.35, -173.2], far: 40, wide: 6, k: 2.4, color: PHONE }, why: 'her light goes along the fence, and finds the words: the board, the line they do not cross' },
+         { t: F.zv54f1 - 0.15, wide: [[2.4, 1.45, -177.6], [2.6, 1.4, -178.4]], at: [[-5.6, 2.4, -171.9], [-6.3, 2.75, -171.0]], fov: [56, 46], key: { at: [-0.6, 1.9, -174.9], far: 9, wide: 24, color: PHONE }, focus: ['jason', 'zavier'], why: 'one of them sets a foot for the stair; and he takes a step, and stands before him, small under it' },
+-        { t: F.js54f2 - 0.15, wide: [-22.9, 13.7, -157.7], at: [[-0.2, 0.2, -172.3], [-0.2, 0.4, -172.3]], fov: [40, 20], hand: 0, key: Object.assign({}, SKY, { side: 150, far: 18, k: 1.1 }), why: 'FROM UP THERE, dead still: small lights at the bottom of a dark slope, a thin voice; and one of the lights comes up, and goes over it. Nobody answers' },
+-        { t: F.zv54f2 - 0.15, over: 'jason', on: 'zavier', side: -1, size: [0.17, 0.2], key: UPLIT(26, 2), out: ['meiling', 'desmond'], why: 'said to one man, not to a crowd: eye to eye, and not loud' },
+-        { t: F.js54f5 - 0.15, over: 'zavier', on: 'jason', side: 1, size: [0.18, 0.21], key: UPLIT(-28, -4), out: ['meiling', 'desmond'], why: 'the last joke of the evening: the grin goes out by halves, his light goes down; and he is answered without anger' },
+-        { t: F.zv54f3 - 0.2, face: 'zavier', eye: [[-2.1, 1.46, -172.85], [-2.0, 1.46, -172.7]], size: [0.23, 0.26], push: 1.12, key: UPLIT(-34, 6), out: ['jason', 'meiling', 'desmond'], why: 'his eyes go up to the house, find nothing there, come down; and stop on somebody. "Ryan. You okay?"' },
+-        { t: F.ry54f1 - 0.6, wide: [[3.2, 1.5, -168.0], [3.3, 1.5, -167.65]], at: [[1.28, 1.42, -170.31], [1.3, 1.42, -170.45]], fov: [47, 26], key: HOMELAMP, focus: 'ryan', rack: [[2.25, 'lily']], out: ['jason', 'meiling', 'desmond', 'zavier', 'ravi', 'mala'], why: 'he answers late, looking where he has looked all evening; and then he asks them, and smiles a little, because to him it is a nice smell. The lens leaves him for the old ones behind him: all three have stopped' },
+-        Object.assign({ t: F.nobody - 0.1, why: 'THE SCENE: nobody moves. From the trees by the road they came by, low, the lens dead still: ten people in their little light, all their backs to us. One light after another sinks. The insects have stopped. The only face that comes round to us is the boy\'s. They came to look at a house. It is behind them' }, TREES),
+-        { t: F.ly54f2 - 0.15, wide: [[3.42, 1.42, -167.92], [3.42, 1.42, -167.92]], at: [[2.06, 1.47, -169.47], [2.02, 1.46, -169.5]], fov: [36, 23], key: HOMELAMP, focus: 'lily', rack: [[F.ry54f2 - F.ly54f2 + 0.05, 'ryan']], out: ['jason', 'meiling', 'desmond', 'zavier', 'ravi', 'mala', 'rose', 'benny'], why: 'her mouth at his ear, her hand on his arm; and she does not look at him as she says it: she looks past him, down the road. He whispers because she does' },
+-        { t: F.bn54f3 - 0.2, face: 'benny', eye: [[1.28, 1.44, -170.02], [1.4, 1.44, -169.9]], x: [0.63, 0.6], size: [0.25, 0.3], key: UPLIT(38, 0), out: ['jason', 'ryan', 'lily', 'ravi', 'mala', 'meiling', 'desmond', 'zavier'], why: 'the man with the joke: and there is none in his face. Behind him she has turned for home already' },
+-        { t: F.js54f3 - 0.15, wide: [[-2.5, 1.42, -171.3], [-2.3, 1.42, -171.7]], at: [[-1.45, 1.42, -173.9], [-1.44, 1.42, -173.8]], fov: [36, 26], key: UPLIT(-30, 2), focus: ['jason', 'meiling'], out: ['zavier', 'desmond', 'rose', 'benny'], why: 'he has understood nothing: his light on the house again; and she does not laugh with him any more' },
+-        { t: F.ds54f1 - 0.15, face: 'desmond', eye: [[-3.42, 1.44, -173.05], [-3.42, 1.44, -172.95]], size: [0.25, 0.3], key: UPLIT(36, 2), out: ['jason', 'meiling', 'zavier'], why: 'and he who never wanted to come: he turned his back to it long ago' },
+-        Object.assign({ t: F.zv54f4 - 0.15, why: 'THE SAME PLACE AGAIN, by the road: they turn round, one after another, all their faces, and come towards us. "The same way" is where we stand' }, TREES),
+-        { t: F.back + 0.05, face: 'zavier', eye: [[-3.88, 1.5, -172.8], [-3.84, 1.5, -172.78]], size: [0.23, 0.28], key: HOMELAMP, why: 'they go home with their lights; and something makes him look back: we see him see it before we see it' },
++        { t: F.js54f2 - 0.15, wide: [-22.9, 13.7, -157.7], at: [[-0.2, 0.2, -172.3], [-0.2, 0.4, -172.3]], fov: [40, 20], hand: 0, key: Object.assign({}, SKY, { side: 150, far: 18 }), why: 'FROM UP THERE, dead still: small lights at the bottom of a dark slope, a thin voice; and one of the lights comes up, and goes over it. Nobody answers' },
++        { t: F.zv54f2 - 0.15, face: 'zavier', eye: [[-3.62, 1.36, -172.55], [-3.62, 1.36, -172.35]], size: [0.23, 0.26], push: 1.15, key: UPLIT(-24, 4), out: ['jason', 'meiling', 'desmond'], why: 'eleven seconds on one face: he tells them; and then his eyes go up to the house and stay there. He feels it, and does not tell them' },
++        { t: F.js54f3 - 0.15, wide: [[-3.45, 1.3, -174.95], [-3.55, 1.36, -174.95]], at: [[-1.48, 1.4, -173.8], [-1.4, 1.42, -173.8]], fov: [44, 23], key: UPLIT(30, 2), focus: ['jason', 'meiling'], out: ['zavier'], why: 'one way to take it: he laughs at it, to her. Behind them the others, and the lamp they came by' },
++        { t: F.ds54f1 - 0.15, wide: [[-3.42, 1.44, -173.05], [-3.42, 1.44, -172.95]], at: [[-2.02, 1.38, -171.1], [-1.75, 1.42, -171.05]], fov: [34, 22], key: UPLIT(30, 2), focus: 'desmond', out: ['jason', 'meiling', 'zavier'], why: 'the other way to take it: his light is on the road home before he has asked' },
++        { t: F.zv54f4 - 0.15, wide: [4.5, 1.5, -180.8], at: [-1.7, 3.0, -172.9], fov: [62, 48], key: SKY, why: 'how small they are under it; and home is to the left' },
++        { t: F.back + 0.05, face: 'zavier', eye: [[-4.35, 1.5, -174.8], [-4.4, 1.5, -174.8]], size: [0.23, 0.28], key: UPLIT(38, 6), why: 'they go home with their lights; and something makes him look back: we see him see it before we see it' },
+         { t: F.vision, eyes: true, why: 'his sight opens: red smoke from the ground to the roof' },
+-        { t: F.home + 0.9, wide: [[2.35, 1.5, -168.2], [2.6, 1.45, -168.6]], at: [[-2.0, 1.25, -173.0], [-2.0, 1.4, -172.9]], fov: [44, 28], key: Object.assign({}, HOMELAMP, { far: 22, wide: 50, k: 2.4 }), focus: 'zavier', why: 'they have not gone: they have stopped, and wait for him, two by two, their lights down; and he goes past them, to the front' },
++        { t: F.home - 0.15, wide: [[2.35, 1.5, -168.2], [2.6, 1.45, -168.6]], at: [[-2.0, 1.25, -173.0], [-2.0, 1.4, -172.9]], fov: [44, 28], key: Object.assign({}, HOMELAMP, { far: 22, wide: 50, k: 2.4 }), focus: 'zavier', why: 'they have not gone: they have stopped, and wait for him, two by two, their lights down; and he goes past them, to the front' },
+         { t: F.past, into: 'eyes', from: 'shoulder', secs: 2.1, why: 'THE LENS BECOMES HIS EYES: at the head of them, the road home; and under its one lamp something red' }
+-      ]; },
+-      /* ---------------------------------------------------------------- THE BOY SAYS IT. Everybody is home already in their heads; one has stopped, and we know it before they do: that is the fear of the whole chapter. Then his back; what it does to them; from where it sits; his face; and the face of the one who knows that look from the inside */
++      ],
++      /* ---------------------------------------------------------------- THE BOY SAYS IT. His back; then from where it sits; then his face; then the face of the one who knows that look from the inside. Nothing moves in any of them */
+       turn: (T) => [
+-        { t: 0, with: 'lily', from: 'before', far: [2.7, 2.6], aside: [0.02, 0.0], up: -0.03, fov: [45, 26], x: [0.5, 0.48], focus: 'lily', soft: 0.6, rack: [[T.bn54t1 + 0.05, 'benny'], [T.rs54t1 - 0.1, 'rose'], [T.ly54t1 - 0.15, 'lily']], out: ['meiling', 'jason', 'desmond', 'ravi', 'mala', 'zavier'], key: { at: [10.93, 6.2, 19.21], far: 26, color: LAMP, wide: 40 }, why: 'ONE PICTURE, the lens going home before them: the old ones, merry, nearly there; and far back behind them, soft, one light that does not come on. It gets smaller. She calls him without looking round. No answer; two more steps; and her smile goes' },
+-        { t: T.fell - 0.02, wide: [10.05, 0.28, -22.3], at: [[12.21, 0.28, -12.54], [11.79, 0.54, -12.45]], fov: [38, 28], hand: 0, focus: 'zavier', soft: 0.7, why: 'WHAT TURNED THEM ROUND: his torch on the ground, still burning, and two feet that do not go to it; and up the path, small, in the light, one after another they stop' },
++        { t: 0, wide: [10.05, 0.28, -22.3], at: [[12.21, 0.28, -12.54], [11.79, 0.54, -12.45]], fov: [38, 28], hand: 0, focus: 'zavier', soft: 0.7, why: 'WHERE IT IS: a torch on the ground, still burning, and two feet that do not go to it; and up the path, in the light, small, the man who has stopped, and behind him one after another the others' },
+         { t: T.ry54t1 - 0.15, eyes: true, why: 'what he sees: the boy\'s back on the path under the great limb: it is said without a face' },
+-        { t: T.js54t1 - 0.15, wide: [[11.55, 1.5, -11.7], [11.3, 1.5, -11.95]], at: [[11.87, 1.45, -7.6], [11.75, 1.44, -7.6]], fov: [25, 22], key: { at: [14.98, 6.2, -11.08], far: 6, color: LAMP, wide: 50 }, focus: 'jason', out: ['zavier'], why: 'a grin that does not hold; she has come a step behind him, where she was not before; one looks at the ground. All of them look at the boy, and nobody up' },
+-        { t: T.above, wide: [9.62, 5.2, -22.4], at: [11.02, 1.34, -19.5], fov: [19, 12.5], hand: 0, focus: 'ryan', why: 'FROM WHERE IT SITS: the chapter\'s own cut from above; and his face is lifted to us, and he says it to us. His eyes do not come down' },
++        { t: T.above, wide: [9.62, 5.2, -22.4], at: [11.02, 1.34, -19.5], fov: [25, 16], hand: 0, focus: 'ryan', why: 'FROM WHERE IT SITS: the chapter\'s own cut from above; and his face is lifted to us. Nothing moves' },
+         { t: T.back, wide: [[10.64, 2.05, -20.98], [10.205, 1.45, -21.35]], at: [[11.21, 1.27, -18.14], [11.7, 1.34, -16.58]], fov: [50, 24], hand: 0, focus: 'ryan', soft: 0.5, key: { side: [-28, -36], up: 48, color: 0xc2d2ff, wide: 40, far: 2.4 }, why: 'at last his face, near and cold, lifted past us; and over his shoulder, small, in the warm lamplight, the man who has stopped: "I knew that look." is said on the look' },
+         { t: T.zv54t1 + 1.25, face: 'zavier', size: [0.24, 0.3], side: 20, push: 1.3, starts: 1.9, ends: 3.0, key: POST(-40), why: 'he had it once himself: his eyes begin to go where the boy\'s have gone, up; and he stops them, and brings them down again, to the boy. That is all this chapter teaches, in one second' },
+         { t: T.stop - 2.0, into: 'eyes', from: 'shoulder', secs: 2.2, why: 'the question: past his shoulder, the boy, small under the great limb; and it is his eyes that have to answer it' }
+diff -ruN tree/masters/v32.0/parts/z_sound.js open-src/masters/v32.0/parts/z_sound.js
+--- tree/masters/v32.0/parts/z_sound.js	2026-12-28 17:54:46.240782924 +0000
++++ open-src/masters/v32.0/parts/z_sound.js	2026-12-28 15:21:28.783302012 +0000
+@@ -48,21 +48,21 @@
+           ] },
+         /* NOTHING TO SEE: the hill, and a few insects in its grass; after the call they do not come back whole, and that is what he hears */
+         fence: {
+-          under: [[0, { hill: 1, ins: 0.4 }, 0.8], [F.ry54f1 + 1.9, { hill: 0.3, ins: 0 }, 0.3], [F.ly54f2 + 0.3, { hill: 0.75, ins: 0.15 }, 0.8], [F.zv54f4, { hill: 0.9, ins: 0.3 }, 0.5], [end(F, 'zv54f4') + 0.3, { hill: 0.35 }, 0.15], [F.home + 0.4, { hill: 0.8, ins: 0.35 }, 1.4]],      // (the fourth: "Something made me look back." It is the insects: they have stopped)
++          under: [[0, { hill: 1, ins: 0.4 }, 0.8], [F.zv54f2, { hill: 0.8, ins: 0.1 }, 0.2], [F.zv54f4, { hill: 0.9, ins: 0.3 }, 0.5], [end(F, 'zv54f4') + 0.3, { hill: 0.35 }, 0.15], [F.home + 0.4, { hill: 0.8, ins: 0.35 }, 1.4]],      // (the fourth: "Something made me look back." It is the insects: they have stopped)
+           on: [
+             [F.js54f1 + 1, { hill: 0.85, ins: 0.65 }],                                                                                // their faces turned up to it, and nearest to us the boy, who looks back down the road: the insects are his
+             [F.bn54f1 + 1, { hill: 0.5, ins: 0.3, to: { hill: 0.25, ins: 0.1 } }],                                                    // the hospital he remembers: the hill goes quiet round the two of them
+-            [F.laugh + 1, { hill: 0.6, ins: 1 }], [F.zv54f1 + 1, { hill: 1, ins: 1 }],                                                                                      // from the grass on the other side
++            [F.zv54f1 + 1, { hill: 1, ins: 1 }],                                                                                      // from the grass on the other side
+             [F.js54f2 + 0.5, { hill: 0, ins: 0, up: 1, feet: 0, voice: [1, 0.7] }],                                                   // FROM UP THERE: an empty room; a thin voice far below it, and what the walls make of it
+-            [F.nobody + 1, { hill: 0.25, ins: 0 }], [F.js54f3 + 0.5, { hill: 0.4, ins: 0.05 }], [F.ds54f1 + 0.5, { hill: 0.5, ins: 0.05 }],
++            [F.js54f3 + 0.5, { hill: 0.4, ins: 0.05 }], [F.ds54f1 + 0.5, { hill: 0.5, ins: 0.05 }],
+             [F.zv54f4 + 1, { hill: 1, ins: 0.9 }]                                                                        // the whole of it, from the road
+           ],
+           sfx: [[0.12, 'u54st1', 0.7, -0.5], [0.4, 'u54st3', 0.65, 0.45], [0.72, 'u54st5', 0.55, -0.25], [1.15, 'u54st2', 0.4, 0.55],      // behind him they come to a stop, one after another
+             [F.js54f2 + 0.62, 'u54call', 0.7], [end(F, 'zv54f2') + 0.03, 'u54zout', 0.7]] },
+         /* THE BOY SAYS IT: no insect anywhere. The last of their feet; the tree; from above, where it sits; and his breath, drawn and not let go */
+         turn: {
+-          under: [[0, { tree: 0.35, ins: 0.5, stalls: 0.25, feet: 1 }, 0.5], [T.ly54t1 + 1.6, { tree: 0.6, ins: 0.1, stalls: 0.1, feet: 1 }, 1.4], [T.fell + 0.02, { tree: 0.9, feet: 0.8 }, 0.1], [T.ry54t1 - 0.2, { tree: 1, feet: 0 }, 0.4], [T.above - 0.01, { up: 1, feet: 0 }, 0.04], [T.back - 0.1, { tree: 0.7, feet: 0 }, 0.04], [T.stop - 0.45, { tree: 0.3, feet: 0 }, 0.3]],
+-          sfx: [[T.fell, 'u54phone', 1, 0.05], [T.fell + 0.75, 'u54st4', 0.8, 0.35], [T.fell + 1.05, 'u54st1', 0.6, -0.3], [T.fell + 1.4, 'u54st3', 0.45, 0.15], [T.above + 1.9, 'u54stir', 0.55, 0.4], [T.back + 0.04, 'u54ryin2', 0.8]] },
++          under: [[0, { tree: 1, feet: 0 }, 0.5], [T.above - 0.01, { up: 1, feet: 0 }, 0.04], [T.back - 0.1, { tree: 0.7, feet: 0 }, 0.04], [T.stop - 0.45, { tree: 0.3, feet: 0 }, 0.3]],
++          sfx: [[0.1, 'u54st4', 0.9, 0.35], [0.52, 'u54st1', 0.7, -0.3], [1.1, 'u54st3', 0.5, 0.15], [T.above + 0.9, 'u54stir', 0.55, 0.4], [T.back + 0.04, 'u54ryin2', 0.8]] },
+         /* A · DON'T LOOK, JUST WALK: feet at last, and with every step away from it more of the night comes back */
+         endA: film(A, {
+           under: [[0, { tree: 1 }, 0.3], [A.walk, { tree: 0.7, ins: 0.08 }, 1.5], [A.zv54A4 + 3, { tree: 0.3, ins: 0.7, road: 0.3 }, 5], [A.village - 0.02, { stalls: 0.75, road: 0.6, ins: 0.35 }, 0.1], [A.zv54A5 + 2, { stalls: 0.4, road: 0.7, ins: 0.45 }, 4]],
+diff -ruN tree/masters/v32.0/parts/z_tail.js open-src/masters/v32.0/parts/z_tail.js
+--- tree/masters/v32.0/parts/z_tail.js	2026-12-28 17:54:46.137624711 +0000
++++ open-src/masters/v32.0/parts/z_tail.js	2026-12-28 14:50:55.470932757 +0000
+@@ -35,10 +35,8 @@
+      the wall; round to the group; their lines; "We go back the same way. Stay together."; play takes it at the stair's
+      foot, turned back toward the village */
+   const FN54 = (() => {
+-/* (28 Dec 2026, the talk written again whole, R300: masters/v32.0/script/talk2.py. `laugh`: they laugh at the old man's queue, and the boy, who does not, breathes in twice; `panes`: her curtain is looked for, and there is none; `nobody`: "Can anybody else smell flowers?", and nobody moves: four seconds, the scene) */
+-    const T = tl(0.4, [['@stair'], [1.6], ['@top'], [2.4], ['@wall'], [2.2], ['@group'], [0.8], ['js54f1', 0.4], ['rs54f1', 0.4], ['bn54f1', 0.35], ['js54f4', 0.65], ['bn54f2', 0.25], ['@laugh'], [2.7],
+-                       ['ml54f1', 0.5], ['ml54f2', 0.35], ['ds54f2', 0.3], ['@panes'], [2.3], ['ml54f3', 0.55], ['zv54f1', 0.6], ['js54f2', 0.3], ['ly54f1', 0.3], ['zv54f2', 0.45], ['js54f5', 0.35], ['zv54f8', 0.9],
+-                       ['zv54f3', 0.9], ['zv54f9', 0.8], ['ry54f1', 0.9], ['@nobody'], [4.0], ['ly54f2', 0.35], ['ry54f2', 0.85], ['bn54f3', 1.3], ['js54f3', 0.3], ['ds54f1', 0.5], ['zv54f4', 1.9],
++    const T = tl(0.4, [['@stair'], [1.6], ['@top'], [2.4], ['@wall'], [2.2], ['@group'], [0.8], ['js54f1', 0.4], ['rs54f1', 0.4], ['bn54f1', 0.5], ['ml54f1', 0.4],
++                       ['zv54f1', 0.6], ['js54f2', 0.3], ['ly54f1', 0.3], ['zv54f2', 0.8], ['zv54f3', 0.8], ['js54f3', 0.3], ['ds54f1', 0.5], ['zv54f4', 0.8],
+                        ['@back'], [0.9], ['zv54f5', 0.2], ['@vision'], [1.2], ['zv54f6', 0.6], ['@home'], [1.3], ['zv54f7', 0.7], ['@stop']]);
+     /* (the plan's order: Jason, Auntie Rose, Uncle Benny, Mei Ling, his "We stop here", Jason's call, Auntie Lily, his answer,
+        his thought, Jason, Desmond, his last line; then R101's premonition: he looks back at the buildings alone, "Something made
+@@ -73,8 +71,7 @@
+      turn back down the path; Ryan at the lamp's edge, his face lifted; his line; the one cut, from above; back to his eyes;
+      his thought; the question opens (c_play.js turnBegin) */
+   const TN54 = (() => {
+-    /* (28 Dec 2026, the talk written again whole, R300: nearly home, everybody talking; one of them has stopped. `fell`: his torch falls and rolls, and they turn round) */
+-    const T = tl(0.4, [['bn54t1', 0.35], ['rs54t1', 0.6], ['ly54t1', 1.5], ['@fell'], [1.9], ['@look'], [0.5], ['ry54t1', 1.3], ['js54t1', 0.9], ['@above'], [0.5], ['ry54t2', 1.5], ['@back'], [0.6], ['zv54t1', 0.8], ['@stop']]);
++    const T = tl(0.3, [['@look'], [2.2], ['ry54t1', 1.2], ['@above'], [3.0], ['@back'], [0.6], ['zv54t1', 0.8], ['@stop']]);
+     T.end = T.stop + 0.3;
+     return T;
+   })();

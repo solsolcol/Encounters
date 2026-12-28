@@ -1,0 +1,2 @@
+. /root/env.sh; cd /root/heads/n; exec > ../mkn.log 2>&1; date; git checkout -q -f HEAD; git clean -fdq -e node_modules -e dist . ; git apply --whitespace=nowarn --exclude='masters/v32.0/people/*' --exclude='masters/v34.0/faces/*' /root/heads/n1.diff && echo LAID; for f in /workspace/fcast/keep3/heads/*.glb /workspace/fcast/keep3/heads/faces-e5c4.json; do cp --remove-destination $f assets/; done
+rm -rf dist; python3 -I tools/assemble.py --chapter e5c4 2>&1 | tail -2; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../n.log 2>&1; echo N_BUILT $?; date

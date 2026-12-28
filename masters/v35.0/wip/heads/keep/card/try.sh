@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/q; ENC_DIST=/root/heads/q/dist CHFILE=/root/heads/ch-q.js OUT=/root/heads/p/try timeout 100 node tools/gpu/hsame.mjs e5c4 opening=22.5 > /root/heads/try.txt 2>&1; echo "exit $?" >> /root/heads/try.txt

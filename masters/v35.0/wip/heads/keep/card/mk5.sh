@@ -1,0 +1,8 @@
+# mk5.sh <diff in in/> : q made anew on p's commit from that diff, its seven mouths made by its own tool, built
+. /root/env.sh; cd /root/heads; exec > mk5.log 2>&1; date; cd q; rm -f .git/index.lock; git checkout -q -f HEAD; git clean -fdq -e node_modules -e dist .; git apply --whitespace=nowarn --exclude='masters/v32.0/people/*' /root/heads/in/$1 && echo LAID; for f in /workspace/fcast/keep3/heads/*.glb /workspace/fcast/keep3/heads/faces-e5c4.json; do cp --remove-destination $f assets/; done
+for w in ryan:p54ryanhf lily:p53lilyhf rose:p54rosehf benny:p54bennyhf jason:p54jasonhf meiling:p54meilinghf desmond:p53desmondhf; do n=${w%%:*}; f=${w##*:}; O="--show=3.0 --low=1.7"; case $n in lily|rose|benny) O="--show=2.9 --low=1.8";; desmond) O="--show=3.1 --low=1.7";; esac; node tools/face/mouthnew.mjs /workspace/fcast/keep3/heads/$f.glb ../new/$f.glb ../new/mom-$n.json $O --quiet && cp --remove-destination ../new/$f.glb assets/$f.glb; done; sha1sum ../new/p54ryanhf.glb
+python3 -I tools/assemble.py --chapter e5c4 2>&1 | tail -1 | cut -c60-200; cp /root/heads/hvar.mjs tools/gpu/; cp /root/heads/in/pagemem.mjs.txt tools/gpu/pagemem.mjs; python3 - <<'P'
+s=open('tools/gpu/hsame.mjs',encoding='utf-8').read(); a="const s = await p.evaluate(() => window.__shot());"; assert s.count(a)==1
+open('tools/gpu/hsame2.mjs','w',encoding='utf-8').write(s.replace(a,a+" if (process.env.ALSO) log(name, 'ALSO ' + await p.evaluate(js => String((0, eval)(js)), fs.readFileSync(process.env.ALSO, 'utf8')));"))
+P
+rm -rf dist; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../q.log 2>&1; echo "q BUILT $?"; cd ..; node door1.mjs /root/heads/q /root/heads/q/dist ch-q.js; date; echo MK_DONE

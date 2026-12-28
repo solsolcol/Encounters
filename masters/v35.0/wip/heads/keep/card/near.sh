@@ -1,0 +1,3 @@
+# near.sh <out tag> <first.js> <moments...> : near faces, p and q (BUILDS), phone and desk (SCREENS)
+. /root/env.sh; T=$1; F=$2; shift 2; cd /root/heads; mkdir -p p/$T; rm -f p/$T/done
+for b in ${BUILDS:-p q}; do for s in ${SCREENS:-phone}; do (cd /root/heads/q; D=; [ $s = desk ] && D=1; ENC_DIST=/root/heads/$b/dist CHFILE=/root/heads/ch-$b.js FIRST=$F OUT=/root/heads/p/$T/$b-$s DESK=$D timeout 5400 node tools/gpu/hsame.mjs e5c4 "$@" > /root/heads/p/$T/$b-$s.txt 2>&1; echo "RUN_DONE $b $s" >> /root/heads/p/$T/$b-$s.txt) & done; done; wait; /root/mp/bin/python jpg.py p/$T j/$T; cd j; /root/home.sh $T > ../p/$T/home.txt 2>&1; echo ALL_DONE > /root/heads/p/$T/done

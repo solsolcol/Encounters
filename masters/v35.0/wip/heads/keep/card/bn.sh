@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/q; ENC_DIST=/root/heads/d/dist CHFILE=/root/heads/ch-d.js OUT=/root/heads/p/bn FIRST=/root/heads/in/bones.txt LAST=/root/heads/in/bones-last.txt timeout 900 node tools/gpu/hsame.mjs e5c4 opening=9.2,13.8,16.5,22.4,25,31.3,33.1,36,41.7,43,50.6,53 > ../p/bn.txt 2>&1; echo BN_DONE >> ../p/bn.txt

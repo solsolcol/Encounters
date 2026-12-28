@@ -1,0 +1,2 @@
+# mkp.sh <commit> : today's (p) on that commit, built
+. /root/env.sh; cd /root/heads; exec > mkp.log 2>&1; date; cd p; rm -f .git/index.lock; git checkout -q -f HEAD; git fetch -q --depth 1 origin $1 && git checkout -q -f FETCH_HEAD; git log --oneline -1 | cut -c1-100; rm -rf dist; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../p.log 2>&1; echo "p BUILT $?"; cd ..; node door1.mjs /root/heads/q /root/heads/p/dist ch-p.js; date; echo MK_DONE

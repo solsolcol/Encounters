@@ -1,10 +1,12 @@
-# HEADS2 · STATE (28 Dec 2026, 16:16 UTC)
-PIM IS HANDED OVER: OUT/pim.diff + OUT/final/p53pimhf.glb (33784b37...); DIR3 has laid it into HIS OUT/opening-final.diff (16:06): she lands with the opening. If he lands without her: the same diff as her own small build.
-MAIN 15:55: 126 is my seam. NEXT: DESMOND (speaks through the whole chapter), then AUNTIE LILY (HEADS' p53lilyhf), with HEADS' engine for lips; MAIN sends new lines (masters/v31.0/script/talk2.json, on the tip 3eccd5da: 51 new lines of Desmond, Lily, Pim), their lips by the finale's tool. Then DARREN (OUT/darren.txt).
-## TREES
-- t270 = tip 8dc2adeb + DIR3's opening-final 16:06 (w/open-1606.diff) + HEADS' newest of 16:07 (w/heads-now.diff) + MINE. Index tree 371c11f3 = without mine. Laid by w/relay2.sh, ten files joined by w/join3.py (base H1 = HEADS' first diff) and w/settle3.py; own part before: w/own-1612.diff.
-- tp = Pim's piece alone over DIR3's opening of 15:45. o270 = the lab copy with DIR3's films (w/o.sh makes it).
-## DONE
-- notes for the 51 new lines: masters/v34.0/faces/notes/e5c3-new.txt (checked word for word against talk2.json).
+# HEADS2 · STATE (28 Dec 2026, 17:50 UTC)
+PIM: LIVE with the opening (build 278/279).
+DESMOND AND AUNTIE LILY IN e5c3: whole. OUT/two.diff (over tip deaf648d, text only) + OUT/final/p53desmondhf.glb (cbeb529d..., changes e5c4's table of seams too: assemble e5c3 AND e5c4). DIR3 lays it under his door. NOT YET TOLD MAIN: after the checks below.
+  what is in it: a_head/build rows, c_zzface.js (`me` by whose eyes the picture is; `keeps`: "I'm not looking"), notes and rows of his five new lines, newlines.py (ONE COMMAND for lines just recorded), nearpaint.sh + strokes.py + neckline.py (his paint from two hands' breadths), playlook.mjs (played by the clock, photographed), rig.mjs opens packed heads, page.js reads folk's faces ("still, eyes open"), one meant row (the prayer).
+  measured on the card before it went: the wait after Start +0.27 s on a phone (16.06 -> 17.15 s of the page's own work at a quarter speed), card memory +14 MB (1,216 -> 1,230), the page's +41; net against the build before: THE SAME (e5c3, e5c4).
+DIR3 (af79febed01112696) has the door's and the lift's 12 lines: OUT/door/faces-e5c3.json (made in l270 by w/l.sh door lift + newlines.py).
 ## NOW
-building t270 (w/b270.log); then checks (w/checks.sh e5c3), pictures of Desmond in every scene on card 1 (/root/heads2; addresses there: /root/heads2/uh by /root/heads2/myhome.sh; at home $S/heads2-private).
+w/checks-e5c3.txt (motion both, lates, net) on build 280's tip; w/stills.log (before/after stills on GitHub, pairs for a judge -> w/stills/judge).
+## THE CARD IS OFF since 17:29: pictures by farm.py film ... (GitHub), faces by tools/face/facelook.py here (dump in w/dd).
+## NEXT
+message to MAIN with the piece; then the other scenes' lines as they are recorded (notes for all 51 are written: masters/v34.0/faces/notes/e5c3-new.txt); then DARREN (OUT/darren.txt; his part saved in w/own-1650.diff).
+## TREES: t270 = tip + mine (w/relay2.sh <commit>; own part: w/own-1745.diff); l270 scratch with new recordings; tp, o270, tree: can go.

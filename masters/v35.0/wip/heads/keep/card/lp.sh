@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/q; for b in p q; do CH=e5c4 WHOLE=1 ENC_DIST=/root/heads/$b/dist OUT=/root/heads/lp-$b timeout 900 node tools/probes/loadprof.mjs > /root/heads/lp-$b.txt 2>&1; echo RUN_DONE >> /root/heads/lp-$b.txt; done

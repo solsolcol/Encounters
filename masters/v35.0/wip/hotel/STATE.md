@@ -1,8 +1,8 @@
-# HOTEL · STATE (28 Dec 2026, 17:20 UTC)
-LAW (MAIN 15:02): what Chad would not see at a glance, playing on his phone, is not made.
-LANDED: thing-final.diff = build 276 (30d30916), held only for Lily's gold.
-HANDED 17:19: OUT/gold.diff over 1d7308f1 (Lily's light from one side, half, pale; nothing on the wall; Desmond's lime patch gone), OUT/judge-gold + key. Checks asked again on the exact diff: w/farm-gold2.log.
-NOW: the net's rows for build 274 (81 differences of the TIP ALONE, 28164056-HOTELA, w/m3/n-tip.txt): few rules, by name, each with its reason -> tools/net/allow/e5c3-274.json. Copy to work in: gold/ (tip 1d7308f1 + gold.diff).
-THEN: the key 214 near and the beds (OUT/key-beds.diff is NOT cut over the final thing yet: the last try did not apply; pieces laid apart in w/m3/finB/). Offered, not asked for by MAIN: hand it over only if it is quick, else say it is left.
-OUT FOR GOOD: the tree (net shifts not explained by it, but nobody would see it), the curtain's hem (DIR3's window is newer), the cups.
-RENTED MACHINE: off about 17:20; my pages closed.
+# HOTEL · STATE (28 Dec 2026, 18:00 UTC) · STOPPED AT MAIN'S WORD (Chad's R302: everything that is not the tree's opening made right is held)
+LIVE: the place (270), the thing at the door and his breath (276), Lily's gold (278).
+WAITING IN OUT, nothing else is open:
+1. gold2.diff + gold2-COMMIT.txt: the blessing's last touch. Checks on the cut before its last small step: motion phone and desk, inventory, text clean; the net's list the tip's own word for word (28174250-HOTELG). The last step (the mist ends above his hair: no upright band on the wall) is assembled, NOT photographed and NOT checked: its pictures were asked, 28175037-HOTELF2: `python3 -I tools/farm/farm.py files 28175037-HOTELF2 "gold f2"`. OUT/judge-gold2 + key: build 279 beside the cut before that step.
+2. net274.diff: no 81 rules. The net gave up on two presses after ten seconds (the talk of 274 comes first): it waits now (ways.mjs WAITS, step.mjs); and it left paints out by a list of its own for each side (net.mjs `sizeless`): one list for both. What is left are 75 lines at those two presses, let pass by three rows by name (allow/e5c3-274.json). MISSING: the run with the rows (28175530-HOTELY); and with this patch laid ch3 told 190 differences and e4c2 two (e5c1: the same): whether they are there without it was not answered (the ask was taken back): ask `net.mjs check ch3 e4c2` on the tip before landing.
+3. key-beds2.diff: key 214 near (WORLD.keyNear([x,y,z]|null, turn)), the bed's cloth over the mattress's edge, the bed that gives as he sits (WORLD.light('r508Sit', k)): for DIR3's next films. Assembled over ca09afd0, not checked since.
+NOT BEGUN: ending B's telephone (drawn in DIR3's c_yfilm.js).
+My copies are removed (`tools/lighttree.py` makes one in a minute); what they held of older cuts is in OUT/left.
