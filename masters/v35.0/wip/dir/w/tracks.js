@@ -1,0 +1,6 @@
+/* tracks.js: where everybody stands and goes in a film: TRY={"film":"endA","at":[..seconds..],"who":[..]}: x,z of the hips (eyes' height once), and for each second the lens */
+const Q = JSON.parse(window.__TRY || '{}'), FN = FILM(Q.film), film = FN[0], T = FN[1], v = new THREE.Vector3(), q = new THREE.Quaternion(), out = [];
+const spot = (P) => { if (!P || !P.group) return null; P.group.updateWorldMatrix(true, true); const h = P.head || P.group; h.getWorldPosition(v); const g = P.group.position; const vis = P.group.visible && !P.hidden ? '' : '~'; const f = new THREE.Vector3(0, 0, 1).applyQuaternion(P.group.getWorldQuaternion(q)); return vis + v.x.toFixed(2) + ',' + v.z.toFixed(2) + '/' + v.y.toFixed(2) + ' ' + Math.round((Math.atan2(f.x, f.z) * 180 / Math.PI + 360) % 360) + '°'; };
+const names = Q.who || Object.keys(cast);
+for (const t of Q.at) { film.frame(t); const o = [t.toFixed(2)]; for (const n of names) { const P = cast[n]; const s = spot(P); if (s) o.push(n + ' ' + s); } const c = camera.getWorldPosition(v); o.push('LENS ' + c.x.toFixed(2) + ',' + c.y.toFixed(2) + ',' + c.z.toFixed(2)); out.push(o.join(' | ')); }
+return (Q.T ? Q.T.map(k => k + '=' + (T[k] != null ? T[k].toFixed(2) : '-')).join(' ') + '\n' : '') + out.join('\n');

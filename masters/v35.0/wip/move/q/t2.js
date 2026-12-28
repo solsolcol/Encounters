@@ -1,1 +1,0 @@
-const o = []; for (const f of ['endA', 'endB', 'endC', 'endD']) { const [film, T] = FILM(f); o.push('== ' + f + ' ' + ['go', 'hold', 'walk', 'village', 'morning', 'later', 'balcony', 'run', 'fall', 'beams', 'vision', 'end'].filter(k => typeof T[k] === 'number').map(k => k + ' ' + T[k].toFixed(2)).join('  ')); } return o.join('\n');

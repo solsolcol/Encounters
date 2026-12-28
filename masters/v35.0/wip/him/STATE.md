@@ -1,9 +1,0 @@
-# HIM · Master Zavier in the picture of the older films (R291, plan section 8 point 3)
-NOW 11:55 UTC, 28 Dec 2026
-- HANDED OVER 11:35: OUT/him-2.diff (over 6810bff9 + ROAD light.diff 11:12 + HEADS 11:15 + MOVE people-now 10:59), OUT/him-2.txt (the commit's words), OUT/him-2.how.
-- PROVED 11:37 (real browser, everything together): e5c4 CLEAN (211 pictures asked, 211 seen; seek, skip, replay, Continue), e5c3 CLEAN.
-- COSTS (phone, everything together, with him against without): the wait at the curtain at a quarter speed 36.3 s against 37.0 (nothing to be seen); a picture he is in +1.5 to +8 ms of 70 to 108 at a quarter speed, +1.5 to 3.9 ms to the last pixel on the L40S, 0.79 M triangles, 11 calls; the card's memory 2,240 MB against 2,174 (+66, 3 in a hundred); the page's own 712 against 618.
-- BEING PROVED NOW (t4, will be OUT/him-3.diff, over him-2): he knows the pictures' own cuts (him.mjs `lens`, himself.mjs `life`): no jump in the first or last frame of a picture; the room about him looked over five times a second while he stands; no face worked out where only his lighter body is drawn; DIR's marks of 11:41; B: his eyes over the eight as he says "Don't look up", up and out over the rail at "Next time"; D: his place in the room (MOVE).
-- NEXT: read /root/him/w1 (card 2), pictures of opening, A, B, C; him-3.diff; STEPS.json again (w/q14.js) for SOUND; tell DIR (TO-DIR.md); then the fence's two small jumps, e5c3's pictures, e5c2 and e5c1 (w/e51e52.diff), e4, e3.
-- LEFT WRONG, SEEN: white dots in his hair past 5 m on a phone (w: ask/speck.mjs, never run through). A: the lens and he walk THROUGH Uncle Benny and Auntie Mala's places at 24.4 to 26.8 (MOVE's road home).
-- MY COPIES: t4 (the hand-over's), t5 (everything together: w/whole.sh). Card 2: /root/him (e4.sh, w1.sh, n1.sh = the same without him, costs.sh).

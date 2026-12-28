@@ -1,0 +1,287 @@
+diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
+index da6bd09d..db2a9c34 100644
+--- a/masters/v32.0/parts/b_worldv_village.js
++++ b/masters/v32.0/parts/b_worldv_village.js
+@@ -49,7 +49,7 @@
+       cup: [[0.001, 0], [0.0215, 0], [0.0225, 0.005], [0.0335, 0.022], [0.0388, 0.05], [0.0398, 0.0662], [0.0391, 0.0678], [0.0376, 0.0662], [0.0360, 0.05], [0.0305, 0.021], [0.0262, 0.0132], [0.001, 0.0132]],
+       saucer: [[0.001, 0], [0.031, 0], [0.036, 0.003], [0.070, 0.0125], [0.0735, 0.0148], [0.0728, 0.0158], [0.066, 0.0132], [0.034, 0.005], [0.001, 0.0045]] };
+     /* one dish or thing on a table: `at(lx, lz)` the table's own metres; y its top */
+-    function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
++    let mPaper54 = null; function dishes54v(m, mSh, at, y, q, f = 1) {      // (f: 2 for the one table a lens comes near to)
+       const sh = (x, z, r) => quadUV(mSh, [x - r, y + 0.0008, z + r], [x + r, y + 0.0008, z + r], [x + r, y + 0.0008, z - r], [x - r, y + 0.0008, z - r]);
+       const D = { bowl(lx, lz, h = 0) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.12); turned54v(m, PROF54.bowl, put54v(x, y + h, z, q() * 6.28), 20 * f, TWR.bowl); return D; },
+         plate(lx, lz, h = 0, o = false) { const [x, z] = at(lx, lz); if (!h) sh(x, z, 0.15); turned54v(m, PROF54.plate, put54v(x, y + h, z, q() * 6.28), 22 * f, o ? TWR.plateO : TWR.plate); return D; },
+@@ -60,6 +60,8 @@
+         /* a spoon and a fork, left on the plate */
+         spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7 * f, 5 * f).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
+         pack(lx, lz, a) { const [x, z] = at(lx, lz); sh(x, z, 0.075); piece54v(m, new THREE.BoxGeometry(0.108, 0.019, 0.07), put54v(x, y + 0.0097, z, a), TWR.pack); piece54v(m, new THREE.ConeGeometry(0.020, 0.030, 5, 1, true), put54v(x, y + 0.030, z, a, 0.3), TWR.tissue); return D; },
++        /* the same paper, opened, used and put down: near a lens a ball of it was a lump of plaster */
++        napkin(lx, lz, a) { const [x, z] = at(lx, lz), g = new THREE.PlaneGeometry(0.112, 0.096, 16, 14).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i) + 0.006 * Math.sin(p.getZ(i) * 90), Z = p.getZ(i) + 0.005 * Math.sin(p.getX(i) * 110), f1 = Math.abs(Math.sin(X * 46 + Z * 19 + 0.6)), f2 = Math.abs(Math.sin(Z * 61 - X * 33 + 1.9)); p.setXYZ(i, X, 0.0034 + 0.0085 * f1 * f1 * f1 + 0.0062 * Math.pow(f2, 4) + 0.0018 * Math.sin(X * 210 + Z * 170), Z); } g.computeVertexNormals(); sh(x, z, 0.058); if (!mPaper54) mPaper54 = lit54v({ color: 0xcfccc2, roughness: 1, side: THREE.DoubleSide }, 0.10, 0.62); geo(mPaper54, g, put54v(x, y + 0.001, z, a)); return D; },
+         /* a tissue somebody has used */
+         tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, f > 1 ? 7 : 1), p = g.attributes.position, sd = lx * 37 + lz * 91; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), k = f > 1 ? 0.66 + 0.40 * Math.pow(Math.abs(Math.sin(X * 78 + Y * 41 + sd + 1.9 * Math.sin(Z * 62 + sd))), 1.6) + 0.20 * Math.abs(Math.sin(Z * 128 - X * 57 + 2.3 * Math.sin(Y * 91 + sd * 2))) + 0.05 * Math.sin(X * 410 + Z * 367 + Y * 289) : 0.62 + 0.62 * Math.abs(Math.sin(X * 311 + Y * 197 + Z * 251)); p.setXYZ(i, X * k * 1.12, Y * k * 0.62, Z * k * 0.92); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
+       return D; }
+@@ -89,15 +91,15 @@
+         for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(255,252,240,${0.05 + r() * 0.2})`; x.beginPath(); x.ellipse(20 + r() * 216, 16 + r() * 128, 1 + r() * 3, 0.8 + r() * 2, r() * 3, 0, 6.2832); x.fill(); }
+         const mW = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff6e6 }); mW.polygonOffset = true; mW.polygonOffsetFactor = -2;
+         const w0 = X(3), y = Y + 0.0012; quadUV(mW, [w0 - 0.58, y, z1 + 0.35], [w0 + 0.40, y, z1 + 0.35], [w0 + 0.40, y, z1 - 0.35], [w0 - 0.58, y, z1 - 0.35]); }
+-      /* STACKED FOR THE NIGHT, by the front's second column: plastic stools one in the other, red, and a blue one that got in; the mop stood in its pail against the column's other side */
+-      { const mR = lit54v({ color: 0xa81f1a, roughness: 0.38 }, 0.26, 0.8), mB = lit54v({ color: 0x1f4f86, roughness: 0.38 }, 0.26, 0.8);
++      /* STACKED FOR THE NIGHT, by the front's second column: plastic stools one in the other, red, and a blue one that got in; the mop stood in its pail at the end of the table somebody has begun to clear */
++      { const mR = lit54v({ color: 0x7c1d19, roughness: 0.45 }, 0.13, 0.7), mB = lit54v({ color: 0x1f4468, roughness: 0.45 }, 0.13, 0.7);
+         const stool = (m, x, y, z, a) => { lathe(m, [[0.158, 0.405], [0.170, 0.412], [0.172, 0.432], [0.164, 0.446], [0.120, 0.450], [0.022, 0.446], [0.020, 0.440]], x, y, z, 18); for (let k = 0; k < 4; k++) { const b = a + k * Math.PI / 2, c = Math.cos(b), s = Math.sin(b); geo(m, new THREE.BoxGeometry(0.052, 0.42, 0.012).rotateX(-0.09), new THREE.Matrix4().makeRotationY(Math.PI / 2 - b).setPosition(x + c * 0.158, y + 0.208, z + s * 0.158)); } };
+         for (const [x, z, n, bl] of [[-4.02, H.z0 + 0.62, 8, 5], [-4.44, H.z0 + 0.50, 6, -1]]) { const a = q() * 1.5; for (let i = 0; i < n; i++) stool(i === bl ? mB : mR, x + (q() - 0.5) * 0.010, i * 0.046, z + (q() - 0.5) * 0.010, a + (q() - 0.5) * 0.06); pool(x, 0.021, z, 0.62, 0.62, 0x000000, 0.42, { add: false, parent: gR }); }
+-        const px = -2.92, pz = H.z0 + 0.46, mP = lit54v({ color: 0xc79a1e, roughness: 0.45 }, 0.24, 0.75), mW = M({ color: 0x23201a, roughness: 0.12 }), mS = lit54v({ color: 0x8d8a80, roughness: 0.95 }, 0.22, 0.7), mD = lit54v({ color: 0x7d8488, roughness: 0.45, metalness: 0.3 }, 0.20, 0.8);
++        const px = X(2) - 0.80, pz = z1 + 0.10, mP = lit54v({ color: 0xc79a1e, roughness: 0.45 }, 0.24, 0.75), mW = M({ color: 0x23201a, roughness: 0.12 }), mS = lit54v({ color: 0x8d8a80, roughness: 0.95 }, 0.22, 0.7), mD = lit54v({ color: 0x7d8488, roughness: 0.45, metalness: 0.3 }, 0.20, 0.8);
+         lathe(mP, [[0.001, 0], [0.118, 0], [0.122, 0.006], [0.146, 0.262], [0.154, 0.266], [0.155, 0.276], [0.148, 0.279], [0.141, 0.268], [0.128, 0.13]], px, 0.012, pz, 20); lathe(mW, [[0.001, 0.19], [0.134, 0.19]], px, 0.012, pz, 16);
+         { const g = new THREE.TorusGeometry(0.150, 0.0032, 5, 16, Math.PI).rotateY(0.5).rotateX(1.18).translate(0, 0.268, 0); geo(mSteelOf54v(), g, put54v(px, 0.012, pz)); }
+-        /* (the pole leans on the column; the head hangs over the pail's lip, most of it in the water) */
+-        bar(mD, [px + 0.02, 0.24, pz + 0.01], [px - 0.27, 1.42, pz - 0.20], 0.0125, 8); lathe(mS, [[0.001, 0.32], [0.020, 0.31], [0.034, 0.28], [0.030, 0.25]], px, 0.012, pz, 10);
++        /* (the pole leans on the end of the table that is being cleared; the head hangs over the pail's lip, most of it in the water) */
++        bar(mD, [px + 0.02, 0.24, pz + 0.01], [px + 0.44, 1.30, pz - 0.10], 0.0125, 8); lathe(mS, [[0.001, 0.32], [0.020, 0.31], [0.034, 0.28], [0.030, 0.25]], px, 0.012, pz, 10);
+         for (let i = 0; i < 26; i++) { const a = i * 0.2417 * 6.2832 + q() * 0.3, r0 = 0.02, r1 = 0.10 + q() * 0.045, out = i % 5 === 0; bar(mS, [px + Math.cos(a) * r0, 0.30, pz + Math.sin(a) * r0], [px + Math.cos(a) * r1, out ? 0.292 : 0.205 + q() * 0.03, pz + Math.sin(a) * r1], 0.0074, 5); if (out) bar(mS, [px + Math.cos(a) * r1, 0.292, pz + Math.sin(a) * r1], [px + Math.cos(a) * 0.178, 0.17 + q() * 0.05, pz + Math.sin(a) * 0.178], 0.0072, 5); }
+         pool(px, 0.021, pz, 0.6, 0.6, 0x000000, 0.42, { add: false, parent: gR }); pool(px + 0.42, 0.022, pz - 0.05, 0.95, 0.5, 0xfff4e2, 0.10, { parent: gR }); }
+     }
+@@ -109,23 +111,23 @@
+     const SHUTAT54 = [ /* each stall's opening across, the openings' top and foot; the boards across, their top and foot; how far down each stands in the picture */
+       { o: [[0.0190, 0.2455], [0.2765, 0.4915], [0.5200, 0.7400], [0.7720, 0.9835]], y: [0.3475, 0.9170], b: [[0.0105, 0.2520], [0.2685, 0.5020], [0.5145, 0.7520], [0.7665, 0.9940]], by: [0.2040, 0.3450], s0: [0, 0.374, 0, 1] },
+       { o: [[0.0200, 0.2370], [0.2675, 0.4850], [0.5165, 0.7335], [0.7635, 0.9845]], y: [0.3400, 0.8985], b: [[0.0135, 0.2455], [0.2630, 0.4900], [0.5115, 0.7415], [0.7590, 0.9905]], by: [0.2010, 0.3370], s0: [0, 0.325, 0, 1] }];
+-    function stallPic54v(m, k) {
+-      const A = SHUTAT54[k], U = { uShS: { value: SHUT54[k].S }, uShL: { value: SHUT54[k].L } }, f = (v) => v.toFixed(4), v2 = (L) => L.map(([a, b]) => `vec2(${f(a)}, ${f(b)})`), pick = (L, i = 0) => (i === L.length - 1 ? L[i] : `(i == ${i} ? ${L[i]} : ${pick(L, i + 1)})`);
++    const SHB54 = { value: 1 }; function stallPic54v(m, k) {
++      const A = SHUTAT54[k], U = { uShS: { value: SHUT54[k].S }, uShL: { value: SHUT54[k].L }, uShB: SHB54 }, f = (v) => v.toFixed(4), v2 = (L) => L.map(([a, b]) => `vec2(${f(a)}, ${f(b)})`), pick = (L, i = 0) => (i === L.length - 1 ? L[i] : `(i == ${i} ? ${L[i]} : ${pick(L, i + 1)})`);
+       const TXT = `#ifdef USE_MAP
+ { vec2 uv = vMapUv; int i = int(clamp(uv.x, 0.0, 0.9999) * 4.0); vec2 O = ${pick(v2(A.o))}, Bd = ${pick(v2(A.b))}; float dn = ${pick(['uShS.x', 'uShS.y', 'uShS.z', 'uShS.w'])}, L = ${pick(['uShL.x', 'uShL.y', 'uShL.z', 'uShL.w'])}, d0 = ${pick(A.s0.map(f))};
+   float ix = step(O.x, uv.x) * step(uv.x, O.y), op = ix * step(${f(A.y[0])}, uv.y) * step(uv.y, ${f(A.y[1])}), lo = mix(${f(A.y[0])}, ${f(A.y[1])}, dn), sh = op * step(uv.y, lo) * step(d0 + 0.001, dn);
+   vec2 q = mix(uv, vec2(${f(A.o[3][0])} + (uv.x - O.x) / (O.y - O.x) * ${f(A.o[3][1] - A.o[3][0])}, ${f(A.y[1])} - (lo - uv.y)), sh); vec4 c = textureGrad(map, q, dFdx(uv), dFdy(uv));
+   float inside = op * (1.0 - step(uv.y, lo) * step(0.01, dn)), bd = step(Bd.x, uv.x) * step(uv.x, Bd.y) * step(${f(A.by[0])}, uv.y) * step(uv.y, ${f(A.by[1])});
+-  c.rgb *= mix(1.0, mix(0.045, 1.0, L), inside) * mix(1.0, mix(0.11, 1.0, L), bd) * mix(1.0, mix(0.74, 1.0, L), (1.0 - inside) * (1.0 - bd)) * (1.0 - 0.45 * inside * step(d0 + 0.001, dn) * smoothstep(0.035, 0.0, uv.y - lo));
++  c.rgb *= mix(1.0, mix(0.045, 1.0, L), inside) * mix(1.0, mix(0.11, uShB, L), bd) * mix(1.0, mix(0.74, 1.0, L), (1.0 - inside) * (1.0 - bd)) * (1.0 - 0.45 * inside * step(d0 + 0.001, dn) * smoothstep(0.035, 0.0, uv.y - lo));
+   diffuseColor *= c; }
+ #endif`;
+-      SHUT54[k].S.fromArray(A.s0); m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.fragmentShader = 'uniform vec4 uShS; uniform vec4 uShL;\n' + sh.fragmentShader.replace('#include <map_fragment>', TXT); if (!sh.fragmentShader.includes('uShS.x')) throw new Error('e5c4: three writes its picture otherwise now: b_worldv_village.js'); };
++      SHUT54[k].S.fromArray(A.s0); m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.fragmentShader = 'uniform vec4 uShS; uniform vec4 uShL; uniform float uShB;\n' + sh.fragmentShader.replace('#include <map_fragment>', TXT); if (!sh.fragmentShader.includes('uShS.x')) throw new Error('e5c4: three writes its picture otherwise now: b_worldv_village.js'); };
+       m.customProgramCacheKey = () => 'stall54v|' + TXT; m.needsUpdate = true; return m; }
+     /* the opening's clock (null: as the evening goes on, from the film's end and in play): the fishball stall's shutter from where it stands half down to the ground while he says "Not even ten o'clock. So early go home"; on her "Then you want to do what?" its board goes, and the nasi padang's
+        light (a phone has that one behind her); its shutter is down by the time the hall is seen again, on a cut. (A tube going out: gone, back for a blink, gone) */
+     function stalls54v(t, T) {
+       const j = T ? T.js54o1 + 0.65 : 0, m = T ? T.ml54o1 + 0.5 : 0, cut = T ? T.js54o4 - 0.2 : 0, all = t == null || !T, u = all ? 1 : c01((t - j) / 2.35), dn = u < 1 ? u * (0.86 + 0.14 * u) : 1, blink = (a) => all || t >= a + 0.17 ? 0 : t < a ? 1 : t < a + 0.06 ? 0 : 0.55;
+-      SHUT54[0].S.y = 0.374 + (1 - 0.374) * dn; SHUT54[0].L.y = blink(m); SHUT54[1].L.z = blink(m + 0.28); SHUT54[1].S.z = all || t >= cut ? 1 : 0; }
++      SHUT54[0].S.y = 0.374 + (1 - 0.374) * dn; SHUT54[0].L.y = blink(m); SHUT54[1].L.z = blink(m + 0.28); SHUT54[1].S.z = all || t >= cut ? 1 : 0; SHB54.value = all ? 1 : 0.64; }      // (a judge, 28 Dec 2026: the yellow board and the green one drew the eye from the face before them)
+ 
+     /* ---------------------------------------------- THE CAR PARK'S HEDGE. Forty-nine bushes, each a ball a metre through, set out in a row. They have grown together: one body along the strip, clipped by hand and not lately, in the road's own living leaves (b_worldz_light.js hedge54), its section and its top their own at every
+        hand's breadth, its shoots over it; three greens by the metre; a gap where one died, and what came up there since; the ixora's flowers here and there. VP(t, d) the village's own way to a place along the road's line */
+@@ -142,7 +144,7 @@
+       for (const [ta, tb, tall] of runs) { const G = [];
+         const M0 = Math.max(3, Math.round((tb - ta) / 0.27)), TS = []; for (const a of [88, 70, 50, 30, 14]) TS.push([ta - 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]); for (let i = 0; i <= M0; i++) TS.push([ta + (tb - ta) * i / M0, 1]); for (const a of [14, 30, 50, 70, 88]) TS.push([tb + 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]);
+         const N = TS.length - 1;
+-        for (const [t, f] of TS) { const e = Math.min(1, (t - ta) / 0.55, (tb - t) / 0.55), end = 0.93 + 0.07 * Math.sqrt(Math.max(0, e)), h = tall * end * (0.80 + 0.20 * f) * (1 + 0.030 * n1(t, 0.9, 0.6) + 0.034 * n1(t, 5.3, 2.2) + 0.042 * n1(t, 11.0, 4.0)), w = end * f * (1 + 0.045 * n1(t, 1.3, 3.1) + 0.045 * n1(t, 6.1, 1.0)), lean = 0.04 * n1(t, 0.9, 5.0);
++        for (const [t, f] of TS) { const e = Math.min(1, (t - ta) / 0.55, (tb - t) / 0.55), end = 0.93 + 0.07 * Math.sqrt(Math.max(0, e)), h = tall * end * (0.80 + 0.20 * f) * (1 + 0.085 * n1(t, 0.62, 0.6) + 0.055 * n1(t, 2.3, 2.2) + 0.040 * n1(t, 9.0, 4.0)), w = end * f * (1 + 0.045 * n1(t, 1.3, 3.1) + 0.045 * n1(t, 6.1, 1.0)), lean = 0.04 * n1(t, 0.9, 5.0);
+           G.push(SEC.map(([o, y], k) => { const j = 1 + 0.085 * n1(t * 1.0 + k * 0.71, 4.7, k * 1.9) + 0.06 * n1(t + k, 13.0, k * 0.8), d = D0 + (o * w * j + lean * y), [x, z] = VP(t + (f < 1 ? 0.03 : 0.05) * n1(t + k * 1.3, 7.0, k), d); return [x, y * h * (y > 0.7 ? j : 1), z, t]; })); }
+         /* (each corner's own lean, from its neighbours) */
+         const nm = (i, k) => { const a = G[Math.max(0, i - 1)][k], b = G[Math.min(N, i + 1)][k], c = G[i][Math.max(0, k - 1)], d = G[i][Math.min(SEC.length - 1, k + 1)], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - c[0], vy = d[1] - c[1], vz = d[2] - c[2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+@@ -150,7 +152,7 @@
+         const put = (i, k) => { const p = G[i][k], n = nm(i, k); Bt.p.push(p[0], p[1], p[2]); Bt.n.push(n[0] * sg, n[1] * sg, n[2] * sg); Bt.u.push(p[3], vv[k]); };
+         for (let i = 0; i < N; i++) for (let k = 0; k < SEC.length - 1; k++) for (const [a, b] of sg > 0 ? [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] : [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]]) put(i + a, k + b);
+         /* what stands up out of it: short shoots along the front of its top, its middle, its back */
+-        for (const [k, dy, sh] of [[3, -0.10, 0.3], [4, -0.13, 1.1], [5, -0.14, 1.9], [6, -0.14, 0.7], [7, -0.13, 1.5]]) for (let i = 3; i < N - 3; i++) { const a = G[i][k], b = G[i + 1][k], up = 0.10 + 0.05 * n1(a[3], 3.3, k); const y0 = a[1] + dy, y1 = b[1] + dy; const S = batchOf(mS), P = [[a[0], y0, a[2]], [b[0], y1, b[2]], [b[0], b[1] + up, b[2]], [a[0], a[1] + up, a[2]]], u0 = a[3] + sh, u1 = b[3] + sh, V = [[u0, 0.10], [u1, 0.10], [u1, 0.42], [u0, 0.42]], nn = nm(i, k); for (const j of [0, 1, 2, 0, 2, 3]) { S.p.push(...P[j]); S.n.push(nn[0] * sg * 0.5, 0.8, nn[2] * sg * 0.5); S.u.push(V[j][0], V[j][1]); } }
++        for (const [k, dy, sh] of [[3, -0.10, 0.3], [4, -0.13, 1.1], [5, -0.14, 1.9], [6, -0.14, 0.7], [7, -0.13, 1.5]]) for (let i = 3; i < N - 3; i++) { const a = G[i][k], b = G[i + 1][k], up = 0.12 + 0.05 * n1(a[3], 3.3, k) + 0.07 * Math.max(0, n1(a[3], 1.13, k * 2.3)); const y0 = a[1] + dy, y1 = b[1] + dy; const S = batchOf(mS), P = [[a[0], y0, a[2]], [b[0], y1, b[2]], [b[0], b[1] + up, b[2]], [a[0], a[1] + up, a[2]]], u0 = a[3] + sh, u1 = b[3] + sh, V = [[u0, 0.10], [u1, 0.10], [u1, 0.42], [u0, 0.42]], nn = nm(i, k); for (const j of [0, 1, 2, 0, 2, 3]) { S.p.push(...P[j]); S.n.push(nn[0] * sg * 0.5, 0.8, nn[2] * sg * 0.5); S.u.push(V[j][0], V[j][1]); } }
+         for (let i = 0; i < N; i++) { const so = (i, sd) => sd * (0.13 + 0.50 * TS[i][1] + 0.055 * n1(TS[i][0], 5.1, 1.7 + sd) + 0.03 * n1(TS[i][0], 13.0, sd)), [x0, z0] = VP(TS[i][0], D0 + so(i, -1)), [x1, z1] = VP(TS[i][0], D0 + so(i, 1)), [x2, z2] = VP(TS[i + 1][0], D0 + so(i + 1, 1)), [x3, z3] = VP(TS[i + 1][0], D0 + so(i + 1, -1)); orientQ(mSoil, [x0, 0.012, z0], [x1, 0.012, z1], [x2, 0.012, z2], [x3, 0.012, z3], true); }
+         for (let i = 6; i < N - 6; i++) if (q() < 0.17) { const k = 2 + Math.floor(q() * 7), n = nm(i, k); spots.push([G[i][k], n.map(v => v * sg)]); } }
+       /* the ixora's flowers: a head of small red-orange ones, thirty of them in the whole hedge */
+@@ -264,7 +266,90 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+         for (let b = 0; b < 10; b++) if (r() < 0.16) { let m = b * 3.8 + 0.5; const ye = yo + ho + 0.03 * fh; x.strokeStyle = 'rgba(150,132,92,0.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(m * pm, ye); x.lineTo((m + 2.5) * pm, ye - 0.02 * fh); x.stroke(); for (let q = 0; q < 5; q++) { const w = 0.22 + r() * 0.30, h = (0.32 + r() * 0.62) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)].map((v, _, A) => v * 0.45 + 0.55 * (A[0] + A[1] + A[2]) / 3); x.fillStyle = col(C2, 0.22 + r() * 0.12); if (r() < 0.22) { m += 0.3; continue; } x.fillRect(m * pm, ye, w * pm, h); x.fillRect((m - 0.08) * pm, ye, (w + 0.16) * pm, h * 0.3); x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect((m + w * 0.6) * pm, ye, w * 0.4 * pm, h); m += w + 0.14; } }
+         for (const [p, , warm] of LA) { x.fillStyle = warm ? '#ffe9c4' : '#eef6ee'; x.fillRect((p - 0.30) * pm, yo + 4, 0.60 * pm, 3.4); const g = x.createRadialGradient(p * pm, yo + 6, 1, p * pm, yo + 6, 0.8 * pm); g.addColorStop(0, warm ? 'rgba(255,226,176,0.42)' : 'rgba(230,240,226,0.42)'); g.addColorStop(1, 'rgba(230,236,220,0)'); x.fillStyle = g; x.fillRect((p - 0.8) * pm, yo, 1.6 * pm, 0.8 * pm); } }
+       for (let b = 0; b <= 10; b++) x.clearRect((b * 3.8 - 0.17) * pm, 0, 0.34 * pm, H);      // (the columns stand before it)
+-      const t = tex(done(THREE, c, false)); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.set(2, 1); t.anisotropy = 4; return t;
++      const t = tex(done(THREE, c, false)); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return t;
++    }
++    /* a part of a sheet on a quad: R = [u0, v0, u1, v1] over its foot's left, its foot's right, its top's right, its top's left */
++    function quadR54v(mat, a, b, c, d, R) { const Bt = batchOf(mat), n = [(b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0])], l = Math.hypot(...n) || 1, P = [a, b, c, a, c, d], U = [[0, 1], [2, 1], [2, 3], [0, 1], [2, 3], [0, 3]]; for (let i = 0; i < 6; i++) { Bt.p.push(...P[i]); Bt.n.push(n[0] / l, n[1] / l, n[2] / l); Bt.u.push(R[U[i][0]], R[U[i][1]]); } }
++    /* (a judge, 28 Dec 2026: "the flats are one set mirrored: the same orange window, red altar lamp, plant comes back in reverse": the block's other half begins four doors on, each floor another's) */
++    function block54v(m, X0, X1, G0, TOP, z) { const XM = (X0 + X1) / 2, fh = (TOP - G0) / 3; quadR54v(m, [X1, G0, z], [XM, G0, z], [XM, TOP, z], [X1, TOP, z], [0, 0, 1, 1]); for (let g = 0; g < 3; g++) { const s = (g + 1) % 3, y0 = G0 + g * fh, y1 = y0 + fh; quadR54v(m, [XM, y0, z], [X0, y0, z], [X0, y1, z], [XM, y1, z], [0.4, s / 3, 1.4, (s + 1) / 3]); } }
++    /* THE ROW OF SHOPS UNDER THEM (the same judge: "framed pictures in an even grid above a black strip of shutters"): a covered way has its own lamps, one every other door and one of them out: shutters of five colours in their light, a board over each that can still be read, a notice, a bar across; and the five that are open are shops: goods in their rows, a cold cabinet, fish
++       tanks, a menu over a counter, crates. Ten doors a line, two lines */
++    function shopsNight54v(seed) {
++      const W = 2048, H = 256, [c, x] = wCanvas(W, H), r = rng(seed), bw = W / 10, rh = 128, pm = bw / 3.8, sg = 24, hx = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }, col = (a, k) => `rgb(${a.map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(',')})`, SHT = [[154, 156, 158], [140, 149, 130], [166, 156, 134], [126, 138, 150], [150, 141, 136]], GOODS = [[182, 44, 40], [214, 170, 54], [52, 104, 160], [226, 222, 210], [70, 128, 74], [196, 104, 40], [110, 60, 120], [90, 150, 170]];
++      x.fillStyle = '#060607'; x.fillRect(0, 0, W, H);
++      for (let row = 0; row < 2; row++) { const y0 = row * rh, foot = y0 + rh, LA = []; for (let b = 0; b < 10; b++) if ((b + row) % 2 === 0 ? r() < 0.88 : r() < 0.15) LA.push([(b + 0.5) * bw + (r() - 0.5) * 24, 0.7 + r() * 0.45]); const L = (p) => { let s = 0; for (const [q, k] of LA) s += k / (1 + Math.pow((p - q) / (1.55 * pm), 2)); return Math.min(1.15, s); };
++        for (let b = 0; b < 10; b++) { const [word, ground, open] = SHOPS54[row * 10 + b], px = b * bw, L0 = L(px + bw / 2), y1 = y0 + sg, box = (u, y, w, h, a, k = 1) => { x.fillStyle = col(a, k); x.fillRect(px + u, y1 + y, w, h); };
++          if (!open) { const base = SHT[Math.floor(r() * SHT.length)]; for (let u = 4; u < bw - 4; u += 4) { const k = 0.06 + 0.33 * L(px + u), g = x.createLinearGradient(0, y1, 0, foot); g.addColorStop(0, col(base, k * 1.3)); g.addColorStop(0.5, col(base, k * 0.85)); g.addColorStop(1, col(base, k * 0.40)); x.fillStyle = g; x.fillRect(px + u, y1, 4, rh - sg); }
++            for (let y = 3; y < rh - sg; y += 4) { x.fillStyle = 'rgba(0,0,0,0.34)'; x.fillRect(px + 4, y1 + y, bw - 8, 1.4); x.fillStyle = `rgba(255,250,235,${0.05 * L0})`; x.fillRect(px + 4, y1 + y + 1.6, bw - 8, 1); } if (r() < 0.5) { x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(px + bw / 2 - 1, y1, 2, rh - sg); } box(4, rh - sg - 7, bw - 8, 7, base, 0.05 + 0.10 * L0);
++            if (r() < 0.45) { const u = 20 + r() * (bw - 60); box(u, 34 + r() * 14, 13, 18, [226, 220, 200], 0.10 + 0.42 * L0); } for (let i = 0; i < 5; i++) if (r() < 0.5) box(8 + r() * (bw - 24), 20 + r() * 60, 4 + r() * 6, 3 + r() * 3, GOODS[Math.floor(r() * 8)], 0.10 + 0.3 * L0); }
++          else { const amber = /BEER/.test(word), sea = /SEAFOOD/.test(word), kopi = /COFFEE/.test(word), wall = amber ? [122, 70, 30] : sea ? [120, 134, 126] : kopi ? [206, 198, 172] : [214, 220, 206]; { const g = x.createLinearGradient(0, y1, 0, foot); g.addColorStop(0, col(wall, 1.04)); g.addColorStop(1, col(wall, 0.62)); x.fillStyle = g; x.fillRect(px + 5, y1, bw - 10, rh - sg); }
++            for (const u of [0.28, 0.72]) box(bw * u - 26, 3, 52, 2.4, [255, 255, 246], amber ? 0.75 : 1);      // (its tubes)
++            if (sea) { for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) { box(12 + i * 36, 22 + j * 32, 33, 28, [46, 118, 128], 1.15 - 0.2 * j); box(12 + i * 36, 22 + j * 32, 33, 5, [150, 210, 206]); for (let k = 0; k < 5; k++) box(15 + i * 36 + r() * 24, 32 + j * 32 + r() * 13, 5, 2, [20, 40, 44]); } for (let i = 0; i < 3; i++) for (let k = 0; k < 6; k++) box(130 + i * 21, 92 - k * 5, 17, 3, [176, 40, 34], 0.9 - k * 0.06); }
++            else if (kopi) { for (let i = 0; i < 6; i++) { box(14 + i * 21, 10, 19, 15, [58, 30, 22]); box(17 + i * 21, 13, 13, 8, GOODS[[1, 5, 3, 1, 5, 1][i]], 0.9); } box(bw - 48, 14, 34, 82, [224, 236, 240]); for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) box(bw - 45 + i * 5, 20 + j * 15, 4, 10, GOODS[(j * 2 + (i >> 1)) % 8], 0.95); box(12, 62, 118, 34, [150, 154, 156], 0.86); box(12, 60, 118, 3, [222, 226, 226]); for (let i = 0; i < 5; i++) box(18 + i * 13, 50, 9, 10, [198, 190, 170], 0.9 - 0.06 * i); }
++            else if (amber) { for (let i = 0; i < 9; i++) { x.fillStyle = '#ffd890'; x.beginPath(); x.arc(px + 16 + i * 21, y1 + 14 + 5 * Math.sin(i * 0.8), 2, 0, 6.2832); x.fill(); } for (let i = 0; i < 4; i++) for (let k = 0; k < 4 - (i & 1); k++) box(14 + i * 24, 86 - k * 13, 21, 11, i & 1 ? [34, 88, 44] : [150, 112, 30], 0.95); box(124, 36, 44, 27, [66, 110, 150]); box(128, 40, 36, 19, [150, 196, 214]); box(116, 78, 62, 20, [74, 44, 26]); }
++            else { for (let j = 0; j < 4; j++) { let u = 12; while (u < bw - 54) { const g = GOODS[Math.floor(r() * 8)], n = 3 + Math.floor(r() * 4), w = 4 + r() * 3, h = 9 + r() * 6; for (let i = 0; i < n && u < bw - 54; i++) { box(u, 30 + j * 20 - h, w, h, g, 0.78 + r() * 0.2); u += w + 0.8; } u += 2; } box(10, 30 + j * 20, bw - 62, 2, [120, 122, 118]); } box(bw - 44, 12, 32, 86, [214, 232, 240]); for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) box(bw - 42 + i * 5, 18 + j * 16, 4, 11, GOODS[(j * 3 + (i >> 1)) % 8]); }
++            for (const u of [bw * 0.36, bw * 0.64]) box(u, 0, 2.4, rh - sg, [40, 42, 44]); box(5, rh - sg - 5, bw - 10, 5, [60, 58, 52]); }
++          { const k = open ? 1 : 0.16 + 0.5 * L0; x.fillStyle = col(hx(ground), open ? 1.12 : k * 1.15); x.fillRect(px + 3, y0 + 1, bw - 6, sg - 3); x.fillStyle = `rgba(246,242,230,${open ? 0.98 : 0.16 + 0.5 * L0})`; x.font = 'bold 17px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + bw / 2, y0 + sg / 2, bw - 18); }
++          x.fillStyle = col([120, 114, 100], 0.10 + 0.28 * L(px)); x.fillRect(px - 3, y0, 6, rh); } }
++      return c;
++    }
++    function shops54v(m, X0, X1, z) { const XM = (X0 + X1) / 2; quadR54v(m, [X1, 0.1, z], [XM, 0.1, z], [XM, 3.5, z], [X1, 3.5, z], [0, 0.5, 1, 1]); quadR54v(m, [XM, 0.1, z], [X0, 0.1, z], [X0, 3.5, z], [XM, 3.5, z], [0, 0, 1, 0.5]); }
++    /* ---------------------------------------------- THE HALL'S COLUMNS (the same judge: "the food centre's pillar is a blank, evenly glowing white slab, the biggest bright shape in the frame"). Such a column is tiled to a man's chest, washed down every night and never quite clean, painted above; it carries what a hall has to say: the drinks and their prices, where a tray goes,
++       that nobody smokes, its own number, a switch box with its pipe, the ends of old tape. Eight faces, dealt out; the ones that look at the street a good third darker than those the tubes shine on */
++    function wPillars54v(seed) {
++      const W = 1024, H = 1024, F = 128, pv = H / 3.45, [c, x] = wCanvas(W, H), r = rng(seed), Y = (m) => H - m * pv;
++      for (let i = 0; i < 8; i++) { const px = i * F, T = (s, u, m, size, fill, al = 'left', bold = true) => { x.fillStyle = fill; x.font = `${bold ? 'bold ' : ''}${size}px Arial, Helvetica, sans-serif`; x.textAlign = al; x.textBaseline = 'middle'; x.fillText(s, px + u, Y(m)); }; x.save(); x.beginPath(); x.rect(px, 0, F, H); x.clip();
++        x.fillStyle = '#d5cfbf'; x.fillRect(px, 0, F, H); for (let k = 0; k < 26; k++) { const q = 12 + r() * 46, cx = px + r() * F, cy = r() * H, g = x.createRadialGradient(cx, cy, 0, cx, cy, q), d = r() < 0.6; g.addColorStop(0, d ? 'rgba(96,82,58,0.10)' : 'rgba(255,252,240,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx - q, cy - q, q * 2, q * 2); }
++        for (let k = 0; k < 5; k++) if (r() < 0.6) { const u = r() * F, l = 80 + r() * 320, g = x.createLinearGradient(0, 0, 0, l); g.addColorStop(0, `rgba(92,74,46,${0.12 + r() * 0.14})`); g.addColorStop(1, 'rgba(92,74,46,0)'); x.fillStyle = g; x.fillRect(px + u, 0, 2 + r() * 6, l); }
++        for (let k = 0; k < 16; k++) { x.strokeStyle = `rgba(70,58,44,${0.06 + r() * 0.12})`; x.lineWidth = 0.8 + r() * 1.6; const u = r() * F, m = 1.4 + r() * 0.7; x.beginPath(); x.moveTo(px + u, Y(m)); x.lineTo(px + u + (r() - 0.5) * 26, Y(m) + (r() - 0.5) * 9); x.stroke(); }
++        /* its tiles: ten centimetres, four across; the lowest two courses and the border green */
++        const tw = F / 4, th = 0.1 * pv, top = 13; x.fillStyle = '#8b8472'; x.fillRect(px, Y(top * 0.1 + 0.05), F, H); for (let j = 0; j < top; j++) for (let k = 0; k < 4; k++) { const g = j < 2, d = (r() - 0.5) * 16, odd = r() < 0.03, a = odd ? [170, 184, 190] : g ? [74, 100, 82] : [204, 200, 184]; x.fillStyle = `rgb(${a.map(v => v + d | 0).join(',')})`; x.fillRect(px + k * tw + 0.8, H - (j + 1) * th + 0.8, tw - 1.6, th - 1.6); x.fillStyle = 'rgba(255,255,250,0.16)'; x.fillRect(px + k * tw + 2, H - (j + 1) * th + 2, tw - 9, 2); if (r() < 0.06) { x.fillStyle = 'rgba(60,54,44,0.6)'; x.beginPath(); x.moveTo(px + k * tw + tw, H - j * th); x.lineTo(px + k * tw + tw - 5 - r() * 8, H - j * th); x.lineTo(px + k * tw + tw, H - j * th - 5 - r() * 8); x.fill(); } }
++        x.fillStyle = '#4c6655'; x.fillRect(px, Y(top * 0.1 + 0.05), F, 0.05 * pv - 1); { const g = x.createLinearGradient(0, Y(0.5), 0, H); g.addColorStop(0, 'rgba(38,32,22,0)'); g.addColorStop(1, 'rgba(38,32,22,0.62)'); x.fillStyle = g; x.fillRect(px, Y(0.5), F, H - Y(0.5)); }
++        if (i === 2) { const y = Y(2.12); x.fillStyle = 'rgba(30,24,16,0.3)'; x.fillRect(px + 17, y + 3, 98, 184); x.fillStyle = '#e9e2cb'; x.fillRect(px + 15, y, 98, 184); x.fillStyle = '#9c2a22'; x.fillRect(px + 15, y, 98, 26); T('DRINKS', 64, 2.12 - 13 / pv, 17, '#f6ecd2', 'center'); [['Kopi', '1.10'], ['Kopi O', '1.00'], ['Kopi C', '1.30'], ['Teh', '1.10'], ['Teh O', '1.00'], ['Teh Peng', '1.60'], ['Barley', '1.40'], ['Lime juice', '1.60'], ['Soya bean', '1.30'], ['Water', '0.40']].forEach(([a, p], k) => { const m = 2.12 - (38 + k * 14.8) / pv; T(a, 21, m, 11.5, '#2c2620'); T(p, 107, m, 11.5, '#8c2820', 'right'); }); }
++        if (i === 3) { const y = Y(1.98); x.fillStyle = '#1f5f8c'; x.fillRect(px + 14, y, 100, 82); x.strokeStyle = '#dfe8ec'; x.lineWidth = 2; x.strokeRect(px + 18, y + 4, 92, 74); T('PLEASE', 64, 1.98 - 17 / pv, 14, '#f2f5f2', 'center'); T('RETURN', 64, 1.98 - 34 / pv, 16, '#f6d95a', 'center'); T('YOUR TRAY', 64, 1.98 - 51 / pv, 14, '#f2f5f2', 'center'); x.fillStyle = '#f2f5f2'; x.fillRect(px + 40, y + 63, 48, 4); x.fillRect(px + 52, y + 58, 10, 5); x.fillRect(px + 68, y + 57, 8, 6); }
++        if (i === 4) { const y = Y(1.98); x.fillStyle = '#a8a89f'; x.fillRect(px + 58, 0, 9, y); x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(px + 67, 0, 3, y); for (let m = 2.3; m < 3.4; m += 0.5) { x.fillStyle = '#7d7d76'; x.fillRect(px + 53, Y(m), 19, 5); } x.fillStyle = 'rgba(20,18,14,0.35)'; x.fillRect(px + 31, y + 4, 72, 96); x.fillStyle = '#9ea39f'; x.fillRect(px + 27, y, 72, 96); x.strokeStyle = 'rgba(50,52,50,0.8)'; x.lineWidth = 1.5; x.strokeRect(px + 33, y + 7, 60, 82); x.fillStyle = '#4a4d4c'; x.fillRect(px + 86, y + 42, 5, 13); x.fillStyle = '#d9b32a'; x.beginPath(); x.moveTo(px + 62, y + 20); x.lineTo(px + 73, y + 39); x.lineTo(px + 51, y + 39); x.fill(); x.fillStyle = '#222'; x.fillRect(px + 61, y + 26, 2.4, 8); }
++        if (i === 5) { const y = Y(1.84); x.fillStyle = '#ece8dc'; x.fillRect(px + 28, y - 36, 72, 88); x.strokeStyle = '#b8241e'; x.lineWidth = 6.5; x.beginPath(); x.arc(px + 64, y, 25, 0, 6.2832); x.stroke(); x.fillStyle = '#26241f'; x.fillRect(px + 47, y - 3, 30, 6); x.strokeStyle = '#b8241e'; x.lineWidth = 5.5; x.beginPath(); x.moveTo(px + 46, y - 17); x.lineTo(px + 82, y + 17); x.stroke(); T('NO SMOKING', 64, 1.84 - 41 / pv, 10, '#2a2620', 'center'); }
++        if (i === 6) { for (const [u, m, a] of [[26, 1.95, 0.2], [96, 1.97, -0.3], [28, 1.52, -0.1], [98, 1.5, 0.25]]) { x.save(); x.translate(px + u, Y(m)); x.rotate(a); x.fillStyle = 'rgba(196,178,128,0.75)'; x.fillRect(-9, -4, 18, 8); x.restore(); } x.fillStyle = '#e6e0cc'; x.beginPath(); x.moveTo(px + 22, Y(1.97)); x.lineTo(px + 62, Y(1.97)); x.lineTo(px + 50, Y(1.9)); x.lineTo(px + 34, Y(1.88)); x.lineTo(px + 22, Y(1.8)); x.fill(); x.fillStyle = 'rgba(255,253,240,0.30)'; x.fillRect(px + 24, Y(1.95), 74, 0.42 * pv); }
++        if (i === 7) { const y = Y(2.42); x.fillStyle = '#e4dfcf'; x.fillRect(px + 36, y, 56, 34); x.strokeStyle = '#4c6655'; x.lineWidth = 2.5; x.strokeRect(px + 38, y + 2, 52, 30); T('C 3', 64, 2.42 - 17.5 / pv, 20, '#3a5244', 'center'); x.fillStyle = '#b02a22'; x.fillRect(px + 44, Y(1.72), 40, 26); T('FIRE', 64, 1.72 - 8 / pv, 11, '#fff', 'center'); T('HOSE', 64, 1.72 - 19 / pv, 11, '#fff', 'center'); }
++        x.restore(); }
++      return c;
++    }
++    function pillars54v(H) {
++      const s = tex(done(THREE, wPillars54v(54770), false)); s.anisotropy = 4; const mI = lit54v({ map: s, roughness: 0.62 }, 0.30, 0.52), mO = lit54v({ map: s, roughness: 0.62 }, 0.115, 0.40), C = []; H.cols.forEach((x, i) => { C.push([x, H.z0 + 0.2, i], [x, H.zs - 0.16, i + 3]); }); C.push([H.cols[0], H.z0 + 3.5, 2], [H.cols[H.cols.length - 1], H.z0 + 3.5, 6]);
++      const DEAL = [[2, 0, 4, 1], [5, 6, 0, 3], [1, 3, 7, 0], [3, 1, 2, 6], [0, 5, 1, 4]], o = 0.204, w = 0.2042;      // (what each column's four faces say: toward the street, toward the stalls, toward the road, away from it)
++      for (const [x, z, k] of C) { const D = DEAL[k % 5], R = (i) => [D[i] / 8 + 0.002, 0, (D[i] + 1) / 8 - 0.002, 1]; quadR54v(mO, [x + w, 0.012, z - o], [x - w, 0.012, z - o], [x - w, 3.449, z - o], [x + w, 3.449, z - o], R(0)); quadR54v(mI, [x - w, 0.012, z + o], [x + w, 0.012, z + o], [x + w, 3.449, z + o], [x - w, 3.449, z + o], R(1)); quadR54v(mO, [x + o, 0.012, z + w], [x + o, 0.012, z - w], [x + o, 3.449, z - w], [x + o, 3.449, z + w], R(2)); quadR54v(mO, [x - o, 0.012, z - w], [x - o, 0.012, z + w], [x - o, 3.449, z + w], [x - o, 3.449, z - w], R(3)); }
++    }
++    /* ---------------------------------------------- THE BANK BY THE FORECOURT (the same judge: "a flat black cut-out with a ruler-straight top against the sky; the flowering bushes hang in front of it, no stem, no contact with the ground; paving meets grass in one dead-straight line"). Its slope was a dark sheet no lamp reached, its crest a ruled edge, and the bushes on it were
++       lit. The slope takes the lamps' light now as the bushes do; ferns, creepers and big leaves stand on it in four rows, the last along its crest against the sky; and where the paving ends the grass has come over it */
++    function wUnder54v(seed) {
++      const W = 1024, H = 256, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H); const lf = (px, py, a, L, w, g, y = 0) => { x.fillStyle = `rgb(${g * (0.60 + y) | 0},${g | 0},${g * 0.40 | 0})`; for (const o of [-W, 0, W]) { if (px + o < -90 || px + o > W + 90) continue; x.save(); x.translate(px + o, py); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.5, -w, L, 0); x.quadraticCurveTo(L * 0.5, w, 0, 0); x.fill(); x.restore(); } }, high = (u) => 0.50 + 0.22 * Math.sin(u * 12.566 + 1.1) + 0.16 * Math.sin(u * 31.416 + 4.0) + 0.10 * Math.sin(u * 69.115 + 2.0);
++      x.fillStyle = '#0a0f08'; for (let i = 0; i < W; i += 4) { const h = H * (0.16 + 0.26 * high(i / W)); x.fillRect(i, H - h * (0.8 + r() * 0.4), 4, H); }
++      for (let k = 0; k < 210; k++) { const u = r(), px = u * W, h = H * Math.min(0.96, high(u) * (0.55 + r() * 0.62)), kind = r(), g0 = 30 + 62 * (k / 210) * (0.55 + r() * 0.45);
++        if (kind < 0.42) { const n = 11 + (r() * 6 | 0), bend = (r() - 0.5) * h * 0.95; for (let i = 0; i < n; i++) { const t = (i + 1) / n, X = px + bend * t * t, Y = H - h * (t - 0.28 * t * t) / 0.72, a = Math.atan2(-h * (1 - 0.56 * t) / 0.72, 2 * bend * t), L = 24 * Math.sin(3.1416 * Math.min(1, 0.18 + t * 0.82)) + 4; for (const s of [-1, 1]) lf(X, Y, a + s * 1.15, L, 3.0, g0 * (0.75 + 0.4 * t)); } }      // (a fern's frond)
++        else if (kind < 0.74) { const n = 4 + (r() * 5 | 0), bend = (r() - 0.5) * 40; for (let i = 0; i < n; i++) { const t = 0.35 + 0.65 * i / n; lf(px + bend * t * t, H - h * t, -1.57 + (i & 1 ? 1 : -1) * (0.55 + r() * 0.6), 26 + r() * 22, 8 + r() * 5, g0 * (0.8 + 0.35 * t), r() * 0.25); } }      // (a shrub's big leaves)
++        else for (let i = 0; i < 9; i++) lf(px + (r() - 0.5) * 16, H + 2, -1.57 + (r() - 0.5) * 0.9, h * (0.5 + r() * 0.45), 2.0, g0 * (0.7 + r() * 0.5), 0.12); }      // (lallang)
++      return c;
++    }
++    function bank54v(B0) {
++      const rampY = (t, d) => { const up = 2.4 * Math.min(1, Math.max(0, (-d - 6.1) / 5.9)); return t >= B0 ? up : t <= B0 - 4 ? 0 : Math.min(up, 0.6 * (t - (B0 - 4))); }, n1 = (t, a, b) => Math.sin(t * a + b + 1.4 * Math.sin(t * a * 0.37 + b * 2.1));
++      /* the slope itself, where a lamp can reach it */
++      { const m = lampLit(M({ map: wPic(wLeaves54(54781, [30, 38, 21], 0.02), 1.9, 1.9), roughness: 1 }), { k: 0.8, night: 0.7 }), D = [-6.12, -7.6, -9.1, -10.6, -11.98]; for (let t = B0 - 4; t < 64; t += 1) for (let k = 0; k < 4; k++) { const P = [[t, D[k]], [t, D[k + 1]], [t + 1, D[k + 1]], [t + 1, D[k]]].map(([s, d]) => { const [a, b] = roadPos(s, d); const in_ = Math.min(1, Math.max(0, (s - B0 + 4) / 1.2)) * (d > -11.9 && d < -6.2 ? 1 : 0); return [a, rampY(s, d) + 0.004 + 0.010 * Math.min(1, (s - B0 + 4) * 2) + in_ * (0.03 + 0.03 * n1(s, 1.7, d)), b]; }); orientQ(m, P[0], P[1], P[2], P[3], true); } }
++      /* what stands on it: four rows, each a strip that goes up and down with the slope, in and out along it */
++      const m = lampLit(M({ map: wPic(wUnder54v(54782), 9.0, 1), alphaTest: 0.42, side: THREE.DoubleSide, roughness: 1 }), { k: 0.75, thin: 0.35, night: 0.85 }); m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; const Bt = batchOf(m);
++      for (const [d0, h0, a, z, off] of [[-6.75, 0.62, 14.4, 40, 0], [-8.3, 1.0, 14.0, 52, 3.7], [-10.0, 1.25, 13.8, 60, 1.6], [-11.9, 1.95, 13.6, 47, 6.1]]) { const at = (t) => { const d = d0 + 0.30 * n1(t, 0.9, d0) + 0.12 * n1(t, 3.1, d0 * 2), [px, pz] = roadPos(t, d), y = rampY(t, d) - 0.10, e = Math.min(1, (t - a) / 1.6, (z - t) / 1.6); return [px, y, pz, (h0 * (0.86 + 0.20 * n1(t, 0.7, d0 * 3)) + 0.1) * (0.25 + 0.75 * Math.sqrt(Math.max(0, e)))]; };
++        for (let t = a; t < z - 1e-6; t += 0.8) { const p = at(t), q = at(Math.min(z, t + 0.8)), u0 = t + off, u1 = Math.min(z, t + 0.8) + off, P = [[p[0], p[1], p[2]], [q[0], q[1], q[2]], [q[0], q[1] + q[3], q[2]], [p[0], p[1] + p[3], p[2]]], U = [[u0, 0], [u1, 0], [u1, 0.995], [u0, 0.995]]; for (const j of [0, 1, 2, 0, 2, 3]) { Bt.p.push(...P[j]); Bt.n.push(0, 1, 0); Bt.u.push(...U[j]); } } }
++    }
++    /* where the forecourt's pavers end: grass over the kerb in tongues, soil in the joints, and its longest blades standing up along the line */
++    function edge54v(x0, foot, kerb) {
++      const [c, x] = wCanvas(1024, 128), r = rng(54783); x.clearRect(0, 0, 1024, 128); const n1 = (u) => 0.42 + 0.20 * Math.sin(u * 6.2832 * 3 + 0.7) + 0.15 * Math.sin(u * 6.2832 * 7 + 2.0) + 0.10 * Math.sin(u * 6.2832 * 17 + 4.4);
++      for (let k = 0; k < 5200; k++) { const u = r(), e = n1(u), v = r(), far = Math.min(1, (1 - v) / 0.22), over = v - (1 - e); if (over < (r() - 0.62) * 0.30) continue; const y = (1 - v) * 128, L = 5 + r() * 9, a = r() * 6.28, soil = over < 0.10 && r() < 0.6, g = 46 + r() * 34; x.strokeStyle = soil ? `rgba(${44 + r() * 20 | 0},${34 + r() * 14 | 0},22,${0.75 * far})` : `rgba(${g * 0.80 | 0},${g | 0},${g * 0.42 | 0},${0.85 * far})`; x.lineWidth = soil ? 2.4 : 1.5; for (const o of [-1024, 0, 1024]) { x.beginPath(); x.moveTo(u * 1024 + o, y); x.lineTo(u * 1024 + o + Math.cos(a) * L, y + Math.sin(a) * L * 0.7); x.stroke(); } }
++      const m = lampLit(M({ map: wPic(c, 5.2, 1), transparent: true, depthWrite: false, roughness: 1 }), { night: 0.7 }); m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; const mB = lampLit(M({ map: wPic(wShoots54(54784), 0.55, 1), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), { k: 0.8, thin: 0.4, night: 0.8 }); mB.map.wrapT = THREE.ClampToEdgeWrapping; mB.map.needsUpdate = true; mB.color.setRGB(0.80, 0.62, 0.52);      // (the lawn's own tired green)
++      const F = VIL54.fore, Bt = batchOf(m), Bb = batchOf(mB), pt = (s, d, y) => { const [a, b] = roadPos(s, d); return [a, y, b]; };
++      /* (and where the bank's end comes down to the lawn, a line as straight) */
++      for (let d = -14.2; d < -5.6; d += 1.3) { const e = d + 1.3, w = (q) => 14.0 + 0.16 * Math.sin(q * 2.1) + 0.10 * Math.sin(q * 5.3 + 1), P = [pt(w(d) - 0.50, d, 0.012), pt(w(e) - 0.50, e, 0.012), pt(w(e) + 0.26, e, 0.032), pt(w(d) + 0.26, d, 0.032)], U = [[d, 0], [e, 0], [e, 1], [d, 1]], up = (P[1][2] - P[0][2]) * (P[3][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[3][2] - P[0][2]) > 0; for (const j of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { Bt.p.push(...P[j]); Bt.n.push(0, 1, 0); Bt.u.push(...U[j]); }
++        for (let k = 0; k < 4; k++) { const b = 0.22 + r() * 0.34, h = 0.07 + r() * 0.13, q = d + r() * 1.3, s = w(q) + (r() - 0.6) * 0.34, tw = (r() - 0.5) * 0.16, u = r() * 9, T = [pt(s - tw, q - b / 2, 0.006), pt(s + tw, q + b / 2, 0.006), pt(s + tw, q + b / 2, h), pt(s - tw, q - b / 2, h)], N = [[u, 0], [u + b, 0], [u + b, 0.9], [u, 0.9]]; for (const j of [0, 1, 2, 0, 2, 3]) { Bb.p.push(...T[j]); Bb.n.push(0, 1, 0); Bb.u.push(...N[j]); } } }
++      for (const [a, z] of [[x0, -foot], [foot, kerb]]) for (let d = a; d < z - 1e-6; d += 1.3) { const e = Math.min(z, d + 1.3); { const P = [pt(F - 0.44, d, 0.013), pt(F - 0.44, e, 0.013), pt(F + 0.30, e, 0.013), pt(F + 0.30, d, 0.013)], U = [[d, 0], [e, 0], [e, 1], [d, 1]], up = (P[1][2] - P[0][2]) * (P[3][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[3][2] - P[0][2]) > 0; for (const j of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { Bt.p.push(...P[j]); Bt.n.push(0, 1, 0); Bt.u.push(...U[j]); } }
++        for (let k = 0; k < 3; k++) if (r() < 0.72) { const w = 0.20 + r() * 0.30, h = 0.045 + r() * 0.075, q = d + r() * 1.3, s = F - 0.10 + (r() - 0.35) * 0.30, tw = (r() - 0.5) * 0.12, u = r() * 9, P = [pt(s - tw, q - w / 2, 0.004), pt(s + tw, q + w / 2, 0.004), pt(s + tw, q + w / 2, h), pt(s - tw, q - w / 2, h)], U = [[u, 0], [u + w, 0], [u + w, 0.8], [u, 0.8]]; for (const j of [0, 1, 2, 0, 2, 3]) { Bb.p.push(...P[j]); Bb.n.push(0, 1, 0); Bb.u.push(...U[j]); } } }
+     }
+ 
+     /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
+diff --git a/masters/v32.0/parts/b_xroad.js b/masters/v32.0/parts/b_xroad.js
+index e2918714..fc677f6c 100644
+--- a/masters/v32.0/parts/b_xroad.js
++++ b/masters/v32.0/parts/b_xroad.js
+@@ -421,7 +421,7 @@
+            its own way only a little, as a bush that grew there; each stands where the ixora stood) */
+         if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
+           it.y += 0.13 * it.s; it.rx = (f1 - 0.5) * 0.16; it.rz = (f2 - 0.5) * 0.16; }
+-        many(BUSH54, SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); }
++        many(BUSH54, SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); bank54v(B0); }      // (28 Dec 2026: b_worldv_village.js)
+       /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
+          the drain, banana clumps above them, a palm at the top under the forest's edge. Laid in stretches of about 30 m,
+          each left undrawn past about 65 m (roadCull: nothing of a dark bank is seen that far on this night). (The bank's
+@@ -826,8 +826,10 @@
+            nothing at 92 as he walked: every one is drawn as far as the road is seen, its far body past 45 m: 17 trees, at most about
+            seven more far bodies at a time than before, 6,652 or 5,621 triangles each) */
+         T.on = T.on ? d2r < 330 * 330 : d2r < 320 * 320;
+-        T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd);
+-        T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid);
++        /* (28 Dec 2026, LENS: and a long lens brings a tree nearer only so far. In the opening's pictures down the road, by lenses of 26 to 40 degrees, every tree to 80 m was drawn in its middle body and THE TREE, 212,000 triangles, from the village, 130 m off in the dark: a million triangles for the road alone. Past 1.3 times its own distance a tree has its far body whatever the lens, unless it is a zoom of
++           2.2 or more: those are the ones his R40 was about) */
++        const cap = zf >= 2.2 ? Infinity : 1.3; T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd) && d2r < (T.rHd * cap) ** 2;
++        T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid) && d2r < (T.rMid * cap + (T.onMid ? 4 : 0)) ** 2;
+         shown(T.g, T, 'wG', T.on && T.onMid && !T.onHd); if (T.hd) shown(T.hd, T, 'wHd', T.onHd); if (T.ff) shown(T.ff, T, 'wFf', T.on && !T.onMid); }
+       for (const St of ROADBUSH) { const dx = St.x - cam.x, dz = St.z - cam.z, d2 = dx * dx + dz * dz;
+         St.on = St.on ? d2 < 70 * 70 : d2 < 63 * 63;
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index 70d7259f..3d1a9a3f 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -198,24 +198,6 @@
+     const SHOPS54 = [['MINIMART', '#1d5fa8', 1], ['HAIR SALON', '#7a2c62', 0], ['BICYCLE RENTAL', '#c2491c', 0], ['SEAFOOD', '#b4141a', 1], ['PROVISION SHOP', '#2c6b3a', 0], ['TAILOR', '#51443a', 0], ['FISHING TACKLE', '#17508c', 0],
+       ['COFFEE SHOP', '#a8141a', 1], ['CLINIC', '#1f7a70', 0], ['LAUNDRY', '#3a66b0', 0], ['BAKERY', '#a26a1c', 0], ['MONEY CHANGER', '#1c1c1c', 0], ['BEER GARDEN', '#1e5a2c', 1], ['HARDWARE', '#8a2a1a', 0],
+       ['SUNDRIES', '#5a3c8a', 0], ['PHOTO STUDIO', '#2a2a2a', 0], ['24 HR MART', '#0c7a3c', 1], ['TRAVEL', '#1a4c8a', 0], ['OPTICIAN', '#6a1c3c', 0], ['BARBER', '#2c2c5a', 0]];
+-    function wBlockShops54(seed, lit) {
+-      const W = 2048, H = 128, [c, x] = wCanvas(W, H), r = rng(seed), pm = W / 76, sy = H * 0.2;
+-      if (lit) x.clearRect(0, 0, W, H); else { x.fillStyle = '#2b2a28'; x.fillRect(0, 0, W, H); }
+-      for (let b = 0; b < 20; b++) { const px = b * 3.8 * pm, pw = 3.8 * pm, [word, ground, open] = SHOPS54[b];
+-        if (!lit) {
+-          x.fillStyle = '#6f7074'; x.fillRect(px + 4, sy, pw - 8, H - sy);                                              // the shutter, its slats
+-          for (let y = sy; y < H; y += 5) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(px + 4, y, pw - 8, 1.6); x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(px + 4, y + 2, pw - 8, 1); }
+-          x.fillStyle = ground; x.fillRect(px + 3, 2, pw - 6, sy - 4); x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(px + 3, 2, pw - 6, sy - 4);
+-          x.fillStyle = 'rgba(236,232,220,0.75)'; x.font = 'bold 15px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + pw / 2, sy / 2 + 1, pw - 14);
+-          x.fillStyle = '#1c1b1a'; x.fillRect(px - 2, 0, 4, H); }
+-        else if (open) {
+-          const g = x.createLinearGradient(0, sy, 0, H); g.addColorStop(0, 'rgba(238,244,232,0.98)'); g.addColorStop(1, 'rgba(206,214,196,0.98)'); x.fillStyle = g; x.fillRect(px + 5, sy + 2, pw - 10, H - sy - 2);
+-          for (let k = 0; k < 16; k++) { x.fillStyle = `rgba(${40 + r() * 170},${40 + r() * 150},${30 + r() * 130},0.85)`; x.fillRect(px + 8 + r() * (pw - 22), sy + 10 + r() * (H - sy - 26), 4 + r() * 12, 5 + r() * 16); }   // goods on shelves, far off
+-          x.fillStyle = 'rgba(30,30,30,0.85)'; x.fillRect(px + pw * 0.5 - 1.5, sy + 2, 3, H - sy);
+-          x.fillStyle = ground; x.fillRect(px + 3, 2, pw - 6, sy - 4);
+-          x.fillStyle = '#fffbe8'; x.font = 'bold 15px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(word, px + pw / 2, sy / 2 + 1, pw - 14); } }
+-      return c;
+-    }
+     /* A BEACON'S POLE at the crossing: black and white bands */
+     function wBeacon54() { const [c, x] = wCanvas(16, 128); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#e8e8e2' : '#141414'; x.fillRect(0, i * 16, 16, 16); } return c; }
+ 
+@@ -254,8 +236,7 @@
+          stretched over the whole face. Each now repeats once) */
+       const mBlockUp = night(M({ map: wPic(wBlockUp54(54319), 1, 1), roughness: 0.9 }), 0.42);
+       const mBlockLit = B({ map: blockNight54v(54762), transparent: true, depthWrite: false, toneMapped: false });      // (28 Dec 2026: a corridor at night, where every bay was a black box with a light in it: b_worldv_village.js)
+-      const mShops = night(M({ map: wPic(wBlockShops54(54321, false), 1, 1), roughness: 0.8 }), 0.4);
+-      const mShopsLit = B({ map: wPic(wBlockShops54(54322, true), 1, 1), transparent: true, alphaTest: 0.5, toneMapped: false, color: 0xd8d8d0 });
++      const mShops = B({ map: tex(done(THREE, shopsNight54v(54763), false)), toneMapped: false });      // (28 Dec 2026: the covered way's own lamps on them, and shops that are shops: b_worldv_village.js)
+       const mBlockPlain = night(M({ map: wPic(wWeather('#cdc6b4', 54323), 3.0, 3.0), roughness: 0.9 }), 0.4);
+       const mWayDark = M({ color: 0x0c0c0d, roughness: 1 });
+       const mBeacon = night(M({ map: wPic(wBeacon54(), 1, 2.0), roughness: 0.6 }), 0.8);
+@@ -267,7 +248,7 @@
+          the forecourt's pavers from the hall's front line to where the footway's slabs and the verges begin (the road's
+          part lays those from VIL54.fore on); a kerb stone along the pavers' end */
+       ribbon(mPavers, RS.front, VIL54.fore, H.x0, XS.kerb - 0.15, 0, 0, { step: 2 });
+-      ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, H.x0, -XS.foot, 0.006, 0.006, { step: 2 }); ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, XS.foot, XS.kerb - 0.15, 0.006, 0.006, { step: 2 });
++      ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, H.x0, -XS.foot, 0.006, 0.006, { step: 2 }); ribbon(mKerbV, VIL54.fore - 0.12, VIL54.fore, XS.foot, XS.kerb - 0.15, 0.006, 0.006, { step: 2 }); edge54v(H.x0, XS.foot, XS.kerb - 0.15);
+       /* the lawn beyond the forecourt's left edge and round behind the hall; the hall's floor; the grating along its front */
+       ribbon(mLawnV, RS.front, VIL54.fore, -44, H.x0, 0, 0, { step: 4 });
+       floor(mLawnV, -44, H.z0, H.x0, 128, 0);
+@@ -354,7 +335,7 @@
+          more half way down each side; the beam over the front, down both sides, and back from each front column */
+       const colAt = (x, z) => rbox(mWhite, x, 1.725, z, 0.4, 3.45, 0.4, 0.02);
+       for (const x of H.cols) { colAt(x, H.z0 + 0.2); colAt(x, H.zs - 0.16); }
+-      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5);
++      colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5); pillars54v(H);      // (28 Dec 2026: tiles, paint, what a hall has to say: b_worldv_village.js)
+       boxW(mWhite, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 2 | 32);
+       for (const x of [H.cols[0], H.cols[H.cols.length - 1]]) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2, 0.4, 0.4, H.zs - H.z0, 4 | 8 | 32);
+       for (const x of H.cols.slice(1, -1)) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2 + 0.15, 0.3, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
+@@ -542,7 +523,7 @@
+          winks (villageTick), as every zebra crossing on this island has them */
+       for (const [x, z, i] of [[XS.kerb - 0.5, 121.3, 0], [XS.far + 0.5, 125.1, 1]]) {
+         post(mBeacon, x, z, 0.04, 0, 2.3, 8); geo(mAmber, new THREE.SphereGeometry(0.15, 12, 8), new THREE.Matrix4().makeTranslation(x, 2.44, z));
+-        const G = glow(x, 2.44, z, 1.5, 0xffa21c, 0.8, 'lamps', gV); VIL.beacons.push({ G, i, k: 1 }); }
++        const G = glow(x, 2.44, z, 1.15, 0xff9a14, 0.40, 'lamps', gV); VIL.beacons.push({ G, i, k: 1 }); }
+       flush(gV);
+ 
+       /* ================================================ ACROSS THE ROAD: the planting strip and its clipped hedge, open at
+@@ -655,10 +636,10 @@
+          way along its foot is built (its columns, its soffit, the dark of it), the shops behind it a picture 2.5 m in;
+          the three floors above overhang the way, their lights a layer of their own; a parapet and a flat roof */
+       { const X0 = -26, X1 = 50, ZF = 140.5, ZS = 143.0, G0 = 3.6, TOP = 3.6 + 8.7;
+-        quadUV(mShops, [X1, 0.1, ZS], [X0, 0.1, ZS], [X0, 3.5, ZS], [X1, 3.5, ZS]); quadUV(mShopsLit, [X1, 0.1, ZS - 0.03], [X0, 0.1, ZS - 0.03], [X0, 3.5, ZS - 0.03], [X1, 3.5, ZS - 0.03]);
++        shops54v(mShops, X0, X1, ZS);
+         quad(mWayDark, [X1, G0 - 0.02, ZF], [X0, G0 - 0.02, ZF], [X0, G0 - 0.02, ZS], [X1, G0 - 0.02, ZS]);                    // the way's soffit
+         for (let x = X0; x <= X1 + 1e-6; x += 3.8) boxW(mBlockPlain, x, G0 / 2, ZF + 0.2, 0.4, G0, 0.4, 2 | 4 | 8);
+-        quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); quadUV(mBlockLit, [X1, G0, ZF - 0.05], [X0, G0, ZF - 0.05], [X0, TOP, ZF - 0.05], [X1, TOP, ZF - 0.05]);
++        quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); block54v(mBlockLit, X0, X1, G0, TOP, ZF - 0.05);
+         vquadZ(mBlockPlain, ZF, X0, X1, TOP, TOP + 0.9, -1);                                                                       // the parapet
+         /* (its two ends painted, CP5.3: each the picture above, the corridor's end at the street side) */
+         { const mEndB = night(M({ map: wPic(wBlockEnd54(54331), 1, 1), roughness: 0.9, side: THREE.DoubleSide }), 0.42);

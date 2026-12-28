@@ -28,3 +28,29 @@ s=put(s,a,"""  /* A STREET LAMP'S SHADE IS LONG (28 Dec 2026, a judge of the foo
   ['PLFLOOR', 'float f = length(vP) / uC.w; if (f >= 1.0) discard;', 'float f = length(vP) / uC.w; if (uQ.z > 0.0) { float a_ = dot(vP, uQ.xy), c_ = abs(dot(vP, vec2(-uQ.y, uQ.x))); f = 0.62 + 0.38 * max(max(smoothstep(0.35, 1.0, a_ / uQ.z), smoothstep(0.5, 1.0, -a_ / 0.8)), smoothstep(0.55, 1.0, c_ / 0.8)); } if (f >= 1.0) discard;'],
 """+a)
 wr(p,s); print('lift')
+p='lab/lib/lift.mjs'; s=rd(p)
+i=s.index("  ['plFloor', 'for (const v of V) { v.x -= x;"); j=s.index("\n",i)+1
+s=s[:j]+"""  ['plFloor', 'uG: { value: new THREE.Vector2(0, 0) },', 'uG: { value: new THREE.Vector2(0, 0) }, uQ: { value: new THREE.Vector4(0, 1, 0, 0) },'],
+  ['plFloor', 'u.uS.value = PL.floor; }', 'u.uS.value = PL.floor; { const h_ = Math.hypot(d.x, d.z), l_ = P.far > 1.3 && h_ > 0.05 ? Math.min(P.far, 0.5 + 1.75 * Math.sqrt(Math.max(0.02, 1 - e * e)) / e) : 0; u.uQ.value.set(h_ > 0.05 ? -d.x / h_ : 0, h_ > 0.05 ? -d.z / h_ : 1, l_, 0); } }'],
+"""+s[j:]
+wr(p,s)
+p='lab/c_castlight.js'; s=rd(p)
+# (3) the shade of a street lamp runs along the footway, and ends where it does
+s=put(s,"blobs: true, hook:","blobs: true, run: shadeRun54, hook:")
+s=put(s,"    const LIGHT54 = ctx.lib","    /* (how far along the footway a shade may run from somebody on it: its slabs are bright and flat, and the grass and the kerb end it) */\n    const shadeRun54 = (x, z, dx, dz) => { const q = roadNear(x, z); if (q.s < VIL54.fore || Math.abs(q.d) > XS.foot + 0.1) return 0; let L = 0.4; while (L < 3.2 && Math.abs(roadNear(x + dx * (L + 0.4), z + dz * (L + 0.4), q.s).d) < XS.foot + 0.2) L += 0.4; return L; };\n    const LIGHT54 = ctx.lib")
+# (4) a telephone that is lit is a small white rectangle
+i=s.index("      const P = new THREE.BufferGeometry(); P.setAttribute('position'"); j=s.index("gR.add(PHN54.dots);",i)+len("gR.add(PHN54.dots);")
+s=s[:i]+"""      /* (and the telephone itself: a small white rectangle at the hand that holds it, and no glow round it: "a smudge" at the fingertips, a judge) */
+      { const [c, x] = wCanvas(48, 96); x.clearRect(0, 0, 48, 96); x.fillStyle = '#fff'; x.beginPath(); x.roundRect ? x.roundRect(3, 3, 42, 90, 8) : x.rect(3, 3, 42, 90); x.fill(); const m = new THREE.MeshBasicMaterial({ map: tex(done(THREE, c, false)), color: 0xe9eeff, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }); m.toneMapped = false; mats.push(m); const gp = new THREE.PlaneGeometry(0.046, 0.094); owned.push(gp);
+        const q = new THREE.InstancedMesh(gp, m, N); q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); q.setColorAt(0, _phC.setRGB(0, 0, 0)); q.instanceColor.setUsage(THREE.DynamicDrawUsage); q.frustumCulled = false; q.renderOrder = 7; q.name = 'the phones in their hands'; q.count = 0; gR.add(q); PHN54.dots = q; }"""+s[j:]
+s=put(s,"let n = 0; const p = D.dots.geometry.attributes.position, c = D.dots.geometry.attributes.color;","let n = 0, m = 0; const lens = _phL.setFromMatrixPosition(camera.matrixWorld);")
+s=put(s,"for (const H of D.list) { let k = H.k; p.setXYZ(H.i, H.at[0], k > 0.004 ? H.at[1] : -999, H.at[2]); c.setXYZ(H.i, 0.40 * k, 0.44 * k, 0.52 * k); if (!(k > 0.004)) continue;","for (const H of D.list) { let k = H.k; if (!(k > 0.004)) continue; { const f = Math.min(1, 0.45 + 0.6 * k), a = Math.atan2(lens.x - H.at[0], lens.z - H.at[2]); _phE.set(0.12 * Math.cos(a - H.ry), a, 0.10 * Math.sin(H.ph)); _phM.compose(_ph.set(H.at[0] + 0.02 * Math.sin(H.ry), H.at[1] + 0.02, H.at[2] + 0.02 * Math.cos(H.ry)), _phQ.setFromEuler(_phE), _phS.set(1, 1, 1)); D.dots.setMatrixAt(m, _phM); D.dots.setColorAt(m, _phC.setRGB(f, f, f)); m++; }")
+s=put(s,"p.needsUpdate = c.needsUpdate = true; for (const q of [...D.lit, D.hz]) {","D.dots.count = m; if (m) { D.dots.instanceMatrix.needsUpdate = true; D.dots.instanceColor.needsUpdate = true; } for (const q of [...D.lit, D.hz]) {")
+s=put(s,"D.dots.visible = n > 0; D.n = n;","D.dots.visible = m > 0; D.n = n;")
+s=put(s,"_phB = new THREE.Sphere();","_phB = new THREE.Sphere(), _phL = new THREE.Vector3();")
+s=put(s,"warm: 0.55, black: 1.3","warm: 0.8, black: 1.3")
+wr(p,s); print('chapter')
+p='lab/light_num.json'; d=json.load(open(R+p))
+d['road'].update(dict(red=1.9,hue=[1.02,1.0,0.88],fill=0.72,over=0.3,torch=0.1,glare=0.1,high=1.6,wrap=0.35,edge=2.2))
+d['hill'].update(dict(red=1.9,hue=[1.0,1.0,0.97],fill=0.74,over=0.3,torch=0.1,glare=0.1,high=1.6,wrap=0.42,edge=2.0))
+open(R+p,'w').write('{\n '+',\n '.join('%s: %s'%(json.dumps(k),json.dumps(v)) for k,v in d.items())+'\n}\n'); print('numbers')

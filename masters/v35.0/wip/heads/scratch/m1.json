@@ -1,49 +1,61 @@
 {
  "chapter": "e5c4",
+ "frame": "phone",
  "asset": "e5c4.beee062f02.js",
  "sha1": "3304526139a61c47396adbedbf41f3a56c70945a",
- "at": "2026-12-28T12:51:56.846Z",
+ "at": "2026-12-28T13:00:58.273Z",
  "films": {
   "open": {
    "secs": 86.7,
    "frames": 2602,
    "read": {
-    "ryan": 2602,
-    "jason": 2602,
-    "lily": 2602,
-    "desmond": 2602,
-    "benny": 2602,
-    "rose": 2602,
-    "meiling": 2602,
-    "ravi": 2602,
-    "mala": 2602
+    "ryan": 1724,
+    "jason": 1792,
+    "lily": 1216,
+    "desmond": 579,
+    "benny": 328,
+    "rose": 835,
+    "meiling": 1328,
+    "ravi": 208
    },
    "faults": []
   },
   "fence": {
    "secs": 65.9,
    "frames": 1977,
-   "read": {},
+   "read": {
+    "ryan": 1290,
+    "jason": 942,
+    "lily": 1105,
+    "desmond": 824,
+    "benny": 529,
+    "rose": 923,
+    "meiling": 1016,
+    "ravi": 920,
+    "mala": 289
+   },
    "faults": []
   },
   "turn": {
    "secs": 17.1,
    "frames": 513,
-   "read": {},
+   "read": {
+    "ryan": 502
+   },
    "faults": []
   },
   "endA": {
    "secs": 142.4,
    "frames": 4272,
    "read": {
-    "ryan": 2512,
-    "jason": 1152,
-    "lily": 2076,
-    "desmond": 1152,
-    "benny": 1152,
+    "ryan": 2415,
+    "jason": 1082,
+    "lily": 1949,
+    "desmond": 1016,
+    "benny": 1109,
     "rose": 1152,
-    "meiling": 1152,
-    "ravi": 1152,
+    "meiling": 1115,
+    "ravi": 1133,
     "mala": 1152
    },
    "faults": []
@@ -52,15 +64,15 @@
    "secs": 108.6,
    "frames": 3259,
    "read": {
-    "ryan": 2672,
-    "jason": 514,
-    "lily": 1474,
-    "desmond": 722,
-    "benny": 619,
-    "rose": 1415,
-    "meiling": 600,
-    "ravi": 731,
-    "mala": 612
+    "ryan": 2548,
+    "jason": 351,
+    "lily": 1241,
+    "desmond": 298,
+    "benny": 356,
+    "rose": 945,
+    "meiling": 344,
+    "ravi": 424,
+    "mala": 297
    },
    "faults": []
   },
@@ -68,15 +80,15 @@
    "secs": 120.8,
    "frames": 3625,
    "read": {
-    "ryan": 2323,
-    "jason": 761,
-    "lily": 1264,
-    "desmond": 764,
-    "benny": 760,
-    "rose": 764,
-    "meiling": 762,
-    "ravi": 764,
-    "mala": 764
+    "ryan": 2183,
+    "jason": 744,
+    "lily": 1139,
+    "desmond": 747,
+    "benny": 743,
+    "rose": 747,
+    "meiling": 743,
+    "ravi": 747,
+    "mala": 747
    },
    "faults": []
   },
@@ -84,14 +96,14 @@
    "secs": 96.3,
    "frames": 2888,
    "read": {
-    "ryan": 1675,
-    "jason": 816,
-    "lily": 1190,
-    "desmond": 816,
-    "benny": 1318,
-    "rose": 1241,
-    "meiling": 1190,
-    "ravi": 816,
+    "ryan": 1562,
+    "jason": 769,
+    "lily": 1143,
+    "desmond": 561,
+    "benny": 1020,
+    "rose": 918,
+    "meiling": 880,
+    "ravi": 618,
     "mala": 816
    },
    "faults": [
@@ -104,7 +116,7 @@
      "n": 3,
      "worst": 59.83,
      "note": "handL",
-     "seen": 3,
+     "seen": 0,
      "take": "Long_Breathe_and_Look_Around"
     },
     {
@@ -116,7 +128,7 @@
      "n": 2,
      "worst": 82.1,
      "note": "footL",
-     "seen": 2,
+     "seen": 0,
      "take": "Long_Breathe_and_Look_Around"
     },
     {
@@ -128,7 +140,7 @@
      "n": 2,
      "worst": 64.99,
      "note": "handR",
-     "seen": 2,
+     "seen": 0,
      "take": "Idle_3"
     },
     {
@@ -140,7 +152,7 @@
      "n": 2,
      "worst": 91.15,
      "note": "footL",
-     "seen": 2,
+     "seen": 0,
      "take": "Idle_3"
     },
     {
@@ -152,7 +164,7 @@
      "n": 2,
      "worst": 54.6,
      "note": "handL",
-     "seen": 2,
+     "seen": 0,
      "take": "Hands_Pockets"
     },
     {
@@ -248,7 +260,7 @@
      "n": 3,
      "worst": 16.43,
      "note": "head",
-     "seen": 3,
+     "seen": 0,
      "take": "Hands_Pockets"
     },
     {
@@ -260,7 +272,7 @@
      "n": 2,
      "worst": 66.77,
      "note": "handL",
-     "seen": 2,
+     "seen": 0,
      "take": "Hands_Pockets"
     },
     {
@@ -270,9 +282,9 @@
      "t0": 20.5,
      "t1": 20.5,
      "n": 1,
-     "worst": 84.3,
+     "worst": 84.29,
      "note": "footR",
-     "seen": 1,
+     "seen": 0,
      "take": "Hands_Pockets"
     },
     {
@@ -306,7 +318,7 @@
      "t0": 20.7,
      "t1": 20.7,
      "n": 1,
-     "worst": 101.8,
+     "worst": 98.28,
      "note": "footL",
      "seen": 1,
      "take": "Idle_3"
@@ -320,7 +332,7 @@
      "n": 12,
      "worst": 371.3,
      "note": "",
-     "seen": 12,
+     "seen": 0,
      "take": "Long_Breathe_and_Look_Around"
     },
     {
@@ -332,7 +344,7 @@
      "n": 12,
      "worst": 372.31,
      "note": "",
-     "seen": 12,
+     "seen": 0,
      "take": "Idle_3"
     },
     {
@@ -344,7 +356,7 @@
      "n": 12,
      "worst": 367.37,
      "note": "",
-     "seen": 12,
+     "seen": 0,
      "take": "Hands_Pockets"
     },
     {
@@ -356,7 +368,7 @@
      "n": 12,
      "worst": 409.6,
      "note": "",
-     "seen": 12,
+     "seen": 0,
      "take": "Hands_Pockets"
     },
     {
@@ -380,7 +392,7 @@
      "n": 12,
      "worst": 367.37,
      "note": "",
-     "seen": 12,
+     "seen": 0,
      "take": "Hands_Pockets"
     },
     {
@@ -412,13 +424,33 @@
   "endAhold": {
    "secs": 10,
    "frames": 300,
-   "read": {},
+   "read": {
+    "ryan": 29,
+    "jason": 235,
+    "lily": 235,
+    "desmond": 237,
+    "benny": 235,
+    "rose": 237,
+    "meiling": 235,
+    "ravi": 237,
+    "mala": 237
+   },
    "faults": []
   },
   "endAtap": {
    "secs": 21,
    "frames": 630,
-   "read": {},
+   "read": {
+    "ryan": 41,
+    "jason": 409,
+    "lily": 418,
+    "desmond": 447,
+    "benny": 406,
+    "rose": 447,
+    "meiling": 408,
+    "ravi": 447,
+    "mala": 447
+   },
    "faults": []
   }
  },
@@ -427,12 +459,12 @@
   "walls": 8145,
   "seats": 0,
   "car": 0,
-  "faces": 55060,
+  "faces": 35948,
   "stoop": 116307
  },
  "new": 0,
  "known": 0,
  "meant": 26,
  "dnf": 0,
- "errors": 14
+ "errors": 0
 }

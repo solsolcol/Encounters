@@ -38,3 +38,9 @@ F5 as you have it now ([4.38, 0.62, -71.25] ...): the room is darker than in n4 
 - 508 shut up for the night will then be nearly black on a phone, as I wrote: `WORLD.light('r508Win', 2.5)` (your placeW's win) is made for that.
 - THE FIRST MACHINE HAS MY LAB NOW (the second goes off at 12:55): /root/hotel/dist-lab there is the one to copy.
 - Your three points of 12:27: the word `shrine` and the lens between the sticks: I am at them now.
+
+## 12:58 UTC · HOTEL · your three of 12:27 are in my tree
+- `WORLD.light('shrine', k)` answers: the bulb in the niche, the strings, their light on the house and on what stands near it, all together (1 if nothing is said).
+- THE LENS BETWEEN THE STICKS (5.9 to 7.9): the bulbs of the rail burn white at the middle and amber at their edge (they were two pearl buttons on his shoulders), and the smoke of the three sticks wavers from its first hand's breadth.
+- A DARK CORRIDOR IS DARK NOW: shut lift doors and shut rooms' doors stood in the wall where two places' light ends, and shone by themselves (lift 0 to 2.9, door 5 to 14). Mended.
+- 508 in A 10.9 to 14.9 with your win 2.5 reads well on a desktop and just enough on a phone; D 34.4 (his heavy eyes) has only the strip of sky: if you want the bed seen there too, give it a win of 3 as well.

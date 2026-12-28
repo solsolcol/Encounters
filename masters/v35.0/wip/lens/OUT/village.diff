@@ -1,5 +1,5 @@
 diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
-index da6bd09d..7079f398 100644
+index da6bd09d..db2a9c34 100644
 --- a/masters/v32.0/parts/b_worldv_village.js
 +++ b/masters/v32.0/parts/b_worldv_village.js
 @@ -49,7 +49,7 @@
@@ -16,21 +16,11 @@ index da6bd09d..7079f398 100644
          spoon(lx, lz, a, h = 0.021) { const [x, z] = at(lx, lz); for (const s of [0, 0.5]) { piece54v(m, new THREE.BoxGeometry(0.13, 0.0016, 0.009), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); piece54v(m, s ? new THREE.BoxGeometry(0.052, 0.0018, 0.017).translate(-0.088, -0.003, 0) : new THREE.SphereGeometry(1, 7 * f, 5 * f).scale(0.027, 0.005, 0.019).translate(-0.082, -0.002, 0), put54v(x + Math.sin(a) * s * 0.05, y + h, z + Math.cos(a) * s * 0.05, a + s * 0.3, 0, 0.05), TWR.steel); } return D; },
          pack(lx, lz, a) { const [x, z] = at(lx, lz); sh(x, z, 0.075); piece54v(m, new THREE.BoxGeometry(0.108, 0.019, 0.07), put54v(x, y + 0.0097, z, a), TWR.pack); piece54v(m, new THREE.ConeGeometry(0.020, 0.030, 5, 1, true), put54v(x, y + 0.030, z, a, 0.3), TWR.tissue); return D; },
 +        /* the same paper, opened, used and put down: near a lens a ball of it was a lump of plaster */
-+        napkin(lx, lz, a) { const [x, z] = at(lx, lz), g = new THREE.PlaneGeometry(0.112, 0.096, 16, 14).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i) + 0.006 * Math.sin(p.getZ(i) * 90), Z = p.getZ(i) + 0.005 * Math.sin(p.getX(i) * 110), f1 = Math.abs(Math.sin(X * 46 + Z * 19 + 0.6)), f2 = Math.abs(Math.sin(Z * 61 - X * 33 + 1.9)); p.setXYZ(i, X, 0.0016 + 0.0085 * f1 * f1 * f1 + 0.0062 * Math.pow(f2, 4) + 0.0022 * Math.sin(X * 210 + Z * 170), Z); } g.computeVertexNormals(); sh(x, z, 0.058); if (!mPaper54) mPaper54 = lit54v({ color: 0xcfccc2, roughness: 1, side: THREE.DoubleSide }, 0.10, 0.62); geo(mPaper54, g, put54v(x, y + 0.001, z, a)); return D; },
++        napkin(lx, lz, a) { const [x, z] = at(lx, lz), g = new THREE.PlaneGeometry(0.112, 0.096, 16, 14).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i) + 0.006 * Math.sin(p.getZ(i) * 90), Z = p.getZ(i) + 0.005 * Math.sin(p.getX(i) * 110), f1 = Math.abs(Math.sin(X * 46 + Z * 19 + 0.6)), f2 = Math.abs(Math.sin(Z * 61 - X * 33 + 1.9)); p.setXYZ(i, X, 0.0034 + 0.0085 * f1 * f1 * f1 + 0.0062 * Math.pow(f2, 4) + 0.0018 * Math.sin(X * 210 + Z * 170), Z); } g.computeVertexNormals(); sh(x, z, 0.058); if (!mPaper54) mPaper54 = lit54v({ color: 0xcfccc2, roughness: 1, side: THREE.DoubleSide }, 0.10, 0.62); geo(mPaper54, g, put54v(x, y + 0.001, z, a)); return D; },
          /* a tissue somebody has used */
          tissue(lx, lz, h = 0) { const [x, z] = at(lx, lz), g = new THREE.IcosahedronGeometry(0.024, f > 1 ? 7 : 1), p = g.attributes.position, sd = lx * 37 + lz * 91; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), k = f > 1 ? 0.66 + 0.40 * Math.pow(Math.abs(Math.sin(X * 78 + Y * 41 + sd + 1.9 * Math.sin(Z * 62 + sd))), 1.6) + 0.20 * Math.abs(Math.sin(Z * 128 - X * 57 + 2.3 * Math.sin(Y * 91 + sd * 2))) + 0.05 * Math.sin(X * 410 + Z * 367 + Y * 289) : 0.62 + 0.62 * Math.abs(Math.sin(X * 311 + Y * 197 + Z * 251)); p.setXYZ(i, X * k * 1.12, Y * k * 0.62, Z * k * 0.92); } g.computeVertexNormals(); if (!h) sh(x, z, 0.04); piece54v(m, g, put54v(x, y + h + 0.012, z, q() * 6), TWR.tissue); return D; } };
        return D; }
-@@ -82,6 +84,9 @@
-       { const at = tab(X(3), z1, 0), D = dishes54v(mIn, mSh, at, Y, q); const g = new THREE.PlaneGeometry(0.27, 0.21, 12, 9).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getZ(i), e = Math.min(1, Math.min(0.135 - Math.abs(a), 0.105 - Math.abs(b)) / 0.03); p.setY(i, 0.003 + e * 0.016 * Math.abs(Math.sin(a * 31 + 1.7 * Math.sin(b * 23)) * Math.cos(b * 27 + a * 9)) + 0.004); p.setX(i, a + 0.012 * Math.sin(b * 40)); p.setZ(i, b + 0.010 * Math.sin(a * 33)); } g.computeVertexNormals();
-         const [x, z] = at(0.31, 0.06); quadUV(mSh, [x - 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z + 0.14], [x + 0.17, Y + 0.0008, z - 0.14], [x - 0.17, Y + 0.0008, z - 0.14]); piece54v(mIn, g, put54v(x, Y, z, 0.35), TWR.cloth); D.cup(-0.46, -0.24, 0.4, false); }
-       dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
-+      /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): Uncle Benny at x -0.9 and Auntie Rose at x -2.3, across it from each other at its near end; the lens that looks down its length stands at (-1.7, 1.26, 93.2). So what lies flat is near (the plate they shared, his two, one scraped clean on the other), what stands is further off (a kopi each, a bowl, the packet
-+         of tissue), and at the far end, where Master Zavier stands over them, his own, finished. Nothing under their hands (25 to 50 cm before each of them), nothing on it higher than 7.3 cm */
-+      dishes54v(mMid, mSh, tab(-1.6, 98.2, Math.PI / 2), Y, q, 2).plate(0.42, -0.02, 0, true).spoon(0.42, -0.03, 2.5).plate(0.10, 0.165).plate(0.102, 0.169, 0.0128).spoon(0.10, 0.165, 0.7, 0.034).cup(-0.12, 0.25, 5.4).cup(0.04, -0.245, 1.1).pack(0.16, -0.075, 0.5).napkin(0.29, 0.085, 0.6).bowl(-0.19, -0.09).sticks(-0.19, -0.09, 0.9, 0.062).cup(-0.46, 0.06, 3.6);
-       /* the two further out, in the dark: a cup nobody took back, a plate */
-       dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
-       /* wet arcs under a cloth: light laid on the laminate, nothing else */
-@@ -89,15 +94,15 @@
+@@ -89,15 +91,15 @@
          for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(255,252,240,${0.05 + r() * 0.2})`; x.beginPath(); x.ellipse(20 + r() * 216, 16 + r() * 128, 1 + r() * 3, 0.8 + r() * 2, r() * 3, 0, 6.2832); x.fill(); }
          const mW = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff6e6 }); mW.polygonOffset = true; mW.polygonOffsetFactor = -2;
          const w0 = X(3), y = Y + 0.0012; quadUV(mW, [w0 - 0.58, y, z1 + 0.35], [w0 + 0.40, y, z1 + 0.35], [w0 + 0.40, y, z1 - 0.35], [w0 - 0.58, y, z1 - 0.35]); }
@@ -51,7 +41,7 @@ index da6bd09d..7079f398 100644
          for (let i = 0; i < 26; i++) { const a = i * 0.2417 * 6.2832 + q() * 0.3, r0 = 0.02, r1 = 0.10 + q() * 0.045, out = i % 5 === 0; bar(mS, [px + Math.cos(a) * r0, 0.30, pz + Math.sin(a) * r0], [px + Math.cos(a) * r1, out ? 0.292 : 0.205 + q() * 0.03, pz + Math.sin(a) * r1], 0.0074, 5); if (out) bar(mS, [px + Math.cos(a) * r1, 0.292, pz + Math.sin(a) * r1], [px + Math.cos(a) * 0.178, 0.17 + q() * 0.05, pz + Math.sin(a) * 0.178], 0.0072, 5); }
          pool(px, 0.021, pz, 0.6, 0.6, 0x000000, 0.42, { add: false, parent: gR }); pool(px + 0.42, 0.022, pz - 0.05, 0.95, 0.5, 0xfff4e2, 0.10, { parent: gR }); }
      }
-@@ -109,23 +114,23 @@
+@@ -109,23 +111,23 @@
      const SHUTAT54 = [ /* each stall's opening across, the openings' top and foot; the boards across, their top and foot; how far down each stands in the picture */
        { o: [[0.0190, 0.2455], [0.2765, 0.4915], [0.5200, 0.7400], [0.7720, 0.9835]], y: [0.3475, 0.9170], b: [[0.0105, 0.2520], [0.2685, 0.5020], [0.5145, 0.7520], [0.7665, 0.9940]], by: [0.2040, 0.3450], s0: [0, 0.374, 0, 1] },
        { o: [[0.0200, 0.2370], [0.2675, 0.4850], [0.5165, 0.7335], [0.7635, 0.9845]], y: [0.3400, 0.8985], b: [[0.0135, 0.2455], [0.2630, 0.4900], [0.5115, 0.7415], [0.7590, 0.9905]], by: [0.2010, 0.3370], s0: [0, 0.325, 0, 1] }];
@@ -80,7 +70,7 @@ index da6bd09d..7079f398 100644
  
      /* ---------------------------------------------- THE CAR PARK'S HEDGE. Forty-nine bushes, each a ball a metre through, set out in a row. They have grown together: one body along the strip, clipped by hand and not lately, in the road's own living leaves (b_worldz_light.js hedge54), its section and its top their own at every
         hand's breadth, its shoots over it; three greens by the metre; a gap where one died, and what came up there since; the ixora's flowers here and there. VP(t, d) the village's own way to a place along the road's line */
-@@ -142,7 +147,7 @@
+@@ -142,7 +144,7 @@
        for (const [ta, tb, tall] of runs) { const G = [];
          const M0 = Math.max(3, Math.round((tb - ta) / 0.27)), TS = []; for (const a of [88, 70, 50, 30, 14]) TS.push([ta - 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]); for (let i = 0; i <= M0; i++) TS.push([ta + (tb - ta) * i / M0, 1]); for (const a of [14, 30, 50, 70, 88]) TS.push([tb + 0.30 * Math.sin(a * 0.017453), Math.cos(a * 0.017453)]);
          const N = TS.length - 1;
@@ -89,7 +79,7 @@ index da6bd09d..7079f398 100644
            G.push(SEC.map(([o, y], k) => { const j = 1 + 0.085 * n1(t * 1.0 + k * 0.71, 4.7, k * 1.9) + 0.06 * n1(t + k, 13.0, k * 0.8), d = D0 + (o * w * j + lean * y), [x, z] = VP(t + (f < 1 ? 0.03 : 0.05) * n1(t + k * 1.3, 7.0, k), d); return [x, y * h * (y > 0.7 ? j : 1), z, t]; })); }
          /* (each corner's own lean, from its neighbours) */
          const nm = (i, k) => { const a = G[Math.max(0, i - 1)][k], b = G[Math.min(N, i + 1)][k], c = G[i][Math.max(0, k - 1)], d = G[i][Math.min(SEC.length - 1, k + 1)], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - c[0], vy = d[1] - c[1], vz = d[2] - c[2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
-@@ -150,7 +155,7 @@
+@@ -150,7 +152,7 @@
          const put = (i, k) => { const p = G[i][k], n = nm(i, k); Bt.p.push(p[0], p[1], p[2]); Bt.n.push(n[0] * sg, n[1] * sg, n[2] * sg); Bt.u.push(p[3], vv[k]); };
          for (let i = 0; i < N; i++) for (let k = 0; k < SEC.length - 1; k++) for (const [a, b] of sg > 0 ? [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] : [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]]) put(i + a, k + b);
          /* what stands up out of it: short shoots along the front of its top, its middle, its back */
@@ -98,7 +88,7 @@ index da6bd09d..7079f398 100644
          for (let i = 0; i < N; i++) { const so = (i, sd) => sd * (0.13 + 0.50 * TS[i][1] + 0.055 * n1(TS[i][0], 5.1, 1.7 + sd) + 0.03 * n1(TS[i][0], 13.0, sd)), [x0, z0] = VP(TS[i][0], D0 + so(i, -1)), [x1, z1] = VP(TS[i][0], D0 + so(i, 1)), [x2, z2] = VP(TS[i + 1][0], D0 + so(i + 1, 1)), [x3, z3] = VP(TS[i + 1][0], D0 + so(i + 1, -1)); orientQ(mSoil, [x0, 0.012, z0], [x1, 0.012, z1], [x2, 0.012, z2], [x3, 0.012, z3], true); }
          for (let i = 6; i < N - 6; i++) if (q() < 0.17) { const k = 2 + Math.floor(q() * 7), n = nm(i, k); spots.push([G[i][k], n.map(v => v * sg)]); } }
        /* the ixora's flowers: a head of small red-orange ones, thirty of them in the whole hedge */
-@@ -264,7 +269,87 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
+@@ -264,7 +266,90 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
          for (let b = 0; b < 10; b++) if (r() < 0.16) { let m = b * 3.8 + 0.5; const ye = yo + ho + 0.03 * fh; x.strokeStyle = 'rgba(150,132,92,0.8)'; x.lineWidth = 2; x.beginPath(); x.moveTo(m * pm, ye); x.lineTo((m + 2.5) * pm, ye - 0.02 * fh); x.stroke(); for (let q = 0; q < 5; q++) { const w = 0.22 + r() * 0.30, h = (0.32 + r() * 0.62) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)].map((v, _, A) => v * 0.45 + 0.55 * (A[0] + A[1] + A[2]) / 3); x.fillStyle = col(C2, 0.22 + r() * 0.12); if (r() < 0.22) { m += 0.3; continue; } x.fillRect(m * pm, ye, w * pm, h); x.fillRect((m - 0.08) * pm, ye, (w + 0.16) * pm, h * 0.3); x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect((m + w * 0.6) * pm, ye, w * 0.4 * pm, h); m += w + 0.14; } }
          for (const [p, , warm] of LA) { x.fillStyle = warm ? '#ffe9c4' : '#eef6ee'; x.fillRect((p - 0.30) * pm, yo + 4, 0.60 * pm, 3.4); const g = x.createRadialGradient(p * pm, yo + 6, 1, p * pm, yo + 6, 0.8 * pm); g.addColorStop(0, warm ? 'rgba(255,226,176,0.42)' : 'rgba(230,240,226,0.42)'); g.addColorStop(1, 'rgba(230,236,220,0)'); x.fillStyle = g; x.fillRect((p - 0.8) * pm, yo, 1.6 * pm, 0.8 * pm); } }
        for (let b = 0; b <= 10; b++) x.clearRect((b * 3.8 - 0.17) * pm, 0, 0.34 * pm, H);      // (the columns stand before it)
@@ -153,7 +143,7 @@ index da6bd09d..7079f398 100644
 +    }
 +    function pillars54v(H) {
 +      const s = tex(done(THREE, wPillars54v(54770), false)); s.anisotropy = 4; const mI = lit54v({ map: s, roughness: 0.62 }, 0.30, 0.52), mO = lit54v({ map: s, roughness: 0.62 }, 0.115, 0.40), C = []; H.cols.forEach((x, i) => { C.push([x, H.z0 + 0.2, i], [x, H.zs - 0.16, i + 3]); }); C.push([H.cols[0], H.z0 + 3.5, 2], [H.cols[H.cols.length - 1], H.z0 + 3.5, 6]);
-+      const DEAL = [[2, 0, 4, 1], [5, 6, 0, 3], [1, 3, 7, 0], [3, 1, 2, 6], [0, 5, 1, 4]], o = 0.204, w = 0.199;      // (what each column's four faces say: toward the street, toward the stalls, toward the road, away from it)
++      const DEAL = [[2, 0, 4, 1], [5, 6, 0, 3], [1, 3, 7, 0], [3, 1, 2, 6], [0, 5, 1, 4]], o = 0.204, w = 0.2042;      // (what each column's four faces say: toward the street, toward the stalls, toward the road, away from it)
 +      for (const [x, z, k] of C) { const D = DEAL[k % 5], R = (i) => [D[i] / 8 + 0.002, 0, (D[i] + 1) / 8 - 0.002, 1]; quadR54v(mO, [x + w, 0.012, z - o], [x - w, 0.012, z - o], [x - w, 3.449, z - o], [x + w, 3.449, z - o], R(0)); quadR54v(mI, [x - w, 0.012, z + o], [x + w, 0.012, z + o], [x + w, 3.449, z + o], [x - w, 3.449, z + o], R(1)); quadR54v(mO, [x + o, 0.012, z + w], [x + o, 0.012, z - w], [x + o, 3.449, z - w], [x + o, 3.449, z + w], R(2)); quadR54v(mO, [x - o, 0.012, z - w], [x - o, 0.012, z + w], [x - o, 3.449, z + w], [x - o, 3.449, z - w], R(3)); }
 +    }
 +    /* ---------------------------------------------- THE BANK BY THE FORECOURT (the same judge: "a flat black cut-out with a ruler-straight top against the sky; the flowering bushes hang in front of it, no stem, no contact with the ground; paving meets grass in one dead-straight line"). Its slope was a dark sheet no lamp reached, its crest a ruled edge, and the bushes on it were
@@ -170,7 +160,7 @@ index da6bd09d..7079f398 100644
 +    function bank54v(B0) {
 +      const rampY = (t, d) => { const up = 2.4 * Math.min(1, Math.max(0, (-d - 6.1) / 5.9)); return t >= B0 ? up : t <= B0 - 4 ? 0 : Math.min(up, 0.6 * (t - (B0 - 4))); }, n1 = (t, a, b) => Math.sin(t * a + b + 1.4 * Math.sin(t * a * 0.37 + b * 2.1));
 +      /* the slope itself, where a lamp can reach it */
-+      { const m = lampLit(M({ map: wPic(wLeaves54(54781, [30, 38, 21], 0.02), 1.9, 1.9), roughness: 1 }), { k: 0.8, night: 0.7 }), D = [-6.12, -7.6, -9.1, -10.6, -11.98]; for (let t = B0 - 4; t < 64; t += 1) for (let k = 0; k < 4; k++) { const P = [[t, D[k]], [t, D[k + 1]], [t + 1, D[k + 1]], [t + 1, D[k]]].map(([s, d]) => { const [a, b] = roadPos(s, d); return [a, rampY(s, d) + 0.014 + (d > -11.9 && d < -6.2 ? 0.03 + 0.03 * n1(s, 1.7, d) : 0), b]; }); orientQ(m, P[0], P[1], P[2], P[3], true); } }
++      { const m = lampLit(M({ map: wPic(wLeaves54(54781, [30, 38, 21], 0.02), 1.9, 1.9), roughness: 1 }), { k: 0.8, night: 0.7 }), D = [-6.12, -7.6, -9.1, -10.6, -11.98]; for (let t = B0 - 4; t < 64; t += 1) for (let k = 0; k < 4; k++) { const P = [[t, D[k]], [t, D[k + 1]], [t + 1, D[k + 1]], [t + 1, D[k]]].map(([s, d]) => { const [a, b] = roadPos(s, d); const in_ = Math.min(1, Math.max(0, (s - B0 + 4) / 1.2)) * (d > -11.9 && d < -6.2 ? 1 : 0); return [a, rampY(s, d) + 0.004 + 0.010 * Math.min(1, (s - B0 + 4) * 2) + in_ * (0.03 + 0.03 * n1(s, 1.7, d)), b]; }); orientQ(m, P[0], P[1], P[2], P[3], true); } }
 +      /* what stands on it: four rows, each a strip that goes up and down with the slope, in and out along it */
 +      const m = lampLit(M({ map: wPic(wUnder54v(54782), 9.0, 1), alphaTest: 0.42, side: THREE.DoubleSide, roughness: 1 }), { k: 0.75, thin: 0.35, night: 0.85 }); m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; const Bt = batchOf(m);
 +      for (const [d0, h0, a, z, off] of [[-6.75, 0.62, 14.4, 40, 0], [-8.3, 1.0, 14.0, 52, 3.7], [-10.0, 1.25, 13.8, 60, 1.6], [-11.9, 1.95, 13.6, 47, 6.1]]) { const at = (t) => { const d = d0 + 0.30 * n1(t, 0.9, d0) + 0.12 * n1(t, 3.1, d0 * 2), [px, pz] = roadPos(t, d), y = rampY(t, d) - 0.10, e = Math.min(1, (t - a) / 1.6, (z - t) / 1.6); return [px, y, pz, (h0 * (0.86 + 0.20 * n1(t, 0.7, d0 * 3)) + 0.1) * (0.25 + 0.75 * Math.sqrt(Math.max(0, e)))]; };
@@ -180,15 +170,18 @@ index da6bd09d..7079f398 100644
 +    function edge54v(x0, foot, kerb) {
 +      const [c, x] = wCanvas(1024, 128), r = rng(54783); x.clearRect(0, 0, 1024, 128); const n1 = (u) => 0.42 + 0.20 * Math.sin(u * 6.2832 * 3 + 0.7) + 0.15 * Math.sin(u * 6.2832 * 7 + 2.0) + 0.10 * Math.sin(u * 6.2832 * 17 + 4.4);
 +      for (let k = 0; k < 5200; k++) { const u = r(), e = n1(u), v = r(), far = Math.min(1, (1 - v) / 0.22), over = v - (1 - e); if (over < (r() - 0.62) * 0.30) continue; const y = (1 - v) * 128, L = 5 + r() * 9, a = r() * 6.28, soil = over < 0.10 && r() < 0.6, g = 46 + r() * 34; x.strokeStyle = soil ? `rgba(${44 + r() * 20 | 0},${34 + r() * 14 | 0},22,${0.75 * far})` : `rgba(${g * 0.80 | 0},${g | 0},${g * 0.42 | 0},${0.85 * far})`; x.lineWidth = soil ? 2.4 : 1.5; for (const o of [-1024, 0, 1024]) { x.beginPath(); x.moveTo(u * 1024 + o, y); x.lineTo(u * 1024 + o + Math.cos(a) * L, y + Math.sin(a) * L * 0.7); x.stroke(); } }
-+      const m = lampLit(M({ map: wPic(c, 5.2, 1), transparent: true, depthWrite: false, roughness: 1 }), { night: 0.7 }); m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; const mB = lampLit(M({ map: wPic(wShoots54(54784), 0.55, 1), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), { k: 0.8, thin: 0.4, night: 0.8 }); mB.map.wrapT = THREE.ClampToEdgeWrapping; mB.map.needsUpdate = true;
++      const m = lampLit(M({ map: wPic(c, 5.2, 1), transparent: true, depthWrite: false, roughness: 1 }), { night: 0.7 }); m.map.wrapT = THREE.ClampToEdgeWrapping; m.map.needsUpdate = true; const mB = lampLit(M({ map: wPic(wShoots54(54784), 0.55, 1), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), { k: 0.8, thin: 0.4, night: 0.8 }); mB.map.wrapT = THREE.ClampToEdgeWrapping; mB.map.needsUpdate = true; mB.color.setRGB(0.80, 0.62, 0.52);      // (the lawn's own tired green)
 +      const F = VIL54.fore, Bt = batchOf(m), Bb = batchOf(mB), pt = (s, d, y) => { const [a, b] = roadPos(s, d); return [a, y, b]; };
++      /* (and where the bank's end comes down to the lawn, a line as straight) */
++      for (let d = -14.2; d < -5.6; d += 1.3) { const e = d + 1.3, w = (q) => 14.0 + 0.16 * Math.sin(q * 2.1) + 0.10 * Math.sin(q * 5.3 + 1), P = [pt(w(d) - 0.50, d, 0.012), pt(w(e) - 0.50, e, 0.012), pt(w(e) + 0.26, e, 0.032), pt(w(d) + 0.26, d, 0.032)], U = [[d, 0], [e, 0], [e, 1], [d, 1]], up = (P[1][2] - P[0][2]) * (P[3][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[3][2] - P[0][2]) > 0; for (const j of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { Bt.p.push(...P[j]); Bt.n.push(0, 1, 0); Bt.u.push(...U[j]); }
++        for (let k = 0; k < 4; k++) { const b = 0.22 + r() * 0.34, h = 0.07 + r() * 0.13, q = d + r() * 1.3, s = w(q) + (r() - 0.6) * 0.34, tw = (r() - 0.5) * 0.16, u = r() * 9, T = [pt(s - tw, q - b / 2, 0.006), pt(s + tw, q + b / 2, 0.006), pt(s + tw, q + b / 2, h), pt(s - tw, q - b / 2, h)], N = [[u, 0], [u + b, 0], [u + b, 0.9], [u, 0.9]]; for (const j of [0, 1, 2, 0, 2, 3]) { Bb.p.push(...T[j]); Bb.n.push(0, 1, 0); Bb.u.push(...N[j]); } } }
 +      for (const [a, z] of [[x0, -foot], [foot, kerb]]) for (let d = a; d < z - 1e-6; d += 1.3) { const e = Math.min(z, d + 1.3); { const P = [pt(F - 0.44, d, 0.013), pt(F - 0.44, e, 0.013), pt(F + 0.30, e, 0.013), pt(F + 0.30, d, 0.013)], U = [[d, 0], [e, 0], [e, 1], [d, 1]], up = (P[1][2] - P[0][2]) * (P[3][0] - P[0][0]) - (P[1][0] - P[0][0]) * (P[3][2] - P[0][2]) > 0; for (const j of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { Bt.p.push(...P[j]); Bt.n.push(0, 1, 0); Bt.u.push(...U[j]); } }
 +        for (let k = 0; k < 3; k++) if (r() < 0.72) { const w = 0.20 + r() * 0.30, h = 0.045 + r() * 0.075, q = d + r() * 1.3, s = F - 0.10 + (r() - 0.35) * 0.30, tw = (r() - 0.5) * 0.12, u = r() * 9, P = [pt(s - tw, q - w / 2, 0.004), pt(s + tw, q + w / 2, 0.004), pt(s + tw, q + w / 2, h), pt(s - tw, q - w / 2, h)], U = [[u, 0], [u + w, 0], [u + w, 0.8], [u, 0.8]]; for (const j of [0, 1, 2, 0, 2, 3]) { Bb.p.push(...P[j]); Bb.n.push(0, 1, 0); Bb.u.push(...U[j]); } } }
      }
  
      /* ---------------------------------------------- A LAMP POST STANDS IN THE GROUND (two readers of the opening, 28 Dec 2026: "the lamp post's block floats above the grass"). Its block is a clean cube set on the lawn: nothing dug, no shade under it, the lamp's own gold right up to its foot. Round each now the earth it was let into, trodden and grown over at its
 diff --git a/masters/v32.0/parts/b_xroad.js b/masters/v32.0/parts/b_xroad.js
-index e2918714..baae7bd7 100644
+index e2918714..fc677f6c 100644
 --- a/masters/v32.0/parts/b_xroad.js
 +++ b/masters/v32.0/parts/b_xroad.js
 @@ -421,7 +421,7 @@
@@ -200,8 +193,21 @@ index e2918714..baae7bd7 100644
        /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
           the drain, banana clumps above them, a palm at the top under the forest's edge. Laid in stretches of about 30 m,
           each left undrawn past about 65 m (roadCull: nothing of a dark bank is seen that far on this night). (The bank's
+@@ -826,8 +826,10 @@
+            nothing at 92 as he walked: every one is drawn as far as the road is seen, its far body past 45 m: 17 trees, at most about
+            seven more far bodies at a time than before, 6,652 or 5,621 triangles each) */
+         T.on = T.on ? d2r < 330 * 330 : d2r < 320 * 320;
+-        T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd);
+-        T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid);
++        /* (28 Dec 2026, LENS: and a long lens brings a tree nearer only so far. In the opening's pictures down the road, by lenses of 26 to 40 degrees, every tree to 80 m was drawn in its middle body and THE TREE, 212,000 triangles, from the village, 130 m off in the dark: a million triangles for the road alone. Past 1.3 times its own distance a tree has its far body whatever the lens, unless it is a zoom of
++           2.2 or more: those are the ones his R40 was about) */
++        const cap = zf >= 2.2 ? Infinity : 1.3; T.onHd = !!T.hd && (T.onHd ? d2 < (T.rHd + 2) * (T.rHd + 2) : d2 < T.rHd * T.rHd) && d2r < (T.rHd * cap) ** 2;
++        T.onMid = !T.ff || (T.onMid ? d2 < (T.rMid + 4) * (T.rMid + 4) : d2 < T.rMid * T.rMid) && d2r < (T.rMid * cap + (T.onMid ? 4 : 0)) ** 2;
+         shown(T.g, T, 'wG', T.on && T.onMid && !T.onHd); if (T.hd) shown(T.hd, T, 'wHd', T.onHd); if (T.ff) shown(T.ff, T, 'wFf', T.on && !T.onMid); }
+       for (const St of ROADBUSH) { const dx = St.x - cam.x, dz = St.z - cam.z, d2 = dx * dx + dz * dz;
+         St.on = St.on ? d2 < 70 * 70 : d2 < 63 * 63;
 diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
-index 70d7259f..a0dd9773 100644
+index 70d7259f..3d1a9a3f 100644
 --- a/masters/v32.0/parts/b_zvillage.js
 +++ b/masters/v32.0/parts/b_zvillage.js
 @@ -198,24 +198,6 @@
@@ -257,16 +263,7 @@ index 70d7259f..a0dd9773 100644
        boxW(mWhite, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 2 | 32);
        for (const x of [H.cols[0], H.cols[H.cols.length - 1]]) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2, 0.4, 0.4, H.zs - H.z0, 4 | 8 | 32);
        for (const x of H.cols.slice(1, -1)) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2 + 0.15, 0.3, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
-@@ -491,6 +472,8 @@
-           bar(mSteel, [x, 0.06, z], [sx, 0.06, sz], 0.018, 4); } };
-       for (const z of [H.z0 + 1.7, H.z0 + 4.3]) for (let k = 0; k < 7; k++) setAt(0.4 - k * 2.85, z, 0);
-       { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
-+      /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand, its long side to the road: DIR's places for the opening. The old couple sit across it from each other, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
-+      setAt(-1.6, 98.2, Math.PI / 2, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.76, 1.2, 1.24, -1.6, 0.6, 98.2);
-       supper54v({ H });
-       flush(gV);
-       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
-@@ -542,7 +525,7 @@
+@@ -542,7 +523,7 @@
           winks (villageTick), as every zebra crossing on this island has them */
        for (const [x, z, i] of [[XS.kerb - 0.5, 121.3, 0], [XS.far + 0.5, 125.1, 1]]) {
          post(mBeacon, x, z, 0.04, 0, 2.3, 8); geo(mAmber, new THREE.SphereGeometry(0.15, 12, 8), new THREE.Matrix4().makeTranslation(x, 2.44, z));
@@ -275,7 +272,7 @@ index 70d7259f..a0dd9773 100644
        flush(gV);
  
        /* ================================================ ACROSS THE ROAD: the planting strip and its clipped hedge, open at
-@@ -655,10 +638,10 @@
+@@ -655,10 +636,10 @@
           way along its foot is built (its columns, its soffit, the dark of it), the shops behind it a picture 2.5 m in;
           the three floors above overhang the way, their lights a layer of their own; a parapet and a flat roof */
        { const X0 = -26, X1 = 50, ZF = 140.5, ZS = 143.0, G0 = 3.6, TOP = 3.6 + 8.7;

@@ -1,7 +1,7 @@
-# MOVE · STATE (28 Dec 2026, 11:42 UTC)
+# MOVE · STATE (28 Dec 2026, 13:10 UTC)
 PIECES 1 to 4 (e4c4, e4c2, e4c1, e4c3): LIVE (builds 261 to 263).
-PIECE 5, e5c4, ON THE TIP 6810bff9 (build 266): my changes are in ag/move/t2 (uncommitted), every one written by edit4.py to edit16.py; the takes in people/now (recipe masters/v32.0/people/moves.sh, laid on build 266's bodies).
- done: the opening's supper on DIR's one page (Benny and Rose seated, Zavier's lane), the fence, the turn, endings A to D, the road home, the village, the morning; two stands of their own for Desmond, Benny, Mei Ling, Ravi, Mala (hands in sight, the weight from leg to leg); who listens looks at who speaks.
- on the card: /root/move/m1 (my copy of DIR's newest), `pk.sh <link> <tag>` lays a pack, builds and runs the motion check on both frames in a minute and a half; `sum.sh <tag>`.
- at home: join.sh (my parts with DIR's newest), pack.sh [text] (send.tar), soft.py (pictures without a card), mk.sh.
-LEFT, IN ORDER: nothing of mine NEW in the motion check · pictures of the game itself of every moment changed · STEPS.json for SOUND · net and inventory with their rows · chaptertest, clashscan · the known lists written shorter · .gitignore, ANIMATION-LIBRARY, V35.0-E5C4.md · OUT/e5c4.diff · OUT/judge-e5c4 · the message to MAIN · then e5c3's list (E5C3-SEEN.md).
+PIECE 5, e5c4: HANDED OVER at 12:22 (OUT/e5c4-move.diff over 6810bff9). SECOND CUT, WHOLE, over the tip 3b9a06cf (build 268): OUT/e5c4-move.3.diff, INSTEAD of the first: DIR's fifth staging of the supper, Desmond walks into the middle on his own feet, the eyes in D's flight (SEES54, RUNS54: me54.py on HEADS' c_zzface.js), the shorter known list, the net's rows, docs/V35.0-E5C4-MOVE.md.
+ WHERE: ag/move/t2 -> wt/w4 (light copy at the tip, my work uncommitted; w1 the old one over 6810bff9) · b1 -> wt/b3 (build 268's dist by hard links with my nine bodies and my chapter) · edit4.py to edit30.py every change · mk.sh <name> (assemble) · join2.sh (my parts for a copy that holds everybody's: mini2.tar) · upl.py <media id> <file> (sends) · cut.sh <name> (the diff) · mkdist.sh.
+ on the card (0918..): /root/move/m2 = DIR's whole copy of 12:46 with my parts; jp3.sh <link> <tag> lays, builds, checks both frames, films today's and mine from outside (jps-<tag>).
+ on GitHub: 28130525-MOVE (net, motion, chapter data).
+LEFT: read those · the judge's pairs from jps-n1 (rows-judge-e5c4.json, lots2.py) -> OUT/judge-e5c4 · the message to MAIN · TO-HEADS.md (Jason smiles as Benny falls) · then e5c3 (DIR3 ag/dir3, HOTEL ag/hotel; parts masters/v31.0).
