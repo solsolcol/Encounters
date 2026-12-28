@@ -26,6 +26,9 @@ const PUT = [
   ['PLEDGE', 'c_ * ff_ * clamp(', 'c_ * ff_ * mix(1.0, mix(0.35, 1.0, g_), uPlSt.w) * clamp('],
   /* under the ears a dark paint is hair only where it is no colour: a navy collar and a green shirt near a nape went grey (28 Dec 2026) */
   ['PLGLSL', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()); }', 'uPlM.w < 0.3 ? 1.75 : 1.0, 1.0))) * (1.0 - plLow()) * mix(1.0, smoothstep(0.62, 0.86, c.r / max(max(c.g, c.b), 1e-4)), smoothstep(0.0, -0.06, vPlW.y - uPlH.y)); }'],
+  /* a chapter whose own paint has a law for its hair already (index.mjs `locks`: hair 2) keeps that law whole: nothing of this one's, but no lamp's shine on it either, out to the last strand (white dots round a crown, 28 Dec 2026) */
+  ['plHook', "(hair ? PLBLACK : '') + (hair ? 'plPx", "(hair === true ? PLBLACK : '') + (hair ? 'plPx"],
+  ['plHook', "+ (hair ? PLHAIR : '')", "+ (hair === 2 ? '  reflectedLight.directSpecular *= 1.0 - plHairAt(diffuseColor.rgb);\\n' : hair ? PLHAIR : '')"],
   /* the strands calmer than on the finale's two, whose hair was painted for it: on a sheet Meshy made the same reading is a row of dots */
   ['PLHAIRF', '#define HR_STR (HR_LONG ? 0.62 : 0.90)', '#define HR_STR (HR_LONG ? 0.40 : 0.45)'],
   /* how much of the soft light black hair gives back (index.mjs `black`) */

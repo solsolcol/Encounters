@@ -57,3 +57,7 @@ BY NUMBERS, IN A QUARTER OF A MINUTE, WITHOUT THE CARD: `ENC_DIST=$PWD/dist node
 - WHEN A LIST STANDS: `node tools/films/keep.mjs e5c4 --write masters/v32.0/parts/z_found.js` (places found beforehand: a cut must not be the picture that looks for them) and `filmLife: Object.assign(LIFE54, { found: FILM_FOUND })`; chaptertest says when it is owed.
 - The opening is drawn once under the curtain by `preroll` in d_play.js (`OUT/lens-pilot-parts.diff` has that line): `yield* ctx.rollShots('intro', FILMSAPI.open(OP54), OP54.end)`.
 - The motion check reads YOUR lenses now: `PLAIN=1 CH=e5c4 ENC_DIST=dist node tools/filmcheck/filmcheck.mjs open` (40 s, no browser).
+
+09:58 UTC · FROM MAIN: ROAD's light on people is nearly in and reads the lamp your `key` carries as one of his: WRITE NO STRENGTHS (`k`) BY HAND NOW, and lay no measured `keys` yet: what `keys=1` found before his light is in must be measured again on top of it (most will no longer be needed). `side` and `up` hold: where you want a face half dark, say those.
+THE ENGINE'S PIECE IS FINAL (OUT/lens-engine.diff, 09:54; MAIN lays it in the branch by itself: build on the branch once it is there). NEW SINCE 09:25: the soft one in front spreads over whom he stands before, as a lens does it (no cut-out edge any more; nothing to write for it); over a shoulder the lens is opened wider; a place is found once and kept, so a cut costs two thousandths of a second at a quarter speed.
+A PICTURE OF IT: $S/ag/lens/b9/opening@e2/three.jpg (a phone's 5, 10 and 14).

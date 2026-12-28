@@ -1,0 +1,237 @@
+[
+{
+"name": "own_open_02.0",
+"film": "open",
+"t": 2
+},
+{
+"name": "own_open_09.0",
+"film": "open",
+"t": 9
+},
+{
+"name": "own_open_16.5",
+"film": "open",
+"t": 16.5
+},
+{
+"name": "own_open_21.0",
+"film": "open",
+"t": 21
+},
+{
+"name": "own_open_23.5",
+"film": "open",
+"t": 23.5
+},
+{
+"name": "own_open_27.0",
+"film": "open",
+"t": 27
+},
+{
+"name": "own_open_31.5",
+"film": "open",
+"t": 31.5
+},
+{
+"name": "own_open_33.5",
+"film": "open",
+"t": 33.5
+},
+{
+"name": "own_door_01.5",
+"film": "door",
+"t": 1.5
+},
+{
+"name": "own_door_03.5",
+"film": "door",
+"t": 3.5
+},
+{
+"name": "own_door_05.0",
+"film": "door",
+"t": 5
+},
+{
+"name": "own_door_12.0",
+"film": "door",
+"t": 12
+},
+{
+"name": "own_door_18.2",
+"film": "door",
+"t": 18.2
+},
+{
+"name": "own_door_24.0",
+"film": "door",
+"t": 24
+},
+{
+"name": "own_lift_01.0",
+"film": "lift",
+"t": 1
+},
+{
+"name": "own_lift_06.0",
+"film": "lift",
+"t": 6
+},
+{
+"name": "own_lift_15.0",
+"film": "lift",
+"t": 15
+},
+{
+"name": "own_lift_18.0",
+"film": "lift",
+"t": 18
+},
+{
+"name": "own_endA_04.0",
+"film": "endA",
+"t": 4
+},
+{
+"name": "own_endA_30.0",
+"film": "endA",
+"t": 30
+},
+{
+"name": "own_endA_34.0",
+"film": "endA",
+"t": 34
+},
+{
+"name": "own_endB_10.0",
+"film": "endB",
+"t": 10
+},
+{
+"name": "own_endB_17.0",
+"film": "endB",
+"t": 17
+},
+{
+"name": "own_endB_38.0",
+"film": "endB",
+"t": 38
+},
+{
+"name": "own_endC_02.0",
+"film": "endC",
+"t": 2
+},
+{
+"name": "own_endC_07.0",
+"film": "endC",
+"t": 7
+},
+{
+"name": "own_endC_11.0",
+"film": "endC",
+"t": 11
+},
+{
+"name": "own_endC_15.0",
+"film": "endC",
+"t": 15
+},
+{
+"name": "own_endC_18.0",
+"film": "endC",
+"t": 18
+},
+{
+"name": "own_endC_20.5",
+"film": "endC",
+"t": 20.5
+},
+{
+"name": "own_endC_24.0",
+"film": "endC",
+"t": 24
+},
+{
+"name": "own_endC_28.0",
+"film": "endC",
+"t": 28
+},
+{
+"name": "own_endC_31.0",
+"film": "endC",
+"t": 31
+},
+{
+"name": "own_endC_33.0",
+"film": "endC",
+"t": 33
+},
+{
+"name": "own_endC_37.0",
+"film": "endC",
+"t": 37
+},
+{
+"name": "own_endD_07.0",
+"film": "endD",
+"t": 7
+},
+{
+"name": "own_endD_12.0",
+"film": "endD",
+"t": 12
+},
+{
+"name": "own_endD_16.5",
+"film": "endD",
+"t": 16.5
+},
+{
+"name": "own_endD_18.5",
+"film": "endD",
+"t": 18.5
+},
+{
+"name": "own_endD_20.0",
+"film": "endD",
+"t": 20
+},
+{
+"name": "own_endD_22.0",
+"film": "endD",
+"t": 22
+},
+{
+"name": "own_endD_24.5",
+"film": "endD",
+"t": 24.5
+},
+{
+"name": "own_endD_27.0",
+"film": "endD",
+"t": 27
+},
+{
+"name": "own_endD_30.0",
+"film": "endD",
+"t": 30
+},
+{
+"name": "own_endD_33.2",
+"film": "endD",
+"t": 33.2
+},
+{
+"name": "own_endD_36.0",
+"film": "endD",
+"t": 36
+},
+{
+"name": "own_endD_39.5",
+"film": "endD",
+"t": 39.5
+}
+]

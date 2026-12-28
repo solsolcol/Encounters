@@ -10,3 +10,8 @@ Pictures: ag/dir3/w/<name>.jpg (phone left, desktop right)
 8. THE SPIRIT HOUSE'S garlands are smeared from behind (o5/n2): seen for 2.5 s, soft: tried again with the focus on his face; if it does not hold the lens goes round to its side
 9. THE LIFT'S CAR: its people are darker than its walls (o8/q3): the key of the shot
 10. Not in any film yet and worth having: the monks' walk for alms far down the street in the last picture of A
+11. Behind the hotel's right shoulder a huge pale curved thing up to the sky (opening 13 to 16 s, both screens): w/b1/opening/desk/05-wide--2.jpg. HOTEL
+12. 304's door: a hairline of light down its right side that ends halfway: w/b1/opening/phone/09-wide--1.jpg. HOTEL
+13. The lift's car has no light of its own: a dark box behind the people, from inside and from the corridor's end. HOTEL
+14. Zavier at the spirit house: his eyes stand at about 1.50 m over the pavement, the film's own at 1.62 (measured off the picture): sunk, or bent? HIM
+15. The bulbs along the little house's rail (y 1.42, z 64.36) are round soft cards: seen from behind they lay over his mouth: the picture is taken from the side now.

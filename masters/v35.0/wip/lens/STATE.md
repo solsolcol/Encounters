@@ -1,5 +1,5 @@
-# LENS (28 Dec 2026, 09:0x UTC)
-STEP 1 HANDED TO MAIN. OUT/lens-1.diff cut again (the light on a face `key`, a turned phone, falls back once, the motion check reads the shots, the shots drawn under the curtain, the fixture proof).
-DONE of step 2: motion check open both frames 0 new; fixture SHOTS-PROOF all five true (tools/probes/fixtureblock.mjs SHOTS-PROOF).
-RUNNING: plants (../plant.sh, ../plants/out.txt): eight faults must be red.
-NOW: bracket of `key` on the card; then net e5c3, e5c5 + suite pieces; SEAMS row, docs/V35.0-SHOTS.md; hand over.
+# LENS (28 Dec 2026, 09:58 UTC)
+THE ENGINE PIECE IS FINAL: OUT/lens-engine.diff (words: OUT/COMMIT-lens.txt); pilot: OUT/lens-1.diff, OUT/lens-pilot-parts.diff.
+GREEN: SHOTS-PROOF on it; motion check open both frames; e5c5 against live THE SAME, e5c3 against 262 THE SAME; e5c1 e5c2 ch5 red WITHOUT my piece too, the same 56 lines (their nets were not written again after 260 to 263).
+RUNNING: 28095439-LENS (check), 28095504-LENS (harness all, nets in it), same pictures e5c5 and e5c2 (f-*.log).
+THEN: message to main (step 2) and the final report.
