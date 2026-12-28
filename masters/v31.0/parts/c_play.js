@@ -901,64 +901,19 @@
     const BREATH_GOLD_VIS = 0xffe49a;
     const SV = { g: null, door: [], wall: [], breath: [], t: 0, recede: null, land: null, breathT: -1, bo: new THREE.Vector3(), bd: new THREE.Vector3(),
                  gw: null, gold: [] };
-    /* (a puff's picture: three ragged wisps, value noise in four octaves under a soft round edge, the shape in the alpha:
-       episode 5 chapter 2's smokeTexture, as it stands) */
-    function svTexture(seed) {
-      const N = 128, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), im = x.createImageData(N, N);
-      let q = seed; const rnd = () => ((q = (q * 9301 + 49297) % 233280) / 233280);
-      const G = 16, lat = []; for (let i = 0; i < (G + 1) * (G + 1); i++) lat.push(rnd());
-      const at = (gx, gy) => lat[(gy % (G + 1)) * (G + 1) + (gx % (G + 1))];
-      const vn = (u, v, f) => { const X = u * f, Y = v * f, x0 = Math.floor(X), y0 = Math.floor(Y), fx = X - x0, fy = Y - y0;
-        const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
-        const a0 = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx, a1 = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
-        return a0 + (a1 - a0) * sy; };
-      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-        const u = i / N, v = j / N, r = Math.hypot(u - 0.5, v - 0.5) * 2;
-        const n = 0.5 * vn(u, v, 2) + 0.25 * vn(u, v, 4) + 0.15 * vn(u, v, 8) + 0.1 * vn(u, v, 16);
-        const edge = Math.max(0, 1 - r), soft = edge * edge * (3 - 2 * edge);
-        const a = Math.max(0, Math.min(1, (n - 0.3) * 3.0)) * soft;
-        const o = (j * N + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.round(255 * a);
-      }
-      x.putImageData(im, 0, 0);
-      const t = new THREE.CanvasTexture(cv); madeTex.push(t); return t;
-    }
+    /* (v35.0: the thing is one torn body of smoke and his breath a stream of gold sparks, drawn by b_worldx_smoke.js; until then each was a handful of round puffs, and read as blots. `door`, `wall`, `breath` and `gold` keep their names: what a film hides by them is hidden) */
     function svMake() {
       if (SV.g || ctx.visionLayer == null) return;
-      const tx = [svTexture(531), svTexture(5317), svTexture(53171)];
-      let s = 533; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
       SV.g = new THREE.Group(); SV.g.name = 'the force and his breath in Spirit Vision (R14)'; SV.g.visible = false; world.add(SV.g);
-      const sprite = (i, color) => { const m = new THREE.SpriteMaterial({ map: tx[i % 3], color, transparent: true, depthTest: false, depthWrite: false, fog: false });
-        /* (R24: each puff's colour laid TRUE, multiplied by its own strength: three's sprite shader never does it (its
-           premultipliedAlpha is not read there), so every puff added its colour at full over its whole disc while its strength
-           faded to its edge, and the vision, dividing the colour by the strength, laid it saturated right out to a hard round
-           edge: build 24's first pictures, bright red discs. The step added after the shader's last) */
-        m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; m.blendEquation = THREE.AddEquation;
-        m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\n\tgl_FragColor.rgb *= gl_FragColor.a;'); };
-        m.customProgramCacheKey = () => 'e5c3 sprite laid by its strength';
-        m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; m.blendEquationAlpha = THREE.AddEquation; m.rotation = q() * Math.PI * 2;
-        const sp = new THREE.Sprite(m); sp.layers.set(ctx.visionLayer); sp.frustumCulled = false; SV.g.add(sp); return sp; };
-      /* (R24: mostly black, three in ten a blood red, one in ten an ember of a brighter red, smaller: `c` 0 black, 1 red, 2 ember) */
-      const kindOf = (i) => (i % 10 === 9 ? 2 : i % 10 >= 6 ? 1 : 0), colOf = [ENT_BLACK, ENT_RED, ENT_EMBER];
-      for (let i = 0; i < 16; i++) { const c = kindOf(i); SV.door.push({ sp: sprite(i, colOf[c]), c, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.2, rot: q() * 6.28 }); }
-      for (let i = 0; i < 56; i++) { const c = kindOf(i); SV.wall.push({ sp: sprite(i, colOf[c]), c, u: q(), v: q(), w: q(), ph: q(), turn: (q() - 0.5) * 1.8, rot: q() * 6.28, sw: q() }); }
-      for (let i = 0; i < 14; i++) SV.breath.push({ sp: sprite(i, BREATH_GOLD_VIS), u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
     }
     svMake();
-    /* (R24) HIS BREATH OUT OF SPIRIT VISION: puffs of the same gold in the world's own picture, its light ADDED (never through
-       the vision's negative, which would turn it dark: with his sight open the vision's own gold puffs above are drawn
+    /* (R24) HIS BREATH OUT OF SPIRIT VISION: the same gold in the world's own picture, its light ADDED (never through
+       the vision's negative, which would turn it dark: with his sight open the vision's own gold is drawn
        instead); seen whenever he blows with his sight shut, in play and in the door's film */
     function goldMake() {
       if (SV.gw) return;
-      const tx = [svTexture(5331), svTexture(53311)];
-      let s = 5333; const q = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
       SV.gw = new THREE.Group(); SV.gw.name = 'his breath, gold, out of Spirit Vision (R24)'; SV.gw.visible = false; world.add(SV.gw);
-      for (let i = 0; i < 16; i++) {
-        const m = new THREE.SpriteMaterial({ map: tx[i % 2], color: BREATH_GOLD, transparent: true, depthTest: false, depthWrite: false, fog: false,
-                                             blending: THREE.AdditiveBlending });
-        m.toneMapped = false; m.rotation = q() * Math.PI * 2;
-        const sp = new THREE.Sprite(m); sp.frustumCulled = false; sp.visible = false; SV.gw.add(sp);
-        SV.gold.push({ sp, u: q() - 0.5, v: q() - 0.5, w: q(), turn: (q() - 0.5) * 1.6, rot: q() * 6.28 });
-      }
+      SV.goldS = sparkMake('the sparks in his breath', false); SV.goldV = plumeMake('his breath', false); SV.goldL = plumeMake('its light on the one he blesses', false, true); for (const S of [SV.goldL, SV.goldV, SV.goldS]) if (S) { SV.gw.add(S.q); SV.gold.push({ sp: S.q }); }
     }
     goldMake();
     /* THE FORCE'S OWN SHAPE in the vision, edged in the Pee's violet: the vision's own spirits (ctx.spirit: a glowing silhouette
@@ -977,15 +932,11 @@
       SVF.fxDoor = ctx.spirit(SVF.door, { color: ENT_RED, fill: 0.16, rim: 0.7, power: 1.6, flicker: 0.4, xray: 0.4 });
       SVF.fxWall = ctx.spirit(SVF.wall, { color: ENT_RED, fill: 0.2, rim: 0.65, power: 1.5, flicker: 0.45, xray: 0.4 });
       if (!SVF.fxDoor || !SVF.fxWall) { SVF.door.visible = SVF.wall.visible = false; SVF.door = SVF.wall = null; }
+      /* (v35.0: the thing itself, the dark in its doorway, what flies with it, and his breath as his open sight has it; the world's depth and the picture's size are those the vision hands every spirit) */
+      else { SMK.dep = SVF.fxWall.mats[0].uniforms; SV.thing = smokeVol('the thing itself'); SV.dark = smokeVol('the dark in its doorway'); SV.fly = sparkMake('what flies with it', true); SV.breathS = sparkMake('the sparks in his breath, in his sight', true); SV.breathV = plumeMake('his breath, in his sight', true);
+             for (const q of [SV.thing, SV.dark, SV.fly, SV.breathV, SV.breathS]) if (q) SV.g.add(q.q); SV.breath.push({ sp: SV.breathV.q }, { sp: SV.breathS.q }); }
     }
-    const _svE = new THREE.Vector3(), _svP = new THREE.Vector3();
-    /* one puff where it is now, as large and as strong as given, times the wave's reveal and its distance from the lens */
-    function svPut(f, x, y, z, size, a, rot, v, nearIn = 1.0) {
-      const d = Math.hypot(x - _svE.x, y - _svE.y, z - _svE.z);
-      const rev = 1 - Math.min(1, Math.max(0, (d - (v.r - 0.35)) / 0.7)), near = Math.min(1, Math.max(0, (d - 0.35) / nearIn));
-      f.sp.position.set(x, y, z); f.sp.scale.set(size, size, 1); f.sp.material.rotation = rot;
-      f.sp.material.opacity = Math.max(0, Math.min(1, a * rev * near)); f.sp.visible = f.sp.material.opacity > 0.004;
-    }
+    const _svE = new THREE.Vector3(), _svF = new THREE.Vector3();
     /* his breath going out as he blows (blow(): from the lens, along where he looks, level) */
     function svBreath() {
       if (!SV.g) return;
@@ -993,38 +944,21 @@
       SV.bd.set(0, 0, -1).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())); SV.bd.y = 0;
       if (SV.bd.lengthSq() < 1e-4) SV.bd.set(0, 0, -1); SV.bd.normalize(); SV.breathT = 0;
     }
-    /* (R24) ONE BREATH, laid at its time T (seconds since he blew; under 0, none): its puffs out from SV.bo along SV.bd (level,
-       unit), spreading over two and a half metres in about a second; `put` lays each (the vision's puffs through svPut, the
-       world's gold through goldPut); a0 its strength */
+    /* (R24) ONE BREATH, laid at its time T (seconds since he blew; under 0, none): out from SV.bo along SV.bd (level, unit), two and a half metres in about a second. `list` whose: the vision's or the world's; a0 its strength. (v35.0) A gold mist in threads with a few fine sparks in it, from his lips where he is seen, from under the lens where the lens is his eyes; on the fifth floor it goes in at 508's door and is seen through that door alone; over one he blesses (its strength under a third) it goes gently, wide and near;
+       and the light they give goes with them over the walls (breathLight) */
+    const BREATH_C = [1.0, 0.735, 0.29], BREATH_C_VIS = [1.0, 0.80, 0.36], WALL508 = [FL5.x + COR.x0, FL5.x + COR.x1, FL5.z + doorZ(3), DOOR_W / 2 - 0.01];
     function breathLay(list, put, T, a0) {
-      const sx = -SV.bd.z, sz = SV.bd.x;   // (across his look)
-      for (const f of list) {
-        if (!(T >= 0)) { f.sp.visible = false; continue; }
-        const u = Math.min(1, T / (0.75 + 0.35 * f.w)), e = 1 - Math.pow(1 - u, 2.2), dist = 0.45 + 2.6 * e;
-        _svP.copy(SV.bo).addScaledVector(SV.bd, dist);
-        const fade = Math.min(1, T / 0.12) * Math.pow(1 - u, 1.1);
-        put(f, _svP.x + sx * f.u * (0.15 + 0.9 * e), _svP.y - 0.22 + f.v * (0.12 + 0.6 * e), _svP.z + sz * f.u * (0.15 + 0.9 * e),
-            0.18 + 0.75 * e, a0 * fade, f.rot + f.turn * u);
-      }
+      const w = list === SV.gold, S = w ? SV.goldS : SV.breathS, V = w ? SV.goldV : SV.breathV; if (!S) return; if (!(T >= 0)) { S.q.visible = false; if (V) V.q.visible = false; if (w) { if (SV.goldL) SV.goldL.q.visible = false; breathLight(-1); } return; }
+      const his = Math.hypot(SV.bo.x - _svE.x, SV.bo.y - _svE.y, SV.bo.z - _svE.z) < 0.4, o = his ? 0.32 : -0.035, from = [SV.bo.x + SV.bd.x * o, SV.bo.y - (his ? 0.21 : 0.012), SV.bo.z + SV.bd.z * o], dir = [SV.bd.x, his ? 0.03 : -0.26, SV.bd.z];
+      const k = (w ? a0 / 0.42 : a0 / 0.65) * (1 - c01((T - 1.0) / 0.25)), soft = w && a0 < 0.33 ? 1 : 0, five = Math.abs(from[0] - FL5.x) < 1.2 && from[2] > FL5.z + COR.ze && from[2] < FL5.z + COR.zl ? WALL508 : null;
+      plumeLay(V, T, from, dir, soft ? 1.35 : 2.3, Math.min(1.2, k), soft, five, his ? 5.0 : 8.5); if (w) plumeLay(SV.goldL, T, from, dir, 1.35, soft ? 0.70 * k : 0, 1, null, 3.4); sparkLay(S, T, from, dir, 2.3, his ? 0.40 : 0.32, 0.55, 0.92, soft ? 0 : 0.6 * k, w ? BREATH_C : BREATH_C_VIS); if (w) breathLight(T, from, dir, 2.2, 0.42 * Math.min(1.2, k));
     }
-    /* a gold puff in the world's picture: as large and as strong as given, fading within a few centimetres of the lens */
-    function goldPut(f, x, y, z, size, a, rot) {
-      const d = Math.hypot(x - _svE.x, y - _svE.y, z - _svE.z), near = Math.min(1, Math.max(0, (d - 0.3) / 0.35));
-      f.sp.position.set(x, y, z); f.sp.scale.set(size, size, 1); f.sp.material.rotation = rot;
-      f.sp.material.opacity = Math.max(0, Math.min(1, a * near)); f.sp.visible = f.sp.material.opacity > 0.004;
-    }
-    /* 508's door in the vision: shut, a thin dark seeping out under it and up its face; open, a dark mass in its doorway; k its
+    /* (the puffs' own hand, which the films still name) */
+    function goldPut() {}
+    /* 508's door in the vision: shut, a thin dark seeping out under it over the tiles; open, a dark mass in its doorway, fingers of it over the sill; k its
        strength (the door's film raises and lowers it) */
-    const DSZ = [1, 1.3, 0.6], DAS = [0.42, 0.5, 0.5], DAO = [0.75, 0.6, 0.55];
     function doorPuffs(D, shut, t, v, k = 1) {
-      for (const f of SV.door) {
-        if (k <= 0.01) { f.sp.visible = false; continue; }
-        const u = ((t / 3.6 + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 1.3), rot = f.rot + f.turn * u;
-        /* (shut: out from under it and up its face, against the door's white in the vision's negative: laid along the floor
-           alone, black on the floor's dark grey, it was not seen, photographed on a phone; its red more than its black) */
-        if (shut) svPut(f, D.x - 0.04 - 0.1 * f.w * u, 0.04 + (0.08 + 0.5 * f.v) * u, D.z + (f.u - 0.5) * 0.8, (0.16 + 0.24 * u) * DSZ[f.c], k * env * DAS[f.c] * (1 - 0.5 * f.v * u), rot, v);
-        else svPut(f, D.x + 0.15 + 0.55 * f.w - 0.25 * u, 0.2 + 1.8 * f.v + 0.12 * u, D.z + (f.u - 0.5) * 0.8, (0.4 + 0.3 * u) * DSZ[f.c], k * env * DAO[f.c], rot, v);
-      }
+      SV.darkT = t; SV.darkAt = D; smokeLay(SV.dark, shut ? 2 : 1, D.x + (shut ? -0.004 : 0.02), 0, D.z, -1, 0, 0, 1, k * (shut ? 0.80 : 0.94), t, v.r);
       /* (R24: "Its current shape is weird": the hard-edged egg the vision's own spirit drew in the doorway, photographed, was it;
          kept registered, so the vision still draws its spirits' layer (R14: it draws it only while one is registered), never
          drawn) */
@@ -1034,18 +968,17 @@
        smoke a little taller than a man, narrow at its foot and its head and widest at its middle, black with a blood red
        through it and embers of a brighter red, every puff rising and turning about its middle. `at` where it stands
        ({ x, z }), k its strength (0..1), s how wide (1 a man's; the door's film widens it as it rushes the lens) */
-    const ESZ = [1, 1.1, 0.45], EAW = [0.78, 0.6, 0.72];
-    function entityAt(at, k, t, v, s = 1) {
+    /* (v35.0: ONE body, b_worldx_smoke.js; `way` the way it comes, unit, and `rush` how far it is drawn out behind itself along it: where neither is said it comes at the lens, and is drawn out as soon as it widens) */
+    function entityAt(at, k, t, v, s = 1, way = null, rush = null) {
       const on = !!at && k > 0.01;
       if (SVF.wall) SVF.wall.visible = false;                    // (its egg never drawn: kept registered only, as the door's above)
-      for (const f of SV.wall) {
-        if (!on) { f.sp.visible = false; continue; }
-        const u = ((t / (1.4 + 0.6 * f.sw) + f.ph) % 1 + 1) % 1, env = Math.pow(Math.sin(Math.PI * u), 0.7);
-        const h = f.v, prof = 0.14 + 0.3 * Math.sin(Math.PI * Math.min(1, 0.06 + h));
-        const ang = f.u * 6.2832 + t * (0.9 + 0.8 * f.sw) * (f.turn > 0 ? 1 : -1), rad = prof * (0.45 + 0.55 * f.w) * s;
-        svPut(f, at.x + Math.cos(ang) * rad, 0.12 + 1.9 * h + 0.32 * u, at.z + Math.sin(ang) * rad * 0.8,
-              (0.34 + 0.32 * u) * ESZ[f.c] * (0.75 + 0.25 * s), env * k * EAW[f.c], f.rot + f.turn * u * 2, v, 0.9);
-      }
+      if (SV.dark && SV.darkT !== t) SV.dark.q.visible = false;      // (the dark in the doorway stands only in a picture that lays it: left up by the door's film it filled the lens in ending C, where he stands in that very doorway)
+      if (!on || !SV.thing) { for (const q of [SV.thing, SV.fly]) if (q) q.q.visible = false; return; }
+      if (SV.dark && SV.dark.q.visible && SV.darkAt && getState() === 'cine') SV.dark.U.uK.value.x *= 0.10 + 0.90 * c01((at.x - SV.darkAt.x) / 0.9);      // (in a film the dark in the doorway draws together into it as it comes out, so that it stands black before the light behind it)
+      let dx = _svE.x - at.x, dz = _svE.z - at.z; const d = Math.hypot(dx, dz) || 1e-4, q = c01((d - 0.35) / 0.6); _svF.set(0, 0, -1).transformDirection(camera.matrixWorld); const f = Math.hypot(_svF.x, _svF.z) || 1;
+      if (way) { dx = way[0]; dz = way[1]; } else { dx = dx / d * q - _svF.x / f * (1 - q); dz = dz / d * q - _svF.z / f * (1 - q); const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; }
+      const r = rush == null ? c01((s - 1) / 0.35) : rush; smokeLay(SV.thing, 0, at.x, 0, at.z, dx, dz, r, s, k, t, v.r, getState() === 'cine' ? 0.45 + 0.55 * Math.min(1, r * 2.5) : 0.30 * c01((3.0 - d) / 1.6));      // (it comes at him with something like a face; where it only stands, in play, no more than a hint of one, close to: he cannot make out what it is, and says so)
+      sparkLay(SV.fly, t, [at.x, 0, at.z], [dx, 0, dz], 0.25 + 1.9 * r, 0.46 * s, 0, 1.0, k * 0.80, [0.94, 0.17, 0.07], 1);
     }
     function svTick(wdt) {
       if (!SV.g) return;
@@ -1067,14 +1000,14 @@
          flicker as it shows and going as it goes; thrown back by a blow, it goes back to the door fading; reaching him, it
          passes through him and is gone */
       const A = back.app;
-      let at = null, k = 0;
+      let at = null, k = 0, way = null, rush = 0;
       if (A) { const T = A.t, sh = appShow(); at = A;
         k = T < 0.18 ? (T / 0.18) * (Math.sin(T * 95) > -0.3 ? 1 : 0.35) : T < sh ? 1 : T < sh + 0.22 ? 1 - (T - sh) / 0.22 : 0; }
-      else if (SV.recede) { const r = SV.recede, u = Math.min(1, r.t / 0.8); at = { x: r.x, z: r.z + (r.toZ - r.z) * (1 - (1 - u) * (1 - u)) }; k = 1 - u; }
-      else if (SV.land) { at = { x: SV.land.x, z: SV.land.z + 0.4 + 2.0 * SV.land.t }; k = 1 - SV.land.t / 0.5; }
-      entityAt(at, k, t, v, 1);
+      else if (SV.recede) { const r = SV.recede, u = Math.min(1, r.t / 0.8); at = { x: r.x, z: r.z + (r.toZ - r.z) * (1 - (1 - u) * (1 - u)) }; k = 1 - u; way = [0, Math.sign(r.toZ - r.z) || -1]; rush = 0.9 * Math.min(1, r.t / 0.12); }
+      else if (SV.land) { at = { x: SV.land.x, z: SV.land.z + 0.4 + 2.0 * SV.land.t }; k = 1 - SV.land.t / 0.5; way = [0, 1]; rush = 0.9; }
+      entityAt(at, k, t, v, 1, way, rush);
       /* his breath: out from the lens along his look, spreading, over a second (R24: gold) */
-      breathLay(SV.breath, (f, x, y, z, size, a, rot) => svPut(f, x, y, z, size, a, rot, v, 0.25), SV.breathT, 0.65);
+      breathLay(SV.breath, null, SV.breathT, 0.65);
     }
     function svReset() { SV.t = 0; SV.recede = null; SV.land = null; SV.breathT = -1; if (SV.g) SV.g.visible = false; if (SV.gw) SV.gw.visible = false; }
 

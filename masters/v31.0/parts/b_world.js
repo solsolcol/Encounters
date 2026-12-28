@@ -1848,7 +1848,7 @@
     function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
-    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt, key: keyOn, doorGlass, plantAside, chairB, lightTable,
+    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, tubeK, tubesAll, curtainsAt, key: keyOn, doorGlass, plantAside, chairB, lightTable, lightCube, wallNear,
                     clock: wallClockAt, fanAt, mistAt, tv508, mist508, FLOORS, ROOMS,
                     place: { FL3, FL5, LOB, R214, COR, BAYS, CAR, RIN, LB, COUNTER, ST, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), clock: clockText, pocket: pocketW, waiting: [...waiting],

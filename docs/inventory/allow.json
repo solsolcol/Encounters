@@ -1,6 +1,38 @@
 {
  "e5c3": [
   {
+   "what": "word gone from the code: \"e5c3 sprite laid by its strength\"",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing and his breath were fifty-six and sixteen round puffs, and are one torn body of black and red smoke with something like a face in it, and a stream of gold sparks (b_worldx_smoke.js); this was the puffs' own paint"
+  },
+  {
+   "what": "table gone: DSZ",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing and his breath were fifty-six and sixteen round puffs, and are one torn body of black and red smoke with something like a face in it, and a stream of gold sparks (b_worldx_smoke.js); this was how large the doorway's puffs were"
+  },
+  {
+   "what": "table gone: DAS",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing and his breath were fifty-six and sixteen round puffs, and are one torn body of black and red smoke with something like a face in it, and a stream of gold sparks (b_worldx_smoke.js); this was how strong they were with the door shut"
+  },
+  {
+   "what": "table gone: DAO",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing and his breath were fifty-six and sixteen round puffs, and are one torn body of black and red smoke with something like a face in it, and a stream of gold sparks (b_worldx_smoke.js); this was how strong they were with it open"
+  },
+  {
+   "what": "table gone: ESZ",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing and his breath were fifty-six and sixteen round puffs, and are one torn body of black and red smoke with something like a face in it, and a stream of gold sparks (b_worldx_smoke.js); this was how large the thing's puffs were"
+  },
+  {
+   "what": "table gone: EAW",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing and his breath were fifty-six and sixteen round puffs, and are one torn body of black and red smoke with something like a face in it, and a stream of gold sparks (b_worldx_smoke.js); this was how strong they were"
+  },
+  {
+   "what": "prop gone: card 4 the force and his breath i<e5c3: 86 -> 0",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: the thing, the dark in its doorway and his breath in his open sight were eighty-six flat round puffs, and are six things that stand in the room: one body of smoke, the dark in its doorway, his breath, and the embers and fine sparks with them (b_worldx_smoke.js), at the same places and seconds"
+  },
+  {
+   "what": "prop gone: card 4 his breath, gold, out of S<e5c3: 16 -> 0",
+   "his": "his R24 (\"Make the entity some sort of red and black smoke entity. Its current shape is weird\"; \"Make the blowing effect more golden\") and his 28 Dec 2026 (\"I barely see any improvements\"): nothing is gone: his gold breath with his sight shut was sixteen flat round puffs, and is one gold mist in threads with a few fine sparks in it (b_worldx_smoke.js), at the same places and seconds"
+  },
+  {
    "what": "prop gone: Buffer 1068 the third floor<e5c3: 1 -> 0",
    "his": "R242 (\"you can add more things or new things or improve, enhance, refine, upgrade\"): nothing is gone: a floor's still pieces are one made thing for each paint, and what was added is in it now: the corridor's call buttons that face whoever waits, a ring round each and which way it calls. No space that was filled is empty (the guard's own cubes)"
   },
