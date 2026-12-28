@@ -79,8 +79,8 @@ assets/e4boym.4723e4db68.glb
 assets/e4bucha.9a743443d2.glb
 assets/e4buddha.a92a9300fa.glb
 assets/e4buffalo.1726a6060a.glb
-assets/e4c1.3b7851b0a0.js
-assets/e4c2.e8fb9545fd.js
+assets/e4c1.380aa56f43.js
+assets/e4c2.8b4ca51f53.js
 assets/e4c3.b2ad25333e.js
 assets/e4c4.76c7daa790.js
 assets/e4c5.b01e74e040.js
@@ -214,7 +214,7 @@ assets/e4yaam.8357a434ab.glb
 assets/e5c1.62d8f14837.js
 assets/e5c2.cc444377d0.js
 assets/e5c3.fb087d5bc9.js
-assets/e5c4.84fac4d45a.js
+assets/e5c4.7c25d91dee.js
 assets/e5c5.90175bf30c.js
 assets/encik.c57480426b.glb
 assets/encik2.935dd08eea.glb
@@ -306,7 +306,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.84a8599bcc.js
+assets/game.6b1ca893b5.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb
