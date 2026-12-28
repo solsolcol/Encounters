@@ -1,0 +1,15 @@
+{
+ "id": "28090001-BODY",
+ "by": "BODY",
+ "commit": "e2183d004bf992c6669fefc8a082809d73525cbd",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "carry",
+   "run": "base64 -d farm-with/c3.b64 | tar xz -C /root/body/x && ls /root/body/x | head -40",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "28090001-BODY.patch"
+}
