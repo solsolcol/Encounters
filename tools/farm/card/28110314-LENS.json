@@ -1,0 +1,15 @@
+{
+ "id": "28110314-LENS",
+ "by": "LENS",
+ "commit": "c0f9d0a525c1a61facb3cdfa5df644648090310e",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "looks before",
+   "run": "bash tools/films/board.sh e5c4 opening with=farm-with/looks.js",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28110314-LENS.patch"
+}
