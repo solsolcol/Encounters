@@ -65,8 +65,10 @@
         keyAt(T.spirit - 0.01, 'street', [X - 3.6, 2.15, Z + 10.4], [X + 0.9, 3.0, Z + 3.0], { fp: 60, fd: 48, atP: [X + 1.6, 2.6, Z + 3.0] }),
         key0(T.spirit, 'spirit', FP.spirit, { fp: 48, fd: 40 }),
         keyAt(T.glass - 0.01, 'spirit', [FP.spirit.eye[0] - 0.2, FP.spirit.eye[1] + 0.05, FP.spirit.eye[2] - 0.5], FP.spirit.at, { fp: 46, fd: 38 }),
-        key0(T.glass, 'glass', FP.glass, { fp: 56, fd: 46 }),
-        keyAt(T.lift - 0.01, 'glass', [FP.glass.eye[0], FP.glass.eye[1], FP.glass.eye[2] - 1.2], FP.glass.at, { fp: 54, fd: 44 }),
+        /* (v35.0: a step to the left and nearer: one of the lobby's pillars stood down the middle of this picture, between the lens and the counter she reads at. The lens is past it from the first picture now, and past the tall plant inside the door as well (a leaf of it lay green across the picture's foot), a hand's breadth higher; and as it comes in it goes a little to the left of where it was, so that
+           the counter's high ledge does not come between it and her: what is seen is the counter, her at it, and the lift) */
+        key0(T.glass, 'glass', { eye: [FP.glass.eye[0] - 1.65, FP.glass.eye[1] + 0.1, FP.glass.eye[2] - 1.2], at: [FP.glass.at[0] - 0.85, FP.glass.at[1], FP.glass.at[2] - 1.2] }, { fp: 56, fd: 46 }),
+        keyAt(T.lift - 0.01, 'glass', [FP.glass.eye[0] - 1.8, FP.glass.eye[1] + 0.1, FP.glass.eye[2] - 2.3], [FP.glass.at[0] - 0.75, FP.glass.at[1] + 0.02, FP.glass.at[2] - 1.0], { fp: 49, fd: 42 }),
         key0(T.lift, 'liftUp', FP.liftUp, { fp: 70, fd: 60 }),
         /* (R10) held on the number as it climbs; then, as the doors slide open, a slow push and the eye lowered down the
            corridor its lights are stuttering on in */
@@ -278,7 +280,7 @@
     function picLift(T) {
       /* (v35.0: Desmond is seen. While he is quiet the lens lifts from the shutting doors to the floor's number over them, his shape in the steel under it; on his own line, "Brother... what was that?", it is on his face, turned to him, and stays there through the answer, which lands on him; then he
          has turned back to the doors and the number falls, floor by floor, over the two of them) */
-      const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.30, 1.56, DZ + 1.38], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.05, 1.55, EB[2] - 0.07];
+      const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.345, 1.56, DZ + 1.44], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.01, 1.55, EB[2] - 0.07];
       const EC = [FL5.x - 0.32, 1.60, DZ + 1.46];
       const keys = [
         /* (the doors closing on the corridor, Desmond beside him kept out of it: aimed toward him, a desktop's wide frame cut his
@@ -288,10 +290,13 @@
         keyAt(1.2, 'car5', [FP.car5.eye[0] + 0.01, FP.car5.eye[1], FP.car5.eye[2] + 0.01], [FP.car5.at[0] - 0.34, 1.51, FP.car5.at[2]], { fp: 66, fd: 56 }),
         keyAt(FACE - 0.01, 'car5', [FP.car5.eye[0] + 0.03, FP.car5.eye[1], FP.car5.eye[2] + 0.03], [FL5.x - 0.117, 1.818, DZ - 0.03], { fp: 65, fd: 55, atP: [FL5.x + 0.047, 1.79, DZ - 0.01] }),
         /* (R17: from the chest up, no hand) */
-        keyAt(FACE, 'carFace', EB, faceStand(EB, HB, [46, 36], [0.06, 0.17], [0.20, 0.24]), { cut: true, fp: 46, fd: 36 }),
-        keyAt(T.down - 0.01, 'carFace', EB2, faceStand(EB2, HB, [44, 34], [0.05, 0.15], [0.20, 0.23]), { fp: 44, fd: 34 }),
+        keyAt(FACE, 'carFace', EB, faceStand(EB, HB, [49, 36], [0.06, 0.17], [0.20, 0.24]), { cut: true, fp: 49, fd: 36 }),
+        keyAt(T.down - 0.01, 'carFace', EB2, faceStand(EB2, HB, [48, 34], [0.05, 0.15], [0.20, 0.23]), { fp: 48, fd: 34 }),
+        /* (the ride down begins as it always has, over his shoulder on the lit buttons; then, from behind it, the number falling over the doors and his shape in them) */
+        keyAt(T.down, 'carBtn', [FP.car5.eye[0] - 0.07, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.41, 1.49, DZ + 0.73], { cut: true, fp: 66, fd: 52, hold: [[FL5.x + 0.41, 1.51, DZ + 0.73, 0.13]] }),
+        keyAt(T.down + 1.34, 'carBtn', [FP.car5.eye[0] - 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.41, 1.49, DZ + 0.73], { fp: 65, fd: 51, hold: [[FL5.x + 0.41, 1.51, DZ + 0.73, 0.13]] }),
         /* (from behind his shoulder: the number counting down over the doors, his shape in them; a phone's narrow frame holds the number and the shape) */
-        keyAt(T.down, 'carDown', EC, [FL5.x + 0.201, 1.767, DZ + 0.392], { cut: true, fp: 66, fd: 56, atP: [FL5.x - 0.032, 1.746, DZ + 0.304] }),
+        keyAt(T.down + 1.35, 'carDown', EC, [FL5.x + 0.201, 1.767, DZ + 0.392], { cut: true, fp: 66, fd: 56, atP: [FL5.x - 0.032, 1.746, DZ + 0.304] }),
         keyAt(T.lobby - 0.01, 'carDown', [EC[0] + 0.03, EC[1], EC[2] - 0.05], [FL5.x + 0.19, 1.80, DZ + 0.392], { fp: 65, fd: 55, atP: [FL5.x - 0.03, 1.77, DZ + 0.304] }),
         key0(T.lobby, 'carL', FP.carL, { fp: 66, fd: 56 }),
         keyAt(T.end, 'carL', [STATION.lift.at.x, EYE, STATION.lift.at.z], [LOB.x - 1.2, 1.35, LOB.z - 4.0], { fp: 72, fd: 72 })
@@ -614,7 +619,7 @@
         /* (Desmond talking is seen from the chest up: his talking take presses an elbow 3 to 7 cm into his side at his waist,
            measured where the picture shows it at the counter, in 214 and at dawn: tools/probes/e5c3arms.mjs; R7) */
         keyAt(T.ds53A1, 'desmond', ZD, headAt('desmond', DS.x, DS.z, 0.02, 0.15, DSry), { cut: true, fp: 48, fd: 44, hold: [headAt('desmond', DS.x, DS.z, 0, 0.14, DSry)] }),
-        keyAt(T.r214, 'r214', E214, headAt('desmond', D214.x, D214.z, 0.02, 0.15, D214ry), { cut: true, fp: 22, fd: 19, hold: [headAt('desmond', D214.x, D214.z, 0, 0.14, D214ry)] }),
+        keyAt(T.r214, 'r214', E214, headAt('desmond', D214.x, D214.z, 0.02, 0.15, D214ry), { cut: true, fp: 24.5, fd: 19, hold: [headAt('desmond', D214.x, D214.z, 0, 0.14, D214ry)] }),
         keyAt(T.window, 'window', FP.window.eye, FP.window.at, { cut: true, fp: 60, fd: 50 }),
         keyAt(T.dawn - 0.01, 'window', [FP.window.eye[0] + 0.3, FP.window.eye[1], FP.window.eye[2] - 0.05], FP.window.at, { fp: 58, fd: 48 }),
         keyAt(T.dawn, 'spirit', [X + 2.45, EYE, Z + 5.85], [X + 3.4, 1.6, Z + 4.0], { cut: true, fp: 50, fd: 44, hold: [[X + 3.4, 1.85, Z + 3.9, 0.32], headAt('pim', PIMd.x, PIMd.z, 0, 0.15, Math.PI)] }),
@@ -659,7 +664,7 @@
       /* (the two on the sofa seen along it from its end, so both stand in a phone's narrow frame: from in front of it they
          stood a metre and more apart across his sight, a sliver at each edge; Pim beside him for her line) */
       const SOFA = { lily: { x: X + 1.86, z: TVZ - 0.55 }, desmond: { x: X + 1.86, z: TVZ + 0.55 } }, PIMs = { x: X + 3.45, z: TVZ + 1.6 };
-      const SIT = [X + 2.85, 1.2, TVZ + 2.3];
+      const SIT = [X + 3.15, 1.2, TVZ + 2.56];      // (v35.0: a step round to her other side, no nearer: the dark television stood behind her hair like a hat)
       /* (the two seated are seen one at a time, from the chest up, from where he sits across the low table: Meshy's sitting
          take rests their hands on their thighs a little into them, so no shot of the sofa shows a hand (R17), and a phone's
          narrow frame cannot hold the two side by side from the chest up) */
@@ -691,7 +696,7 @@
         keyAt(LYCUT, 'lily', DOOR, headAt('lily', LY.x, LY.z, -0.02), { cut: true, fp: 28, fd: 24, hold: [headAt('lily', LY.x, LY.z, 0, 0.14)] }),
         keyAt(T.lobby, 'sofaLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(T.pm53B1 - 0.21, 'sofaLily', [LYs[0] - 0.15, LYs[1], LYs[2] + 0.04], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
-        keyAt(T.pm53B1 - 0.2, 'pim', SIT, headAt('pim', PIMs.x, PIMs.z, -0.02, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2])), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]))] }),
+        keyAt(T.pm53B1 - 0.2, 'pim', SIT, ((h) => () => (camera.aspect < 1 ? h : [h[0] - 0.086, h[1], h[2] - 0.027]))(headAt('pim', PIMs.x, PIMs.z, -0.02, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]))), { cut: true, fp: 50, fd: 44, hold: [headAt('pim', PIMs.x, PIMs.z, 0, 0.15, faceTo(PIMs.x, PIMs.z, SIT[0], SIT[2]))] }),
         keyAt(T.whisper, 'itiLily', LYs, LYsAt, { cut: true, fp: 30, fd: 24, hold: [LYh] }),
         keyAt(half - 0.01, 'itiLily', [LYs[0] - 0.12, LYs[1], LYs[2] + 0.03], LYsAt, { fp: 29, fd: 23, hold: [LYh] }),
         keyAt(half, 'itiDes', DSs, DSsAt, { cut: true, fp: 30, fd: 24, hold: [DSh] }),
@@ -818,7 +823,7 @@
        not listen, and that he should have just walked away */
     function endC(T) {
       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
-      const CARe = [CAR.x - 0.07, EYE, CAR.z], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };      // (v35.0: his eyes go the 7 cm with Desmond, who is out of the car's wall: the same picture of him; here and in D)
+      const CARe = [CAR.x - 0.07, EYE, CAR.z + 0.14], D = { x: FL5.x + COR.x1, z: FL5.z + doorZ(3) };      // (v35.0: his eyes go the 7 cm with Desmond, who is out of the car's wall: the same picture of him; here and in D)
       const ZA = [X - 3.25, EYE, Z - 3.5];
       /* (the fifth floor's car read from its own film place: CAR here is the lobby lift's station, whose z1 is no number:
          build 29's first pictures had no camera at all in these shots) */
@@ -846,7 +851,7 @@
       const LD = { x: CAR.x, z: CAR.z + 0.95 }, LIFTEYE = [LD.x + 0.45, EYE, LD.z + 3.2], LIFTAT = [LD.x, 1.6, LD.z];
       const L = T.zv53C2;
       const keys = [
-        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
+        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 63, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
         /* the fifth floor: in the car as its doors slide open, a slow lean toward them */
         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
@@ -973,7 +978,7 @@
     }
     function endD(T) {
       const X = LOB.x, Z = LOB.z, PIM = STATION.lift.pim, CAR = STATION.lift.at, DSc = STATION.lift.desmond;
-      const CARe = [CAR.x - 0.07, EYE, CAR.z], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
+      const CARe = [CAR.x - 0.07, EYE, CAR.z + 0.14], DZ = FL5.z + doorZ(3), D = { x: FL5.x + COR.x1, z: DZ };
       const ZA = [X - 3.25, EYE, Z - 3.5], DS = { x: X - 3.0, z: Z - 4.32 }, ZD = [ZA[0] + 0.12, ZA[1], ZA[2]];
       const BAG = { x: FL5.x + 4.22, z: FL5.z + BAYS[3][1] + 1.0 };     // (b_world.js's dbag: in the aisle between the beds)
       /* (R45: the fifth floor's car, its doors sliding open; the walk out and down the corridor; the last of it, turning into
@@ -1005,7 +1010,7 @@
       const DAWN = [X + 2.05, EYE, Z + 4.75], DSd = { x: X + 1.28, z: Z + 4.18 };
       const DSry = faceTo(DS.x, DS.z, ZD[0], ZD[2]), PIMry = faceTo(PIM.x, PIM.z, ZA[0], ZA[2]), DSdry = faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]);
       const keys = [
-        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 60, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
+        keyAt(0, 'desmond', CARe, headAt('desmond', DSc.x, DSc.z, 0.02, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2])), { cut: true, fp: 63, fd: 52, hold: [headAt('desmond', DSc.x, DSc.z, 0, 0.15, faceTo(DSc.x, DSc.z, CARe[0], CARe[2]))] }),
         keyAt(T.up, 'car5', C5, C5at, { cut: true, fp: 62, fd: 52, flow: true }),
         keyAt(T.out, 'car5', [C5[0] + 0.03, C5[1], C5[2] - 0.35], C5at, { fp: 61, fd: 51, flow: true }),
         keyAt(T.out + 1.3, 'walk5', W1, [FL5.x + 0.3, 1.42, D.z - 2.0], { fp: 62, fd: 52, flow: true }),
