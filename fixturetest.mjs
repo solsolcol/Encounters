@@ -2667,6 +2667,19 @@ for (const [name, cineOn] of [['smearCineOff', false], ['smearCineOn', true]]) {
       return C.cine >= 3 && (cineOn ? C.d1 - C.d0 >= 2 && typeof C.pop === 'number' && C.pop > 0 && C.red >= 1 : C.d1 === C.d0 && C.pop === false && C.red === 0); }, cineOn);
   await until(() => !window.__enc.cold().smear.tex, 20000).catch(() => {});
 }
+/* v35.0 · THE HUNDRED-AND-TWENTY-FIFTH SEAM · MOTION BLUR ON WHOEVER IS THROWN (Chad's R299: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur for cinematic effect"). A film that says nothing of it, and one that says other things but not that: nothing is drawn, read or
+   made. With a row (`blur`): while its seconds run the lens's own way is drawn out, and somebody (the drum) apart from the place; outside them nothing; when it is over nothing of it is left. And in play, kit.streak: for as long as it was asked, and no longer. No fault of the graphics chip either way */
+for (const [name, how] of [['streakAbsent', null], ['streakUnsaid', {}], ['streakOn', { blur: [[2.0, 3.2, { k: 2, who: 'drum' }]] }]]) {
+  K[name] = await p.evaluate(async (how) => { const e = window.__enc, C = e.chapter, had = C.filmLife, S = e.streak.S, gap = S.gap, frame = () => new Promise(r => requestAnimationFrame(r)); S.gap = 9;
+    if (how) C.filmLife = { life: how.blur ? { blur: how.blur.map(([a, b, o]) => [a, b, Object.assign({}, o, { who: [s => s.drum] })]) } : { hand: 0.4 } }; else delete C.filmLife;
+    try { const d0 = S.drawn, m0 = S.moved, on = [], ok = e.kit.film('life'); if (!ok) return false; let n = 0; for (const T = performance.now(); performance.now() - T < 60000;) { await frame(); if (e.getState() === 'play' && n) break; if (e.getState() !== 'cine') continue; n++; on.push([e.cine.active() ? e.cine.t() : -1, S.on, S.drawn - d0]); }
+      for (let i = 0; i < 4; i++) await frame(); const early = on.filter(q => q[0] >= 0 && q[0] < 1.7), late = on.filter(q => q[0] > 3.5), r = { n, drawn: S.drawn - d0, moved: S.moved - m0, early: early.some(q => q[1]), late: late.some(q => q[1]), after: S.on, ok: S.ok, err: S.err }; console.log('streak', JSON.stringify({ how: !!(how && how.blur), r }));
+      return n > 6 && S.ok && !S.err && !S.on && (how && how.blur ? r.drawn >= 2 && r.moved >= 2 && !r.early && !r.late : r.drawn === 0 && r.moved === 0 && !on.some(q => q[1])); }
+    finally { S.gap = gap; if (had === undefined) delete C.filmLife; else C.filmLife = had; } }, how);
+}
+K.streakPlay = await p.evaluate(async () => { const e = window.__enc, S = e.streak.S, gap = S.gap, frame = () => new Promise(r => requestAnimationFrame(r)), d = e.stage.drum, x = d.position.x; S.gap = 9;
+  try { const d0 = S.drawn, m0 = S.moved; e.kit.streak({ on: d, k: 1, secs: 1.5 }); for (const T = performance.now(); performance.now() - T < 1300;) { d.position.x += 0.05; await frame(); } const r = { drawn: S.drawn - d0, moved: S.moved - m0, on: S.on }; for (const T = performance.now(); performance.now() - T < 1500 || S.on;) { await frame(); if (performance.now() - T > 20000) break; }
+    const d1 = S.drawn; await frame(); await frame(); r.after = S.on; r.still = S.drawn - d1; console.log('streakPlay', JSON.stringify(r)); return r.drawn >= 1 && r.moved >= 1 && !r.after && r.still === 0 && S.ok; } finally { S.gap = gap; d.position.x = x; e.kit.streak(null); } });
 /* v28.0 · THE SEVENTY-THIRD SEAM — a film laid at its first instant (`layFirst`). Asked for with it, the fixture's `lay`
    film's first track (the drum turned to 0.9) stands the moment kit.film returns; asked for without it, the drum stands
    as play left it until the film's first frame is drawn (absent = unchanged: the check that it discriminates); each

@@ -5177,12 +5177,12 @@
     /* ---------------------------------------------- THE TAXI AT ITS STAND. Its one colour was laid over the whole picture of a silver car. Now it is laid on what is painted metal alone (told by the picture and by where it is: the wheels stand at 1.34 m and 1.18 m either side of its middle): its glass is dark, its tyres black, its wheels grey steel, its plate white; its tail lamps are on, for a man who waits
        for a fare sits with them on; its sign green letters on a dark box. (Its glass is a picture, and nobody is seen through it) */
     function taxi54v(g, m) {
-      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.030, 0.082, 0.235) }, uTxL: { value: 0.30 } };
+      g.updateWorldMatrix(true, false); const U = { uTxI: { value: g.matrixWorld.clone().invert() }, uTxC: { value: new THREE.Vector3(0.0105, 0.0190, 0.0420) } /* (two stops under what it was, and dirtier: a car that has driven all day, parked a good way from the lamp; DIR's readers had it the brightest, cleanest thing in five pictures) */, uTxL: { value: 0.30 } };
       m.traverse(o => { if (!o.isMesh || !o.material) return; for (const mt of [].concat(o.material)) { mt.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vTx; uniform mat4 uTxI;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvTx = (uTxI * modelMatrix * vec4(transformed, 1.0)).xyz;');
           sh.fragmentShader = 'varying vec3 vTx; uniform vec3 uTxC; uniform float uTxL;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
 float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)), sat = (l - min(c.r, min(c.g, c.b))) / max(l, 1e-4), wh = step(0.58, abs(vTx.x)) * (1.0 - smoothstep(0.335, 0.350, min(length(vTx.zy - vec2(-1.338, 0.325)), length(vTx.zy - vec2(1.182, 0.325)))));
   float plate = smoothstep(0.50, 0.68, l) * step(1.95, abs(vTx.z)) * step(abs(vTx.x), 0.21) * step(0.69, vTx.y) * step(vTx.y, 0.84); txR = smoothstep(0.42, 0.68, sat) * smoothstep(0.05, 0.13, c.r) * step(1.35, vTx.z);
-  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l), body); }`)
+  float body = smoothstep(0.085, 0.20, l) * (1.0 - smoothstep(0.30, 0.50, sat)) * (1.0 - wh) * (1.0 - plate) * smoothstep(0.17, 0.21, vTx.y); diffuseColor.rgb = mix(c * mix(vec3(0.62), vec3(0.30, 0.31, 0.33), wh), uTxC * (0.55 + 1.15 * l) * mix(vec3(0.62, 0.58, 0.50), vec3(1.0), smoothstep(0.24, 0.74, vTx.y + 0.05 * sin(vTx.z * 9.0 + 2.0 * sin(vTx.x * 7.0)))), body); }`)
             .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.014, 0.006) * txR * uTxL * (0.25 + 2.1 * diffuseColor.r);'); if (!sh.fragmentShader.includes('txR * uTxL')) throw new Error('e5c4: three writes its light otherwise now: b_worldv_village.js'); }; mt.customProgramCacheKey = () => 'taxi54v'; mt.needsUpdate = true; } });
       const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); for (const s of [-1, 1]) { const p = P(0.68 * s, 0.80, 2.16); glow(p.x, p.y, p.z + 0.03, 0.22, 0xff2412, 0.10, 'lamps', gR); }
       /* its number: letters no car here can have (the last one is never given) */
@@ -5192,7 +5192,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        tube over every other door and falling dark between them; its doors behind their gates, an altar's small red lamp by one in seven; its windows behind bars, four in five asleep behind a curtain of their own colour, one awake: a warm lamp, a cold tube, a curtain half drawn; plants along the parapet, washing on a line, a pole of it put out over the edge.
        Ten flats a floor, and the same ten turned about for the other half */
     function blockNight54v(seed) {
-      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H);
+      const W = 2048, H = 512, pm = W / 38, fh = H / 3, [c, x] = wCanvas(W, H), r = rng(seed), q3 = rng(seed + 71); x.clearRect(0, 0, W, H);
       const col = (a, k) => `rgb(${a.map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(',')})`, CURT = [[176, 160, 128], [96, 112, 140], [138, 74, 66], [112, 128, 98], [168, 132, 92], [120, 108, 126]], CLOTH = [[150, 60, 54], [66, 88, 128], [196, 190, 176], [176, 140, 64], [84, 110, 92], [120, 118, 122], [70, 66, 74]];
       for (let f = 0; f < 3; f++) { const y0 = f * fh, yo = y0 + 0.10 * fh, ho = 0.555 * fh, LA = [];
         for (let b = 0; b < 10; b++) if ((b + f) % 2 === 0 ? r() < 0.86 : r() < 0.14) LA.push([(b + 0.5) * 3.8 + (r() - 0.5) * 0.7, 0.75 + r() * 0.4, r() < 0.3]);
@@ -5205,9 +5205,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
             if (r() < 0.15) { const gx = X(1.56), gy = yo + 0.20 * fh, g = x.createRadialGradient(gx, gy, 1, gx, gy, 0.5 * pm); g.addColorStop(0, 'rgba(255,70,36,0.85)'); g.addColorStop(0.25, 'rgba(236,48,22,0.36)'); g.addColorStop(1, 'rgba(220,40,20,0)'); x.fillStyle = g; x.fillRect(gx - pm, gy - pm, 2 * pm, 2 * pm); x.fillStyle = '#ffb08a'; x.fillRect(gx - 3, gy - 3, 6, 6); } }
           /* its window */
           { const wx = X(1.8), ww = 1.5 * pm, wy = yo + 0.105 * fh, wh = 0.30 * fh, st = r(), C = CURT[Math.floor(r() * CURT.length)], fold = (a, w, k, tint) => { for (let q = 0; q < w; q += 3) { const m = 0.78 + 0.22 * Math.sin((q + a) * 0.62 + 1.3 * Math.sin(q * 0.13)); x.fillStyle = col(tint, k * m); x.fillRect(wx + a + q, wy, 3, wh); } };
-            if (st < 0.21) { const T = st < 0.10 ? [255, 206, 138] : st < 0.16 ? [226, 236, 246] : [232, 156, 88], g = x.createRadialGradient(wx + ww * 0.5, wy + wh * 0.5, 4, wx + ww * 0.5, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},0.30)`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
-              x.fillStyle = col(T, 0.94); x.fillRect(wx, wy, ww, wh); x.fillStyle = col(T, 0.52); x.fillRect(wx, wy + wh * 0.70, ww, wh * 0.30); x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.72, [T[0], T[1] * 0.9, T[2] * 0.8]); }
-            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = 0.17 + 0.40 * kw; fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
+            if (st < 0.21) { /* (DIR's readers, 28 Dec 2026: "a flat even grid of the same dim windows": an old bulb, a white tube, a television in the dark, a lamp on a table: each its own strength, its lamp at its own height, a blind down as far as somebody left it) */
+              const kind = Math.floor(q3() * 4), T = [[255, 186, 104], [222, 234, 250], [146, 172, 240], [255, 212, 156]][kind], bo = [0.95, 1.05, 0.50, 0.72][kind] * (0.72 + 0.4 * q3()), lu = 0.2 + 0.6 * q3(), lv = [0.16, 0.04, 0.80, 0.62][kind], bl = q3() < 0.55 ? 0.12 + 0.50 * q3() : 0, g = x.createRadialGradient(wx + ww * lu, wy + wh * 0.5, 4, wx + ww * lu, wy + wh * 0.5, 1.5 * pm); g.addColorStop(0, `rgba(${T.join(',')},${0.32 * bo})`); g.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g; x.fillRect(wx - pm, wy - pm * 0.8, ww + 2 * pm, wh + 1.6 * pm);
+              x.fillStyle = col(T, 0.34 * bo); x.fillRect(wx, wy, ww, wh); { const g2 = x.createRadialGradient(wx + ww * lu, wy + wh * lv, 2, wx + ww * lu, wy + wh * lv, ww * 0.95); g2.addColorStop(0, `rgba(${T.map(v => Math.min(255, v + 30)).join(',')},${Math.min(1, bo)})`); g2.addColorStop(0.35, `rgba(${T.join(',')},${0.62 * bo})`); g2.addColorStop(1, `rgba(${T.join(',')},0)`); x.fillStyle = g2; x.fillRect(wx, wy, ww, wh); } if (bl) { x.fillStyle = col([T[0], T[1] * 0.92, T[2] * 0.82], 0.46 * bo); x.fillRect(wx, wy, ww, wh * bl); x.fillStyle = 'rgba(20,16,12,0.5)'; x.fillRect(wx, wy + wh * bl - 1.5, ww, 1.5); } x.fillStyle = 'rgba(48,36,26,0.62)'; x.fillRect(wx + ww * (0.2 + r() * 0.4), wy + wh * 0.42, ww * 0.16, wh * 0.58); const h = 0.24 + r() * 0.5; fold(0, ww * h * (0.5 + q3()), 0.52 * bo, [T[0], T[1] * 0.9, T[2] * 0.8]); if (r() < 0.6) fold(ww * 0.80, ww * 0.20, 0.52 * bo, [T[0], T[1] * 0.9, T[2] * 0.8]); }
+            else { x.fillStyle = col([26, 30, 36], 0.5 + kw * 0.5); x.fillRect(wx, wy, ww, wh); const h = 0.45 + r() * 0.55, k = (0.17 + 0.40 * kw) * (0.36 + 1.05 * q3()); fold(0, ww * h * 0.5, k, C); fold(ww * (1 - h * 0.5), ww * h * 0.5, k, C); }
             x.strokeStyle = 'rgba(16,15,14,0.62)'; x.lineWidth = 1.7; for (let q = 1; q < 11; q++) { x.beginPath(); x.moveTo(wx + ww * q / 11, wy); x.lineTo(wx + ww * q / 11, wy + wh); x.stroke(); } x.beginPath(); x.moveTo(wx, wy + wh * 0.36); x.lineTo(wx + ww, wy + wh * 0.36); x.stroke(); x.strokeStyle = col([196, 192, 180], 0.20 + kw * 0.5); x.lineWidth = 3; x.strokeRect(wx, wy, ww, wh); x.fillStyle = col([190, 182, 160], kw * 0.9); x.fillRect(wx - 3, wy + wh, ww + 6, 4); }
           /* washing on a line under the corridor's roof; plants along the parapet */
           if (r() < 0.27) { let m = 1.75 + r() * 0.4; x.strokeStyle = 'rgba(20,20,20,0.6)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(X(1.5), yo + 8); x.lineTo(X(3.6), yo + 8); x.stroke(); for (let q = 0; q < 4 && m < 3.4; q++) { const w = 0.26 + r() * 0.2, h = (0.42 + r() * 0.34) * fh / 2.9, C2 = CLOTH[Math.floor(r() * CLOTH.length)]; x.fillStyle = col(C2, 0.16 + 0.52 * L(p + m)); x.fillRect(X(m), yo + 8, w * pm, h); x.fillRect(X(m) - 0.09 * pm, yo + 8, (w + 0.18) * pm, h * 0.32); m += w + 0.12 + r() * 0.1; } }
@@ -5277,6 +5278,45 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
     }
     /* ---------------------------------------------- THE BANK BY THE FORECOURT (the same judge: "a flat black cut-out with a ruler-straight top against the sky; the flowering bushes hang in front of it, no stem, no contact with the ground; paving meets grass in one dead-straight line"). Its slope was a dark sheet no lamp reached, its crest a ruled edge, and the bushes on it were
        lit. The slope takes the lamps' light now as the bushes do; ferns, creepers and big leaves stand on it in four rows, the last along its crest against the sky; and where the paving ends the grass has come over it */
+    /* ---------------------------------------------- THE THIRD CUT (28 Dec 2026; what the same judge still saw in the second, which had won every pair of fourteen) */
+    /* THE CENTRE'S SIGN: "one blank, even, bright colour with no lamp on it, the loudest thing in the frame". The place is closing: its flood lamps are out, and what the board has is what the hall throws up at its foot, the rain's streaks down it; its bare end by the road's corner cut to where its first letter begins */
+    function sign54v(m, Z, parent) {
+      m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+{ float v = vMapUv.y, x = vMapUv.x * 61.0, st = 0.86 + 0.14 * sin(x + 2.3 * sin(x * 0.37)) * smoothstep(0.1, 0.6, v); vec3 c = diffuseColor.rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb = mix(c, vec3(l), 0.38) * vec3(1.10, 1.0, 0.88) * st * (0.085 + 0.40 * pow(clamp(v, 0.0, 1.0), 2.6)); }`); };
+      m.customProgramCacheKey = () => 'sign54v'; m.needsUpdate = true;
+      const u0 = 0.066, x0 = -6.4, x1 = 2.2 - 8.6 * u0, y0 = 3.22, y1 = 5.58, g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.Float32BufferAttribute([x1, y0, Z, x0, y0, Z, x0, y1, Z, x1, y1, Z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([u0, 1, 1, 1, 1, 0, u0, 0], 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+      const q = new THREE.Mesh(g, m); q.name = 'the village: a picture'; parent.add(q); return q; }
+    /* THE HALL'S BEAMS: "blank glaring white that stops in a hard line on columns half as bright". The columns' own paint, as old, in the same lamps' light; toward the street as dark as they are */
+    function beams54v(H) {
+      const t = wPic(wWeather('#d5cfbf', 54791), 2.6, 1.7), mI = lit54v({ map: t, roughness: 0.75 }, 0.30, 0.52), mO = lit54v({ map: t, roughness: 0.75 }, 0.115, 0.40), zc = (H.z0 + H.zs) / 2, L = H.cols, a = L[0], b = L[L.length - 1];
+      boxW(mI, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 32); boxW(mO, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 2);
+      for (const x of [a, b]) { const plus = (x < (a + b) / 2); boxW(mI, x, 3.65, zc, 0.4, 0.4, H.zs - H.z0, (plus ? 4 : 8) | 32); boxW(mO, x, 3.65, zc, 0.4, 0.4, H.zs - H.z0, plus ? 8 : 4); }
+      /* (those that run back from the front's columns are as dark as the columns where one sees both together, at the street, and take the hall's light as they go in) */
+      const mM = lit54v({ map: t, roughness: 0.75 }, 0.195, 0.46); for (const x of L.slice(1, -1)) for (const [m, a, b] of [[mO, H.z0 + 0.30, H.z0 + 1.9], [mM, H.z0 + 1.9, H.z0 + 3.9], [mI, H.z0 + 3.9, H.zs]]) boxW(m, x, 3.65, (a + b) / 2, 0.3, 0.4, b - a, 4 | 8 | 32); }
+    /* THE BOARDS THAT HANG BY THE STALLS were blank cards in the stalls' own pictures: what a stall writes on one, by hand (a picture's own place of each: its left, top, right and foot in pixels) */
+    function menus54v(H, xF, zs) {
+      const [c, x] = wCanvas(512, 192), T = (s, px, py, size, col, al = 'left') => { x.fillStyle = col; x.font = `bold ${size}px Arial, Helvetica, sans-serif`; x.textAlign = al; x.textBaseline = 'middle'; x.fillText(s, px, py); }, r = rng(54792), INK = '#2b2a33', RED = '#a02a20';
+      const card = (px, w, head, rows, size) => { x.fillStyle = '#d8d0b9'; x.fillRect(px, 0, w, 192); for (let i = 0; i < 10; i++) { const cx = px + r() * w, cy = r() * 192, g = x.createRadialGradient(cx, cy, 0, cx, cy, 14 + r() * 26); g.addColorStop(0, 'rgba(110,84,44,0.13)'); g.addColorStop(1, 'rgba(110,84,44,0)'); x.fillStyle = g; x.fillRect(px, 0, w, 192); } T(head, px + w / 2, 24, size + 4, RED, 'center'); x.fillStyle = RED; x.fillRect(px + 12, 42, w - 24, 2.5); rows.forEach(([a, b], i) => { const y = 64 + i * 31; T(a, px + 12, y, size, INK); if (b) T(b, px + w - 12, y, size, INK, 'right'); }); };
+      card(0, 206, 'NASI LEMAK', [['AYAM', '4.50'], ['IKAN', '4.00'], ['OTAH', '1.50'], ['TELUR', '1.00']], 23); card(208, 206, 'ECONOMY RICE', [['1 MEAT 2 VEG', '4.50'], ['2 MEAT 1 VEG', '5.50'], ['3 VEG', '3.50'], ['FISH', '+ 2.00']], 20);
+      x.fillStyle = '#d2cab3'; x.fillRect(416, 0, 96, 192); [['TAKE', 26], ['AWAY', 50], ['+ 0.30', 78]].forEach(([s, y]) => T(s, 464, y, 19, INK, 'center')); [['CLOSED', 118], ['EVERY', 142], ['MONDAY', 166]].forEach(([s, y]) => T(s, 464, y, 18, RED, 'center'));
+      const t = tex(done(THREE, c, false)); t.anisotropy = 4; const m = B({ map: t, toneMapped: false }); m.color.multiplyScalar(0.74);
+      const at = (X1, foot, [a, b, e, d], R) => { const f = 2240 / 11, xa = X1 - a / f, xb = X1 - e / f, ya = (foot - b) / f, yb = (foot - d) / f; quadR54v(m, [xa, yb, zs], [xb, yb, zs], [xb, ya, zs], [xa, ya, zs], R); };
+      at(H.x1, 880, [80, 384, 174, 466], [0, 0, 206 / 512, 1]); at(H.x1, 880, [1186, 388, 1281, 472], [208 / 512, 0, 414 / 512, 1]); for (const a of [540, 1655]) at(xF + 11, 865, [a, 446, a + 47, 538], [416 / 512, 0, 1, 1]); }
+    /* THE HOSE under each FIRE HOSE sign (wPillars54v's eighth face): a red drum on its arm, the hose wound on it, its nozzle hung */
+    function hose54v(H) {
+      const mR = lit54v({ color: 0x9a1e17, roughness: 0.42 }, 0.13, 0.62), mK = lit54v({ color: 0x16171a, roughness: 0.7 }, 0.10, 0.8), mB = lit54v({ color: 0x9c7b3a, roughness: 0.35, metalness: 0.6 }, 0.14, 0.8);
+      for (const [cx, z] of [[H.cols[2], H.z0 + 0.2], [H.cols[4], H.zs - 0.16], [H.cols[0], H.z0 + 3.5]]) { const x = cx + 0.206, y = 1.02;
+        rbox(mR, x + 0.012, y, z, 0.022, 0.40, 0.34, 0.004); latheX(mR, [[0.018, 0], [0.018, 0.022], [0.172, 0.024], [0.176, 0.030], [0.172, 0.036], [0.060, 0.038], [0.060, 0.118], [0.172, 0.120], [0.176, 0.126], [0.172, 0.132], [0.020, 0.134], [0.020, 0.150], [0.001, 0.150]], x + 0.012, y, z, 1, 26);
+        for (const [r, o] of [[0.082, 0.052], [0.082, 0.076], [0.082, 0.100], [0.104, 0.060], [0.104, 0.084], [0.104, 0.106], [0.126, 0.052], [0.126, 0.076], [0.126, 0.100], [0.147, 0.062], [0.147, 0.088]]) geo(mK, new THREE.TorusGeometry(r, 0.0122, 5, 26).rotateY(Math.PI / 2), new THREE.Matrix4().makeTranslation(x + 0.012 + o, y, z));
+        bar(mK, [x + 0.10, y - 0.147, z + 0.03], [x + 0.055, y - 0.30, z + 0.135], 0.0122, 6); bar(mB, [x + 0.055, y - 0.30, z + 0.135], [x + 0.045, y - 0.385, z + 0.145], 0.011, 8); bar(mB, [x + 0.012, y + 0.235, z - 0.09], [x + 0.012, y + 0.13, z - 0.09], 0.013, 8); } }
+    /* one of two scooters of one make is another colour (HOTEL's way in the chapter before) */
+    function repaint54(m, rgb) { m.traverse(q => { if (!q.isMesh || !q.material || !q.material.map) return; const mt = q.material, was = mt.onBeforeCompile, key = mt.customProgramCacheKey(), u = { value: new THREE.Vector3(...rgb) }; mt.onBeforeCompile = function (sh, rn) { was.call(this, sh, rn); sh.uniforms.uMt = u; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uMt;').replace('#include <map_fragment>', '#include <map_fragment>\n{ float mo = max(diffuseColor.g, diffuseColor.b), rd = smoothstep(0.35, 0.75, (diffuseColor.r - mo) / max(diffuseColor.r, 0.02)); diffuseColor.rgb = mix(diffuseColor.rgb, uMt * (0.25 + 1.6 * diffuseColor.r) + 0.5 * vec3(mo), rd); }'); }; mt.customProgramCacheKey = () => 'moto54|' + key; mt.needsUpdate = true; }); }
+    /* THE BANK'S SHRUBS: "one yellow-flowered shrub repeated, its flowers bright with no lamp near". Three that differ, of the one model: the simpoh air as it is, its flowers no lighter than the leaves they stand among; one out of flower, its leaves bluer; one older, a little yellowed; each its own size by a tenth or so, none out of its proportions (pressed flat or drawn tall it was no plant any more: the judge's word), its red stems no redder than a night lets them be. Which of them a shrub is, is where it stands: no drawing is added */
+    const WILDV54 = '#ifdef USE_INSTANCING\n{ float a = fract(dot(floor(instanceMatrix[3].xz * 8.0), vec2(0.38196601, 0.27639320))); vWk = a < 0.36 ? 0.0 : a < 0.70 ? 1.0 : 2.0; transformed *= 0.90 + 0.22 * fract(a * 7.31); }\n#else\nvWk = 0.0;\n#endif',
+      WILDF54 = '{ vec3 c = diffuseColor.rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)), y = smoothstep(0.05, 0.22, min(c.r, c.g) - 1.4 * c.b); c = mix(c, vec3(0.92, 0.84, 0.56) * l, smoothstep(0.16, 0.40, (c.r - c.g) / max(c.r, 0.004)) * (1.0 - y)); diffuseColor.rgb = vWk < 0.5 ? mix(c, vec3(0.155, 0.135, 0.070) * (0.5 + 0.9 * l), y) : vWk < 1.5 ? mix(c * vec3(0.70, 0.88, 1.10), vec3(0.040, 0.062, 0.034), y) : mix(c * vec3(1.02, 0.97, 0.80), vec3(0.046, 0.044, 0.024), y); }';
+    function wild54v(mt) { const was = mt.onBeforeCompile, key = mt.customProgramCacheKey(); mt.onBeforeCompile = function (sh, r) { was.call(this, sh, r); sh.vertexShader = 'varying float vWk;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + WILDV54); sh.fragmentShader = 'varying float vWk;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + WILDF54); }; mt.customProgramCacheKey = () => 'wild54v|' + WILDV54 + WILDF54 + '|' + key; mt.needsUpdate = true; }
+    function bushes54v(key, list, parent, size, done) { many(key, list, parent, size, (ims) => { if (key === 'w54bush') for (const im of [].concat(ims)) for (const mt of [].concat(im.material)) if (mt && mt.color && mt.isMeshStandardMaterial) wild54v(mt); done(ims); }); }
     function wUnder54v(seed) {
       const W = 1024, H = 256, [c, x] = wCanvas(W, H), r = rng(seed); x.clearRect(0, 0, W, H); const lf = (px, py, a, L, w, g, y = 0) => { x.fillStyle = `rgb(${g * (0.60 + y) | 0},${g | 0},${g * 0.40 | 0})`; for (const o of [-W, 0, W]) { if (px + o < -90 || px + o > W + 90) continue; x.save(); x.translate(px + o, py); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.5, -w, L, 0); x.quadraticCurveTo(L * 0.5, w, 0, 0); x.fill(); x.restore(); } }, high = (u) => 0.50 + 0.22 * Math.sin(u * 12.566 + 1.1) + 0.16 * Math.sin(u * 31.416 + 4.0) + 0.10 * Math.sin(u * 69.115 + 2.0);
       x.fillStyle = '#0a0f08'; for (let i = 0; i < W; i += 4) { const h = H * (0.16 + 0.26 * high(i / W)); x.fillRect(i, H - h * (0.8 + r() * 0.4), 4, H); }
@@ -5867,7 +5907,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
            its own way only a little, as a bush that grew there; each stands where the ixora stood) */
         if (BUSH54 !== 'w5shrub') for (const it of SH) { const hsh = Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453, f1 = hsh - Math.floor(hsh), f2 = (hsh * 7.31) - Math.floor(hsh * 7.31);
           it.y += 0.13 * it.s; it.rx = (f1 - 0.5) * 0.16; it.rz = (f2 - 0.5) * 0.16; }
-        many(BUSH54, SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); bank54v(B0); }      // (28 Dec 2026: b_worldv_village.js)
+        bushes54v(BUSH54, SH, gR, 1.5, dimR); many('e4banana', BA, gR, 4, dimR); bank54v(B0); }      // (28 Dec 2026: b_worldv_village.js)
       /* what grows on it (real models, never built in code: v24.20; each declared in b_world.js): ixora gone wild along
          the drain, banana clumps above them, a palm at the top under the forest's edge. Laid in stretches of about 30 m,
          each left undrawn past about 65 m (roadCull: nothing of a dark bank is seen that far on this night). (The bank's
@@ -5896,7 +5936,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
           for (let i = 0; i < 1; i++) put(pa, -11.9, -9.6, 5.5, 8.0, 0.4);
           const [mx, mz] = roadPos((a + b) / 2, -8.5), St = { x: mx, z: mz, on: true, ims: [], w: [] }; ROADBUSH.push(St);
           const keep = (k) => (ims) => { toneDown(k)(ims); for (const im of [].concat(ims)) { St.ims.push(im); St.w.push(St.on); im.visible = St.on; } };
-          many(BUSH54, sh, gR, 1.5, keep(0.4)); many('e4banana', ba, gR, 4, keep(0.4)); many('e4palm2far', pa, gR, 6, keep(0.36)); } }
+          bushes54v(BUSH54, sh, gR, 1.5, keep(0.4)); many('e4banana', ba, gR, 4, keep(0.4)); many('e4palm2far', pa, gR, 6, keep(0.36)); } }
       /* (the two walls of forest stop where the hill's own slope opens to the road, and stand again round the bend past
          it; between them the hill's trees are its own: b_yhill.js) */
       /* (both walls begin where the bank does: begun 6 and 10 m sooner, they stood in the air over the village's forecourt.
@@ -6429,7 +6469,8 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       const hillAt = (s, d) => Math.max(bankAt(d), H * ease((footAt(s) - d) / RUN));
       const P3h = (s, d, up = 0) => { const p = roadPos(s, d); return [p[0], hillAt(s, d) + up, p[1]]; };
       const night = (m, k) => { m.color.multiplyScalar(k); return m; };
-      const mSlope = night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62);
+      /* (v35.0: a reader of its first wide picture: "a smooth green dome lit from nowhere": it has half the sky's light it had, and the last lamp's, falling off up the slope from where that lamp stands) */
+      const mSlope = lampLit(night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62), { k: 1.0, night: 0.5 });
       const mConc = night(M({ map: wPic(wConcrete(54202), 1.4, 1.4), roughness: 0.94 }), 0.4);
       const mConcDark = night(M({ map: wPic(wConcrete(54203), 1.4, 1.4), roughness: 0.96 }), 0.26);
       const mTread = night(M({ map: wPic(wTread54(54212), 1, 1), roughness: 0.95 }), 0.5);
@@ -6533,7 +6574,9 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
           const b0 = P3h(ST + 1.55, d, 1.0), b1 = P3h(ST + 2.75, d, 1.0), R = roadAt(ST), ox = -R.tz * 0.05, oz = R.tx * 0.05;
           const A = [b0[0] + ox, b0[1], b0[2] + oz], Bq = [b1[0] + ox, b1[1], b1[2] + oz];
           quadUV(mBoard, A, Bq, [Bq[0], Bq[1] + 0.82, Bq[2]], [A[0], A[1] + 0.82, A[2]]);
-          HILL54.at = new THREE.Vector3((A[0] + Bq[0]) / 2, A[1] + 0.41, (A[2] + Bq[2]) / 2); HILL54.board = mBoard; } }
+          HILL54.at = new THREE.Vector3((A[0] + Bq[0]) / 2, A[1] + 0.41, (A[2] + Bq[2]) / 2); HILL54.board = mBoard;
+          /* (what it throws on the grass at its feet, a man's length down the slope) */
+          { const c = [P3h(ST + 1.0, d, 0.04), P3h(ST + 3.3, d, 0.04), P3h(ST + 3.3, d + 1.9, 0.04), P3h(ST + 1.0, d + 1.9, 0.04)], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(c.flat()), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]), 2)); g.setIndex([0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0]); owned.push(g); HILL54.foot = g; } } }
       /* ---- bushes gone wild by the stair's head and along the fence, as the photographs have them to the stair's right
          (real models: the road's own ixora, declared there), dark */
       /* (beside the real photograph, build 81: six round bushes stood in a row along the crest like a park's, where the real
@@ -6685,7 +6728,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
         if (d < 70) { const c = Math.max(0, _hbd.f.dot(_hbd.v) / Math.max(1e-3, d)); want = Math.pow(c, 24) * Math.min(1, 1.25 - d / 70) * 0.9; } }
       HILL54.k += (want - HILL54.k) * Math.min(1, wdt * 9);
       const k = HILL54.k < 0.003 ? 0 : HILL54.k;
-      if (Math.abs(Bd.emissiveIntensity - k) > 0.002) Bd.emissiveIntensity = k;
+      /* (half of what it gave: it was the brightest thing of the whole picture; and the grass before it has a breath of it) */
+      if (Math.abs(Bd.emissiveIntensity - 0.5 * k) > 0.002) Bd.emissiveIntensity = 0.5 * k;
+      if (HILL54.foot && !HILL54.spill) { const pic = blackPic54(64, 64, (u, v) => Math.pow(Math.max(0, 1 - Math.hypot(u * 0.95, (1 - v) * 0.95)), 1.3)); HILL54.spill = new THREE.Mesh(HILL54.foot, litMat54(pic, 0x000000)); HILL54.spill.name = "the board's light on the grass"; HILL54.spill.renderOrder = 4; HILL54.spill.frustumCulled = false; gR.add(HILL54.spill); }
+      if (HILL54.spill) { HILL54.spill.visible = k > 0; HILL54.spill.material.color.setRGB(0.45 * k, 0.62 * k, 1.0 * k); }
     }
     hillBuild();
     /* ================================================================ SET A · THE VILLAGE'S EDGE, BUILT (masters/v32.0/parts/
@@ -6724,15 +6770,15 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
     /* ---------------------------------------------- the pictures made for it (props/keys.json): each loaded once, its faces
        unseen until it lands (v4.7); the curtain waits for them (parsePend) */
     const VPIC = new Map();
-    function villagePic(key, k = 0.8) {
+    function villagePic(key, k = 0.8, round = false) {      // (`round`: a picture whose ends meet, laid more than once in one turn)
       const m = B({ color: 0xffffff, toneMapped: false }); m.color.multiplyScalar(k); m.visible = false;
       let F = VPIC.get(key);
-      if (!F) { F = { mats: [], tx: null }; VPIC.set(key, F);
+      if (!F) { F = { mats: [], tx: null, round }; VPIC.set(key, F);
         if (!have(key)) waiting.add(key);
         else { parsePend++;
           loadImageTexture(key, 'image/webp').then(tx => { parsePend--; if (!alive) return;
             if (!tx) { console.warn('e5c4 world: the picture ' + key + ' did not load: its face stays unseen'); return; }
-            tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); F.tx = tx;
+            tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; if (F.round) tx.wrapS = THREE.RepeatWrapping; tx.needsUpdate = true; madeTex.push(tx); F.tx = tx;
             for (const q of F.mats) { q.map = tx; q.visible = true; q.needsUpdate = true; } }).catch(() => { parsePend = Math.max(0, parsePend - 1); }); } }
       F.mats.push(m); if (F.tx) { m.map = F.tx; m.visible = true; }
       return m;
@@ -7012,7 +7058,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       const mAwnUnder = lit({ map: wPic(wDeck54(54346), 2.4, 2.4), roughness: 0.85, side: THREE.DoubleSide }, 0.36, 0.5);
       const mRedSteel = lit({ color: 0x9a2a24, roughness: 0.6, metalness: 0.3 }, 0.18, 0.7);
       const mYellow = lit({ color: 0xd8b01c, roughness: 0.5, metalness: 0.3 }, 0.3, 0.8);
-      const mDuct = lit({ color: 0xd9d6cf, roughness: 0.6, metalness: 0.2 }, 0.3, 0.72);
+      const mDuct = lit({ color: 0xd9d6cf, roughness: 0.6, metalness: 0.2 }, 0.19, 0.50);
       const mShade = lit({ color: 0xb8bcc0, roughness: 0.32, metalness: 0.7, side: THREE.DoubleSide }, 0.22, 0.85);
       const mBulb = B({ color: 0xfff4e4, toneMapped: false });
       const mStool = lit({ color: 0x4a2a1e, roughness: 0.55 }, 0.26, 0.85);
@@ -7026,9 +7072,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       const colAt = (x, z) => rbox(mWhite, x, 1.725, z, 0.4, 3.45, 0.4, 0.02);
       for (const x of H.cols) { colAt(x, H.z0 + 0.2); colAt(x, H.zs - 0.16); }
       colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5); pillars54v(H);      // (28 Dec 2026: tiles, paint, what a hall has to say: b_worldv_village.js)
-      boxW(mWhite, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 2 | 32);
-      for (const x of [H.cols[0], H.cols[H.cols.length - 1]]) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2, 0.4, 0.4, H.zs - H.z0, 4 | 8 | 32);
-      for (const x of H.cols.slice(1, -1)) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2 + 0.15, 0.3, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
+      beams54v(H);      // (the beam over the front, down both sides, and back from each front column: 28 Dec 2026, in the columns' own paint and light: b_worldv_village.js)
 
       /* ---- THE BANDS: a box of red sheet round the hall at each height, drawn as its four faces and its two caps (each
          cap a ring of four strips, so no corner is drawn twice) */
@@ -7121,6 +7165,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
          market's, shut: roller shutters, the dark boards over them, its counters standing out on its floor */
       vPicZ(pStallA, H.zs, H.x1 - 11, H.x1, 0, 880 * 11 / 2240, 880 / 960, gV);
       vPicZ(pStallB, H.zs, xF, xF + 11, 0, 865 * 11 / 2240, 865 / 960, gV);
+      menus54v(H, xF, H.zs - 0.006); hose54v(H);      // (28 Dec 2026: b_worldv_village.js)
       vquadZ(mShutM, H.zs, H.x0, xF, 0, 2.62, -1);
       vquadZ(mHead, H.zs - 0.02, H.x0, xF, 2.62, 3.05, -1);
       vquadZ(mUpper, H.zs, H.x0, xF, 3.05, 4.24, -1);
@@ -7128,9 +7173,9 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       /* over the food stalls, above their boards: their yellow frame between the beams (build 114's clip scan: one bar ran
          through every beam), and the white ducts of their hoods */
       { const xs = [xF, ...H.cols.filter(c => c > xF && c < H.x1), H.x1].sort((a, b) => a - b);
-        for (let i = 0; i < xs.length - 1; i++) { const a = xs[i] + 0.21, b = xs[i + 1] - 0.21; if (b - a > 0.3) boxW(mYellow, (a + b) / 2, 3.62, H.zs - 0.85, b - a, 0.09, 0.09); } }
+        for (let i = 0; i < xs.length - 1; i++) { const a = xs[i] + (i ? 0.148 : 0.20), b = xs[i + 1] - (i < xs.length - 2 ? 0.148 : 0.20); if (b - a > 0.3) boxW(mYellow, (a + b) / 2, 3.62, H.zs - 0.85, b - a, 0.09, 0.09); } }
       bar(mDuct, [xF + 0.6, 4.02, H.zs - 0.45], [H.x1 - 0.6, 4.02, H.zs - 0.45], 0.26, 10);
-      for (let x = xF + 1.375; x < H.x1; x += 2.75) bar(mDuct, [x, 3.45, H.zs - 0.45], [x, 3.85, H.zs - 0.45], 0.17, 8);
+      for (let x = xF + 1.375; x < H.x1; x += 2.75) { bar(mDuct, [x, 3.53, H.zs - 0.45], [x, 3.85, H.zs - 0.45], 0.17, 10); bar(mDuct, [x, 3.53, H.zs - 0.45], [x, 3.53, H.zs], 0.165, 10); geo(mDuct, new THREE.SphereGeometry(0.172, 12, 8), new THREE.Matrix4().makeTranslation(x, 3.53, H.zs - 0.45)); }      // (28 Dec 2026: each hood's duct ended open in the air over its board, a white cut-out; it turns into the wall now, and the yellow frame reaches the beams it hangs from)
 
       /* ---- THE LAMPS: pendants on long cords from the ceiling, an aluminium shade, the lamp's own glare under it, its glow;
          their wash on the floor and out over the forecourt. The market's few are dim (it is shut) */
@@ -7186,10 +7231,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       /* ---- THE CENTRE'S SIGN standing on the awning's edge at the road's corner (props/stallboards.py: the real one's green
          wave and blue letters; the picture clear outside it, cut there), and its two flood lamps on their arms over it */
       pName.alphaTest = 0.5; pName.needsUpdate = true;
-      vPicZ(pName, H.z0 - 3.48, -6.4, 2.2, 3.22, 5.58, 1, gV);
+      sign54v(pName, H.z0 - 3.48, gV);      // (28 Dec 2026: no lamp stood on it and it was the brightest thing in the picture: b_worldv_village.js)
       for (const x of [-4.9, -0.6]) {
         bar(mPostV, [x, 5.0, H.z0 - 0.06], [x, 6.25, H.z0 - 2.2], 0.03, 6); bar(mPostV, [x, 6.25, H.z0 - 2.2], [x, 6.15, H.z0 - 2.9], 0.03, 6);
-        rbox(mHead, x, 6.08, H.z0 - 2.95, 0.26, 0.14, 0.3, 0.02); glow(x, 5.98, H.z0 - 3.0, 0.9, 0xfff2dc, 0.5, 'tubes', gV); }
+        rbox(mHead, x, 6.08, H.z0 - 2.95, 0.26, 0.14, 0.3, 0.02); glow(x, 5.98, H.z0 - 3.0, 0.9, 0xfff2dc, 0.05, 'tubes', gV); }      // (its two flood lamps are out: the place is closing)
 
       /* ---- ON THE FORECOURT: the brick planter round its big tree (the tree is the list's, below), two lamps on their
          twin heads, the two motorbikes by the hall's front, two wheeled bins */
@@ -7206,7 +7251,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
         pool(lx, 0.04, lz, 11, 11, 0xf4ead4, 0.22, { look: 'lamps', parent: gV }); }
       flush(gV);
       const dimV = (k) => (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(k); } });
-      if (have('e4moto')) { stand('e4moto', -5.3, 0, H.z0 - 1.7, 0.3, { parent: gV, done: dimV(0.6) }); stand('e4moto', -6.5, 0, H.z0 - 1.9, 0.15, { parent: gV, done: dimV(0.5) }); }
+      if (have('e4moto')) { stand('e4moto', -5.3, 0, H.z0 - 1.7, 0.3, { parent: gV, done: dimV(0.6) }); stand('e4moto', -6.5, 0, H.z0 - 1.9, 0.15, { parent: gV, done: (m, g1) => { dimV(0.5)(m, g1); repaint54(m, [0.055, 0.075, 0.14]); } }); }
       if (have('w52bin')) { stand('w52bin', -18.9, 0, H.z0 - 0.9, 0.1, { parent: gV, done: dimV(0.6) }); stand('w52bin', -18.0, 0, H.z0 - 0.95, -0.08, { parent: gV, done: dimV(0.55) }); }
 
       /* ================================================ THE CROSSING'S TWO BEACONS: a banded pole, an amber globe that
@@ -7326,7 +7371,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
          way along its foot is built (its columns, its soffit, the dark of it), the shops behind it a picture 2.5 m in;
          the three floors above overhang the way, their lights a layer of their own; a parapet and a flat roof */
       { const X0 = -26, X1 = 50, ZF = 140.5, ZS = 143.0, G0 = 3.6, TOP = 3.6 + 8.7;
-        shops54v(mShops, X0, X1, ZS);
+        shops54v(mShops, X0, X1, ZS); vquadZ(mBlockPlain, ZS + 0.02, X0, X1, 3.40, G0 + 0.30, -1); boxW(mBlockPlain, (X0 + X1) / 2, G0 - 0.06, ZF + 0.12, X1 - X0, 0.12, 0.24, 1 | 2 | 32);      // (28 Dec 2026: over the shops' signs a slit stood open on the sky, and the flats hung in the air: the wall goes up behind them to the floor above, and the floor has its edge)
         quad(mWayDark, [X1, G0 - 0.02, ZF], [X0, G0 - 0.02, ZF], [X0, G0 - 0.02, ZS], [X1, G0 - 0.02, ZS]);                    // the way's soffit
         for (let x = X0; x <= X1 + 1e-6; x += 3.8) boxW(mBlockPlain, x, G0 / 2, ZF + 0.2, 0.4, G0, 0.4, 2 | 4 | 8);
         quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); block54v(mBlockLit, X0, X1, G0, TOP, ZF - 0.05);
@@ -7362,8 +7407,9 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        sky was one flat gradient, no cloud, nothing lit from below). A PHOTOGRAPH OF A NIGHT SKY over this coast (w54sky,
        made for it and toned for the game's night: masters/v32.0/props/sky.py): broken low cloud, its undersides lit a
        dirty amber by the city and the airport, blue-black between with a few stars. Laid on a dome round the lens (it
-       stands where the lens is, so it is infinitely far): the picture TWICE round, the second time mirrored, so each
-       join meets itself; from 4 degrees under the horizon to 70 over it, a cap of its top row's own colour above. Drawn
+       stands where the lens is, so it is infinitely far): the picture TWICE round, both times the same way (28 Dec 2026: the
+       second time was mirrored, and over the village's flats its join was a cloud with two sides alike, "a horned face over
+       the block": the picture's one end goes over into its other now, props/skywrap.py, and no join is a mirror); from 4 degrees under the horizon to 70 over it, a cap of its top row's own colour above. Drawn
        just after the engine's gradient dome and before everything else (no depth: the world stands in front of it), as
        episode 5 chapter 3's was. The next morning's flat keeps the engine's own morning sky.
        ITS SHARE BY THE LOOK (the head's presets): the village's edge brightest (its own lights lift the haze), the road,
@@ -7372,7 +7418,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
     SKY54.g.name = 'the night sky (CP5.4)'; world.add(SKY54.g);
     const SKY_K = { VILLAGE: 0.92, ROAD: 0.8, TREE: 0.62, HILL: 0.72, MORNING: 0 };
     {
-      const m = villagePic('w54sky', 1); m.side = THREE.FrontSide; m.depthWrite = false; m.depthTest = false; m.fog = false; SKY54.mat = m;
+      const m = villagePic('w54sky', 1, true); m.side = THREE.FrontSide; m.depthWrite = false; m.depthTest = false; m.fog = false; SKY54.mat = m;
       const R = 130, NA = 96, NE = 18, e0 = -4 * Math.PI / 180, e1 = 70 * Math.PI / 180, pos = [], uv = [], idx = [], col = [];
       /* (R89, 16 Dec 2026: where the ground ended, the picture's rows UNDER the horizon showed as a lilac strip. Rows at the
          horizon itself now, and everything under it darkened toward the night's ground: a tenth of the picture by a degree
@@ -7383,7 +7429,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       for (const e of ELS) { const k = kUnder(e);
         for (let i = 0; i <= NA; i++) { const a = 2 * Math.PI * i / NA;
           pos.push(R * Math.cos(e) * Math.sin(a), R * Math.sin(e), R * Math.cos(e) * Math.cos(a));
-          uv.push(a <= Math.PI ? a / Math.PI : 2 - a / Math.PI, (e1 - e) / (e1 - e0)); col.push(k, k, k); } }
+          uv.push(a / Math.PI, (e1 - e) / (e1 - e0)); col.push(k, k, k); } }
       /* (wound so its faces look in at the lens: drawn front-sided, as chapter 3's was after its first form was culled
          from inside and never seen) */
       for (let j = 0; j < ELS.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }
@@ -9566,7 +9612,7 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
        down at the path (the plan's 8: "the group at the stair's foot, lit by their own phones"), its light coming up at them off the ground; the torch that fell at Ryan's feet; the morning at his balcony. And a shade under every shoe.
        Nothing gives light to any scene (v9.4), nothing of a take, a film or a save knows of it, and `LIGHT54.off()` gives the old look back whole. The colour of the night stays for whoever is not drawn by it, and Ryan's own cold (his R52: what holds him shows on him) lies over both */
     /* ---- the phones in their hands: a point of cold light at a hand that hangs, and what it lights: a patch of the path before their feet, laid as light on what is there (what it lies on made brighter, its own cracks and leaves in it), never a white spot */
-    const PHN54 = { on: 1, made: false, list: [], dots: null, lit: null, hz: null, n: 0 }, _ph = new THREE.Vector3(), _phM = new THREE.Matrix4(), _phQ = new THREE.Quaternion(), _phE = new THREE.Euler(0, 0, 0, 'YXZ'), _phS = new THREE.Vector3(), _phC = new THREE.Color();
+    const PHN54 = { on: 1, made: false, list: [], dots: null, lit: null, hz: null, n: 0 }, _ph = new THREE.Vector3(), _phM = new THREE.Matrix4(), _phQ = new THREE.Quaternion(), _phE = new THREE.Euler(0, 0, 0, 'YXZ'), _phS = new THREE.Vector3(), _phC = new THREE.Color(), _phF = new THREE.Frustum(), _phB = new THREE.Sphere(), _phL = new THREE.Vector3(), _phD = new THREE.Vector3();
     /* LIGHT ON THE GROUND, as light and not as paint: what lies there is multiplied up, twice or three times over (a screen's colour cannot be more than one, so a strong light is laid in turns), and a breath of its own colour added for the air */
     const litMat54 = (map, color, add) => { const m = new THREE.MeshBasicMaterial({ map, color, transparent: true, depthWrite: false, fog: false, opacity: 1 }); m.toneMapped = false; m.blending = THREE.CustomBlending; m.blendSrc = add ? THREE.OneFactor : THREE.DstColorFactor; m.blendDst = THREE.OneFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; mats.push(m); return m; };
     const blackPic54 = (W, H, f) => { const [c, x] = wCanvas(W, H), I = x.createImageData(W, H), d = I.data; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const v = Math.round(255 * Math.max(0, Math.min(1, f((i + 0.5) / W * 2 - 1, (j + 0.5) / H)))), k = (j * W + i) * 4; d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = 255; } x.putImageData(I, 0, 0); return tex(done(THREE, c, false)); };
@@ -9575,9 +9621,10 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       /* (the patch: long before the feet, brightest near, its far edge lost) */
       const pic = blackPic54(64, 64, (u, v) => { const y = 1 - v, a = Math.hypot(u, (y - 0.42) * 1.9); return Math.pow(Math.max(0, 1 - a), 1.4) * (0.75 + 0.25 * Math.min(1, (1 - y) * 1.6)); }), g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g);
       const many54 = (m, ro) => { const q = new THREE.InstancedMesh(g, m, N); q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); q.setColorAt(0, _phC.setRGB(0, 0, 0)); q.instanceColor.setUsage(THREE.DynamicDrawUsage); q.frustumCulled = false; q.renderOrder = ro; q.name = "the phones' light on the path"; q.count = 0; gR.add(q); return q; };
-      PHN54.lit = [many54(litMat54(pic, 0xffffff), 3), many54(litMat54(pic, 0xffffff), 3)]; PHN54.hz = many54(litMat54(pic, 0xffffff, true), 3);
-      const P = new THREE.BufferGeometry(); P.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage)); P.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage)); owned.push(P);
-      const m = new THREE.PointsMaterial({ size: 0.10, map: glowTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); m.toneMapped = false; mats.push(m); PHN54.dots = new THREE.Points(P, m); PHN54.dots.frustumCulled = false; PHN54.dots.renderOrder = 7; PHN54.dots.name = 'the phones in their hands'; gR.add(PHN54.dots);
+      PHN54.lit = [many54(litMat54(pic, 0xffffff), 4), many54(litMat54(pic, 0xffffff), 4)]; PHN54.hz = many54(litMat54(pic, 0xffffff, true), 4);
+      /* (and the telephone itself: a small white rectangle at the hand that holds it, and no glow round it: "a smudge" at the fingertips, a judge) */
+      { const [c, x] = wCanvas(48, 96); x.clearRect(0, 0, 48, 96); x.fillStyle = '#fff'; x.beginPath(); x.roundRect ? x.roundRect(3, 3, 42, 90, 8) : x.rect(3, 3, 42, 90); x.fill(); const m = new THREE.MeshBasicMaterial({ map: tex(done(THREE, c, false)), color: 0xa9b6d2, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }); m.toneMapped = false; mats.push(m); const gp = new THREE.PlaneGeometry(0.034, 0.070); owned.push(gp);
+        const q = new THREE.InstancedMesh(gp, m, N); q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); q.setColorAt(0, _phC.setRGB(0, 0, 0)); q.instanceColor.setUsage(THREE.DynamicDrawUsage); q.frustumCulled = false; q.renderOrder = 7; q.name = 'the phones in their hands'; q.count = 0; gR.add(q); PHN54.dots = q; }
       NINE.forEach((n, i) => PHN54.list.push({ n, i, k: 0, at: [0, 0, 0], g: [0, 0.05, 0], ry: 0, y0: 0, ph: r() * 6.283, w: 0.6 + r() * 0.5, br: 0.75 + r() * 0.5, hand: null }));
     }
     /* (run by nightTick, before every drawing: v how far along the road into the night they stand, 0 in the village) */
@@ -9591,10 +9638,11 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
     }
     function phonesLay54() {
       const D = PHN54; if (!D.made) return; D.turn = (D.turn || 0) + 1; if (D.turn & 1) return;          // (every other picture: a hand that hangs goes two millimetres in one)
-      if (!D.list.some(H => H.k > 0.004)) { if (D.n || D.dots.visible) { D.n = 0; D.dots.visible = false; for (const q of [...D.lit, D.hz]) { q.count = 0; q.visible = false; } } return; } let n = 0; const p = D.dots.geometry.attributes.position, c = D.dots.geometry.attributes.color;
-      for (const H of D.list) { let k = H.k; p.setXYZ(H.i, H.at[0], k > 0.004 ? H.at[1] : -999, H.at[2]); c.setXYZ(H.i, 0.40 * k, 0.44 * k, 0.52 * k); if (!(k > 0.004)) continue; { let o = 0; for (const G of D.list) if (G !== H && G.k > 0.004) { const d2 = (G.g[0] - H.g[0]) ** 2 + (G.g[2] - H.g[2]) ** 2; if (d2 < 4) o += G.k * Math.exp(-d2 / 0.7); } k *= H.on / (1 + 0.9 * o); } if (!(k > 0.02)) continue;
+      camera.updateWorldMatrix(true, false); _phF.setFromProjectionMatrix(_phM.copy(camera.matrixWorld).invert().premultiply(camera.projectionMatrix)); const seen = (H) => { _phB.center.set((H.at[0] + H.g[0]) / 2, (H.at[1] + H.g[1]) / 2, (H.at[2] + H.g[2]) / 2); _phB.radius = 1.7; return _phF.intersectsSphere(_phB); };
+      if (!D.list.some(H => H.k > 0.004 && seen(H))) { if (D.n || D.dots.visible) { D.n = 0; D.dots.visible = false; for (const q of [...D.lit, D.hz]) { q.count = 0; q.visible = false; } } return; } let n = 0, m = 0; const lens = _phL.setFromMatrixPosition(camera.matrixWorld);
+      for (const H of D.list) { let k = H.k; if (!(k > 0.004)) continue; { const f = Math.min(1, 0.45 + 0.6 * k), a = Math.atan2(lens.x - H.at[0], lens.z - H.at[2]); _phE.set(0.12 * Math.cos(a - H.ry), a, 0.10 * Math.sin(H.ph)); _phM.compose(_ph.set(H.at[0] + 0.02 * Math.sin(H.ry), H.at[1] - 0.015, H.at[2] + 0.02 * Math.cos(H.ry)), _phQ.setFromEuler(_phE), _phS.setScalar(Math.min(1, k / 0.12))); D.dots.setMatrixAt(m, _phM); D.dots.setColorAt(m, _phC.setRGB(f, f, f)); m++; } { let o = 0; for (const G of D.list) if (G !== H && G.k > 0.004) { const d2 = (G.g[0] - H.g[0]) ** 2 + (G.g[2] - H.g[2]) ** 2; if (d2 < 4) o += G.k * Math.exp(-d2 / 0.7); } k *= H.on / (1 + 0.9 * o); } if (!(k > 0.02)) continue;
         _phE.set(0, H.ry + Math.PI, 0); _phM.compose(_ph.set(H.g[0], H.y0 + 0.045 + 0.0012 * H.i, H.g[2]), _phQ.setFromEuler(_phE), _phS.set(1.05, 1, 1.75)); for (const q of [...D.lit, D.hz]) q.setMatrixAt(n, _phM); for (const q of D.lit) q.setColorAt(n, _phC.setRGB(0.58 * k, 0.61 * k, 0.68 * k)); D.hz.setColorAt(n, _phC.setRGB(0.026 * k, 0.030 * k, 0.038 * k)); n++; }
-      p.needsUpdate = c.needsUpdate = true; for (const q of [...D.lit, D.hz]) { q.count = n; q.visible = n > 0; if (n) { q.instanceMatrix.needsUpdate = true; q.instanceColor.needsUpdate = true; } } D.dots.visible = n > 0; D.n = n;
+      D.dots.count = m; if (m) { D.dots.instanceMatrix.needsUpdate = true; D.dots.instanceColor.needsUpdate = true; } for (const q of [...D.lit, D.hz]) { q.count = n; q.visible = n > 0; if (n) { q.instanceMatrix.needsUpdate = true; q.instanceColor.needsUpdate = true; } } D.dots.visible = m > 0; D.n = n;
     }
     /* ---- THE LAMPS, where each hangs, its colour, how much it gives (src/light/index.mjs says what each word is) */
     const lampFall54 = { p: null, k: 0, m: null };          // (the torch at Ryan's feet: c_zgame.js says where it lies, and whether it is there)
@@ -9605,20 +9653,24 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
       { name: 'fore1', at: [-11, 5.3, 97.5], c: 0xfff0d8, k: 90, reach: 34 }, { name: 'fore2', at: [-33.6, 5.3, 98], c: 0xfff0d8, k: 90, reach: 34 },
       ...[roadPos(14, 24.18), [roadPos(0, 24.18)[0], VZ0 + 12]].map(([x, z], i) => ({ name: 'park' + i, at: [x, 6.7, z], c: SOD54, k: 85, reach: 34 })),
       ...NINE.map((n, i) => ({ name: 'phone' + i, at: () => (PHN54.list[i] ? PHN54.list[i].g : null), c: 0xffe0b6, k: () => (PHN54.list[i] ? PHN54.list[i].k : 0), size: 0.6, reach: 1.7, glow: true })),
+      /* (and held up, as at the tree and before the hospital: white, near and weak, on whoever stands before it, never on the one who holds it) */
+      ...Array.from({ length: 10 }, (_, i) => ({ name: 'held' + i, at: () => (DBM.lens[i] && DBM.lens[i].visible ? DBM.lens[i].position : null), dir: () => { const m = DBM.list[i]; return m && m.visible ? (_phD.set(0, -1, 0).applyQuaternion(m.quaternion), [_phD.x, _phD.y * 0.4, _phD.z]) : [0, -1, 0]; }, cone: 150, soft: 24, c: 0xeef3ff, k: () => (DBM.lens[i] ? 0.55 * Math.min(1, DBM.lens[i].material.opacity) : 0), size: 0.3, reach: 4 })),
       /* (the next morning in his flat: the light comes in at his glass, a wall of it on +z, and on his balcony from the open side) */
       { name: 'glass', at: [HX - 1.6, 1.55, LIV.z1], wide: 2.6, win: true, c: 0xfff1dc, k: 9, box: [HX - 5.4, -5, HX + 3, LIV.z1 + 0.05] }, { name: 'open', at: [HX, 2.3, LIV.z1 + 4.2], wide: 3.2, win: true, c: 0xfffaf0, k: 20, box: [HX - 5, LIV.z1 + 0.05, HX + 4, LIV.z1 + 2] },
-      { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => lampFall54.k, reach: 6 }];
-    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54, clean: /ryan|jason|meiling|mala/.test(n) }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, black: 1.3, rim: 0.5, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74] } }), lamps: LAMPS54, own: (x) => mats.push(x),
-      place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 20) / 24; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
-      places: { road: { lit: 2.1, follow: 0.8, low: 0.22, high: 1.45, fill: 0.6, round: 0.22, key: 0, floor: 0.16, colour: 0.7, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.5, black: 2.8, hue: [1.1, 0.98, 0.9], jaw: 0.75, torch: 0.3, behind: 0.7 },
-        hill: { lit: 1.65, follow: 0.7, low: 0.3, high: 1.45, fill: 0.65, round: 0.3, key: 0, floor: 0.2, colour: 0.34, soft: 0.16, edge: 1.1, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.6, black: 3, hue: [1.06, 0.98, 0.95], jaw: 0.6, torch: 0.3, behind: 0.7 },
-        village: { lit: 2.2, follow: 0.4, fill: 0.78, key: 0, low: 1, round: 0.3, soft: 0.2, edge: 1.5, grey: 0.1, colour: 0.22, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.45, black: 1.5, jaw: 0.8, behind: 0.75, split: 0.7, high: 1.7 },
-        flat: { lit: 1.5, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 0.9, soft: 0.5, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.15, satin: 0.2, wrap: 0.8, black: 1.2, jaw: 0.6 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1 }, blobs: true, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
+      { name: 'fallen', at: () => lampFall54.p, c: 0xffe6b8, k: () => 0.5 * lampFall54.k, reach: 3.5 }];
+    /* (how far a shade may run from somebody: along the footway, whose slabs are bright and flat, to the grass or the kerb; over the forecourt's pavers to its kerb) */
+    const shadeRun54 = (x, z, dx, dz) => { const q = roadNear(x, z); if (q.s < VIL54.fore) { let L = 0.4; while (L < 2.4 && roadNear(x + dx * (L + 0.4), z + dz * (L + 0.4), q.s).d < XS.kerb - 0.3) L += 0.4; return L; } if (Math.abs(q.d) > XS.foot + 0.1) return 0; let L = 0.4; while (L < 3.2 && Math.abs(roadNear(x + dx * (L + 0.4), z + dz * (L + 0.4), q.s).d) < XS.foot + 0.2) L += 0.4; return L; };
+    const LIGHT54 = ctx.lib && ctx.lib.light ? ctx.lib.light(THREE, { who: Object.assign(Object.fromEntries(NINE.map(n => [n, { P: () => cast[n], low: n === 'mala' ? 0.16 : 0.12, locks: (m) => !!m.userData.hr54, clean: /ryan|jason|meiling|mala/.test(n), cloth: n === 'ryan' ? [0.50, 1.05, 1.45, 0.135] : n === 'lily' ? [0.32, 1.05, 1.45, 0.135] : null, warm: n === 'ryan' ? () => 1 - 0.8 * Math.min(1, (cast.ryan && cast.ryan.cold54) || 0) : 1 }])), { zavier: { P: () => cast.zavier || null, lit: 1.35, warm: 0.8, black: 1.3, rim: 0.5, hair: 0.24, ank: 0.138, neck: [1, 1, 1.17], shade: [0.93, 1.03, 0.92], lips: [0.98, 1.10, 0.74], red: [2.12, 0.72] } }), lamps: LAMPS54, own: (x) => mats.push(x),
+      place: (x, z) => { if (x > 150) return 'flat'; const s = roadNear(x, z).s, v = (s - 14) / 18; return v <= 0 ? 'village' : v < 1 ? ['road', 'village', v * v * (3 - 2 * v)] : s < RS.bend + 4 ? 'road' : s > RS.bend + 20 ? 'hill' : ['hill', 'road', (s - RS.bend - 4) / 16]; },
+      places: { road: { lit: 2.4, follow: 0.8, low: 0.3, high: 1.6, fill: 0.8, round: 0.22, key: 0, floor: 0.16, colour: 0.62, soft: 0.16, edge: 2.8, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.35, black: 2.8, hue: [1.02, 1.0, 0.88], jaw: 0.75, torch: 0.1, behind: 0.7, red: 2.15, over: 0.3, glare: 0.1, cheek: 0.36, faint: 0.6, read: [0.44, 0.3] },
+        hill: { lit: 2.2, follow: 0.7, low: 0.3, high: 1.6, fill: 0.8, round: 0.34, key: 0, floor: 0.2, colour: 0.34, soft: 0.16, edge: 2.6, cloth: 0.5, satin: 0.15, beam: 0.2, wrap: 0.42, black: 3, hue: [1.0, 0.98, 1.02], jaw: 0.6, torch: 0.1, behind: 0.7, red: 2.3, over: 0.3, glare: 0.1, cheek: 0.42, faint: 0.6, read: [0.46, 0.5] },
+        village: { lit: 2.2, follow: 1.3, fill: 0.78, key: 0, low: 0.3, round: 0.3, soft: 0.2, edge: 1.5, grey: 0.1, colour: 0.62, cloth: 0.5, satin: 0.15, beam: 0.55, wrap: 0.45, black: 1.5, jaw: 0.8, behind: 0.75, split: 0.7, high: 1.7, cheek: 0.36, over: 0.5, read: [0.62, 0.3], pale: 0.85 },
+        flat: { lit: 1.5, follow: 0.3, low: 0.7, key: 0, near: 0.1, fill: 1, round: 0.9, soft: 0.5, edge: 0.8, grey: 0.15, colour: 0.4, cloth: 0.15, satin: 0.2, wrap: 0.8, black: 1.2, jaw: 0.6, pale: 0 } }, numbers: { back: [0.2, 0.1, 0.2, 0.4], band: 1, nose: 0.5 }, blobs: true, run: shadeRun54, shadeOrder: 3, hook: (n, sh) => { if (sh.uniforms.uNt54) { litNight54(n); sh.uniforms.uNt54 = LITN54[n]; } } }) : null;
     if (LIGHT54) phonesMake54();
     /* what the lit copy of somebody is multiplied by (their own paint's is the night's colour, nightTick: two numbers, so that nobody is ever both) */
     const LITN54 = {}, litNight54 = (n) => (LITN54[n] || (LITN54[n] = { value: new THREE.Color(1, 1, 1) })).value;
     /* at the end of every tick: the phones' light where the hands are now; the fallen torch while it lies there (its light on the path the weaker the nearer one stands over it: his own torch lies on the same ground) (and no phone in the hand that let it go); and no phones down at the path while ten torches point up into the tree (c_yfilm.js DBM) */
-    function nightLight54() { const lies = !!(RB.g && RB.g.visible), up = !!(DBM.lens && DBM.lens.some(q => q.visible)); lampFall54.k = lies && lampFall54.p ? 0.9 : 0; if (lies && lampFall54.m) { const p = lampFall54.p; camera.getWorldPosition(_ph); const u = Math.max(0, Math.min(1, (Math.hypot(_ph.x - p[0], _ph.y - p[1], _ph.z - p[2]) - 1.6) / 3)), k = 0.32 + 0.68 * u * u * (3 - 2 * u); for (const [m, c] of lampFall54.m) m.color.copy(c).multiplyScalar(k); } if (cast.ryan) cast.ryan.noPhone54 = lies; PHN54.on = up ? 0 : 1; phonesLay54(); }
+    function nightLight54() { const lies = !!(RB.g && RB.g.visible), up = !DBM.few && !!(DBM.lens && DBM.lens.some(q => q.visible)); lampFall54.k = lies && lampFall54.p ? 0.9 : 0; if (lies && lampFall54.m) { const p = lampFall54.p; camera.getWorldPosition(_ph); const u = Math.max(0, Math.min(1, (Math.hypot(_ph.x - p[0], _ph.y - p[1], _ph.z - p[2]) - 1.6) / 3)), k = 0.32 + 0.68 * u * u * (3 - 2 * u); for (const [m, c] of lampFall54.m) m.color.copy(c).multiplyScalar(k); } if (cast.ryan) cast.ryan.noPhone54 = lies; PHN54.on = up ? 0 : 1; phonesLay54(); }
     /* A TORCH LYING ON THE GROUND: a long narrow lap of light from its lens, strong at the lens and gone in three metres, its spill wider and faint; what lies there made brighter by it (never more than two and a half times, and less where a road lamp lies on it already), a little uneven as light so low over the ground is, and a breath of its own colour in the air */
     function beamLie54(g, x, z, ry, L) {
       const k0 = 1 / (1 + 1.6 * lampOn54(x, z)), pic = blackPic54(128, 256, (u, v0) => { const v = 1 - v0, d = v * L, X = u * (0.40 * L + 0.05), w = 0.04 + 0.24 * d, w2 = 0.08 + 0.44 * d, q = X / w, q2 = X / w2, grain = 0.90 + 0.10 * Math.sin(X * 61 + 3 * Math.sin(d * 9)) * Math.sin(d * 27 + 2 * Math.sin(X * 23));
@@ -13792,7 +13844,21 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       sp.position.set(x, y, z); sp.scale.set(size * asp, size, 1); sp.material.opacity = Math.min(0.9, op * (p.kind ? 1.1 : 0.9)); sp.material.rotation = p.rot + p.turn * T; sp.material.depthTest = !front; }
     /* its ember's glow round it: a wide soft red, laid over */
     function haloSet(H, E, k, size) { H.visible = k > 0.01; if (!H.visible) { H.material.opacity = 0; return; } H.position.copy(E.position); H.scale.setScalar(size); H.material.opacity = Math.min(0.7, 0.55 * k); H.material.depthTest = E.material.depthTest; }
+    /* IN A FILM NOTHING OF IT LIES ON HIM (v35.0, his R291; five who had never seen the story, of the four endings: "what are they, and why do they go?", "little lamps on his neck", "one sits on his back like a laser dot"). As long as the tree has him, sparks and
+       thin smoke leave his shoulders and the back of his neck and go UP, off him, toward the branch, one after another, each dying on its way; let go (`burn` 0 to 1), all of them rise away together and nothing follows. No line of any kind (his R49, R52) */
+    function rises54(S, T, burn) {
+      const A = [0, 0, 0]; strandAt(S, 1, A); const [sd, , bk] = CLING[S.i % CLING.length], F = RB.fr; let ox = F.rx * sd + F.bx * bk, oz = F.rz * sd + F.bz * bk; const ol = Math.hypot(ox, oz) || 1; ox /= ol; oz /= ol;
+      let ux = S.a[0] - A[0], uy = Math.max(1, S.a[1] - A[1]), uz = S.a[2] - A[2]; const ul = Math.hypot(ux, uy, uz); ux /= ul; uy /= ul; uz /= ul;
+      const dk = Math.min(1.3, Math.max(0.4, Math.hypot(A[0] - _zgB.x, A[1] - _zgB.y, A[2] - _zgB.z) / 5)), up = 1.7 * burn * burn, left = 1 - burn, fr = (x) => x - Math.floor(x), ss = (a, z, x) => { const t = Math.min(1, Math.max(0, (x - a) / (z - a))); return t * t * (3 - 2 * t); };
+      const at = (h, sw, amp, out) => [A[0] + ox * out + ux * h + Math.sin(sw) * amp, A[1] + 0.05 + uy * h, A[2] + oz * out + uz * h + Math.cos(sw * 0.83) * amp];
+      [S.ember, S.on, RB.runners[S.i].ember].forEach((E, n) => { const age = fr(T * (0.165 + 0.03 * ((S.i * 3 + n) % 4)) + S.i * 0.381 + n * 0.353), k = Math.min(1, age / 0.07) * (1 - ss(0.5, 1, age)) * left * (burn > 0 ? 1 + 1.3 * Math.sin(Math.PI * Math.min(1, burn / 0.4)) : 1), P = at(0.13 + 3.1 * Math.pow(age, 1.3) + up, T * 1.9 + S.i * 2.1 + n * 3.3 + age * 5, 0.03 + 0.10 * age, 0.08 + 0.04 * age);
+        E.visible = k > 0.01; E.material.opacity = Math.min(1, (0.80 + 0.2 * Math.sin(T * 7.3 + S.i * 1.7 + n * 2.9)) * k); E.position.set(P[0], P[1], P[2]); E.material.depthTest = true; E.material.color.setHex(RBS.ember); E.scale.setScalar((0.085 - 0.03 * age) * (n ? 0.75 : 1) * dk); });
+      haloSet(S.halo, S.ember, S.ember.visible ? S.ember.material.opacity * 0.55 : 0, 0.26 * dk);
+      S.puffs.forEach((p, j) => { const age = fr(T * 0.17 + p.ph), P = at(0.10 + 2.9 * Math.pow(age, 1.1) + up, T * 1.4 + p.ph * 6.0 + age * 3, 0.03 + 0.07 * age, 0.05 + 0.05 * age);
+        puffSet(p, P[0], P[1], P[2], (0.09 + 0.22 * age) * p.sz * Math.min(1, dk), (p.kind ? 0.40 : 0.62) * left * Math.min(1, 0.25 + age / 0.12) * Math.pow(1 - age, 0.8), T, false, 0.42); });      // (a thin stream that goes up to the branch, never a fire on his head)
+    }
     function smokeLay(S, film) {
+      if (film) { rises54(S, RB.t, S.st === 'gone' ? rg01(S.t / 0.6) : 0); return; }
       const T = RB.t, held = S.st === 'tight' || S.st === 'held';
       let k = 0, burn = 0;
       if (S.st === 'grow') { k = rg01(S.t / 1.6); strandAt(S, 0, S.at); }
@@ -14044,9 +14110,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       else { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
       rbEnds();
       camera.getWorldPosition(_zgB);
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }          // (first: their embers are sparks here)
       for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.6 * Math.min(1, Math.max(0, off)); smokeLay(S, true); }
       if (P) P.cold54 = 0.85 * (1 - Math.min(1, Math.max(0, off)));
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
     }
     /* HIS BREATH IN A FILM (the endings: B's breath over Ryan's face): the game's own gold puffs laid by the film's clock
        (`t`, from `t0`) along the line from his mouth to the point it is blown at: a run of puffs going out and the bloom

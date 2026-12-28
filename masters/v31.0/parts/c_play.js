@@ -725,6 +725,7 @@
       SV.land = { x: A ? A.x : myX(), z: myZ(), t: 0 }; SV.recede = null;      // (in Spirit Vision it passes through him)
       const hard = A && A.hard, from = A ? { x: A.x, z: Math.min(A.z, myZ()) - 0.6 } : DOOR508();
       if (kit && kit.shove) kit.shove(from, { m: hard ? 1.6 : 1.1, secs: 0.6, tilt: 0.08 });
+      if (kit && kit.streak) kit.streak({ k: 1.6, secs: 0.6, far: 1.6 });      // (Chad's R299: thrown back, the corridor runs out from him)
       if (kit && kit.press) { kit.press(0.55, { secs: 0.12 }); const run = play.run; after(0.7, () => { if (live(run) && kit.press) kit.press(0, { secs: 0.9 }); }); }
       if (kit && kit.buzz) kit.buzz([90, 40, 120]);
       /* (R24: "When player gets pushed back, it should have sanity damage, screen shake, red vignette effect"; and its wail as it

@@ -3,8 +3,9 @@
        sky was one flat gradient, no cloud, nothing lit from below). A PHOTOGRAPH OF A NIGHT SKY over this coast (w54sky,
        made for it and toned for the game's night: masters/v32.0/props/sky.py): broken low cloud, its undersides lit a
        dirty amber by the city and the airport, blue-black between with a few stars. Laid on a dome round the lens (it
-       stands where the lens is, so it is infinitely far): the picture TWICE round, the second time mirrored, so each
-       join meets itself; from 4 degrees under the horizon to 70 over it, a cap of its top row's own colour above. Drawn
+       stands where the lens is, so it is infinitely far): the picture TWICE round, both times the same way (28 Dec 2026: the
+       second time was mirrored, and over the village's flats its join was a cloud with two sides alike, "a horned face over
+       the block": the picture's one end goes over into its other now, props/skywrap.py, and no join is a mirror); from 4 degrees under the horizon to 70 over it, a cap of its top row's own colour above. Drawn
        just after the engine's gradient dome and before everything else (no depth: the world stands in front of it), as
        episode 5 chapter 3's was. The next morning's flat keeps the engine's own morning sky.
        ITS SHARE BY THE LOOK (the head's presets): the village's edge brightest (its own lights lift the haze), the road,
@@ -13,7 +14,7 @@
     SKY54.g.name = 'the night sky (CP5.4)'; world.add(SKY54.g);
     const SKY_K = { VILLAGE: 0.92, ROAD: 0.8, TREE: 0.62, HILL: 0.72, MORNING: 0 };
     {
-      const m = villagePic('w54sky', 1); m.side = THREE.FrontSide; m.depthWrite = false; m.depthTest = false; m.fog = false; SKY54.mat = m;
+      const m = villagePic('w54sky', 1, true); m.side = THREE.FrontSide; m.depthWrite = false; m.depthTest = false; m.fog = false; SKY54.mat = m;
       const R = 130, NA = 96, NE = 18, e0 = -4 * Math.PI / 180, e1 = 70 * Math.PI / 180, pos = [], uv = [], idx = [], col = [];
       /* (R89, 16 Dec 2026: where the ground ended, the picture's rows UNDER the horizon showed as a lilac strip. Rows at the
          horizon itself now, and everything under it darkened toward the night's ground: a tenth of the picture by a degree
@@ -24,7 +25,7 @@
       for (const e of ELS) { const k = kUnder(e);
         for (let i = 0; i <= NA; i++) { const a = 2 * Math.PI * i / NA;
           pos.push(R * Math.cos(e) * Math.sin(a), R * Math.sin(e), R * Math.cos(e) * Math.cos(a));
-          uv.push(a <= Math.PI ? a / Math.PI : 2 - a / Math.PI, (e1 - e) / (e1 - e0)); col.push(k, k, k); } }
+          uv.push(a / Math.PI, (e1 - e) / (e1 - e0)); col.push(k, k, k); } }
       /* (wound so its faces look in at the lens: drawn front-sided, as chapter 3's was after its first form was culled
          from inside and never seen) */
       for (let j = 0; j < ELS.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); }

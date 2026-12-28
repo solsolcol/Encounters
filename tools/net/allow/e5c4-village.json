@@ -70,5 +70,37 @@
   "who": "Buffer 6 < the village's edge",
   "sign": "changed",
   "why": "THE VILLAGE, LIVED IN (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js blockNight54v; Chad's R291, \"All the improvements in graphics and more\", and two readers of the opening who knew nothing: \"a wall of switched-off televisions\"): the flats across the junction at eleven at night: the same pane before the same wall, its picture a corridor lit in pools, doors, curtains and one window in five awake, ten flats a floor and the same ten turned about"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "Buffer 444 < the village's edge",
+  "sign": "changed",
+  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the white ducts over the stalls no longer brighter than what they hang from"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the night sky* < the night sky*",
+  "sign": "changed",
+  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the night's sky goes round without a mirror (\"a horned face over the block\"): the same picture, its one end going over into its other (masters/v32.0/props/skywrap.py)"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "Buffer 2586 < the village's edge|Buffer 384 < the village's edge|the village: a picture* < the village's edge",
+  "sign": "gone",
+  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the same things in other batches: the hall's beams are in the columns' own paint and light now, so the batch they shared with the columns is smaller; the centre's sign from where its first letter begins, as the hall lights it, no lamp on it"
+ },
+ {
+  "chapter": "e5c4",
+  "seg": "*",
+  "kind": "thing",
+  "who": "the village: a picture* < the village's edge",
+  "sign": "changed",
+  "why": "THE VILLAGE'S THIRD CUT (LENS, 28 Dec 2026; masters/v32.0/parts/b_worldv_village.js; Chad's R291, \"All the improvements in graphics and more\"; a blind judge of its second cut): the centre's sign, as the hall lights it"
  }
 ]

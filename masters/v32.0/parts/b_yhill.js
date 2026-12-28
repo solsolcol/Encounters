@@ -145,7 +145,8 @@
       const hillAt = (s, d) => Math.max(bankAt(d), H * ease((footAt(s) - d) / RUN));
       const P3h = (s, d, up = 0) => { const p = roadPos(s, d); return [p[0], hillAt(s, d) + up, p[1]]; };
       const night = (m, k) => { m.color.multiplyScalar(k); return m; };
-      const mSlope = night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62);
+      /* (v35.0: a reader of its first wide picture: "a smooth green dome lit from nowhere": it has half the sky's light it had, and the last lamp's, falling off up the slope from where that lamp stands) */
+      const mSlope = lampLit(night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62), { k: 1.0, night: 0.5 });
       const mConc = night(M({ map: wPic(wConcrete(54202), 1.4, 1.4), roughness: 0.94 }), 0.4);
       const mConcDark = night(M({ map: wPic(wConcrete(54203), 1.4, 1.4), roughness: 0.96 }), 0.26);
       const mTread = night(M({ map: wPic(wTread54(54212), 1, 1), roughness: 0.95 }), 0.5);
@@ -249,7 +250,9 @@
           const b0 = P3h(ST + 1.55, d, 1.0), b1 = P3h(ST + 2.75, d, 1.0), R = roadAt(ST), ox = -R.tz * 0.05, oz = R.tx * 0.05;
           const A = [b0[0] + ox, b0[1], b0[2] + oz], Bq = [b1[0] + ox, b1[1], b1[2] + oz];
           quadUV(mBoard, A, Bq, [Bq[0], Bq[1] + 0.82, Bq[2]], [A[0], A[1] + 0.82, A[2]]);
-          HILL54.at = new THREE.Vector3((A[0] + Bq[0]) / 2, A[1] + 0.41, (A[2] + Bq[2]) / 2); HILL54.board = mBoard; } }
+          HILL54.at = new THREE.Vector3((A[0] + Bq[0]) / 2, A[1] + 0.41, (A[2] + Bq[2]) / 2); HILL54.board = mBoard;
+          /* (what it throws on the grass at its feet, a man's length down the slope) */
+          { const c = [P3h(ST + 1.0, d, 0.04), P3h(ST + 3.3, d, 0.04), P3h(ST + 3.3, d + 1.9, 0.04), P3h(ST + 1.0, d + 1.9, 0.04)], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(c.flat()), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]), 2)); g.setIndex([0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0]); owned.push(g); HILL54.foot = g; } } }
       /* ---- bushes gone wild by the stair's head and along the fence, as the photographs have them to the stair's right
          (real models: the road's own ixora, declared there), dark */
       /* (beside the real photograph, build 81: six round bushes stood in a row along the crest like a park's, where the real
@@ -401,6 +404,9 @@
         if (d < 70) { const c = Math.max(0, _hbd.f.dot(_hbd.v) / Math.max(1e-3, d)); want = Math.pow(c, 24) * Math.min(1, 1.25 - d / 70) * 0.9; } }
       HILL54.k += (want - HILL54.k) * Math.min(1, wdt * 9);
       const k = HILL54.k < 0.003 ? 0 : HILL54.k;
-      if (Math.abs(Bd.emissiveIntensity - k) > 0.002) Bd.emissiveIntensity = k;
+      /* (half of what it gave: it was the brightest thing of the whole picture; and the grass before it has a breath of it) */
+      if (Math.abs(Bd.emissiveIntensity - 0.5 * k) > 0.002) Bd.emissiveIntensity = 0.5 * k;
+      if (HILL54.foot && !HILL54.spill) { const pic = blackPic54(64, 64, (u, v) => Math.pow(Math.max(0, 1 - Math.hypot(u * 0.95, (1 - v) * 0.95)), 1.3)); HILL54.spill = new THREE.Mesh(HILL54.foot, litMat54(pic, 0x000000)); HILL54.spill.name = "the board's light on the grass"; HILL54.spill.renderOrder = 4; HILL54.spill.frustumCulled = false; gR.add(HILL54.spill); }
+      if (HILL54.spill) { HILL54.spill.visible = k > 0; HILL54.spill.material.color.setRGB(0.45 * k, 0.62 * k, 1.0 * k); }
     }
     hillBuild();

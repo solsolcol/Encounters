@@ -34,15 +34,15 @@
     /* ---------------------------------------------- the pictures made for it (props/keys.json): each loaded once, its faces
        unseen until it lands (v4.7); the curtain waits for them (parsePend) */
     const VPIC = new Map();
-    function villagePic(key, k = 0.8) {
+    function villagePic(key, k = 0.8, round = false) {      // (`round`: a picture whose ends meet, laid more than once in one turn)
       const m = B({ color: 0xffffff, toneMapped: false }); m.color.multiplyScalar(k); m.visible = false;
       let F = VPIC.get(key);
-      if (!F) { F = { mats: [], tx: null }; VPIC.set(key, F);
+      if (!F) { F = { mats: [], tx: null, round }; VPIC.set(key, F);
         if (!have(key)) waiting.add(key);
         else { parsePend++;
           loadImageTexture(key, 'image/webp').then(tx => { parsePend--; if (!alive) return;
             if (!tx) { console.warn('e5c4 world: the picture ' + key + ' did not load: its face stays unseen'); return; }
-            tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); F.tx = tx;
+            tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; if (F.round) tx.wrapS = THREE.RepeatWrapping; tx.needsUpdate = true; madeTex.push(tx); F.tx = tx;
             for (const q of F.mats) { q.map = tx; q.visible = true; q.needsUpdate = true; } }).catch(() => { parsePend = Math.max(0, parsePend - 1); }); } }
       F.mats.push(m); if (F.tx) { m.map = F.tx; m.visible = true; }
       return m;
@@ -322,7 +322,7 @@
       const mAwnUnder = lit({ map: wPic(wDeck54(54346), 2.4, 2.4), roughness: 0.85, side: THREE.DoubleSide }, 0.36, 0.5);
       const mRedSteel = lit({ color: 0x9a2a24, roughness: 0.6, metalness: 0.3 }, 0.18, 0.7);
       const mYellow = lit({ color: 0xd8b01c, roughness: 0.5, metalness: 0.3 }, 0.3, 0.8);
-      const mDuct = lit({ color: 0xd9d6cf, roughness: 0.6, metalness: 0.2 }, 0.3, 0.72);
+      const mDuct = lit({ color: 0xd9d6cf, roughness: 0.6, metalness: 0.2 }, 0.19, 0.50);
       const mShade = lit({ color: 0xb8bcc0, roughness: 0.32, metalness: 0.7, side: THREE.DoubleSide }, 0.22, 0.85);
       const mBulb = B({ color: 0xfff4e4, toneMapped: false });
       const mStool = lit({ color: 0x4a2a1e, roughness: 0.55 }, 0.26, 0.85);
@@ -336,9 +336,7 @@
       const colAt = (x, z) => rbox(mWhite, x, 1.725, z, 0.4, 3.45, 0.4, 0.02);
       for (const x of H.cols) { colAt(x, H.z0 + 0.2); colAt(x, H.zs - 0.16); }
       colAt(H.cols[0], H.z0 + 3.5); colAt(H.cols[H.cols.length - 1], H.z0 + 3.5); pillars54v(H);      // (28 Dec 2026: tiles, paint, what a hall has to say: b_worldv_village.js)
-      boxW(mWhite, (H.x0 + H.x1) / 2, 3.65, H.z0 + 0.2, H.x1 - H.x0, 0.4, 0.4, 1 | 2 | 32);
-      for (const x of [H.cols[0], H.cols[H.cols.length - 1]]) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2, 0.4, 0.4, H.zs - H.z0, 4 | 8 | 32);
-      for (const x of H.cols.slice(1, -1)) boxW(mWhite, x, 3.65, (H.z0 + H.zs) / 2 + 0.15, 0.3, 0.4, H.zs - H.z0 - 0.3, 4 | 8 | 32);
+      beams54v(H);      // (the beam over the front, down both sides, and back from each front column: 28 Dec 2026, in the columns' own paint and light: b_worldv_village.js)
 
       /* ---- THE BANDS: a box of red sheet round the hall at each height, drawn as its four faces and its two caps (each
          cap a ring of four strips, so no corner is drawn twice) */
@@ -431,6 +429,7 @@
          market's, shut: roller shutters, the dark boards over them, its counters standing out on its floor */
       vPicZ(pStallA, H.zs, H.x1 - 11, H.x1, 0, 880 * 11 / 2240, 880 / 960, gV);
       vPicZ(pStallB, H.zs, xF, xF + 11, 0, 865 * 11 / 2240, 865 / 960, gV);
+      menus54v(H, xF, H.zs - 0.006); hose54v(H);      // (28 Dec 2026: b_worldv_village.js)
       vquadZ(mShutM, H.zs, H.x0, xF, 0, 2.62, -1);
       vquadZ(mHead, H.zs - 0.02, H.x0, xF, 2.62, 3.05, -1);
       vquadZ(mUpper, H.zs, H.x0, xF, 3.05, 4.24, -1);
@@ -438,9 +437,9 @@
       /* over the food stalls, above their boards: their yellow frame between the beams (build 114's clip scan: one bar ran
          through every beam), and the white ducts of their hoods */
       { const xs = [xF, ...H.cols.filter(c => c > xF && c < H.x1), H.x1].sort((a, b) => a - b);
-        for (let i = 0; i < xs.length - 1; i++) { const a = xs[i] + 0.21, b = xs[i + 1] - 0.21; if (b - a > 0.3) boxW(mYellow, (a + b) / 2, 3.62, H.zs - 0.85, b - a, 0.09, 0.09); } }
+        for (let i = 0; i < xs.length - 1; i++) { const a = xs[i] + (i ? 0.148 : 0.20), b = xs[i + 1] - (i < xs.length - 2 ? 0.148 : 0.20); if (b - a > 0.3) boxW(mYellow, (a + b) / 2, 3.62, H.zs - 0.85, b - a, 0.09, 0.09); } }
       bar(mDuct, [xF + 0.6, 4.02, H.zs - 0.45], [H.x1 - 0.6, 4.02, H.zs - 0.45], 0.26, 10);
-      for (let x = xF + 1.375; x < H.x1; x += 2.75) bar(mDuct, [x, 3.45, H.zs - 0.45], [x, 3.85, H.zs - 0.45], 0.17, 8);
+      for (let x = xF + 1.375; x < H.x1; x += 2.75) { bar(mDuct, [x, 3.53, H.zs - 0.45], [x, 3.85, H.zs - 0.45], 0.17, 10); bar(mDuct, [x, 3.53, H.zs - 0.45], [x, 3.53, H.zs], 0.165, 10); geo(mDuct, new THREE.SphereGeometry(0.172, 12, 8), new THREE.Matrix4().makeTranslation(x, 3.53, H.zs - 0.45)); }      // (28 Dec 2026: each hood's duct ended open in the air over its board, a white cut-out; it turns into the wall now, and the yellow frame reaches the beams it hangs from)
 
       /* ---- THE LAMPS: pendants on long cords from the ceiling, an aluminium shade, the lamp's own glare under it, its glow;
          their wash on the floor and out over the forecourt. The market's few are dim (it is shut) */
@@ -496,10 +495,10 @@
       /* ---- THE CENTRE'S SIGN standing on the awning's edge at the road's corner (props/stallboards.py: the real one's green
          wave and blue letters; the picture clear outside it, cut there), and its two flood lamps on their arms over it */
       pName.alphaTest = 0.5; pName.needsUpdate = true;
-      vPicZ(pName, H.z0 - 3.48, -6.4, 2.2, 3.22, 5.58, 1, gV);
+      sign54v(pName, H.z0 - 3.48, gV);      // (28 Dec 2026: no lamp stood on it and it was the brightest thing in the picture: b_worldv_village.js)
       for (const x of [-4.9, -0.6]) {
         bar(mPostV, [x, 5.0, H.z0 - 0.06], [x, 6.25, H.z0 - 2.2], 0.03, 6); bar(mPostV, [x, 6.25, H.z0 - 2.2], [x, 6.15, H.z0 - 2.9], 0.03, 6);
-        rbox(mHead, x, 6.08, H.z0 - 2.95, 0.26, 0.14, 0.3, 0.02); glow(x, 5.98, H.z0 - 3.0, 0.9, 0xfff2dc, 0.5, 'tubes', gV); }
+        rbox(mHead, x, 6.08, H.z0 - 2.95, 0.26, 0.14, 0.3, 0.02); glow(x, 5.98, H.z0 - 3.0, 0.9, 0xfff2dc, 0.05, 'tubes', gV); }      // (its two flood lamps are out: the place is closing)
 
       /* ---- ON THE FORECOURT: the brick planter round its big tree (the tree is the list's, below), two lamps on their
          twin heads, the two motorbikes by the hall's front, two wheeled bins */
@@ -516,7 +515,7 @@
         pool(lx, 0.04, lz, 11, 11, 0xf4ead4, 0.22, { look: 'lamps', parent: gV }); }
       flush(gV);
       const dimV = (k) => (m) => m.traverse(o => { if (o.isMesh && o.material && o.material.color) { o.material.color.multiplyScalar(k); } });
-      if (have('e4moto')) { stand('e4moto', -5.3, 0, H.z0 - 1.7, 0.3, { parent: gV, done: dimV(0.6) }); stand('e4moto', -6.5, 0, H.z0 - 1.9, 0.15, { parent: gV, done: dimV(0.5) }); }
+      if (have('e4moto')) { stand('e4moto', -5.3, 0, H.z0 - 1.7, 0.3, { parent: gV, done: dimV(0.6) }); stand('e4moto', -6.5, 0, H.z0 - 1.9, 0.15, { parent: gV, done: (m, g1) => { dimV(0.5)(m, g1); repaint54(m, [0.055, 0.075, 0.14]); } }); }
       if (have('w52bin')) { stand('w52bin', -18.9, 0, H.z0 - 0.9, 0.1, { parent: gV, done: dimV(0.6) }); stand('w52bin', -18.0, 0, H.z0 - 0.95, -0.08, { parent: gV, done: dimV(0.55) }); }
 
       /* ================================================ THE CROSSING'S TWO BEACONS: a banded pole, an amber globe that
@@ -636,7 +635,7 @@
          way along its foot is built (its columns, its soffit, the dark of it), the shops behind it a picture 2.5 m in;
          the three floors above overhang the way, their lights a layer of their own; a parapet and a flat roof */
       { const X0 = -26, X1 = 50, ZF = 140.5, ZS = 143.0, G0 = 3.6, TOP = 3.6 + 8.7;
-        shops54v(mShops, X0, X1, ZS);
+        shops54v(mShops, X0, X1, ZS); vquadZ(mBlockPlain, ZS + 0.02, X0, X1, 3.40, G0 + 0.30, -1); boxW(mBlockPlain, (X0 + X1) / 2, G0 - 0.06, ZF + 0.12, X1 - X0, 0.12, 0.24, 1 | 2 | 32);      // (28 Dec 2026: over the shops' signs a slit stood open on the sky, and the flats hung in the air: the wall goes up behind them to the floor above, and the floor has its edge)
         quad(mWayDark, [X1, G0 - 0.02, ZF], [X0, G0 - 0.02, ZF], [X0, G0 - 0.02, ZS], [X1, G0 - 0.02, ZS]);                    // the way's soffit
         for (let x = X0; x <= X1 + 1e-6; x += 3.8) boxW(mBlockPlain, x, G0 / 2, ZF + 0.2, 0.4, G0, 0.4, 2 | 4 | 8);
         quadUV(mBlockUp, [X1, G0, ZF], [X0, G0, ZF], [X0, TOP, ZF], [X1, TOP, ZF]); block54v(mBlockLit, X0, X1, G0, TOP, ZF - 0.05);

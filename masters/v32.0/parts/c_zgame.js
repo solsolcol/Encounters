@@ -1728,7 +1728,21 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       sp.position.set(x, y, z); sp.scale.set(size * asp, size, 1); sp.material.opacity = Math.min(0.9, op * (p.kind ? 1.1 : 0.9)); sp.material.rotation = p.rot + p.turn * T; sp.material.depthTest = !front; }
     /* its ember's glow round it: a wide soft red, laid over */
     function haloSet(H, E, k, size) { H.visible = k > 0.01; if (!H.visible) { H.material.opacity = 0; return; } H.position.copy(E.position); H.scale.setScalar(size); H.material.opacity = Math.min(0.7, 0.55 * k); H.material.depthTest = E.material.depthTest; }
+    /* IN A FILM NOTHING OF IT LIES ON HIM (v35.0, his R291; five who had never seen the story, of the four endings: "what are they, and why do they go?", "little lamps on his neck", "one sits on his back like a laser dot"). As long as the tree has him, sparks and
+       thin smoke leave his shoulders and the back of his neck and go UP, off him, toward the branch, one after another, each dying on its way; let go (`burn` 0 to 1), all of them rise away together and nothing follows. No line of any kind (his R49, R52) */
+    function rises54(S, T, burn) {
+      const A = [0, 0, 0]; strandAt(S, 1, A); const [sd, , bk] = CLING[S.i % CLING.length], F = RB.fr; let ox = F.rx * sd + F.bx * bk, oz = F.rz * sd + F.bz * bk; const ol = Math.hypot(ox, oz) || 1; ox /= ol; oz /= ol;
+      let ux = S.a[0] - A[0], uy = Math.max(1, S.a[1] - A[1]), uz = S.a[2] - A[2]; const ul = Math.hypot(ux, uy, uz); ux /= ul; uy /= ul; uz /= ul;
+      const dk = Math.min(1.3, Math.max(0.4, Math.hypot(A[0] - _zgB.x, A[1] - _zgB.y, A[2] - _zgB.z) / 5)), up = 1.7 * burn * burn, left = 1 - burn, fr = (x) => x - Math.floor(x), ss = (a, z, x) => { const t = Math.min(1, Math.max(0, (x - a) / (z - a))); return t * t * (3 - 2 * t); };
+      const at = (h, sw, amp, out) => [A[0] + ox * out + ux * h + Math.sin(sw) * amp, A[1] + 0.05 + uy * h, A[2] + oz * out + uz * h + Math.cos(sw * 0.83) * amp];
+      [S.ember, S.on, RB.runners[S.i].ember].forEach((E, n) => { const age = fr(T * (0.165 + 0.03 * ((S.i * 3 + n) % 4)) + S.i * 0.381 + n * 0.353), k = Math.min(1, age / 0.07) * (1 - ss(0.5, 1, age)) * left * (burn > 0 ? 1 + 1.3 * Math.sin(Math.PI * Math.min(1, burn / 0.4)) : 1), P = at(0.13 + 3.1 * Math.pow(age, 1.3) + up, T * 1.9 + S.i * 2.1 + n * 3.3 + age * 5, 0.03 + 0.10 * age, 0.08 + 0.04 * age);
+        E.visible = k > 0.01; E.material.opacity = Math.min(1, (0.80 + 0.2 * Math.sin(T * 7.3 + S.i * 1.7 + n * 2.9)) * k); E.position.set(P[0], P[1], P[2]); E.material.depthTest = true; E.material.color.setHex(RBS.ember); E.scale.setScalar((0.085 - 0.03 * age) * (n ? 0.75 : 1) * dk); });
+      haloSet(S.halo, S.ember, S.ember.visible ? S.ember.material.opacity * 0.55 : 0, 0.26 * dk);
+      S.puffs.forEach((p, j) => { const age = fr(T * 0.17 + p.ph), P = at(0.10 + 2.9 * Math.pow(age, 1.1) + up, T * 1.4 + p.ph * 6.0 + age * 3, 0.03 + 0.07 * age, 0.05 + 0.05 * age);
+        puffSet(p, P[0], P[1], P[2], (0.09 + 0.22 * age) * p.sz * Math.min(1, dk), (p.kind ? 0.40 : 0.62) * left * Math.min(1, 0.25 + age / 0.12) * Math.pow(1 - age, 0.8), T, false, 0.42); });      // (a thin stream that goes up to the branch, never a fire on his head)
+    }
     function smokeLay(S, film) {
+      if (film) { rises54(S, RB.t, S.st === 'gone' ? rg01(S.t / 0.6) : 0); return; }
       const T = RB.t, held = S.st === 'tight' || S.st === 'held';
       let k = 0, burn = 0;
       if (S.st === 'grow') { k = rg01(S.t / 1.6); strandAt(S, 0, S.at); }
@@ -1980,9 +1994,9 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
       else { const R = TURNAT.ryan; RB.head[0] = R.x; RB.head[1] = 1.62; RB.head[2] = R.z; }
       rbEnds();
       camera.getWorldPosition(_zgB);
+      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }          // (first: their embers are sparks here)
       for (const S of RB.strands) { S.st = off > 0.001 ? 'gone' : 'held'; S.t = 0.6 * Math.min(1, Math.max(0, off)); smokeLay(S, true); }
       if (P) P.cold54 = 0.85 * (1 - Math.min(1, Math.max(0, off)));
-      for (const Q of RB.runners) { Q.on = false; Q.burn = -9; runnerLay(Q); }
     }
     /* HIS BREATH IN A FILM (the endings: B's breath over Ryan's face): the game's own gold puffs laid by the film's clock
        (`t`, from `t0`) along the line from his mouth to the point it is blown at: a run of puffs going out and the bloom

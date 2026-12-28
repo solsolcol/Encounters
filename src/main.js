@@ -9,6 +9,7 @@ import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE 
 import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
 import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
 import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
+import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
    ship at full detail (every triangle of the scan, "ALL amulets must always
@@ -1425,7 +1426,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { readAside: true, poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { readAside: true, poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -3377,6 +3378,19 @@ const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 
   boxes: () => BLOCKERS,
   cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } },
   him: (on, t) => { if (stage && typeof stage.filmHim === 'function') try { stage.filmHim(on, t); } catch (err) { console.warn('filmHim', err); } } });      // (v35.0, R291: his body, for a picture that is not his own eyes)
+/* v35.0 · THE HUNDRED-AND-TWENTY-FIFTH SEAM: MOTION BLUR ON WHOEVER IS THROWN (Chad's R299, 28 Dec 2026: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur for cinematic effect"). All of how is in src/films/streak.mjs. A film says when, `filmLife.<film>.blur: [[from, to, k or { k, who, far }], ...]`; play asks for it,
+   kit.streak({ on: a body or its name, k, secs, far }), and kit.streak(null) takes it back. Laid on the drawn world before his own hands and the film's look are. ABSENT: bit for bit as before (the fixture: streak*); `?opt=streak:0` draws nothing of it */
+const STREAK = streakOf(THREE, { renderer, camera, head: who => (typeof who === 'function' ? who(stage) : stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null) });      // (a name the stage knows, or how to find them on it)
+let streakPlay = null, streakC = null, streakRows = null, depthAt = -1;      // (depthAt: the frame the soft focus's picture of how far everything stands was drawn in: once a frame, whoever asks first)
+function kitStreak(o) { const now = performance.now(), was = streakPlay && now < streakPlay.until ? streakPlay : null; if (!o) { streakPlay = null; return; } const on = o.on ? [].concat(o.on) : [], k = o.k === undefined ? 1 : Math.max(0, +o.k || 0); streakPlay = { who: [...new Set([...(was && was.who || []), ...on])], k: was ? Math.max(was.k, k) : k, far: o.far || 2.6, until: Math.max(was ? was.until : 0, now + 1000 * Math.max(0.05, o.secs || 0.5)) }; }      // (several thrown a moment apart are thrown together)
+function streakFrame(sight = false) {
+  let A = null, t = 0;
+  if (state === 'cine' && cine) { if (streakC !== cine) { streakC = cine; const D = CH.filmLife ? LIFE.declOf(CH.filmLife, cine.name) : null; streakRows = D && Array.isArray(D.blur) ? D.blur : null; } if (streakRows) { t = cine.t; A = STREAK.rowAt(streakRows, t); } } else streakC = streakRows = null;
+  if (!A && streakPlay) { const now = performance.now(); if (now < streakPlay.until && (state === 'play' || state === 'cine')) { t = now / 1000; A = streakPlay; } else streakPlay = null; }
+  if (!A || !OPT.streak) { if (STREAK.S.on) STREAK.rest(); return; }
+  let deep = null; if (!sight && A.k > 0 && focusLive()) { const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(); focusDepthPass(); depthAt = framesDrawn; renderer.setClearColor(cc, ca); deep = focus.rt.texture; }
+  STREAK.draw(t, A, deep);
+}
 let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
 /* (28 Dec 2026) WHOSE OPENING HAS BEEN DRAWN UNDER THE CURTAIN (ctx.rollShots, below). The first film shot again asked its own chapter for its frames by a wrong name, and a guard went by without a word: the curtain drew none of its 25 shots, and nothing said so until a probe asked. So an opening that is shot again and was
    not drawn there says it as its film begins; the motion check asks the same of every such chapter (tools/filmcheck/page.js), and chaptertest reads that its stage asks for it at all. A chapter that shoots nothing again owes nothing */
@@ -3636,6 +3650,7 @@ function focusDepthPass() {
    shown and every light kept as it stands, into a target of its own: the shot that first asks for the focus has nothing
    left to make. Only for a chapter with a film look (the focus rides it); every other chapter never comes here. */
 function focusWarm() {
+  if (CH.filmLife) { const R = Object.values(CH.filmLife).flatMap(D => (D && Array.isArray(D.blur) ? D.blur : [])); if (R.length && OPT.streak) STREAK.warm(R.some(r => r[2] && r[2].who)); }      // (seam 125: a throw's two small programs)
   if (CH.filmLife) { LIFE.warm(CH.filmLife); if (LIFE.asksLook(CH.filmLife)) gradeBuild(); }      // (seam 111: whoever a film may look at is read under the cover, and a film's look has its program made there)
   if (!gradeDeclOf(CH) && !(CH.filmLife && LIFE.asksFocus(CH.filmLife))) return;
   focusEdgeWarm();
@@ -3716,7 +3731,7 @@ function gradePass(band) {
     const fl = focusLive();
     if (fl) {
       const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
-      focusDepthPass(); renderer.setClearColor(cc, ca);
+      if (depthAt !== framesDrawn) focusDepthPass(); renderer.setClearColor(cc, ca);
       if (focus.at) { camera.getWorldPosition(_fov); focus.cur = Math.max(0.1, Math.hypot(focus.at[0] - _fov.x, focus.at[1] - _fov.y, focus.at[2] - _fov.z)); } else focus.cur = focus.dist;
       U.depthTex.value = focus.rt.texture; U.fDist.value = focus.cur; U.fRange.value = focus.range;
       /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
@@ -3933,7 +3948,7 @@ function smearPass() {
 function coldOff() {
   chill.k = chill.to = 0; chill.beat = 0; chill.last = 0; chill.cine = false; chill.tint = null; chillPaint(false); lifeOutSet(false);
   kitPulse = null;
-  smear.k = smear.to = 0; smear.last = 0; smear.cine = false; smear.trail = 0; smearFree();
+  smear.k = smear.to = 0; smear.last = 0; smear.cine = false; smear.trail = 0; smearFree(); streakPlay = null; STREAK.rest();
 }
 function handsOff() {
   const was = hands.was > 0 || hands.k > 0;
@@ -14794,6 +14809,7 @@ const KIT = {
   chill: kitChill,                 // v22.0: the cold at the edges of his sight — blur, blue, dim (the thirty-third seam)
   pulse: kitPulseSet,              // v22.0: his heart taken over — rate, rhythm, heard and felt, on the monitor (the thirty-fourth)
   buzz: kitBuzz,                   // v28.0: the phone buzzed by a chapter, in play or a film (the seventy-second seam)
+  streak: kitStreak,               // v35.0: motion blur on whoever is thrown, in play (the hundred-and-twenty-fifth)
   smear: kitSmear,                 // v22.0: the picture lagging behind his eyes (the thirty-fifth)
   press: kitPress,                 // v29.0: the picture pressed in from every edge (the eighty-first seam)
   grade: kitGrade,                 // v33.0: the film's look eased to a moment's own (the ninety-fourth seam)
@@ -26690,9 +26706,11 @@ function tick(now = 0) {
       renderer.render(scene, camera);
     }
     if (!drawHands) vmScene.updateMatrixWorld();
+    if (CH.filmLife || streakPlay || STREAK.S.on) streakFrame(true);      // v35.0 (seam 125): thrown while his sight is open, the picture his sight has drawn runs out with him
   } else {
   if (vis.fx && vis.fx.idle) vis.fx.idle();
   renderer.render(scene, camera);
+  if (CH.filmLife || streakPlay || STREAK.S.on) streakFrame();      // v35.0 (seam 125): motion blur on whoever is thrown
 
   // second pass: the viewmodel gets its own fresh depth buffer, so the hands
   // can never poke through a wall however close you stand to one — v15: and
@@ -27166,6 +27184,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                                 level: hush.gained ? +(1 - (1 - hush.floor) * hush.k).toFixed(3) : 1 }),
                  /* v22.0: the cold, for the fixture and the probes — the chill's layer and filter as painted, the heart's
                     beats as heard, the smear's draws and copies */
+                 streak: STREAK,      // v35.0 (seam 125): what it drew, for the fixture
                  cold: () => {
                    const E = chillEls();
                    return { chill: { k: +chill.k.toFixed(3), to: chill.to, beat: +chill.beat.toFixed(3), on: chill.on,

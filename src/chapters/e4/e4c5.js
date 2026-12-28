@@ -10988,6 +10988,7 @@
             fsBurst(w.x, y0, w.z, 26, { sp: 4.2, up: 0.15, life: 0.55, s0: 0.13, col: 0xfff3cc, col2: FS_COL.gold, mix: 0.5, grav: -1.5, drag: 2.2, dir: [ax / aL, 0, az / aL], spread: 0.45 });
             fsBurst(w.x, 0.12, w.z, 18, { sp: 3.0, up: 0.0, life: 0.45, s0: 0.1, col: FS_COL.gold, col2: 0xfff0c8, mix: 0.4, grav: 0, drag: 3.0 });
             if (!e.gathers) fsPraiHit(p, 'setback', w);
+            { const B = PRAI5.list[p.id - 1]; if (!e.gathers && B && B.group && kit && kit.streak) kit.streak({ on: B.group, k: 1.4, secs: 0.8 }); }      // (Chad's R299: thrown back by the gold, it streaks along its way)
             fsShake(0.085, 0.34, 0.022);
             break; }
           case 'gathered': { const p = st.prai[e.id - 1]; fsStreak(p, e.by === 'wave', true);

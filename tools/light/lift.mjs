@@ -19,8 +19,14 @@ const PUT = [
   /* the edge from a lamp behind somebody lies on what faces the lens, never on the inside of a sleeve or a back seen through an armpit (bodies whose shade was never traced: white flakes at Auntie Lily's arm, 28 Dec 2026) */
   /* THE EDGE ON THE SKIN OF A BODY NOBODY TRACED (28 Dec 2026, readers of the opening: "a jagged white line along her jaw", "a glowing white band on her wrist"): under half of it, and none along the jaw's own line, where the skin folds from the face to the neck and its few corners made the light a torn strip */
   ['PLGLSL', 'plNw = 0.0, plNk = 1.0;', 'plNw = 0.0, plNk = 1.0, plJb = 0.0;'],
+  /* (how far round a face its light goes is the place's to say) */
+  ['PLONE', 'vec3(0.23, 0.19, 0.17)', 'uPlRk.yzw'],
+  /* (and how much of an edge a far lamp gives) */
+  ['plSee', 'b = Math.min(E, 1.2) *', 'b = Math.min(PLN.faint > 0 ? Math.max(E, PLN.faint * Math.sqrt(E)) : E, 1.2) *'],
+  /* THE SHADE A NOSE THROWS IS SOFT (28 Dec 2026, a judge: "a hard-edged dark wedge from the inner eye down to the nostril"): its edge the wider the further it falls, next to none at the bridge, where a nose is low, and gone three to seven centimetres on; `nose` in a chapter's numbers says how dark */
+  ['PLNOSE', 'p = 0.18 * r + 0.10 * s;', 'p = 0.24 * r + 0.18 * s;'],
   ['PLEDGE', 'c_ = pt_ * uPlBc[i] * (uPlK.z * on * plNk * lid_ * plPass(d));', 'c_ = pt_ * uPlBc[i] * (gl_FrontFacing ? uPlK.z * on * plNk * (1.0 - plJb) * lid_ * plPass(d) : 0.0);'],
-  ['PLNOSE', 'smoothstep(0.002, 0.007, s), plEw', 'smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.05, 0.09, s)), plEw'],
+  ['PLNOSE', 'smoothstep(0.002, 0.007, s), plEw', 'mix(0.15, 1.0, smoothstep(0.08, 0.60, t)) * smoothstep(0.002, 0.007, s) * (1.0 - smoothstep(0.03, 0.07, s)), plEw'],
   ['plHook', 'plNw = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * plSk;', 'vec3 aw_ = vPlW - uPlAx; float ax_ = distance(aw_, uPlAy * clamp(dot(aw_, uPlAy) / max(dot(uPlAy, uPlAy), 1e-5), 0.0, 1.0)), nd_ = smoothstep(0.004, -0.022, s_) * smoothstep(-0.20, -0.14, s_) * (1.0 - smoothstep(0.085, 0.115, ax_)); plNw = nd_ * plSk; plJb = plSk * uPlSt.w * smoothstep(0.045, 0.012, s_) * (1.0 - smoothstep(0.085, 0.115, ax_));'],
   /* and the inside of a collar, close round the neck, has the neck's dark: where nobody traced it, it was the brightest line of a shirt (28 Dec 2026) */
   ['plHook', ' plNw * uPlJw.w); diffuseColor', ' max(plNw, 0.55 * nd_ * (1.0 - smoothstep(0.066, 0.082, ax_))) * uPlJw.w); diffuseColor'],
@@ -43,9 +49,9 @@ const PUT = [
   ['PLHAIR', 'HR_COL * HR_MATTE * mix(', 'HR_COL * HR_MATTE * uPlSt.z * mix('],
   /* how much of a lamp's own shine a cloth keeps (index.mjs `satin`; skin, hair and eyes keep all of theirs): a strong lamp behind somebody whose shade was never traced drew white flecks in the folds of a shirt;
      and no point of it is ever brighter than a highlight is: a generated sheet has points as smooth as a mirror, and on a point half hair and half not one of them was a white dot, a crown full of them at six metres) */
-  ['plU', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) },', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) }, st: { value: new THREE.Vector4(1, 1, 1, 0) }, ax: { value: new THREE.Vector3(0, -999, 0) }, ay: { value: new THREE.Vector3(0, 1, 0) },'],
-  ['PLGLSL', 'uniform vec4 uPlSh;\\nfloat plLow()', 'uniform vec4 uPlSh;\\nuniform vec4 uPlSt;\\nuniform vec3 uPlAx, uPlAy;\\nfloat plLow()'],
-  ['plHook', 'sh.uniforms.uPlSh = U.sh;', 'sh.uniforms.uPlSh = U.sh; sh.uniforms.uPlSt = U.st; sh.uniforms.uPlAx = U.ax; sh.uniforms.uPlAy = U.ay;'],
+  ['plU', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) },', 'sh: { value: new THREE.Vector4(1, 1, 1, 1) }, st: { value: new THREE.Vector4(1, 1, 1, 0) }, rk: { value: new THREE.Vector4(9, 0.23, 0.19, 0.17) }, ax: { value: new THREE.Vector3(0, -999, 0) }, ay: { value: new THREE.Vector3(0, 1, 0) },'],
+  ['PLGLSL', 'uniform vec4 uPlSh;\\nfloat plLow()', 'uniform vec4 uPlSh;\\nuniform vec4 uPlSt;\\nuniform vec4 uPlRk;\\nuniform vec3 uPlAx, uPlAy;\\nfloat plLow()'],
+  ['plHook', 'sh.uniforms.uPlSh = U.sh;', 'sh.uniforms.uPlSh = U.sh; sh.uniforms.uPlSt = U.st; sh.uniforms.uPlRk = U.rk; sh.uniforms.uPlAx = U.ax; sh.uniforms.uPlAy = U.ay;'],
   ['plHook', "+ PLONE('uPlD0', 'uPlL0') + PLONE('uPlD1', 'uPlL1') + PLEDGE +", "+ PLONE('uPlD0', 'uPlL0') + PLONE('uPlD1', 'uPlL1') + PLEDGE + '  reflectedLight.directSpecular = min(reflectedLight.directSpecular * mix(uPlSt.x, 1.0, max(plSk, plEw)), vec3(0.35 + 0.5 * uPlK.z));\\n' +"],
   /* a torch's round light (a spot light of the scene) stays what it is: drawn on them point by point as on the ground, beside the lamps' (index.mjs `beam`) */
   ['PLBEGIN', ".join('if (uPlK.x < 0.999 || uPlK.y > 0.001) RE_Direct( directLight,')", ".join('if (uPlK.x < 0.999 || uPlK.y > 0.001) RE_Direct( directLight,').replace('IncidentLight directLight;', 'IncidentLight directLight; vec3 plBd = vec3(0.0), plBs = vec3(0.0);').replace(/(getSpotLightInfo[\\s\\S]*?)if \\(uPlK\\.x < 0\\.999 \\|\\| uPlK\\.y > 0\\.001\\) (RE_Direct\\( directLight,[^;]*;)/, '$1if (directLight.visible && uPlSt.y > 0.0) { vec3 plb0 = reflectedLight.directDiffuse, plb1 = reflectedLight.directSpecular; $2 plBd += reflectedLight.directDiffuse - plb0; plBs += reflectedLight.directSpecular - plb1; reflectedLight.directDiffuse = plb0; reflectedLight.directSpecular = plb1; }')"],
@@ -68,6 +74,13 @@ const PUT = [
   /* the shade under somebody lies on the ground they stand on, which need not be level: uG, how it climbs along x and along z */
   ['PLFLOOR', 'uniform vec4 uC;\\nuniform float uSl;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + uSl * vP.y, uC.z + vP.y, 1.0); }', 'uniform vec4 uC;\\nuniform vec2 uG;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w; gl_Position = projectionMatrix * viewMatrix * vec4(uC.x + vP.x, uC.y + dot(vP, uG), uC.z + vP.y, 1.0); }'],
   ['plFloor', 'if (!P.blob || !P.bone) return;', 'if (!P.bone) return;'],
+  /* (seven joints and two toes, each walked to from the root twice over: three walks hold them all) */
+  ['plFloor', 'for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj);', 'for (const b of F.up || (F.up = [F.toe[0] || F.J[0], F.toe[1] || F.J[2], F.J[6]])) b.updateWorldMatrix(true, false); for (let i = 0; i < 7; i++) { _plj.setFromMatrixPosition(F.J[i].matrixWorld);'],
+  ['plFloor', 'F.toe[i].updateWorldMatrix(true, false); F.toe[i].getWorldPosition(_plj);', '_plj.setFromMatrixPosition(F.toe[i].matrixWorld);'],
+  /* A STREET LAMP'S SHADE IS LONG (28 Dec 2026, a judge of the footway: "no shadows on bright ground"): where the chapter says how far it may run (`run`, P.far) the piece of ground it is drawn on lies away from the lamp, as wide as somebody and as long as that, and no larger than the round one was */
+  ['PLFLOOR', 'uniform vec2 uG;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0 * uC.w;', 'uniform vec2 uG;\\nuniform vec4 uQ;\\nvarying vec2 vP;\\nvoid main() { vP = position.xz * 2.0; if (uQ.z > 0.0) vP = uQ.xy * mix(-0.8, uQ.z, vP.y * 0.5 + 0.5) + vec2(uQ.y, -uQ.x) * vP.x * 1.15; else vP *= uC.w;'],
+  ['PLFLOOR', 'uniform float uS;\\nvarying vec2 vP;', 'uniform float uS;\\nuniform vec4 uQ;\\nvarying vec2 vP;'],
+  ['PLFLOOR', 'float f = length(vP) / uC.w; if (f >= 1.0) discard;', 'float f = length(vP) / uC.w; if (uQ.z > 0.0) { float a_ = dot(vP, uQ.xy), c_ = abs(dot(vP, vec2(-uQ.y, uQ.x))); f = 0.62 + 0.38 * max(max(smoothstep(0.35, 1.0, a_ / uQ.z), smoothstep(0.5, 1.0, -a_ / 0.8)), smoothstep(0.55, 1.0, c_ / 1.15)); } if (f >= 1.0) discard;'],
   ['plFloor', 'owned.push(PLFLOOR.geo);', 'own(PLFLOOR.geo);'],
   ['plFloor', 'uSl: { value: 0 },', 'uG: { value: new THREE.Vector2(0, 0) },'],
   ['plFloor', 'mats.push(m);', 'own(m);'],
@@ -77,6 +90,8 @@ const PUT = [
   ['plFloor', 'const y = flatGround(x, z); C.set(x, y + 0.014, z, 1.3); u.uSl.value = z > LOB.z + 2.9 && z < LOB.z + 5.6 ? (flatGround(x, z + 0.3) - flatGround(x, z - 0.3)) / 0.6 : 0;', 'const g_ = ground(P, x, z), y = g_[0], G = u.uG.value.set(g_[1], g_[2]); C.set(x, y + 0.014, z, 1.3); const yAt = (a, b) => y + (a - x) * G.x + (b - z) * G.y;'],
   ['plFloor', 'up = Math.max(0, a.y - y - F.ank);', 'up = Math.max(0, a.y - yAt(a.x, a.z) - F.ank);'],
   ['plFloor', 'for (const v of V) { v.x -= x; v.y = Math.max(0.03, v.y - y - ', 'for (const v of V) { const y_ = yAt(v.x, v.z); v.x -= x; v.y = Math.max(0.03, v.y - y_ - '],
+  ['plFloor', 'uG: { value: new THREE.Vector2(0, 0) },', 'uG: { value: new THREE.Vector2(0, 0) }, uQ: { value: new THREE.Vector4(0, 1, 0, 0) },'],
+  ['plFloor', 'u.uS.value = PL.floor; }', 'u.uS.value = PL.floor; { const h_ = Math.hypot(d.x, d.z), l_ = P.far > 1.3 && h_ > 0.05 ? Math.min(P.far, 0.5 + 1.75 * Math.sqrt(Math.max(0.02, 1 - e * e)) / e) : 0; u.uQ.value.set(h_ > 0.05 ? -d.x / h_ : 0, h_ > 0.05 ? -d.z / h_ : 1, l_, 0); } }'],
 ];
 /* names these ask of whoever holds them (src/light/index.mjs gives them) */
 const ASKED = ['RLU', 'EVGLSL', 'plKind', 'body', 'lit', 'ground', 'root', 'own'];

@@ -22,6 +22,7 @@
               film says here (hand, float, focus, look, blows, still) lies under them; `torch: 0`: what light he carries is not in them, `key`: it stands where they are lit from (never dark by a lamp the less, so no program is made anew). If the stage has a `filmHim`, it is told before and after each picture that is not his own eyes: he stands where they are
      look     the engine's film look by name and part (looks.mjs): eased in as the film begins (at once from black), out as it ends; another from a moment on (`at`) at once: a film's places change at a cut
      still    [[from, to], ...]: held perfectly still (a letter being read, a photograph looked at)
+     blur     [[from, to, k or { k, who: ['zavier'], far }], ...]: MOTION BLUR while somebody is thrown: their body along its own way, and the lens's own flight (streak.mjs, the hundred-and-twenty-fifth seam)
      blows    [[when, how hard], ...]: something strikes: the lens is thrown and the hand is less steady after
      throw    how far a blow throws it (1; 0: only the unsteadiness)
      at       [[when, { ... }], ...]: from then on these numbers instead of the film's own
@@ -31,7 +32,7 @@ import { LOOKS, lookFrom } from './looks.mjs';
 import { headsOf } from './heads.mjs';
 import { shotsOf, windowsOf, kindOf, nameOf, namesOf } from './shots.mjs';
 
-const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
+const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows', 'blur'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
 /* what is declared for one film: its own over '*'; null: nothing */
 export function declOf(L, name) {
   if (!IS(L) || !name) return null; const own = Object.prototype.hasOwnProperty.call(L, name) ? L[name] : undefined; if (own === 0 || own === false || own === null) return null;

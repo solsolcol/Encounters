@@ -215,10 +215,14 @@
     a.sfxFade(E.close - 2.0, E.close + 0.5, 'u4endD');
   }); }
 
+  /* (28 Dec 2026, Chad's R299: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur") ending B: he is knocked to the floor (his own eyes go down), and what knocked him is flung up and away by his teacher's light */
+  const THROWN4 = [[EN.B.floor - 0.1, EN.B.push + 0.25, { k: 1.6, far: 1.8 }], [EN.B.hit - 0.02, EN.B.hit + 1.1, { k: 1.6, who: [s => { const P = s && s.dbg && s.dbg.spirits.oppress; return P && P.group; }] }]];
+
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c4 = Object.assign(DATA, {
     build,
     intro,
     films: { trance: filmTrance, lost: filmLost },
+    filmLife: { endB: { blur: THROWN4 } },
     scenes: [scHold, scThrow, scGo, scKeep]
   });
 })();

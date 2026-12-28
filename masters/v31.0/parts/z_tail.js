@@ -140,15 +140,17 @@
      never in the walked corridor, in 508 or in the throw. The town in his window is his (R16, R20, R23): no look on it.
      The focus is on whoever is near; and once on a thing nobody points at: the spirit house with its bulbs, the hotel gone soft behind it. (A pull from there through to the lobby's glass was tried: on a phone's page the glass is not in that picture, and nothing in it was left sharp.) */
   const LIFE53 = (() => {
+    /* (28 Dec 2026, Chad's R299: "For the scenes where zavier is thrown back or anyone is thrown back, you should apply motion blur") `blur`: his own eyes thrown, the place streaking as he flies: at the door, and out of 508 in C and in D, from the blow until the wall has him. The corridor's walls are a metre and a half off */
+    const thrown = { k: 1.4, far: 1.6 };
     const O = OP53, A = END53.A, C = END53.C, X = END53.D, still = { hand: 0, float: 0, focus: null, place: 0, look: null }, talk = { hand: 0.5, float: 1, focus: true, place: 6 };
     return {
       intro: { hand: 0.6, float: 1, look: { name: 'street', k: 0.4 }, focus: [[0, null], [O.spirit, { on: 'spirit', k: 0.8 }], [O.glass, null]], at: [[O.glass, { look: 'film' }], [O.lift, { look: 'film', hand: 0.3, float: 0 }], [O.room, { look: 'film' }], [O.window, { hand: 0.3, look: 'plain' }]] },      // (in the lift's car the lens stands dead before the doors: the lit line between them as they part is the picture)
-      door: 0,
+      door: { blur: [[DR53.hit, DR53.hit + 0.6, thrown]] },
       lift: { hand: 1, float: 1, focus: true, place: 6, look: 'film' },
       endA: { hand: 0.8, float: 1, focus: true, place: 6, look: 'film', at: [[A.r214, { hand: 0.65 }], [A.window, { hand: 0.45, look: 'plain' }], [A.dawn, { hand: 0.4 }], [A.ds53A4, { hand: 0.4, float: 0 }], [A.zv53A6, { hand: 0.3 }]] },      // (while he stands before the lobby's clock the lens does not sway: the clock stood at the picture's edge, and slid out of it and back)
       endB: { hand: 0.6, float: 1, focus: true, place: 6, look: 'film' },
-      endC: Object.assign({}, talk, { at: [[C.up, still], [C.lobby, talk]] }),
-      endD: Object.assign({}, talk, { at: [[X.up, still], [X.lobby, talk]] })
+      endC: Object.assign({}, talk, { blur: [[C.hit, C.wall + 0.15, thrown]], at: [[C.up, still], [C.lobby, talk]] }),
+      endD: Object.assign({}, talk, { blur: [[X.thrown, X.wall + 0.15, thrown]], at: [[X.up, still], [X.lobby, talk]] })
     };
   })();
 
