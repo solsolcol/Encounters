@@ -1,0 +1,15 @@
+{
+ "id": "28084626-DIR",
+ "by": "DIR",
+ "commit": "48f1bb37509efab7f4c85409bb8af9ef06bd877b",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "board e5c4 turn,A,B",
+   "run": "bash tools/films/board.sh e5c4 turn,A,B",
+   "mins": 14,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28084626-DIR.patch"
+}
