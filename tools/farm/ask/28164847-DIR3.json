@@ -1,7 +1,7 @@
 {
- "id": "28163143-DIR3",
+ "id": "28164847-DIR3",
  "by": "DIR3",
- "commit": "798e308f08c946c42f53f39e745f1648c001f8f1",
+ "commit": "a8d78aa5c237d87e8f9ee016b8c421e91e5e761a",
  "rank": 1,
  "stay": 1,
  "jobs": [
@@ -48,5 +48,5 @@
    "want": "assets browser"
   }
  ],
- "patch": "28163143-DIR3.patch"
+ "patch": "28164847-DIR3.patch"
 }
