@@ -1,0 +1,15 @@
+{
+ "id": "28093942-LENS",
+ "by": "LENS",
+ "commit": "8abbe983a5c4525df4284a848e789c6f1f543e7b",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "board edge keys",
+   "run": "bash tools/films/board.sh e5c4 opening keys=1 shots=1-6,9-16,20,22-24 with=farm-with/e1.js,farm-with/e2.js",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28093942-LENS.patch"
+}
