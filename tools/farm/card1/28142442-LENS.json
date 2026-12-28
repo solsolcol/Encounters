@@ -1,0 +1,15 @@
+{
+ "id": "28142442-LENS",
+ "by": "LENS",
+ "commit": "76e9345b573cac2b3e3c07b0779894cbc4a66df7",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "flat things A",
+   "run": "bash farm-with/flat.sh A 9-24 ",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28142442-LENS.patch"
+}
