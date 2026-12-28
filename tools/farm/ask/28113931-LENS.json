@@ -1,0 +1,22 @@
+{
+ "id": "28113931-LENS",
+ "by": "LENS",
+ "commit": "7e7b3d73d7a04bd6cc23b6ba8985e2be4b760cba",
+ "rank": 4,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "walk e5c4",
+   "run": "WALK_ONLY=e5c4 node walktest.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "net e5c4",
+   "run": "node tools/net/net.mjs check e5c4 --moments",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "28113931-LENS.patch"
+}
