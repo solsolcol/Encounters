@@ -168,6 +168,11 @@
     vmHemi: [0xeef1f4, 0x9a9488, 0.9],
     vmKey: [0xfff2dc, 0.65]
   };
+  /* v35.0 (Chad's R319, 29 Dec 2026, of the terminal and the parade square: "they are all too bare and flat"): the same morning with the sun out, for the two sets that stand in it. Where it stands is said once, for the light and for every shade it throws (src/props/shade.mjs) */
+  const SUN_J = [-0.50, 0.60, 0.62], SUN_P = [0.74, 0.52, -0.42], SUN_S = [-0.46, 0.52, 0.72];
+  const MORNING_J = { ...MORNING, hemi: [0xdde8f3, 0x8a8478, 0.72], key: [0xffeed2, 2.0, ...SUN_J.map(v => v * 26)], fill: [0xbfcdd8, 0.2] };
+  const MORNING_S = { ...MORNING, hemi: [0xdde8f3, 0x8a8478, 0.7], key: [0xffeccc, 1.8, ...SUN_S.map(v => v * 26)], fill: [0xbfcdd8, 0.2] };      // the square from the balcony
+  const MORNING_P = { ...MORNING, hemi: [0xdde8f3, 0x8a8478, 0.66], key: [0xffeccc, 2.5, ...SUN_P.map(v => v * 26)], fill: [0xbfcdd8, 0.2] };
   const NIGHT = {
     stops: [[0.00, '#1a1714'], [0.20, '#121420'], [0.45, '#0b1020'],
             [0.75, '#060912'], [1.00, '#03050a']],

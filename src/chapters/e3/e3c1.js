@@ -4728,7 +4728,6 @@
     const readyAt = performance.now();
     return (S = {
       world, noteTex, blockers: blockers(), groundAt, STAIR,
-      /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the monk's face moves, on Chad's own model of him (src/faces/plain.mjs); Ajahn Krukai's model stays as it is (v23.5) */
       pileVia: { what: "the private room's door", x: KDOOR.x + 0.4, z: KDOOR.z },   // the Ajarn is behind a scene change (walktest)
       ready: () => (ajarn.ready && other.ready && monk.ready) || performance.now() - readyAt > 12000,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,

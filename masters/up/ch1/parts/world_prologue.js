@@ -162,6 +162,7 @@
     });
     const P1 = bubble(POCKET_Z[0], 18, skyEvening), P2 = bubble(POCKET_Z[1], 14, skyNight), P3 = bubble(POCKET_Z[2], 20, skyDay);
     P1.userData.p = 0; P2.userData.p = 1; P3.userData.p = 2;
+    const sunP = [null, null, null];                    // (v35.0: the two that have a sun of their own)
     // shared bits: a bench, a bin. The trees are the engine's kit (v6.15),
     // planted fog-free because a memory bubble stands forty metres out in
     // the world's midnight fog and must not be dimmed by it.
@@ -246,6 +247,8 @@
       const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunTex, fog: false, transparent: true, depthWrite: false }));
       sun.position.set(0, 1.55, 17.5); sun.scale.setScalar(5.5);
       P1.add(sun);
+      /* (v35.0, R319: and the evening's: low over the water, everything on the lawn throws a long shade toward the lens) */
+      if (ctx.props && ctx.props.sun) sunP[0] = ctx.props.sun(P1, { way: [-2.0, 2.9, 15.0], dark: 0.36, tall: 1.4, men: () => [boy], on: [{ at: [-7, 0.02, -6], u: [14, 0, 0], v: [0, 0, 9], px: 1536, edge: 0.03 }] });
       memLight(P1, 0xffc27a, 34.0, 60, 1.0, -2.0, 2.6, 15.0);   // the sun, low over the water
       memLight(P1, 0xb8c8ff, 30.0, 50, 1.0, 1.5, 9.0, -6.0);    // the sky, from behind the lens
       memLight(P1, 0xffd2a0, 5.0, 12, 1.4, 1.6, 1.3, -1.6);     // a warm bounce on his face and the leaf
@@ -443,6 +446,8 @@
       if (ctx.props) ctx.props.mine(() => { const wall = std({ color: 0xf0eadb, roughness: 0.9 }), how = { kind: 'slide', panes: 3, fog: false, sill: 0.1, sky: [0x8fb6e2, 0xe9f1f8, 0x9a9486], paint: { wall, frame: std({ color: 0xdfe3e3, roughness: 0.4, metalness: 0.2 }) }, room: { lit: 0, day: 1.15, shine: 3.4, curtain: 0.7, cloth: [0xe6d3b0, 0x8fb0b8], walls: [0xe4dcc8, 0xc9d3cf] } }, A = [], B = [], U = [], V = [];
         for (let j = 0; j < 3; j++) { for (let i = 0; i < 6; i++) { const x = -8 + 16 / 6 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); A.push([x, y, -10.86]); if ((i * 5 + j * 3) % 7 === 2) U.push([x + 0.95, y - 0.98, -10.72]); } for (let i = 0; i < 4; i++) { const z = -6.5 + 2.5 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); B.push([11.86, y, z, -Math.PI / 2]); if ((i * 3 + j * 5) % 7 === 1) V.push([11.72, y - 0.98, z + 0.9, -Math.PI / 2]); } }
         ctx.props.put(P3, [1.54, 1.26, 0.2], A, 'window', how); ctx.props.put(P3, [1.45, 1.26, 0.2], B, 'window', how); ctx.props.put(P3, [0.8, 0.66, 0.36], [...U, ...V], 'aircon', { fog: false }); });
+      /* THE SUN ON IT (v35.0, Chad's R319: "too bare and flat"): the slide, the swings, the dome, the trees and the boy throw their shades, over the apron he walks along and the mat beyond it, from where his own light for this noon stands */
+      if (ctx.props && ctx.props.sun) sunP[2] = ctx.props.sun(P3, { way: [5, 17, 8], dark: 0.44, tall: 1.4, men: () => [boy], trees: [[4.3, 3.1, 5.2, 2.3], [-3.2, 3.5, 5.6, 2.5], [9.2, 3.6, 5.6, 2.6]], on: [{ at: [-8, 0.12, -0.55], u: [16, 0, 0], v: [0, 0, 2.45], px: 2048, edge: 0.004, soft: 0.045 }, { at: [-9, 0.03, -9.9], u: [18, 0, 0], v: [0, 0, 9.2], px: 2048, edge: 0.004, soft: 0.04 }] });
       memLight(P3, 0xfff2dc, 70.0, 80, 1.0, 5.0, 17.0, 8.0);    // the sun, high and behind the lens
       memLight(P3, 0x9fc4ff, 30.0, 60, 1.0, -6.0, 12.0, -6.0);  // the sky
       memLight(P3, 0xffe8c0, 5.0, 10, 1.4, -1.2, 1.4, 1.6);     // bounce off the apron onto him
@@ -740,6 +745,7 @@
         act.time = Math.max(0, Math.min(d - 1e-4, tt));
       }
       boyMixer.update(0);
+      { const z = boy.position.z - MEM.z, p = memRoot.visible ? (Math.abs(z) < 15 ? 0 : Math.abs(z - POCKET_Z[2]) < 18 ? 2 : -1) : -1; boyShadow.visible = !(p >= 0 && sunP[p]); }      // (v35.0: where the sun throws his own shade, the painted one under him goes: it lay a step before his feet)
       boyPalmApply(a, ta, b, tb, k);              // v6.11: the forearm and the hand, set absolutely, turned when a film asks
       /* v6.6: GROUNDED PER FRAME (Chad: "his feet sunken into the ground").
          He was grounded once, from the look take's frame 2.6; the pick take

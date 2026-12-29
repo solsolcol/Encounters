@@ -15127,7 +15127,7 @@ const PLACE = ownDice(placeLib)(THREE, { film: () => (state === 'cine' && lifeFi
 const HAND = ownDice(handLib)(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
 const SKYV = new THREE.Vector3();
-const PROPS = ownDice(propsLib)(THREE, { scene, low: LOW, pic: (k) => loadBeside(k, ownPicture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
+const PROPS = ownDice(propsLib)(THREE, { scene, low: LOW, gl: renderer, whole: () => sphereCullAll(true), pic: (k) => loadBeside(k, ownPicture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
 placeNow = () => PLACE.told.at;
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
@@ -24923,6 +24923,7 @@ async function warmWorld(items) {
      rest of the viewmodel under the cover; nothing about it is drawn. */
   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
   try { if (PLACE.any) PLACE.dress(); } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
+  try { PROPS.warm(); } catch (e) { console.warn('props: warm', e); }      // v35.0 (seam 128): the sun's shade of each set is drawn once under the cover, so that nothing of it is made as the film comes to it
   try { up(renderer, scene); up(renderer, vmScene); } catch {}
   /* v14.16: compileAsync only where the driver can compile in the
      background (KHR_parallel_shader_compile); without it three blocks on
@@ -26827,6 +26828,7 @@ function tick(now = 0) {
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
   if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
+  if (PLACE.any) PLACE.sunlit(PROPS.sunny());      // v35.0 (seam 128): where the sun's own shade lies, the light layer's coarser one does not
   if (PLACE.any) PLACE.frame(renderer, (state === 'play' || state === 'cine') && !visionActive());              // v35.0 (seam 127): the place's own shade, for where the lens is
   PROPS.frame();                             // v35.0 (seam 128): what a window gives back is the sky of this hour
   if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)

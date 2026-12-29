@@ -801,7 +801,7 @@
     const jettyTrees = plantTrees(jettyRoot, [
       [-17, 22], [-20, 28], [-16, 36], [17, 24], [20, 30], [15, 38], [-24, 33], [24, 36], [-12, 45], [11, 46], [-30, 24], [30, 26],
     ].map(([x, z], i) => ({ x, z, h: 6.5 + hash(i, 8) * 3 })),
-      { seed: 31, fog: false, tint: new THREE.Color(0.7, 0.8, 0.68), roughness: 0.95, lowKeep: 0.6 });
+      { seed: 31, fog: false, tint: ctx.props && ctx.props.sun ? new THREE.Color(0.40, 0.50, 0.34) : new THREE.Color(0.7, 0.8, 0.68), roughness: 0.95, lowKeep: 0.6 });      // (v35.0, R319: in the sun now, which bleached them)
     const jettyLight = new THREE.PointLight(0xffffff, 14, 60, 1.0); jettyLight.position.set(0, 6, 6); jettyRoot.add(jettyLight);
     const termLight = new THREE.PointLight(0xffffff, 16, 60, 1.0); termLight.position.set(0, 7, 28); jettyRoot.add(termLight);
 
@@ -924,6 +924,6 @@
     const paradeTrees = plantTrees(paradeRoot, [
       [-34, 30], [-28, 34], [30, 30], [36, 33], [-40, 24], [42, 26],
     ].map(([x, z], i) => ({ x, z, h: 7 + hash(i, 12) * 3 })),
-      { seed: 17, fog: false, tint: new THREE.Color(0.72, 0.82, 0.7), roughness: 0.95, lowKeep: 0.6 });
+      { seed: 17, fog: false, tint: ctx.props && ctx.props.sun ? new THREE.Color(0.44, 0.54, 0.38) : new THREE.Color(0.72, 0.82, 0.7), roughness: 0.95, lowKeep: 0.6 });
     const paradeLight = new THREE.PointLight(0xffffff, 18, 90, 1.0); paradeLight.position.set(0, 14, -6); paradeRoot.add(paradeLight);
 

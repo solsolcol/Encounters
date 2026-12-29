@@ -99,7 +99,7 @@
 
     /* 19.6–21.0 a dip to black, and the cabin is struck in the dark */
     fade(19.6, 20.6, 0, 1);
-    step(21.0, () => { stage.ferryRoot.visible = false; stage.jettyRoot.visible = true; });
+    step(21.0, () => { stage.ferryRoot.visible = false; stage.jettyRoot.visible = true; if (kit) kit.daylight(MORNING_J, 0); });      // (v35.0, R319: the sun is out on the terminal and the square)
 
     /* ============== 21.0–28.0 WALKING IN UNDER THE SIGN ===================
        Chad: "briefly show the scene of walking into Tekong, with the words
@@ -118,7 +118,7 @@
 
     /* 27.0–28.4 a dip, and the walkway is struck */
     fade(27.0, 28.0, 0, 1);
-    step(28.4, () => { stage.jettyRoot.visible = false; stage.paradeRoot.visible = true; });
+    step(28.4, () => { stage.jettyRoot.visible = false; stage.paradeRoot.visible = true; if (kit) kit.daylight(MORNING_P, 0); });
 
     /* ================ 28.4–37.0 THE PARADE SQUARE ========================
        Chad: "the Tekong bunk blocks, panning across the parade square ...
@@ -139,7 +139,7 @@
 
     /* 36.0–37.6 a dip, the square is struck, and the bunk half begins */
     fade(36.0, 37.0, 0, 1);
-    step(37.0, () => { stage.paradeRoot.visible = false; });
+    step(37.0, () => { stage.paradeRoot.visible = false; if (kit) kit.daylight(MORNING_S, 0); stage.sunOut(1); });
 
     /* 37.6–44.6 the balcony: the square, the trees, the far block, flat morning
        light; then in through the opening. The beds come up with the light.
@@ -152,6 +152,7 @@
     /* (v35.0) out over the square, from the black on: nothing said where this shot looks since the parade was put in before it, so it kept the parade's own look and
        held a bare wall for five seconds, then jumped to the square as it began to turn away from it */
     yawTo(37.0, 37.6, Y_SQUARE, Y_SQUARE); pitchTo(37.0, 37.6, -0.12, -0.12);
+    step(42.6, () => { if (kit) kit.daylight(MORNING, 1.6); }); tr(42.6, 44.2, k => stage.sunOut(1 - k), rawK);      // (and in again, as he turns to the bunk)
     camTo(42.8, 46, { x: BAL.x - 0.4, y: EYE, z: BAL.z }, OPENING, smoothK);
     yawTo(42.8, 46, Y_SQUARE, Y_IN, smoothK);
     pitchTo(42.8, 46, -0.12, 0.0, smoothK);
@@ -223,6 +224,7 @@
     step(83.6, () => {
       armR.visible = true;
       if (kit) kit.daylight(null, 0);
+      stage.sunOut(0);
       stage.clockGlow.intensity = stage.CLOCK_GLOW; stage.balcLight.intensity = 5;
       stage.setLights(1); stage.setWindows(1);
       duck('bunkday', 1); duck('fanloop', 1); duck('clocktick', 1); duck('e2dread', 1);
