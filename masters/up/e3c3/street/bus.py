@@ -2,8 +2,8 @@
 inside: moulded grey seats with their blue cloth and yellow grab rails, yellow stanchions, straps, red bell buttons, the light strips. Laid on the plan of the bus the film had (makeCityBus: its length, floor, every seat, both doors), so his seat, his passengers and the lens are where they were. Front to -x, kerb side +z.
    python bus.py look | bake | out"""
 import sys, os, json, math; sys.path.insert(0, '/home/user/Encounters/tools/stage'); from kit import *; import kit
-G = '/home/user/gm/'; F = G + 'fonts/'; TX = '/home/user/tx/'; pt = lambda col, rough=.5, **k: dict(tex=G + 'paint.png', tile=(5, 5), col=col, rough=rough, **k)
-M = dict(green=pt((.155, .47, .05), .28), black=dict(col=(.012, .013, .015), rough=.25), lining=pt((.70, .71, .70), .6), ceil=pt((.84, .85, .84), .7), floor=dict(tex=G + 'speck.png', tile=(1.2, 1.2), col=(.30, .32, .35), rough=.55), shell=pt((.36, .39, .42), .45), cloth=dict(tex=G + 'cloth.png', tile=(.42, .42), col=(1, 1, 1), rough=.95), yellow=dict(col=(.88, .50, .01), rough=.35), steel=dict(col=(.55, .57, .59), rough=.3, metal=.6),
+G = '/home/user/gm/'; F = G + 'fonts/'; TX = '/home/user/tx/'; pt = lambda col, rough=.5, t=5, **k: dict(tex=G + 'clean.png', tile=(t, t), col=col, rough=rough, **k)
+M = dict(green=pt((.155, .47, .05), .28), black=dict(col=(.012, .013, .015), rough=.25), lining=pt((.47, .48, .48), .5), ceil=pt((.70, .71, .70), .6), floor=dict(tex=G + 'speck.png', tile=(1.2, 1.2), col=(.30, .32, .35), rough=.55), back=pt((.43, .425, .40), .52, t=3), grip=dict(col=(.018, .018, .019), rough=.55), seam=dict(col=(.10, .10, .095), rough=.8), clothr=dict(tex=G + 'cloth.png', tile=(.42, .42), col=(1.6, .20, .18), rough=.95), clothb=dict(tex=G + 'cloth.png', tile=(.42, .42), col=(.55, .75, 1.35), rough=.95), clothp=dict(tex=G + 'cloth.png', tile=(.42, .42), col=(1.0, .62, 1.1), rough=.95), strap=pt((.34, .345, .35), .5), cloth=dict(tex=G + 'cloth.png', tile=(.42, .42), col=(1, 1, 1), rough=.95), yellow=dict(col=(.88, .50, .01), rough=.35), steel=dict(col=(.55, .57, .59), rough=.3, metal=.6),
          joint=dict(col=(.02, .05, .01), rough=.9), rubber=dict(col=(.02, .02, .021), rough=.9), rim=dict(col=(.45, .46, .48), rough=.4, metal=.5), strip=dict(col=(1, .99, .96), unlit=True, glow=1.0, lamp=9.0), red=dict(col=(.55, .02, .02), rough=.35, glow=.35), lamp=dict(col=(.75, .80, .84), rough=.12), amber=dict(col=(.95, .42, .02), rough=.3, glow=.25), out=dict(col=(.05, .065, .075), rough=.05, kind='pane', alpha=.50), inn=dict(col=(.35, .42, .44), rough=.05, kind='pane', alpha=.07), signs=dict(tex=G + 'bussigns.png', uv='cell', unlit=True, glow=1.0), plates=dict(tex=G + 'bussigns.png', uv='cell', rough=.6), road=dict(col=(.12, .12, .125), rough=.95), wallx=dict(col=(.6, .6, .58), rough=.9))
 S = Set(M, dens=40, cut=6.0); q, box = S.q, S.box; CEL = json.load(open(G + 'bussigns.json')) if os.path.exists(G + 'bussigns.json') else {}
 X0, X1, W, Y0, W0, W1, HT = -6.0, 6.0, 1.275, .30, 1.24, 2.70, 3.08; AX, AR, AY = (-3.3, 2.65), .62, .50; DOORS = ((-5.72, -4.74), (-.58, .56)); ROWS = [-4.4 + .82 * i for i in range(11)]
@@ -58,7 +58,7 @@ def shell():
     cell('signs', 'dest', (X0 - .012, 2.56, -.95), (X0 - .012, 2.56, .95), (X0 - .012, 2.86, .95), (X0 - .012, 2.86, -.95)); cell('plates', 'plate', (X0 - .05, .40, -.26), (X0 - .05, .40, .26), (X0 - .05, .53, .26), (X0 - .05, .53, -.26)); box('black', X0 - .045, X0 + .02, Y0 - .04, .58, -W + .1, W - .1, 'ludfb', b=.02)
     for s in (-1, 1):
         S.lathe('lamp', (X0 - .004, .82, s * .92), (A([0, 0, 1.]), A([0, 1., 0]), A([-1., 0, 0])), [(.13, 0), (.13, .02), (0, .045)], 18); S.lathe('lamp', (X0 - .004, .82, s * .62), (A([0, 0, 1.]), A([0, 1., 0]), A([-1., 0, 0])), [(.10, 0), (.10, .02), (0, .04)], 18); box('amber', X0 - .03, X0, .96, 1.02, s * .92 - .12, s * .92 + .12, 'lfbud')
-        S.tube('black', [(-5.75, 2.88, s * 1.22), (-6.2, 2.96, s * 1.30), (-6.48, 2.72, s * 1.36), (-6.48, 2.40, s * 1.36)], .024, 8); box('black', -6.56, -6.44, 2.02, 2.42, s * 1.36 - .11, s * 1.36 + .11, 'fbudlr', b=.03)
+        S.bend('black', [(-5.75, 2.88, s * 1.22), (-6.2, 2.96, s * 1.30), (-6.48, 2.72, s * 1.36), (-6.48, 2.40, s * 1.36)], .024, 8); box('black', -6.56, -6.44, 2.02, 2.42, s * 1.36 - .11, s * 1.36 + .11, 'fbudlr', b=.03)
     for z in (-.5, .5): S.tube('black', [(X0 - .03, 1.15, z), (X0 - .035, 1.85, z + .32)], .012, 6)
     b = lambda m, y0, y1, z0=-W + .10, z1=W - .10, dx=0.0: q(m, (X1 + dx, y0, z1), (X1 + dx, y0, z0), (X1 + dx, y1, z0), (X1 + dx, y1, z1))
     b('green', Y0, 2.0); b('out', 2.0, 2.62, -.85, .85); [b('green', 2.0, 2.62, a, c) for a, c in ((-W + .10, -.85), (.85, W - .10))]; b('green', 2.62, HT - .16); q('green', (X1, HT - .16, W - .03), (X1, HT - .16, -W + .03), (X1 - .06, HT + .02, -W + .28), (X1 - .06, HT + .02, W - .28)); cell('plates', 'rear', (X1 + .006, 1.10, .85), (X1 + .006, 1.10, -.85), (X1 + .006, 1.92, -.85), (X1 + .006, 1.92, .85)); cell('signs', 'route', (X1 + .008, 2.10, .34), (X1 + .008, 2.10, -.34), (X1 + .008, 2.40, -.34), (X1 + .008, 2.40, .34))
@@ -85,21 +85,31 @@ def cabin():
     cell('signs', 'stopping', (-4.70, 2.44, .34), (-4.70, 2.44, -.34), (-4.70, 2.60, -.34), (-4.70, 2.60, .34)); box('black', -4.76, -4.705, 2.41, 2.63, -.37, .37, 'lfbud')
     for x in (-4.0, -1.6, .9, 3.0):
         for z in (-.22, .22):
-            S.cyl('yellow', (x, .42, z), (x, W1 + .05, z), .0175, 10, caps=False); box('red', x + .016, x + .040, 1.62, 1.70, z - .022, z + .022, 'rfbud', b=.004); box('black', x - .02, x + .018, 1.59, 1.73, z - .027, z + .027, 'lfbud', b=.004)
+            S.cyl('steel', (x, .42, z), (x, W1 + .05, z), .0175, 12, caps=False); box('yellow', x - .024, x + .030, 1.50, 1.64, z - .030, z + .030, 'fbudlr', b=.010); box('red', x + .030, x + .036, 1.545, 1.595, z - .018, z + .018, 'rfbud', b=.003)
     for s in (-1, 1):
-        S.cyl('yellow', (-4.7, W1 - .13, s * .60), (5.4, W1 - .13, s * .60), .0165, 8); [S.cyl('yellow', (x, W1 - .13, s * .60), (x, W1 + .05, s * .60), .012, 6, caps=False) for x in (-4.0, -2.2, -.4, 1.4, 3.2, 5.0)]
-        for i in range(9): x = -3.6 + i * .98; box('black', x - .014, x + .014, W1 - .34, W1 - .12, s * .60 - .004, s * .60 + .004, 'fblr'); S.tube('yellow', [(x - .06, W1 - .46, s * .60), (x, W1 - .35, s * .60), (x + .06, W1 - .46, s * .60), (x - .06, W1 - .46, s * .60)], .010, 6)
+        S.cyl('steel', (-4.7, W1 - .13, s * .60), (5.4, W1 - .13, s * .60), .0165, 10); [S.cyl('steel', (x, W1 - .13, s * .60), (x, W1 + .05, s * .60), .012, 8, caps=False) for x in (-4.0, -2.2, -.4, 1.4, 3.2, 5.0)]
+        for i in range(9): x = -3.6 + i * .98; box('black', x - .014, x + .014, W1 - .34, W1 - .12, s * .60 - .004, s * .60 + .004, 'fblr'); S.bend('strap', [(x - .052, W1 - .455, s * .60), (x - .062, W1 - .440, s * .60), (x - .020, W1 - .345, s * .60), (x + .020, W1 - .345, s * .60), (x + .062, W1 - .440, s * .60), (x + .052, W1 - .455, s * .60), (x - .052, W1 - .455, s * .60)], .0105, 9, closed=True)
+def surf(m, g, flip=False):
+    """a moulded skin through a grid of points, its light laid along it"""
+    g = A(g, float); nv, nu = g.shape[:2]; n = np.cross(np.gradient(g, axis=1), np.gradient(g, axis=0)); n /= np.linalg.norm(n, axis=2, keepdims=True); n = -n if flip else n; lu = np.r_[0, np.cumsum(np.linalg.norm(np.diff(g[nv // 2], axis=0), axis=1))]; lv = np.r_[0, np.cumsum(np.linalg.norm(np.diff(g[:, nu // 2], axis=0), axis=1))]; ix = lambda j, i: j * nu + i
+    S.chart(m, g.reshape(-1, 3), [((ix(j, i), ix(j, i + 1), ix(j + 1, i + 1), ix(j + 1, i)) if not flip else (ix(j, i), ix(j + 1, i), ix(j + 1, i + 1), ix(j, i + 1))) for j in range(nv - 1) for i in range(nu - 1)], [(lu[i], lv[j]) for j in range(nv) for i in range(nu)], n.reshape(-1, 3))
 def seat():
-    """one seat at the origin: its pan's middle at (0, 0), the back at +.3, facing -x"""
-    n = len(S.C); w = .205; box('shell', -.17, .27, -.075, -.03, -w, w, 'fbudlr', b=.02); box('cloth', -.165, .22, -.032, .008, -w + .02, w - .02, 'fbulr', b=.014); m = len(S.C)
-    box('shell', .285, .335, -.02, .74, -w, w, 'fbudlr', b=.022); box('shell', .333, .343, .10, .62, -w + .05, w - .05, 'rfbud', b=.008); box('cloth', .262, .287, .02, .66, -w + .025, w - .025, 'lfbud', b=.010); S.moved(m, turn=(0, 0, -7), about=(.30, 0, 0)); box('steel', .02, .10, -.43, -.07, -.05, .05, 'fblr'); return n, len(S.C)
+    """one seat as our buses have it (photographs of a low-floor MAN's saloon, Land Transport Guru): a warm grey moulded back with rounded shoulders, a seam low across it, cloth on its other side, a black arched handle over it; facing -x, its pan's middle at nought"""
+    n = len(S.C); V = np.r_[np.linspace(-.17, .50, 11), .54, .57, .592, .606, .612]; U = np.linspace(-1, 1, 13); r = .085; top = .612; g = np.zeros((len(V), 13, 3))
+    for j, y in enumerate(V):
+        w = .196 + .016 * math.sin(max(0, min(1, (y + .17) / .7)) * math.pi); d = max(0, y - (top - r)); w = w - r + math.sqrt(max(0, r * r - d * d)) if d > 0 else w
+        g[j, :, 0] = .268 + .118 * (y + .02) + .020 * math.sin((y + .17) / .78 * math.pi) - .034 * np.abs(U * w / .2) ** 4 - .9 * max(0, y - .56) ** 1.0 * .55; g[j, :, 1] = y; g[j, :, 2] = U * w
+    f = g.copy(); f[:, :, 0] -= .036; surf('back', g, flip=True); surf('cloth', f)
+    P, Q, N = [], [], []; loop = [(0, i) for i in range(13)] + [(k, 12) for k in range(1, len(V))] + [(len(V) - 1, i) for i in range(11, -1, -1)] + [(k, 0) for k in range(len(V) - 2, 0, -1)]; loop += loop[:1]; c = g.reshape(-1, 3).mean(0); L = 0; T = []
+    for a, (k, i) in enumerate(loop): b = loop[a - 1]; L += np.linalg.norm(g[k, i] - g[b[0], b[1]]) if a else 0; P += [g[k, i], f[k, i]]; m = g[k, i] - c; m[0] = 0; N += [unit(m)] * 2; T += [(L, 0), (L, .05)]
+    F = [(2 * a, 2 * a + 1, 2 * a + 3, 2 * a + 2) for a in range(len(loop) - 1)]; a, b, d = (A(P[F[20][k]]) for k in (0, 1, 3)); F = F if np.dot(np.cross(b - a, d - a), N[40]) > 0 else [q_[::-1] for q_ in F]; S.chart('back', P, F, T, N)
+    ys = .135; x = lambda y, z: .268 + .118 * (y + .02) + .020 * math.sin((y + .17) / .78 * math.pi) - .034 * abs(z / .2) ** 4 + .0022; Z = np.linspace(-.198, .198, 9); surf('seam', [[(x(ys - .003, z), ys - .003, z) for z in Z], [(x(ys + .003, z), ys + .003, z) for z in Z]], flip=True)
+    hx = x(.55, 0) - .034; H = [(hx + .004, .535, -.150), (hx + .010, .600, -.163), (hx + .006, .650, -.156), (hx - .002, .684, -.124), (hx - .006, .697, -.070), (hx - .007, .700, 0), (hx - .006, .697, .070), (hx - .002, .684, .124), (hx + .006, .650, .156), (hx + .010, .600, .163), (hx + .004, .535, .150)]; S.bend('grip', H, .0145, 11)
+    box('back', -.19, .235, -.085, -.028, -.198, .198, 'fbudlr', b=.024); box('cloth', -.182, .215, -.034, .012, -.182, .182, 'fbulr', b=.016); box('steel', .03, .11, -.43, -.08, -.04, .04, 'fblr'); return n, len(S.C)
 def seats():
-    a, b = seat(); T = [(x, z) for x in ROWS for z in (-.88, -.44, .44, .88) if not (z > 0 and any(d0 - .42 < x < d1 + .10 for d0, d1 in DOORS))]
+    a, b = seat(); T = [(x, z) for x in ROWS for z in (-.88, -.44, .44, .88) if not (z > 0 and any(d0 - .42 < x < d1 + .10 for d0, d1 in DOORS))]; CL = ('clothr', 'clothb', 'clothp'); own = list(S.C[a:b]); del S.C[a:b]
     for i, (x, z) in enumerate(T):
-        if i: S.again(a, b, at=(x, 1.18, z))
-        if abs(z) < .5: y = 1.18 + .735; s = 1 if z > 0 else -1; S.tube('yellow', [(x + .375, y - .10, z - s * .205), (x + .392, y + .035, z - s * .19), (x + .392, y + .045, z - s * .02), (x + .378, y - .02, z + s * .0)], .0115, 8)
-    S.moved(a, at=(T[0][0], 1.18, T[0][1])) if 0 else None
-    for i in range(a, b): C = S.C[i]; S.C[i] = (C[0], C[1] + A([T[0][0], 1.18, T[0][1]]), *C[2:])
+        k = CL[0] if x < -2.6 else CL[1 + (int(round((x + 4.4) / .82)) % 2)]; n = len(S.C); S.C += [((k if c[0] == 'cloth' else c[0]), c[1] + A([x, 1.18, z]), *c[2:]) for c in own]
 def sheets():
     from PIL import Image; g = np.random.default_rng(3); n = 512
     if not os.path.exists(G + 'cloth.png'):

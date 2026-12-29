@@ -68,6 +68,23 @@ class Set:
         s.lathe(m, a, (e, g, h), ([(0, 0)] if caps else []) + [(r, 0), (r2, l)] + ([(0, l)] if caps else []), n)
     def tube(s, m, pts, r, n=8):
         for a, b in zip(pts, pts[1:]): s.cyl(m, a, b, r, n, caps=False)
+    def bend(s, m, pts, r, n=10, closed=False, k=5):
+        """one bar bent through its points, whole: a grab handle, a strap, a rail's corner (tube() above is straight pieces laid end to end: seen near, every joint is open)"""
+        Q = A(pts, float); Q = Q[:-1] if closed and np.linalg.norm(Q[0] - Q[-1]) < 1e-9 else Q; c = len(Q); at = (lambda i: Q[i % c]) if closed else (lambda i: Q[0] * 2 - Q[1] if i < 0 else Q[-1] * 2 - Q[-2] if i >= c else Q[i]); C = []
+        for i in range(c if closed else c - 1):
+            a, b, d, e = at(i - 1), at(i), at(i + 1), at(i + 2)
+            C += [.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t ** 3) for t in np.arange(k) / k]
+        C.append(C[0] if closed else Q[-1]); C = A(C); T = np.gradient(C, axis=0)
+        if closed: T[0] = T[-1] = C[1] - C[-2]
+        T /= np.linalg.norm(T, axis=1, keepdims=True); u = np.cross(T[0], (0, 1, 0) if abs(T[0][1]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); P, N, L = [], [], []; l = 0; U = []
+        for i in range(len(C)): u = u - T[i] * (u @ T[i]); u = u / np.linalg.norm(u); U.append(u)
+        if closed: w = np.cross(T[0], U[0]); z = math.atan2(U[-1] @ w, U[-1] @ U[0]); U = [math.cos(-z * i / (len(C) - 1)) * U[i] + math.sin(-z * i / (len(C) - 1)) * np.cross(T[i], U[i]) for i in range(len(C))]      # (its two ends meet without a twist)
+        for i in range(len(C)):
+            l += np.linalg.norm(C[i] - C[i - 1]) if i else 0; v = np.cross(T[i], U[i])
+            for j in range(n + 1): h = 2 * math.pi * j / n; d = U[i] * math.cos(h) + v * math.sin(h); P.append(C[i] + d * r); N.append(d); L.append((r * h, l))
+        s.chart(m, P, [(i * (n + 1) + j, i * (n + 1) + j + 1, (i + 1) * (n + 1) + j + 1, (i + 1) * (n + 1) + j) for i in range(len(C) - 1) for j in range(n)], L, N)
+        if not closed:
+            for i, g in ((0, -1), (len(C) - 1, 1)): e, v = U[i], np.cross(T[i], U[i]); D = [(math.cos(2 * math.pi * j / n) * r, math.sin(2 * math.pi * j / n) * r * g) for j in range(n)]; s.chart(m, [C[i] + e * a + v * g * b for a, b in D], [tuple(range(n))], D, T[i] * g)
     def poly(s, m, pts, at, eu, ev, depth=0.0, back=False, side=None, uv=None):
         """a flat shape [(u, v), ...] against the clock, standing at `at`, u along eu, v along ev; pushed back by `depth` with its sides"""
         pts = [tuple(p) for p in pts]; pts = pts if sum(cr(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))) > 0 else pts[::-1]
@@ -191,12 +208,15 @@ def day(sun, power=4.0, sky=None, turn=0.0, k=1.0, col=(1, .93, .82), soft=0.8):
     if sky: e = T.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(sky, check_existing=True); mp = T.nodes.new('ShaderNodeMapping'); tc = T.nodes.new('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value = (0, 0, turn); T.links.new(tc.outputs['Generated'], mp.inputs[0]); T.links.new(mp.outputs[0], e.inputs[0]); T.links.new(e.outputs[0], B.inputs[0])
     else: B.inputs[0].default_value = (.55, .72, 1, 1)
     L = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); L.data.energy = power; L.data.color = col; L.data.angle = math.radians(soft); d = Vector((sun[0], -sun[2], sun[1])); L.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); sc.collection.objects.link(L); return L
-def look(out, eye, at, w=390, h=844, fov=72.0, n=40, exposure=0.0, roll=0):
+def look(out, eye, at, w=390, h=844, fov=72.0, n=40, exposure=0.0, roll=0, m=None):
     """through his lens: fov is up and down, as the game's"""
     sc = bpy.context.scene; c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; c.data.sensor_fit = 'VERTICAL'; c.data.angle_y = math.radians(fov); c.data.clip_end = 2000; c.data.clip_start = 0.05
-    e = Vector((eye[0], -eye[2], eye[1])); t = Vector((at[0], -at[2], at[1])); c.location = e; c.rotation_euler = (t - e).to_track_quat('-Z', 'Y').to_euler(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.cycles.use_adaptive_sampling = True
+    e = Vector((eye[0], -eye[2], eye[1])); t = Vector((at[0], -at[2], at[1])); c.location = e; c.rotation_euler = (t - e).to_track_quat('-Z', 'Y').to_euler(); c.matrix_world = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))) @ Matrix([m[i::4] for i in range(4)]) if m else c.matrix_world; r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.cycles.use_adaptive_sampling = True
     r.resolution_x = w; r.resolution_y = h; r.resolution_percentage = 100; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = exposure; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 92; r.filepath = out; r.use_persistent_data = True
     t0 = time.time(); bpy.ops.render.render(write_still=True); print('LOOK', out, '%.0fs' % (time.time() - t0), flush=True)
+def twin(js, n=32, exposure=0.0):
+    """THE GAME'S OWN PICTURE, TAKEN AGAIN HERE from the very same lens (tools/place/see.mjs with TWIN=<the place's key> writes <picture>.json beside each picture): <picture>-blender.jpg. What the game's lacks beside it is what is left to do"""
+    J = json.load(open(js)); sc = bpy.context.scene; c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; W, H = J['size']; k = min(1, 960 / max(W, H)); look(js[:-5] + '-blender.jpg', (0, 0, 0), (0, 0, -1), w=int(W * k), h=int(H * k), fov=J['fov'], n=n, exposure=exposure, m=J['m'])
 # ================================================================ THE LIGHT, worked out once by following it: the sky's and what every wall, floor and lamp throws back (three colours), and how much of the sun each point sees (the fourth)
 def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048):
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.use_adaptive_sampling = False; cy.max_bounces = 4; cy.diffuse_bounces = 4; cy.glossy_bounces = 1; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.bake.margin = 0; cy.seed = int(os.environ.get('SEED') or 0); sc.render.bake.use_clear = True; L = bpy.data.objects['sun']; W = sc.world.node_tree.nodes['Background'].inputs[1]

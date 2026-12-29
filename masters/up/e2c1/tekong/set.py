@@ -10,6 +10,7 @@ def run(g):
     if what == 'look':
         if os.environ.get('BACK'): wrong_way()
         for a in sys.argv[2:] or g['C']: W = a.endswith('W'); look(G + 'look/' + a + '.jpg', *g['C'][a], *((960, 540) if W else (420, 909)), n=int(os.environ.get('N', 24)), exposure=float(os.environ.get('EXP', g.get('EXP', 0))))
+    if what == 'twin': [twin(a, int(os.environ.get('N', 24)), float(os.environ.get('EXP', 0))) for a in sys.argv[2:]]
     if what == 'env': round_look(G + 'out/' + OUT + '-env.png', g['ENV'], exposure=g.get('ENVX', -.7)); Image.open(G + 'out/' + OUT + '-env.png').convert('RGB').save(AS + KEY + 'env.webp', quality=84)
     if what == 'bake': bake(S, G + 'bake/' + OUT + '-', {(k + 'n' if NI else k): v for k, v in O.items()}, spp=int(os.environ.get('N', 48)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=POW, size=S.size)
     if what == 'out':

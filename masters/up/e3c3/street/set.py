@@ -376,6 +376,8 @@ if __name__ == '__main__':
             Image.fromarray((np.clip(np.dstack([S.lit[k][1] for k in 'abc'])[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(AS + 'ph_gmcs.webp', lossless=True, quality=60, method=4); print('light', [os.path.getsize(AS + 'ph_gmc' + k + '.webp') // 1024 for k in 'abcs'], 'KB')
     if what == 'env':
         setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: c[6] != 9); day(SUN, 4.6, sky=G + 'sky.hdr', k=.8, col=GL['col']); round_look(G + 'out/env.png', (4, 9, 13)); from PIL import Image; Image.open(G + 'out/env.png').convert('RGB').save('/home/user/Encounters/assets/ph_gmcenv.webp', quality=88)
-    if what == 'look':
-        S.pack(256, 1) if 0 else setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: True); stand(S); day(SUN, 4.6, sky=G + 'sky.hdr' if os.path.exists(G + 'sky.hdr') else None, turn=float(os.environ.get('TURN', 0)), k=float(os.environ.get('SKY', .8))); print('triangles', S.tris); C = cams()
+    if what in ('look', 'twin'):
+        S.pack(256, 1) if 0 else setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: True); stand(S); day(SUN, 4.6, sky=G + 'sky.hdr' if os.path.exists(G + 'sky.hdr') else None, turn=float(os.environ.get('TURN', 0)), k=float(os.environ.get('SKY', .8))); print('triangles', S.tris)
+        if what == 'twin': [twin(a, int(os.environ.get('N', 24)), float(os.environ.get('EXP', 0))) for a in sys.argv[2:]]; sys.exit()
+        C = cams()
         for a in sys.argv[2:]: n, _, h = a.partition(':'); W = n.endswith('W') or n == 'wide'; look(G + 'look/' + n + '.jpg', *C[n], *( (960, 540) if W else (420, 909)), n=int(os.environ.get('N', 32)), exposure=float(os.environ.get('EXP', -.35)))
