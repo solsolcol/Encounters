@@ -12,11 +12,13 @@
    },
    "2": {
     "name": "film",
-    "k": 1.3
+    "k": 1.3,
+    "gain": 0.85
    },
    "3": {
     "name": "film",
-    "k": 1.3
+    "k": 1.3,
+    "gain": 0.8
    }
   },
   "floor": 0.6,
@@ -24,12 +26,13 @@
  },
  "ch2": {
   "name": "lamps",
-  "gain": 1.13
+  "gain": 1.01
  },
  "ch3": {
   "name": "day",
   "k": 1.2,
-  "vignette": 0.12
+  "vignette": 0.12,
+  "gain": 1.2
  },
  "ch4": {
   "name": "lamps",
@@ -39,7 +42,12 @@
    "3": {
     "name": "lamps",
     "floor": 0.7,
-    "gain": 1.28
+    "gain": 1.21
+   }
+  },
+  "films": {
+   "intro": {
+    "gain": 1.14
    }
   }
  },
@@ -55,6 +63,12 @@
     "name": "day",
     "vignette": 0.12
    }
+  },
+  "gain": 1.11,
+  "films": {
+   "endA": {
+    "gain": 0.7
+   }
   }
  },
  "e2c2": {
@@ -63,65 +77,110 @@
   "at": {
    "1": {
     "name": "lamps",
-    "gain": 1.46
+    "gain": 1.51
    }
   },
   "lee": 0.8,
-  "gain": 0.9
+  "gain": 0.81
  },
  "e2c3": {
   "name": "night",
   "at": {
    "1": {
     "name": "dawn",
-    "gain": 1.67
+    "gain": 1.59
    }
   },
   "floor": 1.0,
-  "gain": 1.12
+  "gain": 1.53,
+  "films": {
+   "endC": {
+    "gain": 0.99
+   }
+  }
  },
  "e2c4": {
   "name": "night",
   "glow": 0.7,
   "floor": 1.0,
-  "gain": 1.27
+  "gain": 1.64,
+  "films": {
+   "endA": {
+    "gain": 1.01
+   },
+   "intro": {
+    "gain": 1.13
+   }
+  }
  },
  "e2c5": {
   "name": "day",
   "k": 1.2,
   "vignette": 0.12,
-  "gain": 1.04
+  "gain": 1.08
  },
  "e3c1": {
-  "name": "dawn"
+  "name": "dawn",
+  "gain": 1.22,
+  "at": {
+   "1": {
+    "name": "dawn",
+    "gain": 1.75
+   },
+   "2": {
+    "name": "dawn",
+    "gain": 1.03
+   },
+   "6": {
+    "name": "dawn",
+    "gain": 0.88
+   }
+  }
  },
  "e3c2": {
   "name": "lamps",
-  "gain": 1.04,
+  "gain": 1.12,
   "at": {
    "1": {
     "name": "lamps",
-    "gain": 1.27
+    "gain": 1.22
    }
   }
  },
  "e3c3": {
   "name": "hall",
   "lee": 0.8,
-  "gain": 1.45,
+  "gain": 1.13,
   "at": {
    "1": {
     "name": "hall",
     "lee": 0.8,
-    "gain": 1.81
+    "gain": 1.93
+   }
+  },
+  "films": {
+   "endA": {
+    "gain": 2.0
    }
   }
  },
  "e3c4": {
-  "name": "hall"
+  "name": "hall",
+  "at": {
+   "4": {
+    "name": "hall",
+    "gain": 1.07
+   }
+  }
  },
  "e3c5": {
-  "name": "room"
+  "name": "room",
+  "gain": 1.14,
+  "films": {
+   "endA": {
+    "gain": 0.79
+   }
+  }
  },
  "e5c1": {
   "name": "room",
@@ -130,7 +189,13 @@
    "1": {
     "name": "room",
     "lee": 0.8,
-    "gain": 1.19
+    "gain": 1.47
+   }
+  },
+  "gain": 1.03,
+  "films": {
+   "intro": {
+    "gain": 0.83
    }
   }
  },
@@ -138,22 +203,44 @@
   "name": "street",
   "k": 0.85,
   "lee": 0.8,
-  "gain": 1.57
+  "gain": 1.57,
+  "films": {
+   "endA": {
+    "gain": 1.1
+   }
+  }
  },
  "e5c3": {
   "name": "lobby",
   "lee": 0.8,
-  "gain": 2.15,
+  "gain": 2.41,
   "at": {
    "2": {
     "name": "lobby",
     "lee": 0.8,
+    "gain": 1.53
+   }
+  },
+  "films": {
+   "endA": {
     "gain": 1.5
    }
   }
  },
  "e5c4": {
   "name": "night",
-  "floor": 0.8
+  "floor": 0.8,
+  "at": {
+   "2": {
+    "name": "night",
+    "floor": 0.8,
+    "gain": 1.39
+   }
+  },
+  "films": {
+   "intro": {
+    "gain": 0.98
+   }
+  }
  }
 }
