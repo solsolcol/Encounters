@@ -16,6 +16,7 @@ jobs:
     steps:
       - name: the job
         continue-on-error: true
+        timeout-minutes: 44      # (so that what it has made by then still comes home)
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/farm" && cd "$RUNNER_TEMP/farm" && git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout set --no-cone '/tools/farm/'
