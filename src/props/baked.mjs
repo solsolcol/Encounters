@@ -4,8 +4,10 @@
      ctx.props.place(host, 'st_gmc', { light: ['st_gmca', ..] (the pages, in the order of the file's meshes a, b, c), shade: 'st_gmcs', env: 'st_gmcenv', sun: [x, y, z] toward it, warm: [r, g, b], gain, with: () => [the old things, laid aside once this stands], fog, then(group) })
        AN HOUR OF ITS OWN: `night`: the pages of a second light, worked out with the place's own lamps burning and no sky; then U.hour({ amb: [r, g, b] the day's soft light turned down and coloured, sun: 0..1, night: how much of the lamps, lamps: how bright they are drawn }) as the chapter's hour asks; a paint noted `night` (a lit window) is there only then
        INDOORS: `boxes`: [[low corner, high corner, where its surroundings were taken from], the second room's]: a polished floor gives back the lamps and the shopfronts from where they really are in that room (`env` then holds the two rooms' surroundings, one over the other)
+       `who`: how much of its light whoever stands there takes from it (0.62: the light layer's own shadow of the people near, who.mjs), where no sun draws them one
      ctx.props.stood(group or mesh, { up, low, sun }) a thing of somebody else's standing in such a place: lit by the light of its spot (what comes from above, from below, how much sun), not by the chapter's lamps
    The file's paints say what they are in their own notes (`extras`): col, tex, nor, bump, glow, unlit, glass, cut */
+import { WHO, WHO_HEAD } from '../place/who.mjs';
 const V0 = '#include <common>\nvarying vec3 vBn;\nvarying vec3 vBp;', V1 = `#include <project_vertex>
   { vec3 bn = normal; vec4 bp = vec4( transformed, 1.0 );
   #ifdef USE_INSTANCING
@@ -26,6 +28,9 @@ uniform sampler2D uNor; uniform float uBump;
 #ifdef B_BOX
 uniform vec3 uB0[2]; uniform vec3 uB1[2]; uniform vec3 uBe[2]; uniform vec3 uBo;
 #endif
+#ifdef B_WHO
+uniform float uWho;` + WHO_HEAD + `
+#endif
 vec2 bEq( vec3 d ) { return vec2( atan( d.z, d.x ) * 0.15915494 + 0.5, 0.5 - asin( clamp( d.y, -1.0, 1.0 ) ) * 0.31830989 ); }`;
 const F1 = `vec3 outgoingLight;
   { vec3 N = normalize( vBn ); 
@@ -44,6 +49,9 @@ const F1 = `vec3 outgoingLight;
   #endif
   #else
     vec3 ind = mix( uLow, uUp, N.y * 0.5 + 0.5 ); float vis = uVis;
+  #endif
+  #ifdef B_WHO
+    ind *= mix( 1.0, plWho( vBp, N ), uWho );
   #endif
   float nl = max( dot( N, uSd ), 0.0 ); outgoingLight = diffuseColor.rgb * ( ind + uSc * ( nl * vis ) );
   #ifdef B_SHINE
@@ -75,10 +83,10 @@ export function bakedOf(THREE, { pic, load, has, keep, live, told, aside, dice, 
     const u = { uSd: U.sd, uSc: U.sc, uTop: U.top, uEnv: U.env, uGl: { value: new THREE.Vector4(e.f0 == null ? 0.04 : e.f0, e.lod == null ? 3 : e.lod, e.env == null ? 1 : e.env, e.pow || 40) }, uUp: U.up, uLow: U.low, uVis: U.vis, uNor: { value: plainPic() }, uBump: { value: e.bump == null ? 1 : e.bump } };
     if (e.glow) m.color.multiplyScalar(1 + e.glow);
     if (L && U.nit) { m.userData.nit = 1; u.uNit = { value: U.nit[Math.min(page, U.nit.length - 1)] }; u.uAmb = U.amb; u.uNk = U.nk; } if (L) { m.lightMap = L; m.lightMap.channel = 1; u.uSun = U.sun; u.uSel = { value: new THREE.Vector3(+(page % 3 === 0), +(page % 3 === 1), +(page % 3 === 2)) }; }
-    m.defines = {}; if (m.userData.nit) m.defines.B_NIGHT = 1; if (e.nor) m.defines.B_NOR = 1; if (e.shine) m.defines.B_SHINE = 1; if (e.two) { m.side = THREE.DoubleSide; m.defines.B_TWO = 1; } if (e.cut) { m.alphaTest = 0.34; } if (U.box) { m.defines.B_BOX = 1; u.uB0 = U.box.b0; u.uB1 = U.box.b1; u.uBe = U.box.eye; u.uBo = U.box.at; } if (e.pane) { m.transparent = true; m.opacity = e.pane; m.depthWrite = false; m.defines.B_PANE = 1; }
+    m.defines = {}; if (U.who && WHO.plWt && L) { m.defines.B_WHO = 1; u.uWho = { value: U.who }; u.plWt = WHO.plWt; u.plWm = WHO.plWm; u.plWk = WHO.plWk; u.plWv = WHO.plWv; } if (m.userData.nit) m.defines.B_NIGHT = 1; if (e.nor) m.defines.B_NOR = 1; if (e.shine) m.defines.B_SHINE = 1; if (e.two) { m.side = THREE.DoubleSide; m.defines.B_TWO = 1; } if (e.cut) { m.alphaTest = 0.34; } if (U.box) { m.defines.B_BOX = 1; u.uB0 = U.box.b0; u.uB1 = U.box.b1; u.uBe = U.box.eye; u.uBo = U.box.at; } if (e.pane) { m.transparent = true; m.opacity = e.pane; m.depthWrite = false; m.defines.B_PANE = 1; }
     if (e.map) m.map = e.map; else if (e.tex) { const t0 = plainPic(); m.map = t0; tex(e.tex, { an: e.an || 4 }).then(t => { if (t) m.map = t; }); } if (e.nor) tex(e.nor, { data: 1 }).then(t => { if (t) u.uNor.value = t; });
     m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', V0).replace('#include <project_vertex>', V1); s.fragmentShader = s.fragmentShader.replace('#include <common>', F0).replace('vec3 outgoingLight = reflectedLight.indirectDiffuse;', F1); }; m.customProgramCacheKey = () => 'baked1' + Object.keys(m.defines).join(); return m; }
-  const light = (how) => { const d = new THREE.Vector3(...(how.sun || [0, 1, 0])).normalize(), g = how.gain || 1, w = how.warm || [1, 0.93, 0.82], U = { sd: { value: d }, sc: { value: new THREE.Vector3(...w).multiplyScalar((how.power || 1.46) * g) }, top: { value: (how.top || 1.7) * g }, env: { value: plainPic() }, up: { value: new THREE.Vector3(0.5, 0.55, 0.62).multiplyScalar(g) }, low: { value: new THREE.Vector3(0.3, 0.28, 0.26).multiplyScalar(g) }, vis: { value: 1 }, lamp: how.lamp || 1, fog: how.fog, box: how.boxes ? { b0: { value: how.boxes.map(b => new THREE.Vector3(...b[0])) }, b1: { value: how.boxes.map(b => new THREE.Vector3(...b[1])) }, eye: { value: how.boxes.map(b => new THREE.Vector3(...b[2])) }, at: { value: new THREE.Vector3() } } : null, lit: [], amb: { value: new THREE.Vector3(1, 1, 1) }, nk: { value: 0 } }; { const s0 = U.sc.value.clone(); U.hour = ({ amb = [1, 1, 1], sun = 1, night = 0, lamps = 1 } = {}) => { U.amb.value.set(...amb); U.sc.value.copy(s0).multiplyScalar(sun); U.nk.value = night * (how.nightTop || 1); for (const m of U.lit) { m.color.copy(m.userData.full).multiplyScalar(lamps); if (m.userData.night) m.visible = night > 0; } }; } if (how.env) tex(how.env, { an: 1 }).then(t => { if (t) U.env.value = t; }); return U; };
+  const light = (how) => { const d = new THREE.Vector3(...(how.sun || [0, 1, 0])).normalize(), g = how.gain || 1, w = how.warm || [1, 0.93, 0.82], U = { sd: { value: d }, sc: { value: new THREE.Vector3(...w).multiplyScalar((how.power || 1.46) * g) }, top: { value: (how.top || 1.7) * g }, env: { value: plainPic() }, up: { value: new THREE.Vector3(0.5, 0.55, 0.62).multiplyScalar(g) }, low: { value: new THREE.Vector3(0.3, 0.28, 0.26).multiplyScalar(g) }, vis: { value: 1 }, lamp: how.lamp || 1, fog: how.fog, who: how.who || 0, box: how.boxes ? { b0: { value: how.boxes.map(b => new THREE.Vector3(...b[0])) }, b1: { value: how.boxes.map(b => new THREE.Vector3(...b[1])) }, eye: { value: how.boxes.map(b => new THREE.Vector3(...b[2])) }, at: { value: new THREE.Vector3() } } : null, lit: [], amb: { value: new THREE.Vector3(1, 1, 1) }, nk: { value: 0 } }; { const s0 = U.sc.value.clone(); U.hour = ({ amb = [1, 1, 1], sun = 1, night = 0, lamps = 1 } = {}) => { U.amb.value.set(...amb); U.sc.value.copy(s0).multiplyScalar(sun); U.nk.value = night * (how.nightTop || 1); for (const m of U.lit) { m.color.copy(m.userData.full).multiplyScalar(lamps); if (m.userData.night) m.visible = night > 0; } }; } if (how.env) tex(how.env, { an: 1 }).then(t => { if (t) U.env.value = t; }); return U; };
   /* the whole place */
   function place(host, key, how = {}) { if (!has(key)) return null; const U = light(how), P = [].concat(how.light || []); if (!told.lights) Object.defineProperty(told, 'lights', { value: new Map(), enumerable: false }); told.lights.set(key, U);      /* (tools/place/see.mjs TUNE=: a place's light turned while it is looked at) */ const NP = [].concat(how.night || []);
     return Promise.all([load(key), tex(how.shade, { flat: 1, edge: 1, data: 1 }), ...P.map(k => tex(k, { flat: 1, edge: 1 })), ...NP.map(k => tex(k, { flat: 1, edge: 1 }))]).then(dice(([g, sn, ...LL]) => { if (!live() || !g || !sn || LL.some(l => !l)) return null; const L = LL.slice(0, P.length); U.nit = NP.length ? LL.slice(P.length) : null; U.sun = { value: sn }; const made = new Map(), out = []; g.updateMatrixWorld(true);

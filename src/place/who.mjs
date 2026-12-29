@@ -9,10 +9,12 @@ float plWho( vec3 p, vec3 n ) { if ( plWk.x <= 0.0 ) return 1.0; vec3 u = ( plWm
   return mix( 1.0, s / 6.0, plWk.x * f ); }
 float plHim( vec3 d ) { return plWs >= 1.0 ? 1.0 : mix( 1.0, plWs, smoothstep( 0.45, 0.92, dot( d, plWv ) ) ); }
 `;
+/* (its numbers, once it is made: a place that brings its own light reads the same shadows: src/props/baked.mjs) */
+export const WHO = {};
 export function whoLib(THREE, { scene, camera, lightAt, freeWay = () => 7, turn = () => 0, size = 1024 }) {
   /* (until there is one, an empty one of the same kind: a shadow's sampler given nothing, or a picture, refuses the whole drawing) */
   const EMPTY = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType); EMPTY.compareFunction = THREE.LessEqualCompare; EMPTY.minFilter = EMPTY.magFilter = THREE.LinearFilter; EMPTY.needsUpdate = true;
-  const U = { plWt: { value: EMPTY }, plWm: { value: new THREE.Matrix4() }, plWk: { value: new THREE.Vector4(0, 0, 0, 0) }, plWv: { value: new THREE.Vector3(0, 1, 0) } }, NOBODY = { value: new THREE.Vector4(0, 0, 0, 0) };
+  const U = Object.assign(WHO, { plWt: { value: EMPTY }, plWm: { value: new THREE.Matrix4() }, plWk: { value: new THREE.Vector4(0, 0, 0, 0) }, plWv: { value: new THREE.Vector3(0, 1, 0) } }), NOBODY = { value: new THREE.Vector4(0, 0, 0, 0) };
   const L = 29, SIZES = [4.2, 6.5, 10, 15], eye = new THREE.Vector3(), fw = new THREE.Vector3(), p = new THREE.Vector3(), c = new THREE.Vector3(), at = new THREE.Vector3(), D = new THREE.Vector3(0, 1, 0), want = new THREE.Vector3(), told = { drawn: 0, still: 0, who: 0, how: 0 }; let HALF = 4.2, STEP = 1.5, rt = null, cam = null, mat = null, list = [], n = 0, was = false, k = 0;
   const shown = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   const map = () => { const r = new THREE.WebGLRenderTarget(size, size, { depthBuffer: true, stencilBuffer: false }), t = r.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType); t.compareFunction = THREE.LessEqualCompare; t.minFilter = t.magFilter = THREE.LinearFilter; return r; };

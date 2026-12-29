@@ -90,8 +90,9 @@
 
       /* ============================================== WORLD A · THE SHOP
          ------------------------------------------------- floor, ceiling, walls */
+      const shellAt = [];      // (where the old room's own pieces begin and end among the shop's: insideAsItWas lays them aside for the modelled one)
       {
-        const W = SHOP.x1 - SHOP.x0, D = SHOP.z1 - SHOP.z0;
+        const W = SHOP.x1 - SHOP.x0, D = SHOP.z1 - SHOP.z0; shellAt.push(shopG.children.length);
         const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), matFloor);
         fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, (SHOP.z0 + SHOP.z1) / 2); fl.receiveShadow = true; shopG.add(fl);
         const ce = new THREE.Mesh(new THREE.PlaneGeometry(W, D), matCeil);
@@ -116,6 +117,7 @@
         // the split air-conditioner over the staff's side, and its trunking
         box(0.95, 0.3, 0.24, -4.36, 2.55, -5.2, matWhite, shopG, false).rotation.y = Math.PI / 2;
         box(0.02, 0.04, 0.6, -4.245, 2.4, -5.2, matDark, shopG, false);   // (v22.3: 5 mm proud of the unit's face, which it fought)
+        shellAt.push(shopG.children.length);
       }
 
       /* ---------------------------------------------------- the glass front
@@ -152,10 +154,12 @@
             for (const sx of [-1, 1]) box(0.003, yT - 1.78, 0.003, 0.62 - 0.3 + sx * 0.15, (yT + 1.78) / 2, -0.081, matBlack, hinge, false);
           }
         }
+        shellAt.push(shopG.children.length);
         box(SHOP.x1 - SHOP.x0, bulk, 0.16, 0, yT + bulk / 2, 0.02, matWall, shopG, false);           // the bulkhead
         box(SHOP.x1 - SHOP.x0, 0.06, 0.1, 0, yT, 0.03, matAlu, shopG, false);                         // the transom
         box(SHOP.x1 - SHOP.x0, 0.06, 0.1, 0, 0.03, 0.03, matAlu, shopG, false);                       // the sill
         for (const mx of [SHOP.x0 + 0.04, -2.6, DOOR.x0, DOOR.x1, 2.6, SHOP.x1 - 0.04]) box(0.06, yT, 0.1, mx, yT / 2, 0.03, matAlu, shopG, false);
+        shellAt.push(shopG.children.length);
         // (World H: the middle mullion and the door's pulls are the leaves' own now, above) its bell
         const bell = cyl(0.02, 0.045, 0.07, DOOR.x1 - 0.12, yT - 0.08, -0.05, matGold, 12, shopG); bell.castShadow = false;
         // the name in gold leaf, twice: on the left pane and the right (it reads backwards from inside, as it should)
@@ -1107,7 +1111,7 @@
            numbers (the texture's repeat, the colour, the roller box); rolled by its height, the slats riding its foot */
         { const tS = tex(makeShutter(THREE, cnv)); tS.wrapS = tS.wrapT = THREE.RepeatWrapping; tS.repeat.set(4, 2.6);
           grocerShutter = new THREE.Mesh(new THREE.PlaneGeometry(3.88, 2.75), new THREE.MeshStandardMaterial({ map: tS, color: 0xcfd2d0, roughness: 0.6, metalness: 0.3 }));
-          grocerShutter.rotation.y = Math.PI; grocerShutter.position.set(-8, 2.75 / 2, MALL.z1 + 0.02); mallG.add(grocerShutter);
+          grocerShutter.rotation.y = Math.PI; grocerShutter.position.set(-8, 2.75 / 2, MALL.z1 + 0.02); grocerShutter.userData.stay = 1; mallG.add(grocerShutter);
           box(3.88, 0.2, 0.24, -8, 2.75 - 0.1, MALL.z1 + 0.06, new THREE.MeshStandardMaterial({ color: 0x5c6066, roughness: 0.5 }), mallG, false); }
         // the piers between the far side's shops, and on our side the wall where no shop is
         for (let i = 1; i < 7; i++) box(0.2, MALL.H, 0.3, MALL.x0 + i * 4, MALL.H / 2, MALL.z1 + 0.06, matWallB, mallG, false);
@@ -1149,12 +1153,13 @@
         }
         // the shop's own lightbox over its front
         const lbM = new THREE.MeshBasicMaterial({ map: tex(makeLightbox(THREE, cnv)) });
-        plane(4.2, 0.6, lbM, 0, SHOP.H + 0.36, 0.15, 0, mallG);
+        plane(4.2, 0.6, lbM, 0, SHOP.H + 0.36, 0.15, 0, mallG).userData.stay = 1;
         // two columns clad in small tiles
         for (const s of [-1, 1]) box(0.6, MALL.H, 0.6, s * 7.0, MALL.H / 2, 3.2, new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.6 }), mallG);
         /* (v21.2: the HAPPY VESAK DAY banner that hung across the corridor is gone — Buddha Day is an uposatha day) */
       }
 
+      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] });
       return { shopG, mallG, SHOP, MALL, DOOR, LCNT, RCNT, ALTAR, OWN, LPT, MSTR, CLOCK, lpCase, clockTo, flames, doorLeaves, grocerShutter };
     }
     const SH = buildShop();

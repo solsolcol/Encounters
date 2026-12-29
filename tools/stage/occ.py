@@ -1,7 +1,7 @@
 """occ.py <room.glb> <out.npz> x0 y0 z0 x1 y1 z1 [most triangles a thing]: WHAT ALREADY STANDS IN A ROOM, FOR ITS SHADE: a room taken out of the game as it stands (tools/stage/room.mjs) made light: every still thing wholly inside the box (nobody, no wall, floor or ceiling: whatever is wider than 2.5 m and thinner than 26 cm at the box's own sides), its shape thinned, one plain colour each. kit.py's stand_occ() stands it in a set, so the room worked out anew carries the shade of the altar, the counters, the stools
      /home/user/bpyenv/bin/python tools/stage/occ.py /home/user/gm/occ-e3c3.glb masters/up/e3c3/street/occ-e3c3.npz -4.62 -.02 -7.12 4.62 2.98 .10"""
 import sys, numpy as np, bpy; from mathutils import Vector
-src, out = sys.argv[1:3]; B = np.array([float(v) for v in sys.argv[3:9]]).reshape(2, 3); MOST = int(sys.argv[9]) if len(sys.argv) > 9 else 1500; import os; OFF = np.array([float(v) for v in os.environ.get('OFF', '0,0,0').split(',')])      # (where the room stands in its chapter's world: OFF=250,0,0)
+src, out = sys.argv[1:3]; B = np.array([float(v) for v in sys.argv[3:9]]).reshape(2, 3); MOST = int(sys.argv[9]) if len(sys.argv) > 9 else 1500; import os; SKIP = [np.array([float(v) for v in q.split(',')]) for q in os.environ.get('SKIP', '').split(';') if q]; OFF = np.array([float(v) for v in os.environ.get('OFF', '0,0,0').split(',')])      # (where the room stands in its chapter's world: OFF=250,0,0)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=src); V, F, O, C = [], [], [], []; n = left = 0; IM = {}
 def tone(m):
     c = np.array([.5, .5, .5]); g = 0.0
@@ -17,7 +17,7 @@ def tone(m):
 for o in list(bpy.data.objects):
     if o.type != 'MESH' or o.name.startswith('body:') or not o.data.polygons: continue
     P = np.array([o.matrix_world @ Vector(c) for c in o.bound_box]); P = np.stack([P[:, 0], P[:, 2], -P[:, 1]], 1) - OFF; lo, hi = P.min(0), P.max(0); d = hi - lo; mid = (lo + hi) / 2
-    if (lo < B[0]).any() or (hi > B[1]).any(): left += 1; continue
+    if (lo < B[0]).any() or (hi > B[1]).any() or any(np.abs(mid - q).max() < .06 for q in SKIP): left += 1; continue      # (SKIP='x,y,z;x,y,z': the middles of what the set itself models anew)
     if d.max() > 2.5 and d.min() < .26 and np.min(np.abs(np.concatenate([mid - B[0], B[1] - mid]))) < .16 or d.max() > 8.5 or d[1] < .03 and mid[1] > B[1][1] - .2: left += 1; continue
     mt = o.data.materials[0] if o.data.materials else None
     if mt and (mt.blend_method if hasattr(mt, 'blend_method') else '') == 'BLEND' and mt.use_nodes and (b := mt.node_tree.nodes.get('Principled BSDF')) and not b.inputs['Alpha'].links and b.inputs['Alpha'].default_value < .5: left += 1; continue      # (glass throws no shade worth having)

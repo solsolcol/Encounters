@@ -175,7 +175,9 @@
   "ph_tkferry",
   "ph_tkgate",
   "ph_tksq",
-  "ph_tkcamp"
+  "ph_tkcamp",
+  "ph_gmin",
+  "ph_gmev"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",

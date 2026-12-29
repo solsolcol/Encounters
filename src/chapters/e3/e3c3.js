@@ -489,8 +489,9 @@
 
     /* ============================================== WORLD A · THE SHOP
        ------------------------------------------------- floor, ceiling, walls */
+    const shellAt = [];      // (where the old room's own pieces begin and end among the shop's: insideAsItWas lays them aside for the modelled one)
     {
-      const W = SHOP.x1 - SHOP.x0, D = SHOP.z1 - SHOP.z0;
+      const W = SHOP.x1 - SHOP.x0, D = SHOP.z1 - SHOP.z0; shellAt.push(shopG.children.length);
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), matFloor);
       fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, (SHOP.z0 + SHOP.z1) / 2); fl.receiveShadow = true; shopG.add(fl);
       const ce = new THREE.Mesh(new THREE.PlaneGeometry(W, D), matCeil);
@@ -514,6 +515,7 @@
       // the split air-conditioner over the staff's side, and its trunking
       box(0.95, 0.3, 0.24, -4.36, 2.55, -5.2, matWhite, shopG, false).rotation.y = Math.PI / 2;
       box(0.02, 0.04, 0.6, -4.245, 2.4, -5.2, matDark, shopG, false);   // (v22.3: 5 mm proud of the unit's face, which it fought)
+      shellAt.push(shopG.children.length);
     }
 
     /* ---------------------------------------------------- the glass front
@@ -524,10 +526,12 @@
     {
       const yT = DOOR.h, bulk = SHOP.H - yT;
       walls.push(box(SHOP.x1 - SHOP.x0, SHOP.H, 0.12, 0, SHOP.H / 2, 0.06, matGlass, shopG, false));
+      shellAt.push(shopG.children.length);
       box(SHOP.x1 - SHOP.x0, bulk, 0.16, 0, yT + bulk / 2, 0.02, matWall, shopG, false);           // the bulkhead
       box(SHOP.x1 - SHOP.x0, 0.06, 0.1, 0, yT, 0.03, matAlu, shopG, false);                         // the transom
       box(SHOP.x1 - SHOP.x0, 0.06, 0.1, 0, 0.03, 0.03, matAlu, shopG, false);                       // the sill
       for (const mx of [SHOP.x0 + 0.04, -2.6, DOOR.x0, 0, DOOR.x1, 2.6, SHOP.x1 - 0.04]) box(0.06, yT, 0.1, mx, yT / 2, 0.03, matAlu, shopG, false);
+      shellAt.push(shopG.children.length);
       // the door's pulls and its bell
       for (const s of [-1, 1]) { const p = cyl(0.014, 0.014, 0.9, s * 0.1, 1.05, -0.06, matChrome, 8, shopG);
         cyl(0.01, 0.01, 0.06, s * 0.1, 1.48, -0.03, matChrome, 6, shopG).rotation.x = Math.PI / 2;
@@ -1430,8 +1434,8 @@
             const v = new THREE.Vector3(lx, 0.45, lz).applyMatrix4(FR);
             SHOP_SEATED.push({ who, parent, x: v.x, y: v.y, z: v.z, ry: (BAY.ry || 0) + Math.atan2(fx, fz), low });
           };
-          dine('sitman', -1.4, -1.05, 1, 0, true);
-          dine('sitwoman', 1.3, -1.05, -1, 0, false);
+          dine('sitman', ...(ctx.props && ctx.props.place ? [-0.69, 0.52, -1, 0] : [-1.4, -1.05, 1, 0]), true);      // (v35.0: the modelled kitchen is looked into from the corridor: the two of them eat at the table before it)
+          dine('sitwoman', ...(ctx.props && ctx.props.place ? [-1.81, 0.52, 1, 0] : [1.3, -1.05, -1, 0]), false);
           // outside: a table for two and the menu on an easel
           lit.box(0.6, 0.03, 0.6, -1.25, 0.74, 0.5, 0xe6dcc8); metal.box(0.05, 0.72, 0.05, -1.25, 0.37, 0.5, 0x6a6a6a);
           for (const dx of [-0.42, 0.42]) lit.cyl(0.15, 0.45, -1.25 + dx, 0.225, 0.5, 0x1e5aa8, { r1: 0.13 });
@@ -1636,9 +1640,10 @@
       }
       // the shop's own lightbox over its front
       const lbM = new THREE.MeshBasicMaterial({ map: tex(makeLightbox(THREE, cnv)) });
-      plane(4.2, 0.6, lbM, 0, SHOP.H + 0.36, 0.15, 0, mallG);
+      plane(4.2, 0.6, lbM, 0, SHOP.H + 0.36, 0.15, 0, mallG).userData.stay = 1;
       // two columns clad in small tiles
       for (const s of [-1, 1]) box(0.6, MALL.H, 0.6, s * 7.0, MALL.H / 2, 3.2, new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.6 }), mallG);
+      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] });
       /* (v21.2: the HAPPY VESAK DAY banner that hung across the corridor is gone — Buddha Day is an uposatha day) */
     }
 
@@ -8283,6 +8288,30 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     ending(c, api, T2 + 36.4);
   }
 
+  /* THE GOLDEN MILE'S INSIDE AS IT WAS (made by masters/up/e3c3/street/inside.py `out`; 30 Dec 2026, Chad's R323: "better to replace them with real models that are better", R339: "You really need to push the graphics to a higher level"): the shop corridor and the amulet shop's own room, from photographs taken there before it closed, their light followed once. Every wall, front, column and lift stands where the
+     old one stood; the old ones stay behind them, laid aside, and are drawn again only if the file never lands. H: { mallG, shopG, shell: the old room's floor, ceiling, walls, lamps and frame }; what others modelled: [file, x, y, z, turn, size, light from above, from below] */
+  function insideAsItWas(ctx, THREE, H) {
+    const P = ctx.props, KEY = 'ph_gmin', GAIN = 1.3, TOP = 2.4; if (!P || !P.place) return null;
+    const THINGS = [[["ph_fruitbk", -8.95, 0.0, 4.42, 3.142, {"w": 1.5}, [0.404, 0.384, 0.343], [0.17, 0.161, 0.144]],
+      ["ph_noodles", -6.85, 0.0, 4.5, 3.002, {"w": 0.85}, [0.339, 0.31, 0.267], [0.142, 0.13, 0.112]],
+      ["ph_noodles", -6.86, 0.24, 4.5, 3.281, {"w": 0.85}, [0.339, 0.31, 0.267], [0.142, 0.13, 0.112]],
+      ["ph_bluetray", -6.55, 0.0, 0.62, 0.07, {"w": 0.58}, [0.38, 0.35, 0.308], [0.16, 0.147, 0.129]],
+      ["ph_bluetray", -6.55, 0.2, 0.62, -0.105, {"w": 0.58}, [0.38, 0.35, 0.308], [0.16, 0.147, 0.129]],
+      ["ph_luggage", 10.35, 0.0, 0.62, 0.436, {"h": 1.02}, [0.317, 0.293, 0.267], [0.133, 0.123, 0.112]],
+      ["ph_luggage", -13.3, 0.0, 4.45, 3.491, {"h": 0.92}, [0.279, 0.268, 0.253], [0.117, 0.113, 0.106]],
+      ["ph_palmpot", 5.95, 0.0, 0.5, 0.0, {"h": 1.35}, [0.396, 0.377, 0.343], [0.166, 0.158, 0.144]],
+      ["ph_palmpot", -5.05, 0.0, 4.48, 2.1, {"h": 1.25}, [0.415, 0.37, 0.313], [0.174, 0.155, 0.131]],
+      ["ph_plchair", 12.95, 0.0, 0.72, 0.349, {"h": 0.82}, [0.314, 0.293, 0.267], [0.132, 0.123, 0.112]],
+      ["ph_wheelbin", 13.2, 0.0, 4.4, 1.571, {"h": 1.05}, [0.238, 0.219, 0.196], [0.1, 0.092, 0.082]],
+      ["ph_monobloc", -2.19, 0.0, 4.48, -1.571, {"h": 0.82}, [0.404, 0.354, 0.302], [0.17, 0.149, 0.127]],
+      ["ph_monobloc", -3.31, 0.0, 4.48, 1.571, {"h": 0.82}, [0.412, 0.365, 0.311], [0.173, 0.153, 0.131]],
+      ["ph_palmpot", -1.58, 0.0, 4.58, 0.7, {"h": 1.05}, [0.414, 0.359, 0.304], [0.174, 0.151, 0.128]]]];
+    const stays = (o) => { if (o.userData.stay || /^(place:|dress:|props:)/.test(o.name)) return true; let k = false; o.traverse(q => { if (q.isSkinnedMesh || q.userData.stay) k = true; }); return k; };
+    const lit = { who: 0.62, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [[[-14.05, 0, -0.05], [14.05, 3.6, 5.05], [0, 1.5, 2.5]], [[-4.55, -0.05, -7.05], [4.55, 2.9, 0], [0, 1.45, -3.2]]] };
+    return P.place(H.mallG, KEY, { ...lit, light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, with: () => [...H.shell, ...H.mallG.children.filter(o => !stays(o))], then: () => {
+      for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
+    } });
+  }
   /* ================================================== THE DRAWN SURFACES
      Every sheet is drawn here, on a canvas (CSP-safe, no download). The words
      on the signs are world art, not the sheet's (the jetty sign's precedent,

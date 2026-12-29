@@ -20,6 +20,7 @@
   "play.js",
   "endings.js",
   "play_frame.js",
+  "inside_things.js",
   "world_paint.js",
   "world_paint_ends.js",
   "world_paint_temple.js",
@@ -51,6 +52,7 @@
   "world_paint_shop.js": "  /* ====================================================== WORLD S's DRAWN SURFACES (CP5)",
   "films.js": "  /* ============================================================== THE FILMS",
   "endings_scenes.js": "  /* ============================================================ THE ",
-  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c5 = Object.assign(DATA, {"
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c5 = Object.assign(DATA, {",
+  "inside_things.js": "  /* THE GOLDEN MILE'S INSIDE AS IT WAS (made by"
  }
 }
