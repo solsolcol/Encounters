@@ -260,6 +260,10 @@ Object.assign(window.__TEXT__, {
   'credits.beat':           'How a face moves while someone talks: thirty people recorded, under every line',
   'credits.beatWho':        'BEAT · Haiyang Liu and others, 2022 · Apache Licence 2.0',
   'credits.beatLink':       'huggingface.co/datasets/haiyangliu0/BEAT',
+  // v35.0 · the older chapters' real surfaces, leaves and clouds (29 Dec 2026, R307: CC0)
+  'credits.polyhaven':      'Real walls, roads, wood, leaves and clouds in the earlier chapters',
+  'credits.polyhavenWho':   'Poly Haven and its photographers · CC0',
+  'credits.polyhavenLink':  'polyhaven.com',
   'credits.cmu':            'How Zavier walks and turns: real people, recorded',
   'credits.cmuWho':         'CMU Graphics Lab Motion Capture Database · made with funding from NSF EIA-0196217 · BVH by Bruce Hahne',
   'credits.cmuLink':        'mocap.cs.cmu.edu',
