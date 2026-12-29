@@ -4353,31 +4353,30 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     }
 
   /* (made by masters/up/e3c3/street/set.py `out`: what others modelled, where each stands on the street, and the light of its spot: [file, x, y, z, turn, size, light from above, from below, how much sun]) */
-  const STREET_THINGS = [["ph_fruitbk", -1.15, 0.03, 1.02, 0.0, {"w": 1.9}, [0.071, 0.066, 0.061], [0.291, 0.232, 0.174], 0.03],
-    ["ph_noodles", 1.62, 0.03, 0.62, 0.14, {"w": 0.95}, [0.101, 0.083, 0.076], [0.263, 0.212, 0.158], 0.1],
-    ["ph_noodles", 1.6, 0.29, 0.6, -0.105, {"w": 0.95}, [0.101, 0.083, 0.076], [0.263, 0.212, 0.158], 0.1],
-    ["ph_bluetray", 7.75, 0.03, 0.7, 0.07, {"w": 0.62}, [0.03, 0.029, 0.032], [0.298, 0.198, 0.121], 0.07],
-    ["ph_bluetray", 7.75, 0.24, 0.7, -0.087, {"w": 0.62}, [0.03, 0.029, 0.032], [0.298, 0.198, 0.121], 0.07],
-    ["ph_plchair", -12.2, 0.03, 1.0, 3.491, {"h": 0.82}, [0.184, 0.151, 0.155], [0.248, 0.147, 0.11], 0.32],
-    ["ph_monobloc", -11.2, 0.03, 0.95, 2.967, {"h": 0.82}, [0.229, 0.207, 0.207], [0.202, 0.136, 0.097], 0.86],
-    ["ph_luggage", -14.9, 0.03, 0.95, 0.436, {"h": 1.05}, [0.124, 0.117, 0.125], [0.285, 0.169, 0.127], 0.31],
-    ["ph_palmpot", 11.55, 0.03, 0.75, 0.0, {"h": 1.35}, [0.201, 0.172, 0.163], [0.282, 0.184, 0.143], 0.67],
-    ["ph_palmpot", 15.55, 0.03, 0.75, 2.1, {"h": 1.2}, [0.143, 0.114, 0.097], [0.178, 0.104, 0.094], 0.09],
-    ["ph_wheelbin", -17.7, 0.025, 3.98, 3.142, {"h": 1.1}, [0.185, 0.184, 0.184], [0.083, 0.083, 0.083], 0.15],
-    ["ph_redlantern", -7.0, 3.55, 1.05, 0.0, {"h": 0.62}, [0.735, 0.728, 0.715], [0.249, 0.18, 0.136], 0.0],
-    ["ph_redlantern", -5.98, 3.55, 1.05, 0.0, {"h": 0.62}, [0.596, 0.583, 0.572], [0.301, 0.198, 0.141], 0.17],
-    ["ph_redlantern", -4.96, 3.55, 1.05, 0.0, {"h": 0.62}, [0.286, 0.271, 0.28], [0.334, 0.22, 0.156], 0.26],
-    ["ph_redlantern", -3.94, 3.55, 1.05, 0.0, {"h": 0.62}, [0.702, 0.684, 0.663], [0.339, 0.217, 0.149], 1.0],
-    ["ph_redlantern", -2.92, 3.55, 1.05, 0.0, {"h": 0.62}, [0.709, 0.685, 0.662], [0.316, 0.213, 0.153], 1.0],
-    ["ph_redlantern", -1.9, 3.55, 1.05, 0.0, {"h": 0.62}, [0.109, 0.099, 0.09], [0.293, 0.229, 0.17], 0.26],
-    ["ph_supercub", 17.8, 0.0, 5.95, -1.257, {"h": 1.08}, [1.207, 1.221, 1.207], [0.543, 0.549, 0.543], 0.99],
-    ["ph_scooter", 19.35, 0.0, 5.95, -1.187, {"h": 1.08}, [0.197, 0.205, 0.235], [0.089, 0.092, 0.106], 0.5],
-    ["ph_supercub", 20.9, 0.0, 5.95, -1.117, {"h": 1.08}, [0.332, 0.329, 0.377], [0.149, 0.148, 0.17], 1.0],
-    ["ph_supercub", 22.45, 0.0, 5.95, -1.047, {"h": 1.08}, [0.314, 0.323, 0.381], [0.141, 0.146, 0.171], 0.99],
-    ["ph_scooter", 29.2, 0.0, 5.95, -0.977, {"h": 1.08}, [0.695, 0.711, 0.713], [0.313, 0.32, 0.321], 0.0],
-    ["ph_coconut", 31.9, 0.0, 2.2, 31.9, {"h": 8.6}, [0.904, 0.919, 0.922], [0.407, 0.413, 0.415], 0.21],
-    ["ph_coconut", 33.8, 0.0, -1.5, 33.8, {"h": 7.4}, [0.83, 0.845, 0.833], [0.374, 0.38, 0.375], 0.17],
-    ["ph_coconut", -66.5, 0.0, 2.6, -66.5, {"h": 8.4}, [0.964, 0.972, 0.984], [0.434, 0.438, 0.443], 0.96]];
+  const STREET_THINGS = [["ph_fruitbk", -1.15, 0.03, 1.02, 0.0, {"w": 1.9}, [1.019, 1.009, 0.979], [0.298, 0.237, 0.175], 0.81],
+    ["ph_noodles", 1.62, 0.03, 0.62, 0.14, {"w": 0.95}, [0.844, 0.828, 0.799], [0.26, 0.205, 0.154], 1.0],
+    ["ph_noodles", 1.6, 0.29, 0.6, -0.105, {"w": 0.95}, [0.799, 0.782, 0.756], [0.26, 0.205, 0.154], 0.99],
+    ["ph_bluetray", 7.75, 0.03, 0.7, 0.07, {"w": 0.62}, [0.332, 0.321, 0.336], [0.307, 0.211, 0.136], 0.91],
+    ["ph_bluetray", 7.75, 0.24, 0.7, -0.087, {"w": 0.62}, [0.332, 0.321, 0.336], [0.307, 0.211, 0.136], 0.91],
+    ["ph_plchair", -12.2, 0.03, 1.0, 3.491, {"h": 0.82}, [0.294, 0.279, 0.283], [0.249, 0.148, 0.108], 0.78],
+    ["ph_monobloc", -11.2, 0.03, 0.95, 2.967, {"h": 0.82}, [0.259, 0.25, 0.263], [0.208, 0.143, 0.107], 0.79],
+    ["ph_luggage", -14.9, 0.03, 0.95, 0.436, {"h": 1.05}, [0.367, 0.35, 0.364], [0.286, 0.176, 0.131], 0.91],
+    ["ph_palmpot", 11.55, 0.03, 0.75, 0.0, {"h": 1.35}, [0.521, 0.49, 0.48], [0.297, 0.193, 0.146], 1.0],
+    ["ph_palmpot", 15.55, 0.03, 0.75, 2.1, {"h": 1.2}, [0.296, 0.262, 0.244], [0.186, 0.111, 0.096], 0.17],
+    ["ph_wheelbin", -17.7, 0.025, 3.98, 3.142, {"h": 1.1}, [0.943, 0.951, 0.935], [0.425, 0.428, 0.421], 0.64],
+    ["ph_redlantern", -20.6, 3.62, 2.3, 0.0, {"h": 0.5}, [1.076, 1.082, 1.077], [0.324, 0.246, 0.201], 1.0],
+    ["ph_redlantern", -19.58, 3.62, 2.3, 0.0, {"h": 0.5}, [1.043, 1.034, 1.002], [0.287, 0.215, 0.174], 0.84],
+    ["ph_redlantern", -18.56, 3.62, 2.3, 0.0, {"h": 0.5}, [1.159, 1.152, 1.116], [0.377, 0.307, 0.26], 0.63],
+    ["ph_redlantern", -17.54, 3.62, 2.3, 0.0, {"h": 0.5}, [1.15, 1.142, 1.105], [0.297, 0.228, 0.186], 0.77],
+    ["ph_redlantern", -16.52, 3.62, 2.3, 0.0, {"h": 0.5}, [0.958, 0.956, 0.924], [0.33, 0.256, 0.212], 0.9],
+    ["ph_scooter", 17.8, 0.0, 5.95, -1.257, {"h": 1.08}, [0.975, 0.985, 0.996], [0.439, 0.443, 0.448], 0.86],
+    ["ph_scooter", 19.35, 0.0, 5.95, -1.187, {"h": 1.08}, [0.376, 0.387, 0.438], [0.169, 0.174, 0.197], 0.75],
+    ["ph_scooter", 20.9, 0.0, 5.95, -1.117, {"h": 1.08}, [0.314, 0.319, 0.365], [0.141, 0.144, 0.164], 0.78],
+    ["ph_scooter", 22.45, 0.0, 5.95, -1.047, {"h": 1.08}, [0.443, 0.453, 0.498], [0.199, 0.204, 0.224], 0.91],
+    ["ph_scooter", 29.2, 0.0, 5.95, -0.977, {"h": 1.08}, [1.179, 1.197, 1.203], [0.53, 0.539, 0.542], 0.0],
+    ["ph_coconut", 31.9, 0.0, 2.2, 31.9, {"h": 8.6}, [1.059, 1.074, 1.074], [0.477, 0.483, 0.483], 0.46],
+    ["ph_coconut", 33.8, 0.0, -1.5, 33.8, {"h": 7.4}, [0.78, 0.796, 0.8], [0.351, 0.358, 0.36], 0.24],
+    ["ph_coconut", -66.5, 0.0, 2.6, -66.5, {"h": 8.4}, [1.233, 1.25, 1.264], [0.555, 0.563, 0.569], 1.0]];
     /* ================================================== THE FILM'S POCKET
        Context only (Chad: "The opening film should not already have him
        trancing. It should only set the stage and context for what is about to
@@ -4847,7 +4846,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
            look at how it looks from street level"; R327: "Research the golden mile entrance, row of shops from street level from the outside"; and his six photographs): the whole of Beach Road modelled from photographs (masters/up/e3c3/street/set.py) and lit by light followed once. From this road the building is not its stepped
            side: the ribbed podium with its yellow band and round windows, the star and the name, the shaded row of shops, the office bands, the golden columns, the tiled towers. What the film moves stays (his bus, the cars, the people, the trees, the hedge); everything drawn here before it stands behind it, laid aside, and is
            drawn again only if the file never lands */
-        let streetOn = false, tidied = -1; const stays = (o) => { if (o.userData.stay || o === mallBusG || o === coachA || /^(trees|place:|dress:|props:shade)/.test(o.name) || mallCars.some(c => c.car === o)) return true; let sk = false; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; };
+        let streetOn = false, tidied = -1; const stays = (o) => { if (o.userData.stay || o === mallBusG || o === coachA || /^(trees|place:|dress:|props:(shade|leaves|fartree))/.test(o.name) || mallCars.some(c => c.car === o)) return true; let sk = false; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; };
         const oldStreet = () => MALLX.children.filter(o => !stays(o));
         streetTidy = () => { if (!streetOn || tidied === MALLX.children.length) return; tidied = MALLX.children.length; const W = []; for (const o of oldStreet()) o.traverse(q => { if (q.isMesh) W.push(q); }); ctx.props.aside(W); };
         const SUNWAY = FILM_MORN.key.slice(2), GAIN = 0.76, street = ctx.props && ctx.props.place && ctx.props.place(MALLX, 'ph_gmc', { light: ['ph_gmca', 'ph_gmcb', 'ph_gmcc'], shade: 'ph_gmcs', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, lamp: 0.92, with: oldStreet, then: () => {

@@ -52,6 +52,11 @@ class Set:
         for (r0, h0), (r1, h1) in zip(prof, prof[1:]):
             d = math.hypot(r1 - r0, h1 - h0)
             if d < 1e-7: continue
+            if abs(h1 - h0) < 1e-6:                                                             # (a flat round or ring: laid flat on the light's sheet too)
+                nn = h * (1.0 if r0 > r1 else -1.0); Q = [e * math.cos(t) + g * math.sin(t) for t in T]; X = [(math.cos(t), math.sin(t)) for t in T]; tl = A(s.M[m].get('tile', (1, 1)), float)
+                if min(r0, r1) < 1e-6: R = max(r0, r1); K = X[:-1] if abs(arc[1] - arc[0]) > 6.28 else X; s.chart(m, [at + h * h0] + [at + (e * a + g * b) * R + h * h0 for a, b in K], [((0, i + 1, (i + 1) % len(K) + 1) if r0 > r1 else (0, (i + 1) % len(K) + 1, i + 1)) for i in range(len(K) if len(K) < len(X) else len(K) - 1)], [(R, R)] + [((a + 1) * R, (b + 1) * R) for a, b in K], nn, [(0, 0)] + [(a * R / tl[0], b * R / tl[1]) for a, b in K])
+                else: P = [at + (e * a + g * b) * r + h * h0 for a, b in X for r in (r0, r1)]; RR = max(r0, r1); s.chart(m, P, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(len(X) - 1)], [((a * r) + RR, (b * r) + RR) for a, b in X for r in (r0, r1)], nn, [(a * r / tl[0], b * r / tl[1]) for a, b in X for r in (r0, r1)])
+                continue
             P, N, L, F = [], [], [], []
             for i, t in enumerate(T):
                 c = e * math.cos(t) + g * math.sin(t); nn = unit(c * (h1 - h0) - h * (r1 - r0)); R = max(r0, r1)
@@ -160,6 +165,11 @@ class Set:
             else: B.inputs['Emission Color'].default_value = col
             B.inputs['Emission Strength'].default_value = d['glow']
         return m
+def wrong_way():
+    """every face seen from behind turns bright pink: the game does not draw those, or draws the dark inside of what stands behind them"""
+    for m in bpy.data.materials:
+        if not m.use_nodes or 'Material Output' not in m.node_tree.nodes: continue
+        T = m.node_tree; o = T.nodes['Material Output'].inputs[0]; a = o.links[0].from_socket if o.links else None; e = T.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (1, 0, .8, 1); e.inputs[1].default_value = 3; x = T.nodes.new('ShaderNodeMixShader'); g = T.nodes.new('ShaderNodeNewGeometry'); w = T.nodes.new('ShaderNodeLightPath'); u = T.nodes.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; T.links.new(g.outputs['Backfacing'], u.inputs[0]); T.links.new(w.outputs['Is Camera Ray'], u.inputs[1]); T.links.new(u.outputs[0], x.inputs[0]); (T.links.new(a, x.inputs[1]) if a else None); T.links.new(e.outputs[0], x.inputs[2]); T.links.new(x.outputs[0], o)
 def fresh(): bpy.ops.wm.read_factory_settings(use_empty=True); return bpy.context.scene
 def stand(s, only_bake=False):
     """the models of others, standing in the Blender scene"""
@@ -207,12 +217,23 @@ def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048)
                         if q.type == 'BSDF_PRINCIPLED': em.append((q.inputs['Emission Strength'], q.inputs['Emission Strength'].default_value)); q.inputs['Emission Strength'].default_value = 0
             bpy.ops.object.bake(type='DIFFUSE', pass_filter=f, use_clear=True, margin=0); W.default_value = k; [setattr(i, 'default_value', v) for i, v in em]; a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); got[what] = a.reshape(size, size, 4)[..., :3].copy(); print('BAKE', name, what, n, 'samples %.0fs' % (time.time() - t), flush=True)
         np.savez_compressed(out + name + '.npz', all=got['all'].astype(np.float16), sun=got['sun'].astype(np.float16))
-def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=1.3):
+def clean(a, full):
+    """the grain taken out of worked-out light by a tool made for it (Open Image Denoise, its lightmap filter); full: where the sheet holds anything; what lies between is filled from the nearest face first"""
+    import ctypes, glob; from scipy.ndimage import distance_transform_edt
+    if 'oidn' not in sys.modules: [ctypes.CDLL(f, ctypes.RTLD_GLOBAL) for f in glob.glob(os.path.join(os.path.dirname(bpy.__file__), 'lib', 'libtbb.so.12'))[:1]]
+    import oidn; i = distance_transform_edt(~full, return_distances=False, return_indices=True); a = np.ascontiguousarray(a[i[0], i[1]], np.float32); r = np.zeros_like(a); h, w = a.shape[:2]; d = oidn.NewDevice(); oidn.CommitDevice(d); f = oidn.NewFilter(d, 'RTLightmap'); oidn.SetSharedFilterImage(f, 'color', a, oidn.FORMAT_FLOAT3, w, h); oidn.SetSharedFilterImage(f, 'output', r, oidn.FORMAT_FLOAT3, w, h); oidn.CommitFilter(f); oidn.ExecuteFilter(f); e = oidn.GetDeviceError(d); oidn.ReleaseFilter(f); oidn.ReleaseDevice(d)
+    if not np.isfinite(r).all() or r.max() <= 0: raise SystemExit('the light could not be cleaned: %s' % (e,))
+    return r
+def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
     """the baked light made one picture: its grain smoothed inside each face alone, the sun's part turned to how much of the sun is seen, the edges carried out a point"""
-    from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi
+    from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi; full = np.zeros((n, n), bool)
+    for i, C in enumerate(s.C):
+        if C[6] in pgs and s.uv1[i] is not None: u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); full[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)] = True
+    raw = np.maximum(T - D, 0); T = clean(raw, full); D = clean(D, full)
     for i, C in enumerate(s.C):
         if C[6] not in pgs or s.uv1[i] is None: continue
-        u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); x1, y1 = max(x1, x0 + 1), max(y1, y0 + 1); t, g = T[y0:y1, x0:x1], D[y0:y1, x0:x1]; cos = float(np.clip(C[5].mean(0) @ d, 0, 1)); k = min(soft, max(0, min(t.shape[:2]) / 6)); ind = np.maximum(t - g, 0)
+        u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); x1, y1 = max(x1, x0 + 1), max(y1, y0 + 1); t, g = T[y0:y1, x0:x1], D[y0:y1, x0:x1]; cos = float(np.clip(C[5].mean(0) @ d, 0, 1)); k = min(soft, max(0, min(t.shape[:2]) / 6)); ind = t; gy = s.M[C[0]].get('grey')
+        if gy: ind = ind * (1 - gy) + (ind @ A([.30, .59, .11], np.float32))[..., None] * gy      # (what a strong colour near it throws on it, held down: a white ceiling stays white)
         if k > .3: ind = np.stack([gaussian_filter(ind[..., j], k, mode='nearest') for j in range(3)], 2); g = np.stack([gaussian_filter(g[..., j], min(.6, k), mode='nearest') for j in range(3)], 2)
         if C[2] and len(C[2]) > 1 and np.ptp(C[5], 0).max() > .02: vis = np.clip(g[..., 1] / (c[1] * .55), 0, 1)                      # (a round thing: its faces turn)
         else: vis = np.clip(g[..., 1] / max(1e-4, c[1] * cos), 0, 1) if cos > .03 else np.zeros(g.shape[:2])
@@ -246,7 +267,7 @@ def notes(M, out, sizes={}):
         if d.get('unlit'): e['unlit'] = 1; e['glow'] = d.get('glow', 1)
         elif d.get('glow'): e['glow'] = d['glow']
         if d.get('cut'): e['cut'] = 1
-        if d.get('kind') == 'pane': e.update(pane=d.get('alpha', .4), shine=1, f0=.05, lod=0.5, env=1.5, pow=300)
+        if d.get('kind') == 'pane': e.update(pane=d.get('alpha', .4), shine=1, f0=.05, lod=0.5, env=d.get('env', 1.5), pow=300)
         elif d.get('kind') == 'glass': e.update(shine=1, f0=.06, lod=0.5, env=1.5, pow=300)
         elif d.get('metal', 0) > .3: e.update(shine=1, f0=.30, lod=3, env=1.2, pow=30)
         elif d.get('rough', 1) < .5 and not d.get('unlit'): e.update(shine=1, f0=.04, lod=3 if d['rough'] > .3 else 1.5, env=1, pow=24 if d['rough'] > .3 else 90)

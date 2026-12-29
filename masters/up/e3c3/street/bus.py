@@ -3,8 +3,8 @@ inside: moulded grey seats with their blue cloth and yellow grab rails, yellow s
    python bus.py look | bake | out"""
 import sys, os, json, math; sys.path.insert(0, '/home/user/Encounters/tools/stage'); from kit import *; import kit
 G = '/home/user/gm/'; F = G + 'fonts/'; TX = '/home/user/tx/'; pt = lambda col, rough=.5, **k: dict(tex=G + 'paint.png', tile=(5, 5), col=col, rough=rough, **k)
-M = dict(green=pt((.155, .47, .05), .28), black=dict(col=(.012, .013, .015), rough=.25), lining=pt((.70, .71, .70), .6), ceil=pt((.84, .85, .84), .7), floor=dict(tex=G + 'speck.png', tile=(1.2, 1.2), col=(.30, .32, .35), rough=.55), shell=pt((.30, .32, .35), .45), cloth=dict(tex=G + 'cloth.png', tile=(.42, .42), col=(1, 1, 1), rough=.95), yellow=dict(col=(.88, .50, .01), rough=.35), steel=dict(col=(.55, .57, .59), rough=.3, metal=.6),
-         rubber=dict(col=(.02, .02, .021), rough=.9), rim=dict(col=(.45, .46, .48), rough=.4, metal=.5), strip=dict(col=(1, .99, .96), unlit=True, glow=1.0, lamp=9.0), red=dict(col=(.55, .02, .02), rough=.35, glow=.35), lamp=dict(col=(.75, .80, .84), rough=.12), amber=dict(col=(.95, .42, .02), rough=.3, glow=.25), out=dict(col=(.05, .065, .075), rough=.05, kind='pane', alpha=.50), inn=dict(col=(.35, .42, .44), rough=.05, kind='pane', alpha=.07), signs=dict(tex=G + 'bussigns.png', uv='cell', unlit=True, glow=1.0), plates=dict(tex=G + 'bussigns.png', uv='cell', rough=.6), road=dict(col=(.12, .12, .125), rough=.95), wallx=dict(col=(.6, .6, .58), rough=.9))
+M = dict(green=pt((.155, .47, .05), .28), black=dict(col=(.012, .013, .015), rough=.25), lining=pt((.70, .71, .70), .6), ceil=pt((.84, .85, .84), .7), floor=dict(tex=G + 'speck.png', tile=(1.2, 1.2), col=(.30, .32, .35), rough=.55), shell=pt((.36, .39, .42), .45), cloth=dict(tex=G + 'cloth.png', tile=(.42, .42), col=(1, 1, 1), rough=.95), yellow=dict(col=(.88, .50, .01), rough=.35), steel=dict(col=(.55, .57, .59), rough=.3, metal=.6),
+         joint=dict(col=(.02, .05, .01), rough=.9), rubber=dict(col=(.02, .02, .021), rough=.9), rim=dict(col=(.45, .46, .48), rough=.4, metal=.5), strip=dict(col=(1, .99, .96), unlit=True, glow=1.0, lamp=9.0), red=dict(col=(.55, .02, .02), rough=.35, glow=.35), lamp=dict(col=(.75, .80, .84), rough=.12), amber=dict(col=(.95, .42, .02), rough=.3, glow=.25), out=dict(col=(.05, .065, .075), rough=.05, kind='pane', alpha=.50), inn=dict(col=(.35, .42, .44), rough=.05, kind='pane', alpha=.07), signs=dict(tex=G + 'bussigns.png', uv='cell', unlit=True, glow=1.0), plates=dict(tex=G + 'bussigns.png', uv='cell', rough=.6), road=dict(col=(.12, .12, .125), rough=.95), wallx=dict(col=(.6, .6, .58), rough=.9))
 S = Set(M, dens=40, cut=6.0); q, box = S.q, S.box; CEL = json.load(open(G + 'bussigns.json')) if os.path.exists(G + 'bussigns.json') else {}
 X0, X1, W, Y0, W0, W1, HT = -6.0, 6.0, 1.275, .30, 1.24, 2.70, 3.08; AX, AR, AY = (-3.3, 2.65), .62, .50; DOORS = ((-5.72, -4.74), (-.58, .56)); ROWS = [-4.4 + .82 * i for i in range(11)]
 def cell(m, n, a, b, c, d): u0, v0, u1, v1 = CEL[n]; q(m, a, b, c, d, uv=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
@@ -37,11 +37,22 @@ def shell():
     side(1); side(-1); N = 9; prof = [(W - .03, HT - .16), (W - .10, HT - .05), (W - .28, HT + .02), (0, HT + .05), (-W + .28, HT + .02), (-W + .10, HT - .05), (-W + .03, HT - .16)]
     for (z0, y0), (z1, y1) in zip(prof, prof[1:]): q('green' if abs(z0) > W - .2 and abs(z1) > W - .2 else 'ceil', (X0 + .16, y0, z0), (X1 - .06, y0, z0), (X1 - .06, y1, z1), (X0 + .16, y1, z1))
     box('ceil', -.4, 4.0, HT + .03, HT + .27, -.95, .95, 'fbulr', b=.06); [box('black', .2 + i * .9, .8 + i * .9, HT + .272, HT + .276, -.5, .5, 'u') for i in range(4)]
-    for s in (-1, 1):                                                                             # rounded corners fore and aft
-        for (xc, r, t0, t1) in ((X0 + .22, .22, math.pi, math.pi / 2), (X1 - .10, .10, math.pi / 2, 0)):
-            for a, b in zip(np.linspace(t0, t1, 6), np.linspace(t0, t1, 6)[1:]):
-                p = lambda t: (xc + r * math.cos(t), (W - r + r * math.sin(t)) * s); (xa, za), (xb, zb) = p(a), p(b); n = unit([math.cos((a + b) / 2), 0, s * math.sin((a + b) / 2)]); lo, hi = (Y0, HT - .16)
-                for m, y0, y1 in (('green', lo, 1.08), ('black' if xc < 0 else 'green', 1.08, 2.76), ('green', 2.76, hi)): Q = [(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za)]; q(m, *(Q if s > 0 else [Q[1], Q[0], Q[3], Q[2]]))
+    for s in (-1, 1):                                                                             # rounded corners fore and aft: turned, so their shine runs round them
+        for (xc, r, back) in ((X0 + .22, .22, 0), (X1 - .10, .10, 1)):
+            t = math.atan2(0, 1); e = (A([(1. if back else -1.), 0, 0]), A([0, 0, 1.]) * s, A([0, 1., 0])); arc = (0, math.pi / 2); H = [('green', Y0, 1.08), ('green' if back else 'black', 1.08, 2.76), ('green', 2.76, HT - .16)]
+            if np.dot(np.cross(e[0], e[1]), e[2]) < 0: e = (e[1], e[0], e[2])
+            for m, y0, y1 in H: S.lathe(m, (xc, 0, (W - r) * s), e, [(r, y0), (r, y1)], 7, arc)
+    # what a bus's side carries: its panels' joints, the skirt's flaps, small lamps and reflectors, vents
+    for s in (-1, 1):
+        z = s * W; jn = lambda x0, x1, y0, y1: box('joint', x0, x1, y0, y1, z - s * .004, z + s * .0016, 'f' if s > 0 else 'b'); X = [-4.55, -2.50, -1.35, 1.00, 1.80, 3.42, 4.45, 5.30]
+        for x in X:
+            if not (s > 0 and any(d0 - .05 < x < d1 + .05 for d0, d1 in DOORS)): jn(x - .004, x + .004, Y0 + .02, W0 - .04)
+        for a, b in zip([-4.55, -1.35 if s < 0 else -2.55, 1.00, 3.42], [-4.05, .95 if s < 0 else -.68, 1.90, 5.85]): jn(a, b, .74, .748)
+        for x in (-4.0, -1.0 if s < 0 else -2.0, 1.5, 4.2, 5.4): box('amber', x - .05, x + .05, .62, .66, z - s * .01, z + s * .012, 'fudlr' if s > 0 else 'budlr', b=.004)
+        for x in (-4.3, 1.75, 5.0): box('red' if x > 4 else 'lamp', x - .035, x + .035, .50, .53, z - s * .01, z + s * .010, 'fudlr' if s > 0 else 'budlr', b=.003)
+        for k in range(6): box('black', 3.75, 4.35, .80 + k * .05, .825 + k * .05, z - s * .01, z + s * .006, 'fud' if s > 0 else 'bud')
+        jn(X0 + .22, X1 - .1, HT - .175, HT - .168)
+    cell('signs', 'dest', (-4.62, 2.38, W + .014), (-3.62, 2.38, W + .014), (-3.62, 2.56, W + .014), (-4.62, 2.56, W + .014))
     w = W - .22; f = lambda m, y0, y1, dx=0.0, z0=-w, z1=w: q(m, (X0 - dx, y0, z0), (X0 - dx, y0, z1), (X0 - dx, y1, z1), (X0 - dx, y1, z0))
     f('green', Y0, 1.08); f('black', 1.08, 1.16); f('out', 1.16, 2.50); q('inn', (X0 + .02, 1.16, w), (X0 + .02, 1.16, -w), (X0 + .02, 2.50, -w), (X0 + .02, 2.50, w)); f('black', 2.50, 2.92); f('green', 2.92, HT - .16); q('green', (X0, HT - .16, -W + .03), (X0, HT - .16, W - .03), (X0 + .16, HT + .02, W - .28), (X0 + .16, HT + .02, -W + .28))
     cell('signs', 'dest', (X0 - .012, 2.56, -.95), (X0 - .012, 2.56, .95), (X0 - .012, 2.86, .95), (X0 - .012, 2.86, -.95)); cell('plates', 'plate', (X0 - .05, .40, -.26), (X0 - .05, .40, .26), (X0 - .05, .53, .26), (X0 - .05, .53, -.26)); box('black', X0 - .045, X0 + .02, Y0 - .04, .58, -W + .1, W - .1, 'ludfb', b=.02)
@@ -104,7 +115,7 @@ if __name__ == '__main__':
         for k in ('out', 'inn'):                                                                 # glass lets the light in
             T = bpy.data.materials['mat:' + k].node_tree; t = T.nodes.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (.62, .68, .68, 1) if k == 'out' else (1, 1, 1, 1); gl = T.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .03; mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .16 if k == 'out' else .02; T.links.new(t.outputs[0], mx.inputs[1]); T.links.new(gl.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], T.nodes['Material Output'].inputs[0])
     if what == 'look':
-        for n, e, a, wh in (('b-seat', AT, (AT[0] - 5, AT[1] + .4, AT[2] - 3.2), (420, 909)), ('b-seat1', AT, (AT[0] - 5, AT[1] + 1.4, AT[2] - 9), (420, 909)), ('b-off', (-3.6, 1.66, 3.9), (.5, 1.5, 1.0), (420, 909)), ('b-side', (-7.5, 2.0, 8.5), (-.5, 1.5, 0), (960, 540))):
+        for n, e, a, wh in (('b-seat', AT, (AT[0] - 5, AT[1] + .4, AT[2] - 3.2), (420, 909)), ('b-seat1', AT, (AT[0] - 5, AT[1] + 1.4, AT[2] - 9), (420, 909)), ('b-off', (-3.6, 1.66, 3.9), (.5, 1.5, 1.0), (420, 909)), ('b-side', (-7.5, 2.0, 8.5), (-.5, 1.5, 0), (960, 540)), ('b-rear', (10.5, 1.66, 6.5), (3.5, 1.6, 0), (960, 540))):
             if len(sys.argv) < 3 or n in sys.argv[2:]: look(G + 'look/' + n + '.jpg', e, a, *wh, n=int(os.environ.get('N', 24)), fov=72 if wh[1] > 600 else 40, exposure=-.2)
     if what == 'bake': bake(S, G + 'bake/bus-', O, spp=int(os.environ.get('N', 64)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=4.6, size=S.size)
     if what == 'out':

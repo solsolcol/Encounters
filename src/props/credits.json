@@ -1,0 +1,221 @@
+{
+ "//": "WHO MADE EVERY MODEL THAT IS NOT OURS (Chad, R326: \"Make sure they are credited properly\"). models: drawn on the credits page, a row each (title, maker, licence, \"changed\", link); own: made here; polyhaven: CC0, credited together. build.py refuses a model file ph_*.glb that stands in none of the three",
+ "models": [
+  {
+   "title": "Generic passenger car pack",
+   "by": "Comrade1280",
+   "url": "https://sketchfab.com/3d-models/model-20f9af9b8a404d5cb022ac6fe87f21f5",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_carsedan",
+    "ph_carhatch",
+    "ph_carmpv",
+    "ph_carcompact",
+    "ph_carsuv",
+    "ph_carwagon"
+   ]
+  },
+  {
+   "title": "Toyota Crown Super Deluxe Mild Hybrid",
+   "by": "Andrasfi Games",
+   "url": "https://sketchfab.com/3d-models/model-6e357d856df44d98a615cac1d0c30b56",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_cartaxi"
+   ]
+  },
+  {
+   "title": "Chevrolet Damas",
+   "by": "own.guest",
+   "url": "https://sketchfab.com/3d-models/model-70f8556e4b3840e7b975f0e000b54757",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_carvan"
+   ]
+  },
+  {
+   "title": "Bus",
+   "by": "businessyuen",
+   "url": "https://sketchfab.com/3d-models/model-cc159e95590b49999c6e08793eb0a76a",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_cardd"
+   ]
+  },
+  {
+   "title": "Vino",
+   "by": "minghauLoh",
+   "url": "https://sketchfab.com/3d-models/model-2205f4e69bc64df3aab03c71ab9d7492",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_scooter"
+   ]
+  },
+  {
+   "title": "Lowpoly Fruit Seller Set (Bangkok Cityscene)",
+   "by": "ArneDC",
+   "url": "https://sketchfab.com/3d-models/model-3020e2e3f8b442c6b34cc93a1d8a51e3",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_fruitbk"
+   ]
+  },
+  {
+   "title": "Box Of Instant Noodles (FREE)",
+   "by": "Brandon Westlake",
+   "url": "https://sketchfab.com/3d-models/model-3d9d8983d06041d6a33db6848b0a6b51",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_noodles"
+   ]
+  },
+  {
+   "title": "Storage Tray",
+   "by": "Saandy",
+   "url": "https://sketchfab.com/3d-models/model-7e4d5f924ebb48658380fddf47758809",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_bluetray"
+   ]
+  },
+  {
+   "title": "Simple Plastic Chair",
+   "by": "Artem P",
+   "url": "https://sketchfab.com/3d-models/model-3f63a5ab46df4f78a5df646001a5fced",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_plchair"
+   ]
+  },
+  {
+   "title": "Monobloc garden chair cheap plastic",
+   "by": "The Latest Shit",
+   "url": "https://sketchfab.com/3d-models/model-06d0836fac844c74ae652214ded4b6b9",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_monobloc"
+   ]
+  },
+  {
+   "title": "Luggage",
+   "by": "Niels Philipsen",
+   "url": "https://sketchfab.com/3d-models/model-9b266e1dcb7f430597a8689e5602ad7e",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_luggage"
+   ]
+  },
+  {
+   "title": "Palm Plant",
+   "by": "SomeKevin",
+   "url": "https://sketchfab.com/3d-models/model-fc5680053bb54ff6bacae64be12200ad",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_palmpot"
+   ]
+  },
+  {
+   "title": "Garbage Bin",
+   "by": "Rob Ortiz",
+   "url": "https://sketchfab.com/3d-models/model-fba6b5a8afdd4eb0a43be29aabceb3d6",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_wheelbin"
+   ]
+  },
+  {
+   "title": "Chinese \\ Japanese paper lantern chochin",
+   "by": "DeepDown",
+   "url": "https://sketchfab.com/3d-models/model-20bcc5d20f2847f88aef3a267275d16c",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_redlantern"
+   ]
+  },
+  {
+   "title": "Coconut Palm",
+   "by": "evolveduk",
+   "url": "https://sketchfab.com/3d-models/model-26e787f2ff2e4c0fb004c3b0210805a3",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_coconut"
+   ]
+  }
+ ],
+ "own": [
+  "ph_gmc",
+  "ph_sgbus",
+  "ph_tkferry",
+  "ph_tkgate",
+  "ph_tksq"
+ ],
+ "polyhaven": [
+  "ph_alarm_clock_01",
+  "ph_ammo_box",
+  "ph_bananas",
+  "ph_binder_notebook",
+  "ph_book_encyclopedia_set_01",
+  "ph_boombox",
+  "ph_brass_pot_01",
+  "ph_brass_vase_01",
+  "ph_cardboard_box_01",
+  "ph_carved_wooden_elephant",
+  "ph_cassette_player",
+  "ph_ceramic_vase_02",
+  "ph_chess_set",
+  "ph_chinese_cabinet",
+  "ph_chinese_console_table",
+  "ph_chinese_stool",
+  "ph_clipboard",
+  "ph_dirty_football",
+  "ph_electric_stove",
+  "ph_exterior_aircon_unit",
+  "ph_fancy_picture_frame_01",
+  "ph_fire_alarm",
+  "ph_folding_wooden_stool",
+  "ph_food_pears_asian_01",
+  "ph_gamepad",
+  "ph_gaming_console",
+  "ph_garden_hose_wall_mounted_01",
+  "ph_hand_truck",
+  "ph_hanging_picture_frame_02",
+  "ph_hanging_picture_frame_03",
+  "ph_industrial_pastic_container",
+  "ph_medical_box",
+  "ph_metal_jerrycan_green",
+  "ph_metal_tool_chest",
+  "ph_metal_toolbox",
+  "ph_modified_thermos",
+  "ph_old_military_crate",
+  "ph_painted_wooden_cabinet_02",
+  "ph_plastic_broom",
+  "ph_plastic_crate_01",
+  "ph_plastic_crate_02",
+  "ph_plastic_crate_03",
+  "ph_plastic_jerrycan",
+  "ph_plastic_monobloc_chair_01",
+  "ph_plastic_thermos",
+  "ph_pot_enamel_01",
+  "ph_potted_plant_01",
+  "ph_potted_plant_02",
+  "ph_potted_plant_04",
+  "ph_rubber_boots",
+  "ph_rubber_duck_toy",
+  "ph_small_lpg_tank",
+  "ph_standing_picture_frame_01",
+  "ph_standing_picture_frame_02",
+  "ph_stationery_supplies",
+  "ph_steel_frame_shelves_01",
+  "ph_trashbag",
+  "ph_ukulele_01",
+  "ph_vintage_cabinet_01",
+  "ph_vintage_electric_kettle",
+  "ph_vintage_suitcase",
+  "ph_wooden_bowl_01",
+  "ph_wooden_broom",
+  "ph_wooden_display_shelves_01",
+  "ph_wooden_ladder",
+  "ph_wooden_military_crate",
+  "ph_worn_metal_rack"
+ ]
+}

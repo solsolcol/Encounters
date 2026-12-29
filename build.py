@@ -1492,6 +1492,10 @@ for _k, _p in json.loads(_wp.stdout).items():
 # v35.0 (28 Dec 2026, his R307, R308): THE PLACE'S OWN SHADE, worked out from a chapter's own walls (tools/place): one small file a chapter, found by its name; a chapter without one is drawn as before (src/place/index.mjs)
 for _f in [*sorted((d / 'assets').glob('place_*.bin')), *sorted((d / 'assets').glob('skin_*.jpg')), *sorted((d / 'assets').glob('ph_*.*')), *sorted((d / 'assets').glob('sky_*.jpg')), *sorted((d / 'assets').glob('hand_*.jpg')), *sorted((d / 'assets').glob('shine_*.bin'))]:
     ASSETS[_f.stem] = (f'assets/{_f.name}', True, False); HOSTED_ONLY.add(_f.stem)
+# (Chad, R326: "Make sure they are credited properly": a model that is neither made here, nor Poly Haven's, nor named with its maker on the credits page, stops the build)
+_cr = json.loads((d / 'src/props/credits.json').read_text(encoding='utf-8')); _known = set(_cr['own']) | set(_cr['polyhaven']) | {f for m in _cr['models'] for f in m['files']}; _bare = sorted(f.stem for f in (d / 'assets').glob('ph_*.glb') if f.stem not in _known)
+assert not _bare, f'BUILD REFUSED: these models stand in no credit (src/props/credits.json): {", ".join(_bare)}'
+assert all(m.get('title') and m.get('by') and m.get('url', '').startswith('https://') and m.get('licence') for m in _cr['models']), 'BUILD REFUSED: a credit lacks its title, maker, link or licence (src/props/credits.json)'
 ASSETS['opuspack'] = ('assets/opuspack.bin', True, False)
 HOSTED_ONLY.add('opuspack')
 PACK_KEYS = {k for k in ASSETS if k.endswith('pack') or 'pack_' in k}

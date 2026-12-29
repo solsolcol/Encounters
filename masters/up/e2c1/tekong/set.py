@@ -1,0 +1,20 @@
+"""set.py: what the three sets share: look through his lens, work the light out, write for the game"""
+import sys, os; sys.path.insert(0, '/home/user/Encounters/tools/stage'); from kit import *; from PIL import Image; G = '/home/user/gm/'; AS = '/home/user/Encounters/assets/'
+def run(g):
+    what = sys.argv[1]; S, M, OUT, KEY, SUN, POW, COL = (g[k] for k in ('S', 'M', 'OUT', 'KEY', 'SUN', 'POW', 'COL')); fresh(); g['build'](); PG = [chr(97 + i) for i in range(g.get('PAGES', 1))]; SKY = g.get('SKYK', .8); print(len(S.C), 'charts'); n0 = len(S.C)
+    if what in ('bake', 'out'): S.pack(int(os.environ.get('SIZE', 2048)), len(PG)); O = {k: S.mesh('st_' + k, lambda c, i=i: c[6] == i) for i, k in enumerate(PG)}; print('triangles', S.tris)
+    if what != 'out':
+        g['outside'](); S.uv1 = (S.uv1 if what == 'bake' else [None] * n0) + [None] * (len(S.C) - n0); S.mesh('all', (lambda c: c[6] == 9) if what == 'bake' else (lambda c: True)); stand(S, what == 'bake'); day(SUN, POW, sky=G + 'sky.hdr', k=SKY, col=COL)
+        for m in list(bpy.data.materials):                                                        # glass lets the light through
+            if m.name.startswith('mat:') and M.get(m.name[4:], {}).get('kind') == 'pane': T = m.node_tree; t = T.nodes.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (.93, .96, .96, 1); gl = T.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .02; mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .05; T.links.new(t.outputs[0], mx.inputs[1]); T.links.new(gl.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], T.nodes['Material Output'].inputs[0])
+    if what == 'look':
+        if os.environ.get('BACK'): wrong_way()
+        for a in sys.argv[2:] or g['C']: W = a.endswith('W'); look(G + 'look/' + a + '.jpg', *g['C'][a], *((960, 540) if W else (420, 909)), n=int(os.environ.get('N', 24)), exposure=float(os.environ.get('EXP', g.get('EXP', 0))))
+    if what == 'env': round_look(G + 'out/' + OUT + '-env.png', g['ENV'], exposure=g.get('ENVX', -.7)); Image.open(G + 'out/' + OUT + '-env.png').convert('RGB').save(AS + KEY + 'env.webp', quality=84)
+    if what == 'bake': bake(S, G + 'bake/' + OUT + '-', O, spp=int(os.environ.get('N', 48)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=POW, size=S.size)
+    if what == 'out':
+        VS = []
+        for i, k in enumerate(PG): RGB, V = sheet(S, G + 'bake/' + OUT + '-', k, (i,), SUN, POW, COL, top=g.get('TOP', 1.7)); Image.open(G + 'bake/' + OUT + '-' + k + '.png').save(AS + KEY + k + '.webp', quality=88, method=4); VS.append(V)
+        while len(VS) < 3: VS.append(VS[0] * 0)
+        Image.fromarray((np.clip(np.dstack(VS)[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(AS + KEY + 's.webp', lossless=True, quality=60, method=4); os.makedirs(G + 'out', exist_ok=True); write(G + 'out/' + OUT + '.glb', list(O.values())); used = {c[0] for c in S.C}; notes({k: v for k, v in M.items() if k in used}, G + 'out/' + OUT + '.json', g.get('SIZES', {'tksigns.png': (1024, 1024)}))
+        print('light', [os.path.getsize(AS + KEY + k + '.webp') // 1024 for k in PG + ['s']], 'KB')

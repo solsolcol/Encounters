@@ -20,6 +20,7 @@ import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EV
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 import { himselfOf, skinOf as HIMSKIN, BODY as HIMBODY, SELF as HIMSELF_ } from './people/himself.mjs';      // v35.0: MASTER ZAVIER IN THE PICTURE of a film shot out of his own eyes (R291)
+import MODEL_CREDITS from './props/credits.json';
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
    ship at full detail (every triangle of the scan, "ALL amulets must always
    show full quality"), which is only a sane download packed with meshopt —
@@ -22223,7 +22224,9 @@ addEventListener('keydown', e => {
 
 /* ------------------------------------------------------------ credits --- */
 const creditsLayer = $('credits');
-function showCredits(on) { creditsLayer?.classList.toggle('hide', !on); }
+/* (v35.0, Chad's R326: "Make sure they are credited properly": every borrowed model has its own row, from the one list the build holds the game's files against, src/props/credits.json) */
+function creditModels() { const at = $('credModels'); if (!at || at.dataset.done) return; at.dataset.done = 1; let last = at; for (const m of MODEL_CREDITS.models) { const li = document.createElement('li'); for (const [tag, cls, text] of [['span', 'credWhat', '“' + m.title + '”'], ['span', 'credWho', m.by + ' · ' + m.licence], ['a', 'credLink', 'sketchfab.com']]) { const e = document.createElement(tag); e.className = cls; e.textContent = text; if (tag === 'a') { e.href = m.url; e.target = '_blank'; e.rel = 'noopener noreferrer'; } li.appendChild(e); } last.after(li); last = li; } }
+function showCredits(on) { if (on) creditModels(); creditsLayer?.classList.toggle('hide', !on); }
 $('creditsLink')?.addEventListener('click', () => showCredits(true));
 $('credClose')?.addEventListener('click', () => showCredits(false));
 creditsLayer?.addEventListener('click', e => {
