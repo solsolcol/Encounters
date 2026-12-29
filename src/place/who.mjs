@@ -34,5 +34,5 @@ export function whoLib(THREE, { scene, camera, lightAt, freeWay = () => 7, size 
     if (shut) { U.plWk.value.set(0, 0, 0, 0); return; } U.plWt.value = rt.depthTexture; U.plWm.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); U.plWk.value.set(k, (0.03 + 0.05 * (1 - Math.min(1, how)) + 0.004 * HALF) / (2 * HALF), 0.02 / cam.far, 0); U.plWv.value.copy(D).transformDirection(camera.matrixWorldInverse); }
   /* (a check's own: 0 none, 1 as ever, 2: what the drawing holds, from the light's side: how much of it is taken by something nearer than the ground) */
   let shut = false; const test = (v) => { shut = v === 0; return v !== 2 || !rt ? { ...told, shut } : { ...told, D: D.toArray().map(x => +x.toFixed(2)), at: at.toArray(), up: +(cam.far - 4.5).toFixed(2), wk: U.plWk.value.toArray().map(x => +x.toFixed(4)), list: list.length }; };
-  return { U, NOBODY, frame, off, told, test, free() { if (rt) { rt.depthTexture.dispose(); rt.dispose(); } rt = null; U.plWt.value = EMPTY; list = []; n = 0; off(); } };
+  return { U, NOBODY, D, frame, off, told, test, free() { if (rt) { rt.depthTexture.dispose(); rt.dispose(); } rt = null; U.plWt.value = EMPTY; list = []; n = 0; off(); } };
 }
