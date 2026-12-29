@@ -15123,7 +15123,7 @@ const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE
 window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.userData.nm = n; return m; };      // (in a place of its own, where nothing else reads it: a paint's `name` says to the checks which paint it is)
 /* (what stands in front is drawn first, in the chapters that have the finale's light: src/place/order.mjs; ?opt=nearFirst:0) */
 const NEARS = nearFirst(), NEAR24 = (on) => renderer.setOpaqueSort(on && OPT.nearFirst ? NEARS : null);
-const PLACE = ownDice(placeLib)(THREE, { film: () => (state === 'cine' && lifeFilm ? lifeFilm.name : null), scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
+const PLACE = ownDice(placeLib)(THREE, { film: () => (state === 'cine' && lifeFilm ? lifeFilm.name : null), scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, turn: () => treeTurn, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 const HAND = ownDice(handLib)(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
 const PROPS = ownDice(propsLib)(THREE, { scene, pic: (k) => loadBeside(k, ownPicture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
@@ -26853,7 +26853,7 @@ function tick(now = 0) {
     if (CH.filmLife || streakPlay || STREAK.S.on) streakFrame(true);      // v35.0 (seam 125): thrown while his sight is open, the picture his sight has drawn runs out with him
   } else {
   if (vis.fx && vis.fx.idle) vis.fx.idle();
-  renderer.render(scene, camera);
+  renderer.render(scene, camera); if (PLACE.any) PLACE.after(renderer);      // (v35.0: people's shadows, for the next picture)
   if (CH.filmLife || streakPlay || STREAK.S.on) streakFrame();      // v35.0 (seam 125): motion blur on whoever is thrown
 
   // second pass: the viewmodel gets its own fresh depth buffer, so the hands

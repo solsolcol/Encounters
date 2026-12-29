@@ -2410,6 +2410,7 @@
           const ear = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.058, 10), mSilk);
           ear.position.set(0.004, 0.152, s * 0.025); ear.rotation.set(s * 0.9, 0, 0); g.add(ear);
         }
+        if (ctx.props) ctx.props.swap(body, 'bundle', { with: g.children.filter(o => o !== body), paint: { cloth: mSilk } });      // (v35.0, seam 128: it was a ball of thirty sides: silk drawn up to its knot, the ends standing out of it)
         cntLive.bundleSet = mkSet(g);
         setShow(cntLive.bundleSet, true, true);            // there before the opening film, as the film shows it through the glass
       }
