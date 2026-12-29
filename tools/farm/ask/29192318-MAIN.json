@@ -1,0 +1,44 @@
+{
+ "id": "29192318-MAIN",
+ "by": "MAIN",
+ "commit": "66db6d8fd89c9c1e874ad52fd53bd7c9a8f24c07",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "light bus a1",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/bus.py a 12 6 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light bus a2",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/bus.py a 12 6 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light bus a3",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/bus.py a 12 6 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light bus a4",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/bus.py a 12 6 4",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light bus a5",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/bus.py a 12 6 5",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light bus a6",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/bus.py a 12 6 6",
+   "mins": 25,
+   "want": ""
+  }
+ ]
+}
