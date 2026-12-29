@@ -43,7 +43,7 @@ def corridor():
     for i in range(14):
         for z in (.75, 4.25): x = -13 + i * 2; S.lathe('white', (x, CH, z), 'y', [(.066, -.012), (.085, -.012), (.085, 0)], 14); S.lathe('spot' if not EVE or (i + (z > 2)) % 2 == 0 else 'spotx', (x, CH - .008, z), 'y', [(0, 0), (.066, 0)], 14)
     for x, z in ((-10, 1.5), (-2, 3.5), (6, 1.5)): box('white', x - .3, x + .3, CH - .014, CH, z - .3, z + .3, 'dfblr', b=0); [box('grille', x - .26, x + .26, CH - .02, CH - .013, z - .25 + k * .055, z - .22 + k * .055, 'd', b=0) for k in range(10)]
-    for x in (-11, -5.2, .6, 5.6, 11): S.cyl('inox', (x, CH, 1.9), (x, CH - .055, 1.9), .012, 8); S.lathe('inox', (x, CH - .055, 1.9), 'y', [(0, -.012), (.022, -.012), (.022, 0)], 10)
+    for x in (-11, -5.2, .6, 5.6, 11): S.cyl('inox', (x, CH - .055, 1.9), (x, CH, 1.9), .012, 8); S.lathe('inox', (x, CH - .055, 1.9), 'y', [(0, -.012), (.022, -.012), (.022, 0)], 10)
     for x, z in ((-3.2, 1.2), (9.6, 3.7)): S.lathe('white', (x, CH, z), 'y', [(0, -.055), (.045, -.05), (.06, -.03), (.06, 0)], 14)
     S.lathe('black', (2.2, CH, 4.0), 'y', [(0, -.108), (.03, -.10), (.06, -.075), (.075, -.03), (.075, 0)], 16); box('white', CX0, CX1, CH - .085, CH - .012, .13, .20, 'fdb', b=.006); S.cyl('steel', (CX0, CH - .14, 4.86), (CX1, CH - .14, 4.86), .021, 8, caps=False); [box('steel', x - .015, x + .015, CH - .165, CH, 4.83, 4.89, 'flr', b=0) for x in range(-13, 14, 3)]
     for x, k, n, h in OURS: c = len(S.C); front(k, n, h); S.moved(c, at=(x, 0, 0))
@@ -55,8 +55,10 @@ def corridor():
     for s in (-1, 1):                                                                               # the two columns, tiled, a yellow board on each
         x = s * 7.0; box('mosaic', x - .31, x + .31, .14, CH, 2.89, 3.51, 'fblr', b=.03); box('band', x - .335, x + .335, 0, .14, 2.865, 3.535, 'fblru', b=.012); 0
         a = x + s * .0 + .338; n = 'board1' if s > 0 else 'board2'; cell('boards', n, (a, 1.32, 3.385), (a, 1.32, 2.965), (a, 2.18, 2.965), (a, 2.18, 3.385)); box('frame', x + .31, x + .336, 1.30, 2.20, 2.95, 3.40, 'fbudr', b=0)
-    # the end he walks toward: two lifts in steel, the board between them; the way out hung before it
-    q('plaster', (CX0, 0, CZ), (CX0, 0, 0), (CX0, CH, 0), (CX0, CH, CZ)); q('plaster', (CX1, 0, 0), (CX1, 0, CZ), (CX1, CH, CZ), (CX1, CH, 0)); box('band', CX0, CX0 + .015, 0, .12, 0, CZ, 'r', b=0)
+    lobby(); c = len(S.C); lobby(); S.moved(c, turn=(0, 180, 0), about=(0, 0, CZ / 2))
+def lobby():
+    """the end he walks toward (his other walk goes the other way): two lifts in steel, the board between them; the way out hung before it"""
+    q('plaster', (CX0, 0, CZ), (CX0, 0, 0), (CX0, CH, 0), (CX0, CH, CZ)); box('band', CX0, CX0 + .015, 0, .12, 0, CZ, 'r', b=0)
     for z in (1.05, 3.95):
         box('inox', CX0, CX0 + .07, 0, 2.42, z - .68, z - .56, 'rfb', b=.008); box('inox', CX0, CX0 + .07, 0, 2.42, z + .56, z + .68, 'rfb', b=.008); box('inox', CX0, CX0 + .07, 2.24, 2.42, z - .68, z + .68, 'rud', b=.008); [box('inox', CX0, CX0 + .02, .01, 2.24, *sorted((z + sd * .005, z + sd * .56)), 'r', b=0) for sd in (-1, 1)]; box('black', CX0, CX0 + .03, 2.52, 2.70, z - .26, z + .26, 'rudfb', b=.006); q('spot' if not EVE else 'spot', (CX0 + .032, 2.57, z + .07), (CX0 + .032, 2.57, z - .07), (CX0 + .032, 2.65, z - .07), (CX0 + .032, 2.65, z + .07))
         zz = z + (.86 if z < 2.5 else -.86); box('inox', CX0, CX0 + .02, .98, 1.26, zz - .055, zz + .055, 'rudfb', b=.004)
@@ -67,10 +69,14 @@ def shopshell():
     S.lm = 1.15; q('stile', (-SX, 0, 0), (SX, 0, 0), (SX, 0, -SD), (-SX, 0, -SD)); q('ceil', (-SX, SH, -SD), (SX, SH, -SD), (SX, SH, 0), (-SX, SH, 0)); S.lm = 1.0
     q('plasterw', (-SX, 0, -SD), (SX, 0, -SD), (SX, SH, -SD), (-SX, SH, -SD)); q('plasterw', (-SX, 0, 0), (-SX, 0, -SD), (-SX, SH, -SD), (-SX, SH, 0)); q('plasterw', (SX, 0, -SD), (SX, 0, 0), (SX, SH, 0), (SX, SH, -SD))
     box('skirt', -SX, SX, 0, .10, -SD, -SD + .018, 'fu', b=.004); box('skirt', -SX, -SX + .018, 0, .10, -SD, 0, 'ru', b=.004); box('skirt', SX - .018, SX, 0, .10, -SD, 0, 'lu', b=.004)
-    for i, (x, z) in enumerate([(a, b) for a in (-1.5, 1.5) for b in (-1.2, -3.0, -4.8)]): k = 'shopled' if not EVE or i in (0, 2, 4) else 'ledx'; box('white', x - .32, x + .32, SH - .012, SH, z - .62, z + .62, 'dfblr', b=0); q(k, (x - .29, SH - .014, z - .59), (x + .29, SH - .014, z - .59), (x + .29, SH - .014, z + .59), (x - .29, SH - .014, z + .59))
-    for x, z in ((-3.2, -1.4), (-3.2, -2.6), (-3.2, -3.8), (3.2, -1.5), (3.2, -2.6), (3.2, -3.6), (0, -6.2)): S.lathe('white', (x, SH, z), 'y', [(.072, -.010), (.092, -.010), (.092, 0)], 16); S.lathe('spot' if not EVE or x > 0 else 'spotx', (x, SH - .007, z), 'y', [(0, 0), (.072, 0)], 16)
-    box('white', -.3, .3, SH - .014, SH, -4.0, -3.4, 'dfblr', b=0); [box('grille', -.26, .26, SH - .02, SH - .013, -3.96 + k * .055, -3.93 + k * .055, 'd', b=0) for k in range(10)]; S.cyl('inox', (.9, SH, -2.1), (.9, SH - .05, -2.1), .011, 8)
-    yT = float(os.environ.get('DOORH', 2.25)); box('plasterw', -SX, SX, yT, SH, -.065, .0, 'bd'); q('plaster', (-SX, yT, .06), (SX, yT, .06), (SX, SH, .06), (-SX, SH, .06))
+    for i, (x, z) in enumerate([(a, b) for a in (-1.5, 1.5) for b in (-1.2, -3.0, -4.8)]): k = 'shopled' if not EVE or i in (1, 2, 3) else 'ledx'; box('white', x - .32, x + .32, SH - .012, SH, z - .62, z + .62, 'dfblr', b=0); q(k, (x - .29, SH - .014, z - .59), (x + .29, SH - .014, z - .59), (x + .29, SH - .014, z + .59), (x - .29, SH - .014, z + .59))
+    for x, z in ((-3.2, -1.4), (-3.2, -2.6), (-3.2, -3.8), (3.2, -1.5), (3.2, -2.6), (3.2, -3.6), (0, -6.2)): S.lathe('white', (x, SH, z), 'y', [(.072, -.010), (.092, -.010), (.092, 0)], 16); S.lathe('spot', (x, SH - .007, z), 'y', [(0, 0), (.072, 0)], 16)
+    box('white', -.3, .3, SH - .014, SH, -4.0, -3.4, 'dfblr', b=0); [box('grille', -.26, .26, SH - .02, SH - .013, -3.96 + k * .055, -3.93 + k * .055, 'd', b=0) for k in range(10)]; S.cyl('inox', (.9, SH - .05, -2.1), (.9, SH, -2.1), .011, 8)
+    yT = 2.25; box('plasterw', -SX, SX, yT, SH, -.065, .0, 'bd'); q('plaster', (-SX, yT, .062), (SX, yT, .062), (SX, SH, .062), (-SX, SH, .062)); box('plaster', -SX, SX, yT, yT + .01, .0, .062, 'd', b=0)
+    box('alu', -SX, SX, yT - .035, yT + .035, -.03, .085, 'fbud', b=.006); box('alu', -SX, SX, 0, .07, -.03, .085, 'fbu', b=.006)                                   # the shop's front in its frame, each upright where it stood
+    for x in [-SX + .04, -2.6, -.62, .62, 2.6, SX - .04] + ([] if EVE else [0]): box('alu', x - .032, x + .032, .07, yT - .035, -.03, .085, 'fblr', b=.007)
+    box('white', -SX, -SX + .25, 2.40, 2.71, -5.69, -4.71, 'rfbud', b=.035); box('grille', -SX + .249, -SX + .253, 2.425, 2.47, -5.62, -4.78, 'rud', b=0); box('white', -SX, -SX + .05, 2.60, 2.67, -SD, -5.69, 'rud', b=.006); box('white', -SX, -SX + .05, .10, 2.60, -SD, -SD + .06, 'rf', b=.006); box('exit', -SX + .249, -SX + .252, 2.50, 2.506, -4.80, -4.77, 'r', b=0)      # the air-conditioner and its pipe
+
 def stands():
     """what stood in the corridor before each shop: the boards, the price list on its easel, the brochures, a table for two, the papers on the glass"""
     def ab(x, z, name, frame, back=False):
@@ -118,6 +124,6 @@ def inside_spots():
     for t in S.things:
         x, y, z = t['at']; r = max([t[q] or 0 for q in 'hwd'] + [.5]) * .5 + .35; L = sorted([v for v in (read(x + r * math.cos(a), z + r * math.sin(a), True, y + .1) for a in np.linspace(0, 2 * math.pi, 9)[:-1]) if v is not None], key=lambda v: float(v.sum())); u = np.mean(L[len(L) // 2:], 0) if L else A([.4, .4, .4]); out.append(['ph_' + NAMES[t['name']], *[round(float(v), 3) for v in (x, y, z, t['ry'])], {q: round(float(t[q]), 3) for q in 'hwd' if t[q]}, [round(float(v), 3) for v in u], [round(float(v) * .42, 3) for v in u]])
     f = '/home/user/Encounters/masters/up/e3c%s/parts/inside_things.js' % ('5' if EVE else '3'); open(f, 'w', encoding='utf-8').write('  /* (made by masters/up/e3c3/street/inside.py `out`: what others modelled, where each stands in the corridor, and the light of its spot: [file, x, y, z, turn, size, light from above, from below]) */\n  const INSIDE_THINGS = ' + json.dumps(out).replace('], ["ph', '],\n    ["ph') + ';\n'); print('things', len(out))
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 1; TOP = 2.4; OUT, KEY = ('ineve', 'ph_gmev') if EVE else ('inday', 'ph_gmin'); ENV = (1.2, 1.5, 1.9); ENVX = -.9; SIZES = {'insigns.png': (2048, 1024), 'rooms.png': (2048, 768), 'signs.png': (2048, 2048), 'grocery.png': (1024, 768)}
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 1; TOP = 2.4; OUT, KEY = ('ineve', 'ph_gmev') if EVE else ('inday', 'ph_gmin'); ENV = [(0.0, 1.5, 2.5), (0.0, 1.45, -3.2)]; ENVX = -.4 if EVE else -.7; SIZES = {'insigns.png': (2048, 1024), 'rooms.png': (2048, 768), 'signs.png': (2048, 2048), 'grocery.png': (1024, 768)}
 C = dict(walk=((11.5, 1.6, 2.4), (-14, 1.5, 2.4)), walkW=((11.5, 1.6, 2.4), (-14, 1.5, 2.4)), roomW=((-3.6, 1.6, -.6), (3, 1.2, -6.5)), room2W=((3.6, 1.6, -.9), (-3, 1.2, -6.5)))
 if __name__ == '__main__': pictures(); sheets2(); run(globals()); sys.argv[1] == 'out' and inside_spots()
