@@ -1,3 +1,0 @@
-# prof.sh <p|q ...> : a build with its names kept (into /root/heads/<b>u), and the wait on from e5c3 at a quarter speed, by function
-. /root/env.sh; cd /root/heads; mkdir -p wp
-for b in "$@"; do rm -rf ${b}u; cp -al $b ${b}u; cd ${b}u; rm -rf dist; sed 's/, .--minify.//' tools/build.mjs > x.mjs && mv x.mjs tools/build.mjs; grep -c minify tools/build.mjs; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../${b}u.log 2>&1; echo "built $?"; python3 -I /root/heads/in/waitprof.txt tools/probes/startwait.mjs tools/probes/waitprof.mjs; mkdir -p ../wp/$b; CH=e5c4 SLOW=4 FROM=e5c3 LIMIT=1500 ENC_DIST=/root/heads/${b}u/dist OUT=/root/heads/wp/$b node tools/probes/waitprof.mjs > ../wp/$b.txt 2>&1; echo DONE >> ../wp/$b.txt; cd ..; done; echo ALL > wp/done
