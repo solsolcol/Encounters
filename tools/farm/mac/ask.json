@@ -1,5 +1,5 @@
 {
- "commit": "6af00408cb3be1d1162eaae19154a0243fe42e8a",
- "run": "node tools/place/chip.mjs e5c5:play=1 ch2:play=1 e3c5:play=1 e3c1:play=1 -- live new; node tools/place/chip.mjs ch2:play=1 e3c5:play=1 -- cut:skin cut:shine cut:ao,light cut:grade cut:skin,shine,ao,light,who,flesh",
- "at": "29 Dec 05:57:24"
+ "commit": "14b937e682cab851911dcfdb543f3041288d64b2",
+ "run": "node tools/place/chip.mjs e5c5:play=1 e5c4:play=1 e3c1:play=1 e3c5:play=1 ch2:play=1 -- live new; node tools/place/chip.mjs e3c1:play=1 -- cut:skin cut:shine cut:ao,light cut:grade",
+ "at": "29 Dec 07:24:29"
 }
