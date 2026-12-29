@@ -1,0 +1,15 @@
+{
+ "id": "29005243-MAIN",
+ "by": "MAIN",
+ "commit": "6a4055c7fdcd0a11073826b9790a7ac833af1dcc",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "walk e2c2",
+   "run": "bash -c 'ENC_DIST=dist BONES=0 timeout 200 node tools/lens/walk.mjs e2c2 $FARM_OUT/w.json > $FARM_OUT/walk.txt 2>&1; tail -n 12 $FARM_OUT/walk.txt; ls -la $FARM_OUT'",
+   "mins": 8,
+   "want": "build browser"
+  }
+ ]
+}
