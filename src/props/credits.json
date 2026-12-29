@@ -174,7 +174,8 @@
   "ph_sgbus",
   "ph_tkferry",
   "ph_tkgate",
-  "ph_tksq"
+  "ph_tksq",
+  "ph_tkcamp"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",

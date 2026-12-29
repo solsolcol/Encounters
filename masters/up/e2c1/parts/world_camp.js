@@ -178,6 +178,8 @@
       }
     }
 
+    /* (v35.0: the hour on the block across the square: 1 the film's morning, 0 the evening he falls in on, by the corridor lamps) */
+    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.040, 0.050, 0.078], sun: 0, night: 0.85, lamps: 1.0 }); };
     /* --------------------------------------------- THE PARADE SQUARE (v9.2)
        Chad: "instead of falling in at the yellow line at the balcony, i want
        everyone to fall in at the parade square with the carpark type ground.
@@ -233,6 +235,7 @@
          balcony it stands about 25 degrees tall, a building across a square
          rather than a wall at the end of one. */
       const bw = 46, bh = 11, bd = 10, bx = 38;
+      const n5 = world.children.length;                    // (v35.0: from here to the grass, the block as it was)
       const far = new THREE.Mesh(new THREE.BoxGeometry(bd, bh, bw), matWall);
       far.position.set(bx, bh / 2, 0); far.receiveShadow = true; world.add(far); walls.push(far);
       const cap = new THREE.Mesh(new THREE.BoxGeometry(bd + 0.7, 0.5, bw + 0.7),
@@ -252,6 +255,10 @@
       }
       if (ctx.props) { ctx.props.swap(P9, 'window', { face: '-x', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.12, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } }); ctx.props.put(world, [0.12, bh, 0.12], [-22.6, -7.9, 7.9, 22.6].map(z => [bx - bd / 2 - 0.07, bh / 2, z]), 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }      // (v35.0, seam 128: they were dark boxes)
       // the grass beyond, and under the trees
+      /* THE BLOCK AS IT REALLY IS (30 Dec 2026, Chad's R320: "i think you made the bmtc building look too old. I suggest you compare to some real photos"): five floors of open corridors, clean cream, yellow frames, red tiles (masters/up/e2c1/tekong/camp.py), in the old one's place, which stays solid behind it.
+         Two lights: the film's morning, and the evening he falls in on, by its own corridor lamps */
+      const old5 = world.children.slice(n5);
+      if (ctx.props && ctx.props.place) ctx.props.place(world, 'ph_tkcamp', { light: ['ph_tkcampa'], night: ['ph_tkcampan'], shade: 'ph_tkcamps', env: 'ph_tkcampenv', sun: SUN_S, gain: 0.74, top: 3.0, nightTop: 1.0, with: () => old5, then: (g, U) => { campU = U; campHour(sunNow); } });
       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;
       world.add(gr);

@@ -5,7 +5,8 @@ R = pathlib.Path(__file__).resolve().parents[2]; M = R / 'masters/stage'; H = pa
 def lay(src, dst): None if dst.exists() else (Image.open(src).save(dst, **({'quality': 95} if dst.suffix == '.jpg' else {})) if src.suffix == '.webp' and dst.suffix != '.webp' else shutil.copy(src, dst))
 for f in (M / 'gm').iterdir(): n = f.stem; lay(f, H / 'tx' / (n + '.jpg') if n.startswith('tile30') else H / 'gm/tk' / (n + ('.png' if f.suffix == '.webp' else f.suffix)) if n.startswith('tk') else H / 'gm' / (n + ('.png' if f.suffix == '.webp' else f.suffix)))
 [lay(f, H / 'gm/fonts' / f.name) for f in (M / 'fonts').iterdir()]; [lay(f, H / 'gm/rooms' / f.name) for f in (M / 'rooms').iterdir()]
-T = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'); W = {*re.findall(r"tx\('(\w+)'", T), *re.findall(r"TX \+ '(\w+?)_(?:diff|nor_gl)\.jpg'", T)} - {'tile30'}
+T = '\n'.join(f.read_text(encoding='utf-8') for f in sorted(pathlib.Path(sys.argv[1]).parent.glob('*.py')));      # (its script, and those beside it that it borrows from)
+W = {*re.findall(r"tx\('(\w+)'", T), *re.findall(r"TX \+ '(\w+?)_(?:diff|nor_gl)\.jpg'", T)} - {'tile30'}
 def get(q): i, k = q; f = H / 'tx' / f'{i}_{k}.jpg'; return True if f.exists() else subprocess.run(['curl', '-sSf', '-m', '90', '--retry', '3', f'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{i}/{i}_{k}_1k.jpg', '-o', str(f)]).returncode == 0
 bad = [q for q, ok in zip([(i, k) for i in sorted(W) for k in ('diff', 'nor_gl')], ThreadPoolExecutor(8).map(get, [(i, k) for i in sorted(W) for k in ('diff', 'nor_gl')])) if not ok]
 if 'models' in sys.argv: [lay(f, H / 'obja' / f.name) for f in (M / 'obja').iterdir()]

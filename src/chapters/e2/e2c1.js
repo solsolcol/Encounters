@@ -1148,6 +1148,8 @@
       }
     }
 
+    /* (v35.0: the hour on the block across the square: 1 the film's morning, 0 the evening he falls in on, by the corridor lamps) */
+    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.040, 0.050, 0.078], sun: 0, night: 0.85, lamps: 1.0 }); };
     /* --------------------------------------------- THE PARADE SQUARE (v9.2)
        Chad: "instead of falling in at the yellow line at the balcony, i want
        everyone to fall in at the parade square with the carpark type ground.
@@ -1203,6 +1205,7 @@
          balcony it stands about 25 degrees tall, a building across a square
          rather than a wall at the end of one. */
       const bw = 46, bh = 11, bd = 10, bx = 38;
+      const n5 = world.children.length;                    // (v35.0: from here to the grass, the block as it was)
       const far = new THREE.Mesh(new THREE.BoxGeometry(bd, bh, bw), matWall);
       far.position.set(bx, bh / 2, 0); far.receiveShadow = true; world.add(far); walls.push(far);
       const cap = new THREE.Mesh(new THREE.BoxGeometry(bd + 0.7, 0.5, bw + 0.7),
@@ -1222,6 +1225,10 @@
       }
       if (ctx.props) { ctx.props.swap(P9, 'window', { face: '-x', kind: 'louvre', panes: 2, blades: 8, thick: 0.26, hood: 0.3, paint: { wall: 0xcdc5b0, frame: 0x3b4247 }, room: { lit: 0.12, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } }); ctx.props.put(world, [0.12, bh, 0.12], [-22.6, -7.9, 7.9, 22.6].map(z => [bx - bd / 2 - 0.07, bh / 2, z]), 'pipe', { face: '-x', r: 0.06, paint: { pvc: 0xb9b4a2 } }); }      // (v35.0, seam 128: they were dark boxes)
       // the grass beyond, and under the trees
+      /* THE BLOCK AS IT REALLY IS (30 Dec 2026, Chad's R320: "i think you made the bmtc building look too old. I suggest you compare to some real photos"): five floors of open corridors, clean cream, yellow frames, red tiles (masters/up/e2c1/tekong/camp.py), in the old one's place, which stays solid behind it.
+         Two lights: the film's morning, and the evening he falls in on, by its own corridor lamps */
+      const old5 = world.children.slice(n5);
+      if (ctx.props && ctx.props.place) ctx.props.place(world, 'ph_tkcamp', { light: ['ph_tkcampa'], night: ['ph_tkcampan'], shade: 'ph_tkcamps', env: 'ph_tkcampenv', sun: SUN_S, gain: 0.74, top: 3.0, nightTop: 1.0, with: () => old5, then: (g, U) => { campU = U; campHour(sunNow); } });
       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;
       world.add(gr);
@@ -2186,7 +2193,7 @@
        terminal, sea view, parade square all needs to be improved significantly, they are all too bare and flat". Every shot, turn and time of
        the film is his as it was, and so is everything in it: what is here stands in the same four places, round the same people. What a better
        thing replaces is laid aside, never taken out (`off`). Without ctx.props it is the film as it was. */
-    let filmSea = null, jettySea = null, sunNow = 0;
+    let filmSea = null, jettySea = null;
     if (ctx.props && ctx.props.told.on) ctx.props.mine(() => { const PR = ctx.props, Q = Math.PI / 2, F0 = { fog: false }, off = (root, f) => { const L = []; root.traverse(o => { if (o.isMesh && !/^props:/.test(o.name) && f(o, [].concat(o.material)[0])) L.push(o); }); for (const o of L) o.visible = false; return L; }, hex = (m) => m.color ? m.color.getHex() : -1, P = (c, r = 0.8, k = 0) => nfm({ color: c, roughness: r, metalness: k });
       /* ---------------- the sea, the sky over it, and what is out on it */
       off(ferryRoot, (o, m) => o === seaDisc || o === seaDisc2 || wakes.includes(o) || m.map === skyTex || m.map === shoreTex || m.map === hazeTex || m === matShip || m === matShipTop);
@@ -2254,7 +2261,7 @@
 
       /* and the square he stands on in play, at dusk: the camp's trees past the far block and down both sides, where the ground ran out to a bare line */
       /* the same square from the balcony, in the film's morning alone (in play it is dusk) */
-      PR.sun(world, { way: SUN_S, dark: 0.35, when: () => sunNow, fog: true, trees: [[8.5, 13.5, 8.0, 4.8], [4.0, 20.0, 8.6, 5.2]], on: [{ at: [8.4, -0.02, -21], u: [24.6, 0, 0], v: [0, 0, 42], px: 2048, soft: 0.05, edge: 0.004 }, { at: [33, 0, 23], u: [0, 0, -46], v: [0, 11, 0], px: 2048, edge: 0.002 }] });
+      PR.sun(world, { way: SUN_S, dark: 0.35, when: () => sunNow, fog: true, trees: [[8.5, 13.5, 8.0, 4.8], [4.0, 20.0, 8.6, 5.2]], on: [{ at: [8.4, -0.02, -21], u: [24.6, 0, 0], v: [0, 0, 42], px: 2048, soft: 0.05, edge: 0.004 }, ...(PR.place ? [] : [{ at: [33, 0, 23], u: [0, 0, -46], v: [0, 11, 0], px: 2048, edge: 0.002 }])] });
       PR.far(world, { seed: 67, at: [8, 0], gain: 1, rows: [{ from: [64, -56], to: [70, 58], n: 18, h: [11, 16], deep: 9 }, { from: [-6, -52], to: [60, -58], n: 11, h: [10, 15], deep: 8 }, { from: [-4, 54], to: [60, 60], n: 11, h: [10, 15], deep: 8 }] });
     });
     /* ------------------------------------------------------- the extras ---
@@ -4816,7 +4823,7 @@
     }
     function reset() {
       freezeStatic(false);           // v8.6: thaw before a replay moves anything
-      sunNow = 0;                              // (v35.0: and the morning's sun on the square)
+      sunNow = 0; campHour(0);                 // (v35.0: and the morning's sun on the square)
       ferryRoot.visible = jettyRoot.visible = paradeRoot.visible = false;   // v7.9: the film's three sets, in case a film was cut before its own step hid them
       doorPivot.rotation.y = DOOR_PLAY; fanSpeed = 1; setShower(false);
       /* v9.7: the corridor ghost now RUNS and FADES, so a replay has to put
@@ -4936,7 +4943,7 @@
       beds, hisBed, lockers, fans, tubes, tubeLights, board, clockFace, clock,
       doorPivot, doorLeaf, DOOR_SHUT, DOOR_AJAR, DOOR_OPEN, DOOR_WC, DOOR_IN, OPEN, BLOCK, BALC, R, BED, WATER_AT,
       water, setShower, setLights, setNightRoom, setWindows, blockLight, clockGlow, CLOCK_GLOW, balcLight, nbLight, blanketCam,
-      sunOut: (k) => { sunNow = k; },
+      sunOut: (k) => { sunNow = k; campHour(k); },
       ferryRoot, jettyRoot, paradeRoot, paradeEncik, paradeCrowd, FERRY, JETTY, PARADE, PLAYER_SEAT, CAB, SEAT_X, SEAT_Z,
       sergeant, buddy, bunkmate, encik, encSay, sleepers, sleepRigs, sleeperRoot,
       /* v9.7: scene A drives the corridor ghost itself — it runs him in,

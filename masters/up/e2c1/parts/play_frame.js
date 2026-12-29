@@ -364,7 +364,7 @@
     }
     function reset() {
       freezeStatic(false);           // v8.6: thaw before a replay moves anything
-      sunNow = 0;                              // (v35.0: and the morning's sun on the square)
+      sunNow = 0; campHour(0);                 // (v35.0: and the morning's sun on the square)
       ferryRoot.visible = jettyRoot.visible = paradeRoot.visible = false;   // v7.9: the film's three sets, in case a film was cut before its own step hid them
       doorPivot.rotation.y = DOOR_PLAY; fanSpeed = 1; setShower(false);
       /* v9.7: the corridor ghost now RUNS and FADES, so a replay has to put
@@ -484,7 +484,7 @@
       beds, hisBed, lockers, fans, tubes, tubeLights, board, clockFace, clock,
       doorPivot, doorLeaf, DOOR_SHUT, DOOR_AJAR, DOOR_OPEN, DOOR_WC, DOOR_IN, OPEN, BLOCK, BALC, R, BED, WATER_AT,
       water, setShower, setLights, setNightRoom, setWindows, blockLight, clockGlow, CLOCK_GLOW, balcLight, nbLight, blanketCam,
-      sunOut: (k) => { sunNow = k; },
+      sunOut: (k) => { sunNow = k; campHour(k); },
       ferryRoot, jettyRoot, paradeRoot, paradeEncik, paradeCrowd, FERRY, JETTY, PARADE, PLAYER_SEAT, CAB, SEAT_X, SEAT_Z,
       sergeant, buddy, bunkmate, encik, encSay, sleepers, sleepRigs, sleeperRoot,
       /* v9.7: scene A drives the corridor ghost itself — it runs him in,

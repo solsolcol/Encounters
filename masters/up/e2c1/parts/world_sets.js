@@ -4,7 +4,7 @@
        terminal, sea view, parade square all needs to be improved significantly, they are all too bare and flat". Every shot, turn and time of
        the film is his as it was, and so is everything in it: what is here stands in the same four places, round the same people. What a better
        thing replaces is laid aside, never taken out (`off`). Without ctx.props it is the film as it was. */
-    let filmSea = null, jettySea = null, sunNow = 0;
+    let filmSea = null, jettySea = null;
     if (ctx.props && ctx.props.told.on) ctx.props.mine(() => { const PR = ctx.props, Q = Math.PI / 2, F0 = { fog: false }, off = (root, f) => { const L = []; root.traverse(o => { if (o.isMesh && !/^props:/.test(o.name) && f(o, [].concat(o.material)[0])) L.push(o); }); for (const o of L) o.visible = false; return L; }, hex = (m) => m.color ? m.color.getHex() : -1, P = (c, r = 0.8, k = 0) => nfm({ color: c, roughness: r, metalness: k });
       /* ---------------- the sea, the sky over it, and what is out on it */
       off(ferryRoot, (o, m) => o === seaDisc || o === seaDisc2 || wakes.includes(o) || m.map === skyTex || m.map === shoreTex || m.map === hazeTex || m === matShip || m === matShipTop);
@@ -72,6 +72,6 @@
 
       /* and the square he stands on in play, at dusk: the camp's trees past the far block and down both sides, where the ground ran out to a bare line */
       /* the same square from the balcony, in the film's morning alone (in play it is dusk) */
-      PR.sun(world, { way: SUN_S, dark: 0.35, when: () => sunNow, fog: true, trees: [[8.5, 13.5, 8.0, 4.8], [4.0, 20.0, 8.6, 5.2]], on: [{ at: [8.4, -0.02, -21], u: [24.6, 0, 0], v: [0, 0, 42], px: 2048, soft: 0.05, edge: 0.004 }, { at: [33, 0, 23], u: [0, 0, -46], v: [0, 11, 0], px: 2048, edge: 0.002 }] });
+      PR.sun(world, { way: SUN_S, dark: 0.35, when: () => sunNow, fog: true, trees: [[8.5, 13.5, 8.0, 4.8], [4.0, 20.0, 8.6, 5.2]], on: [{ at: [8.4, -0.02, -21], u: [24.6, 0, 0], v: [0, 0, 42], px: 2048, soft: 0.05, edge: 0.004 }, ...(PR.place ? [] : [{ at: [33, 0, 23], u: [0, 0, -46], v: [0, 11, 0], px: 2048, edge: 0.002 }])] });
       PR.far(world, { seed: 67, at: [8, 0], gain: 1, rows: [{ from: [64, -56], to: [70, 58], n: 18, h: [11, 16], deep: 9 }, { from: [-6, -52], to: [60, -58], n: 11, h: [10, 15], deep: 8 }, { from: [-4, 54], to: [60, 60], n: 11, h: [10, 15], deep: 8 }] });
     });
