@@ -1,0 +1,254 @@
+"""kit.py · A PLACE MODELLED FROM PHOTOGRAPHS (29 Dec 2026, Chad's R320, R321, R323, R328): the pieces a set is built of in Blender's module, in the GAME's own metres and axes (x right, y up, z toward the viewer),
+so a number read off his film is a number here. Every flat face is a chart of its own: its paint is laid in metres, its worked-out light in a second set of coordinates packed here. A set's script (masters/up/<ch>/<set>/set.py) builds, this lays it out,
+looks at it through his own cameras (look), works out the light (bake) and writes it for the game (out). Run: /home/user/bpyenv/bin/python <set.py> look|bake|out ..."""
+import bpy, math, json, os, sys, time, numpy as np
+from mathutils import Matrix, Vector
+from mathutils.geometry import tessellate_polygon
+A = np.asarray
+def cr(a, b): return float(a[0] * b[1] - a[1] * b[0])
+def unit(v): v = A(v, float); return v / (np.linalg.norm(v) or 1)
+class Set:
+    def __init__(s, mats, dens=14.0, cut=26.0):
+        s.M = mats; s.C = []; s.dens = dens; s.cut = cut; s.page = 0; s.lm = 1.0; s.things = []; s.lamps = []
+    # ---- one chart: points (k,3), faces, paint coordinates (k,2) or None (laid by the metre), light coordinates in metres (k,2), normals or one normal
+    def chart(s, m, P, F, L, N, UV=None):
+        P = A(P, float); L = A(L, float); N = A(N, float); N = np.repeat(N[None], len(P), 0) if N.ndim == 1 else N
+        if UV is None:
+            t = s.M[m].get('tile', (1, 1)); n = np.abs(N.mean(0)); k = int(np.argmax(n))
+            UV = np.stack([P[:, 0], -P[:, 2]], 1) if k == 1 else np.stack([P[:, 2] if k == 0 else P[:, 0], P[:, 1]], 1)
+            if s.M[m].get('turn'): UV = UV[:, ::-1]
+            UV = UV / A(t, float)
+        s.C.append((m, P, F, A(UV, float), L - L.min(0), N, s.page, s.lm))
+    def q(s, m, a, b, c, d, uv=None, n=None):                       # a quad, its corners against the clock seen from outside; cut where it is long
+        a, b, c, d = (A(v, float) for v in (a, b, c, d)); w = max(np.linalg.norm(b - a), np.linalg.norm(c - d)); h = max(np.linalg.norm(d - a), np.linalg.norm(c - b))
+        if w < 1e-6 or h < 1e-6: return
+        nn = unit(np.cross(b - a, d - a)) if n is None else A(n, float); I = max(1, math.ceil(w / s.cut)); J = max(1, math.ceil(h / s.cut))
+        at = lambda u, v: (a * (1 - u) + b * u) * (1 - v) + (d * (1 - u) + c * u) * v; U = None if uv is None else [A(x, float) for x in uv]
+        tu = lambda u, v: (U[0] * (1 - u) + U[1] * u) * (1 - v) + (U[3] * (1 - u) + U[2] * u) * v
+        for i in range(I):
+            for j in range(J):
+                k = [(i / I, j / J), ((i + 1) / I, j / J), ((i + 1) / I, (j + 1) / J), (i / I, (j + 1) / J)]
+                s.chart(m, [at(*x) for x in k], [(0, 1, 2, 3)], [(x[0] * w, x[1] * h) for x in k], nn, None if U is None else [tu(*x) for x in k])
+    def box(s, m, x0, x1, y0, y1, z0, z1, f='fbudlr', b=0.0, mats=None):
+        """faces: f toward the viewer, b away, u up, d down, l, r. b: a cut edge, metres. mats: another paint for a face"""
+        x0, x1 = min(x0, x1), max(x0, x1); y0, y1 = min(y0, y1), max(y0, y1); z0, z1 = min(z0, z1), max(z0, z1); g = lambda k: (mats or {}).get(k, m)
+        X0, X1, Y0, Y1, Z0, Z1 = x0 + b, x1 - b, y0 + b, y1 - b, z0 + b, z1 - b
+        if 'f' in f: s.q(g('f'), (X0, Y0, z1), (X1, Y0, z1), (X1, Y1, z1), (X0, Y1, z1))
+        if 'b' in f: s.q(g('b'), (X1, Y0, z0), (X0, Y0, z0), (X0, Y1, z0), (X1, Y1, z0))
+        if 'u' in f: s.q(g('u'), (X0, y1, Z1), (X1, y1, Z1), (X1, y1, Z0), (X0, y1, Z0))
+        if 'd' in f: s.q(g('d'), (X0, y0, Z0), (X1, y0, Z0), (X1, y0, Z1), (X0, y0, Z1))
+        if 'l' in f: s.q(g('l'), (x0, Y0, Z0), (x0, Y0, Z1), (x0, Y1, Z1), (x0, Y1, Z0))
+        if 'r' in f: s.q(g('r'), (x1, Y0, Z1), (x1, Y0, Z0), (x1, Y1, Z0), (x1, Y1, Z1))
+        if b > 0:
+            E = [('fu', (X0, Y1, z1), (X1, Y1, z1), (X1, y1, Z1), (X0, y1, Z1)), ('fd', (X0, y0, Z1), (X1, y0, Z1), (X1, Y0, z1), (X0, Y0, z1)), ('bu', (X1, Y1, z0), (X0, Y1, z0), (X0, y1, Z0), (X1, y1, Z0)), ('bd', (X1, y0, Z0), (X0, y0, Z0), (X0, Y0, z0), (X1, Y0, z0)),
+                 ('fl', (x0, Y0, Z1), (X0, Y0, z1), (X0, Y1, z1), (x0, Y1, Z1)), ('fr', (X1, Y0, z1), (x1, Y0, Z1), (x1, Y1, Z1), (X1, Y1, z1)), ('bl', (X0, Y0, z0), (x0, Y0, Z0), (x0, Y1, Z0), (X0, Y1, z0)), ('br', (x1, Y0, Z0), (X1, Y0, z0), (X1, Y1, z0), (x1, Y1, Z0)),
+                 ('lu', (x0, Y1, Z0), (x0, Y1, Z1), (X0, y1, Z1), (X0, y1, Z0)), ('ru', (x1, Y1, Z1), (x1, Y1, Z0), (X1, y1, Z0), (X1, y1, Z1)), ('ld', (X0, y0, Z0), (X0, y0, Z1), (x0, Y0, Z1), (x0, Y0, Z0)), ('rd', (X1, y0, Z1), (X1, y0, Z0), (x1, Y0, Z0), (x1, Y0, Z1))]
+            for k, *p in E:
+                if k[0] in f and k[1] in f: s.q(g(k[0]), *p)
+    def lathe(s, m, at, axis, prof, n=20, arc=(0, 2 * math.pi), smooth=True):
+        """a profile [(r, h), ...] turned about an axis through `at` ('x', 'y', 'z'): columns, rims, lamps. The outside is on the profile's right as h grows"""
+        ax = {'x': (A([0, 1., 0]), A([0, 0, 1.]), A([1., 0, 0])), 'y': (A([0, 0, 1.]), A([1., 0, 0]), A([0, 1., 0])), 'z': (A([1., 0, 0]), A([0, 1., 0]), A([0, 0, 1.]))}[axis] if isinstance(axis, str) else axis
+        e, g, h = ax; at = A(at, float); T = np.linspace(arc[0], arc[1], n + 1)
+        for (r0, h0), (r1, h1) in zip(prof, prof[1:]):
+            d = math.hypot(r1 - r0, h1 - h0)
+            if d < 1e-7: continue
+            P, N, L, F = [], [], [], []
+            for i, t in enumerate(T):
+                c = e * math.cos(t) + g * math.sin(t); nn = unit(c * (h1 - h0) - h * (r1 - r0)); R = max(r0, r1)
+                P += [at + c * r0 + h * h0, at + c * r1 + h * h1]; N += [nn, nn]; L += [(t * R, 0), (t * R, d)]
+                if i: k = 2 * i; F.append((k - 2, k, k + 1, k - 1))
+            t = s.M[m].get('tile', (1, 1)); s.chart(m, P, F, L, N, [(l[0] / t[0], (p[1] if axis == 'y' else l[1]) / t[1]) for l, p in zip(L, P)])
+    def cyl(s, m, a, b, r, n=10, r2=None, caps=True):
+        a, b = A(a, float), A(b, float); h = unit(b - a); e = unit(np.cross(h, (0, 1, 0) if abs(h[1]) < .9 else (1, 0, 0))); g = np.cross(h, e); l = np.linalg.norm(b - a); r2 = r if r2 is None else r2
+        s.lathe(m, a, (e, g, h), ([(0, 0)] if caps else []) + [(r, 0), (r2, l)] + ([(0, l)] if caps else []), n)
+    def tube(s, m, pts, r, n=8):
+        for a, b in zip(pts, pts[1:]): s.cyl(m, a, b, r, n, caps=False)
+    def poly(s, m, pts, at, eu, ev, depth=0.0, back=False, side=None, uv=None):
+        """a flat shape [(u, v), ...] against the clock, standing at `at`, u along eu, v along ev; pushed back by `depth` with its sides"""
+        pts = [tuple(p) for p in pts]; pts = pts if sum(cr(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))) > 0 else pts[::-1]
+        eu, ev, at = A(eu, float), A(ev, float), A(at, float); n = np.cross(eu, ev); P = [at + eu * u + ev * v for u, v in pts]
+        F = [tuple(t) for t in tessellate_polygon([[Vector((u, v, 0)) for u, v in pts]])]; F = [t if cr(A(pts[t[1]]) - A(pts[t[0]]), A(pts[t[2]]) - A(pts[t[0]])) > 0 else t[::-1] for t in F]
+        s.chart(m, P, F, pts, n, uv)
+        if depth:
+            for i in range(len(pts)): a, b = P[i], P[(i + 1) % len(P)]; s.q(side or m, a - n * depth, b - n * depth, b, a)
+    def text(s, m, words, font, size, at, eu=(1, 0, 0), ev=(0, 1, 0), depth=0.06, space=1.0, width=None, bold=None):
+        """raised letters, standing out from `at` (the middle of the line's foot); width: the line brought to it"""
+        c = bpy.data.curves.new('t', 'FONT'); c.body = words; c.font = bpy.data.fonts.load(font, check_existing=True); c.size = size; c.space_character = space; c.align_x = 'CENTER'; c.fill_mode = 'FRONT'; c.resolution_u = 3
+        o = bpy.data.objects.new('t', c); bpy.context.scene.collection.objects.link(o); dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); V = A([v.co[:2] for v in me.vertices]); w = V[:, 0].max() - V[:, 0].min(); k = (width / w) if width else 1
+        eu, ev, at = A(eu, float), A(ev, float), A(at, float); n = np.cross(eu, ev); mid = (V[:, 0].max() + V[:, 0].min()) / 2; V = (V - (mid, 0)) * k; P = lambda i, d: at + eu * V[i][0] + ev * V[i][1] + n * d
+        F = [tuple(p.vertices) for p in me.polygons]; F = [f if sum(cr(V[f[i]], V[f[(i + 1) % len(f)]]) for i in range(len(f))) > 0 else f[::-1] for f in F]; s.chart(m, [P(i, depth) for i in range(len(V))], F, V, n, V * 1.0)
+        ed = {}
+        for f in F:
+            for a, b in zip(f, f[1:] + f[:1]): ed[(a, b)] = ed.get((a, b), 0) + 1
+        for (a, b) in ed:
+            if (b, a) not in ed: s.q(m, P(a, 0), P(b, 0), P(b, depth), P(a, depth))
+        bpy.data.objects.remove(o); return w * k
+    def room(s, m, cell, xc, w, y0, h, z, back, eye=1.55, far=5.5, g=8):
+        """A PICTURE OF A ROOM LAID ON THE ROOM: the picture was taken straight on from `far` metres before the opening (w by h), its far wall `back` of the opening's size; laid from there on the five walls, it stands as deep as it is. cell: (u0, v0, u1, v1) of the sheet"""
+        D = far * (1 / back - 1); cy = y0 + eye; u0, v0, u1, v1 = cell
+        def uv(p):
+            k = far / (far + (z - p[2])); x = xc + (p[0] - xc) * k; y = cy + (p[1] - cy) * k; return (u0 + (u1 - u0) * min(1, max(0, (x - xc) / w + .5)), v0 + (v1 - v0) * min(1, max(0, (y - y0) / h)))
+        def grid(a, b, c, d, nu, nv):
+            a, b, c, d = (A(q, float) for q in (a, b, c, d)); P = [(a * (1 - i / nu) + b * i / nu) * (1 - j / nv) + (d * (1 - i / nu) + c * i / nu) * j / nv for j in range(nv + 1) for i in range(nu + 1)]
+            F = [(j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i) for j in range(nv) for i in range(nu)]; s.chart(m, P, F, [(0, 0)] * len(P), unit(np.cross(b - a, d - a)), [uv(p) for p in P])
+        x0, x1, y1, zb = xc - w / 2, xc + w / 2, y0 + h, z - D
+        grid((x0, y0, zb), (x1, y0, zb), (x1, y1, zb), (x0, y1, zb), 1, 1); grid((x0, y0, z), (x0, y0, zb), (x0, y1, zb), (x0, y1, z), g, 2); grid((x1, y0, zb), (x1, y0, z), (x1, y1, z), (x1, y1, zb), g, 2)
+        grid((x0, y0, z), (x1, y0, z), (x1, y0, zb), (x0, y0, zb), 2, g); grid((x0, y1, zb), (x1, y1, zb), (x1, y1, z), (x0, y1, z), 2, g); return D
+    def moved(s, since, turn=(0, 0, 0), at=(0, 0, 0), about=(0, 0, 0), flip=False):
+        """everything built since chart `since`, turned (degrees about x, y, z, in that order) about a point and carried to another place"""
+        x, y, z = (math.radians(v) for v in turn); X = A([[1, 0, 0], [0, math.cos(x), -math.sin(x)], [0, math.sin(x), math.cos(x)]]); Y = A([[math.cos(y), 0, math.sin(y)], [0, 1, 0], [-math.sin(y), 0, math.cos(y)]]); Z = A([[math.cos(z), -math.sin(z), 0], [math.sin(z), math.cos(z), 0], [0, 0, 1]]); R = Z @ Y @ X; c = A(about, float)
+        for i in range(since, len(s.C)): C = s.C[i]; s.C[i] = (C[0], (C[1] - c) @ R.T + c + A(at, float), C[2], C[3], C[4], C[5] @ R.T, *C[6:])
+    def again(s, since, upto, **k):
+        """the charts of a thing built once, built again elsewhere"""
+        n = len(s.C); s.C += [tuple(c) for c in s.C[since:upto]]; s.moved(n, **k)
+    # ---- another's model stood in the set (it throws its shade in the bake; the game draws its own file there)
+    def thing(s, file, x, y, z, ry=0.0, h=None, w=None, d=None, k=None, name=None, only=None, bake=True): s.things.append(dict(file=file, at=[x, y, z], ry=ry, h=h, w=w, d=d, k=k, name=name, only=only, bake=bake))
+    # ---- laid out: every chart its place on the light's sheet
+    def pack(s, size=2048, pages=1, pad=2):
+        s.size = size; s.uv1 = [None] * len(s.C); s.fill = []
+        for pg in range(pages):
+            I = [i for i, c in enumerate(s.C) if c[6] == pg and not s.M[c[0]].get('unlit')]; k = s.dens
+            if not I: s.fill.append(0); continue
+            S = A([s.C[i][4].max(0) * s.C[i][7] for i in I])
+            while True:
+                W = np.maximum(2, np.ceil(S * k)).astype(int) + 2 * pad; tw = W[:, 1] > W[:, 0]; W2 = np.where(tw[:, None], W[:, ::-1], W)
+                if W2[:, 0].max() > size: k *= 0.96; continue
+                o = np.lexsort((-W2[:, 0], -W2[:, 1])); x = y = row = 0; pos = {}
+                for j in o:
+                    a, b = int(W2[j, 0]), int(W2[j, 1])
+                    if x + a > size: x = 0; y += row; row = 0
+                    if not row: row = b
+                    pos[j] = (x, y); x += a
+                if y + row <= size: break
+                k *= max(0.9, math.sqrt(size / (y + row)) * 0.995)
+            for j, i in enumerate(I):
+                L = s.C[i][4]; e = np.maximum(L.max(0), 1e-9); a, b = W[j] - 2 * pad; t = L / e * (a - 1, b - 1) + 0.5
+                if tw[j]: t = t[:, ::-1]
+                s.uv1[i] = (t + pad + pos[j]) / size
+            s.fill.append((y + row) / size); print('light sheet', pg, len(I), 'charts,', '%.1f' % k, 'points a metre, %.0f%% of its height' % (100 * (y + row) / size), flush=True)
+    def mesh(s, name, keep):
+        """the charts `keep` answers for, as one Blender mesh"""
+        I = [i for i, c in enumerate(s.C) if keep(c)]; mats = []; V, N, U, L, F, MI = [], [], [], [], [], []; n = 0
+        for i in I:
+            m, P, f, uv, l, nn, pg, lm = s.C[i]
+            if m not in mats: mats.append(m)
+            V.append(P); N.append(nn); U.append(uv); L.append(s.uv1[i] if s.uv1[i] is not None else np.zeros((len(P), 2))); F += [tuple(n + k for k in q) for q in f]; MI += [mats.index(m)] * len(f); n += len(P)
+        V, N, U, L = map(np.concatenate, (V, N, U, L)); me = bpy.data.meshes.new(name); me.from_pydata(np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1).tolist(), [], F); ix = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', ix)
+        for nm, X in (('uv', U), ('lm', L)): la = me.uv_layers.new(name=nm); la.data.foreach_set('uv', X[ix].astype(np.float32).ravel())
+        me.polygons.foreach_set('material_index', MI); me.polygons.foreach_set('use_smooth', [True] * len(F)); me.normals_split_custom_set_from_vertices(np.stack([N[:, 0], -N[:, 2], N[:, 1]], 1).tolist())
+        for m in mats: me.materials.append(s.mat(m))
+        o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); s.tris = getattr(s, 'tris', 0) + sum(len(f) - 2 for f in F); return o
+    def mat(s, k):
+        if 'mat:' + k in bpy.data.materials: return bpy.data.materials['mat:' + k]
+        d = s.M[k]; m = bpy.data.materials.new('mat:' + k); m.use_nodes = True; T = m.node_tree; B = T.nodes['Principled BSDF']; ln = T.links.new; col = [*d.get('col', (.8, .8, .8)), 1]
+        U = T.nodes.new('ShaderNodeUVMap'); U.uv_map = 'uv'; B.inputs['Roughness'].default_value = d.get('rough', .8); B.inputs['Metallic'].default_value = d.get('metal', 0)
+        def pic(p, data=False): i = T.nodes.new('ShaderNodeTexImage'); i.image = bpy.data.images.load(p, check_existing=True); i.image.colorspace_settings.name = 'Non-Color' if data else 'sRGB'; ln(U.outputs[0], i.inputs[0]); return i
+        src = None
+        if d.get('tex'):
+            i = pic(d['tex']); src = i.outputs[0]; x = T.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; ln(src, x.inputs[6]); x.inputs[7].default_value = col; src = x.outputs[2]
+            if d.get('cut'): ln(i.outputs[1], B.inputs['Alpha'])
+        if d.get('unlit'):
+            E = T.nodes.new('ShaderNodeEmission'); E.inputs[1].default_value = d.get('lamp', d.get('glow', 1.0))      # (lamp: what it gives the room; glow: how bright it is drawn)
+            if src: ln(src, E.inputs[0])
+            else: E.inputs[0].default_value = col
+            ln(E.outputs[0], T.nodes['Material Output'].inputs[0]); return m
+        if src: ln(src, B.inputs['Base Color'])
+        else: B.inputs['Base Color'].default_value = col
+        if d.get('nor'): i = pic(d['nor'], True); nm = T.nodes.new('ShaderNodeNormalMap'); nm.uv_map = 'uv'; nm.inputs[0].default_value = d.get('bump', 1); ln(i.outputs[0], nm.inputs[1]); ln(nm.outputs[0], B.inputs['Normal'])
+        if d.get('glow'):
+            if src: ln(src, B.inputs['Emission Color'])
+            else: B.inputs['Emission Color'].default_value = col
+            B.inputs['Emission Strength'].default_value = d['glow']
+        return m
+def fresh(): bpy.ops.wm.read_factory_settings(use_empty=True); return bpy.context.scene
+def stand(s, only_bake=False):
+    """the models of others, standing in the Blender scene"""
+    cache = {}
+    for t in s.things:
+        if only_bake and not t['bake']: continue
+        f = t['file']
+        if f not in cache:
+            old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f); new = [o for o in bpy.data.objects if o not in old]; M = [o for o in new if o.type == 'MESH']; bpy.context.view_layer.update()
+            P = np.concatenate([A([o.matrix_world @ v.co for v in o.data.vertices]) for o in M]); cache[f] = ([(o.data, o.matrix_world.copy()) for o in M], P.min(0), P.max(0)); [bpy.data.objects.remove(o) for o in new]
+        L, lo, hi = cache[f]; sz = hi - lo; k = t['k'] or (t['h'] / sz[2] if t['h'] else t['w'] / sz[0] if t['w'] else t['d'] / sz[1] if t['d'] else 1.0); t['k'] = float(k); c = (lo + hi) / 2; t['foot'] = [float(c[0]), float(lo[2]), float(-c[1])]
+        x, y, z = t['at']; W = Matrix.Translation((x, -z, y)) @ Matrix.Rotation(t['ry'], 4, 'Z') @ Matrix.Scale(k, 4) @ Matrix.Translation((-c[0], -c[1], -lo[2]))
+        for i, (d, m) in enumerate(L):
+            if t['only'] and not __import__('re').search(t['only'], ' '.join([d.name] + [q.name for q in d.materials if q])): continue
+            o = bpy.data.objects.new('thing', d); o.matrix_world = W @ m; bpy.context.scene.collection.objects.link(o)
+def day(sun, power=4.0, sky=None, turn=0.0, k=1.0, col=(1, .93, .82), soft=0.8):
+    sc = bpy.context.scene; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; T = w.node_tree; B = T.nodes['Background']; B.inputs[1].default_value = k
+    if sky: e = T.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(sky, check_existing=True); mp = T.nodes.new('ShaderNodeMapping'); tc = T.nodes.new('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value = (0, 0, turn); T.links.new(tc.outputs['Generated'], mp.inputs[0]); T.links.new(mp.outputs[0], e.inputs[0]); T.links.new(e.outputs[0], B.inputs[0])
+    else: B.inputs[0].default_value = (.55, .72, 1, 1)
+    L = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); L.data.energy = power; L.data.color = col; L.data.angle = math.radians(soft); d = Vector((sun[0], -sun[2], sun[1])); L.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); sc.collection.objects.link(L); return L
+def look(out, eye, at, w=390, h=844, fov=72.0, n=40, exposure=0.0, roll=0):
+    """through his lens: fov is up and down, as the game's"""
+    sc = bpy.context.scene; c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; c.data.sensor_fit = 'VERTICAL'; c.data.angle_y = math.radians(fov); c.data.clip_end = 2000; c.data.clip_start = 0.05
+    e = Vector((eye[0], -eye[2], eye[1])); t = Vector((at[0], -at[2], at[1])); c.location = e; c.rotation_euler = (t - e).to_track_quat('-Z', 'Y').to_euler(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.cycles.use_adaptive_sampling = True
+    r.resolution_x = w; r.resolution_y = h; r.resolution_percentage = 100; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = exposure; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 92; r.filepath = out; r.use_persistent_data = True
+    t0 = time.time(); bpy.ops.render.render(write_still=True); print('LOOK', out, '%.0fs' % (time.time() - t0), flush=True)
+# ================================================================ THE LIGHT, worked out once by following it: the sky's and what every wall, floor and lamp throws back (three colours), and how much of the sun each point sees (the fourth)
+def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048):
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.use_adaptive_sampling = False; cy.max_bounces = 4; cy.diffuse_bounces = 4; cy.glossy_bounces = 1; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.bake.margin = 0; sc.render.bake.use_clear = True; L = bpy.data.objects['sun']; W = sc.world.node_tree.nodes['Background'].inputs[1]
+    for m in bpy.data.materials:
+        if m.use_nodes and 'Principled BSDF' in m.node_tree.nodes: B = m.node_tree.nodes['Principled BSDF'].inputs; B['Metallic'].default_value = 0; [m.node_tree.links.remove(k) for k in list(B['Metallic'].links)]
+    if os.environ.get('GROUPS'): pages = {k: v for k, v in pages.items() if k in os.environ['GROUPS'].split()}
+    for name, o in pages.items():
+        im = bpy.data.images.new('lm' + name, size, size, alpha=False, float_buffer=True); im.colorspace_settings.name = 'Non-Color'
+        for m in o.data.materials: n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = im; [setattr(q, 'select', False) for q in m.node_tree.nodes]; n.select = True; m.node_tree.nodes.active = n
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; o.data.uv_layers.active = o.data.uv_layers['lm']; o.data.uv_layers['lm'].active_render = True; got = {}
+        for what, n, f in (('all', spp, {'DIRECT', 'INDIRECT'}), ('sun', sun_spp, {'DIRECT'})):
+            t = time.time(); cy.samples = n; k = W.default_value; em = []
+            if what == 'sun':
+                W.default_value = 0
+                for m in bpy.data.materials:
+                    if not m.use_nodes: continue
+                    for q in m.node_tree.nodes:
+                        if q.type == 'EMISSION': em.append((q.inputs[1], q.inputs[1].default_value)); q.inputs[1].default_value = 0
+                        if q.type == 'BSDF_PRINCIPLED': em.append((q.inputs['Emission Strength'], q.inputs['Emission Strength'].default_value)); q.inputs['Emission Strength'].default_value = 0
+            bpy.ops.object.bake(type='DIFFUSE', pass_filter=f, use_clear=True, margin=0); W.default_value = k; [setattr(i, 'default_value', v) for i, v in em]; a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); got[what] = a.reshape(size, size, 4)[..., :3].copy(); print('BAKE', name, what, n, 'samples %.0fs' % (time.time() - t), flush=True)
+        np.savez_compressed(out + name + '.npz', all=got['all'].astype(np.float16), sun=got['sun'].astype(np.float16))
+def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=1.3):
+    """the baked light made one picture: its grain smoothed inside each face alone, the sun's part turned to how much of the sun is seen, the edges carried out a point"""
+    from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi
+    for i, C in enumerate(s.C):
+        if C[6] not in pgs or s.uv1[i] is None: continue
+        u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); x1, y1 = max(x1, x0 + 1), max(y1, y0 + 1); t, g = T[y0:y1, x0:x1], D[y0:y1, x0:x1]; cos = float(np.clip(C[5].mean(0) @ d, 0, 1)); k = min(soft, max(0, min(t.shape[:2]) / 6)); ind = np.maximum(t - g, 0)
+        if k > .3: ind = np.stack([gaussian_filter(ind[..., j], k, mode='nearest') for j in range(3)], 2); g = np.stack([gaussian_filter(g[..., j], min(.6, k), mode='nearest') for j in range(3)], 2)
+        if C[2] and len(C[2]) > 1 and np.ptp(C[5], 0).max() > .02: vis = np.clip(g[..., 1] / (c[1] * .55), 0, 1)                      # (a round thing: its faces turn)
+        else: vis = np.clip(g[..., 1] / max(1e-4, c[1] * cos), 0, 1) if cos > .03 else np.zeros(g.shape[:2])
+        p = 2; Y0, Y1, X0, X1 = y0 - p, y1 + p, x0 - p, x1 + p; ys, xs = np.clip(np.arange(Y0, Y1), y0, y1 - 1) - y0, np.clip(np.arange(X0, X1), x0, x1 - 1) - x0; a, b = max(0, Y0), max(0, X0); RGB[a:Y1, b:X1] = ind[ys][:, xs][a - Y0:, b - X0:][:n - a, :n - b]; A1[a:Y1, b:X1] = vis[ys][:, xs][a - Y0:, b - X0:][:n - a, :n - b]
+    v = np.clip(RGB / top, 0, 1); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055); Image.fromarray((np.clip(v[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(out + name + '.png'); np.save(out + name + '-sun.npy', A1.astype(np.float16)); return RGB, A1      # (the sun's part goes in a picture of its own, a page a colour: as the fourth number of this one a browser darkens the other three by it)
+def write(out, objs):
+    for o in objs:                                                                               # (only the names of the paints go out: the game has its own)
+        for i, m in enumerate(o.data.materials):
+            n = m.name.replace('old:', ''); m.name = 'old:' + n
+            if n not in bpy.data.materials: bpy.data.materials.new(n)
+            o.data.materials[i] = bpy.data.materials[n]
+    bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in objs]; bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', use_selection=True, export_materials='EXPORT', export_image_format='NONE', export_normals=True, export_texcoords=True, export_attributes=False, export_animations=False, export_yup=True); print('OUT', out, os.path.getsize(out) // 1024, 'KB', flush=True)
+def round_look(out, eye, w=512, n=48, exposure=-.7):
+    """all that is seen from one spot, laid out flat: what the place's glass gives back"""
+    sc = bpy.context.scene; c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; c.data.type = 'PANO'
+    try: c.data.panorama_type = 'EQUIRECTANGULAR'
+    except Exception: c.data.cycles.panorama_type = 'EQUIRECTANGULAR'
+    c.location = (eye[0], -eye[2], eye[1]); c.rotation_euler = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_euler(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; r.resolution_x = w; r.resolution_y = w // 2; sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = exposure; r.image_settings.file_format = 'PNG'; r.filepath = out; bpy.ops.render.render(write_still=True); print('ENV', out, flush=True)
+def notes(M, out, sizes={}):
+    """the set's sheets and the notes of its paints, as the game reads them (src/props/baked.mjs)"""
+    from PIL import Image; AS = '/home/user/Encounters/assets/'; done = {}
+    def pic(p, nor=False):
+        if p not in done:
+            f = os.path.basename(p); n = 'ph_tx' + f.rsplit('.', 1)[0].replace('_diff', '').replace('_nor_gl', 'n').replace('_', '').lower(); im = Image.open(p); im = im.convert('RGBA' if im.mode == 'RGBA' else 'RGB').resize(sizes.get(f, (512, 512)), Image.LANCZOS); im.save(AS + n + '.webp', quality=86 if not nor else 90, method=4); done[p] = n
+        return done[p]
+    T = {}
+    for k, d in M.items():
+        e = dict(col=[round(float(c), 4) for c in d.get('col', (.8, .8, .8))])
+        if d.get('tex'): e['tex'] = pic(d['tex'])
+        if d.get('nor'): e['nor'] = pic(d['nor'], True); e['bump'] = round(d.get('bump', 1) * .9, 2)
+        if d.get('unlit'): e['unlit'] = 1; e['glow'] = d.get('glow', 1)
+        elif d.get('glow'): e['glow'] = d['glow']
+        if d.get('cut'): e['cut'] = 1
+        if d.get('kind') == 'pane': e.update(pane=d.get('alpha', .4), shine=1, f0=.05, lod=0.5, env=1.5, pow=300)
+        elif d.get('kind') == 'glass': e.update(shine=1, f0=.06, lod=0.5, env=1.5, pow=300)
+        elif d.get('metal', 0) > .3: e.update(shine=1, f0=.30, lod=3, env=1.2, pow=30)
+        elif d.get('rough', 1) < .5 and not d.get('unlit'): e.update(shine=1, f0=.04, lod=3 if d['rough'] > .3 else 1.5, env=1, pow=24 if d['rough'] > .3 else 90)
+        T[k] = e
+    json.dump(T, open(out, 'w')); print('sheets', len(done), sum(os.path.getsize(AS + n + '.webp') for n in done.values()) // 1024, 'KB')

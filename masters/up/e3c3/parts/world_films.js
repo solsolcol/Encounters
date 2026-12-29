@@ -32,6 +32,7 @@
        typewriter's keys, two solid end walls holding it up. Weathered cream concrete, dark glass behind the
        terraces, planters and air-conditioners on them, the name over the podium, Thai signs under it. Every floor
        of the tower is the same piece, so each part is ONE instanced mesh — a draw a part, not a draw a floor. */
+    let streetTidy = () => { }; const DAYT = ctx.props && ctx.props.place ? 0xeaf4d2 : 0x8a9a7a;      // (the trees' green: in the sun of the modelled street)
     const MALLX = new THREE.Group(); MALLX.position.set(FM.x, 0, FM.z); filmG.add(MALLX);
     /* v21.19 · the bus he comes in on: the day bus, his row (the right-hand side, its −z, a row behind the middle door)
        kept empty of the passengers the builder seats. He rides INSIDE it, so its glass is drawn from both sides (from
@@ -223,7 +224,9 @@
 
       // a tour coach in the bay at the kerb (the coaches to Hat Yai leave from here); the rain trees along the kerbs, kept out of his way
       const coachA = makeCoach(MALLX, -18, 6.4);
-      if (plantTrees) treeStands.push(plantTrees(MALLX, [[-24, 19.5], [-4, 20.4], [52, 20.2], [-40, 4.0], [-10, 4.0], [44, 3.8]].map(([x, z], i) => ({ x, y: 0, z, h: 7 + (i % 2) * 2 })), { seed: 33, tint: 0x8a9a7a, lowKeep: 0.7 }));
+      if (plantTrees) treeStands.push(plantTrees(MALLX, [[-24, 19.5], [-4, 20.4], [52, 20.2], [-40, 4.0], [-10, 4.0], [44, 3.8]].map(([x, z], i) => ({ x, y: 0, z, h: 7 + (i % 2) * 2 })), { seed: 33, tint: DAYT, lowKeep: 0.7 }));
+      /* (v35.0, R321: the street has its green: along the far pavement and the lawns behind it, and round the towers' feet) */
+      if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [[-70, 27], [-54, 31], [-36, 28], [-17, 33], [4, 29], [22, 34], [40, 28], [58, 32], [-76, -14], [-88, -24], [-73, -30], [-100, -12], [-116, -26], [-84, -40]].map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 4) * 1.3 })), { seed: 219, tint: DAYT, lowKeep: 0.55 }));
       /* ================= v21.15 · BEACH ROAD, FURNISHED (CP6, N7). What a road in front of Golden Mile has on it.
          THE MARKINGS: two lanes each way, dashed between them; a planted median with its edge lines; single yellow
          along the mall's kerb and double yellow along the far one; the coach bay's box; the zebra laid ACROSS the
@@ -291,7 +294,7 @@
           }
           const I = instAt(new THREE.IcosahedronGeometry(0.42, 1), fStd({ color: 0xffffff, roughness: 0.85 }), sh);
           const GR = [0x4a7838, 0x5e8a3e, 0x3c6a34, 0x6a8e44].map(c => new THREE.Color(c));
-          sh.forEach((_, k) => I.setColorAt(k, GR[(R() * GR.length) | 0])); I.instanceColor.needsUpdate = true; if (ctx.props) ctx.props.clumps(I, { fog: false, tint: 0xd6f5b0, high: 1.35, seed: 17 }); }
+          sh.forEach((_, k) => I.setColorAt(k, GR[(R() * GR.length) | 0])); I.instanceColor.needsUpdate = true; I.userData.stay = 1; if (ctx.props) { const q = ctx.props.clumps(I, { fog: false, tint: 0xd6f5b0, high: 1.35, seed: 17 }); if (q) q.then(L => { for (const o of L || []) o.userData.stay = 1; }); } }
 
         // ---- the zebra's beacons: amber globes on black-and-white poles, both kerbs and the refuge
         { const g = new THREE.Group(); MALLX.add(g);
@@ -430,6 +433,8 @@
               car.rotation.y = c.dir > 0 ? Math.PI : 0; car.position.set(c.x0, 0.0, c.z); car.visible = false; car.castShadow = false; car.receiveShadow = false;
               MALLX.add(car); mallCars.push({ car, x0: c.x0, dir: c.dir, v: c.v, wait: c.wait, go: c.go, lo: BR.x0 + 4, hi: BR.x1 - 4 });
             });
+          /* (v35.0, Chad's R332, R333: "Consider if your props all fit the singapore context": what drives by is what drives here: a taxi in our yellow at the crossing, the green double-decker, ordinary cars in the colours they are; each stands in the old one's place and goes where it goes) */
+          if (ctx.props && ctx.props.stood) { const K = { '-60': 'sedan', '-140': 'mpv', '-170': 'hatch', '-260': 'dd', '-380': 'compact', 120: 'taxi', 160: 'sedan', 190: 'suv', 330: 'van', 215: 'wagon', 400: 'taxi' }; mallCars.forEach((c) => { const k = K[c.x0] || 'sedan', f = 'ph_car' + k, q = ctx.props.dress(c.car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(R => { const L = (R || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { ctx.props.stood(m, { sun: FILM_MORN.key.slice(2), gain: 0.8, env: 'ph_gmcenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); } if (k === 'dd') c.car.userData.shade = { x: 6.5, z: 1.7, h: 4.4, box: [11.9, 4.3, 2.5] }; ctx.props.aside([c.car]); }); }); }
         }).catch(e => { if (ctx.loadFail) ctx.loadFail('cars', e); else console.warn('e3c3: the film\'s cars did not load', e); });
 
         // ---- the people: two walking (on the film's clock), a woman on her suitcase by the coaches, an auntie at the stop
@@ -450,7 +455,7 @@
                  mkRig's stool is (its top 0.1 m under the hips), with a second standing beside it */
               if (S.seat === 'bench') { r.group.position.y += 0.43 - (_v.y - 0.1); return; }
               const top = Math.max(0.3, _v.y - 0.1), cm = fStd({ color: 0x8a1c2a, roughness: 0.4 }), hm = fStd({ color: 0x1c1c1e, roughness: 0.5 });
-              const cs = new THREE.Group(); cs.position.set(S.x, 0, S.z); MALLX.add(cs);
+              const cs = new THREE.Group(); cs.position.set(S.x, 0, S.z); cs.userData.stay = 1; MALLX.add(cs);
               box(0.62, top, 0.34, 0, top / 2, -0.02, cm, cs, false); box(0.3, 0.035, 0.05, 0, top + 0.017, -0.02, hm, cs, false);
               box(0.42, 0.62, 0.24, 0.62, 0.31, 0.1, fStd({ color: 0x2a4a7a, roughness: 0.45 }), cs, false);   // a second, standing
               cyl(0.012, 0.012, 0.36, 0.62, 0.8, 0.1, hm, 6, cs);
@@ -458,9 +463,21 @@
             } }));
         }
 
+        /* THE STREET AS IT IS (29 Dec 2026, Chad's R321: "The golden mile building, and the surrounding buildings are not realistic enough. The surrounding buildings are really badly designed. I think the entire look needs to be significantly upgraded"; R324: "Most important for golden mile is to also
+           look at how it looks from street level"; R327: "Research the golden mile entrance, row of shops from street level from the outside"; and his six photographs): the whole of Beach Road modelled from photographs (masters/up/e3c3/street/set.py) and lit by light followed once. From this road the building is not its stepped
+           side: the ribbed podium with its yellow band and round windows, the star and the name, the shaded row of shops, the office bands, the golden columns, the tiled towers. What the film moves stays (his bus, the cars, the people, the trees, the hedge); everything drawn here before it stands behind it, laid aside, and is
+           drawn again only if the file never lands */
+        let streetOn = false, tidied = -1; const stays = (o) => { if (o.userData.stay || o === mallBusG || o === coachA || /^(trees|place:|dress:|props:shade)/.test(o.name) || mallCars.some(c => c.car === o)) return true; let sk = false; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; };
+        const oldStreet = () => MALLX.children.filter(o => !stays(o));
+        streetTidy = () => { if (!streetOn || tidied === MALLX.children.length) return; tidied = MALLX.children.length; const W = []; for (const o of oldStreet()) o.traverse(q => { if (q.isMesh) W.push(q); }); ctx.props.aside(W); };
+        const SUNWAY = FILM_MORN.key.slice(2), GAIN = 0.76, street = ctx.props && ctx.props.place && ctx.props.place(MALLX, 'ph_gmc', { light: ['ph_gmca', 'ph_gmcb', 'ph_gmcc'], shade: 'ph_gmcs', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, lamp: 0.92, with: oldStreet, then: () => {
+          streetOn = true; streetTidy(); ctx.props.dome(MALLX, { r: 118, y: -4, top: 0x3f78c0, mid: 0x86b4dc, low: 0xd4e2ea, cloud: 0.9, way: 0.35, light: 0xffffff, shade: 0xb4c4d2 }).userData.stay = 1;
+          for (const T of STREET_THINGS) { const q = ctx.props.dress(MALLX, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) { m.userData.stay = 1; ctx.props.stood(m, { sun: SUNWAY, gain: GAIN, env: 'ph_gmcenv', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: T[8] }); } }); } } });
+        /* HIS BUS (R332): one of ours, on the old one's own plan (masters/up/e3c3/street/bus.py), with the light that falls in it; those who ride in it stay in their seats */
+        if (ctx.props && ctx.props.place) { const riders = (o) => { let sk = !!o.userData.stay; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; }; ctx.props.place(mallBusG, 'ph_sgbus', { light: ['ph_sgbusa'], shade: 'ph_sgbuss', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, lamp: 1.0, still: false, with: () => mallBusG.children.filter(o => !riders(o)) }); }
         /* THE SUN ON BEACH ROAD (v35.0, Chad's R316, R319: "too bare and flat"): where his own light for this morning stands (FILM_MORN's key); every pole, rail, tree, sign, car and passer-by throws a shade, the bus the shade of a bus */
         if (ctx.props && ctx.props.sun) { mallBusG.userData.shade = { x: 6.5, z: 1.7, h: 3.3, box: [12.0, 2.95, 2.5] }; const of = (c) => { c.userData.shade = c.userData.shade || { x: 2.5, z: 1.2, h: 1.6 }; return c; };
-          ctx.props.sun(MALLX, { way: FILM_MORN.key.slice(2), dark: 0.40, fog: true, folk: true, men: () => [mallBusG, ...mallCars.filter(c => c.car.visible && Math.abs(c.car.position.x) < 42).map(c => of(c.car)), ...mallWalkers.map(w => w.r.group)], skip: (o) => o.position.z > 26 || mallCars.some(c => c.car === o),      // (the tall ones across the road would put all of it in their shade)
+          ctx.props.sun(MALLX, { way: FILM_MORN.key.slice(2), dark: 0.40, fog: true, folk: true, men: () => [mallBusG, ...mallCars.filter(c => c.car.visible && Math.abs(c.car.position.x) < 42).map(c => of(c.car)), ...mallWalkers.map(w => w.r.group)], skip: (o) => !!street || o.position.z > 26 || mallCars.some(c => c.car === o),      // (the tall ones across the road would put all of it in their shade)
             on: [{ at: [-36, 0.012, -3], u: [36, 0, 0], v: [0, 0, 28], px: 2048, edge: 0.0, soft: 0.05 }, { at: [0, 0.012, -3], u: [36, 0, 0], v: [0, 0, 28], px: 2048, edge: 0.0, soft: 0.05 }, { at: [-34, 3.8, 0.012], u: [64, 0, 0], v: [0, 5.2, 0], px: 2048, edge: 0.0, dark: 0.9 }] }); }
 
         // ---- THE NEIGHBOURS. West of the mall, along its side of the road: a podium under the office slab that
@@ -529,11 +546,11 @@
           box(6.4, 0.42, 0.3, 35.6, 0.21, -0.3, fStd({ color: 0xc9c2b2, roughness: 0.9 }), MALLX, false); }
         if (plantTrees) treeStands.push(plantTrees(MALLX, [[70, -30], [84, -34], [104, -36], [60, -70], [92, -66], [106, -92], [52, -84], [124, -60],
                                                            [-104, 3.6], [-138, 3.8], [-170, 3.6], [-60, 19.6], [-92, 20.2], [-126, 19.8], [-162, 20.4]]
-          .map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 3) * 1.6 })), { seed: 151, tint: 0x8a9a7a, lowKeep: 0.6 }));
+          .map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 3) * 1.6 })), { seed: 151, tint: DAYT, lowKeep: 0.6 }));
         /* v21.16: the garden's trees, their own stand — SMALL (4.4–5.6 m: a crown runs to its own height across, and the
            gap is 9 m between two walls), down its middle; none on a phone, whose frame never reaches the gap */
         if (plantTrees) treeStands.push(plantTrees(MALLX, [[34.6, -5.0], [36.2, -11.5], [34.8, -18], [36.4, -31], [35.0, -38], [36.2, -45]]
-          .map(([x, z], i) => ({ x, y: 0, z, h: 4.4 + (i % 3) * 0.6 })), { seed: 152, tint: 0x8a9a7a, lowKeep: 0 }));
+          .map(([x, z], i) => ({ x, y: 0, z, h: 4.4 + (i % 3) * 0.6 })), { seed: 152, tint: DAYT, lowKeep: 0 }));
       }
     }
 

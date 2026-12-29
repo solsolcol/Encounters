@@ -583,6 +583,7 @@
         FM, FILM_MORN, OWN,
         pockets(on) {
           filmG.visible = !!on;
+          if (on) streetTidy();                                           // (v35.0: what lands late of the drawn street goes behind the modelled one)
           for (const w of mallWalkers) w.r.group.visible = !!on;          // v21.15: their clocks stop with the pocket
           for (const r of mallSitters) r.group.visible = !!on;
         },

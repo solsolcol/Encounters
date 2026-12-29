@@ -109,7 +109,7 @@
       use.forEach((s, i) => {
         sitterStill(PASSENGERS[(i + deal) % PASSENGERS.length]).then(st => {
           if (!alive || !st) return;
-          const p = new THREE.Group(); p.position.set(s.x, s.y - st.seatDy - 0.012, s.z); p.rotation.y = -Math.PI / 2;
+          const p = new THREE.Group(); p.userData.stay = 1; p.position.set(s.x, s.y - st.seatDy - 0.012, s.z); p.rotation.y = -Math.PI / 2;
           for (const part of st.parts) { const m = new THREE.Mesh(part.geo, night ? part.night : part.day); m.castShadow = false; m.receiveShadow = false; p.add(m); }
           g.add(p);
         });
@@ -125,7 +125,7 @@
         const spec = s.who === 'sitwoman' ? { key: 'sitwoman', height: 1.2, idle: WIFE_SIT } : PASSENGERS[2];
         sitterStill(spec).then(st => {
           if (!alive || !st) return;
-          const p = new THREE.Group(); p.position.set(s.x, s.y - st.seatDy - 0.012, s.z); p.rotation.y = s.ry;
+          const p = new THREE.Group(); p.userData.stay = 1; p.position.set(s.x, s.y - st.seatDy - 0.012, s.z); p.rotation.y = s.ry;
           for (const part of st.parts) { const m = new THREE.Mesh(part.geo, part.day); m.castShadow = false; m.receiveShadow = false; p.add(m); }
           s.parent.add(p);
         });

@@ -1,0 +1,67 @@
+/* baked.mjs · A PLACE THAT BRINGS ITS OWN LIGHT, `ctx.props.place` (29 Dec 2026, Chad's R320 to R333: "Still looks like a 2000s game"; "better to replace them with real models"): a set modelled from photographs (tools/stage/kit.py, a chapter's masters/up/<ch>/<set>/set.py),
+   stood where the old one stood, lit by light that was followed once, by a machine with time for it, and kept in pictures: the sky's and what every wall and floor throws back (`light`, a page each), and how much of the sun each point sees (`shade`: one picture, a page a colour). Here the sun's own part is worked out fresh, by the relief of each surface,
+   so a rib, a tile and a kerb stay crisp; dark glass gives back the street that stands before it. One plain paint, no lamp of the chapter's touches it: the same few programs however many lamps burn, and nothing for a phone to add up
+     ctx.props.place(host, 'st_gmc', { light: ['st_gmca', ..] (the pages, in the order of the file's meshes a, b, c), shade: 'st_gmcs', env: 'st_gmcenv', sun: [x, y, z] toward it, warm: [r, g, b], gain, with: () => [the old things, laid aside once this stands], fog, then(group) })
+     ctx.props.stood(group or mesh, { up, low, sun }) a thing of somebody else's standing in such a place: lit by the light of its spot (what comes from above, from below, how much sun), not by the chapter's lamps
+   The file's paints say what they are in their own notes (`extras`): col, tex, nor, bump, glow, unlit, glass, cut */
+const V0 = '#include <common>\nvarying vec3 vBn;\nvarying vec3 vBp;', V1 = `#include <project_vertex>
+  { vec3 bn = normal; vec4 bp = vec4( transformed, 1.0 );
+  #ifdef USE_INSTANCING
+    bn = mat3( instanceMatrix ) * bn; bp = instanceMatrix * bp;
+  #endif
+  vBn = normalize( mat3( modelMatrix ) * bn ); vBp = ( modelMatrix * bp ).xyz; }`;
+const F0 = `#include <common>
+varying vec3 vBn; varying vec3 vBp; uniform vec3 uSd; uniform vec3 uSc; uniform float uTop; uniform vec4 uGl; uniform sampler2D uEnv; uniform vec3 uUp; uniform vec3 uLow; uniform float uVis;
+#ifdef USE_LIGHTMAP
+uniform sampler2D uSun; uniform vec3 uSel;
+#endif
+#ifdef B_NOR
+uniform sampler2D uNor; uniform float uBump;
+#endif
+vec2 bEq( vec3 d ) { return vec2( atan( d.z, d.x ) * 0.15915494 + 0.5, 0.5 - asin( clamp( d.y, -1.0, 1.0 ) ) * 0.31830989 ); }`;
+const F1 = `vec3 outgoingLight;
+  { vec3 N = normalize( vBn ); 
+  #ifdef B_TWO
+    N *= gl_FrontFacing ? 1.0 : -1.0;
+  #endif
+  vec3 V = normalize( cameraPosition - vBp );
+  #ifdef B_NOR
+    vec3 q0 = dFdx( vBp ), q1 = dFdy( vBp ); vec2 s0 = dFdx( vMapUv ), s1 = dFdy( vMapUv ); vec3 p1 = cross( q1, N ), p0 = cross( N, q0 ); vec3 T = p1 * s0.x + p0 * s1.x, B = p1 * s0.y + p0 * s1.y; float dt = max( dot( T, T ), dot( B, B ) ), k = dt == 0.0 ? 0.0 : inversesqrt( dt );
+    vec3 nm = texture2D( uNor, vMapUv ).xyz * 2.0 - 1.0; nm.xy *= uBump; nm.y = -nm.y; N = normalize( T * ( nm.x * k ) + B * ( nm.y * k ) + N * nm.z );
+  #endif
+  #ifdef USE_LIGHTMAP
+    vec3 ind = lightMapTexel.rgb * uTop; float vis = dot( texture2D( uSun, vLightMapUv ).rgb, uSel );
+  #else
+    vec3 ind = mix( uLow, uUp, N.y * 0.5 + 0.5 ); float vis = uVis;
+  #endif
+  float nl = max( dot( N, uSd ), 0.0 ); outgoingLight = diffuseColor.rgb * ( ind + uSc * ( nl * vis ) );
+  #ifdef B_SHINE
+    vec3 R = reflect( -V, N ); float fr = uGl.x + ( 1.0 - uGl.x ) * pow( 1.0 - clamp( dot( N, V ), 0.0, 1.0 ), 5.0 ), oc = clamp( dot( ind, vec3( 0.7 ) ) + vis * 0.6, 0.0, 1.0 );
+  #ifdef B_PANE
+    oc = 1.0; diffuseColor.a = clamp( diffuseColor.a + fr * 1.4, 0.0, 1.0 ); outgoingLight *= 0.6;
+  #endif
+    outgoingLight += textureLod( uEnv, bEq( R ), uGl.y ).rgb * ( fr * uGl.z * oc ) + uSc * ( vis * fr * pow( max( dot( R, uSd ), 0.0 ), uGl.w ) * uGl.w * 0.02 );
+  #endif
+  }`;
+export function bakedOf(THREE, { pic, load, has, keep, live, told, aside, dice, gl }) {
+  const pics = new Map(), white = () => { const t = keep(new THREE.DataTexture(new Uint8Array([128, 140, 150, 255]), 1, 1)); t.needsUpdate = true; return t; }; let WH = null; const plainPic = () => WH || (WH = white());
+  const tex = (k, how = {}) => { const id = k + (how.data ? '#' : ''); if (!pics.has(id)) pics.set(id, !has(k) ? Promise.resolve(null) : pic(k).then(dice((t) => { if (!live() || !t) return null; t = t.clone(); keep(t); t.flipY = false; t.wrapS = t.wrapT = how.edge ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.colorSpace = how.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; if (how.flat) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } else t.anisotropy = how.an || 4; t.needsUpdate = true; return t; }))); return pics.get(id); };
+  /* the one paint. e: what the file says of it; L: its light's picture, or null for a thing lit by its spot */
+  function paintOf(e, L, U, name, page = 0) {
+    const m = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...(e.col || [1, 1, 1])) })); m.name = 'place:' + name; m.userData.fromFile = 1; m.userData.placeOff = 1; if (U.fog === false) m.fog = false;
+    if (e.unlit) { m.color.multiplyScalar((e.glow || 1) * U.lamp); if (e.tex) { m.visible = false; tex(e.tex, { an: 8 }).then(t => { if (t) { m.map = t; m.visible = true; m.needsUpdate = true; } }); } return m; }
+    const u = { uSd: U.sd, uSc: U.sc, uTop: U.top, uEnv: U.env, uGl: { value: new THREE.Vector4(e.f0 == null ? 0.04 : e.f0, e.lod == null ? 3 : e.lod, e.env == null ? 1 : e.env, e.pow || 40) }, uUp: U.up, uLow: U.low, uVis: U.vis, uNor: { value: plainPic() }, uBump: { value: e.bump == null ? 1 : e.bump } };
+    if (e.glow) m.color.multiplyScalar(1 + e.glow);
+    if (L) { m.lightMap = L; m.lightMap.channel = 1; u.uSun = U.sun; u.uSel = { value: new THREE.Vector3(+(page % 3 === 0), +(page % 3 === 1), +(page % 3 === 2)) }; }
+    m.defines = {}; if (e.nor) m.defines.B_NOR = 1; if (e.shine) m.defines.B_SHINE = 1; if (e.two) { m.side = THREE.DoubleSide; m.defines.B_TWO = 1; } if (e.cut) { m.alphaTest = 0.34; } if (e.pane) { m.transparent = true; m.opacity = e.pane; m.depthWrite = false; m.defines.B_PANE = 1; }
+    if (e.map) m.map = e.map; else if (e.tex) { const t0 = plainPic(); m.map = t0; tex(e.tex, { an: e.an || 4 }).then(t => { if (t) m.map = t; }); } if (e.nor) tex(e.nor, { data: 1 }).then(t => { if (t) u.uNor.value = t; });
+    m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', V0).replace('#include <project_vertex>', V1); s.fragmentShader = s.fragmentShader.replace('#include <common>', F0).replace('vec3 outgoingLight = reflectedLight.indirectDiffuse;', F1); }; m.customProgramCacheKey = () => 'baked1' + Object.keys(m.defines).join(); return m; }
+  const light = (how) => { const d = new THREE.Vector3(...(how.sun || [0, 1, 0])).normalize(), g = how.gain || 1, w = how.warm || [1, 0.93, 0.82], U = { sd: { value: d }, sc: { value: new THREE.Vector3(...w).multiplyScalar((how.power || 1.46) * g) }, top: { value: (how.top || 1.7) * g }, env: { value: plainPic() }, up: { value: new THREE.Vector3(0.5, 0.55, 0.62).multiplyScalar(g) }, low: { value: new THREE.Vector3(0.3, 0.28, 0.26).multiplyScalar(g) }, vis: { value: 1 }, lamp: how.lamp || 1, fog: how.fog }; if (how.env) tex(how.env, { an: 1 }).then(t => { if (t) U.env.value = t; }); return U; };
+  /* the whole place */
+  function place(host, key, how = {}) { if (!has(key)) return null; const U = light(how), P = [].concat(how.light || []);
+    return Promise.all([load(key), tex(how.shade, { flat: 1, edge: 1, data: 1 }), ...P.map(k => tex(k, { flat: 1, edge: 1 }))]).then(dice(([g, sn, ...L]) => { if (!live() || !g || !sn || L.some(l => !l)) return null; U.sun = { value: sn }; const made = new Map(), out = []; g.updateMatrixWorld(true);
+      g.traverse(q => { if (!q.isMesh) return; let o = q, pg = -1; while (o && pg < 0) { const a = /_([a-h])$/.exec(o.name || '') || /_([a-h])(?:_\d+)?$/.exec(o.name || ''); if (a) pg = a[1].charCodeAt(0) - 97; o = o.parent; } if (pg < 0) pg = 0; const n = (q.material.name || '').replace('mat:', ''), id = pg + n; if (!made.has(id)) made.set(id, paintOf(q.material.userData || {}, L[Math.min(pg, L.length - 1)], U, n, pg)); q.material = made.get(id); q.castShadow = q.receiveShadow = false; if (how.still !== false) q.matrixAutoUpdate = false; if (/lane/.test(n)) { q.material.polygonOffset = true; q.material.polygonOffsetFactor = -2; q.material.polygonOffsetUnits = -4; } q.name = 'place:' + n; out.push(q); told.tris += (q.geometry.index ? q.geometry.index.count : q.geometry.attributes.position.count) / 3; told.drawn++; });
+      const was = how.with ? how.with() : null;      /* (asked before the new one stands among them) */ g.name = 'place:' + key; host.add(g); g.updateMatrixWorld(true); told.files++; if (was) { const W = []; for (const o of was) if (o) o.traverse(q => { if (q.isMesh || q.isSprite || q.isPoints || q.isLine) W.push(q); }); aside(W); } if (how.then) how.then(g, U); return g; })).catch(e => { console.warn('props: ' + key, e); return null; }); }
+  /* somebody else's model, lit by its spot */
+  function stood(root, how = {}) { const U = { ...light(how), up: { value: new THREE.Vector3(...(how.up || [0.5, 0.55, 0.62])) }, low: { value: new THREE.Vector3(...(how.low || [0.3, 0.28, 0.26])) }, vis: { value: how.vis == null ? 1 : how.vis } }, made = new Map(); root.traverse(q => { if (!q.isMesh || q.isSkinnedMesh) return; const one = (m) => { if (!m || m.userData.placeOff) return m; if (!made.has(m)) { const c = m.color || new THREE.Color(1, 1, 1), gl2 = /glass|window|windscreen/i.test(m.name || ''); made.set(m, paintOf({ col: [c.r, c.g, c.b], map: m.map || undefined, shine: (m.metalness > 0.35 || m.roughness < 0.45 || gl2) ? 1 : 0, f0: gl2 ? 0.07 : m.metalness > 0.35 ? 0.35 : 0.05, lod: m.roughness > 0.3 ? 3 : 1, two: m.side === THREE.DoubleSide ? 1 : 0, cut: m.alphaTest > 0 ? 1 : 0 }, null, U, 'stood')); if (m.transparent && m.opacity < 0.95) { const k = made.get(m); k.transparent = true; k.opacity = Math.max(m.opacity, 0.35); k.depthWrite = false; } } return made.get(m); }; q.material = Array.isArray(q.material) ? q.material.map(one) : one(q.material); q.castShadow = q.receiveShadow = false; }); return U; }
+  return { place, stood }; }
