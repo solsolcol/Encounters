@@ -65,7 +65,7 @@
   "polish": 0.17,
   "films": {
    "intro": {
-    "gain": 0.4
+    "gain": 0.55
    }
   }
  },
@@ -279,28 +279,32 @@
   "ao": 0.3,
   "floor": 0.9,
   "lee": 1,
-  "gain": 0.64,
+  "gain": 1.7,
   "at": {
    "1": {
     "name": "hall",
     "ao": 0.3,
     "floor": 0.9,
     "lee": 1,
-    "gain": 1.37
+    "gain": 1.37,
+    "lamps": 1
    },
    "2": {
     "ao": 0.3,
     "floor": 0.9,
     "lee": 1,
-    "gain": 1.49
+    "gain": 1.49,
+    "lamps": 1
    }
   },
   "polish": 0.2,
   "films": {
    "endA": {
-    "gain": 1.58
+    "gain": 1.58,
+    "lamps": 1
    }
-  }
+  },
+  "lamps": 0.6
  },
  "e3c4": {
   "name": "hall",
@@ -346,7 +350,7 @@
     "ao": 0.6,
     "floor": 0.7,
     "lee": 0.75,
-    "gain": 0.47
+    "gain": 0.56
    }
   }
  },
@@ -413,7 +417,7 @@
   "ao": 0.3,
   "floor": 0.9,
   "lee": 1,
-  "gain": 1.1,
+  "gain": 1.25,
   "at": {
    "1": {
     "ao": 0.3,

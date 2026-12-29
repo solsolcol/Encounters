@@ -4,7 +4,8 @@
 export const WHO_HEAD = `
 uniform highp sampler2DShadow plWt; uniform mat4 plWm; uniform vec4 plWk; uniform vec3 plWv; float plWs = 1.0;
 float plWho( vec3 p, vec3 n ) { if ( plWk.x <= 0.0 ) return 1.0; vec3 u = ( plWm * vec4( p + n * 0.015, 1.0 ) ).xyz * 0.5 + 0.5, e = min( u, 1.0 - u ); float f = smoothstep( 0.0, 0.06, min( e.x, min( e.y, e.z ) ) ); if ( f <= 0.0 ) return 1.0; float z = u.z - plWk.z, s = 0.0, j = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) * 6.2831853; vec2 c = vec2( cos( j ), sin( j ) ) * plWk.y; mat2 R = mat2( c.x, c.y, - c.y, c.x );
-  s += texture( plWt, vec3( u.xy + R * vec2( -0.33, -0.94 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( 0.89, -0.40 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( 0.62, 0.71 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( -0.52, 0.55 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( -0.95, -0.12 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( 0.08, -0.15 ), z ) );
+  s += texture( plWt, vec3( u.xy + R * vec2( -0.33, -0.94 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( 0.89, -0.40 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( -0.52, 0.55 ), z ) ); if ( s > 2.999 ) return 1.0; if ( s < 0.001 ) return 1.0 - plWk.x * f;      /* (three looks that agree are enough: most of a floor is wholly in the light, some of it wholly out of it; only the edge is looked at three times more) */
+  s += texture( plWt, vec3( u.xy + R * vec2( 0.62, 0.71 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( -0.95, -0.12 ), z ) ); s += texture( plWt, vec3( u.xy + R * vec2( 0.08, -0.15 ), z ) );
   return mix( 1.0, s / 6.0, plWk.x * f ); }
 float plHim( vec3 d ) { return plWs >= 1.0 ? 1.0 : mix( 1.0, plWs, smoothstep( 0.45, 0.92, dot( d, plWv ) ) ); }
 `;
