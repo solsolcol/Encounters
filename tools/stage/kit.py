@@ -127,7 +127,8 @@ class Set:
                 if y + row <= size: break
                 k *= max(0.9, math.sqrt(size / (y + row)) * 0.995)
             for j, i in enumerate(I):
-                L = s.C[i][4]; e = np.maximum(L.max(0), 1e-9); a, b = W[j] - 2 * pad; t = L / e * (a - 1, b - 1) + 0.5
+                L = s.C[i][4]; e = np.maximum(L.max(0), 1e-9); a, b = W[j] - 2 * pad; t = L / e * (a, b)      # (each point of light is taken half a point INSIDE its face: taken on its very rim, where the next face begins, it came out black, and every edge wore a drawn line: Chad's R334, "hard black edges and outlines")
+               
                 if tw[j]: t = t[:, ::-1]
                 s.uv1[i] = (t + pad + pos[j]) / size
             s.fill.append((y + row) / size); print('light sheet', pg, len(I), 'charts,', '%.1f' % k, 'points a metre, %.0f%% of its height' % (100 * (y + row) / size), flush=True)
