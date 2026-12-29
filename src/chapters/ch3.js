@@ -3555,11 +3555,12 @@
 
     // and he does look, because she told him to — and the hands she told
     // him to watch are mid-gesture when he does (v5.07)
-    step(8.7, () => { stage.medPlay('magic'); });
-    step(12.2, () => { stage.medPlay('idle3'); });
-    yawTo(9.1, 10.5, TO_AUNT, TO_MED, smoothK);
+    step(8.7, () => { stage.medPlay('magic', 1, 1.1); });      // (v35.0: gone into and out of by a body, not in a third of a second)
+    step(12.2, () => { stage.medPlay('idle3', 1, 2.6); });
+    const softK = (k) => { const a = k * k * (3 - 2 * k), b = k * k * k * (k * (k * 6 - 15) + 10); return a + (b - a) * 0.16; };      // (v35.0: his own look and back in his own time, each begun and ended a little rounder: under a degree beside it anywhere)
+    yawTo(9.1, 10.5, TO_AUNT, TO_MED, softK);
     pitchTo(9.1, 10.5, -0.05, -0.03, smoothK);
-    yawTo(10.5, 11.9, TO_MED, TO_AUNT, smoothK);
+    yawTo(10.5, 11.9, TO_MED, TO_AUNT, softK);
     sfx(9.8, 'drum', 0.45);
 
     sfx(13.9, 'v3ask');    // "Is it real, auntie?"
@@ -3580,7 +3581,7 @@
        the tent — away from the ritual, which is where it has been pointing
        since the film started. */
     yawTo(25.1, 27.3, TO_AUNT, TO_BACK, smoothK);
-    pitchTo(25.1, 27.3, -0.05, -0.10, smoothK);
+    pitchTo(25.1, 27.3, -0.03, -0.10, smoothK);      // (from where his look rests: it began a degree off, in one picture)
     camTo(25.1, 27.7, TABLE, { x: TABLE.x - 0.30, y: EYE, z: TABLE.z + 0.20 }, smoothK);
 
     /* The back row, empty, in the sun — and beyond it, through the open
@@ -3701,10 +3702,10 @@
      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. Two ways to look: near and held at the altar, and out into the white, where nothing holds it. */
   const LIFE = {
     intro: { hand: 0.5, look: 'film', focus: [[0, null], [28.0, { on: [-1.8, 0.6, 1.6], k: 0.85, blur: 2.5 }], [34.6, null]], at: [[34.3, { hand: 0.2 }], [37.4, {}]] },
-    endA: { hand: 0.25, walk: 1, focus: true, look: 'film' },
+    endA: { hand: 0.45, walk: 1, focus: true, look: 'film' },
     endB: { hand: 0.8, walk: 1, focus: true, look: 'film', blur: [[9.0, 10.9, { k: 2, far: 1.8 }]], at: [[9.0, { hand: 1.4 }], [14.4, { hand: 0.7 }]] },      // (blur: Chad's R299: he goes over backwards, and the room runs out from him)
-    endC: { hand: 0.45, focus: [[0, null], [2.0, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[25.0, { focus: null  }]] },
-    endD: { hand: 1.0, look: 'film', at: [[1.4, { hand: 1.4 }], [9.4, { hand: 0.5 }], [17.6, { hand: 0.3 }]] }
+    endC: { hand: 0.6, focus: [[0, null], [2.0, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[25.0, { focus: null  }]] },
+    endD: { hand: 1.0, look: 'film', at: [[1.4, { hand: 1.4 }], [9.4, { hand: 0.5 }], [17.6, { hand: 0.5 }]] }
   };
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch3 = Object.assign(DATA, {

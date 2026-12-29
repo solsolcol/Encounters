@@ -1883,7 +1883,7 @@
   const LIFE = {
     intro: { hand: 0.5, breath: 0.4, look: 'film', focus: [[0, null], [21.6, { on: [7.0, 1.62, 4.2], k: 0.55 }], [29.2, null]] },      // the camp sharp until he sees who is standing by the stores
     endA: { hand: 0.35, focus: [[0, null], [9.5, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[44.4, { hand: 0, focus: null  }]] },
-    endB: { hand: 0.35, focus: [[0, null], [10.5, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[32.5, { hand: 0, focus: null  }]] },
+    endB: { hand: 0.5, focus: [[0, null], [10.5, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[32.5, { hand: 0, focus: null  }]] },
     endC: { hand: 0.35, focus: [[0, null], [8.0, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[12.7, { hand: 0, focus: null  }]] },
     endD: { hand: 0.35, focus: [[0, null], [9.0, { on: 'face', k: 0.9, blur: 2.5 }]], look: 'film', at: [[27.3, { hand: 0, focus: null  }]] }
   };

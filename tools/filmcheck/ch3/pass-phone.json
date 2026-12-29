@@ -1,10 +1,10 @@
 {
  "chapter": "ch3",
- "asset": "ch3.3c628a4ca2.js",
- "sha1": "133eee1d99f84a4ec1515bc005db6fc70285f0ad",
- "build": "6b3c0c18353e044667c3db3c9bf9ca41039efa30",
- "at": "2026-12-28T15:43:11.404Z",
+ "asset": "ch3.f4defe6434.js",
+ "sha1": "e19db158d32cfb952611a902e846abc541761918",
+ "build": "8d59dc7c3dcba619d6f7526878d2c6499a922857",
+ "at": "2026-12-29T01:29:22.694Z",
  "films": 5,
- "known": 42,
- "meant": 16
+ "known": 39,
+ "meant": 12
 }

@@ -420,11 +420,12 @@
 
     // and he does look, because she told him to — and the hands she told
     // him to watch are mid-gesture when he does (v5.07)
-    step(8.7, () => { stage.medPlay('magic'); });
-    step(12.2, () => { stage.medPlay('idle3'); });
-    yawTo(9.1, 10.5, TO_AUNT, TO_MED, smoothK);
+    step(8.7, () => { stage.medPlay('magic', 1, 1.1); });      // (v35.0: gone into and out of by a body, not in a third of a second)
+    step(12.2, () => { stage.medPlay('idle3', 1, 2.6); });
+    const softK = (k) => { const a = k * k * (3 - 2 * k), b = k * k * k * (k * (k * 6 - 15) + 10); return a + (b - a) * 0.16; };      // (v35.0: his own look and back in his own time, each begun and ended a little rounder: under a degree beside it anywhere)
+    yawTo(9.1, 10.5, TO_AUNT, TO_MED, softK);
     pitchTo(9.1, 10.5, -0.05, -0.03, smoothK);
-    yawTo(10.5, 11.9, TO_MED, TO_AUNT, smoothK);
+    yawTo(10.5, 11.9, TO_MED, TO_AUNT, softK);
     sfx(9.8, 'drum', 0.45);
 
     sfx(13.9, 'v3ask');    // "Is it real, auntie?"
@@ -445,7 +446,7 @@
        the tent — away from the ritual, which is where it has been pointing
        since the film started. */
     yawTo(25.1, 27.3, TO_AUNT, TO_BACK, smoothK);
-    pitchTo(25.1, 27.3, -0.05, -0.10, smoothK);
+    pitchTo(25.1, 27.3, -0.03, -0.10, smoothK);      // (from where his look rests: it began a degree off, in one picture)
     camTo(25.1, 27.7, TABLE, { x: TABLE.x - 0.30, y: EYE, z: TABLE.z + 0.20 }, smoothK);
 
     /* The back row, empty, in the sun — and beyond it, through the open
