@@ -15249,9 +15249,12 @@ if (typeof CH.build !== 'function') {
    its chapter by its address, where that lamp never stood. A chapter that declares this has no lamp at the scene's top but the engine's three and what its own world lays there: whatever another world left is taken out
    before this one is built, and laid back for the next that does not declare it, so that no chapter is changed by a chapter played before it. Absent: nothing is touched */
 const LAMPS = { engine: new Set(scene.children.filter(o => o.isLight)), aside: [], others: new Set() };
+/* v35.0 (29 Dec 2026, Chad's R345: "Is it because there is that issue from ep 1 chp 1 where the fire light stays on throughout the entire game? And alters all the lighting ?"): IT IS SO FOR EVERY CHAPTER NOW, said or not. He had once said to leave that lamp (4 Dec 2026); asked again by himself, with one look wanted in every chapter, it is out: whoever came from the title had an orange
+   lamp in the room that no picture of ours ever showed. Chapter 1 played again has one fire, not two. Only a chapter that says `ownLamps: false` keeps what another left */
+const ownsLamps = (ch) => !(ch.render && ch.render.ownLamps === false);
 function ownLamps(ch) {
   while (LAMPS.aside.length) scene.add(LAMPS.aside.shift());
-  if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
+  if (ownsLamps(ch)) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
 /* v35.0 · THE HUNDRED-AND-THIRTIETH SEAM, `stage.faced` (Chad's R307, 28 Dec 2026: "facial animations", inside his own shots): THE PEOPLE OF EPISODES 1 TO 4 WITH FACES THAT MOVE, said by a stage in a few words and laid on by the engine: all of how is in src/faces/plain.mjs. The body drawn is the file he sent, untouched; when a line is said is read off the film's own
@@ -24686,7 +24689,7 @@ function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow
 }
 const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
 /* (v34.0, the 114th seam: a chapter that says its lamps are its own keeps a list of its own on the device: the one from before was learnt with chapter 1's burner standing in it, and each count on it is the whole scene made again under the curtain, for a light that comes no more) */
-const lightMemMine = () => lightMemKey() + (CH.render && CH.render.ownLamps ? ':own' : '');
+const lightMemMine = () => lightMemKey() + (ownsLamps(CH) ? ':own' : '');
 /* (24 Dec 2026, the wait before the finale's opening measured: 4.3 s of its 18.9 went on ONE state, no light of any kind. The finale's play is drawn with every light hidden, and says so (`render: { noLight: true }`); its rooms' own programs are
    made by the mirrors' pass under the same curtain, and asked for by name ahead of it (THE PROGRAMS ASKED FOR AHEAD, below). This list made the WHOLE scene over again in that state besides, everything a film alone shows with it, 36 programs nothing is ever
    drawn with. So a chapter that says it has its state of none from there: its seeds have it no longer, and a device neither remembers it nor asks for one an older visit left. Every other chapter's list is what it always was) */

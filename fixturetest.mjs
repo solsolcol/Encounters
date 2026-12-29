@@ -5199,17 +5199,18 @@ out.fixtureTeaching = await p.waitForFunction(() =>
   null, { timeout: 60000 }).then(() => true).catch(() => false);
 
 /* v34.0 (25 Dec 2026, the hundred-and-fourteenth seam) · A CHAPTER'S LAMPS ARE ITS OWN (`render.ownLamps`): a lamp another chapter's world left at the scene's top is taken out before the world of a chapter that declares
-   it is built, the engine's own three let be; the next chapter that does not declare it finds the lamp where it was left (absent: as it always was), the fixture without its word and chapter 1 alike */
+   it is built, the engine's own three let be; since 29 Dec 2026 (Chad's R345) of every chapter's, said or not; only one that says `ownLamps: false` finds the lamp where it was left */
 const ownLampsProof = await p.evaluate(() => {
   const E = window.__enc, C = window.__CHAPTERS__.chtest, had = C.render, on = (L) => E.scene.children.includes(L), lamp = E.scene.children.find(o => o.isDirectionalLight), three = E.scene.children.filter(o => o.isLight && !o.isPointLight && !o.isSpotLight), R = {};
   const L = lamp.clone(); L.intensity = 0.001; E.scene.add(L); R.laid = on(L) && three.length === 3;
   E.rebuildStage(); R.taken = !on(L); R.engineKept = three.every(on);
-  C.render = { phoneRatio: had.phoneRatio }; E.rebuildStage(); R.absentAsItWas = on(L) && three.every(on);
+  C.render = { phoneRatio: had.phoneRatio, ownLamps: false }; E.rebuildStage(); R.saidNoKeepsIt = on(L) && three.every(on);
+  C.render = { phoneRatio: had.phoneRatio }; E.rebuildStage(); R.absentTakesItToo = !on(L) && three.every(on);      // (29 Dec 2026, Chad's R345: so for every chapter)
   C.render = had; E.rebuildStage(); R.takenAgain = !on(L);
-  E.rebuildStage(window.__CHAPTERS__.ch1); R.backForAnother = on(L) && three.every(on); E.scene.remove(L);
+  E.rebuildStage(window.__CHAPTERS__.ch1); R.goneForAnother = !on(L) && three.every(on); E.scene.remove(L);
   /* (and the light states a device learnt while that lamp still stood in the chapter are not made again for it) */
   const KEY = 'mz.encounters.lightsets', N = '2,9,0,0,1,0,0,0', was = localStorage.getItem(KEY);
-  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); R.oldListPassed = !E.lightMem().includes(N); C.render = { phoneRatio: had.phoneRatio }; R.absentKeepsIts = E.lightMem().includes(N); } finally { C.render = had; if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); }
+  try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); R.oldListPassed = !E.lightMem().includes(N); C.render = { phoneRatio: had.phoneRatio, ownLamps: false }; R.saidNoKeepsIts = E.lightMem().includes(N); } finally { C.render = had; if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); }
   return R;
 }).catch(e => ({ threw: String(e && e.message || e) }));
 K.ownLampsSeam = Object.values(ownLampsProof).every(v => v === true); if (!K.ownLampsSeam) console.log('own lamps proof parts:', JSON.stringify(ownLampsProof));
