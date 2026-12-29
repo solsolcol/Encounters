@@ -1,5 +1,6 @@
 /* sky.mjs · REAL CLOUDS IN HIS OWN SKIES (28 Dec 2026; Chad's R308, R314): every older chapter's sky was one plain gradient. The gradient stays, colour for colour: into it are laid the clouds of two photographed skies (Poly Haven, CC0; tools/place/clouds.py: how much cloud, how light), lit in the colours the chapter's own daylight has: its key light on their bright side,
    its zenith in their shade; by night faintly, from the city under them. `lay(d)`: told the daylight each time it changes (main.js applyDaylightD); the photograph is fetched the first time a sky asks for it, and until it is here the sky is the gradient it was */
+import { dicedAll } from './dice.mjs';
 const PARS = 'uniform sampler2D skyC; uniform vec3 skyA; uniform vec3 skyL; uniform vec3 skyD; varying vec3 vSkyDir;\n';
 const LAY = `
 { vec3 d = normalize( vSkyDir ); float el = asin( clamp( d.y, -1.0, 1.0 ) ) * 57.29578; if ( skyA.x > 0.0 && el > 0.0 ) { float v = clamp( 1.0 - el / 79.2, 0.003, 0.997 ), u = atan( d.z, d.x ) * 0.15915494 + skyA.y;
@@ -11,5 +12,5 @@ export function skyLib(THREE, { dome, load, off = false, puffs = null }) {
   function lay(d) { last = d; if (off || !on || !d || !d.stops) return; h.set(d.stops[0][1]); mid.set(d.stops[Math.min(d.stops.length - 1, Math.floor(d.stops.length / 2))][1]); z.set(d.stops[d.stops.length - 1][1]); k.setHex(d.key[0]); const Lh = Math.max(lum(h), lum(mid)), day = Math.max(0, Math.min(1, (Lh - 0.03) / 0.25)), kind = lum(mid) > 0.16 ? 'day' : 'eve'; told.kind = kind;
     const q = h.clone().lerp(k, 0.45), want = Math.min(0.98, Lh * 1.3 + 0.022), s = want / Math.max(1e-3, lum(q)); U.skyL.value.setRGB(Math.min(1, q.r * s), Math.min(1, q.g * s), Math.min(1, q.b * s)); U.skyD.value.copy(mid).lerp(h, 0.35).multiplyScalar(0.86); const amount = 0.42 + 0.53 * day; const t = got.get(kind);
     if (t && t.image) { U.skyC.value = t; U.skyA.value.set(amount, kind === 'day' ? 0.62 : 0.18, 0); told.on = +amount.toFixed(2); if (puffs) puffs.visible = false; } else { U.skyA.value.x = 0; if (!got.has(kind)) { got.set(kind, {}); load('sky_' + kind).then(t => { if (!t) return; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.format = THREE.RedFormat; t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.anisotropy = 1; t.needsUpdate = true; got.set(kind, t); if (last) lay(last); }).catch(() => { }); } } }
-  return { lay, told, set(v) { on = v && !off; if (!on) { U.skyA.value.x = 0; told.on = 0; } else if (last) lay(last); } };
+  return dicedAll({ lay, told, set(v) { on = v && !off; if (!on) { U.skyA.value.x = 0; told.on = 0; } else if (last) lay(last); } });
 }

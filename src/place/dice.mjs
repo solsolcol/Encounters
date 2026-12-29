@@ -1,0 +1,5 @@
+/* dice.mjs · WHAT IS ADDED TO A CHAPTER DRAWS NOTHING FROM THE CHAPTER'S OWN DICE (29 Dec 2026; the standing rule of v6.15: "a cosmetic addition gets its own stream so signed-off feel stays bit-identical"). three gives every shape, paint and picture it makes a name drawn from Math.random; every window, shade and picture laid over an older chapter
+   while it is built drew four numbers a piece out of the row its papers, smoke and leaves are thrown by, and they lay elsewhere. `ownDice(f)`: the same function, its numbers drawn from here */
+let s = (Date.now() ^ 0x9e3779b9) >>> 0 || 1; const roll = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+export const ownDice = (f) => function () { const r = Math.random; if (r === roll) return f.apply(this, arguments); Math.random = roll; try { return f.apply(this, arguments); } finally { Math.random = r; } };
+export const dicedAll = (o, ...not) => { for (const k of Object.keys(o)) { const d = Object.getOwnPropertyDescriptor(o, k); if (d && typeof d.value === 'function' && !not.includes(k)) o[k] = ownDice(d.value); } return o; };

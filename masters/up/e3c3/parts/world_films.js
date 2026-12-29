@@ -212,7 +212,7 @@
         // the trailing ones, down the parapet's face from its top
         { const tg = new THREE.BoxGeometry(1.0, 0.7, 0.06); tg.translate(0, -0.35, 0);
           const T9 = instS(tg, fStd({ color: 0x3e6a30, roughness: 0.9 }), trail.map(t => [t[0], t[1] + 0.35, t[2], t[3]])); if (ctx.props) ctx.props.clumps(T9, { hang: true, fog: false, tint: 0xc4e69c, wide: 1.1, high: 1.15, seed: 11 }); }
-        const A9 = inst(new THREE.BoxGeometry(0.85, 0.6, 0.34), fStd({ color: 0xd9d6cf, roughness: 0.6 }), ac.length, k => ac[k]); if (ctx.props) ctx.props.swap(A9, 'ph_aircon', { fit: 'w', fog: false });
+        const A9 = inst(new THREE.BoxGeometry(0.85, 0.6, 0.34), fStd({ color: 0xd9d6cf, roughness: 0.6 }), ac.length, k => ac[k]); if (ctx.props) ctx.props.swap(A9, 'aircon', { fog: false });
         const P9 = inst(new THREE.IcosahedronGeometry(0.3, 0), fStd({ color: 0x5d8a44, roughness: 0.85, flatShading: true }), pot.length, k => pot[k]); if (ctx.props) ctx.props.clumps(P9, { fog: false, tint: 0xd6f5b0, high: 1.6, seed: 13 });
       }
 

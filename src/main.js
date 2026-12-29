@@ -12,6 +12,7 @@ import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, 
 import CHLOOKS from './place/looks.json';
 import { skyLib } from './place/sky.mjs';
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
+import { ownDice } from './place/dice.mjs';    // v35.0: what is added to a chapter draws nothing from the chapter's own dice
 import { handLib } from './place/hand.mjs';    // v35.0: REAL SKIN ON HIS OWN HAND, and the light of the place on it (the hundred-and-twenty-ninth seam's)
 import { propsLib } from './props/index.mjs';    // v35.0: A THING OF THE CHAPTER'S DRAWN BY A BETTER ONE (the hundred-and-twenty-eighth seam)
 import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
@@ -1268,7 +1269,7 @@ const SKY_NIGHT = {
    updateViewmodel() re-asserts intensity EVERY FRAME (that is how the burner
    warmth breathes), so a one-time set inside applyDaylight would be undone
    within sixteen milliseconds — the frame reads these instead. */
-const SKYC = skyLib(THREE, { dome: sky.children[0], puffs: cloudGroup, load: (n) => (HOSTED && ASSET_MAP[n] ? loadImageTexture(n, 'image/jpeg') : Promise.resolve(null)), off: /[?&]opt=[^&]*place:0/.test(location.search) });      // v35.0 (R308, R314): real clouds in his own skies (src/place/sky.mjs); laid where a chapter stands in src/place/looks.json, else the gradient it was
+const SKYC = ownDice(skyLib)(THREE, { dome: sky.children[0], puffs: cloudGroup, load: (n) => (HOSTED && ASSET_MAP[n] ? ownPicture(n, 'image/jpeg') : Promise.resolve(null)), off: /[?&]opt=[^&]*place:0/.test(location.search) });      // v35.0 (R308, R314): real clouds in his own skies (src/place/sky.mjs); laid where a chapter stands in src/place/looks.json, else the gradient it was
 const VM_REST = { hemi: 0.55, key: 0.50 };
 let vmLightsLive = false;                  // they are built later in the file
 let skyStars = 1;                          // read by the frame, to skip the twinkle
@@ -1331,6 +1332,9 @@ applyDaylight();          // whichever chapter booted — ch1's night is the def
    Resolves to NULL rather than throwing when the bytes never arrive, because
    every caller has a drawn placeholder to fall back on. Art that fails to
    download must cost the player nothing but the art.                      */
+/* (v35.0) what is made for the look laid over an older chapter is thrown by its own dice (src/place/dice.mjs): its papers and smoke lie where they lay */
+const own24 = (f) => (LOOK24[Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === CH)] ? ownDice(f) : f)();
+const ownPicture = (name, mime = 'image/webp') => assetBytes(name, true).then(b => createImageBitmap(new Blob([b], { type: mime }))).then(ownDice(im => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t; })).catch(() => null);
 function loadImageTexture(name, mime = 'image/webp') {
   return assetBytes(name, true)
     .then(bytes => createImageBitmap(new Blob([bytes], { type: mime })))
@@ -3498,7 +3502,8 @@ function gradeFilm(d) {
   if (within || (d && lifeFilm && lifeFilm.dark && lifeFilm.t < 0.5)) { grade.cur = grade.to; grade.from = grade.to = null; grade.t = 1; }
 }
 function gradeBuild() {
-  if (grade.mesh) return;
+  if (grade.mesh) return; own24(gradeBuildIn); }
+function gradeBuildIn() {
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
@@ -3641,7 +3646,8 @@ void main() {
   gl_FragColor = sharp ? vec4(0.0, 0.0, own.x * fBlur < 0.5 ? vec2(0.0) : vec2(1.0, own.x)) : vec4(own, 0.0, 0.0);
 }`;
 function focusEdgeBuild() {
-  if (focus.em) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 }, strict: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
+  if (focus.em) return; own24(focusEdgeBuildIn); }
+function focusEdgeBuildIn() { gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 }, strict: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
   focus.em = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.em.frustumCulled = false; focus.es = new THREE.Scene(); focus.es.add(focus.em);
 }
 function focusEdgeDraw(rt, sn = focus.es) {
@@ -3660,7 +3666,8 @@ void main() {
   gl_FragColor = vec4(0.0, g, 0.0, 1.0);
 }`;
 function focusNearBuild() {
-  if (focus.nm) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { tex: { value: null }, way: { value: 0 }, most: { value: 2 }, per: { value: 1 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_NEAR, depthTest: false, depthWrite: false, toneMapped: false });
+  if (focus.nm) return; own24(focusNearBuildIn); }
+function focusNearBuildIn() { gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { tex: { value: null }, way: { value: 0 }, most: { value: 2 }, per: { value: 1 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_NEAR, depthTest: false, depthWrite: false, toneMapped: false });
   focus.nm = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.nm.frustumCulled = false; focus.ns = new THREE.Scene(); focus.ns.add(focus.nm);
 }
 function focusNearPass(U) {
@@ -15111,11 +15118,11 @@ const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () =
 const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE, { scene, camera, studio: () => { const k = scene.environment ? scene.environmentIntensity : 0; for (let i = 0; i < 3; i++) studioNow[i] = STUDIO[i] * k; return studioNow; }, alien: (o) => LAMPS.others.has(o), tall: () => renderer.domElement.height });
 /* v35.0 · THE HUNDRED-AND-TWENTY-NINTH SEAM (Chad's R307 and R308, 28 Dec 2026): THE PLACE'S OWN LIGHT AND SHADE. Every chapter that has a `place_<key>.bin` (worked out from its own walls and things by tools/place) has the soft dark where two things meet, the shade a roof or a tree throws, less sky under cover: laid in the paint that is there, no light added, nothing of the chapter touched. No file: to the last bit as before */
 /* (a paint made in a chapter's code is called by the name the chapter gives it, laid on by the build, so that src/place knows a wall's paint from a table's) */
-window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.name = n; return m; };
-const PLACE = placeLib(THREE, { scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
-const HAND = handLib(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
+window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.userData.nm = n; return m; };      // (in a place of its own, where nothing else reads it: a paint's `name` says to the checks which paint it is)
+const PLACE = ownDice(placeLib)(THREE, { scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
+const HAND = ownDice(handLib)(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
-const PROPS = propsLib(THREE, { scene, pic: (k) => loadBeside(k, loadImageTexture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
+const PROPS = ownDice(propsLib)(THREE, { scene, pic: (k) => loadBeside(k, ownPicture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
 placeNow = () => PLACE.told.at;
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
