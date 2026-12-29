@@ -340,7 +340,8 @@ A = {
  334: [('Say what the black outlines are', 'doing', ''), ('Take them away everywhere, a soft shade in their place', 'doing', '')],
  335: [("The bus's seats made again as real ones", 'doing', '')],
  336: [('Say what the picture was', 'said', ''), ('The cartoon look gone: no lines, real contrast, colours measured from his photographs', 'doing', '')],
- 337: [('Say what happened to the ferry between the two pictures', 'doing', '')],
+ 337: [('Say what happened to the ferry between the two pictures', 'said', 'Nothing was changed: the same files (18:37) in both pictures; the second was its middle blown up 2.5 times to find the black lines, which were there before, too small to see')],
+ 338: [("Say which pictures were Blender's", 'said', ''), ('Every picture says BLENDER or THE GAME', 'doing', ''), ("The game's picture brought to Blender's of the same shot", 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost). Since 240 the lobby itself: a stone floor that gives the light back, a real glass front, nothing glowing in mid-air (9 of 9 for the new)", 'live'),
