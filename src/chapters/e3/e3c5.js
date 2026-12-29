@@ -8085,7 +8085,7 @@
      old one stood; the old ones stay behind them, laid aside, and are drawn again only if the file never lands. H: { mallG, shopG, shell: the old room's floor, ceiling, walls, lamps and frame }; what others modelled: [file, x, y, z, turn, size, light from above, from below] */
   function insideAsItWas(ctx, THREE, H) {
     const P = ctx.props, KEY = 'ph_gmev', GAIN = 1.55, TOP = 2.4; if (!P || !P.place) return null;
-    const THINGS = [[]];
+    const THINGS = [];
     const stays = (o) => { if (o.userData.stay || /^(place:|dress:|props:)/.test(o.name)) return true; let k = false; o.traverse(q => { if (q.isSkinnedMesh || q.userData.stay) k = true; }); return k; };
     const lit = { who: 0.62, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [[[-14.05, 0, -0.05], [14.05, 3.6, 5.05], [0, 1.5, 2.5]], [[-4.55, -0.05, -7.05], [4.55, 2.9, 0], [0, 1.45, -3.2]]] };
     return P.place(H.mallG, KEY, { ...lit, light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, with: () => [...H.shell, ...H.mallG.children.filter(o => !stays(o))], then: () => {

@@ -978,6 +978,14 @@ let shadowDirty = 4;
 const redoShadows = () => { shadowDirty = 3; };
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.42;
+/* THE FILM'S OWN CURVE, `render.film` (v35.0, the hundred-and-thirty-second seam; Chad's R340 and R341, 29 Dec 2026: "Blender still looks so much better than the actual game..."; "Whats needed to make the graphics of the game look more like blender? ... Bear in mind phones still need to be able to run it smoothly"): how much light becomes how much
+   picture. The curve above gives a bright wall and a white shirt both the whitest white and a face its lamp's colour; Blender's own (AgX with its medium-high contrast: config.ocio, the light's logarithm turned by 1.2 about middle grey, then the film's S) keeps them apart, as a camera does, and costs a phone nothing: a few sums in place of a few others.
+   A chapter that declares `render: { film: 1.9 }` has it for everything it draws, people and lamps and his own hands; the number is how long the picture is exposed (1.9 keeps a middle grey as bright as the curve above has it). Declared by nobody, not one line of it is in any program */
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) {
+	color = mat3( 0.856627153315983, 0.137318972929847, 0.11189821299995, 0.0951212405381588, 0.761241990602591, 0.0767994186031903, 0.0482516061458583, 0.101439036467562, 0.811302368396859 ) * ( LINEAR_SRGB_TO_LINEAR_REC2020 * ( color * toneMappingExposure ) );
+	color = ( log2( max( color, 1e-10 ) ) + 2.473931 ) * 1.2 - 2.473931; color = agxDefaultContrastApprox( clamp( ( color + 12.47393 ) / 16.499999, 0.0, 1.0 ) );
+	color = mat3( 1.1271005818144368, -0.1413297634984383, -0.14132976349843826, -0.11060664309660323, 1.157823702216272, -0.11060664309660294, -0.016493938717834573, -0.016493938717834257, 1.2519364065950405 ) * color;
+	return clamp( LINEAR_REC2020_TO_LINEAR_SRGB * pow( max( color, 0.0 ), vec3( 2.2 ) ), 0.0, 1.0 ); }`);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 // Metal needs something to reflect. RoomEnvironment is a tiny procedural
@@ -1446,11 +1454,13 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { readAside: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { readAside: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
-  if (m) for (const kv of decodeURIComponent(m[1]).split(',')) { const [k, v] = kv.split(':'); if (k in OPT) OPT[k] = v !== '0'; } }
+  if (m) for (const kv of decodeURIComponent(m[1]).split(',')) { const [k, v] = kv.split(':'); if (k in OPT) OPT[k] = k === 'film' ? +v : v !== '0'; } }
+/* (render.film, above: `?opt=film:1.9` tries it on any chapter, `film:0` takes it off) */
+function filmSync() { const f = OPT.film === null ? (CH && CH.render && CH.render.film) || 0 : OPT.film; renderer.toneMapping = f ? THREE.CustomToneMapping : THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = f || 1.42; } filmSync();
 /* (v26.11) A CHAPTER'S OWN SWITCHES live in this table too, so the address turns them off the same way; a chapter
    reads one through ctx.opt(key) and never writes it. onePass: episode 4 chapter 3's flat see-through cards drawn in
    one pass (its b_world1.js ONEPASS); noGarbage: its frame's lists kept and refilled where they were made anew
@@ -23994,7 +24004,7 @@ function setChapter(key) {
   Object.assign(BOUNDS, CH.bounds);
   applyGhostTerritory();           // her reach is the new chapter's, not the old one's
   wxReset();                       // v24.0 (CP13): a lightning flash still live gives its lights back first ...
-  applyDaylight();                 // and so is the time of day
+  filmSync(); applyDaylight();     // and so is the time of day
   applyRender();                   // and its drawing budget on a phone (v26.1, the forty-ninth seam)
   kitReset();                      // v7.0: and the play kit starts clean for it
   HEAR.drop();                     // v35.0 (seam 124): nor anything of a film still going down
