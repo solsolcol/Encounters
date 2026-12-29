@@ -6,7 +6,7 @@
     flare.position.set(HIS.x, 48, -70); world.add(flare); owned.push(flare);
     const flareBall = new THREE.Mesh(new THREE.SphereGeometry(0.5, 8, 6),
       nfm({ color: 0xfff6e0, emissive: 0xfff0c0, emissiveIntensity: 3, transparent: true, opacity: 0 }));
-    flareBall.position.copy(flare.position); world.add(flareBall);
+    flareBall.position.copy(flare.position); world.add(flareBall); flareBall.userData.smoke = true;      // (never twice in one place: tools/cells.mjs leaves it and its smoke out of the list of what stands here)
     /* v13.2, Chad: "the thing that shoots into the air, make it look more
        like a smokey bright red trail shooting into the sky, lighting up the
        sky." The climb had a white spark and nothing behind it, so what the
@@ -46,7 +46,7 @@
            caught by a matrix freeze (the v8.8 law, stated beside the thing
            it protects) */
         m.userData.moves = true;
-        world.add(m); trail.push({ m, t: 1e9, s0: 1, hot: 0 });
+        m.userData.smoke = true; world.add(m); trail.push({ m, t: 1e9, s0: 1, hot: 0 });
       }
     }
     let trailN = 0, trailWall = 0, trailDrop = 0;
