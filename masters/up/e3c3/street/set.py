@@ -61,7 +61,7 @@ def podium():
             for yy in (1.05, .55): S.tube('steel', [(a, y0 + yy, z - .06), (b, y0 + yy, z - .06)], .028)
             for i in range(int((b - a) / 1.5) + 1): x = a + i * (b - a) / int((b - a) / 1.5); S.cyl('steel', (x, y0, z - .06), (x, y0 + 1.05, z - .06), .022, 6, caps=False)
     q('rib', (B0, YA, PF), (B0, YA, FZ), (B0, Y3, FZ), (B0, Y3, PF)); q('yellow', (B0, Y3, PF), (B0, Y3, FZ + .03), (B0, Y4, FZ + .03), (B0, Y4, PF)); q('grey', (B0, Y4, PF), (B0, Y4, FZ + .03), (B0, Y5, FZ + .03), (B0, Y5, PF))
-    S.lathe('white', (hx, hy, FZ + .012), 'z', [(hr - .02, 0), (0, 0)], 48); star(hx, hy, FZ + .01); S.text('gold', '5001 GOLDEN MILE COMPLEX', F + 'Jost.ttf', .74, (13.62, YA + .44, FZ), width=7.9, depth=.09, space=1.12); S.text('gold', '黄金坊', F + 'NotoSansSC.ttf', .62, (18.62, YA + .42, FZ), width=1.5, depth=.09)
+    S.lathe('white', (hx, hy, FZ + .012), 'z', [(hr - .02, 0), (0, 0)], 48); star(hx, hy, FZ + .01); S.text('gold', '5001 GOLDEN MILE COMPLEX', F + 'Jost.ttf', .74, (13.62, YA + .44, FZ), width=7.9, depth=.09, space=1.12); S.text('gold', '黄金坊', F + 'NotoSansSC-gmc.ttf', .62, (18.62, YA + .42, FZ), width=1.5, depth=.09)
     for i in range(16):                                                                         # the round windows
         x = -60.6 + i * 4.32
         if x < B0 - 2: ring(x, 11.2, PF)
@@ -304,7 +304,7 @@ def estate():
             u, v = R.randrange(7) / 8, R.randrange(3) / 3; W = [(u + .008, v + .02), (u + .242, v + .02), (u + .242, v + .3), (u + .008, v + .3)]; a = (x0 + .8 + i * 2.95) if i < 3 else (x1 - 9.3 + (i - 3) * 2.95); q('glass', (a, y + .9, z1 + .02), (a + 2.4, y + .9, z1 + .02), (a + 2.4, y + 2.3, z1 + .02), (a, y + 2.3, z1 + .02), uv=W); c = (z0 + .8 + i * 2.5) if i < 3 else (z1 - 8.1 + (i - 3) * 2.5); q('glass', (x1 + .02, y + .9, c + 2.1), (x1 + .02, y + .9, c), (x1 + .02, y + 2.3, c), (x1 + .02, y + 2.3, c + 2.1), uv=W)
     S.lm = 1.0
 PARKED = [(a, z, k) for z, k in ((31.6, 1), (44.4, -1)) for a in [CARPARK[0][0] + 3.75 + i * 2.5 for i in range(54)] + [CARPARK[1][0] + 3.75 + i * 2.5 for i in range(26)] if all(abs(a - c) > 2.2 for c in ISLE)]
-random.Random(4).shuffle(PARKED); PARKED = sorted(PARKED[:46])
+random.Random(4).shuffle(PARKED); PARKED = sorted(PARKED[:38])
 def parked():
     S.page = 9; [box('frame', x - .88, x + .88, .15, 1.30, z - 2.1, z + 2.1, 'fbulrd', b=0) for x, z, k in PARKED]
 def leaves(x, z, h, r=2.6, n=520, seed=1):
@@ -355,9 +355,12 @@ def spots():
         i = best[1]; C = S.C[i]; P = C[1]; a = A([P[:, 0], P[:, 2], np.ones(len(P))]).T; w = np.linalg.lstsq(a, S.uv1[i], rcond=None)[0]; u = A([x, z, 1.]) @ w * S.size; RGB, V = Z['abc'[C[6]]]; r = 5; X, Y = int(np.clip(u[0], r, S.size - r - 1)), int(np.clip(u[1], r, S.size - r - 1)); return RGB[Y - r:Y + r + 1, X - r:X + r + 1].mean((0, 1)), float(V[Y - r:Y + r + 1, X - r:X + r + 1].mean())
     for t in S.things:                                                                              # (read round about it, not under it: there it is its own shade)
         x, y, z = t['at']; r = max([t[q] or 0 for q in 'hwd'] + [.5]) * .5 + .45; L = [v for v in (read(x + r * math.cos(a), z + r * math.sin(a), True, y + .1) for a in np.linspace(0, 2 * math.pi, 9)[:-1]) if v]; L.sort(key=lambda v: float(v[0].sum())); u = (np.mean([v[0] for v in L[len(L) // 2:]], 0), float(np.median([v[1] for v in L]))) if L else (A([.5, .58, .7]), 1.0); l = read(x, z, False, y + .1); lo = l[0] if l else u[0] * .45; k = {q: round(float(t[q]), 3) for q in 'hwd' if t[q]}; out.append([ 'ph_' + NAMES[t['name']], *[round(float(v), 3) for v in (x, y, z, t['ry'])], k, [round(float(v), 3) for v in u[0]], [round(float(v), 3) for v in lo], round(u[1], 2)])
+    K = 'sedan hatch mpv suv compact wagon'.split(); Q = random.Random(8); cars = [['ph_car' + K[Q.randrange(6)], round(x + Q.uniform(-.12, .12), 2), round(z + Q.uniform(-.2, .2), 2), round(math.radians((90 if k > 0 else -90) + (180 if Q.random() < .3 else 0) + Q.uniform(-1.5, 1.5)), 3)] for x, z, k in PARKED]; L = [v for v in (read(a, 38, True, .1) for a in range(-196, -64, 9)) if v]; L.sort(key=lambda v: v[1]); u = L[-len(L) // 3:]; pl = [[round(float(v), 3) for v in np.mean([q[0] for q in u], 0)], [round(float(v), 3) for v in np.mean([q[0] for q in u], 0) * .35 + .10], round(float(np.mean([q[1] for q in u])), 2)]
     open('/home/user/Encounters/masters/up/e3c3/parts/street_things.js', 'w', encoding='utf-8').write('''  /* (made by masters/up/e3c3/street/set.py `out`: what others modelled, where each stands on the street, and the light of its spot: [file, x, y, z, turn, size, light from above, from below, how much sun]) */
   const STREET_THINGS = ''' + json.dumps(out).replace('], ["ph', '],\n    ["ph') + ''';
-'''); print('things', len(out))
+  /* (the housing estate's car park across the road: which car, x, z, its turn; and the light that falls there) */
+  const STREET_PARKED = ''' + json.dumps(cars) + ''', PARKED_LIGHT = ''' + json.dumps(pl) + ''';
+'''); print('things', len(out), 'parked', len(cars))
 def build(parts='podium arcade bands homes towers ground furniture tower2 estate parked'.split()):
     V = 0; Y = 0
     for p in parts:
