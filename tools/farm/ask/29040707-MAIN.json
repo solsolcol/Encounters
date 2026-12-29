@@ -1,0 +1,111 @@
+{
+ "id": "29040707-MAIN",
+ "by": "MAIN",
+ "commit": "1ebf6e0d98e89bdead50b377b58963b8aabb6277",
+ "rank": 4,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "r3 ch1",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/ch1.jpg node tools/place/rooms.mjs ch1 $FARM_OUT/shine_ch1.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 ch2",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/ch2.jpg node tools/place/rooms.mjs ch2 $FARM_OUT/shine_ch2.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 ch3",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/ch3.jpg node tools/place/rooms.mjs ch3 $FARM_OUT/shine_ch3.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 ch4",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/ch4.jpg node tools/place/rooms.mjs ch4 $FARM_OUT/shine_ch4.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e2c1",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e2c1.jpg node tools/place/rooms.mjs e2c1 $FARM_OUT/shine_e2c1.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e2c2",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e2c2.jpg node tools/place/rooms.mjs e2c2 $FARM_OUT/shine_e2c2.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e2c3",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e2c3.jpg node tools/place/rooms.mjs e2c3 $FARM_OUT/shine_e2c3.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e2c4",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e2c4.jpg node tools/place/rooms.mjs e2c4 $FARM_OUT/shine_e2c4.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e2c5",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e2c5.jpg node tools/place/rooms.mjs e2c5 $FARM_OUT/shine_e2c5.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e3c1",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e3c1.jpg node tools/place/rooms.mjs e3c1 $FARM_OUT/shine_e3c1.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e3c2",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e3c2.jpg node tools/place/rooms.mjs e3c2 $FARM_OUT/shine_e3c2.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e3c3",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e3c3.jpg node tools/place/rooms.mjs e3c3 $FARM_OUT/shine_e3c3.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e3c4",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e3c4.jpg node tools/place/rooms.mjs e3c4 $FARM_OUT/shine_e3c4.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e5c1",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e5c1.jpg node tools/place/rooms.mjs e5c1 $FARM_OUT/shine_e5c1.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e5c2",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e5c2.jpg node tools/place/rooms.mjs e5c2 $FARM_OUT/shine_e5c2.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e5c3",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e5c3.jpg node tools/place/rooms.mjs e5c3 $FARM_OUT/shine_e5c3.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "r3 e5c4",
+   "run": "bash -c 'ENC_DIST=dist SHEET=$FARM_OUT/e5c4.jpg node tools/place/rooms.mjs e5c4 $FARM_OUT/shine_e5c4.bin 2>&1 | tail -n 24'",
+   "mins": 35,
+   "want": "build browser"
+  }
+ ]
+}
