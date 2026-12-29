@@ -1,5 +1,5 @@
 {
- "commit": "2f867f5a51c3c1e441034707383423819eb829f4",
- "run": "bash tools/farm/mac/round.sh flicker 'e3c3 e3c5 ch2 ch4 e2c5 e5c1 e2c2 e3c4 e5c3'",
- "at": "29 Dec 09:54:53"
+ "commit": "7a24924563cc662734accb1529bc27982639c2aa",
+ "run": "SECS=14 bash tools/farm/mac/round.sh cost 'e5c5 e3c3 e3c4 e3c1 e2c2 ch4 ch1'",
+ "at": "29 Dec 11:06:56"
 }
