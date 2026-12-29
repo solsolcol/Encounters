@@ -325,7 +325,7 @@ A = {
  319: [('The ferry', 'live', 'Build 293'), ('The sea view', 'live', 'Build 293'), ('The terminal', 'live', 'Build 293'), ('The parade square', 'live', 'Build 293')],
  320: [("Real photographs of BMTC's blocks, the ferry inside, the terminals and the parade square studied", 'doing', ''), ('The block as it really looks: clean, not old', 'doing', ''), ("The ferry's inside improved further", 'doing', ''), ('The parade square improved further', 'doing', ''), ('The terminal improved further', 'doing', '')],
  321: [('Real photographs of the Golden Mile and its street studied', 'doing', ''), ('The Golden Mile building made realistic', 'doing', ''), ('The buildings round it made realistic', 'doing', ''), ('The whole look of that street lifted', 'doing', '')],
- 322: [('Say plainly what still looks like the 2000s, shot by shot, against real photographs', 'doing', ''), ('Mend it, the four sets of episode 2 and the Golden Mile first', 'doing', '')],
+ 322: [('Say plainly what still looks like the 2000s, shot by shot, against real photographs', 'said', 'Said: a flat drawn face, painted signs in a row, coloured blocks for goods, a rusted wreck on the road, a bus of boxes, one even light'), ('Mend it, the four sets of episode 2 and the Golden Mile first', 'doing', '')],
  323: [('The list of what still looks generated, chapter by chapter, worst first', 'doing', ''), ('Real models found or made for them, laid in', 'doing', '')],
  324: [('The Golden Mile as it looks from street level studied and built', 'doing', '')],
  325: [('Free models looked for before any credit is spent', 'doing', '')],
@@ -335,6 +335,7 @@ A = {
  329: [('Everything picked up again', 'live', '')],
  330: [('The corner built from it as well', 'doing', '')],
  331: [('Everything picked up again, listed', 'doing', '')],
+ 332: [('The bus the Singapore kind', 'doing', ''), ('Every other thing on the street the Singapore kind', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost). Since 240 the lobby itself: a stone floor that gives the light back, a real glass front, nothing glowing in mid-air (9 of 9 for the new)", 'live'),
