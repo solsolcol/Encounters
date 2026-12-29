@@ -1,0 +1,116 @@
+{
+ "id": "29193418-MAIN",
+ "by": "MAIN",
+ "commit": "c9ef93692e45f0eca4fc40e48c488d99f419f288",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "light street a1",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py a 16 8 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street a2",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py a 16 8 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street a3",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py a 16 8 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street a4",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py a 16 8 4",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street a5",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py a 16 8 5",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street a6",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py a 16 8 6",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street b1",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py b 16 8 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street b2",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py b 16 8 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street b3",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py b 16 8 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street b4",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py b 16 8 4",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street b5",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py b 16 8 5",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street b6",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py b 16 8 6",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street c1",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py c 16 8 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street c2",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py c 16 8 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street c3",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py c 16 8 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street c4",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py c 16 8 4",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street c5",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py c 16 8 5",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light street c6",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/set.py c 16 8 6",
+   "mins": 25,
+   "want": ""
+  }
+ ]
+}
