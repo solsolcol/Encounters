@@ -198,7 +198,7 @@ def look(out, eye, at, w=390, h=844, fov=72.0, n=40, exposure=0.0, roll=0):
     t0 = time.time(); bpy.ops.render.render(write_still=True); print('LOOK', out, '%.0fs' % (time.time() - t0), flush=True)
 # ================================================================ THE LIGHT, worked out once by following it: the sky's and what every wall, floor and lamp throws back (three colours), and how much of the sun each point sees (the fourth)
 def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048):
-    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.use_adaptive_sampling = False; cy.max_bounces = 4; cy.diffuse_bounces = 4; cy.glossy_bounces = 1; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.bake.margin = 0; sc.render.bake.use_clear = True; L = bpy.data.objects['sun']; W = sc.world.node_tree.nodes['Background'].inputs[1]
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.use_adaptive_sampling = False; cy.max_bounces = 4; cy.diffuse_bounces = 4; cy.glossy_bounces = 1; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.bake.margin = 0; cy.seed = int(os.environ.get('SEED') or 0); sc.render.bake.use_clear = True; L = bpy.data.objects['sun']; W = sc.world.node_tree.nodes['Background'].inputs[1]
     for m in bpy.data.materials:
         if m.use_nodes and 'Principled BSDF' in m.node_tree.nodes: B = m.node_tree.nodes['Principled BSDF'].inputs; B['Metallic'].default_value = 0; [m.node_tree.links.remove(k) for k in list(B['Metallic'].links)]
     if os.environ.get('GROUPS'): pages = {k: v for k, v in pages.items() if k in os.environ['GROUPS'].split()}
@@ -216,7 +216,7 @@ def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048)
                         if q.type == 'EMISSION': em.append((q.inputs[1], q.inputs[1].default_value)); q.inputs[1].default_value = 0
                         if q.type == 'BSDF_PRINCIPLED': em.append((q.inputs['Emission Strength'], q.inputs['Emission Strength'].default_value)); q.inputs['Emission Strength'].default_value = 0
             bpy.ops.object.bake(type='DIFFUSE', pass_filter=f, use_clear=True, margin=0); W.default_value = k; [setattr(i, 'default_value', v) for i, v in em]; a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); got[what] = a.reshape(size, size, 4)[..., :3].copy(); print('BAKE', name, what, n, 'samples %.0fs' % (time.time() - t), flush=True)
-        np.savez_compressed(out + name + '.npz', all=got['all'].astype(np.float16), sun=got['sun'].astype(np.float16))
+        np.savez_compressed(out + name + ('.' + os.environ['SEED'] if os.environ.get('SEED') else '') + '.npz', all=got['all'].astype(np.float16), sun=got['sun'].astype(np.float16))
 def clean(a, full):
     """the grain taken out of worked-out light by a tool made for it (Open Image Denoise, its lightmap filter); full: where the sheet holds anything; what lies between is filled from the nearest face first"""
     import ctypes, glob; from scipy.ndimage import distance_transform_edt
