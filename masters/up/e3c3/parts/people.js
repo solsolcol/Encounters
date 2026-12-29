@@ -583,6 +583,7 @@
        (never stacked on last frame's — the v11.5 law). */
     const monk = { group: null, model: null, bones: [], head: null, neck: null, spine: [], rest: null,
                    bow: 0, chantT0: -1, look: 0, lookK: 0, ready: false };
+    passer.group.userData.stay = 1;      // (he walks on in the corridor as modelled: insideAsItWas lays only the old walls aside)
     const _mq = new THREE.Quaternion(), _mq2 = new THREE.Quaternion(), _mv = new THREE.Vector3(), _mv2 = new THREE.Vector3(), _mAx = new THREE.Vector3();
     const MONK_H = 1.70, MONK_TAKE = 'Sit_Cross_Legged_on_Floor', CUSH_TOP = 0.05, MPALM_GAP = 0.002;
     const mBone = (re) => monk.bones.find(b => re.test(b.name)) || null;

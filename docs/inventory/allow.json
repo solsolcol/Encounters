@@ -597,6 +597,10 @@
   {
    "what": "space empty now: 0.6 x 0.2 x 0.4 m round 353.3, 0.1, 156.6, painted bark #8a9a7a",
    "his": "his R321 (\"The golden mile building, and the surrounding buildings are not realistic enough ... I think the entire look needs to be significantly upgraded\") and R323 (\"better to replace them with real models that are better\"), 29 Dec 2026: nothing is gone: the street's trees stand on their old spots, each as tall as it was; these were its grey, half-bare kind (branches_projection, bark), and in the sun of the modelled street it is one of the leafy kinds the game has (world_films.js GREEN); the grey kind is still drawn where the modelled street has not landed"
+  },
+  {
+   "what": "space empty now: 0.6 x 1.4 x 0.6 m round 2.5, 1.1, 2.3, painted #8d7a66",
+   "his": "his R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\") and R323 (\"better to replace them with real models that are better\"), 29 Dec 2026: nobody is gone: the woman eating at the corridor's kitchen, and the man with her, sit at the modelled kitchen's own table before it, a metre and a half from where the old table stood (parts/world_shop.js `dine`); without the modelled corridor they sit where they sat"
   }
  ]
 }
