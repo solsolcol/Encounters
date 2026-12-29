@@ -1,0 +1,57 @@
+{
+ "id": "29120212-MAIN",
+ "by": "MAIN",
+ "commit": "5e335512447c2ba1a3d9636b92eadba98b866ad9",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "head owner",
+   "run": "bash farm-with/farmhead.sh owner owner man 1.0",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "head monk",
+   "run": "bash farm-with/farmhead.sh monk monk man 0.9",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "head medium",
+   "run": "bash farm-with/farmhead.sh medium medium man 0.85",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "head lersichin",
+   "run": "bash farm-with/farmhead.sh lersichin lersichin man 1.1",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "head pong",
+   "run": "bash farm-with/farmhead.sh pong e4pong man 0.9",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "head ton",
+   "run": "bash farm-with/farmhead.sh ton e4ton man 0.85",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "head firstmaster",
+   "run": "bash farm-with/farmhead.sh firstmaster firstmaster man 1.0",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "head monkshop",
+   "run": "bash farm-with/farmhead.sh monkshop monkshop man 0.95",
+   "mins": 40,
+   "want": "assets"
+  }
+ ],
+ "patch": "29120212-MAIN.patch"
+}
