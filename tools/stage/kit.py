@@ -204,6 +204,7 @@ def stand(s, only_bake=False):
             if t['only'] and not __import__('re').search(t['only'], ' '.join([d.name] + [q.name for q in d.materials if q])): continue
             o = bpy.data.objects.new('thing', d); o.matrix_world = W @ m; bpy.context.scene.collection.objects.link(o)
 def day(sun, power=4.0, sky=None, turn=0.0, k=1.0, col=(1, .93, .82), soft=0.8):
+    if sky and sky.endswith('sky2.hdr') and not turn: turn = math.atan2(.56, -.828) - math.atan2(-sun[2], sun[0])      # (its own sun is taken out of it: with two suns no wall had a shade side. The glow round where it was stands where the set's sun is)
     sc = bpy.context.scene; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; T = w.node_tree; B = T.nodes['Background']; B.inputs[1].default_value = k
     if sky: e = T.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(sky, check_existing=True); mp = T.nodes.new('ShaderNodeMapping'); tc = T.nodes.new('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value = (0, 0, turn); T.links.new(tc.outputs['Generated'], mp.inputs[0]); T.links.new(mp.outputs[0], e.inputs[0]); T.links.new(e.outputs[0], B.inputs[0])
     else: B.inputs[0].default_value = (.55, .72, 1, 1)
@@ -245,6 +246,37 @@ def clean(a, full):
     import oidn; i = distance_transform_edt(~full, return_distances=False, return_indices=True); a = np.ascontiguousarray(a[i[0], i[1]], np.float32); r = np.zeros_like(a); h, w = a.shape[:2]; d = oidn.NewDevice(); oidn.CommitDevice(d); f = oidn.NewFilter(d, 'RTLightmap'); oidn.SetSharedFilterImage(f, 'color', a, oidn.FORMAT_FLOAT3, w, h); oidn.SetSharedFilterImage(f, 'output', r, oidn.FORMAT_FLOAT3, w, h); oidn.CommitFilter(f); oidn.ExecuteFilter(f); e = oidn.GetDeviceError(d); oidn.ReleaseFilter(f); oidn.ReleaseDevice(d)
     if not np.isfinite(r).all() or r.max() <= 0: raise SystemExit('the light could not be cleaned: %s' % (e,))
     return r
+def lattice(p, seed):
+    """soft noise, 0..1, at many points at once"""
+    i = np.floor(p).astype(np.int64); f = (p - i).astype(np.float32); f = f * f * (3 - 2 * f); r = 0
+    for c in range(8):
+        d = [(c >> k) & 1 for k in range(3)]; h = (i[..., 0] + d[0]) * 374761393 + (i[..., 1] + d[1]) * 668265263 + (i[..., 2] + d[2]) * 2147483647 + seed * 1274126177; h = (h ^ (h >> 13)) * 1274126177; h = ((h ^ (h >> 16)) & 0xffff).astype(np.float32) / 65535; r = r + h * np.prod([f[..., k] if d[k] else 1 - f[..., k] for k in range(3)], 0)
+    return r
+def weather(s, pgs, ground=0.0):
+    """WHAT RAIN AND YEARS LEAVE ON A WALL (Chad's R336: "like a cartoon game"; a wall of one clean colour is what makes it so): streaks under every ledge the rain runs from, blotches, a dark foot where it splashes, dust along a roof. One number a point of light (1 clean), laid into the light itself: nothing for the game to do. A paint's `dirt` says how much (0 none; a wall 1)"""
+    from mathutils.bvhtree import BVHTree; V, F, k = [], [], 0
+    for C in s.C:
+        if C[1] is None or s.M[C[0]].get('unlit') or s.M[C[0]].get('kind') == 'pane' or C[0] == 'lawn' and C[6] == 9: continue
+        V += [tuple(p) for p in C[1]]; F += [tuple(k + j for j in f) for f in C[2]]; k += len(C[1])
+    T = BVHTree.FromPolygons(V, F); n = s.size; out = {}; UP = Vector((0, 1, 0))
+    for i, C in enumerate(s.C):
+        if C[6] not in pgs or s.uv1[i] is None: continue
+        m = s.M[C[0]]; d = m.get('dirt', 0 if m.get('kind') in ('glass', 'pane') or m.get('unlit') else 1.0)
+        if not d: continue
+        u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); x1, y1 = max(x1, x0 + 1), max(y1, y0 + 1)
+        if (x1 - x0) * (y1 - y0) < 12: continue
+        X = np.linalg.lstsq(np.c_[u, np.ones(len(u))], C[1], rcond=None)[0]; yy, xx = np.mgrid[y0:y1, x0:x1] + .5; p = (np.stack([xx, yy, np.ones_like(xx)], -1) @ X).astype(np.float32); N = C[5].mean(0); k = 1.0; big = lattice(p * .28 + 7, 3) * .6 + lattice(p * .9 + 3, 5) * .4; fine = lattice(p * 3.1, 9)
+        if abs(N[1]) < .35:                                                                          # a wall
+            a = p[..., 0] * abs(N[2]) + p[..., 2] * abs(N[0]); g = np.stack([a, p[..., 1], p[..., 2] * 0], -1); st = lattice(g * (5.2, .22, 1), 11) * .55 + lattice(g * (13.0, .5, 1) + 5, 13) * .45; st = np.clip((st - .46) / .30, 0, 1)
+            hs, ws = min(6, max(2, int(np.ptp(p[..., 1]) / .7) + 1)), min(10, max(2, int(np.ptp(a) / 1.1) + 1)); L = np.zeros((hs, ws), np.float32); q = lambda r, c: p[min(p.shape[0] - 1, int((r + .5) / hs * p.shape[0])), min(p.shape[1] - 1, int((c + .5) / ws * p.shape[1]))]
+            for r in range(hs):
+                for c in range(ws): w = q(r, c); h = T.ray_cast(Vector([float(v) for v in w]) + Vector([float(v) for v in N]) * .035, UP, 5.0); L[r, c] = math.exp(-h[3] / 1.5) if h[0] is not None else .34
+            from PIL import Image as I_; L = np.asarray(I_.fromarray(L).resize((p.shape[1], p.shape[0]), I_.BILINEAR))
+            foot = np.exp(-np.maximum(p[..., 1] - ground, 0) / .28) * (.5 + .8 * fine) if p[..., 1].min() < ground + 1.2 else 0; k = 1 - d * np.clip(.40 * st * L + .13 * np.clip(big - .42, 0, 1) / .4 + .035 * fine + .26 * foot, 0, .62)
+        elif N[1] > 0: k = 1 - d * np.clip(.24 * np.clip(big - .40, 0, 1) / .4 + .06 * fine, 0, .5)            # a floor, a roof, the top of a ledge
+        else: k = 1 - d * np.clip(.12 * np.clip(big - .45, 0, 1) / .4 + .02 * fine, 0, .3)
+        out[i] = np.asarray(k, np.float32)
+    return out
 def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
     """the baked light made one picture: its grain smoothed inside each face alone, the sun's part turned to how much of the sun is seen, the edges carried out a point"""
     from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi; full = np.zeros((n, n), bool)
@@ -261,6 +293,7 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
         if not hit[y0:y1, x0:x1].any() and mean.get(C[0]): T[y0:y1, x0:x1] = np.median([m[0] for m in mean[C[0]]], 0); D[y0:y1, x0:x1] = 0; bare += 1
     print('faces no ray was sent from:', bare, 'of', len(R))
     raw = np.maximum(T - D, 0); T = clean(raw, full); D = clean(D, full)
+    OLD = weather(s, pgs, getattr(s, 'ground', 0.0)) if not os.environ.get('CLEAN') else {}
     for i, C in enumerate(s.C):
         if C[6] not in pgs or s.uv1[i] is None: continue
         u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); x1, y1 = max(x1, x0 + 1), max(y1, y0 + 1); t, g = T[y0:y1, x0:x1], D[y0:y1, x0:x1]; cos = float(np.clip(C[5].mean(0) @ d, 0, 1)); k = min(soft, max(0, min(t.shape[:2]) / 6)); ind = t; gy = s.M[C[0]].get('grey')
@@ -269,6 +302,7 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
         if k > .3: ind = np.stack([gaussian_filter(ind[..., j], k, mode='nearest') for j in range(3)], 2); g = np.stack([gaussian_filter(g[..., j], min(.6, k), mode='nearest') for j in range(3)], 2)
         if C[2] and len(C[2]) > 1 and np.ptp(C[5], 0).max() > .02: vis = np.clip(g[..., 1] / (c[1] * .55), 0, 1)                      # (a round thing: its faces turn)
         else: vis = np.clip(g[..., 1] / max(1e-4, c[1] * cos), 0, 1) if cos > .03 else np.zeros(g.shape[:2])
+        if i in OLD: ind = ind * (1 - (1 - OLD[i])[..., None] * A([.92, 1.0, 1.10], np.float32)); vis = vis * OLD[i]
         p = 2; Y0, Y1, X0, X1 = y0 - p, y1 + p, x0 - p, x1 + p; ys, xs = np.clip(np.arange(Y0, Y1), y0, y1 - 1) - y0, np.clip(np.arange(X0, X1), x0, x1 - 1) - x0; a, b = max(0, Y0), max(0, X0); RGB[a:Y1, b:X1] = ind[ys][:, xs][a - Y0:, b - X0:][:n - a, :n - b]; A1[a:Y1, b:X1] = vis[ys][:, xs][a - Y0:, b - X0:][:n - a, :n - b]
     v = np.clip(RGB / top, 0, 1); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055); Image.fromarray((np.clip(v[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(out + name + '.png'); np.save(out + name + '-sun.npy', A1.astype(np.float16)); return RGB, A1      # (the sun's part goes in a picture of its own, a page a colour: as the fourth number of this one a browser darkens the other three by it)
 def write(out, objs):

@@ -9,5 +9,8 @@ T = '\n'.join(f.read_text(encoding='utf-8') for f in sorted(pathlib.Path(sys.arg
 W = {*re.findall(r"tx\('(\w+)'", T), *re.findall(r"TX \+ '(\w+?)_(?:diff|nor_gl)\.jpg'", T)} - {'tile30'}
 def get(q): i, k = q; f = H / 'tx' / f'{i}_{k}.jpg'; return True if f.exists() else subprocess.run(['curl', '-sSf', '-m', '90', '--retry', '3', f'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{i}/{i}_{k}_1k.jpg', '-o', str(f)]).returncode == 0
 bad = [q for q, ok in zip([(i, k) for i in sorted(W) for k in ('diff', 'nor_gl')], ThreadPoolExecutor(8).map(get, [(i, k) for i in sorted(W) for k in ('diff', 'nor_gl')])) if not ok]
-if 'models' in sys.argv: [lay(f, H / 'obja' / f.name) for f in (M / 'obja').iterdir()]
+if 'models' in sys.argv:
+    [lay(f, H / 'obja' / f.name) for f in (M / 'obja').iterdir()]; PA = json.load(open(M / 'obja/paths.json')); S = open(sys.argv[1], encoding='utf-8').read(); w = [k for k in PA if k in S]      # (the borrowed things its own script stands in the set)
+    def glb(k): f = H / 'obja/glb' / (k + '.glb'); return True if f.exists() else subprocess.run(['curl', '-sSfL', '-m', '200', '--retry', '3', 'https://huggingface.co/datasets/allenai/objaverse/resolve/main/' + PA[k], '-o', str(f)]).returncode == 0
+    bad += [k for k, ok in zip(w, ThreadPoolExecutor(6).map(glb, w)) if not ok]
 print('laid out:', len(W), 'surfaces', 'MISSING ' + str(bad) if bad else ''); sys.exit(1 if bad else 0)

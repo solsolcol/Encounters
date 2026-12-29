@@ -121,7 +121,7 @@ if __name__ == '__main__':
     what = sys.argv[1]; fresh(); sheets(); shell(); cabin(); seats(); COL = (1, .93, .82); print(len(S.C), 'charts')
     S.pack(int(os.environ.get('SIZE', 1536)), 1); O = dict(a=S.mesh('st_a', lambda c: c[6] == 0)); print('triangles', S.tris)
     if what in ('look', 'bake'):
-        S.page = 9; q('road', (-30, 0, 30), (30, 0, 30), (30, 0, -30), (-30, 0, -30)); q('wallx', (-40, 0, -14), (40, 0, -14), (40, 16, -14), (-40, 16, -14)); S.uv1 += [None] * (len(S.C) - len(S.uv1)); S.mesh('round', lambda c: c[6] == 9); day(SUN, 4.6, sky=G + 'sky.hdr', k=.8, col=COL)
+        S.page = 9; q('road', (-30, 0, 30), (30, 0, 30), (30, 0, -30), (-30, 0, -30)); q('wallx', (-40, 0, -14), (40, 0, -14), (40, 16, -14), (-40, 16, -14)); S.uv1 += [None] * (len(S.C) - len(S.uv1)); S.mesh('round', lambda c: c[6] == 9); day(SUN, 4.6, sky=G + 'sky2.hdr', k=.8, col=COL)
         for k in ('out', 'inn'):                                                                 # glass lets the light in
             T = bpy.data.materials['mat:' + k].node_tree; t = T.nodes.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (.62, .68, .68, 1) if k == 'out' else (1, 1, 1, 1); gl = T.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .03; mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .16 if k == 'out' else .02; T.links.new(t.outputs[0], mx.inputs[1]); T.links.new(gl.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], T.nodes['Material Output'].inputs[0])
     if what == 'look':

@@ -16,6 +16,7 @@ M = dict(
     signs=dict(tex=G + 'signs.png', unlit=True, glow=.95, uv='cell'), boards=dict(tex=G + 'signs.png', rough=.6, uv='cell'), rooms=dict(tex=G + 'rooms.png', unlit=True, glow=.92, uv='cell'), shutter=tx('painted_metal_shutter', (1.6, 1.6), (1.0, 1.0, .98), .5, bump=1), rubber=dict(col=(.03, .03, .03), rough=.9),
     beige=dict(tex=G + 'paint.png', tile=(9, 9), col=(.66, .47, .20), rough=.8), brown=dict(tex=G + 'paint.png', tile=(9, 9), col=(.235, .165, .12), rough=.8), brick2=dict(tex=G + 'paint.png', tile=(9, 9), col=(.40, .115, .075), rough=.8), pink=dict(tex=G + 'paint.png', tile=(9, 9), col=(.74, .55, .47), rough=.8),
     lane=dict(tex=G + 'worn.png', tile=(3, 3), col=(.78, .78, .76), rough=.8, cut=True), laney=dict(tex=G + 'worn.png', tile=(3, 3), col=(.80, .50, .03), rough=.8, cut=True), awning=dict(col=(.74, .42, .04), rough=.8), red=dict(col=(.42, .03, .025), rough=.45))
+for k, v in dict(signs=0, rooms=0, tube=0, boards=.25, star=.55, gold=.2, floor=.45, road=.55, lane=.35, laney=.35, soffit=.8, red=.5, awning=.6, lawn=.5, soil=.4).items(): M[k]['dirt'] = v
 S = Set(M, dens=16.0, cut=24.0); q, box = S.q, S.box
 X0, X1 = -64.0, 30.0; PF = 3.3; YA = 4.55; Y1, Y2, Y3, Y4, Y5 = 5.95, 9.35, 13.10, 14.35, 15.55          # the podium's front, the arcade's ceiling, and the bands over it
 def cell(m, name, a, b, c, d): u0, v0, u1, v1 = CEL[name]; q(m, a, b, c, d, uv=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
@@ -285,6 +286,27 @@ def tower2():
             if R.random() < .10: aircon(x + w / 2, y + .1, z + .1)
     q('grey', (a, 18.33, z + .4), (b, 18.33, z + .4), (b, 18.33, z - 12), (a, 18.33, z - 12)); [box('white', x, x + 4, 18.3, 20.6, z - 9, z - 4, 'fulr', b=.04) for x in (a + 8, a + 40, b - 14)]
     S.lm = 1.0
+CARPARK = ((-200, -62), (24, 92)); ISLE = (-187.5, -162.5, -137.5, -112.5, -87.5, 41.5, 66.5)
+def estate():
+    """ACROSS THE ROAD, where a lawn lay flat and empty: what faces the Golden Mile along Beach Road: a housing estate's car park behind a covered way and a hedge, a tall point block at its end. (The game stands its own trees and parked cars here; `leaves` and `parked` are only their shade)"""
+    S.page = 4
+    for a, b in CARPARK:
+        S.lm = .34; flat('road', a, b, 29.0, 47.0, .03); [box('kerb', x, min(b, x + 23), 0, .17, z, z + .2, 'fbu', b=.02) for z in (28.8, 47.0) for x in range(a, b, 23)]; S.lm = .5; x = a + 2.5
+        while x < b - 1: flat('lane', x - .055, x + .055, 29.3, 34.1, .05); flat('lane', x - .055, x + .055, 41.9, 46.7, .05); x += 2.5
+        S.lm = .4; [box('kerb', c - 1.15, c + 1.15, 0, .2, z0, z1, 'fbulr', b=.03, mats=dict(u='soil')) for c in ISLE if a < c < b for z0, z1 in ((29.2, 34.2), (41.8, 46.8))]
+    for a, b in ((-200, -62), (24, 92)):
+        S.lm = .42; box('lawn', a, b, 0, .85, 27.2, 28.2, 'fbulr', b=.06); S.lm = .55; [box('grey', x, min(b, x + 16), 2.62, 2.78, 21.9, 24.2, 'fbudlr', b=.03) for x in range(a, b, 16)]; [box('steel', x - .05, x + .05, .02, 2.62, 23.0, 23.1, 'fblr', b=0) for x in range(a + 2, b, 4)]
+    # the point block: four flats a floor, its lift tower between them
+    x0, x1, z0, z1, n = -240, -214, 19.5, 40, 18; H = 2.8; h = 3.4 + n * H; S.lm = .30; box('white', x0, x1, 0, h + 1.0, z0, z1, 'fbulr'); box('brick2', x0 + 10, x1 - 10, 0, h + 5.5, z0 - 1.5, z1 + 1.2, 'fbulr', b=.05); box('brick2', x1, x1 + 1.0, 0, h + 1.6, (z0 + z1) / 2 - 1.6, (z0 + z1) / 2 + 1.6, 'fbur', b=.05)
+    for k in range(n):
+        y = 3.4 + k * H; [box('pink', a, b, y - .1, y + .85, z1, z1 + .55, 'fudlr', b=0) for a, b in ((x0 + .4, x0 + 9.4), (x1 - 9.4, x1 - .4))]; [box('pink', x1, x1 + .55, y - .1, y + .85, a, b, 'rudfb', b=0) for a, b in ((z0 + .5, z0 + 8.2), (z1 - 8.2, z1 - .5))]
+        for i in range(6):
+            u, v = R.randrange(7) / 8, R.randrange(3) / 3; W = [(u + .008, v + .02), (u + .242, v + .02), (u + .242, v + .3), (u + .008, v + .3)]; a = (x0 + .8 + i * 2.95) if i < 3 else (x1 - 9.3 + (i - 3) * 2.95); q('glass', (a, y + .9, z1 + .02), (a + 2.4, y + .9, z1 + .02), (a + 2.4, y + 2.3, z1 + .02), (a, y + 2.3, z1 + .02), uv=W); c = (z0 + .8 + i * 2.5) if i < 3 else (z1 - 8.1 + (i - 3) * 2.5); q('glass', (x1 + .02, y + .9, c + 2.1), (x1 + .02, y + .9, c), (x1 + .02, y + 2.3, c), (x1 + .02, y + 2.3, c + 2.1), uv=W)
+    S.lm = 1.0
+PARKED = [(a, z, k) for z, k in ((31.6, 1), (44.4, -1)) for a in [CARPARK[0][0] + 3.75 + i * 2.5 for i in range(54)] + [CARPARK[1][0] + 3.75 + i * 2.5 for i in range(26)] if all(abs(a - c) > 2.2 for c in ISLE)]
+random.Random(4).shuffle(PARKED); PARKED = sorted(PARKED[:46])
+def parked():
+    S.page = 9; [box('frame', x - .88, x + .88, .15, 1.30, z - 2.1, z + 2.1, 'fbulrd', b=0) for x, z, k in PARKED]
 def leaves(x, z, h, r=2.6, n=520, seed=1):
     """a crown that is only there for its shade (the game draws its own tree there)"""
     S.page = 9; Q = random.Random(seed); S.cyl('frame', (x, 0, z), (x, h * .6, z), .14, 6, caps=False)
@@ -293,7 +315,7 @@ def leaves(x, z, h, r=2.6, n=520, seed=1):
             u = [Q.uniform(-1, 1) for _ in range(3)]
             if .25 < sum(v * v for v in u) < 1: break
         c = A([x + u[0] * r, h * .68 + u[1] * h * .30, z + u[2] * r]); a = unit([Q.gauss(0, 1) for _ in range(3)]); b = unit(np.cross(a, [Q.gauss(0, 1) for _ in range(3)])); s = .26; q('lawn', c - a * s - b * s * .6, c + a * s - b * s * .6, c + a * s + b * s * .6, c - a * s + b * s * .6)
-TREES = [(-24, 19.5, 7), (-4, 20.4, 9), (52, 20.2, 7), (-40, 4.0, 9), (-10, 4.0, 7), (44, 3.8, 9), (-60, 19.6, 6.5), (-92, 20.2, 8.1), (34.6, -5, 4.4), (36.2, -11.5, 5)]
+TREES = [(-24, 19.5, 7), (-4, 20.4, 9), (52, 20.2, 7), (-40, 4.0, 9), (-10, 4.0, 7), (44, 3.8, 9), (-60, 19.6, 6.5), (-92, 20.2, 8.1), (34.6, -5, 4.4), (36.2, -11.5, 5)] + [(x, 26.0, 9.2 + (i * 7 % 4) * .8) for i, x in enumerate(range(-196, -62, 13))] + [(x, 26.0, 9.6) for x in (30, 45, 60, 76)] + [(c, z, 7.6) for c in ISLE for z in (31.7, 44.3)]
 O = '/home/user/obja/glb/'
 def goods():
     T = S.thing; r = math.radians
@@ -336,7 +358,7 @@ def spots():
     open('/home/user/Encounters/masters/up/e3c3/parts/street_things.js', 'w', encoding='utf-8').write('''  /* (made by masters/up/e3c3/street/set.py `out`: what others modelled, where each stands on the street, and the light of its spot: [file, x, y, z, turn, size, light from above, from below, how much sun]) */
   const STREET_THINGS = ''' + json.dumps(out).replace('], ["ph', '],\n    ["ph') + ''';
 '''); print('things', len(out))
-def build(parts='podium arcade bands homes towers ground furniture tower2'.split()):
+def build(parts='podium arcade bands homes towers ground furniture tower2 estate parked'.split()):
     V = 0; Y = 0
     for p in parts:
         if p == 'bands': Y = bands()
@@ -365,19 +387,19 @@ if __name__ == '__main__':
         for i, C in enumerate(S.C): S.C[i] = C[:6] + ({0: 0, 1: 0, 2: 1, 3: 1, 4: 2}.get(C[6], 9),) + C[7:]
         PG = dict(a=(0,), b=(1,), c=(2,)); S.pack(int(os.environ.get('SIZE', 2048)), 3); O = {k: S.mesh('st_' + k, lambda c, v=v: c[6] in v) for k, v in PG.items()}; print('triangles', S.tris)
     if what == 'bake':
-        S.mesh('shade', lambda c: c[6] == 9); stand(S, True); day(SUN, 4.6, sky=G + 'sky.hdr', k=.8, col=GL['col']); bake(S, G + 'bake/', O, spp=int(os.environ.get('N', 96)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=4.6, size=S.size)
+        S.mesh('shade', lambda c: c[6] == 9); stand(S, True); day(SUN, 4.6, sky=G + 'sky2.hdr', k=.8, col=GL['col']); bake(S, G + 'bake/street-', O, spp=int(os.environ.get('N', 96)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=4.6, size=S.size)
     if what == 'out':
         os.makedirs(G + 'out', exist_ok=True); LIT = not os.environ.get('MESH')
-        if LIT: S.lit = {k: sheet(S, G + 'bake/', k, v, SUN, 4.6, GL['col']) for k, v in PG.items() if os.path.exists(G + 'bake/' + k + '.npz')}; spots()
+        if LIT: S.lit = {k: sheet(S, G + 'bake/street-', k, v, SUN, 4.6, GL['col']) for k, v in PG.items() if os.path.exists(G + 'bake/street-' + k + '.npz')}; spots()
         write(G + 'out/street.glb', list(O.values())); game()
         from PIL import Image; AS = '/home/user/Encounters/assets/'
         if LIT:
-            for k in PG: Image.open(G + 'bake/' + k + '.png').save(AS + 'ph_gmc' + k + '.webp', quality=86, method=4)
+            for k in PG: Image.open(G + 'bake/street-' + k + '.png').save(AS + 'ph_gmc' + k + '.webp', quality=86, method=4)
             Image.fromarray((np.clip(np.dstack([S.lit[k][1] for k in 'abc'])[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(AS + 'ph_gmcs.webp', lossless=True, quality=60, method=4); print('light', [os.path.getsize(AS + 'ph_gmc' + k + '.webp') // 1024 for k in 'abcs'], 'KB')
     if what == 'env':
-        setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: c[6] != 9); day(SUN, 4.6, sky=G + 'sky.hdr', k=.8, col=GL['col']); round_look(G + 'out/env.png', (4, 9, 13)); from PIL import Image; Image.open(G + 'out/env.png').convert('RGB').save('/home/user/Encounters/assets/ph_gmcenv.webp', quality=88)
+        setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: c[6] != 9); day(SUN, 4.6, sky=G + 'sky2.hdr', k=.8, col=GL['col']); round_look(G + 'out/env.png', (4, 9, 13)); from PIL import Image; Image.open(G + 'out/env.png').convert('RGB').save('/home/user/Encounters/assets/ph_gmcenv.webp', quality=88)
     if what in ('look', 'twin'):
-        S.pack(256, 1) if 0 else setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: True); stand(S); day(SUN, 4.6, sky=G + 'sky.hdr' if os.path.exists(G + 'sky.hdr') else None, turn=float(os.environ.get('TURN', 0)), k=float(os.environ.get('SKY', .8))); print('triangles', S.tris)
+        S.pack(256, 1) if 0 else setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: True); stand(S); day(SUN, 4.6, sky=G + 'sky2.hdr' if os.path.exists(G + 'sky2.hdr') else None, turn=float(os.environ.get('TURN', 0)), k=float(os.environ.get('SKY', .8))); print('triangles', S.tris)
         if what == 'twin': [twin(a, int(os.environ.get('N', 24)), float(os.environ.get('EXP', 0))) for a in sys.argv[2:]]; sys.exit()
         C = cams()
         for a in sys.argv[2:]: n, _, h = a.partition(':'); W = n.endswith('W') or n == 'wide'; look(G + 'look/' + n + '.jpg', *C[n], *( (960, 540) if W else (420, 909)), n=int(os.environ.get('N', 32)), exposure=float(os.environ.get('EXP', -.35)))
