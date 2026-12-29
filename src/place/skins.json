@@ -12,7 +12,7 @@
 "from_": "beige_wall_001",
 "v": 1.0,
 "n": 0.7,
-"w": 0.45
+"w": 0.16
 },
 "plaster": {
 "tile": 2.0,
@@ -26,7 +26,7 @@
 "from_": "painted_plaster_wall",
 "v": 0.9,
 "n": 0.9,
-"w": 0.5
+"w": 0.2
 },
 "stucco": {
 "tile": 2.0,
@@ -40,7 +40,7 @@
 "from_": "white_stucco",
 "v": 1,
 "n": 0.8,
-"w": 0.5
+"w": 0.2
 },
 "concrete": {
 "tile": 2.16,
@@ -503,7 +503,7 @@
 "bikeMat|1c1c22/0.5/0.5": "metal v=0.35"
 },
 "ch2": {
-"matWall|9aa2ac/0.97/0/m": "wall v=0.45",
+"matWall|9aa2ac/0.97/0/m": "wall v=0.45 f=0.85",
 "matFloor|ffffff/0.62/0.02/m": "cement v=0.3 n=0.5 w=0.25",
 "matCeil|b9c0c8/0.99/0": "wall",
 "matPaint|d8d2c4/0.7/0": "wall",
@@ -513,7 +513,7 @@
 "matMetal|4a4f57/0.5/0.8": "metal v=0.35"
 },
 "ch3": {
-"matTarmac|9c9a94/0.95/0.01/m": "asphalt v=0.5",
+"matTarmac|9c9a94/0.95/0.01/m": "asphalt v=0.5 f=0.9",
 "matPole|9aa1a8/0.45/0.75": "metal v=0.35",
 "matKerb|ffffff/0.95/0/m": "cement v=0.45",
 "matCloth|8c1410/0.86/0.02": "linen",
@@ -521,7 +521,7 @@
 "matMetal|3b3f45/0.55/0.8": "metal v=0.35"
 },
 "ch4": {
-"matWall|b0a693/0.96/0/m": "wall v=0.45",
+"matWall|b0a693/0.96/0/m": "wall v=0.45 f=0.85",
 "matFloor|ffffff/0.6/0.02/m": "cement v=0.3 n=0.5 w=0.25",
 "matCeil|cac4b6/0.99/0": "wall",
 "4e4a42/0.95/0": "wall",
@@ -543,7 +543,7 @@
 "brassM|9a7a3c/0.35/0.4": "metal"
 },
 "ch5": {
-"matWall|b0a693/0.96/0/m": "wall v=0.45",
+"matWall|b0a693/0.96/0/m": "wall v=0.45 f=0.85",
 "matFloor|ffffff/0.6/0.02/m": "cement v=0.3 n=0.5 w=0.25",
 "matCeil|cac4b6/0.99/0": "wall",
 "matPaint|d8d2c4/0.7/0": "wall",
@@ -561,7 +561,7 @@
 "e2c1": {
 "matGrass|9fb37a/1/0/m": "grass v=0.45",
 "matSq|b9bdbd/0.95/0/m": "cement v=0.3 n=0.5 w=0.25",
-"matWall|d9d1bc/0.96/0/m": "wall v=0.45",
+"matWall|d9d1bc/0.96/0/m": "wall v=0.45 f=0.85",
 "matTarmac|ffffff/0.95/0/m": "asphalt v=0.45",
 "8a9a7c/0.9/0": "wall",
 "matLand|7d8f52/0.95/0": "cement",
@@ -604,7 +604,7 @@
 "matGrate|ffffff/0.42/0.35/m": "metal",
 "matDrain|1a1c1e/0.4/0.6": "cement"
 },
-"e2c2": {
+"e2c2": {"pWall|d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", 
 "matGrass|9fb37a/1/0/m": "grass v=0.45",
 "matBlock|d9d1bc/0.95/0": "concrete",
 "matTarmac|ffffff/0.95/0/m": "asphalt v=0.45",

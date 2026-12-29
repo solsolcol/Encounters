@@ -3445,7 +3445,7 @@ void main() {
 }`;
 const GRADE_DEAD = [0x1801, 0x1802], _grc = new THREE.Color();   // the default framebuffer's DEPTH and STENCIL (gradePass)
 /* v35.0 (Chad's R308 and R314, 28 Dec 2026): EVERY OLDER CHAPTER WEARS THE FINALE'S FILM COLOUR, in play and in its films, by the place it is (src/place/looks.json: which of the finale's looks, how much of it); a film's own look goes over it, a chapter with a look of its own keeps that, and what stands in no list (the fixture) is as it was. And its films have a soft background where a face stands near, if they said nothing of it */
-const LOOK24 = /[?&]opt=[^&]*place:0/.test(location.search) ? {} : CHLOOKS, look24 = new Map(); for (const [k, c] of Object.entries(window.__CHAPTERS__ || {})) if (c && LOOK24[k]) { const d = LOOK24[k], by = {}; for (const i in d.at || {}) by[i] = lookFrom(d.at[i]); look24.set(c, { all: lookFrom(d), by }); if (!c.filmLife) c.filmLife = { '*': { focus: true } }; else if (!c.filmLife['*']) c.filmLife = Object.assign({ '*': { focus: true } }, c.filmLife); }
+const LOOK24 = /[?&]opt=[^&]*place:0/.test(location.search) ? {} : CHLOOKS, look24 = new Map(); for (const [k, c] of Object.entries(window.__CHAPTERS__ || {})) if (c && LOOK24[k]) { const d = LOOK24[k], by = {}; for (const i in d.at || {}) by[i] = lookFrom(d.at[i]); look24.set(c, { all: lookFrom(d), by }); if (!c.filmLife) c.filmLife = { '*': { focus: true, behind: true } }; else if (!c.filmLife['*']) c.filmLife = Object.assign({ '*': { focus: true, behind: true } }, c.filmLife); }      // (behind: only what stands behind the face is softened: a tray of amulets held out before a man is what the shot is of)
 let placeNow = () => -1;      // (which place of the chapter the lens is in: src/place, told as soon as it is there)
 function look24Of(ch) { const L = ch && !(vis.on || vis.r > 0) && look24.get(ch); return L ? L.by[placeNow()] || L.all : null; }      // (a chapter's places: tools/place, by their number: a morning remembered in a chapter of the night has the morning's)
 function gradeDeclOf(ch) { return (ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : ch && ch.filmLife && lifeFilm && !(vis.on || vis.r > 0) ? LIFE.lookOf(ch.filmLife, lifeFilm.name, lifeFilm.t) : null) || look24Of(ch); }      // (never over Spirit Vision: that has its own white and its own red)
@@ -3583,7 +3583,7 @@ function kitFocus(o, opts = {}) {
   const secs = opts.secs === undefined ? 0.6 : Math.max(0, +opts.secs || 0);
   if (!o) { focus.to = 0; focus.secs = secs; if (secs <= 0) { focus.k = 0; } focus.last = performance.now(); return true; }
   focus.at = Array.isArray(o.at) && o.at.length === 3 ? o.at.map(v => +v || 0) : null;
-  if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist);
+  if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist); focus.behind = o.behind === true;
   if (Number.isFinite(+o.range)) focus.range = Math.max(0, +o.range);
   if (Number.isFinite(+o.blur)) focus.blur = Math.max(0, Math.min(6, +o.blur));
   focus.edge = o.edge === 2 ? 2 : !!o.edge;      // (2: a film shot again, src/films/shots.mjs, whose longer lenses soften more: an outline is asked more strictly whose it is, below)
@@ -3635,12 +3635,12 @@ function focusTick() {
 }
 /* (v35.0: what is soft, and how much, written down at the depth's own size for an outline kept: red beyond the focus, green nearer than it, in parts of the largest circle; nothing within a texel of what is sharp: the room's own places there are named in blue, their softness in the fourth) */
 const FOCUS_EDGE = `
-uniform sampler2D depthTex; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform float strict;
+uniform sampler2D depthTex; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform float strict; uniform float behind;
 #include <packing>
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy), m = textureSize(depthTex, 0) - 1; vec2 own = vec2(0.0); bool sharp = false;
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-    float z = -perspectiveDepthToViewZ(unpackRGBAToDepth(texelFetch(depthTex, clamp(p + ivec2(i, j), ivec2(0), m), 0)), cNear, cFar), d = 1.0 / fDist - 1.0 / max(z, 0.05), c = clamp(abs(d) - fRange / (fDist * fDist), 0.0, 1.0);
+    float z = -perspectiveDepthToViewZ(unpackRGBAToDepth(texelFetch(depthTex, clamp(p + ivec2(i, j), ivec2(0), m), 0)), cNear, cFar), d = 1.0 / fDist - 1.0 / max(z, 0.05), c = clamp(abs(d) - fRange / (fDist * fDist), 0.0, 1.0); if (behind > 0.5 && d < 0.0) c = 0.0;
     if (c * fBlur < 0.5) sharp = true; if (i == 0 && j == 0) own = d > 0.0 ? vec2(c, 0.0) : vec2(0.0, c);
   }
   if (strict > 0.5 && own.y * fBlur >= 0.5) { gl_FragColor = vec4(0.0, own.y, 0.0, 0.0); return; }      // (edge 2: what is soft before the focus is written down as soft to its very outline: it spreads over what is sharp behind it)
@@ -3648,7 +3648,7 @@ void main() {
 }`;
 function focusEdgeBuild() {
   if (focus.em) return; own24(focusEdgeBuildIn); }
-function focusEdgeBuildIn() { gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 }, strict: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
+function focusEdgeBuildIn() { gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 }, strict: { value: 0 }, behind: { value: 0 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
   focus.em = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.em.frustumCulled = false; focus.es = new THREE.Scene(); focus.es.add(focus.em);
 }
 function focusEdgeDraw(rt, sn = focus.es) {
@@ -3680,7 +3680,7 @@ function focusNearPass(U) {
 }
 function focusEdgePass(U) {
   focusEdgeBuild(); if (!focus.er || focus.er.width !== focus.w || focus.er.height !== focus.h) { if (focus.er) focus.er.dispose(); focus.er = new THREE.WebGLRenderTarget(focus.w, focus.h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); }
-  const E = focus.em.material.uniforms; for (const k of ['depthTex', 'fDist', 'fRange', 'fBlur', 'cNear', 'cFar']) E[k].value = U[k].value; E.strict.value = focus.edge === 2 ? 1 : 0;
+  const E = focus.em.material.uniforms; for (const k of ['depthTex', 'fDist', 'fRange', 'fBlur', 'cNear', 'cFar']) E[k].value = U[k].value; E.strict.value = focus.edge === 2 ? 1 : 0; E.behind.value = focus.behind ? 1 : 0;
   focusEdgeDraw(focus.er); focus.edges++; U.cocTex.value = focus.er.texture; if (focus.edge === 2) focusNearPass(U);
 }
 function focusLive() { return focus.on && focus.k > 0.002 && (state === 'cine' || pre.on) && gradeLive(); }

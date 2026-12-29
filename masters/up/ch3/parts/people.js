@@ -102,9 +102,11 @@
       if (chairIM) {                 // the bought chair stands on its origin,
         _p.set(at.x, 0, at.z);       // orientation baked into its geometry
         chairIM.setMatrixAt(i, _m.compose(_p, _q, _s));
+        if (chairShade) chairShade.setMatrixAt(i, _m);
       }
     }
     let chairIM = null;                    // v4.7: set when the real chair lands
+    let chairShade = null;                 // v35.0: the soft dark under each: on a phone nothing here cast a shadow, and forty-eight chairs floated over the ground
     let medMixer = null, medHead = null;   // the tang-ki model (v4.8, remade v5.06)
     /* v5.07: his takes, by name, and the switch between them. `fade` 0 is a
        HARD CUT that also bakes the new pose immediately — used where a

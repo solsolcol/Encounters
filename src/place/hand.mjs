@@ -24,7 +24,7 @@ export function handLib(THREE, { bytes, has, beside, off }) {
 	for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) { hsD = dot( normal, directionalLights[ i ].direction ); hsS += directionalLights[ i ].color * max( 0.0, saturate( ( hsD + 0.5 ) / 1.5 ) - saturate( hsD ) ); }
 #pragma unroll_loop_end
 #endif
-reflectedLight.directDiffuse += hsS * vec3( 0.80, 0.20, 0.08 ) * diffuseColor.rgb * RECIPROCAL_PI * hsOn; }`);
+reflectedLight.directDiffuse += hsS * vec3( 0.50, 0.15, 0.07 ) * diffuseColor.rgb * RECIPROCAL_PI * hsOn; }`);
       sh.fragmentShader = f; };
     m.customProgramCacheKey = () => 'hand'; m.needsUpdate = true; }
   /* ---- the place's own light on it */

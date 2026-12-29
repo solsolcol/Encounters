@@ -64,8 +64,12 @@
       chairIM.frustumCulled = false;
       world.add(chairIM);
       chairIMs.push(chairIM);
+      { const N = 96, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), im = x.createImageData(N, N), W = 0.86;
+        for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = ((i + 0.5) / N - 0.5) * W, v = ((j + 0.5) / N - 0.5) * W, dx = Math.max(0, Math.abs(u) - 0.13), dz = Math.max(0, Math.abs(v) - 0.13), r = Math.min(1, Math.hypot(dx, dz) / 0.28), a = 0.46 * (1 - r) * (1 - r) * (1 + 2 * r), q = Math.hypot(Math.abs(u) - 0.21, Math.abs(v) - 0.2); im.data[(j * N + i) * 4 + 3] = 255 * Math.min(0.72, a + 0.4 * Math.exp(-(q * q) / 0.0016)); }
+        x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c), g = new THREE.PlaneGeometry(W, W); g.rotateX(-Math.PI / 2); g.translate(0, 0.016, 0);
+        chairShade = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ map: t, color: 0x0a0c10, transparent: true, depthWrite: false }), N_CHAIR); chairShade.frustumCulled = false; chairShade.renderOrder = -1; chairShade.name = 'chairShade'; world.add(chairShade); chairIMs.push(chairShade); }
       for (let i = 0; i < N_CHAIR; i++) placeChair(i);
-      chairIM.instanceMatrix.needsUpdate = true;
+      chairIM.instanceMatrix.needsUpdate = true; chairShade.instanceMatrix.needsUpdate = true;
       for (const im of [seatIM, backIM, legIM]) im.visible = false;
     });
 

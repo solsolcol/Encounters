@@ -32,7 +32,7 @@ import { LOOKS, lookFrom } from './looks.mjs';
 import { headsOf } from './heads.mjs';
 import { shotsOf, windowsOf, kindOf, nameOf, namesOf } from './shots.mjs';
 
-const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows', 'blur'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
+const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows', 'blur', 'behind'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
 /* what is declared for one film: its own over '*'; null: nothing */
 export function declOf(L, name) {
   if (!IS(L) || !name) return null; const own = Object.prototype.hasOwnProperty.call(L, name) ? L[name] : undefined; if (own === 0 || own === false || own === null) return null;
@@ -222,7 +222,7 @@ export function filmLife(THREE, K) {
       const sf = (X && X.shot) || I ? SH.focus(I || X, t, fov) : null; if ((X && X.shot) || I) z = sf ? sf.z : null; if (I && !sf) S.pull = 0;
       const who = sf ? sf.id : X ? X : at === 'face' ? S.who : JSON.stringify(at); if (z != null) { if (whole || S.foc == null) { S.d0 = S.d1 = z; S.rackT = -9; } else if (who !== S.foc) { S.d0 = S.d1; S.rackT = t; } S.foc = who; }
       const to = z != null ? 1 : 0; S.pull = whole ? to : S.pull + Math.max(-step / 0.5, Math.min(step / 0.5, to - S.pull)); if (z != null) S.d1 = rackDist(S.d0, z, t - S.rackT); if (S.pull <= 0) S.foc = null;
-      const f = S.pull > 0 ? focusOf(S.d1, smo(S.pull) * smo(S.ev) * smo(c01((c.dur - t) / 0.6)) * (c.black ? 1 : smo(c01(t / 0.6))), { blur: sf && sf.blur != null ? sf.blur : own && own.blur != null ? own.blur : O.blur, range: sf ? sf.range : own && own.range, k: sf ? sf.k : own && own.k }) : null; K.focus(f ? { dist: S.d1, range: f.range, blur: f.blur, edge: sf ? (O.edge == null ? 2 : O.edge) : true } : null);
+      const f = S.pull > 0 ? focusOf(S.d1, smo(S.pull) * smo(S.ev) * smo(c01((c.dur - t) / 0.6)) * (c.black ? 1 : smo(c01(t / 0.6))), { blur: sf && sf.blur != null ? sf.blur : own && own.blur != null ? own.blur : O.blur, range: sf ? sf.range : own && own.range, k: sf ? sf.k : own && own.k }) : null; K.focus(f ? { dist: S.d1, range: f.range, blur: f.blur, edge: sf ? (O.edge == null ? 2 : O.edge) : true, behind: !!O.behind && !sf } : null);
     } else if (S.foc != null && K.focus) { S.foc = null; S.pull = 0; K.focus(null); }
 
     /* the difference, laid in the world on the lens as it stands: whatever stands above it in the rig, and however it is turned; an added picture's lens whole */

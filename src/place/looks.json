@@ -53,7 +53,8 @@
    "endB": {
     "gain": 0.3
    }
-  }
+  },
+  "split": 0.3
  },
  "ch2": {
   "name": "lamps",
@@ -90,7 +91,8 @@
     "ao": 0.6,
     "floor": 0.7,
     "lee": 0.75,
-    "gain": 0.84
+    "gain": 0.84,
+    "split": 0.35
    }
   },
   "polish": 0.17,
@@ -98,7 +100,8 @@
    "intro": {
     "gain": 0.5
    }
-  }
+  },
+  "split": 0.35
  },
  "e2c1": {
   "name": "room",
@@ -152,7 +155,7 @@
   "ao": 0.6,
   "floor": 0.7,
   "lee": 0.75,
-  "gain": 2.52,
+  "gain": 8,
   "at": {
    "1": {
     "name": "dawn",
@@ -165,8 +168,16 @@
   "films": {
    "endC": {
     "gain": 0.96
+   },
+   "intro": {
+    "gain": 2.6
    }
-  }
+  },
+  "vignette": 0.25,
+  "contrast": 0.15,
+  "black": 0,
+  "foot": 0.5,
+  "chroma": 0.12
  },
  "e2c4": {
   "name": "night",
@@ -174,7 +185,7 @@
   "ao": 0.3,
   "floor": 0.9,
   "lee": 1,
-  "gain": 3.2,
+  "gain": 8,
   "films": {
    "endA": {
     "gain": 0.74
@@ -182,7 +193,11 @@
    "intro": {
     "gain": 1.18
    }
-  }
+  },
+  "vignette": 0.25,
+  "contrast": 0.15,
+  "black": 0,
+  "foot": 0.5
  },
  "e2c5": {
   "name": "day",
@@ -197,7 +212,8 @@
     "gain": 1.02
    }
   },
-  "fill": 0.1
+  "fill": 0.1,
+  "sky": 0.25
  },
  "e3c1": {
   "name": "dawn",
@@ -242,7 +258,8 @@
     "ao": 0.6,
     "floor": 0.7,
     "lee": 0.75,
-    "gain": 0.84
+    "gain": 0.84,
+    "polish": 0
    },
    "3": {
     "ao": 0.6,
