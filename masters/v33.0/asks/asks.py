@@ -328,6 +328,7 @@ A = {
  322: [('Say plainly what still looks like the 2000s, shot by shot, against real photographs', 'doing', ''), ('Mend it, the four sets of episode 2 and the Golden Mile first', 'doing', '')],
  323: [('The list of what still looks generated, chapter by chapter, worst first', 'doing', ''), ('Real models found or made for them, laid in', 'doing', '')],
  324: [('The Golden Mile as it looks from street level studied and built', 'doing', '')],
+ 325: [('Free models looked for before any credit is spent', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost). Since 240 the lobby itself: a stone floor that gives the light back, a real glass front, nothing glowing in mid-air (9 of 9 for the new)", 'live'),
