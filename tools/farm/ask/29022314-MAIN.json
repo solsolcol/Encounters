@@ -1,0 +1,117 @@
+{
+ "id": "29022314-MAIN",
+ "by": "MAIN",
+ "commit": "2c89783d1ced8bd21809d53dc19ce3b62fc54a90",
+ "rank": 4,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "k1 ch1",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch1 $FARM_OUT/ch1-opening-9.6 opening=9.6 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch1 $FARM_OUT/ch1-opening-26 opening=26 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch1 $FARM_OUT/ch1-B-8 B=8 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch1 $FARM_OUT/ch1-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 ch2",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch2 $FARM_OUT/ch2-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch2 $FARM_OUT/ch2-B-6 B=6 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch2 $FARM_OUT/ch2-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 ch3",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch3 $FARM_OUT/ch3-opening-12 opening=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch3 $FARM_OUT/ch3-opening-34 opening=34 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch3 $FARM_OUT/ch3-A-8 A=8 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch3 $FARM_OUT/ch3-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 ch4",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch4 $FARM_OUT/ch4-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch4 $FARM_OUT/ch4-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch4 $FARM_OUT/ch4-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs ch4 $FARM_OUT/ch4-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e2c1",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c1 $FARM_OUT/e2c1-opening-8 opening=8 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c1 $FARM_OUT/e2c1-opening-40 opening=40 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c1 $FARM_OUT/e2c1-A-10 A=10 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c1 $FARM_OUT/e2c1-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e2c2",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c2 $FARM_OUT/e2c2-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c2 $FARM_OUT/e2c2-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c2 $FARM_OUT/e2c2-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e2c3",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c3 $FARM_OUT/e2c3-opening-10 opening=10 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c3 $FARM_OUT/e2c3-opening-36 opening=36 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c3 $FARM_OUT/e2c3-C-9 C=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c3 $FARM_OUT/e2c3-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e2c4",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c4 $FARM_OUT/e2c4-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c4 $FARM_OUT/e2c4-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c4 $FARM_OUT/e2c4-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c4 $FARM_OUT/e2c4-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e2c5",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c5 $FARM_OUT/e2c5-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c5 $FARM_OUT/e2c5-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c5 $FARM_OUT/e2c5-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e2c5 $FARM_OUT/e2c5-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e3c1",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c1 $FARM_OUT/e3c1-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c1 $FARM_OUT/e3c1-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c1 $FARM_OUT/e3c1-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c1 $FARM_OUT/e3c1-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e3c2",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c2 $FARM_OUT/e3c2-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c2 $FARM_OUT/e3c2-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c2 $FARM_OUT/e3c2-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c2 $FARM_OUT/e3c2-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e3c3",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c3 $FARM_OUT/e3c3-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c3 $FARM_OUT/e3c3-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c3 $FARM_OUT/e3c3-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c3 $FARM_OUT/e3c3-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e3c4",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c4 $FARM_OUT/e3c4-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c4 $FARM_OUT/e3c4-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c4 $FARM_OUT/e3c4-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c4 $FARM_OUT/e3c4-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e3c5",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c5 $FARM_OUT/e3c5-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c5 $FARM_OUT/e3c5-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c5 $FARM_OUT/e3c5-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e3c5 $FARM_OUT/e3c5-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e5c1",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c1 $FARM_OUT/e5c1-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c1 $FARM_OUT/e5c1-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c1 $FARM_OUT/e5c1-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c1 $FARM_OUT/e5c1-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e5c2",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c2 $FARM_OUT/e5c2-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c2 $FARM_OUT/e5c2-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c2 $FARM_OUT/e5c2-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c2 $FARM_OUT/e5c2-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e5c3",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c3 $FARM_OUT/e5c3-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c3 $FARM_OUT/e5c3-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c3 $FARM_OUT/e5c3-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c3 $FARM_OUT/e5c3-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "k1 e5c4",
+   "run": "bash -c 'AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c4 $FARM_OUT/e5c4-opening-9 opening=9 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c4 $FARM_OUT/e5c4-opening-22 opening=22 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c4 $FARM_OUT/e5c4-A-12 A=12 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5; AUTO=1.04 ENC_DIST=dist node tools/place/bracket.mjs e5c4 $FARM_OUT/e5c4-play-1 play=1 '\\''live'\\'' '\\''soft:{\"ao\":1,\"floor\":0.5,\"lee\":0.55}'\\'' '\\''mid:{\"ao\":0.6,\"floor\":0.7,\"lee\":0.75}'\\'' '\\''glow:{\"ao\":0.3,\"floor\":0.9,\"lee\":1}'\\'' 2>&1 | tail -n 5'",
+   "mins": 35,
+   "want": "build browser"
+  }
+ ]
+}
