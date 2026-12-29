@@ -1021,7 +1021,7 @@ scene.fog = new THREE.FogExp2(0x0b1018, 0.021);
 // Added to the scene further down, after `world`, so that the first Group in
 // the scene is still the world — several of the test harnesses find it that
 // way. Draw order is decided by renderOrder and depth, not by scene order.
-const sky = new THREE.Group();
+const sky = new THREE.Group(); let SKYDOME = null;
 
 /* The dome is repaintable, because since v4.1 the sky is not always night:
    a chapter may declare its own (see applyDaylight below), and the cheapest
@@ -1043,7 +1043,7 @@ function paintSky(stops) {
       depthWrite: false, depthTest: false
     }));
   dome.renderOrder = -1000;
-  sky.add(dome); dome.name = 'skydome';
+  sky.add(dome); SKYDOME = dome;
 }
 
 // --- stars: two layers, so the sky has a few bright ones rather than an
@@ -26769,7 +26769,7 @@ function tick(now = 0) {
      origin); a stage that declares nothing is drawn exactly as before. */
   { const so = stage.skyAt ? stage.skyAt() : null; sky.position.set(so ? so.x : 0, 0, so ? so.z : 0);
     /* THE SKY HAS NO HOLE (29 Dec 2026): the dome is 150 m round the world's middle and the lens draws 160, so from more than ten metres out (chapter 3's opening, from the far end of the car park) its far side was cut away, a pale many-sided shape over the block. It comes along with the lens past nine metres; a set in a pocket of its own, further than seventy-five, sees what it saw */
-    const dm = sky.getObjectByName('skydome'); if (dm) { camera.getWorldPosition(SKYV); const dx = SKYV.x - sky.position.x, dz = SKYV.z - sky.position.z, d = Math.hypot(dx, dz), k = d > 9 && d < 75 ? (d - 9) / d : 0; dm.position.set(dx * k, 0, dz * k); } }
+    const dm = SKYDOME; if (dm) { camera.getWorldPosition(SKYV); const dx = SKYV.x - sky.position.x, dz = SKYV.z - sky.position.z, d = Math.hypot(dx, dz), k = d > 9 && d < 75 ? (d - 9) / d : 0; dm.position.set(dx * k, 0, dz * k); } }
 
   /* Smoke, embers and the star twinkle run at half rate on a phone. All
      three are slow, soft and blurred, so the eye cannot tell — but each one
