@@ -1,0 +1,68 @@
+{
+ "id": "29183425-MAIN",
+ "by": "MAIN",
+ "commit": "c04b84bd3be2dbd2d355f9f77abb66119efcc73a",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "light square a1",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py a 12 6 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square a2",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py a 12 6 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square a3",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py a 12 6 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square a4",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py a 12 6 4",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square a5",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py a 12 6 5",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square b1",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py b 12 6 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square b2",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py b 12 6 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square b3",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py b 12 6 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square b4",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py b 12 6 4",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light square b5",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/square.py b 12 6 5",
+   "mins": 25,
+   "want": ""
+  }
+ ]
+}
