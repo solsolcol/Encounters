@@ -1,0 +1,38 @@
+{
+ "id": "29183246-MAIN",
+ "by": "MAIN",
+ "commit": "8941a50138eba6a3ecc2fd5f5249ccdb0a86d02b",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "light ferry a1",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/ferry.py a 12 6 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light ferry a2",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/ferry.py a 12 6 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light ferry a3",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/ferry.py a 12 6 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light ferry a4",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/ferry.py a 12 6 4",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light ferry a5",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/ferry.py a 12 6 5",
+   "mins": 25,
+   "want": ""
+  }
+ ]
+}
