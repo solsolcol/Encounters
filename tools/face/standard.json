@@ -545,6 +545,18 @@
     "nostril": "his nostrils as painted by the generator (R200: nothing of his paint is touched) (0.56 times, at most 0.45)",
     "pinholes": "one hole of a millimetre past the outer corner of his right eye, in the body as delivered too, the same place and size (seen beside it, 29 Dec 2026) (23.00 dots, at most 4)"
    }
+  },
+  "51b36cd20e627368": {
+   "file": "ownerhf.glb",
+   "limits": {
+    "eye_high": "the eye as delivered (R200, v12.4: his file, his shape): a heavy man's narrow eyes (6.26 mm, at least 8)",
+    "inside": "at the outer corner of his left eye, half a blink, from seventy degrees aside: a sixth of a second; not seen in the shop's own pictures beside his file as delivered (29 Dec 2026) (3.65 sq mm, at most 0.6)",
+    "dots": "white patches his scan's own paint has at the corners of both eyes, uncovered as the lid comes down (nothing of his paint is touched) (0.61 sq mm, at most 0.05)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink; smooth to the eye shut and half down (near pictures, 29 Dec 2026) (4.83 of 100, at most 2.5)",
+    "white": "on the limit: a crack of his scan's paint across the white (0.03 share, at most 0.03)",
+    "nostril": "his nostrils as painted in the scan (nothing of his paint is touched) (0.65 times, at most 0.45)",
+    "brow_gap": "his brows as painted (R200) (1.35 mm, at most 1)"
+   }
   }
  }
 }

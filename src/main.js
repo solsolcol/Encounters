@@ -1043,7 +1043,7 @@ function paintSky(stops) {
       depthWrite: false, depthTest: false
     }));
   dome.renderOrder = -1000;
-  sky.add(dome);
+  sky.add(dome); dome.name = 'skydome';
 }
 
 // --- stars: two layers, so the sky has a few bright ones rather than an
@@ -15126,6 +15126,7 @@ const NEARS = nearFirst(), NEAR24 = (on) => renderer.setOpaqueSort(on && OPT.nea
 const PLACE = ownDice(placeLib)(THREE, { film: () => (state === 'cine' && lifeFilm ? lifeFilm.name : null), scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, turn: () => treeTurn, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 const HAND = ownDice(handLib)(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
+const SKYV = new THREE.Vector3();
 const PROPS = ownDice(propsLib)(THREE, { scene, low: LOW, pic: (k) => loadBeside(k, ownPicture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
 placeNow = () => PLACE.told.at;
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
@@ -26765,7 +26766,9 @@ function tick(now = 0) {
      background's one flat colour, with no sunset and no stars in it. A stage
      may say where its sky stands (`stage.skyAt()` → {x, z}, or null for the
      origin); a stage that declares nothing is drawn exactly as before. */
-  { const so = stage.skyAt ? stage.skyAt() : null; sky.position.set(so ? so.x : 0, 0, so ? so.z : 0); }
+  { const so = stage.skyAt ? stage.skyAt() : null; sky.position.set(so ? so.x : 0, 0, so ? so.z : 0);
+    /* THE SKY HAS NO HOLE (29 Dec 2026): the dome is 150 m round the world's middle and the lens draws 160, so from more than ten metres out (chapter 3's opening, from the far end of the car park) its far side was cut away, a pale many-sided shape over the block. It comes along with the lens past nine metres; a set in a pocket of its own, further than seventy-five, sees what it saw */
+    const dm = sky.getObjectByName('skydome'); if (dm) { camera.getWorldPosition(SKYV); const dx = SKYV.x - sky.position.x, dz = SKYV.z - sky.position.z, d = Math.hypot(dx, dz), k = d > 9 && d < 75 ? (d - 9) / d : 0; dm.position.set(dx * k, 0, dz * k); } }
 
   /* Smoke, embers and the star twinkle run at half rate on a phone. All
      three are slow, soft and blurred, so the eye cannot tell — but each one
