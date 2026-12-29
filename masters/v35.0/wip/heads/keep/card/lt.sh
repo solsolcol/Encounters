@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads; rm -f lt-*.txt lt.done; for b in p q; do (cd q; ENC_DIST=/root/heads/$b/dist CHFILE=/root/heads/ch-$b.js FIRST=/root/heads/in/near.txt ALSO=/root/heads/lights.js OUT=/root/heads/p/lt/$b timeout 1500 node tools/gpu/hsame2.mjs e5c4 A=37.9,41 > ../lt-$b.txt 2>&1) & done; wait; echo ok > lt.done
