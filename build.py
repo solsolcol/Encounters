@@ -1271,6 +1271,8 @@ ASSETS = {
     'monkrow':      ('assets/monkrow.glb', True, False),
     'hanuman':      ('assets/hanuman.glb', True, False),      # e3c3 v21.0: Chad's Hanuman, the presence that roars at the medium (LONG=1 tools/prepwess.mjs 0.2: 591k -> 118k tris)
     'owner':        ('assets/owner.glb', True, False),        # e3c3 v21.32: the amulet shop's owner — CHAD'S model (Drive 'amulet shop owner.glb', a Meshy scan on a 28-joint Mixamo rig, 598k tris, nine takes of his own), the v16.8 Meshy recipe at a quarter (149k), Idle_9 retargeted in from admintee (mixamo --align — he carries no standing idle), and his seated take's upright stretch baked as 'mixamo.com', the name e3c3 seats him on (masters/v22.0/owners/make.sh). Replaces v21.0's stand-in (the encik scan)
+    'ownerhf':      ('assets/ownerhf.glb', True, False),      # the owner's moving face (v35.0, 29 Dec 2026, R307): the piece of owner.glb his face stands in, with its movements, laid on his untouched model by src/faces/plain.mjs (e3c3, e3c4, e3c5); masters/v35.0/people/heads.sh
+    'e3c5faces':    ('assets/faces-e3c5.json', True, False),  # what his face does on each of his eleven lines there: his lips from his own words, the rest from masters/v34.0/faces/notes/e3c5.txt (chapter.sh e3c5)
     'timkplod':     ('assets/timkplod.glb', True, False),     # e3c3 v21.0: the LP Tim's LIGHT copy for its case on the owner's counter, beyond 1.4 m (the full timkp within) — masters/v21.0/timlod.mjs
     'staffman':     ('assets/staffman.glb', True, False),     # e3c3 v21.0: the shop's staff man — ep1's standing man with the same four takes (masters/v21.0/owner/make.sh); a stand-in
     'medium':       ('assets/medium.glb', True, False),       # e3c3 v21.0: Chad's black Taoist medium, ten takes on a Mixamo rig (CHARTFIX=1 tools/prepmonk.mjs 0.3: 594k -> 178k tris)
@@ -1365,7 +1367,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'kamaz', 'forest', 'rifle', 'ghostcyclist', 'fboaim',
            'muzzle', 'ammocrate', 'ammomags', 'icontorch', 'zavsoldier',
            'thaikit', 'wessred', 'wessgreen', 'naga', 'monk', 'ajarn', 'temple', 'slipper', 'lersimask', 'altarrow', 'customer', 'buddhahd', 'buddhalod', 'sangkathan', 'sitwomantalk', 'filmoffice', 'filmlaptop', 'actioncam', 'planecabin',
-           'cg_woman2', 'cg_man2', 'cg_woman2hd', 'cg_man2hd', 'cg_man2cross', 'monkrow', 'hanuman', 'medium', 'owner', 'staffman', 'timkplod', 'wifewalk', 'fatherwalk',
+           'cg_woman2', 'cg_man2', 'cg_woman2hd', 'cg_man2hd', 'cg_man2cross', 'monkrow', 'hanuman', 'medium', 'owner', 'ownerhf', 'e3c5faces', 'staffman', 'timkplod', 'wifewalk', 'fatherwalk',
            'mstr_somdejtoh', 'mstr_achanmun', 'mstr_lpthuad', 'mstr_lptimpray', 'mstr_lptimbench', 'mstr_lpphiboon',
            'taoistrow', 'ptg_zhenwu', 'ptg_jade', 'yinptg', 'yingirl', 'yinghost', 'yinkeeper', 'yinamulet', 'yinamuletlod', 'yinshelf', 'yinshelflod', 'yinskull',
            'traynear', 'trayfar', 'amushelf', 'altarrowfar', 'monkshop', 'hanuamulet', 'hanuamuletlod',

@@ -1,0 +1,49 @@
+# notes/e3c3.txt: what each does with their face, line by line
+
+# THE AMULET SHOP'S OWNER (Chad's own model; 29 Dec 2026, R307): a stout man in his fifties behind a glass counter who has seen every kind of customer and is fond of this one. His face is heavy and slow: what he feels stands round his eyes and in a brow, seldom on his mouth. He is never sly and never sells anything with a smile.
+
+# ow3hello | Owner | Buddha Day, the boy at his door: glad, his eyes narrow with it
+Feels: amused, a little; polite, a little.
+On "Come": nods.
+
+# ow3masters | Owner | the row of old masters: he likes to be asked
+Feels: amused, a trace; reverent, a little.
+On "stories": lifts his brows.
+
+# ow3call | Owner | he waves him over: he has something put by
+Feels: amused, a little.
+
+# ow3gift1 | Owner | the amulet he kept for him, lifted off its stand: he handles it with care
+Feels: reverent, a little; polite, a trace.
+On "auspicious": nods.
+
+# ow3gift2 | Owner | he gives it into the boy's hand, kindly
+Feels: concerned, a trace; polite, a little.
+On "protect": nods.
+
+# ow3good | Owner | pleased; the chanting is about to begin
+Feels: polite, a little.
+On "Good": nods.
+
+# ow3eh | Owner | the boy is dancing: alarm
+Feels: frightened, a little; concerned, a little.
+
+# ow3let | Owner | he holds the others back, in awe
+Feels: reverent, clearly.
+On "touch": shakes his head.
+
+# ow3know | Owner | kneeling beside him, low
+Feels: concerned, clearly.
+
+# ow3medium | Owner | firm: this is not to be put off
+Feels: concerned, a little.
+On "Tonight": nods.
+On "wait": shakes his head.
+
+# ow3C1 | Owner | the next morning: glad to see him on his feet, and worried
+Feels: concerned, a little; amused, a trace.
+
+# ow3C2 | Owner | he thinks it over, and does not agree with the medium, gently
+Feels: pensive, a little; reverent, a trace.
+On "lah": shakes his head.
+On "Thevada": lifts his brows.

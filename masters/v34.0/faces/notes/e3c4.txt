@@ -1,0 +1,14 @@
+# notes/e3c4.txt: what each does with their face, line by line
+
+# THE AMULET SHOP'S OWNER (Chad's own model; 29 Dec 2026, R307): a stout man in his fifties behind a glass counter who has seen every kind of customer and is fond of this one. His face is heavy and slow: what he feels stands round his eyes and in a brow, seldom on his mouth. He is never sly and never sells anything with a smile.
+
+# ow4hello | Owner | he had worried since Buddha Day
+Feels: concerned, a little; amused, a trace.
+
+# ow4new | Owner | the new Hanuman: eager to show it
+Feels: amused, a little.
+On "Come": nods.
+On "powerful": lifts his brows.
+
+# ow4ok | Owner | the boy has dropped it, white in the face
+Feels: concerned, clearly; frightened, a trace.

@@ -54,7 +54,7 @@
        room's and the shop's, and the temple's */
     assets: ['kumanred', 'kumanshy', 'kumanlittle', 'thaikit', 'buddhahd', 'buddhalod', 'slipper',   // (the room: the kit's fan, rug, fern and garlands; the shelf's small Buddha; his slippers)
              /* World S (CP5): chapter 3's shop by its own models (chapter 4's World H), its owner, and the old masters */
-             'altarrow', 'altarrowfar', 'amushelf', 'traynear', 'trayfar', 'lersimask', 'owner',
+             'altarrow', 'altarrowfar', 'amushelf', 'traynear', 'trayfar', 'lersimask', 'owner', 'ownerhf', 'e3c5faces',
              'mstr_lpthuad', 'mstr_lptimpray', 'mstr_somdejtoh', 'mstr_lptimbench', 'mstr_achanmun', 'mstr_lpphiboon',
              /* World M (CP5): chapter 4's temple by its own models — Chad's monk and the estate's block beyond its wall */
              'monkshop', 'hdb'],

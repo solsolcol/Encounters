@@ -213,7 +213,7 @@
        room's and the shop's, and the temple's */
     assets: ['kumanred', 'kumanshy', 'kumanlittle', 'thaikit', 'buddhahd', 'buddhalod', 'slipper',   // (the room: the kit's fan, rug, fern and garlands; the shelf's small Buddha; his slippers)
              /* World S (CP5): chapter 3's shop by its own models (chapter 4's World H), its owner, and the old masters */
-             'altarrow', 'altarrowfar', 'amushelf', 'traynear', 'trayfar', 'lersimask', 'owner',
+             'altarrow', 'altarrowfar', 'amushelf', 'traynear', 'trayfar', 'lersimask', 'owner', 'ownerhf', 'e3c5faces',
              'mstr_lpthuad', 'mstr_lptimpray', 'mstr_somdejtoh', 'mstr_lptimbench', 'mstr_achanmun', 'mstr_lpphiboon',
              /* World M (CP5): chapter 4's temple by its own models — Chad's monk and the estate's block beyond its wall */
              'monkshop', 'hdb'],
@@ -8023,6 +8023,8 @@
     return (S = {
       world, noteTex, blockers: blockers(),
       ready: () => true,
+      /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's face moves, on Chad's own model of him (src/faces/plain.mjs); what he feels on each line: masters/v34.0/faces/notes/e3c5.txt */
+      faced: { load: 'e3c5faces', secs: SECS, people: { owner: { person: () => cntLive.owner, file: 'ownerhf', code: 'ow5', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] } } },
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

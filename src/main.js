@@ -4943,7 +4943,7 @@ function saidShow(name) {
   kitCaps = C; SAID.next = null; return no('shown', true);
 }
 /* a line as it begins in play: its words, if it cannot be heard */
-function kitSaid(name) { if (!name || state !== 'play' || !CH.captions) return; const r = voiceLog[voiceLog.length - 1]; if (!saidDeaf() && r && r.name === name && r.t1 == null) return; saidShow(name); }
+function kitSaid(name) { if (name && FACED) FACED.say(name); if (!name || state !== 'play' || !CH.captions) return; const r = voiceLog[voiceLog.length - 1]; if (!saidDeaf() && r && r.name === name && r.t1 == null) return; saidShow(name); }
 /* the first episode's narration where nobody can hear it: said once, in its words. `waits`: its sound has not come (the chapter's pack, or the browser's own sound); eight seconds of asking, and it is written */
 function saidQuiet(name, once, waits) {
   if (!CH.captions || state !== 'play' || kitCaps || !name) return;
@@ -15240,7 +15240,12 @@ function ownLamps(ch) {
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
+/* v35.0 · THE HUNDRED-AND-THIRTIETH SEAM, `stage.faced` (Chad's R307, 28 Dec 2026: "facial animations", inside his own shots): THE PEOPLE OF EPISODES 1 TO 4 WITH FACES THAT MOVE, said by a stage in a few words and laid on by the engine: all of how is in src/faces/plain.mjs. The body drawn is the file he sent, untouched; when a line is said is read off the film's own
+   cues, and in play off kit.said. A stage that says nothing, or whose face files are not in the build: nothing is made, fetched or run. `?opt=faced:0`: everybody as they were */
+let FACED = null; const openHead = (key) => assetBytes(key).then(BUF => new Promise((res, rej) => new GLTFLoaderMO().parse(BUF, '', (g) => { rescueTextures(g, BUF); unifySkeletons(g.scene); res({ scene: g.scene, animations: g.animations }); }, rej)));
+function facedOf(st) { FACED = null; if (!st || !st.faced || !HOSTED || /[?&]opt=[^&]*faced:0/.test(location.search)) return; try { FACED = CHCTX.faces.plain(THREE, { faced: st.faced, has: (k) => !!ASSET_MAP[k], open: openHead, camera, cine: () => (state === 'cine' ? cine : null) }); if (FACED && !st.faceOf) st.faceOf = (P) => { const n = FACED && FACED.names.find(k => st.faced.people[k].person() === P); return n ? FACED.of(n) : null; }; } catch (err) { console.warn('faced', err); FACED = null; } }
 let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY], (LOOK24[CH_KEY] || {}).sky), HAND.on(!!LOOK24[CH_KEY]), NEAR24(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+facedOf(stage);
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23945,11 +23950,12 @@ function rebuildStage(next) {
      trees the sweep left detached go the same way. */
   sphereCullAll(true); sphereCull.clear();
   picsLeave();                       // v26.11: the old chapter's freed pictures let go with it, nothing decoded again
+  if (FACED) { FACED.over(); FACED = null; }
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
   stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k], (LOOK24[k] || {}).sky); HAND.on(!!LOOK24[k]); NEAR24(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
-  stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
+  facedOf(stage); stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
   noteProp.material.map = stage.noteTex;      // the old one was just disposed
@@ -25055,7 +25061,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
        cap took it. */
     const settled = loadPending === 0 && extras;
     if (settled) { if (quietSince < 0) quietSince = now; } else quietSince = -1;
-    const world = stage.ready() && handsReady && ghostReady;
+    const world = stage.ready() && (!FACED || FACED.ready()) && handsReady && ghostReady;
     if (world && settled) aheadAll();
     const quiet = settled && (world || now - quietSince > 6000);
     calm = quiet ? calm + 1 : 0;
@@ -26569,6 +26575,7 @@ function tick(now = 0) {
   }
   lookX = lookY = 0;
 
+  if (FACED) FACED.before();        // v35.0 (seam 130): what a face laid on its body last picture is taken off, before anything moves it
   if (state === 'cine') { const sC = performance.now(); cineUpdate(t); stallLog.cineMs = performance.now() - sC; }
 
   // move
@@ -26775,6 +26782,7 @@ function tick(now = 0) {
     if (skyClouds > 0.01) cloudGroup.rotation.y += sdt * 0.0028;
     stage.updateSlow(sdt, t);     // the chapter's own drifting particles
   }
+  if (FACED) FACED.after();         // v35.0 (seam 130): and everybody stands where the film and the chapter want them: their faces
 
   // hands: driven by exactly the same movement the camera uses — unless a
   // cutscene is directing them itself
@@ -27264,7 +27272,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
-  props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeLooks: () => PLACE.looks(), placeRoom: (p) => PLACE.shine.room(p), placeShoot: (at, s) => PLACE.shine.shoot(renderer, at, s), placeShine: () => PLACE.shine.told, placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
+  faced: () => (FACED ? FACED.told() : null), facedOf: () => FACED, props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeLooks: () => PLACE.looks(), placeRoom: (p) => PLACE.shine.room(p), placeShoot: (at, s) => PLACE.shine.shoot(renderer, at, s), placeShine: () => PLACE.shine.told, placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at

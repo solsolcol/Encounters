@@ -1,0 +1,45 @@
+# notes/e3c5.txt: what each does with their face, line by line
+
+# THE AMULET SHOP'S OWNER (Chad's own model; 29 Dec 2026, R307): a stout man in his fifties behind a glass counter who has seen every kind of customer and is fond of this one. His face is heavy and slow: what he feels stands round his eyes and in a brow, seldom on his mouth. He is never sly and never sells anything with a smile.
+
+# ow5hello | Owner | three small ones in a red bundle: he is tender about them
+Feels: polite, a little; amused, a trace.
+On "Come": nods.
+
+# ow5yin | Owner | he corrects what the young man has read, without scolding
+Feels: concerned, a trace; pensive, a trace.
+On "no": shakes his head.
+On "compassion": nods.
+
+# ow5monk | Owner | what they are: he believes every word of it
+Feels: reverent, a little; concerned, a trace.
+On "forces": shakes his head.
+
+# ow5red | Owner | the red one, sent back: it still angers him, and he keeps it in
+Feels: hurt, a little.
+On "any": shakes his head.
+
+# ow5shy | Owner | the shy one and the old auntie's music box
+Feels: hurt, a trace; concerned, a little.
+
+# ow5little | Owner | the smallest: he looks at it as he says it
+Feels: concerned, a little; hurt, a trace.
+On "Nobody": shakes his head.
+
+# ow5give | Owner | what is asked of whoever takes them
+Feels: concerned, a little.
+On "never": nods.
+
+# ow5never | Owner | now he is serious, and looks the young man in the eye
+Feels: calm, a little; concerned, a little.
+On "Never": shakes his head.
+On "take": shakes his head.
+
+# ow5wrong | Owner | nor for anything wrong
+Feels: calm, a little; concerned, a little.
+
+# ow5promise | Owner | he asks for a promise, and waits for it
+Feels: concerned, a little.
+
+# ow5careful | Owner | the bundle tied again, handed over
+Feels: polite, a little; concerned, a trace.
