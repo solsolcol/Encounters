@@ -1,0 +1,11 @@
+The medium's and the monk's moving faces, made 29 Dec 2026 and held: beside his own files as delivered, the medium's eyelids stand paler and heavier (the maker re-shaped the lids: his are one flat painted piece) and the dark lining of his mouth peeps through the chin as specks. To do: the eye region left as the file has it; the lining tucked behind the skin (tools/face/tuck.py 2.0). The monk not yet laid beside his file. The rows as they stood:
+
+build.py: 'mediumhf':     ('assets/mediumhf.glb', True, False),     # the medium's moving face (e3c3), the same way, on medium.glb: his eyes are never turned (broken in his scan's paint)
+
+build.py: 'monkhf':       ('assets/monkhf.glb', True, False),       # the monk's moving face for the temple's own monk.glb (e3c1)
+
+build.py: 'e3c1faces':    ('assets/faces-e3c1.json', True, False),  # the monk's four lines there
+
+masters/up/e3c1/parts/world_films.js: faced: { load: 'e3c1faces', secs: SECS, people: { monk: { person: () => monk, file: 'monkhf', code: 'mk1', body: /BakedMaterial/, self: { seed: 23, lead: 'right', shows: 0.45, hold: 0.8, smile: 0.25, frown: 0.3, knit: 0.3, lift: 0.4, blink: 6.2, alive: 0.6, apart: 1.6, low: 0.25 }, mood: ['calm', 0.3] } } },
+
+masters/up/e3c3/parts/play_frame.js: medium: { person: () => medium, file: 'mediumhf', code: 'md3', body: /BakedMaterial/, eyes: 'his', self: { seed: 12, lead: 'right', shows: 0.6, hold: 0.7, smile: 0.25, frown: 0.4, knit: 0.4, lift: 0.5, blink: 5.6, eye: 0, apart: 1.8, low: 0.2 }, mood: ['calm', 0.3] } } },
