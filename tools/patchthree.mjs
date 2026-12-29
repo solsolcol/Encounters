@@ -49,6 +49,10 @@ const file = process.argv[2] || path.join(path.dirname(createRequire(import.meta
 const T = '\t';
 /* each: what it is; three's own words; ours; and, where the words alone do not say which place it is, what must stand just before them */
 const PATCHES = [
+  /* v35.0 (29 Dec 2026, MAIN; R316). A program is made for a paint AND for how many lamps burn. A paint no lamp touches (a sky, a card of light, a far block at night, a sun's shade) was made again for every number of them: chapter 1, whose prologue has four lightings, made 196 programs before play, 57 of them such copies; a third of a phone's wait. It is the same program: the counts are not in its text */
+  { what: 'a paint no lamp touches is one program, however many lamps burn',
+    orig: '\t\t_activeChannels.clear();\n\n\t\treturn parameters;\n',
+    ours: '\t\t_activeChannels.clear();\n\n\t\t/* encounters v35.0 (tools/patchthree.mjs) */\n\t\tif ( ! ( material.isMeshLambertMaterial || material.isMeshToonMaterial || material.isMeshPhongMaterial || material.isMeshStandardMaterial || material.isShadowMaterial || ( material.isShaderMaterial && material.lights === true ) ) ) { parameters.numDirLights = parameters.numPointLights = parameters.numSpotLights = parameters.numSpotLightMaps = parameters.numRectAreaLights = parameters.numHemiLights = parameters.numDirLightShadows = parameters.numPointLightShadows = parameters.numSpotLightShadows = parameters.numSpotLightShadowsWithMaps = parameters.numLightProbes = parameters.numLightProbeGrids = 0; parameters.shadowMapEnabled = false; }\n\n\t\treturn parameters;\n' },
   { what: 'a thing that rested, hidden, is walked as it is met shown',
     orig: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n',
     ours: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n\t\t\tif ( object.encRest === true ) object.updateMatrixWorld();      // encounters v35.0 (tools/patchthree.mjs)\n' },
