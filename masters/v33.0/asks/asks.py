@@ -337,11 +337,11 @@ A = {
  331: [('Everything picked up again, listed', 'doing', '')],
  332: [('The bus the Singapore kind', 'doing', ''), ('Every other thing on the street the Singapore kind', 'doing', '')],
  333: [('Every prop held against Singapore', 'doing', '')],
- 334: [('Say what the black outlines are', 'doing', ''), ('Take them away everywhere, a soft shade in their place', 'doing', '')],
+ 334: [('Say what the black outlines are', 'said', "A fault of mine: a face's light was read on its very rim, where no ray had been sent from, so every edge came out black"), ('Take them away everywhere, a soft shade in their place', 'doing', '')],
  335: [("The bus's seats made again as real ones", 'doing', '')],
  336: [('Say what the picture was', 'said', ''), ('The cartoon look gone: no lines, real contrast, colours measured from his photographs', 'doing', '')],
  337: [('Say what happened to the ferry between the two pictures', 'said', 'Nothing was changed: the same files (18:37) in both pictures; the second was its middle blown up 2.5 times to find the black lines, which were there before, too small to see')],
- 338: [("Say which pictures were Blender's", 'said', ''), ('Every picture says BLENDER or THE GAME', 'doing', ''), ("The game's picture brought to Blender's of the same shot", 'doing', '')],
+ 338: [("Say which pictures were Blender's", 'said', ''), ('Every picture says BLENDER or THE GAME', 'done', 'tools/stage/sheet.py writes THE GAME or BLENDER, NOT THE GAME over every picture'), ("The game's picture brought to Blender's of the same shot", 'doing', '')],
  339: [('The four new places at that level and live', 'doing', ''), ("The same light worked out for every older chapter's rooms", 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
