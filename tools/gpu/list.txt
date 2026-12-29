@@ -49,7 +49,7 @@ assets/cg_woman2.5dea48d35c.glb
 assets/cg_woman2hd.8bc7253348.glb
 assets/ch1.79664c2dcc.js
 assets/ch2.291a2f38a5.js
-assets/ch3.f4defe6434.js
+assets/ch3.f2029d88db.js
 assets/ch4.0791f594c2.js
 assets/ch5.ebbdff5946.js
 assets/chair.b30e0438ae.glb
@@ -306,7 +306,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.1b991388c1.js
+assets/game.4004315497.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb
@@ -488,7 +488,7 @@ assets/place_ch2.571f48b904.bin
 assets/place_ch3.bc70e557e4.bin
 assets/place_ch4.b8c05bc58e.bin
 assets/place_e2c1.03056d3f35.bin
-assets/place_e2c2.c65d119950.bin
+assets/place_e2c2.4bf039cf01.bin
 assets/place_e2c3.c8834fb07c.bin
 assets/place_e2c4.92e4e0e64a.bin
 assets/place_e2c5.f4db5afc74.bin
@@ -565,8 +565,8 @@ assets/skin_tiles.41e555ddb6.jpg
 assets/skin_wall.505ffa9eed.jpg
 assets/skin_walltile.3383b9144c.jpg
 assets/skin_wood.72fa5cd8fa.jpg
-assets/sky_day.05ca621512.jpg
-assets/sky_eve.62882e5999.jpg
+assets/sky_day.37c06990ec.jpg
+assets/sky_eve.85328bcf75.jpg
 assets/sleepanim.7ab99c13fb.glb
 assets/sleeper.e6d86d2b18.glb
 assets/slipper.42022b13f0.glb

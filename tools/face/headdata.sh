@@ -10,6 +10,7 @@ python3 - "$W" <<'PY'
 import json, struct, sys
 from PIL import Image
 F = sys.argv[1]; b = open(F + '/plain.glb', 'rb').read(); jl = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + jl]); B = b[20 + jl + 8:]
-im = J['images'][0]; v = J['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); open(F + '/tex0', 'wb').write(B[o:o + v['byteLength']]); Image.open(F + '/tex0').convert('RGB').save(F + '/tex.png')
+t = next((J['textures'][m['pbrMetallicRoughness']['baseColorTexture']['index']] for m in J.get('materials', []) if 'baseColorTexture' in m.get('pbrMetallicRoughness', {})), None); im = J['images'][t.get('source', t.get('extensions', {}).get('EXT_texture_webp', {}).get('source', 0)) if t else 0];      # (the painted one, wherever in the file it stands)
+v = J['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); open(F + '/tex0', 'wb').write(B[o:o + v['byteLength']]); Image.open(F + '/tex0').convert('RGB').save(F + '/tex.png')
 PY
 rm -f "$W/tex0" "$W/lm.png"; echo HEADDATA
