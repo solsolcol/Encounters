@@ -1,0 +1,63 @@
+{
+ "id": "29001545-MAIN",
+ "by": "MAIN",
+ "commit": "0d6d9af1bf2b6871d52e46b011fe3638da5342a1",
+ "rank": 1,
+ "most": 9,
+ "jobs": [
+  {
+   "name": "cost ch3",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs ch3 play=1 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost ch4",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs ch4 play=1 opening=22 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e2c5",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs e2c5 play=1 opening=22 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e3c3",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs e3c3 play=1 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e4c2",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs e4c2 play=1 opening=9 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e4c3",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs e4c3 play=1 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e5c2",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs e5c2 play=1 opening=22 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e5c3",
+   "run": "bash -c 'for o in \"\" place:0; do OPTQ=$o ENC_DIST=dist timeout 400 node tools/place/cost.mjs e5c3 play=1 2>&1 | grep what; done; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e5c5",
+   "run": "bash -c 'ENC_DIST=dist timeout 500 node tools/place/cost.mjs e5c5 opening=12,60 play=1 2>&1 | grep what; echo DONE'",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ]
+}
