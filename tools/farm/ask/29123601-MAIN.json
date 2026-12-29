@@ -1,0 +1,34 @@
+{
+ "id": "29123601-MAIN",
+ "by": "MAIN",
+ "commit": "8de19b5f2f86b41246e54078aa25e1ab56560531",
+ "rank": 1,
+ "most": 8,
+ "jobs": [
+  {
+   "name": "face yinkeeper",
+   "run": "bash farm-with/farmhead.sh yinkeeper yinkeeper woman 1.05 0 BakedMaterial",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "face encik2",
+   "run": "bash farm-with/farmhead.sh encik2 encik2 man 1.0 0 BakedMaterial",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "face granny",
+   "run": "bash farm-with/farmhead.sh granny granny woman 1.1 0 Material_1",
+   "mins": 40,
+   "want": "assets"
+  },
+  {
+   "name": "face monkshop",
+   "run": "bash farm-with/farmhead.sh monkshop monkshop man 0.9 0 BakedMaterial",
+   "mins": 40,
+   "want": "assets"
+  }
+ ],
+ "patch": "29123601-MAIN.patch"
+}
