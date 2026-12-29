@@ -4411,7 +4411,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
        typewriter's keys, two solid end walls holding it up. Weathered cream concrete, dark glass behind the
        terraces, planters and air-conditioners on them, the name over the podium, Thai signs under it. Every floor
        of the tower is the same piece, so each part is ONE instanced mesh — a draw a part, not a draw a floor. */
-    let streetTidy = () => { }; const DAYT = ctx.props && ctx.props.place ? 0xeaf4d2 : 0x8a9a7a;      // (the trees' green: in the sun of the modelled street)
+    let streetTidy = () => { }; const DAYT = ctx.props && ctx.props.place ? 0xeaf4d2 : 0x8a9a7a; const GREEN = (i) => ctx.props && ctx.props.place ? { kind: [2, 0, 3][i % 3] } : {};      // (the trees' green: in the sun of the modelled street)
     const MALLX = new THREE.Group(); MALLX.position.set(FM.x, 0, FM.z); filmG.add(MALLX);
     /* v21.19 · the bus he comes in on: the day bus, his row (the right-hand side, its −z, a row behind the middle door)
        kept empty of the passengers the builder seats. He rides INSIDE it, so its glass is drawn from both sides (from
@@ -4603,9 +4603,9 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
 
       // a tour coach in the bay at the kerb (the coaches to Hat Yai leave from here); the rain trees along the kerbs, kept out of his way
       const coachA = makeCoach(MALLX, -18, 6.4);
-      if (plantTrees) treeStands.push(plantTrees(MALLX, [[-24, 19.5], [-4, 20.4], [52, 20.2], [-40, 4.0], [-10, 4.0], [44, 3.8]].map(([x, z], i) => ({ x, y: 0, z, h: 7 + (i % 2) * 2 })), { seed: 33, tint: DAYT, lowKeep: 0.7 }));
+      if (plantTrees) treeStands.push(plantTrees(MALLX, [[-24, 19.5], [-4, 20.4], [52, 20.2], [-40, 4.0], [-10, 4.0], [44, 3.8]].map(([x, z], i) => ({ x, y: 0, z, h: 7 + (i % 2) * 2, ...GREEN(i) })), { seed: 33, tint: DAYT, lowKeep: 0.7 }));
       /* (v35.0, R321: the street has its green: along the far pavement and the lawns behind it, and round the towers' feet) */
-      if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [[-70, 27], [-54, 31], [-36, 28], [-17, 33], [4, 29], [22, 34], [40, 28], [58, 32], [-76, -14], [-88, -24], [-73, -30], [-100, -12], [-116, -26], [-84, -40]].map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 4) * 1.3 })), { seed: 219, tint: DAYT, lowKeep: 0.55 }));
+      if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [[-70, 27], [-54, 31], [-36, 28], [-17, 33], [4, 29], [22, 34], [40, 28], [58, 32], [-76, -14], [-88, -24], [-73, -30], [-100, -12], [-116, -26], [-84, -40]].map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 4) * 1.3, ...GREEN(i) })), { seed: 219, tint: DAYT, lowKeep: 0.55 }));
       /* (and past them the town goes on: blocks and trees where the ground ran out against the sky, seen from the reveal's height on a wide screen) */
       if (ctx.props && ctx.props.far && ctx.props.place && ctx.kit && ctx.kit.far) {
         const gr = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ color: 0x8b9a63, fog: false })); gr.rotation.x = -Math.PI / 2; gr.position.set(0, -0.45, 0); gr.userData.stay = 1; gr.name = 'far:ground'; MALLX.add(gr);
@@ -4930,7 +4930,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
           box(6.4, 0.42, 0.3, 35.6, 0.21, -0.3, fStd({ color: 0xc9c2b2, roughness: 0.9 }), MALLX, false); }
         if (plantTrees) treeStands.push(plantTrees(MALLX, [[70, -30], [84, -34], [104, -36], [60, -70], [92, -66], [106, -92], [52, -84], [124, -60],
                                                            [-104, 3.6], [-138, 3.8], [-170, 3.6], [-60, 19.6], [-92, 20.2], [-126, 19.8], [-162, 20.4]]
-          .map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 3) * 1.6 })), { seed: 151, tint: DAYT, lowKeep: 0.6 }));
+          .map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 3) * 1.6, ...GREEN(i + 1) })), { seed: 151, tint: DAYT, lowKeep: 0.6 }));
         /* v21.16: the garden's trees, their own stand — SMALL (4.4–5.6 m: a crown runs to its own height across, and the
            gap is 9 m between two walls), down its middle; none on a phone, whose frame never reaches the gap */
         if (plantTrees) treeStands.push(plantTrees(MALLX, [[34.6, -5.0], [36.2, -11.5], [34.8, -18], [36.4, -31], [35.0, -38], [36.2, -45]]

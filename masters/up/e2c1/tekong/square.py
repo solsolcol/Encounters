@@ -57,7 +57,7 @@ def tower(xa, xb, zf, h, words=None):
     box('white', xa - .15, xb + .15, h - .02, h + .30, zf - .15, zf + 9, 'budlr'); B('white', xa, xb, h, h + .02)
     if words: S.text('green', words, '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', 1.0, ((xa + xb) / 2, h - 1.75, zf), eu=(-1, 0, 0), depth=.05, width=3.0)
 def ground():
-    S.lm = .42; q('asphalt', (-90, 0, 11.2), (90, 0, 11.2), (90, 0, -70), (-90, 0, -70)); S.lm = .8; q('pave', (-34, .05, 16.6), (44, .05, 16.6), (44, .05, 11.2), (-34, .05, 11.2)); box('kerb', -34, 44, -.02, .055, 11.05, 11.2, 'ub'); box('drain', -34, 44, .001, .004, 10.62, 10.98, 'u'); [box('steel', x, x + .02, .004, .006, 10.62, 10.98, 'u') for x in np.arange(-24, 24, .16)]; S.lm = .25
+    S.lm = .24; q('asphalt', (-90, 0, 11.2), (90, 0, 11.2), (90, 0, -70), (-90, 0, -70)); S.lm = .8; q('pave', (-34, .05, 16.6), (44, .05, 16.6), (44, .05, 11.2), (-34, .05, 11.2)); box('kerb', -34, 44, -.02, .055, 11.05, 11.2, 'ub'); box('drain', -34, 44, .001, .004, 10.62, 10.98, 'u'); [box('steel', x, x + .02, .004, .006, 10.62, 10.98, 'u') for x in np.arange(-24, 24, .16)]; S.lm = .12
     for a, b in ((-90, -34), (44, 90)): q('grass', (a, .03, 60), (b, .03, 60), (b, .03, 11.2), (a, .03, 11.2))
     q('grass', (-90, .0, 90), (90, .0, 90), (90, .0, 27.5), (-90, .0, 27.5)); S.lm = .5
     for m in range(4):                                                                             # the bays, as they were laid
