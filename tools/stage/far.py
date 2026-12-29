@@ -3,9 +3,10 @@
      /home/user/mpenv/bin/python tools/stage/far.py masters/up/e2c1/tekong/square.py square ab 5 12"""
 import sys, os, subprocess, re, glob, numpy as np, pathlib; R = pathlib.Path(__file__).resolve().parents[2]; S, NAME, PAGES = sys.argv[1:4]; K = int(sys.argv[4]) if len(sys.argv) > 4 else 5; N = int(sys.argv[5]) if len(sys.argv) > 5 else 12
 J = []; PAGES = [p.lower() + ('n' if p.isupper() else '') for p in PAGES]; [J.extend([f'light {NAME} {p}{k}', f'sh tools/stage/far.sh {S} {p} {N} {max(4, N // 2)} {k}']) for p in PAGES for k in range(1, K + 1)]      # (a capital letter: that page's night)
-r = subprocess.Popen(['python3', '-I', 'tools/farm/farm.py', 'ask', *J, '--light', '--twice', '--mins', '25', '--by', 'MAIN'], cwd=R, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t = ''
-for l in r.stdout: print(l.rstrip()[:200], flush=True); t += l
-A = re.search(r'\d{8}-MAIN', t); print(subprocess.run(['python3', '-I', 'tools/farm/farm.py', 'files', A[0]], cwd=R, capture_output=True, text=True).stdout.strip()[-300:])
+r = None if os.environ.get('ASK') else subprocess.Popen(['python3', '-I', 'tools/farm/farm.py', 'ask', *J, '--light', '--twice', '--mins', '25', '--by', 'MAIN'], cwd=R, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t = ''
+for l in (r.stdout if r else []): print(l.rstrip()[:200], flush=True); t += l
+A = [os.environ['ASK']] if os.environ.get('ASK') else [re.search(r'ASKED (\d{8}-MAIN)', t)[1]];      # (ASK=<ask>: one already done, brought home again)
+print(subprocess.run(['python3', '-I', 'tools/farm/farm.py', 'files', A[0]], cwd=R, capture_output=True, text=True).stdout.strip()[-300:])
 for p in PAGES:
     F = glob.glob(f'/tmp/enc-farm/{A[0]}/files/**/{NAME}-{p}.*.npz', recursive=True); print(p, len(F), 'shares'); assert F, 'no light came back'
     a = s = 0

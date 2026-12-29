@@ -243,6 +243,7 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
     for i, C in enumerate(s.C):
         if C[6] not in pgs or s.uv1[i] is None: continue
         u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); x1, y1 = max(x1, x0 + 1), max(y1, y0 + 1); t, g = T[y0:y1, x0:x1], D[y0:y1, x0:x1]; cos = float(np.clip(C[5].mean(0) @ d, 0, 1)); k = min(soft, max(0, min(t.shape[:2]) / 6)); ind = t; gy = s.M[C[0]].get('grey')
+        if s.M[C[0]].get('lift'): ind = ind * s.M[C[0]]['lift']                                   # (a place half roof and half sky, drawn with its shade lifted: what stands under the sky is not lifted with it)
         if gy: ind = ind * (1 - gy) + (ind @ A([.30, .59, .11], np.float32))[..., None] * gy      # (what a strong colour near it throws on it, held down: a white ceiling stays white)
         if k > .3: ind = np.stack([gaussian_filter(ind[..., j], k, mode='nearest') for j in range(3)], 2); g = np.stack([gaussian_filter(g[..., j], min(.6, k), mode='nearest') for j in range(3)], 2)
         if C[2] and len(C[2]) > 1 and np.ptp(C[5], 0).max() > .02: vis = np.clip(g[..., 1] / (c[1] * .55), 0, 1)                      # (a round thing: its faces turn)
