@@ -81,13 +81,13 @@
     "gain": 1.67
    }
   },
-  "floor": 0.8,
+  "floor": 1.0,
   "gain": 1.12
  },
  "e2c4": {
   "name": "night",
   "glow": 0.7,
-  "floor": 0.9,
+  "floor": 1.0,
   "gain": 1.11
  },
  "e2c5": {
