@@ -1,0 +1,44 @@
+{
+ "id": "29210842-MAIN",
+ "by": "MAIN",
+ "commit": "cab6491deb2fb91145a7156b033d4c7a042a7a21",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "light inday a1",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/inside.py a 16 8 1 ",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light inday a2",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/inside.py a 16 8 2 ",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light inday a3",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/inside.py a 16 8 3 ",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light inday a4",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/inside.py a 16 8 4 ",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light inday a5",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/inside.py a 16 8 5 ",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light inday a6",
+   "run": "sh tools/stage/far.sh masters/up/e3c3/street/inside.py a 16 8 6 ",
+   "mins": 25,
+   "want": ""
+  }
+ ]
+}
