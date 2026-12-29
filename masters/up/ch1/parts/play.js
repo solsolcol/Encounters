@@ -91,6 +91,7 @@
           if (b.min.y < 2.2 && h > 1.0) out.push(b);
         }
       });
+      if (ctx.props && ctx.props.told.on) for (const [x, z, w, d] of [[-15.2, -5.2, 1.8, 1.8], [11.0, -5.6, 1.8, 1.8], [15.8, -13.4, 1.8, 1.8], [-10.6, -14.6, 1.8, 1.8], [-9.75, -9.52, 2.0, 0.6], [5.6, -9.52, 2.0, 0.6], [-12.6, -4.6, 0.7, 0.7], [13.4, -6.6, 0.7, 0.7]]) out.push(new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, 1.6, z + d / 2)));      // (v35.0, R316: the void deck's tables, letter boxes, bins)
       return out;
     }
 

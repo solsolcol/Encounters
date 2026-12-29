@@ -37,7 +37,7 @@
     const hx = x + ux * 0.9, hz = z + uz * 0.9;
     const head = new THREE.Mesh(lampHeadGeo, lampHeadMat);
     head.position.set(hx, 5.5, hz);
-    world.add(head);
+    world.add(head); if (ctx.props) { head.rotation.y = arm.rotation.y; ctx.props.swap(post, 'lamppost', { paint: { galv: 0x5d6264 } }); ctx.props.swap(head, 'lamphead', { paint: { galv: 0x5d6264, lens: lampHeadMat } }); }      // (v35.0, R316: a pole and a head, where a black tube carried a ball)
 
     if (!light) {                                    // the painted-on version
       const pool = new THREE.Mesh(lampPoolGeo, lampPoolMat);

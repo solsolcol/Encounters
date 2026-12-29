@@ -515,6 +515,7 @@
         box(f.position.x - 0.28, f.position.x + 0.28, 1.20,
             f.position.z - 0.24, f.position.z + 0.24);
       }
+      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-6.0, 0, -5.8), new THREE.Vector3(-4.85, 1.2, -0.3)), new THREE.Box3(new THREE.Vector3(5.2, 0, 2.2), new THREE.Vector3(6.0, 1.2, 3.5)), new THREE.Box3(new THREE.Vector3(5.3, 0, 6.2), new THREE.Vector3(6.1, 1.2, 7.0)));      // (v35.0, R316: the table of offerings, the crew's things)
       return out;
     }
 

@@ -127,7 +127,7 @@
        back at the stirring (the engine prepares an item's model at the
        curtain; these have none, they are drawings, but they are declared) */
     items: ['yantgaoyord', 'yanthahtaew', 'yantsroi'],
-    assets: ['customer', 'sitwoman', 'sitwomantalk', 'standman', 'phiboon', 'tree1', 'tree2', 'tree3', 'tree4', 'thaikit', 'wessred', 'wessgreen', 'naga', 'monkhf', 'e3c1faces', 'monk', 'ajarn', 'temple', 'slipper', 'lersimask', 'altarrow', 'buddhahd', 'buddhalod', 'sangkathan',
+    assets: ['customer', 'sitwoman', 'sitwomantalk', 'standman', 'phiboon', 'tree1', 'tree2', 'tree3', 'tree4', 'thaikit', 'wessred', 'wessgreen', 'naga', 'monk', 'ajarn', 'temple', 'slipper', 'lersimask', 'altarrow', 'buddhahd', 'buddhalod', 'sangkathan',
              'filmoffice', 'filmlaptop', 'actioncam', 'planecabin', 'sitman', 'sitshout', 'sitclap', 'sitangry'],   // v19.0: the film's four models, and the plane's passengers
 
     /* THE SOUND. `watamb` is the dawn temple (birds, a far road, a broom on
@@ -4729,7 +4729,6 @@
     return (S = {
       world, noteTex, blockers: blockers(), groundAt, STAIR,
       /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the monk's face moves, on Chad's own model of him (src/faces/plain.mjs); Ajahn Krukai's model stays as it is (v23.5) */
-      faced: { load: 'e3c1faces', secs: SECS, people: { monk: { person: () => monk, file: 'monkhf', code: 'mk1', body: /BakedMaterial/, self: { seed: 23, lead: 'right', shows: 0.45, hold: 0.8, smile: 0.25, frown: 0.3, knit: 0.3, lift: 0.4, blink: 6.2, alive: 0.6, apart: 1.6, low: 0.25 }, mood: ['calm', 0.3] } } },
       pileVia: { what: "the private room's door", x: KDOOR.x + 0.4, z: KDOOR.z },   // the Ajarn is behind a scene change (walktest)
       ready: () => (ajarn.ready && other.ready && monk.ready) || performance.now() - readyAt > 12000,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,

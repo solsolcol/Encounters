@@ -121,7 +121,7 @@
              'taoistrow', 'ptg_zhenwu', 'ptg_jade',
              /* v21.8: the monk who leads the chant (e3c1's, at full detail), Chad's row of altar statues (e3c1's Sak Yant
                 room), and his five masters for the wall (the sources' own photographs, unaltered) */
-             'ownerhf', 'mediumhf', 'e3c3faces', 'monkshop', 'altarrow', 'altarrowfar', 'lersimask', 'cars', 'mstr_somdejtoh', 'mstr_achanmun', 'mstr_lpthuad', 'mstr_lptimpray', 'mstr_lptimbench',
+             'ownerhf', 'e3c3faces', 'monkshop', 'altarrow', 'altarrowfar', 'lersimask', 'cars', 'mstr_somdejtoh', 'mstr_achanmun', 'mstr_lpthuad', 'mstr_lptimpray', 'mstr_lptimbench',
              'mstr_lpphiboon',                              // v21.10: LP Phiboon, the sixth on the wall (Chad's photograph, unaltered)
              'traynear', 'trayfar', 'amushelf'],
     items: ['timkp'],
@@ -6539,10 +6539,9 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
 
     return (S = {
       world, noteTex, blockers: blockers(),
-      /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's and the medium's faces move, each on Chad's own model of him (src/faces/plain.mjs); what they feel on each line: masters/v34.0/faces/notes/e3c3.txt. The medium's eyes are never turned: they are broken in his scan's own paint */
+      /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's face moves, on Chad's own model of him (src/faces/plain.mjs); what he feels on each line: masters/v34.0/faces/notes/e3c3.txt. The medium's is made and held until his eyes stay his file's own (masters/v35.0/wip/held/faces-e3) */
       faced: { load: 'e3c3faces', secs: SECS, people: {
-        owner: { person: () => owner, file: 'ownerhf', code: 'ow3', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] },
-        medium: { person: () => medium, file: 'mediumhf', code: 'md3', body: /BakedMaterial/, self: { seed: 12, lead: 'right', shows: 0.6, hold: 0.7, smile: 0.25, frown: 0.4, knit: 0.4, lift: 0.5, blink: 5.6, eye: 0, apart: 1.8, low: 0.2 }, mood: ['calm', 0.3] } } },
+        owner: { person: () => owner, file: 'ownerhf', code: 'ow3', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] } } },
       ready: () => true,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,

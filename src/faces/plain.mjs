@@ -9,7 +9,9 @@
    HIS OWN MODELS ARE NOT TOUCHED: the body drawn is the file he sent; only while a face is near enough to be read its triangles under the face are left out of the picture and the moving one stands there, the same to the point at rest. Its bones are the body's own, so whatever the chapter does to him, the face goes with it.
    WHEN A LINE IS SAID: in a film, by the film's own cues (c.stings), so a seek or a skip lands right; in play, as the chapter tells the engine that a line has begun (kit.said). A CUT is seen by the lens itself: it stands elsewhere from one picture to the next.
    In the frame: `before()` ahead of the film's tracks and the chapter's own work, `after()` when both are done. A chapter that says nothing has none of this, and nothing is fetched. */
-import { folkOf } from './folk.mjs';
+import { folkOf, QUIET } from './folk.mjs';
+/* `eyes: 'his'` (29 Dec 2026, the medium of episode 3 chapter 3 in his trance): the model has the eye, its lids and its lashes in one flat painted piece, and a lid made of that paint stood pale over his own. Laid beside his file as delivered the moving face lost: so nothing over the cheeks moves, no lid is laid, and his eyes are his file's own, point for point; his mouth, his jaw and his cheeks speak */
+const UPPER = ['blink', 'blinkHalf', 'lookX', 'lookY', 'eyeSquint', 'eyeWide', 'browDown', 'browInnerUp', 'browOuterUp', 'browWorry', 'browOuterDown', 'foldGlab', 'foldBrowIn', 'foldBrowOut', 'foldCrow', 'foldUnder'];
 export function plainOf(THREE, FACES, K) {
   const D = K.faced, ALL = Object.keys(D.people || {}), names = ALL.filter(n => K.has(D.people[n].file)); if (!names.length) return null;
   const W = {}, _p = new THREE.Vector3(), _d = new THREE.Vector3(), lastP = new THREE.Vector3(1e9, 0, 0), lastD = new THREE.Vector3(0, 0, -1), code = {}, lines = {}, TI = new WeakMap(), files = {}, SEG = { n: 0, t: null, c: null }; let waits = 0;
@@ -19,7 +21,7 @@ export function plainOf(THREE, FACES, K) {
   const X = { frame() { } }, moodsOf = (when) => Object.fromEntries(names.map(n => { const m = D.people[n].mood; return [n, !m ? ['calm', 0.3] : Array.isArray(m) ? m : m[when] || m['*'] || ['calm', 0.3]]; }));
   const { people, load, secs, asks, moods, not, ...rest } = D;
   const FO = folkOf(THREE, FACES, { nod: 0, glint: () => 0.3, glintWide: true, ...rest, names, person: (n) => W[n], code, num: '', load: load && K.has(load) ? load : null, lines, secs: secs || {}, camera: K.camera,
-    self: Object.fromEntries(names.map(n => [n, { seed: 51 + ALL.indexOf(n), ...(D.people[n].self || {}) }])), beside: Object.fromEntries(names.map(n => [n, D.people[n].body || /./])),
+    self: Object.fromEntries(names.map(n => { const s = { seed: 51 + ALL.indexOf(n), ...(D.people[n].self || {}) }; if (D.people[n].eyes === 'his') s.without = [...(s.without || QUIET.without), ...UPPER]; return [n, s]; })), beside: Object.fromEntries(names.map(n => [n, D.people[n].body || /./])),
     films: [{}, [], null, [[X, () => (K.cine() || {}).name || 'film', () => { const c = K.cine(); return c ? times(c) : {}; }]]], on: () => !!K.cine(), track: () => [SEG.n, SEG.t],
     lookSave: (q) => { if (!q.head) return; const S = q.lkSave || (q.lkSave = { q: new THREE.Quaternion(), on: false }); S.q.copy(q.head.quaternion); S.on = true; }, levels, wait: (d) => { waits += d; }, held: K.held, made: K.held,
     moods: moods || new Proxy({}, { get: (t, f) => (f === 'play' ? (n) => moodsOf('play')[n] : typeof f === 'string' ? t[f] || (t[f] = Object.fromEntries(Object.entries(moodsOf(f)).map(([n, m]) => [n, [m]]))) : undefined), has: () => true }) });
@@ -33,7 +35,7 @@ export function plainOf(THREE, FACES, K) {
     waits++; FO.turn(q, () => files[n]).then((r) => { if (r && W[n] === q) lay(q, r); }).catch(e => console.warn('faces: ' + n, e)).finally(() => { waits--; });
   }
   function lay(q, { scene: src, kept = null }) {
-    const made = [], own = q.lv[1][0], om = [].concat(own.material)[0]; src.traverse(sm => { if (!sm.isSkinnedMesh) return; const mat = [].concat(sm.material)[0], bones = sm.skeleton.bones.map(b => q.bone[b.name]); if (bones.some(b => !b)) { console.warn('faces: a bone of ' + q.key + "'s face is not on their body"); return; }
+    const made = [], own = q.lv[1][0], om = [].concat(own.material)[0]; src.traverse(sm => { if (!sm.isSkinnedMesh) return; const mat = [].concat(sm.material)[0]; if (mat.name === 'lid' && D.people[q.key].eyes === 'his') return; const bones = sm.skeleton.bones.map(b => q.bone[b.name]); if (bones.some(b => !b)) { console.warn('faces: a bone of ' + q.key + "'s face is not on their body"); return; }
       const t = mat.map, o = om && om.map; if (t && o) { t.generateMipmaps = o.generateMipmaps; t.minFilter = o.minFilter; t.anisotropy = o.anisotropy; t.needsUpdate = true; }      // (his sheets are drawn as his chapter draws them)
       /* (and lit as his body is: his own models carry their shape's fine relief in a picture, over normals that mean nothing without it: a face without it stood blotched like a mask) */
       if (om && mat.isMeshStandardMaterial && om.isMeshStandardMaterial && mat.name !== 'mouth') { mat.roughness = om.roughness; mat.metalness = om.metalness; mat.envMapIntensity = om.envMapIntensity; if (mat.name === 'face') { mat.color.copy(om.color); mat.emissive.copy(om.emissive); mat.emissiveIntensity = om.emissiveIntensity; mat.emissiveMap = om.emissiveMap; for (const k of ['normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) if (om[k] && !mat[k]) mat[k] = om[k]; if (om.normalScale) mat.normalScale.copy(om.normalScale); mat.aoMapIntensity = om.aoMapIntensity; } mat.needsUpdate = true; }
