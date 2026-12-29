@@ -1,0 +1,81 @@
+{
+ "id": "29141210-MAIN",
+ "by": "MAIN",
+ "commit": "7e40d90eb2bc4c1cc18581d72f9bead2031a6eac",
+ "rank": 4,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "f2 ch1-a",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs ch1 $FARM_OUT/ch1-a opening=2,6,10,14,18,22,26,30,34,38,42 play=1 > $FARM_OUT/log-ch1-a.txt 2>&1; tail -n 2 $FARM_OUT/log-ch1-a.txt; ls $FARM_OUT/ch1-a | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 ch1-b",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs ch1 $FARM_OUT/ch1-b A=3,8,13,18,24 B=3,8,13,18,24 > $FARM_OUT/log-ch1-b.txt 2>&1; tail -n 2 $FARM_OUT/log-ch1-b.txt; ls $FARM_OUT/ch1-b | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 ch1-c",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs ch1 $FARM_OUT/ch1-c C=3,8,13,18,24 D=3,8,13,18,24 > $FARM_OUT/log-ch1-c.txt 2>&1; tail -n 2 $FARM_OUT/log-ch1-c.txt; ls $FARM_OUT/ch1-c | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 ch3-a",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs ch3 $FARM_OUT/ch3-a opening=2,6,10,14,18,22,26,30,34,38,42 play=1 > $FARM_OUT/log-ch3-a.txt 2>&1; tail -n 2 $FARM_OUT/log-ch3-a.txt; ls $FARM_OUT/ch3-a | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 ch3-b",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs ch3 $FARM_OUT/ch3-b A=3,8,13,18,24 B=3,8,13,18,24 > $FARM_OUT/log-ch3-b.txt 2>&1; tail -n 2 $FARM_OUT/log-ch3-b.txt; ls $FARM_OUT/ch3-b | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 ch3-c",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs ch3 $FARM_OUT/ch3-c C=3,8,13,18,24 D=3,8,13,18,24 > $FARM_OUT/log-ch3-c.txt 2>&1; tail -n 2 $FARM_OUT/log-ch3-c.txt; ls $FARM_OUT/ch3-c | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 e2c2-a",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs e2c2 $FARM_OUT/e2c2-a opening=2,6,10,14,18,22,26,30,34,38,42 play=1 > $FARM_OUT/log-e2c2-a.txt 2>&1; tail -n 2 $FARM_OUT/log-e2c2-a.txt; ls $FARM_OUT/e2c2-a | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 e2c2-b",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs e2c2 $FARM_OUT/e2c2-b A=3,8,13,18,24 B=3,8,13,18,24 > $FARM_OUT/log-e2c2-b.txt 2>&1; tail -n 2 $FARM_OUT/log-e2c2-b.txt; ls $FARM_OUT/e2c2-b | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 e2c2-c",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs e2c2 $FARM_OUT/e2c2-c C=3,8,13,18,24 D=3,8,13,18,24 > $FARM_OUT/log-e2c2-c.txt 2>&1; tail -n 2 $FARM_OUT/log-e2c2-c.txt; ls $FARM_OUT/e2c2-c | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 e2c5-a",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs e2c5 $FARM_OUT/e2c5-a opening=2,6,10,14,18,22,26,30,34,38,42 play=1 > $FARM_OUT/log-e2c5-a.txt 2>&1; tail -n 2 $FARM_OUT/log-e2c5-a.txt; ls $FARM_OUT/e2c5-a | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 e2c5-b",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs e2c5 $FARM_OUT/e2c5-b A=3,8,13,18,24 B=3,8,13,18,24 > $FARM_OUT/log-e2c5-b.txt 2>&1; tail -n 2 $FARM_OUT/log-e2c5-b.txt; ls $FARM_OUT/e2c5-b | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  },
+  {
+   "name": "f2 e2c5-c",
+   "run": "bash -c 'ENC_DIST=dist timeout 1500 node tools/place/see.mjs e2c5 $FARM_OUT/e2c5-c C=3,8,13,18,24 D=3,8,13,18,24 > $FARM_OUT/log-e2c5-c.txt 2>&1; tail -n 2 $FARM_OUT/log-e2c5-c.txt; ls $FARM_OUT/e2c5-c | wc -l'",
+   "mins": 35,
+   "want": "build browser"
+  }
+ ]
+}
