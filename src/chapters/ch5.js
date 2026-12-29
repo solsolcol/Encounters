@@ -318,7 +318,7 @@
     hall.add(bedDoor);
     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
-    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
+    hall.add(maDoor);
     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
     calendar.rotation.y = -Math.PI / 2;
@@ -366,7 +366,7 @@
     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
     doorLeaf.castShadow = true;
-    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
+    doorMain.add(doorLeaf);
     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
     doorMain.add(knobM);
@@ -445,7 +445,6 @@
                      (WIN.sill + WIN.top) / 2, 0.05);
       winGroup.add(b);
     }
-    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
        living room windows" — so the window is glass, frame and grille, and
        the evening comes through it unfiltered. What went with them: their
@@ -959,7 +958,6 @@
       b.castShadow = !LOW;
       fan.add(b);
     }
-    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.065, 0]], 'fan', { chord: 0.19, root: 0.1, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
 
     /* ================================================================== */
     /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */
@@ -2742,11 +2740,11 @@
   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-CH5.md part 2, its "Strength of the hand"). The engine's
      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. The lens sits down at a table: hardly a hand on it there, a person's own when he stands up and walks. */
   const LIFE = {
-    intro: { hand: 0.5, breath: 0.4, look: 'film', focus: [[0, null], [30.4, { on: [0.98, 0.78, -0.27], k: 0.9 }]] },      // the note on the table sharp, the man who set it down soft behind it
-    endA: { hand: 0.25, walk: 1, focus: true, look: 'film', at: [[16.9, { hand: 0.45, focus: null  }], [29.9, { hand: 0.3 }]] },
+    intro: { hand: 0.5, breath: 0.4, float: 1, soft: 1, look: 'film', focus: [[0, null], [30.4, { on: [0.98, 0.78, -0.27], k: 0.9 }]] },      // the note on the table sharp, the man who set it down soft behind it
+    endA: { hand: 0.25, float: 1, walk: 1, soft: 1, focus: true, place: 6, look: 'film', at: [[16.9, { hand: 0.45, focus: null, place: 0 }], [29.9, { hand: 0.3 }]] },
     endB: 0,      // (a blind judge, 25 Dec 2026: no difference that matters; a tie keeps the film as it is)
-    endC: { hand: 0.35, breath: 0.4, walk: 1, look: 'film' },
-    endD: { hand: 0.18, walk: 1, focus: true, look: 'film' }
+    endC: { hand: 0.35, breath: 0.4, walk: 1, soft: 1, look: 'film' },
+    endD: { hand: 0.18, float: 1, walk: 1, soft: 1, focus: true, place: 6, look: 'film' }
   };
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch5 = Object.assign(DATA, {

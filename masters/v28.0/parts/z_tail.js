@@ -404,7 +404,7 @@
   }
 
   /* THE COLLECTOR, THE FILM IN (the plan's 4.7): the card on black; the room in daylight; the pieces laid; his words */
-  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.4], ['@end']]);
+  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.85], ['@end']]);
   /* (the laugh is heard for 1.15 s from its mark, u5colaugh's sound from 0.15 to 1.30 s of its file: his next line waits
      0.2 s past it, so his voice is never over his own laugh) */
   function filmCollector(c, s, api) {

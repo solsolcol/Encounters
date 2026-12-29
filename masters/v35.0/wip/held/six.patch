@@ -1,0 +1,1248 @@
+diff --git a/masters/up/ch5/parts/tail.js b/masters/up/ch5/parts/tail.js
+index ccb960b5..b8a42a51 100644
+--- a/masters/up/ch5/parts/tail.js
++++ b/masters/up/ch5/parts/tail.js
+@@ -1,11 +1,11 @@
+   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-CH5.md part 2, its "Strength of the hand"). The engine's
+      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. The lens sits down at a table: hardly a hand on it there, a person's own when he stands up and walks. */
+   const LIFE = {
+-    intro: { hand: 0.5, breath: 0.4, float: 1, soft: 1, look: 'film', focus: [[0, null], [30.4, { on: [0.98, 0.78, -0.27], k: 0.9 }]] },      // the note on the table sharp, the man who set it down soft behind it
+-    endA: { hand: 0.25, float: 1, walk: 1, soft: 1, focus: true, place: 6, look: 'film', at: [[16.9, { hand: 0.45, focus: null, place: 0 }], [29.9, { hand: 0.3 }]] },
++    intro: { hand: 0.5, breath: 0.4, look: 'film', focus: [[0, null], [30.4, { on: [0.98, 0.78, -0.27], k: 0.9 }]] },      // the note on the table sharp, the man who set it down soft behind it
++    endA: { hand: 0.25, walk: 1, focus: true, look: 'film', at: [[16.9, { hand: 0.45, focus: null  }], [29.9, { hand: 0.3 }]] },
+     endB: 0,      // (a blind judge, 25 Dec 2026: no difference that matters; a tie keeps the film as it is)
+-    endC: { hand: 0.35, breath: 0.4, walk: 1, soft: 1, look: 'film' },
+-    endD: { hand: 0.18, float: 1, walk: 1, soft: 1, focus: true, place: 6, look: 'film' }
++    endC: { hand: 0.35, breath: 0.4, walk: 1, look: 'film' },
++    endD: { hand: 0.18, walk: 1, focus: true, look: 'film' }
+   };
+ 
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch5 = Object.assign(DATA, {
+diff --git a/masters/up/ch5/parts/world.js b/masters/up/ch5/parts/world.js
+index eab21a45..c28247d8 100644
+--- a/masters/up/ch5/parts/world.js
++++ b/masters/up/ch5/parts/world.js
+@@ -186,7 +186,7 @@
+     hall.add(bedDoor);
+     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
+     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
+-    hall.add(maDoor);
++    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
+     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
+       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
+     calendar.rotation.y = -Math.PI / 2;
+@@ -234,7 +234,7 @@
+     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
+     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
+     doorLeaf.castShadow = true;
+-    doorMain.add(doorLeaf);
++    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
+     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
+     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
+     doorMain.add(knobM);
+@@ -313,6 +313,7 @@
+                      (WIN.sill + WIN.top) / 2, 0.05);
+       winGroup.add(b);
+     }
++    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
+     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
+        living room windows" — so the window is glass, frame and grille, and
+        the evening comes through it unfiltered. What went with them: their
+diff --git a/masters/up/ch5/parts/world_things.js b/masters/up/ch5/parts/world_things.js
+index 6d186a5e..7de864b7 100644
+--- a/masters/up/ch5/parts/world_things.js
++++ b/masters/up/ch5/parts/world_things.js
+@@ -351,4 +351,5 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.065, 0]], 'fan', { chord: 0.19, root: 0.1, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+diff --git a/masters/up/e4c1/parts/endings.js b/masters/up/e4c1/parts/endings.js
+index a50362fb..84112ee3 100644
+--- a/masters/up/e4c1/parts/endings.js
++++ b/masters/up/e4c1/parts/endings.js
+@@ -176,10 +176,10 @@
+         fLook('AFTER');
+         cabCtl.show(true); cabCtl.drops(0.22);
+         driveAt([[2.0, 13.4], [1.8, 16.0], [0.4, 18.6], [-2.6, 20.2], [-12, 22.4]], T.cab, T.wide + 1.4, t, { easeIn: true });
+-        const tk = smo(sgk(t, T.cab + 0.1, T.cab + 1.75)) * (1 - smo(sgk(t, T.cab + 3.45, T.cab + 5.1)));
++        const tk = (t > T.cab + 0.4 && t < T.cab + 4.6) ? smo(sgk(t, T.cab + 0.4, T.cab + 1.1)) * (1 - smo(sgk(t, T.cab + 3.9, T.cab + 4.6))) : 0;
+         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);
+         fLens(cabLens());
+-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, cabEye(-0.32, 1.45, -3.0), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), tk)); }      // (v35.0: by its angle, over the time a head takes)
++        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), tk));
+         return;
+       }
+       if (t < T.coda) {                                                                    // the wide: the dyke road into the gold seam
+@@ -213,9 +213,9 @@
+           fLens(isNarrow() ? 56 : 48);
+           camAt(eye, PONG_HEAD());
+         } else if (t < T.look) {                                                           // Pong startled; then he asks the master in Thai
+-          const k = smo(sgk(t, T.ask + 2.9, T.ask + 4.6));
++          const k = smo(sgk(t, T.ask + 3.0, T.ask + 4.2));
+           fLens(isNarrow() ? 56 : 48);                               // (v24.24, L6-1: the lens it inherits, on Pong both sides)
+-          camAt(eye, aimEase(eye, PONG_HEAD(), MASTER_HEAD(), k));
++          camAt(eye, lp3(PONG_HEAD(), MASTER_HEAD(), k));
+         } else if (t < T.pong) {                                                           // the master does not turn round: a long look, then his answer
+           const k = smo(sgk(t, T.look, T.look + 6.0)), fov = lp(isNarrow() ? 56 : 48, isNarrow() ? 44 : 34, k);   // (v24.24, L6-1: from the lens it inherits)
+           fLens(fov);
+@@ -230,7 +230,7 @@
+           const ba = bd - Math.sign(angTo(bm, bd)) * 0.75 * half, rr = Math.hypot(dr[0] - e0[0], dr[2] - e0[2]);
+           const toDoor = [e0[0] + Math.sin(ba) * rr, lp(mh[1], dr[1], 0.5), e0[2] + Math.cos(ba) * rr];
+           const g = smo(sgk(t, T.look + 6.2, T.look + 7.6)) * (1 - smo(sgk(t, T.look + 9.4, T.look + 10.6)));
+-          camAt(e0, lp3([mh[0], mh[1] - 0.02 * k, mh[2]], toDoor, g));
++          camAt(e0, lp3([mh[0], mh[1] - 0.02, mh[2]], toDoor, g));
+         } else if (t < T.who) {                                                            // Pong, uneasy
+           fLens(isNarrow() ? 56 : 48);
+           camAt(eye, PONG_HEAD());
+@@ -281,10 +281,10 @@
+         handFree();
+         driveAt([[2.0, 13.4], [1.8, 16.0], [0.6, 18.4], [3.0, 19.8], [30, 19.6]], T.cab, T.wide + 3.0, t, { easeIn: true });
+         /* (v24.32: no card in his hand — the eyes on Pong through both his lines, eased on and off as A's are, then the road) */
+-        const tk = smo(sgk(t, T.cab + 0.1, T.cab + 1.75)) * (1 - smo(sgk(t, T.cab + 9.2, T.cab + 10.85)));
++        const tk = smo(sgk(t, T.cab + 0.4, T.cab + 1.1)) * (1 - smo(sgk(t, T.cab + 9.4, T.cab + 10.2)));
+         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);
+         fLens(cabLens());
+-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, cabEye(-0.32, 1.45, -3.0), lp3(cabEye(0.447, 1.672, 0.015), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), 0.6), tk)); }      // (v35.0: where his face rests, and three fifths of what it does: v25.5, a picture never hangs on a living head)
++        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), lp3(cabEye(0.447, 1.672, 0.015), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), 0.6), tk));      // (v35.0: where his face rests, and three fifths of what it does: v25.5, a picture never hangs on a living head)
+         return;
+       }
+       handFree();
+@@ -343,8 +343,8 @@
+           camAt(eye, MASTER_HEAD(), roll);
+         } else if (t < T.calm) {                                                           // up too fast; the cup goes over
+           const k = smo(sgk(t, T.up, T.up + 0.9));
+-          fLens(lp(isNarrow() ? 34 : 28, isNarrow() ? 64 : 58, smo(sgk(t, T.up, T.up + 0.95))));      // (v35.0: it opens as he springs up; it had sprung thirty degrees wider in one picture, from the same eye)
+-          camAt([RX + 0.0, lp(1.0, 1.62, k), lp(0.0, 0.25, k)], lp3(MASTER_HEAD(), [RX + 0.06, 0.4, -1.03], smo(sgk(t, T.up + 0.6, T.up + 1.7))), 0.03 * Math.sin(k * Math.PI));
++          fLens(isNarrow() ? 64 : 58);
++          camAt([RX + 0.0, lp(1.0, 1.62, k), lp(0.0, 0.25, k)], lp3(MASTER_HEAD(), [RX + 0.06, 0.4, -1.03], smo(sgk(t, T.up + 0.6, T.up + 1.4))), 0.03 * Math.sin(k * Math.PI));
+           if (room.cup) room.cup.rotation.z = -1.45 * smo(sgk(t, T.up + 0.6, T.up + 1.0));
+         } else if (t < T.pong) {                                                           // the master stops, surprised, calm
+           fLens(isNarrow() ? 56 : 48);
+@@ -375,9 +375,9 @@
+              the gateway's middle now (it passed 0.6 m from a post), walked at a hurried 1.75 m/s from a standstill; and as
+              she calls after him he looks back over his right shoulder — she is almost straight behind him — a turn of 1.7 s
+              each way (at 1.4 the ease's own pull passed 400°/s² for 19 frames), held on her 0.8 s, and walks on */
+-          const sC = walkS(t, T.out, 1.7), vC = walkV(t, T.out, 1.7), a = walkEye(WALK_C, sC, vC, groundAt);
++          const sC = walkS(t, T.out, 1.75), vC = walkV(t, T.out, 1.75), a = walkEye(WALK_C, sC, vC, groundAt);
+           const fC = pathAhead(WALK_C, sC, 3.0), her = headOf(P, [RDOOR.x - 0.2, 1.5, RDOOR.z + 0.6]);
+-          const kb = smo(sgk(t, T.out + 2.95, T.out + 5.2)) * (1 - smo(sgk(t, T.out + 5.9, T.out + 8.25)));
++          const kb = smo(sgk(t, T.out + 3.4, T.out + 5.1)) * (1 - smo(sgk(t, T.out + 5.9, T.out + 7.6)));
+           fLens(isNarrow() ? 64 : 58);
+           camAt(a, aimTurn(a, [fC[0], 1.45, fC[1]], her, kb, -1));
+           fPut(cast.pong, 2.75, 9.6, faceTo(2.75, 9.6, a[0], a[2]));               // (beside the pickup's nose, off the lens's line)
+@@ -394,7 +394,7 @@
+         fLook('YARD2');
+         if (kit && kit.rain) kit.rain(0.18);
+         cabCtl.show(true); cabCtl.drops(0.55);
+-        driveAt([[CMP.PICKUP.x, CMP.PICKUP.z + 0.4], [CMP.PICKUP.x, CMP.PICKUP.z + 1.9], [1.75, 16.6], [0.8, 18.5], [3.2, 19.8], [70, 19.6]], T.road, T.coda + 2.0, t, { easeIn: true });
++        driveAt([[2.0, 13.6], [1.8, 16.2], [0.8, 18.5], [3.2, 19.8], [70, 19.6]], T.road, T.coda + 2.0, t, { easeIn: true });
+         /* (v24.32, Chad: "when there is the brief stall lady appearance, it is way too abrupt and awkward and i dont know
+            what it was trying to show or represent") the look that swung off the road to a woman at her stall — her back
+            to the road, a dark shape he took for HER, turning round to be only a woman at a stall — is gone: it lasted
+@@ -405,7 +405,7 @@
+         /* level on the road, a little long: the dash is a band at the foot of the frame, not half of it (CP9, by
+            photograph: aimed down on a wide lens, a phone's frame was 45 % black dashboard) */
+         fLens(cabLens());
+-        camAt(cabEye(...CAB_EYE), cabEye(-0.3, lp(1.42, 1.5, smo(sgk(t, T.road, T.road + 1.2))), -3.0));
++        camAt(cabEye(...CAB_EYE), cabEye(-0.3, 1.5, -3.0));
+         return;
+       }
+       if (kit && kit.rain) kit.rain(0);
+@@ -466,9 +466,9 @@
+            turned, and its trunk filled the middle of a phone's frame for a second) */
+         const sE = walkS(t, t1 + 1.0, 1.4, 1.2), vE = walkV(t, t1 + 1.0, 1.4, 1.2), a = walkEye(WALK_D, sE, vE, groundAt);
+         walkOn(cast.pong, WALK_DP, walkS(t, t1 + 1.6, 1.4), walkV(t, t1 + 1.6, 1.4));
+-        fLens(lp(isNarrow() ? 58 : 52, isNarrow() ? 62 : 56, smo(sgk(t, t1, t1 + 1.6))));
++        fLens(isNarrow() ? 62 : 56);
+         const f = pathAhead(WALK_D, sE, 3.0), fwd = [f[0], 1.45, f[1]], SH = CMP.SHELTER;
+-        const kt = smo(sgk(t, t1, t1 + 2.25)), ks = smo(sgk(t, t1 + 3.2, t1 + 4.4));
++        const kt = smo(sgk(t, t1, t1 + 2.0)), ks = smo(sgk(t, t1 + 3.2, t1 + 4.4));
+         camAt(a, kt < 1 ? aimTurn(a, headOf(cast.pong, [RDOOR.x - 0.5, 1.6, RDOOR.z + 2.1]), fwd, kt, 1) : aimEase(a, fwd, [SH.x, 1.25, SH.z], ks));
+         return;
+       }
+@@ -533,7 +533,7 @@
+         /* the rain on his window and the city in it; then through the gap between the front seats to the windscreen, the
+            wipers and the meter while he cannot find the unit's number; then the window again for "When I got back..."
+            (CP9, by photograph: the turn ended on the back of the driver's seat and held it) */
+-        const T0 = TX, kk = smo(sgk(t, 0.9, 3.2)) * (1 - smo(sgk(t, 6.9, 9.1)));
++        const T0 = TX, kk = smo(sgk(t, 1.0, 3.2)) * (1 - smo(sgk(t, 7.2, 9.0)));
+         fLens(cabLens());
+         /* a phone's third of the frame, turned to the front, held the back of the driver's seat and a headrest in the dark
+            (CP9, by photograph): it leans a little to the middle and looks higher, over the seats onto the windscreen.
+@@ -543,8 +543,8 @@
+         /* (v24.23, Chad: "do as you suggested") a little lower on a phone, 5° under level where it was 2° over: a phone's
+            88° is tall, and looking level the black roof took the top two fifths of its frame — now the seat backs, lit,
+            take some of it and the windscreen and the uncle stand nearer the middle */
+-        if (isNarrow()) { const eT = lp3([T0 - 0.36, 1.14, 0.5], [T0 - 0.2, 1.18, 0.42], kk); camAt(eT, aimEase(eT, [T0 - 1.2, 1.12, 0.3], [T0 + 0.78, 0.9, -2.42], kk)); }
+-        else camAt([T0 - 0.36, 1.14, 0.5], aimEase([T0 - 0.36, 1.14, 0.5], [T0 - 1.2, 1.12, 0.3], [T0 + 0.22, 1.3, -2.6], kk));
++        if (isNarrow()) camAt(lp3([T0 - 0.36, 1.14, 0.5], [T0 - 0.2, 1.18, 0.42], kk), lp3([T0 - 1.2, 1.12, 0.3], [T0 + 0.78, 0.9, -2.42], kk));
++        else camAt([T0 - 0.36, 1.14, 0.5], lp3([T0 - 1.2, 1.12, 0.3], [T0 + 0.22, 1.3, -2.6], kk));
+         return;
+       }
+       /* K2 · the shutter again, in grey light; his keys in his hand while the other pats his pocket */
+diff --git a/masters/up/e4c1/parts/films.js b/masters/up/e4c1/parts/films.js
+index de941d8c..6da77810 100644
+--- a/masters/up/e4c1/parts/films.js
++++ b/masters/up/e4c1/parts/films.js
+@@ -425,11 +425,11 @@
+         } else if (t < O.o4b) {                                                          // the lens lifts off the screen to the empty shop; the phone buzzes
+           /* up from the screen to the shop in front of him — the stock lit, the floor empty, nobody — then down to the
+              phone on the glass as it buzzes */
+-          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.05, O.o4b));
+-          fLens(lp(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k), isNarrow() ? 50 : 42, kd));      // (v35.0: it closes to the message's own lens as the look goes down: it had sprung there on the next cut, 12 degrees from the same eye)
++          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.15, O.o4b));
++          fLens(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k));
+           const p0 = shopAt(LAP.x + 0.03, 1.38, LAP.z - 0.44), p1 = shopAt(0.3, 1.56, -2.25);
+           const q0 = shopAt(LAP.x - 0.01, 1.14, LAP.z + 0.04), q1 = shopAt(-1.2, 1.0, 1.2), q2 = shopAt(0.48, 1.06, -1.51);   // the left case and the empty floor by the flowers
+-          { const eL = lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd); camAt(eL, aimEase(eL, lp3(q0, q1, k), q2, kd)); }
++          camAt(lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd), lp3(lp3(q0, q1, k), q2, kd));
+         } else {                                                                         // O4 · the message
+           const k = smo(sgk(t, O.o4b, O.o5));
+           fLens(isNarrow() ? 50 : 42);
+@@ -477,12 +477,12 @@
+       else P = driveAt([[-1.2 + 4.86 * 0, 19.6], [-1.2, 19.6], [0.6, 18.6], [1.7, 17.0], [2.0, 15.4], [CMP.PICKUP.x, CMP.PICKUP.z]], O.o7, O.stop, t, { easeOut: true });
+       if (t < O.o7) {
+         /* along the road: the windscreen; Pong talking; the spirit house sliding past on his side */
+-        const tk = smo(sgk(t, O.o6 + 3.1, O.o6 + 4.75)) * (1 - smo(sgk(t, O.o6 + 6.3, O.o6 + 7.95)));      // (v35.0: a turn of ninety degrees by its angle, over the time a head takes; slid from point to point it went round at 220 degrees a second)
++        const tk = (t >= O.o6 + 3.4 && t < O.o6 + 7.4) ? smo(sgk(t, O.o6 + 3.4, O.o6 + 4.4)) * (1 - smo(sgk(t, O.o6 + 6.4, O.o6 + 7.4))) : 0;
+         fLens(cabLens());
+         /* the turn to Pong lands on his face (his head beside the lens, not the windscreen's corner ahead of it — CP9) */
+         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);                                     // (a glance across at him on "brother")
+         const road = cabEye(-0.36, 1.45, -3.0), face = tk > 0 ? faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)) : road;
+-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, road, face, tk)); }
++        camAt(cabEye(...CAB_EYE), lp3(road, face, tk));
+       } else {
+         /* up the lane and stopped: the look goes through the gate's opening to the yard (CP9: straight ahead, the
+            right-hand post stood in the middle of a phone's frame for the last five seconds) */
+diff --git a/masters/v25.0/parts/b_build4.js b/masters/v25.0/parts/b_build4.js
+index 4c25d915..9d97eb76 100644
+--- a/masters/v25.0/parts/b_build4.js
++++ b/masters/v25.0/parts/b_build4.js
+@@ -620,7 +620,7 @@
+            by his phone both stay out of the frame on every screen (from his own place the laptop filled half a phone's) */
+         const e1 = [HIS.x - 0.2, 1.56, HIS.z + 0.28];
+         const face = faceOf(Wm, [O_WOMAN.x, 1.44, O_WOMAN.z]);
+-        const kDn = smo(sgk(t, O.cu2a1 + 0.9, O.cu2a1 + 2.2)) * (1 - smo(sgk(t, O.q2o2b - 0.3, O.q2o2b + 0.95)));
++        const kDn = smo(sgk(t, O.cu2a1 + 0.9, O.cu2a1 + 2.2)) * (1 - smo(sgk(t, O.q2o2b - 0.25, O.q2o2b + 0.75)));
+         const kOut = smo(sgk(t, O.q2o2 - 0.3, O.q2o2 + 2.4));
+         /* (a point of her that rides no step once she walks: her head's bone bobs) */
+         const gone = Wm && Wm.ready && t > tGo ? [Wm.group.position.x, 1.36, Wm.group.position.z] : face;
+@@ -687,20 +687,18 @@
+       /* bent over it: a third of a metre back along its own length (its screen upright in the picture), his eye lowered */
+       const lean = [ph[0] - ax[0] * 0.3, 1.44, ph[2] - ax[1] * 0.3];
+       const up = smo(sgk(t, C.ans + 0.9, C.ans + 2.4));                 // straightening as Pong's first words come
+-      const back = smo(sgk(t, C.q2c2 - 0.8, C.q2c2 + 1.3)) * (1 - smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 2.6)));   // down to it at "trust me"
++      const back = smo(sgk(t, C.q2c2 - 0.5, C.q2c2 + 0.9)) * (1 - smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 2.6)));   // down to it at "trust me"
+       const eye = lp3(lean, CALL_STAND, Math.min(up, 1 - 0.7 * back));
+       /* while they talk: the shop in the dark — the stand by the door (flowers now), then round by the shop's left to his
+          altar's lamp under Pong's offer, back round and down to the phone at "trust me", up to the door at "I was there
+          with my mother", and on the shutter's lit edge for "Bring him." */
+       const door = [STAND.x - 0.1, 1.45, STAND.z], altar = [0, 1.55, SHOP.z0 + 0.2];
+-      /* (v35.0) FROM HIS ALTAR ROUND AND DOWN TO THE PHONE, from Pong's last word: more than a hundred degrees over two seconds and a half (it was one and seven tenths), his eyes down first, so they pass over his counter and not over the bare wall */
+-      const roundTo = (b) => { const a = aimTurn(eye, altar, b, smo(sgk(t, C.q2c2 - 0.8, C.q2c2 + 1.85)), 1), d = aimTurn(eye, altar, b, smo(sgk(t, C.q2c2 - 0.8, C.q2c2 + 1.2)), 1), hx = a[0] - eye[0], hz = a[2] - eye[2], n = Math.hypot(hx, hz) || 1, y = d[1] - eye[1], r = Math.sqrt(Math.max(0.01, 100 - y * y)); return [eye[0] + hx / n * r, d[1], eye[2] + hz / n * r]; };
+       let at;
+       if (t < C.offer) at = aimEase(eye, ph, door, smo(sgk(t, C.ans + 0.9, C.ans + 3.4)));
+-      else if (t < C.q2c2 - 0.8) at = aimTurn(eye, door, altar, smo(sgk(t, C.offer + 1.5, C.offer + 6.5)), -1);
+-      else if (t < C.pg2c3 + 0.9) at = roundTo(ph);
++      else if (t < C.q2c2 - 0.5) at = aimTurn(eye, door, altar, smo(sgk(t, C.offer + 1.5, C.offer + 6.5)), -1);
++      else if (t < C.pg2c3 + 0.9) at = aimTurn(eye, altar, ph, smo(sgk(t, C.q2c2 - 0.5, C.q2c2 + 1.2)), 1);
+       else if (t < C.q2c3) at = aimEase(eye, ph, door, smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 3.6)));
+-      else at = aimEase(eye, door, UNDER, smo(sgk(t, C.q2c3, C.q2c3 + 1.5)));
++      else at = aimEase(eye, door, UNDER, smo(sgk(t, C.q2c3 - 0.2, C.q2c3 + 1.2)));
+       /* (v25.0 CP4) a slow push in on each held subject, eased back out as his eyes move on: the stand while he tells
+          Pong, the altar under Pong's offer (held still for 7-8 s each, the frame read as frozen) */
+       const pushA = smo(sgk(t, C.q2c1 + 2.0, C.offer + 1.0)) * (1 - smo(sgk(t, C.offer + 1.0, C.offer + 3.5)));
+@@ -720,9 +718,7 @@
+            (measured on a phone: 45 degrees to 70 and back to 37 in under a second). Fitted on the phone itself, the
+            lens only ever narrows onto it, and the pan is eased onto that aim */
+         const Fp = fit(eye, ph, fl, phoneCorners()), w = smo(sgk(onPh, 0.5, 0.95));   // eased into the fit and out of it
+-        /* (v35.0) while his look comes round from the altar it comes round to the fitted phone itself: the pan and the ease onto the fit, one on the other, crossed the last sixty degrees in half a second */
+-        const round = t >= C.q2c2 - 0.8 && t < C.q2c2 + 1.85;
+-        fLens(lp(fl, Fp.fl, w)); camAt(eye, round ? roundTo(lp3(ph, Fp.at, w)) : aimEase(eye, at, Fp.at, w));
++        fLens(lp(fl, Fp.fl, w)); camAt(eye, aimEase(eye, at, Fp.at, w));
+         return;
+       }
+       fLens(fl);
+@@ -814,8 +810,8 @@
+         const hL = headOf(L, bL).slice(); hL[1] = Math.max(bL[1], hL[1] - 0.15);
+         if (t < V.intro) { const both = lp3(bP, bL, 0.62), kL = smo(sgk(t, 1.8, 4.6)), kH = smo(sgk(t, tLin - 0.6, tLin + 0.8));
+           at = aimEase(V_EYE, aimEase(V_EYE, both, bL, kL), hL, kH); }
+-        if (t >= V.intro && t < V.turn) at = aimEase(V_EYE, hL, PG_LOOK, smo(sgk(t, V.intro, V.intro + 1.15)));      // (v35.0: it began a fifth of a second before its own branch, from another point: a jump of two degrees)
+-        if (t >= V.turn) at = aimEase(V_EYE, PG_LOOK, faceOf(L, [0, 1.55, -0.35]), smo(sgk(t, V.turn, V.turn + 1.15)));
++        if (t >= V.intro && t < V.turn) at = aimEase(V_EYE, headOf(L, [0, 1.5, -0.35]), PG_LOOK, smo(sgk(t, V.intro - 0.2, V.intro + 0.9)));
++        if (t >= V.turn) at = aimEase(V_EYE, PG_LOOK, faceOf(L, [0, 1.55, -0.35]), smo(sgk(t, V.turn - 0.1, V.turn + 1.0)));
+         const fl = t < V.turn ? (isNarrow() ? 52 : 44) : lp(isNarrow() ? 52 : 44, isNarrow() ? 44 : 36, smo(sgk(t, V.turn, V.wai)));
+         /* (v25.2) Pong's word, introducing him: on a phone both their faces held in the frame (fit), eased in and out of it
+            (the lens on Pong as he spoke had the master off the frame's edge; measured, tools/probes/framecheck.mjs) */
+@@ -948,7 +944,7 @@
+       handFree();
+       if (t < X.still) {
+         /* the wrist taken (his hands out of the frame's foot) while the questions are asked (his body: examBody) */
+-        const down = smo(sgk(t, X.q2e3 - 0.2, X.q2e3 + 0.6)) * (1 - smo(sgk(t, X.lc2e5 - 0.35, X.lc2e5 + 0.45)));   // "...Yes." — his eyes drop
++        const down = smo(sgk(t, X.q2e3 - 0.1, X.q2e3 + 0.3)) * (1 - smo(sgk(t, X.lc2e5 - 0.3, X.lc2e5 + 0.3)));   // "...Yes." — his eyes drop
+         const at = LC_HEAD(); at[1] -= 0.25 * down;
+         const hold = smo(sgk(t, X.lc2e1 + 0.3, X.lc2e1 + 1.6)) * (1 - smo(sgk(t, X.lc2e6 - 0.2, X.lc2e6 + 1.0)));   // while he has the wrist
+         at[1] += EXH.up * hold;
+@@ -1472,7 +1468,7 @@
+          at "This one?" his eyes go down to it, bent to it, the lens close (a phone's screen holds it whole: fit); and at
+          "I had enough to decide." up, past her, to the shop's open front, the mall going by in clear morning light */
+       const face = faceOf(Wm, [D_WOMAN.x, 1.44, D_WOMAN.z]);
+-      const dn = smo(sgk(t, T.q2D2 - 0.4, T.q2D2 + 1.15)) * (1 - smo(sgk(t, T.last - 0.3, T.last + 1.55)));
++      const dn = smo(sgk(t, T.q2D2 - 0.35, T.q2D2 + 1.0)) * (1 - smo(sgk(t, T.last - 0.3, T.last + 1.2)));
+       const out = smo(sgk(t, T.last - 0.2, T.last + 3.0));
+       const e = lp3(eye, [AMU_AT[0] + 0.03, 1.4, AMU_AT[2] - 0.38], dn);
+       /* (v25.5, the woman in green) ON A PHONE HIS EYES STOP SHORT OF PASSING HER. The look up and out ends on the
+diff --git a/masters/v26.0/parts/y_stage.js b/masters/v26.0/parts/y_stage.js
+index c329ef50..5fa4651a 100644
+--- a/masters/v26.0/parts/y_stage.js
++++ b/masters/v26.0/parts/y_stage.js
+@@ -200,7 +200,7 @@
+           const col = Q([[FX0, 118], [FX1, 118], [FX1, 708], [FX0, 708]], deskScreen), low = Q([[FX0, 470], [FX1, 470], [FX1, 708], [FX0, 708]], deskScreen);
+           const leaf = Q([[540, 60], [1000, 60], [1000, 470], [540, 470]], deskPage);
+           if (!col[0] || !leaf[0]) { shot([X, 1.36, Z - 0.66], [X, top + 0.1, Z], 50, 40); return; }
+-          const kb = smo(sgk(t, T.o2 - 0.65, T.o2 + 1.85)), kp = smo(sgk(t, T.q3o1 + 0.3, tSend - 0.4)), kq = smo(sgk(t, T.q3o2, T.q3o5 + 6));
++          const kb = smo(sgk(t, T.o2, T.o2 + 1.8)), kp = smo(sgk(t, T.q3o1 + 0.3, tSend - 0.4)), kq = smo(sgk(t, T.q3o2, T.q3o5 + 6));
+           const cS = mid(col), cL = mid(leaf), eye = lp3([cS[0], 1.36, Z - 0.68], [cL[0], 1.46, cL[2] - 0.4], kb), nar = isNarrow();
+           /* (v26.16, the last round's sweep: DOWN THE PAGE, QUESTION BY QUESTION, AND BACK. The page was held whole, and the
+              leaf's width binds a phone held upright, so the push asked for was never given: 25 s on his four lines and not
+@@ -521,8 +521,8 @@
+            of his sight; "You opened your body to the kumanthong", he cannot hold the old man's eyes: down to the petals
+            on the carpet at his teacher's foot; his eyes close a moment; "To open when you choose, and to close when you choose", he draws
+            back and the gold rises on his teacher. Every change is a move of his eyes or his lens, never a cut (v25.5) */
+-        const kB = bump(t, T.ph3n1 + W8.n1diff - 0.3, T.ph3n1 + W8.n1and + 0.5, 1.25, 1.3)      /* (v35.0: 67 degrees down and to the side, and back: in a second each it was a jerk of the head) */, [yB, pB] = aimOf(EK, [BESIDE.x, HF + 0.27, BESIDE.z]);
+-        const kH = bump(t, T.ph3n2 + W8.n2born - 0.35, T.ph3n2 + W8.n2and + 0.5, 1.05, 1.05);
++        const kB = bump(t, T.ph3n1 + W8.n1diff - 0.15, T.ph3n1 + W8.n1and + 0.25, 0.9, 1.0), [yB, pB] = aimOf(EK, [BESIDE.x, HF + 0.27, BESIDE.z]);
++        const kH = bump(t, T.ph3n2 + W8.n2born - 0.2, T.ph3n2 + W8.n2and + 0.3, 0.8, 0.8);
+         const kC = bump(t, T.ph3n3 + W8.n3you - 0.15, T.ph3n3 + SECS['ph3n3'] + 0.3, 1.0, 1.1), [yC, pC] = aimOf(EK, DROP);
+         /* THE LENS, one smooth line through the whole film (its knots: [second, phone, desktop]); a second line after
+            his eyes have closed and opened */
+@@ -821,11 +821,9 @@
+           const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3A0 + SECS['q3A0'], 40, 30], [T.ph3A1, 24, 17.5], [T.q3A1, 27, 20], [T.q3A1 + SECS['q3A1'], 23, 17], [T.ph3A2 + SECS['ph3A2'], 34, 25], [T.bow, 46, 34]]);
+           const [yF, pT] = toPho(EK, fP, fD, kTalk);
+           if (t < T.bow) eyes(EK, yF, pT, fP, fD);
+-          else {
+-            /* (v35.0: the turn to Ton is half a circle, and was a second and a half: it begins as his head comes up from the bow, and ends as Ton speaks) */
+-            const kT = smo(sgk(t, T.ton - 0.5, T.ton + 1.6)), [yN, pN] = aimOf(EK, [Tn.group.position.x, Tn.group.position.y + 1.02, Tn.group.position.z]);
+-            if (t < T.ton) bowEyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), (t - T.bow) / (T.ton - T.bow), lp(46, 50, kT), lp(34, 36, kT));
+-            else { handsFilm(0); eyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), lp(46, 50, kT), lp(34, 36, kT)); } }
++          else if (t < T.ton) bowEyes(EK, yF, pT, (t - T.bow) / (T.ton - T.bow), 46, 34);
++          else { handsFilm(0); const kT = smo(sgk(t, T.ton, T.ton + 1.5)), [yN, pN] = aimOf(EK, [Tn.group.position.x, Tn.group.position.y + 1.02, Tn.group.position.z]);
++            eyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), lp(46, 50, kT), lp(34, 36, kT)); }
+         } else {
+           if (FL.shot !== 'a2') { FL.shot = 'a2'; handsFilm(0);
+             /* THE MATS: Ton has set his down and stands by the stack; two kneel and roll, one carries; he walks up with
+@@ -861,8 +859,8 @@
+           const eye = [ex, HF + EYE + 0.02 * Math.sin(dist * 2 * Math.PI / 0.72) * Math.min(1, 6 * kw * (1 - kw)), ez], ts = t - T.q3A3;
+           const [yR, pR] = aimOf(eye, [-7.7 + MATD.x, HF + 0.5, 0.3 + MATD.z]), [yS, pS] = aimOf(eye, [MATS_AT.x + MATD.x, HF + 0.25, MATS_AT.z + MATD.z]), [yT, pT] = aimOf(eye, [Tn.group.position.x, Tn.group.position.y + 1.5, Tn.group.position.z]);
+           const [yP, pP] = aimOf(eye, phoFace());
+-          const k1 = smo(sgk(t, T.q3A2 + 2.6, T.q3A3 - 0.2)), k2 = smo(sgk(ts, 0.1, 1.15)) * (1 - smo(sgk(ts, 1.45, 2.95)));
+-          const ya0 = yawMix(yawMix(yR, yS, k1), yT, k2), pi0 = lp(lp(lp(pR, -0.12, 0.6), pS, k1 * smo(sgk(ts, 1.45, 2.95))), pT, k2);
++          const k1 = smo(sgk(t, T.q3A2 + 2.6, T.q3A3 - 0.2)), k2 = smo(sgk(ts, 0.1, 1.0)) * (1 - smo(sgk(ts, 1.5, 2.3)));
++          const ya0 = yawMix(yawMix(yR, yS, k1), yT, k2), pi0 = lp(lp(lp(pR, -0.12, 0.6), pS, k1 * smo(sgk(ts, 1.5, 2.4))), pT, k2);
+           /* (his eyes come UP off the stack first, and then go round to the dais across the hall: turned and lifted on one
+              ease, the middle of the move was a frame of floor) */
+           const kUp = smo(sgk(ts, 3.3, 4.5)), kRound = smo(sgk(ts, 3.9, 6.3)), kz = smo(sgk(ts, 5.6, 8.8));
+@@ -1011,7 +1009,7 @@
+           /* (his eyes close on "stay", and open on a plain world: the look changes behind them) */
+           if (t >= T.shut + SHUTV.fold[1] && FL.shot !== 'd2') { FL.shot = 'd2'; lit('HALLSHUT', 'two'); mistK = 0; if (kit && kit.hush) kit.hush(0.85, { secs: 0.8 }); }
+           phoFace(); phoTalkFace(); const kTalk = speaks(Ph, t, T, ['ph3D1', 'ph3D2', 'ph3D3']); lookNow(Ph, 'lens', 1, 0.5, 0);
+-          const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3D0 + SECS['q3D0'], 36, 27], [T.ph3D2 + SECS['ph3D2'], 28, 20], [T.shut, 25, 18], [T.shut + SHUTV.fold[1] - 0.001, 25, 18], [T.shut + SHUTV.fold[1], 48, 36], [T.sit, 44, 33]]);
++          const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3D0 + SECS['q3D0'], 36, 27], [T.ph3D2 + SECS['ph3D2'], 28, 20], [T.shut, 25, 18], [T.shut + SHUTV.fold[1] - 0.05, 25, 18], [T.shut + SHUTV.fold[1], 48, 36], [T.sit, 44, 33]]);
+           const [yF, pT] = toPho(EK, fP, fD, kTalk); eyes(EK, yF, pT, fP, fD);
+         } else if (t < T.back) {
+           if (FL.shot !== 'd3') { FL.shot = 'd3'; myBai.visible = false; if (cast.ton.ready) cast.ton.group.visible = false; castSolid(); }   // (Ton is clearing the ground: where the morning stood him, his back filled the far look at the bench: photographed)
+diff --git a/masters/v27.0/parts/c_ufilm.js b/masters/v27.0/parts/c_ufilm.js
+index 576965b2..b9c928cb 100644
+--- a/masters/v27.0/parts/c_ufilm.js
++++ b/masters/v27.0/parts/c_ufilm.js
+@@ -41,14 +41,9 @@
+       const v = c01((t - A.t) / Math.max(1e-3, B.t - A.t)), u = B.turn === 'quick' ? (v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v)) : smo(v);      // (v35.0: 'quick': a head thrown round, gathering as evenly as it is spent: the most of a turn that a head makes in the time)
+       const fl = lp(isNarrow() ? A.fp : A.fd, isNarrow() ? B.fp : B.fd, u);
+       const e = lp3(v3(A.eye), v3(B.eye), u); if (B.steps && Array.isArray(e)) e[1] -= 0.018 * (0.5 - 0.5 * Math.cos(Math.PI * 2 * B.steps * u)) * Math.sin(Math.PI * u);      // (v35.0: `steps`: he walks this stretch, so many steps of it: a dip of his eyes with each, none at its two ends)
+-      fLens(fl); camAt(e, B.turn ? turnAim(v3(A.eye), v3(A.at), v3(B.eye), v3(B.at), e, u) : lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
++      fLens(fl); camAt(e, lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
+       FM.shot = (A.name || '') + '>' + (B.name || '');
+     }
+-    /* (v35.0) a key marked `turn` is come to by the ANGLE his eyes go round, even from end to end: between two keys the point looked at goes in a straight line, and where the two lie on either side of him it passes his face, and the picture was thrown round at the last (the opening's turn from the estate to her corridor, and to Ravi as he runs in) */
+-    function turnAim(ea, a, eb, b, e, u) {
+-      const ang = (p, q) => { const x = q[0] - p[0], y = q[1] - p[1], z = q[2] - p[2], h = Math.hypot(x, z); return [Math.atan2(x, z), Math.atan2(y, h), Math.hypot(h, y)]; }, A = ang(ea, a), B = ang(eb, b);
+-      const w = lpA(A[0], B[0], u), v = lp(A[1], B[1], u), r = lp(A[2], B[2], u), c = Math.cos(v) * r; return [e[0] + Math.sin(w) * c, e[1] + Math.sin(v) * r, e[2] + Math.cos(w) * c];
+-    }
+     /* a take run between two of its own moments over a stretch of the film's clock (eased at both ends) */
+     const runOf = (t, t0, t1, a, b) => lp(a, b, smo(c01((t - t0) / (t1 - t0))));
+     /* a take held on a small stretch of itself, there and back on the film's clock (a stillness that breathes) */
+@@ -254,17 +249,17 @@
+         const RV = (tk, y) => { const h = RUSH_AT(tk); return [RS.x - 0.05 * h[0] - 0.9987 * h[1], y, RS.z + 0.9987 * h[0] - 0.05 * h[1]]; };
+         track(t, [
+           { t: 0, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.01, 0.99, CHAIR.z - 0.05], fp: 46, fd: 40 },
+-          /* (v35.0: his head goes round no faster than a head does: each turn is given the time its angle asks, begun a little sooner and ended a little later. To Ravi it was 126 degrees in half a second, a smear: his eyes leave her now as the shout begins, are on him while he runs, and come back with him) */
+-          { t: TR.ml1 - 0.7, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
+-          { t: TR.ml1 + 0.5, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42, turn: true },
+-          { t: TR.ml2 + 1.25, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
+-          { t: TR.open + 0.55, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48, turn: true },
++          { t: TR.ml1 - 0.5, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
++          { t: TR.ml1 + 0.3, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42 },
++          { t: TR.ml2 + 1.6, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
++          { t: TR.open + 0.3, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48 },
+           { t: TR.cry + 0.4, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.06, CHAIR.z + 0.11], fp: 58, fd: 50 },
+-          { t: TR.cry + 1.7, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
+-          { t: TR.cry + 1.78, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
+-          { t: TR.rush + 0.85, name: 'ravi', eye: S_EYE, at: RV(0.8, 1.3), fp: 60, fd: 54, turn: 'quick' },
+-          { t: TR.rush + 1.95, name: 'ravi', eye: S_EYE, at: RV(2.05, 1.27), fp: 60, fd: 54, turn: true },
+-          { t: TR.back + 1.45, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58, turn: true },
++          { t: TR.cry + 1.8, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
++          { t: TR.rv - 0.1, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.34, CHAIR.z - 0.13], fp: 66, fd: 56 },
++          { t: TR.rv + 0.55, name: 'ravi', eye: S_EYE, at: RV(0.95, 1.32), fp: 60, fd: 54 },
++          { t: TR.rush + 1.6, name: 'ravi', eye: S_EYE, at: RV(1.68, 1.25), fp: 60, fd: 54 },
++          { t: TR.back, name: 'ravi', eye: S_EYE, at: [R1.x, 1.32, R1.z], fp: 60, fd: 56 },
++          { t: TR.back + 1.0, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58 },
+           { t: TR.end, name: 'end', eye: S_EYE, at: END_AIM, fp: PLAY_FOV, fd: PLAY_FOV }
+         ]);
+       },
+@@ -629,7 +624,7 @@
+            to her standing; on his teacher for his word */
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: 1.5, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56, turn: true },
++          { t: 0.55, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56 },
+           { t: E.open, name: 'held', eye: A_EYE[1], at: [CHAIR.x + 0.08, 1.1, CHAIR.z], fp: 62, fd: 56 },
+           { t: E.rise + 1.9, name: 'her', eye: A_EYE[1], at: [CHAIR.x + 0.02, 1.28, CHAIR.z + 0.24], fp: 58, fd: 53 },
+           /* (v35.0: her daughter leans to her as she says it, and from where he had stood the two faces were laid one on the other. He steps round as she begins, has them face to face with a hand between (on a phone from above her wrist up, for her own take rests that hand in the folds of her sari; on a desktop the empty chair beside them and his teacher beyond it, whole), and is behind her brother again as their mother looks round for him) */
+@@ -743,14 +738,14 @@
+         const B_AB = lp3(B_HOVER, [cast.phoB.home.x, 1.5, cast.phoB.home.z], 0.4);   // the thing over him, and his teacher beyond
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: E.splash + 0.4, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54, turn: true },
+-          /* (v35.0: up after it in one move as it burns and tears itself off her: there was a stop on the way, half a second in) */
+-          { t: E.wail + 0.1, name: t < E.splash + 0.6 ? 'burn' : 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
++          { t: E.throw + 0.2, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54 },
++          { t: E.splash + 0.2, name: 'burn', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.76, B_SPC[2]], fp: 60, fd: 54 },
++          { t: E.wail, name: 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
+           { t: E.comes + 0.55, name: 'it', eye: [S_EYE[0] - B_DIR[0] * 0.06, 1.62, S_EYE[2] - B_DIR[1] * 0.06], at: [B_LUNGE[0], B_LUNGE[1] - 0.15, B_LUNGE[2]], fp: 72, fd: 66 },
+-          { t: E.floor + 0.65, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12, turn: true },
++          { t: E.floor + 0.4, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12 },
+           { t: E.hit + 0.1, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.1 },
+           { t: E.hit + 1.1, name: 'fly', eye: B_FLOOR, at: lp3(B_HOVER, B_FLYH, 0.7), fp: 66, fd: 58, roll: 0.08 },
+-          { t: E.back + 1.1, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1, turn: true },
++          { t: E.back + 0.6, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1 },
+           /* (19 Nov: her rise followed, RISE_HEAD: from the floor her head went off a phone's left edge as she leaned) */
+           { t: E.rise, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.14, 1.10, CHAIR.z + 0.06], fp: 66, fd: 58, roll: 0.08 },
+           { t: E.rise + 0.8, name: 'rise', eye: B_FLOOR, at: () => riseAim(t - E.rise, RISE_OFF.B), fp: 66, fd: 58, roll: 0.07 },
+@@ -821,7 +816,7 @@
+         visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: 1.3, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50, turn: true },
++          { t: 0.65, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50 },
+           /* (19 Nov, build 29 at 5.8 s: followed, his head was 0.72 m from the lens as he set off, the edge of his face past a
+              phone's: his eyes now step back from half a second before he moves, over 1.6 s, so he passes at 0.91 m. The eye
+              is the same function of the clock in both keys it spans, so the look's timing is the walk's and the step's its own) */
+@@ -838,10 +833,8 @@
+              her son's face is not sliced by a phone's right edge through his line, build 28 at 21.0 s) */
+           { t: E.rise + 0.8, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
+           { t: E.rise + 3.4, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
+-          /* (v35.0: a phone has the two women, side by side: her daughter comes to stand beside her as the lens comes to rest) */
+-          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.268, 1.21, 4.295] : [CHAIR.x, 1.22, CHAIR.z + 0.30]), fp: 58, fd: 52 },
+-          ...(isNarrow() ? [{ t: E.Rm - 0.5, name: 'stand', eye: CK_EYE, at: [-0.268, 1.24, 4.295], fp: 58, fd: 52 }, { t: E.Rm + 0.9, name: 'stand', eye: CK_EYE, at: [-0.283, 1.25, 4.334], fp: 64, fd: 52 }] : []),      // (and goes on to her daughter as she speaks, a little back: her opened hand is in the picture whole, not a hand at its edge)
+-          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.283, 1.29, 4.346] : [CHAIR.x, 1.28, CHAIR.z + 0.34]), fp: isNarrow() ? 64 : 58, fd: 52 },
++          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.22, CHAIR.z + 0.30], fp: 58, fd: 52 },
++          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.28, CHAIR.z + 0.34], fp: 58, fd: 52 },
+           { t: E.ph + 0.5, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
+           { t: E.close, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42 }
+         ]);
+@@ -892,10 +885,10 @@
+           { t: E.rise, name: 'her', eye: S_EYE, at: [CHAIR.x + 0.09, 0.92, CHAIR.z + 0.08], fp: 60, fd: 52 },
+           /* (19 Nov: her rise followed, RISE_HEAD: from his place the frame held her back as she leaned, her head at its edge) */
+           { t: E.rise + 0.8, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.10]), fp: 70, fd: 58 },
+-          { t: E.rise + 3.0, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.12]), fp: 70, fd: 57 },
++          { t: E.rise + 3.4, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.12]), fp: 70, fd: 57 },
+           /* (v35.0: from S they stood one behind the other: his teacher's arm came out of her son's face, and on a phone both her children spoke to her unseen. He steps back from them as she stands, and has mother and son, the daughter beyond her and his teacher clear at the side; then, as her daughter speaks, round toward the altar until the
+              two women's faces stand apart. On a phone: her face past her son's shoulder, then the two women) */
+-          { t: E.rise + 5.0, name: 'stand', eye: D_ALL[0], at: () => (isNarrow() ? [-0.09, 1.20, 4.02] : [-0.06, 1.31, 3.735]), fp: 44, fd: 50, steps: 2 },
++          { t: E.rise + 5.4, name: 'stand', eye: D_ALL[0], at: () => (isNarrow() ? [-0.09, 1.20, 4.02] : [-0.06, 1.31, 3.735]), fp: 44, fd: 50, steps: 2 },
+           { t: E.ml - 0.6, name: 'stand', eye: [D_ALL[0][0] - 0.03, D_ALL[0][1], D_ALL[0][2] + 0.02], at: () => (isNarrow() ? [-0.10, 1.20, 4.03] : [-0.07, 1.31, 3.745]), fp: 44, fd: 49 },
+           { t: E.ml + 1.3, name: 'stand', eye: D_ALL[1], at: () => (isNarrow() ? [-0.19, 1.27, 4.19] : [-0.146, 1.31, 3.96]), fp: 55, fd: 47 },
+           { t: E.ph - 0.4, name: 'stand', eye: [D_ALL[1][0] - 0.04, D_ALL[1][1], D_ALL[1][2]], at: () => (isNarrow() ? [-0.19, 1.27, 4.20] : [-0.15, 1.31, 3.97]), fp: 54, fd: 46 },
+@@ -1166,8 +1159,8 @@
+              while he speaks, to its middle, before he turns to the corridor) */
+           { t: 0, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
+           { t: T.est + 0.4, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
+-          { t: T.turn - 0.3, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
+-          { t: T.walk + 0.5, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54, turn: true },
++          { t: T.turn, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
++          { t: T.walk, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54 },
+           /* (18 Nov, photographed on build 19: from behind his teacher's shoulder the gate and Ravi behind it were his
+              back; from here, nearer the parapet and further back, his teacher stands at the right in profile and Ravi's
+              face is behind the grille in the middle) */
+diff --git a/masters/v27.0/parts/z_tail.js b/masters/v27.0/parts/z_tail.js
+index 27a00f00..2f2f66e1 100644
+--- a/masters/v27.0/parts/z_tail.js
++++ b/masters/v27.0/parts/z_tail.js
+@@ -4,7 +4,7 @@
+ //@@COPY 9097-9097 :: function noMip(THREE, t)
+ 
+   /* THE FILMS' CLOCKS (c_ufilm.js draws to them): the trance's, each ending's, and the close's, every one from its start */
+-  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.95, rv: 12.8, back: 14.9, end: 17.8 };      // (v35.0: he shouts and then he runs, so the turn of the head to him has a reason and is there before he is half way; and he is left as he arrives, a step from her: his eyes go back to her with her son's)
++  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.7, rv: 13.05, back: 15.2, end: 17.6 };
+   /* the loss's (her life run out: c_ufilm.js FILMS.lost): her cry, his teacher's hand lifted, Mala's gasp, Ravi's word, her
+      eyes to him, his sight shut, black */
+   const LO = { cry: 0.35, lift: 1.4, gasp: 2.2, rv: 3.0, turn: 3.1, shut: 5.0, black: 6.1, end: 7.0 };
+@@ -21,7 +21,7 @@
+     A: { grab: 0.0, rv: 0.3, cry: 0.9, scream: 2.95, torn: 6.1, white: 6.3, open: 7.6, sight: 7.75, sightFor: 1.0, rise: 9.0, R1: 9.7, Rm: 12.2, call: 16.05, still: 13.2, go: 17.85, rv2: 18.15, ph: 23.25, q: 30.41, close: 34.41 },
+     /* (R112, Chad, 19 Nov: ending B told plainly: the water seen striking the thing; its frenzy and its wail; his teacher's
+        "Go away, now!" BEFORE his light strikes it; it flung away and gone. No white-out, no second tearing: 2.5 s shorter) */
+-    B: { throw: 0.35, ml1: 0.25, splash: 0.82, wild: 0.85, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
++    B: { throw: 0.15, ml1: 0.25, splash: 0.62, wild: 0.65, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
+     C: { step: 0.0, say: 0.7, kneel: 5.4, mala: 6.4, rv: 7.3, cry: 8.6, torn: 12.2, white: 12.4, open: 13.8, look: 14.6, my: 14.9, sight: 14.1, sightFor: 1.0, rise: 15.4, R1: 16.45, Rv: 20.0, Rm: 24.9, ph: 28.75, q: 34.55, close: 38.65 },
+     D: { reach: 1.0, ph0: 1.9, kneel: 4.6, rv: 4.7, cry: 7.8, torn: 11.2, white: 11.4, open: 12.8, sight: 12.8, sightFor: 0.6, rise: 13.6, R1: 15.1, Rv: 18.2, ml: 23.1, ph: 26.95, q: 38.79, close: 43.39 }
+   };
+diff --git a/masters/v28.0/parts/c_yfilm.js b/masters/v28.0/parts/c_yfilm.js
+index d380482c..f4a62679 100644
+--- a/masters/v28.0/parts/c_yfilm.js
++++ b/masters/v28.0/parts/c_yfilm.js
+@@ -386,7 +386,7 @@
+        the stick once Ton had turned to the doors again: Jun 13 cm further back and 5 cm in from the car's wall (was 0.54,
+        1.99: his shoulder stood 4 cm into it), so his teacher stays where he is put and Jun's arm clears his teacher as he
+        turns back. Ton 0.68 m from the lens and Jun 0.62 (0.82 and 0.68 before)) */
+-    const CAR5 = { eye: [0.05, EYE, 2.55], pho: [0.04, 1.75], ton: [-0.54, 2.22], jun: [0.49, 2.12] };
++    const CAR5 = { eye: [0.05, EYE, 2.55], pho: [0.04, 1.62], ton: [-0.54, 2.22], jun: [0.49, 2.12] };
+ 
+     /* ---------------------------------------------------------------- THE THREAD ACROSS HIS DOORWAY (the plan's 4.4: Jun
+        draws white thread across it and keeps hold of its end; the household behind it): a white cord at knee height from
+@@ -1285,11 +1285,11 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: 0, name: 'estate', eye: [3.0, 12.0, -0.5], at: [15.5, -5.9, -0.8], fp: 56, fd: 48 },
+           { t: T.estate - 0.02, name: 'estate', eye: [4.2, 12.6, -3.2], at: [34.0, 4.5, -7.0], fp: 54, fd: 46 },
+           { t: T.estate, name: 'number', eye: [0.04, EYE, 2.5], at: D, fp: 26, fd: 22, cut: true },
+-          { t: T.ju5o1 - 1.55, name: 'number', eye: [0.04, EYE, 2.52], at: [0, 2.15, LIFT.z0], fp: 36, fd: 30 },
++          { t: T.ju5o1 - 1.4, name: 'number', eye: [0.04, EYE, 2.52], at: [0, 2.15, LIFT.z0], fp: 36, fd: 30 },
+           /* (the car wide at the lens Jun's shot keeps: at 74 and 62 the lens went out and came back 6 and 10 degrees inside
+              1.1 s as the look came round to him, a breathing lens, e4c5filmread BOUNCE) */
+-          { t: T.ju5o1 - 0.6, name: 'car', eye: CAR5.eye, at: [0.08, 1.42, 1.5], fp: 68, fd: 52, turn: true },
+-          { t: T.ju5o1 + 0.5, turn: true, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
++          { t: T.ju5o1 - 0.6, name: 'car', eye: CAR5.eye, at: [0.08, 1.42, 1.5], fp: 68, fd: 52 },
++          { t: T.ju5o1 + 0.5, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
+           /* (a phone's lens for each of the two in the car 68 degrees (a cramped room's wider lens, v24.21): at 60 a talking
+              head swung to the frame's edge, e4c5filmread FRAME, deploy 12)
+              (Jun to Ton on a CUT between their lines: panned over the last 0.3 s of Jun's line, a phone lost him before his
+@@ -1297,9 +1297,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: T.ju5o1 + SECS.ju5o1 + 0.12, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
+           { t: T.ju5o1 + SECS.ju5o1 + 0.15, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52, cut: true },
+           { t: T.tn5o1 + 0.4, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
+-          /* (v35.0: from Ton's last word round to the doors as the chime sounds, there as they begin to open: 59 degrees in over a second; it was half of one) */
+-          { t: T.tn5o1 + SECS.tn5o1 - 0.15, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
+-          { t: T.chime + 0.65, name: 'doors', eye: CAR5.eye, at: [0.03, 1.45, 0.6], fp: 70, fd: 60, turn: true },
++          { t: T.tn5o1 + SECS.tn5o1 - 0.2, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
++          { t: T.chime, name: 'doors', eye: CAR5.eye, at: [0.03, 1.45, 0.6], fp: 70, fd: 60 },
+           { t: T.step, name: 'doors', eye: CAR5.eye, at: [0.02, 1.48, -2.0], fp: 70, fd: 60 },
+           /* (his two steps out, one move at a walk's pace: 2.3 m over 1.9 s; a key between them made it stop and lurch, the
+              eye 45 cm in a tenth of a second, measured: lensread.py) */
+@@ -1633,7 +1632,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: T.ko5d4 + SECS.ko5d4 - 0.5, name: 'koh', eye: [-8.07, EYE, -4.8], at: KOH, fp: 26, fd: 24 },
+           { t: T.ph5d1 + 0.2, name: 'pho', eye: A.eyeIn, at: PHO, fp: 38, fd: 34 },
+           { t: T.ph5d2 + 0.6, name: 'pho', eye: A.eyeIn, at: PHO, fp: 34, fd: 30 },
+-          { t: T.turn - 0.2, name: 'pho', eye: A.eyeIn, at: PHO, fp: 36, fd: 32 },
++          { t: T.turn, name: 'pho', eye: A.eyeIn, at: PHO, fp: 36, fd: 32 },
+           /* (it ends where the hunt begins, inside his doors, and KEEPS that view (z_tail.js: keep.view): ended on the view the
+              film began in, at his gate, it threw the eye 9 m back out of the room in a second, measured: lensread.py) */
+           { t: T.end - 0.1, name: 'hunt', eye: [STATION.hunt.at.x, EYE, STATION.hunt.at.z], yaw: STATION.hunt.at.ry, pitch: -0.04, fp: PLAYFOV5, fd: PLAYFOV5 }
+@@ -1871,8 +1870,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: T.take, name: 'stick', eye: [-8.4, EYE, -9.3], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 46, fd: 40, cut: true },
+           { t: T.thread - 0.05, name: 'stick', eye: [-8.4, EYE, -9.25], at: () => lp3(fmHead(cast.pho, [-8.7, 1.6, -7.75]), [-8.7, 0.9, -7.75], 0.45), fp: 48, fd: 42 },
+           { t: T.thread, name: 'doorway', eye: [-8.15, EYE, -8.6], at: [-8.5, 1.15, -5.3], fp: 50, fd: 44, cut: true },
+-          { t: T.ko5p1 + SECS.ko5p1 - 0.1, name: 'doorway', eye: [-8.15, EYE, -8.6], at: () => lp3([-8.5, 1.35, -5.2], fmHead(cast.koh, [-8.5, 1.55, -4.7]), 0.5), fp: 46, fd: 40 },
+-          { t: T.noans + 0.6, turn: true, name: 'nonanswer', eye: [-8.15, EYE, -8.6], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 44, fd: 38 },
++          { t: T.ko5p1 + SECS.ko5p1, name: 'doorway', eye: [-8.15, EYE, -8.6], at: () => lp3([-8.5, 1.35, -5.2], fmHead(cast.koh, [-8.5, 1.55, -4.7]), 0.5), fp: 46, fd: 40 },
++          { t: T.noans + 0.6, name: 'nonanswer', eye: [-8.15, EYE, -8.6], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 44, fd: 38 },
+           { t: T.teacher, name: 'teacher', eye: [F.zav.x, EYE, F.zav.z], at: () => fmHead(cast.pho, [F.pho.x, 1.6, F.pho.z]), fp: 50, fd: 44, cut: true },
+           { t: T.sink - 0.05, name: 'teacher', eye: [F.zav.x, EYE, F.zav.z], at: () => fmHead(cast.pho, [F.pho.x, 1.6, F.pho.z]), fp: 46, fd: 42 },
+           /* (to the court on a CUT as the lamps sink: his teacher stands behind him, and turned there from him the look swung
+@@ -3166,15 +3165,15 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           /* (held on Jun to his last word and on his teacher for "Tomorrow.": drifted toward the doors from 79 s, a phone lost
+              Jun from 80.5 s of his line and his teacher's answer: e4c5filmread FRAME) */
+           { t: T.ju5b1 + SECS.ju5b1 - 0.1, name: 'jun', eye: A.liftEye, at: () => fmHead(cast.jun, [A.liftJun[0], 1.6, A.liftJun[1]]), fp: 50, fd: 44 },
+-          { t: T.ph5b6 + 0.35, turn: true, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
++          { t: T.ph5b6 + 0.05, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
+           { t: T.ph5b6 + SECS.ph5b6 + 0.1, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
+-          { t: T.in + 0.4, turn: true, flow: true, name: 'doors', eye: A.liftEye, at: [0.0, 1.45, 1.6], fp: 62, fd: 54 },
++          { t: T.in, name: 'doors', eye: A.liftEye, at: [0.0, 1.45, 1.6], fp: 62, fd: 54 },
+           /* (R75's debug, F8: his eye goes after his teacher toward the doors, then, cut, he is in the car with them, turned to
+              the doors as they close on the walkway: "The lift doors close on black", the plan's 4.6) */
+-          { t: T.in + 2.45, flow: true, name: 'doors', eye: [-0.15, EYE, -0.35], at: [0.1, 1.45, 1.9], fp: 62, fd: 54 },
++          { t: T.in + 2.45, name: 'doors', eye: [-0.15, EYE, -0.35], at: [0.1, 1.45, 1.9], fp: 62, fd: 54 },
+           /* (R75's debug: on to the doors while his teacher reaches his place and turns to them, and only then the cut:
+              cut at 2.5 s, his teacher was still coming in past the lens, his bare shoulder a sliver at a phone's edge) */
+-          { t: T.in + 3.3, flow: true, name: 'doors', eye: [-0.15, EYE, 0.5], at: [0.3, 1.5, 1.9], fp: 62, fd: 54 },
++          { t: T.in + 3.3, name: 'doors', eye: [-0.15, EYE, 0.5], at: [0.3, 1.5, 1.9], fp: 62, fd: 54 },
+           { t: T.in + 3.35, name: 'in', eye: A.inEye, at: [A.inEye[0], 1.35, -1.6], fp: 66, fd: 58, cut: true },
+           { t: T.end, name: 'in', eye: [A.inEye[0], EYE, A.inEye[2] + 0.05], at: [A.inEye[0], 1.33, -1.6], fp: 66, fd: 58 }
+         ]);
+@@ -3509,8 +3508,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              { t: E.co5B2 + 0.2, name: 'row2', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [-0.06, 0.36, 239.78], fp: 40, fd: 34 },   // (the pieces east of the case: PIECES5)
+              { t: E.co5B3 + 0.2, name: 'row3', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [0.12, 0.36, 239.94], fp: 40, fd: 34 },
+              { t: E.co5B4 + 0.3, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+-             { t: E.lid - 0.5, name: 'col', eye: me, at: COL, fp: 42, fd: 36 },
+-             { t: E.lid + 0.65, turn: true, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.33, 0.42, 240.0], fp: 52, fd: 44 },
++             { t: E.lid - 0.2, name: 'col', eye: me, at: COL, fp: 42, fd: 36 },
++             { t: E.lid + 0.4, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.33, 0.42, 240.0], fp: 52, fd: 44 },
+              { t: E.rite - 0.05, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.35, 0.42, 240.12], fp: 52, fd: 44 } ],
+            after: (me, COL, PHO, E) => [
+              { t: E.door, name: 'door', eye: me, at: () => fmHead(cast.col, DOOR5), fp: 50, fd: 44, cut: true },
+@@ -3532,8 +3531,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              /* (each speaker HELD to his line's last word, the look carried to the next in the gap between: keyed only at
+                 each line's first word, the lens eased from one man to the other all through every line, R25 framing) */
+              { t: 0, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+-             { t: E.co5C1 + SECS.co5C1 - 0.2, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+-             { t: E.three + 0.8, turn: true, name: 'three', eye: [me[0], me[1] - 0.04, me[2]], at: [0.045, 0.37, 240.14], fp: 42, fd: 36 },
++             { t: E.co5C1 + SECS.co5C1 - 0.1, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
++             { t: E.three + 0.5, name: 'three', eye: [me[0], me[1] - 0.04, me[2]], at: [0.045, 0.37, 240.14], fp: 42, fd: 36 },
+              { t: E.pack, name: 'pack', eye: [me[0] - 0.12, me[1] - 0.04, me[2]], at: [-0.34, 0.4, 239.95], fp: 40, fd: 34, cut: true },
+              { t: E.see + 1.2, name: 'small', eye: [me[0] - 0.12, me[1] - 0.04, me[2]], at: [-0.33, 0.45, 239.93], fp: 32, fd: 28 },
+              { t: E.ph5C1, name: 'pho', eye: me, at: PHO, fp: 46, fd: 40 },
+@@ -3542,7 +3541,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              { t: E.co5C2 + SECS.co5C2 - 0.1, name: 'col', eye: me, at: COL, fp: 43, fd: 37 },
+              { t: E.ph5C2 + 0.3, name: 'pho', eye: me, at: PHO, fp: 44, fd: 38 },
+              { t: E.ph5C2 + SECS.ph5C2 - 0.1, name: 'pho', eye: me, at: PHO, fp: 43, fd: 37 },
+-             { t: E.across + 0.3, turn: true, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.05], fp: 46, fd: 40 },
++             { t: E.across, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.05], fp: 46, fd: 40 },
+              { t: E.rite - 0.05, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.1], fp: 46, fd: 40 } ],
+            after: (me, COL, PHO, E) => [
+              { t: E.q5C1 + 0.3, name: 'table', eye: me, at: [0, 0.4, 240.0], fp: 52, fd: 46 } ],
+@@ -3561,7 +3560,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              { t: E.ph5D1 + 0.3, name: 'pho', eye: me, at: PHO, fp: 46, fd: 40 },
+              { t: E.ph5D2 + 0.3, name: 'pho', eye: me, at: PHO, fp: 44, fd: 38 },
+              { t: E.ph5D2 + SECS.ph5D2 - 0.1, name: 'pho', eye: me, at: PHO, fp: 43, fd: 37 },
+-             { t: E.down + 0.55, turn: true, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
++             { t: E.down, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+              { t: E.rite - 0.05, name: 'col', eye: me, at: COL, fp: 44, fd: 38 } ],
+            after: (me, COL, PHO, E) => [
+              { t: E.q5D1 + 0.3, name: 'table', eye: me, at: [0, 0.4, 240.0], fp: 52, fd: 46 } ] }
+diff --git a/masters/v28.0/parts/z_tail.js b/masters/v28.0/parts/z_tail.js
+index 6f80e114..6065e85f 100644
+--- a/masters/v28.0/parts/z_tail.js
++++ b/masters/v28.0/parts/z_tail.js
+@@ -404,7 +404,7 @@
+   }
+ 
+   /* THE COLLECTOR, THE FILM IN (the plan's 4.7): the card on black; the room in daylight; the pieces laid; his words */
+-  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.85], ['@end']]);
++  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.4], ['@end']]);
+   /* (the laugh is heard for 1.15 s from its mark, u5colaugh's sound from 0.15 to 1.30 s of its file: his next line waits
+      0.2 s past it, so his voice is never over his own laugh) */
+   function filmCollector(c, s, api) {
+diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
+index a19050cb..8cfe1d6a 100644
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -318,7 +318,7 @@
+     hall.add(bedDoor);
+     const maDoor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.96, 0.80), matPaint);
+     maDoor.position.set(CORR.x0 - 0.285, 0.98, hz0 + 2.3);
+-    hall.add(maDoor);
++    hall.add(maDoor); if (ctx.props) { ctx.props.swap(bedDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); ctx.props.swap(maDoor, 'leaf', { face: '+x', kind: 'panel', knob: 1, paint: { leaf: matPaint } }); }      // (v35.0, seam 128)
+     const calendar = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42),
+       new THREE.MeshStandardMaterial({ color: 0xd9d2bf, roughness: 0.9 }));
+     calendar.rotation.y = -Math.PI / 2;
+@@ -366,7 +366,7 @@
+     doorLeaf.geometry.translate(DOORM.w / 2, 0, 0);
+     doorLeaf.position.set(0, (DOORM.h - 0.04) / 2, 0);
+     doorLeaf.castShadow = true;
+-    doorMain.add(doorLeaf);
++    doorMain.add(doorLeaf); if (ctx.props) ctx.props.swap(doorLeaf, 'leaf', { kind: 'panel', rows: 3, paint: { leaf: matWoodDark } });      // (v35.0, seam 128)
+     const knobM = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matMetal);
+     knobM.position.set(DOORM.w - 0.09, 1.02, -0.06);
+     doorMain.add(knobM);
+@@ -445,6 +445,7 @@
+                      (WIN.sill + WIN.top) / 2, 0.05);
+       winGroup.add(b);
+     }
++    if (ctx.props) ctx.props.put(winGroup, [WIN.w + 0.05, WIN.top - WIN.sill + 0.04, 0.07], [[0, (WIN.sill + WIN.top) / 2, 0.02]], 'sash', { panes: 4, grille: 0.21, with: winGroup.children.filter(o => o !== glass), paint: { frame: 0xa3a7a6, bar: matMetal } });      // (v35.0, seam 128: an aluminium sliding window and its grille; no curtains, v5.24)
+     /* v5.24: NO CURTAINS. Chad's call — "remove all curtains from the
+        living room windows" — so the window is glass, frame and grille, and
+        the evening comes through it unfiltered. What went with them: their
+@@ -958,6 +959,7 @@
+       b.castShadow = !LOW;
+       fan.add(b);
+     }
++    if (ctx.props) ctx.props.put(fan, [1.56, 0.29, 1.56], [[0, 0.065, 0]], 'fan', { chord: 0.19, root: 0.1, with: fan.children.slice(), paint: { blade3: matWoodDark, hub: matMetal } });      // (v35.0, seam 128: a fan as they hang in every flat here, its blades as dark as they were)
+ 
+     /* ================================================================== */
+     /* THE MEMORY SETS — scene A's flashbacks, offstage at x -40           */
+@@ -2740,11 +2742,11 @@
+   /* v35.0 · SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; docs/V35.0-CH5.md part 2, its "Strength of the hand"). The engine's
+      hundred-and-eleventh seam (src/films/over.mjs has every word of it): laid on the lens only while a picture is drawn; every shot, turn, line and second is as it was. The lens sits down at a table: hardly a hand on it there, a person's own when he stands up and walks. */
+   const LIFE = {
+-    intro: { hand: 0.5, breath: 0.4, float: 1, soft: 1, look: 'film', focus: [[0, null], [30.4, { on: [0.98, 0.78, -0.27], k: 0.9 }]] },      // the note on the table sharp, the man who set it down soft behind it
+-    endA: { hand: 0.25, float: 1, walk: 1, soft: 1, focus: true, place: 6, look: 'film', at: [[16.9, { hand: 0.45, focus: null, place: 0 }], [29.9, { hand: 0.3 }]] },
++    intro: { hand: 0.5, breath: 0.4, look: 'film', focus: [[0, null], [30.4, { on: [0.98, 0.78, -0.27], k: 0.9 }]] },      // the note on the table sharp, the man who set it down soft behind it
++    endA: { hand: 0.25, walk: 1, focus: true, look: 'film', at: [[16.9, { hand: 0.45, focus: null  }], [29.9, { hand: 0.3 }]] },
+     endB: 0,      // (a blind judge, 25 Dec 2026: no difference that matters; a tie keeps the film as it is)
+-    endC: { hand: 0.35, breath: 0.4, walk: 1, soft: 1, look: 'film' },
+-    endD: { hand: 0.18, float: 1, walk: 1, soft: 1, focus: true, place: 6, look: 'film' }
++    endC: { hand: 0.35, breath: 0.4, walk: 1, look: 'film' },
++    endD: { hand: 0.18, walk: 1, focus: true, look: 'film' }
+   };
+ 
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).ch5 = Object.assign(DATA, {
+diff --git a/src/chapters/e4/e4c1.js b/src/chapters/e4/e4c1.js
+index e317dee7..7a8c3249 100644
+--- a/src/chapters/e4/e4c1.js
++++ b/src/chapters/e4/e4c1.js
+@@ -7372,11 +7372,11 @@
+         } else if (t < O.o4b) {                                                          // the lens lifts off the screen to the empty shop; the phone buzzes
+           /* up from the screen to the shop in front of him — the stock lit, the floor empty, nobody — then down to the
+              phone on the glass as it buzzes */
+-          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.05, O.o4b));
+-          fLens(lp(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k), isNarrow() ? 50 : 42, kd));      // (v35.0: it closes to the message's own lens as the look goes down: it had sprung there on the next cut, 12 degrees from the same eye)
++          const k = smo(sgk(t, O.o3b, O.o3b + 2.4)), kd = smo(sgk(t, O.buzz + 0.15, O.o4b));
++          fLens(lp(isNarrow() ? 40 : 32, isNarrow() ? 62 : 54, k));
+           const p0 = shopAt(LAP.x + 0.03, 1.38, LAP.z - 0.44), p1 = shopAt(0.3, 1.56, -2.25);
+           const q0 = shopAt(LAP.x - 0.01, 1.14, LAP.z + 0.04), q1 = shopAt(-1.2, 1.0, 1.2), q2 = shopAt(0.48, 1.06, -1.51);   // the left case and the empty floor by the flowers
+-          { const eL = lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd); camAt(eL, aimEase(eL, lp3(q0, q1, k), q2, kd)); }
++          camAt(lp3(lp3(p0, p1, k), shopAt(0.4, 1.5, -2.04), kd), lp3(lp3(q0, q1, k), q2, kd));
+         } else {                                                                         // O4 · the message
+           const k = smo(sgk(t, O.o4b, O.o5));
+           fLens(isNarrow() ? 50 : 42);
+@@ -7424,12 +7424,12 @@
+       else P = driveAt([[-1.2 + 4.86 * 0, 19.6], [-1.2, 19.6], [0.6, 18.6], [1.7, 17.0], [2.0, 15.4], [CMP.PICKUP.x, CMP.PICKUP.z]], O.o7, O.stop, t, { easeOut: true });
+       if (t < O.o7) {
+         /* along the road: the windscreen; Pong talking; the spirit house sliding past on his side */
+-        const tk = smo(sgk(t, O.o6 + 3.1, O.o6 + 4.75)) * (1 - smo(sgk(t, O.o6 + 6.3, O.o6 + 7.95)));      // (v35.0: a turn of ninety degrees by its angle, over the time a head takes; slid from point to point it went round at 220 degrees a second)
++        const tk = (t >= O.o6 + 3.4 && t < O.o6 + 7.4) ? smo(sgk(t, O.o6 + 3.4, O.o6 + 4.4)) * (1 - smo(sgk(t, O.o6 + 6.4, O.o6 + 7.4))) : 0;
+         fLens(cabLens());
+         /* the turn to Pong lands on his face (his head beside the lens, not the windscreen's corner ahead of it — CP9) */
+         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);                                     // (a glance across at him on "brother")
+         const road = cabEye(-0.36, 1.45, -3.0), face = tk > 0 ? faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)) : road;
+-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, road, face, tk)); }
++        camAt(cabEye(...CAB_EYE), lp3(road, face, tk));
+       } else {
+         /* up the lane and stopped: the look goes through the gate's opening to the yard (CP9: straight ahead, the
+            right-hand post stood in the middle of a phone's frame for the last five seconds) */
+@@ -7624,10 +7624,10 @@
+         fLook('AFTER');
+         cabCtl.show(true); cabCtl.drops(0.22);
+         driveAt([[2.0, 13.4], [1.8, 16.0], [0.4, 18.6], [-2.6, 20.2], [-12, 22.4]], T.cab, T.wide + 1.4, t, { easeIn: true });
+-        const tk = smo(sgk(t, T.cab + 0.1, T.cab + 1.75)) * (1 - smo(sgk(t, T.cab + 3.45, T.cab + 5.1)));
++        const tk = (t > T.cab + 0.4 && t < T.cab + 4.6) ? smo(sgk(t, T.cab + 0.4, T.cab + 1.1)) * (1 - smo(sgk(t, T.cab + 3.9, T.cab + 4.6))) : 0;
+         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);
+         fLens(cabLens());
+-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, cabEye(-0.32, 1.45, -3.0), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), tk)); }      // (v35.0: by its angle, over the time a head takes)
++        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), tk));
+         return;
+       }
+       if (t < T.coda) {                                                                    // the wide: the dyke road into the gold seam
+@@ -7661,9 +7661,9 @@
+           fLens(isNarrow() ? 56 : 48);
+           camAt(eye, PONG_HEAD());
+         } else if (t < T.look) {                                                           // Pong startled; then he asks the master in Thai
+-          const k = smo(sgk(t, T.ask + 2.9, T.ask + 4.6));
++          const k = smo(sgk(t, T.ask + 3.0, T.ask + 4.2));
+           fLens(isNarrow() ? 56 : 48);                               // (v24.24, L6-1: the lens it inherits, on Pong both sides)
+-          camAt(eye, aimEase(eye, PONG_HEAD(), MASTER_HEAD(), k));
++          camAt(eye, lp3(PONG_HEAD(), MASTER_HEAD(), k));
+         } else if (t < T.pong) {                                                           // the master does not turn round: a long look, then his answer
+           const k = smo(sgk(t, T.look, T.look + 6.0)), fov = lp(isNarrow() ? 56 : 48, isNarrow() ? 44 : 34, k);   // (v24.24, L6-1: from the lens it inherits)
+           fLens(fov);
+@@ -7678,7 +7678,7 @@
+           const ba = bd - Math.sign(angTo(bm, bd)) * 0.75 * half, rr = Math.hypot(dr[0] - e0[0], dr[2] - e0[2]);
+           const toDoor = [e0[0] + Math.sin(ba) * rr, lp(mh[1], dr[1], 0.5), e0[2] + Math.cos(ba) * rr];
+           const g = smo(sgk(t, T.look + 6.2, T.look + 7.6)) * (1 - smo(sgk(t, T.look + 9.4, T.look + 10.6)));
+-          camAt(e0, lp3([mh[0], mh[1] - 0.02 * k, mh[2]], toDoor, g));
++          camAt(e0, lp3([mh[0], mh[1] - 0.02, mh[2]], toDoor, g));
+         } else if (t < T.who) {                                                            // Pong, uneasy
+           fLens(isNarrow() ? 56 : 48);
+           camAt(eye, PONG_HEAD());
+@@ -7729,10 +7729,10 @@
+         handFree();
+         driveAt([[2.0, 13.4], [1.8, 16.0], [0.6, 18.4], [3.0, 19.8], [30, 19.6]], T.cab, T.wide + 3.0, t, { easeIn: true });
+         /* (v24.32: no card in his hand — the eyes on Pong through both his lines, eased on and off as A's are, then the road) */
+-        const tk = smo(sgk(t, T.cab + 0.1, T.cab + 1.75)) * (1 - smo(sgk(t, T.cab + 9.2, T.cab + 10.85)));
++        const tk = smo(sgk(t, T.cab + 0.4, T.cab + 1.1)) * (1 - smo(sgk(t, T.cab + 9.4, T.cab + 10.2)));
+         gaze(cast.pongCab, tk > 0.5, CAB_GLANCE);
+         fLens(cabLens());
+-        { const eC = cabEye(...CAB_EYE); camAt(eC, aimEase(eC, cabEye(-0.32, 1.45, -3.0), lp3(cabEye(0.447, 1.672, 0.015), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), 0.6), tk)); }      // (v35.0: where his face rests, and three fifths of what it does: v25.5, a picture never hangs on a living head)
++        camAt(cabEye(...CAB_EYE), lp3(cabEye(-0.32, 1.45, -3.0), lp3(cabEye(0.447, 1.672, 0.015), faceOf(cast.pongCab, cabEye(CAB_SEAT.x, 1.47, -0.08)), 0.6), tk));      // (v35.0: where his face rests, and three fifths of what it does: v25.5, a picture never hangs on a living head)
+         return;
+       }
+       handFree();
+@@ -7791,8 +7791,8 @@
+           camAt(eye, MASTER_HEAD(), roll);
+         } else if (t < T.calm) {                                                           // up too fast; the cup goes over
+           const k = smo(sgk(t, T.up, T.up + 0.9));
+-          fLens(lp(isNarrow() ? 34 : 28, isNarrow() ? 64 : 58, smo(sgk(t, T.up, T.up + 0.95))));      // (v35.0: it opens as he springs up; it had sprung thirty degrees wider in one picture, from the same eye)
+-          camAt([RX + 0.0, lp(1.0, 1.62, k), lp(0.0, 0.25, k)], lp3(MASTER_HEAD(), [RX + 0.06, 0.4, -1.03], smo(sgk(t, T.up + 0.6, T.up + 1.7))), 0.03 * Math.sin(k * Math.PI));
++          fLens(isNarrow() ? 64 : 58);
++          camAt([RX + 0.0, lp(1.0, 1.62, k), lp(0.0, 0.25, k)], lp3(MASTER_HEAD(), [RX + 0.06, 0.4, -1.03], smo(sgk(t, T.up + 0.6, T.up + 1.4))), 0.03 * Math.sin(k * Math.PI));
+           if (room.cup) room.cup.rotation.z = -1.45 * smo(sgk(t, T.up + 0.6, T.up + 1.0));
+         } else if (t < T.pong) {                                                           // the master stops, surprised, calm
+           fLens(isNarrow() ? 56 : 48);
+@@ -7823,9 +7823,9 @@
+              the gateway's middle now (it passed 0.6 m from a post), walked at a hurried 1.75 m/s from a standstill; and as
+              she calls after him he looks back over his right shoulder — she is almost straight behind him — a turn of 1.7 s
+              each way (at 1.4 the ease's own pull passed 400°/s² for 19 frames), held on her 0.8 s, and walks on */
+-          const sC = walkS(t, T.out, 1.7), vC = walkV(t, T.out, 1.7), a = walkEye(WALK_C, sC, vC, groundAt);
++          const sC = walkS(t, T.out, 1.75), vC = walkV(t, T.out, 1.75), a = walkEye(WALK_C, sC, vC, groundAt);
+           const fC = pathAhead(WALK_C, sC, 3.0), her = headOf(P, [RDOOR.x - 0.2, 1.5, RDOOR.z + 0.6]);
+-          const kb = smo(sgk(t, T.out + 2.95, T.out + 5.2)) * (1 - smo(sgk(t, T.out + 5.9, T.out + 8.25)));
++          const kb = smo(sgk(t, T.out + 3.4, T.out + 5.1)) * (1 - smo(sgk(t, T.out + 5.9, T.out + 7.6)));
+           fLens(isNarrow() ? 64 : 58);
+           camAt(a, aimTurn(a, [fC[0], 1.45, fC[1]], her, kb, -1));
+           fPut(cast.pong, 2.75, 9.6, faceTo(2.75, 9.6, a[0], a[2]));               // (beside the pickup's nose, off the lens's line)
+@@ -7842,7 +7842,7 @@
+         fLook('YARD2');
+         if (kit && kit.rain) kit.rain(0.18);
+         cabCtl.show(true); cabCtl.drops(0.55);
+-        driveAt([[CMP.PICKUP.x, CMP.PICKUP.z + 0.4], [CMP.PICKUP.x, CMP.PICKUP.z + 1.9], [1.75, 16.6], [0.8, 18.5], [3.2, 19.8], [70, 19.6]], T.road, T.coda + 2.0, t, { easeIn: true });
++        driveAt([[2.0, 13.6], [1.8, 16.2], [0.8, 18.5], [3.2, 19.8], [70, 19.6]], T.road, T.coda + 2.0, t, { easeIn: true });
+         /* (v24.32, Chad: "when there is the brief stall lady appearance, it is way too abrupt and awkward and i dont know
+            what it was trying to show or represent") the look that swung off the road to a woman at her stall — her back
+            to the road, a dark shape he took for HER, turning round to be only a woman at a stall — is gone: it lasted
+@@ -7853,7 +7853,7 @@
+         /* level on the road, a little long: the dash is a band at the foot of the frame, not half of it (CP9, by
+            photograph: aimed down on a wide lens, a phone's frame was 45 % black dashboard) */
+         fLens(cabLens());
+-        camAt(cabEye(...CAB_EYE), cabEye(-0.3, lp(1.42, 1.5, smo(sgk(t, T.road, T.road + 1.2))), -3.0));
++        camAt(cabEye(...CAB_EYE), cabEye(-0.3, 1.5, -3.0));
+         return;
+       }
+       if (kit && kit.rain) kit.rain(0);
+@@ -7914,9 +7914,9 @@
+            turned, and its trunk filled the middle of a phone's frame for a second) */
+         const sE = walkS(t, t1 + 1.0, 1.4, 1.2), vE = walkV(t, t1 + 1.0, 1.4, 1.2), a = walkEye(WALK_D, sE, vE, groundAt);
+         walkOn(cast.pong, WALK_DP, walkS(t, t1 + 1.6, 1.4), walkV(t, t1 + 1.6, 1.4));
+-        fLens(lp(isNarrow() ? 58 : 52, isNarrow() ? 62 : 56, smo(sgk(t, t1, t1 + 1.6))));
++        fLens(isNarrow() ? 62 : 56);
+         const f = pathAhead(WALK_D, sE, 3.0), fwd = [f[0], 1.45, f[1]], SH = CMP.SHELTER;
+-        const kt = smo(sgk(t, t1, t1 + 2.25)), ks = smo(sgk(t, t1 + 3.2, t1 + 4.4));
++        const kt = smo(sgk(t, t1, t1 + 2.0)), ks = smo(sgk(t, t1 + 3.2, t1 + 4.4));
+         camAt(a, kt < 1 ? aimTurn(a, headOf(cast.pong, [RDOOR.x - 0.5, 1.6, RDOOR.z + 2.1]), fwd, kt, 1) : aimEase(a, fwd, [SH.x, 1.25, SH.z], ks));
+         return;
+       }
+@@ -7981,7 +7981,7 @@
+         /* the rain on his window and the city in it; then through the gap between the front seats to the windscreen, the
+            wipers and the meter while he cannot find the unit's number; then the window again for "When I got back..."
+            (CP9, by photograph: the turn ended on the back of the driver's seat and held it) */
+-        const T0 = TX, kk = smo(sgk(t, 0.9, 3.2)) * (1 - smo(sgk(t, 6.9, 9.1)));
++        const T0 = TX, kk = smo(sgk(t, 1.0, 3.2)) * (1 - smo(sgk(t, 7.2, 9.0)));
+         fLens(cabLens());
+         /* a phone's third of the frame, turned to the front, held the back of the driver's seat and a headrest in the dark
+            (CP9, by photograph): it leans a little to the middle and looks higher, over the seats onto the windscreen.
+@@ -7991,8 +7991,8 @@
+         /* (v24.23, Chad: "do as you suggested") a little lower on a phone, 5° under level where it was 2° over: a phone's
+            88° is tall, and looking level the black roof took the top two fifths of its frame — now the seat backs, lit,
+            take some of it and the windscreen and the uncle stand nearer the middle */
+-        if (isNarrow()) { const eT = lp3([T0 - 0.36, 1.14, 0.5], [T0 - 0.2, 1.18, 0.42], kk); camAt(eT, aimEase(eT, [T0 - 1.2, 1.12, 0.3], [T0 + 0.78, 0.9, -2.42], kk)); }
+-        else camAt([T0 - 0.36, 1.14, 0.5], aimEase([T0 - 0.36, 1.14, 0.5], [T0 - 1.2, 1.12, 0.3], [T0 + 0.22, 1.3, -2.6], kk));
++        if (isNarrow()) camAt(lp3([T0 - 0.36, 1.14, 0.5], [T0 - 0.2, 1.18, 0.42], kk), lp3([T0 - 1.2, 1.12, 0.3], [T0 + 0.78, 0.9, -2.42], kk));
++        else camAt([T0 - 0.36, 1.14, 0.5], lp3([T0 - 1.2, 1.12, 0.3], [T0 + 0.22, 1.3, -2.6], kk));
+         return;
+       }
+       /* K2 · the shutter again, in grey light; his keys in his hand while the other pats his pocket */
+diff --git a/src/chapters/e4/e4c2.js b/src/chapters/e4/e4c2.js
+index 25f60ae6..7a12c18d 100644
+--- a/src/chapters/e4/e4c2.js
++++ b/src/chapters/e4/e4c2.js
+@@ -4468,7 +4468,7 @@
+            by his phone both stay out of the frame on every screen (from his own place the laptop filled half a phone's) */
+         const e1 = [HIS.x - 0.2, 1.56, HIS.z + 0.28];
+         const face = faceOf(Wm, [O_WOMAN.x, 1.44, O_WOMAN.z]);
+-        const kDn = smo(sgk(t, O.cu2a1 + 0.9, O.cu2a1 + 2.2)) * (1 - smo(sgk(t, O.q2o2b - 0.3, O.q2o2b + 0.95)));
++        const kDn = smo(sgk(t, O.cu2a1 + 0.9, O.cu2a1 + 2.2)) * (1 - smo(sgk(t, O.q2o2b - 0.25, O.q2o2b + 0.75)));
+         const kOut = smo(sgk(t, O.q2o2 - 0.3, O.q2o2 + 2.4));
+         /* (a point of her that rides no step once she walks: her head's bone bobs) */
+         const gone = Wm && Wm.ready && t > tGo ? [Wm.group.position.x, 1.36, Wm.group.position.z] : face;
+@@ -4535,20 +4535,18 @@
+       /* bent over it: a third of a metre back along its own length (its screen upright in the picture), his eye lowered */
+       const lean = [ph[0] - ax[0] * 0.3, 1.44, ph[2] - ax[1] * 0.3];
+       const up = smo(sgk(t, C.ans + 0.9, C.ans + 2.4));                 // straightening as Pong's first words come
+-      const back = smo(sgk(t, C.q2c2 - 0.8, C.q2c2 + 1.3)) * (1 - smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 2.6)));   // down to it at "trust me"
++      const back = smo(sgk(t, C.q2c2 - 0.5, C.q2c2 + 0.9)) * (1 - smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 2.6)));   // down to it at "trust me"
+       const eye = lp3(lean, CALL_STAND, Math.min(up, 1 - 0.7 * back));
+       /* while they talk: the shop in the dark — the stand by the door (flowers now), then round by the shop's left to his
+          altar's lamp under Pong's offer, back round and down to the phone at "trust me", up to the door at "I was there
+          with my mother", and on the shutter's lit edge for "Bring him." */
+       const door = [STAND.x - 0.1, 1.45, STAND.z], altar = [0, 1.55, SHOP.z0 + 0.2];
+-      /* (v35.0) FROM HIS ALTAR ROUND AND DOWN TO THE PHONE, from Pong's last word: more than a hundred degrees over two seconds and a half (it was one and seven tenths), his eyes down first, so they pass over his counter and not over the bare wall */
+-      const roundTo = (b) => { const a = aimTurn(eye, altar, b, smo(sgk(t, C.q2c2 - 0.8, C.q2c2 + 1.85)), 1), d = aimTurn(eye, altar, b, smo(sgk(t, C.q2c2 - 0.8, C.q2c2 + 1.2)), 1), hx = a[0] - eye[0], hz = a[2] - eye[2], n = Math.hypot(hx, hz) || 1, y = d[1] - eye[1], r = Math.sqrt(Math.max(0.01, 100 - y * y)); return [eye[0] + hx / n * r, d[1], eye[2] + hz / n * r]; };
+       let at;
+       if (t < C.offer) at = aimEase(eye, ph, door, smo(sgk(t, C.ans + 0.9, C.ans + 3.4)));
+-      else if (t < C.q2c2 - 0.8) at = aimTurn(eye, door, altar, smo(sgk(t, C.offer + 1.5, C.offer + 6.5)), -1);
+-      else if (t < C.pg2c3 + 0.9) at = roundTo(ph);
++      else if (t < C.q2c2 - 0.5) at = aimTurn(eye, door, altar, smo(sgk(t, C.offer + 1.5, C.offer + 6.5)), -1);
++      else if (t < C.pg2c3 + 0.9) at = aimTurn(eye, altar, ph, smo(sgk(t, C.q2c2 - 0.5, C.q2c2 + 1.2)), 1);
+       else if (t < C.q2c3) at = aimEase(eye, ph, door, smo(sgk(t, C.pg2c3 + 0.9, C.pg2c3 + 3.6)));
+-      else at = aimEase(eye, door, UNDER, smo(sgk(t, C.q2c3, C.q2c3 + 1.5)));
++      else at = aimEase(eye, door, UNDER, smo(sgk(t, C.q2c3 - 0.2, C.q2c3 + 1.2)));
+       /* (v25.0 CP4) a slow push in on each held subject, eased back out as his eyes move on: the stand while he tells
+          Pong, the altar under Pong's offer (held still for 7-8 s each, the frame read as frozen) */
+       const pushA = smo(sgk(t, C.q2c1 + 2.0, C.offer + 1.0)) * (1 - smo(sgk(t, C.offer + 1.0, C.offer + 3.5)));
+@@ -4568,9 +4566,7 @@
+            (measured on a phone: 45 degrees to 70 and back to 37 in under a second). Fitted on the phone itself, the
+            lens only ever narrows onto it, and the pan is eased onto that aim */
+         const Fp = fit(eye, ph, fl, phoneCorners()), w = smo(sgk(onPh, 0.5, 0.95));   // eased into the fit and out of it
+-        /* (v35.0) while his look comes round from the altar it comes round to the fitted phone itself: the pan and the ease onto the fit, one on the other, crossed the last sixty degrees in half a second */
+-        const round = t >= C.q2c2 - 0.8 && t < C.q2c2 + 1.85;
+-        fLens(lp(fl, Fp.fl, w)); camAt(eye, round ? roundTo(lp3(ph, Fp.at, w)) : aimEase(eye, at, Fp.at, w));
++        fLens(lp(fl, Fp.fl, w)); camAt(eye, aimEase(eye, at, Fp.at, w));
+         return;
+       }
+       fLens(fl);
+@@ -4662,8 +4658,8 @@
+         const hL = headOf(L, bL).slice(); hL[1] = Math.max(bL[1], hL[1] - 0.15);
+         if (t < V.intro) { const both = lp3(bP, bL, 0.62), kL = smo(sgk(t, 1.8, 4.6)), kH = smo(sgk(t, tLin - 0.6, tLin + 0.8));
+           at = aimEase(V_EYE, aimEase(V_EYE, both, bL, kL), hL, kH); }
+-        if (t >= V.intro && t < V.turn) at = aimEase(V_EYE, hL, PG_LOOK, smo(sgk(t, V.intro, V.intro + 1.15)));      // (v35.0: it began a fifth of a second before its own branch, from another point: a jump of two degrees)
+-        if (t >= V.turn) at = aimEase(V_EYE, PG_LOOK, faceOf(L, [0, 1.55, -0.35]), smo(sgk(t, V.turn, V.turn + 1.15)));
++        if (t >= V.intro && t < V.turn) at = aimEase(V_EYE, headOf(L, [0, 1.5, -0.35]), PG_LOOK, smo(sgk(t, V.intro - 0.2, V.intro + 0.9)));
++        if (t >= V.turn) at = aimEase(V_EYE, PG_LOOK, faceOf(L, [0, 1.55, -0.35]), smo(sgk(t, V.turn - 0.1, V.turn + 1.0)));
+         const fl = t < V.turn ? (isNarrow() ? 52 : 44) : lp(isNarrow() ? 52 : 44, isNarrow() ? 44 : 36, smo(sgk(t, V.turn, V.wai)));
+         /* (v25.2) Pong's word, introducing him: on a phone both their faces held in the frame (fit), eased in and out of it
+            (the lens on Pong as he spoke had the master off the frame's edge; measured, tools/probes/framecheck.mjs) */
+@@ -4796,7 +4792,7 @@
+       handFree();
+       if (t < X.still) {
+         /* the wrist taken (his hands out of the frame's foot) while the questions are asked (his body: examBody) */
+-        const down = smo(sgk(t, X.q2e3 - 0.2, X.q2e3 + 0.6)) * (1 - smo(sgk(t, X.lc2e5 - 0.35, X.lc2e5 + 0.45)));   // "...Yes." — his eyes drop
++        const down = smo(sgk(t, X.q2e3 - 0.1, X.q2e3 + 0.3)) * (1 - smo(sgk(t, X.lc2e5 - 0.3, X.lc2e5 + 0.3)));   // "...Yes." — his eyes drop
+         const at = LC_HEAD(); at[1] -= 0.25 * down;
+         const hold = smo(sgk(t, X.lc2e1 + 0.3, X.lc2e1 + 1.6)) * (1 - smo(sgk(t, X.lc2e6 - 0.2, X.lc2e6 + 1.0)));   // while he has the wrist
+         at[1] += EXH.up * hold;
+@@ -5320,7 +5316,7 @@
+          at "This one?" his eyes go down to it, bent to it, the lens close (a phone's screen holds it whole: fit); and at
+          "I had enough to decide." up, past her, to the shop's open front, the mall going by in clear morning light */
+       const face = faceOf(Wm, [D_WOMAN.x, 1.44, D_WOMAN.z]);
+-      const dn = smo(sgk(t, T.q2D2 - 0.4, T.q2D2 + 1.15)) * (1 - smo(sgk(t, T.last - 0.3, T.last + 1.55)));
++      const dn = smo(sgk(t, T.q2D2 - 0.35, T.q2D2 + 1.0)) * (1 - smo(sgk(t, T.last - 0.3, T.last + 1.2)));
+       const out = smo(sgk(t, T.last - 0.2, T.last + 3.0));
+       const e = lp3(eye, [AMU_AT[0] + 0.03, 1.4, AMU_AT[2] - 0.38], dn);
+       /* (v25.5, the woman in green) ON A PHONE HIS EYES STOP SHORT OF PASSING HER. The look up and out ends on the
+diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
+index f4a00f5c..81c00ada 100644
+--- a/src/chapters/e4/e4c3.js
++++ b/src/chapters/e4/e4c3.js
+@@ -8135,7 +8135,7 @@
+           const col = Q([[FX0, 118], [FX1, 118], [FX1, 708], [FX0, 708]], deskScreen), low = Q([[FX0, 470], [FX1, 470], [FX1, 708], [FX0, 708]], deskScreen);
+           const leaf = Q([[540, 60], [1000, 60], [1000, 470], [540, 470]], deskPage);
+           if (!col[0] || !leaf[0]) { shot([X, 1.36, Z - 0.66], [X, top + 0.1, Z], 50, 40); return; }
+-          const kb = smo(sgk(t, T.o2 - 0.65, T.o2 + 1.85)), kp = smo(sgk(t, T.q3o1 + 0.3, tSend - 0.4)), kq = smo(sgk(t, T.q3o2, T.q3o5 + 6));
++          const kb = smo(sgk(t, T.o2, T.o2 + 1.8)), kp = smo(sgk(t, T.q3o1 + 0.3, tSend - 0.4)), kq = smo(sgk(t, T.q3o2, T.q3o5 + 6));
+           const cS = mid(col), cL = mid(leaf), eye = lp3([cS[0], 1.36, Z - 0.68], [cL[0], 1.46, cL[2] - 0.4], kb), nar = isNarrow();
+           /* (v26.16, the last round's sweep: DOWN THE PAGE, QUESTION BY QUESTION, AND BACK. The page was held whole, and the
+              leaf's width binds a phone held upright, so the push asked for was never given: 25 s on his four lines and not
+@@ -8456,8 +8456,8 @@
+            of his sight; "You opened your body to the kumanthong", he cannot hold the old man's eyes: down to the petals
+            on the carpet at his teacher's foot; his eyes close a moment; "To open when you choose, and to close when you choose", he draws
+            back and the gold rises on his teacher. Every change is a move of his eyes or his lens, never a cut (v25.5) */
+-        const kB = bump(t, T.ph3n1 + W8.n1diff - 0.3, T.ph3n1 + W8.n1and + 0.5, 1.25, 1.3)      /* (v35.0: 67 degrees down and to the side, and back: in a second each it was a jerk of the head) */, [yB, pB] = aimOf(EK, [BESIDE.x, HF + 0.27, BESIDE.z]);
+-        const kH = bump(t, T.ph3n2 + W8.n2born - 0.35, T.ph3n2 + W8.n2and + 0.5, 1.05, 1.05);
++        const kB = bump(t, T.ph3n1 + W8.n1diff - 0.15, T.ph3n1 + W8.n1and + 0.25, 0.9, 1.0), [yB, pB] = aimOf(EK, [BESIDE.x, HF + 0.27, BESIDE.z]);
++        const kH = bump(t, T.ph3n2 + W8.n2born - 0.2, T.ph3n2 + W8.n2and + 0.3, 0.8, 0.8);
+         const kC = bump(t, T.ph3n3 + W8.n3you - 0.15, T.ph3n3 + SECS['ph3n3'] + 0.3, 1.0, 1.1), [yC, pC] = aimOf(EK, DROP);
+         /* THE LENS, one smooth line through the whole film (its knots: [second, phone, desktop]); a second line after
+            his eyes have closed and opened */
+@@ -8756,11 +8756,9 @@
+           const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3A0 + SECS['q3A0'], 40, 30], [T.ph3A1, 24, 17.5], [T.q3A1, 27, 20], [T.q3A1 + SECS['q3A1'], 23, 17], [T.ph3A2 + SECS['ph3A2'], 34, 25], [T.bow, 46, 34]]);
+           const [yF, pT] = toPho(EK, fP, fD, kTalk);
+           if (t < T.bow) eyes(EK, yF, pT, fP, fD);
+-          else {
+-            /* (v35.0: the turn to Ton is half a circle, and was a second and a half: it begins as his head comes up from the bow, and ends as Ton speaks) */
+-            const kT = smo(sgk(t, T.ton - 0.5, T.ton + 1.6)), [yN, pN] = aimOf(EK, [Tn.group.position.x, Tn.group.position.y + 1.02, Tn.group.position.z]);
+-            if (t < T.ton) bowEyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), (t - T.bow) / (T.ton - T.bow), lp(46, 50, kT), lp(34, 36, kT));
+-            else { handsFilm(0); eyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), lp(46, 50, kT), lp(34, 36, kT)); } }
++          else if (t < T.ton) bowEyes(EK, yF, pT, (t - T.bow) / (T.ton - T.bow), 46, 34);
++          else { handsFilm(0); const kT = smo(sgk(t, T.ton, T.ton + 1.5)), [yN, pN] = aimOf(EK, [Tn.group.position.x, Tn.group.position.y + 1.02, Tn.group.position.z]);
++            eyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), lp(46, 50, kT), lp(34, 36, kT)); }
+         } else {
+           if (FL.shot !== 'a2') { FL.shot = 'a2'; handsFilm(0);
+             /* THE MATS: Ton has set his down and stands by the stack; two kneel and roll, one carries; he walks up with
+@@ -8796,8 +8794,8 @@
+           const eye = [ex, HF + EYE + 0.02 * Math.sin(dist * 2 * Math.PI / 0.72) * Math.min(1, 6 * kw * (1 - kw)), ez], ts = t - T.q3A3;
+           const [yR, pR] = aimOf(eye, [-7.7 + MATD.x, HF + 0.5, 0.3 + MATD.z]), [yS, pS] = aimOf(eye, [MATS_AT.x + MATD.x, HF + 0.25, MATS_AT.z + MATD.z]), [yT, pT] = aimOf(eye, [Tn.group.position.x, Tn.group.position.y + 1.5, Tn.group.position.z]);
+           const [yP, pP] = aimOf(eye, phoFace());
+-          const k1 = smo(sgk(t, T.q3A2 + 2.6, T.q3A3 - 0.2)), k2 = smo(sgk(ts, 0.1, 1.15)) * (1 - smo(sgk(ts, 1.45, 2.95)));
+-          const ya0 = yawMix(yawMix(yR, yS, k1), yT, k2), pi0 = lp(lp(lp(pR, -0.12, 0.6), pS, k1 * smo(sgk(ts, 1.45, 2.95))), pT, k2);
++          const k1 = smo(sgk(t, T.q3A2 + 2.6, T.q3A3 - 0.2)), k2 = smo(sgk(ts, 0.1, 1.0)) * (1 - smo(sgk(ts, 1.5, 2.3)));
++          const ya0 = yawMix(yawMix(yR, yS, k1), yT, k2), pi0 = lp(lp(lp(pR, -0.12, 0.6), pS, k1 * smo(sgk(ts, 1.5, 2.4))), pT, k2);
+           /* (his eyes come UP off the stack first, and then go round to the dais across the hall: turned and lifted on one
+              ease, the middle of the move was a frame of floor) */
+           const kUp = smo(sgk(ts, 3.3, 4.5)), kRound = smo(sgk(ts, 3.9, 6.3)), kz = smo(sgk(ts, 5.6, 8.8));
+@@ -8946,7 +8944,7 @@
+           /* (his eyes close on "stay", and open on a plain world: the look changes behind them) */
+           if (t >= T.shut + SHUTV.fold[1] && FL.shot !== 'd2') { FL.shot = 'd2'; lit('HALLSHUT', 'two'); mistK = 0; if (kit && kit.hush) kit.hush(0.85, { secs: 0.8 }); }
+           phoFace(); phoTalkFace(); const kTalk = speaks(Ph, t, T, ['ph3D1', 'ph3D2', 'ph3D3']); lookNow(Ph, 'lens', 1, 0.5, 0);
+-          const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3D0 + SECS['q3D0'], 36, 27], [T.ph3D2 + SECS['ph3D2'], 28, 20], [T.shut, 25, 18], [T.shut + SHUTV.fold[1] - 0.001, 25, 18], [T.shut + SHUTV.fold[1], 48, 36], [T.sit, 44, 33]]);
++          const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3D0 + SECS['q3D0'], 36, 27], [T.ph3D2 + SECS['ph3D2'], 28, 20], [T.shut, 25, 18], [T.shut + SHUTV.fold[1] - 0.05, 25, 18], [T.shut + SHUTV.fold[1], 48, 36], [T.sit, 44, 33]]);
+           const [yF, pT] = toPho(EK, fP, fD, kTalk); eyes(EK, yF, pT, fP, fD);
+         } else if (t < T.back) {
+           if (FL.shot !== 'd3') { FL.shot = 'd3'; myBai.visible = false; if (cast.ton.ready) cast.ton.group.visible = false; castSolid(); }   // (Ton is clearing the ground: where the morning stood him, his back filled the far look at the bench: photographed)
+diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
+index 90d93769..acc24249 100644
+--- a/src/chapters/e4/e4c4.js
++++ b/src/chapters/e4/e4c4.js
+@@ -7664,14 +7664,9 @@
+       const v = c01((t - A.t) / Math.max(1e-3, B.t - A.t)), u = B.turn === 'quick' ? (v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v)) : smo(v);      // (v35.0: 'quick': a head thrown round, gathering as evenly as it is spent: the most of a turn that a head makes in the time)
+       const fl = lp(isNarrow() ? A.fp : A.fd, isNarrow() ? B.fp : B.fd, u);
+       const e = lp3(v3(A.eye), v3(B.eye), u); if (B.steps && Array.isArray(e)) e[1] -= 0.018 * (0.5 - 0.5 * Math.cos(Math.PI * 2 * B.steps * u)) * Math.sin(Math.PI * u);      // (v35.0: `steps`: he walks this stretch, so many steps of it: a dip of his eyes with each, none at its two ends)
+-      fLens(fl); camAt(e, B.turn ? turnAim(v3(A.eye), v3(A.at), v3(B.eye), v3(B.at), e, u) : lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
++      fLens(fl); camAt(e, lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
+       FM.shot = (A.name || '') + '>' + (B.name || '');
+     }
+-    /* (v35.0) a key marked `turn` is come to by the ANGLE his eyes go round, even from end to end: between two keys the point looked at goes in a straight line, and where the two lie on either side of him it passes his face, and the picture was thrown round at the last (the opening's turn from the estate to her corridor, and to Ravi as he runs in) */
+-    function turnAim(ea, a, eb, b, e, u) {
+-      const ang = (p, q) => { const x = q[0] - p[0], y = q[1] - p[1], z = q[2] - p[2], h = Math.hypot(x, z); return [Math.atan2(x, z), Math.atan2(y, h), Math.hypot(h, y)]; }, A = ang(ea, a), B = ang(eb, b);
+-      const w = lpA(A[0], B[0], u), v = lp(A[1], B[1], u), r = lp(A[2], B[2], u), c = Math.cos(v) * r; return [e[0] + Math.sin(w) * c, e[1] + Math.sin(v) * r, e[2] + Math.cos(w) * c];
+-    }
+     /* a take run between two of its own moments over a stretch of the film's clock (eased at both ends) */
+     const runOf = (t, t0, t1, a, b) => lp(a, b, smo(c01((t - t0) / (t1 - t0))));
+     /* a take held on a small stretch of itself, there and back on the film's clock (a stillness that breathes) */
+@@ -7877,17 +7872,17 @@
+         const RV = (tk, y) => { const h = RUSH_AT(tk); return [RS.x - 0.05 * h[0] - 0.9987 * h[1], y, RS.z + 0.9987 * h[0] - 0.05 * h[1]]; };
+         track(t, [
+           { t: 0, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.01, 0.99, CHAIR.z - 0.05], fp: 46, fd: 40 },
+-          /* (v35.0: his head goes round no faster than a head does: each turn is given the time its angle asks, begun a little sooner and ended a little later. To Ravi it was 126 degrees in half a second, a smear: his eyes leave her now as the shout begins, are on him while he runs, and come back with him) */
+-          { t: TR.ml1 - 0.7, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
+-          { t: TR.ml1 + 0.5, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42, turn: true },
+-          { t: TR.ml2 + 1.25, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
+-          { t: TR.open + 0.55, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48, turn: true },
++          { t: TR.ml1 - 0.5, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
++          { t: TR.ml1 + 0.3, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42 },
++          { t: TR.ml2 + 1.6, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
++          { t: TR.open + 0.3, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48 },
+           { t: TR.cry + 0.4, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.06, CHAIR.z + 0.11], fp: 58, fd: 50 },
+-          { t: TR.cry + 1.7, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
+-          { t: TR.cry + 1.78, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
+-          { t: TR.rush + 0.85, name: 'ravi', eye: S_EYE, at: RV(0.8, 1.3), fp: 60, fd: 54, turn: 'quick' },
+-          { t: TR.rush + 1.95, name: 'ravi', eye: S_EYE, at: RV(2.05, 1.27), fp: 60, fd: 54, turn: true },
+-          { t: TR.back + 1.45, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58, turn: true },
++          { t: TR.cry + 1.8, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
++          { t: TR.rv - 0.1, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.34, CHAIR.z - 0.13], fp: 66, fd: 56 },
++          { t: TR.rv + 0.55, name: 'ravi', eye: S_EYE, at: RV(0.95, 1.32), fp: 60, fd: 54 },
++          { t: TR.rush + 1.6, name: 'ravi', eye: S_EYE, at: RV(1.68, 1.25), fp: 60, fd: 54 },
++          { t: TR.back, name: 'ravi', eye: S_EYE, at: [R1.x, 1.32, R1.z], fp: 60, fd: 56 },
++          { t: TR.back + 1.0, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58 },
+           { t: TR.end, name: 'end', eye: S_EYE, at: END_AIM, fp: PLAY_FOV, fd: PLAY_FOV }
+         ]);
+       },
+@@ -8252,7 +8247,7 @@
+            to her standing; on his teacher for his word */
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: 1.5, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56, turn: true },
++          { t: 0.55, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56 },
+           { t: E.open, name: 'held', eye: A_EYE[1], at: [CHAIR.x + 0.08, 1.1, CHAIR.z], fp: 62, fd: 56 },
+           { t: E.rise + 1.9, name: 'her', eye: A_EYE[1], at: [CHAIR.x + 0.02, 1.28, CHAIR.z + 0.24], fp: 58, fd: 53 },
+           /* (v35.0: her daughter leans to her as she says it, and from where he had stood the two faces were laid one on the other. He steps round as she begins, has them face to face with a hand between (on a phone from above her wrist up, for her own take rests that hand in the folds of her sari; on a desktop the empty chair beside them and his teacher beyond it, whole), and is behind her brother again as their mother looks round for him) */
+@@ -8366,14 +8361,14 @@
+         const B_AB = lp3(B_HOVER, [cast.phoB.home.x, 1.5, cast.phoB.home.z], 0.4);   // the thing over him, and his teacher beyond
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: E.splash + 0.4, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54, turn: true },
+-          /* (v35.0: up after it in one move as it burns and tears itself off her: there was a stop on the way, half a second in) */
+-          { t: E.wail + 0.1, name: t < E.splash + 0.6 ? 'burn' : 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
++          { t: E.throw + 0.2, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54 },
++          { t: E.splash + 0.2, name: 'burn', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.76, B_SPC[2]], fp: 60, fd: 54 },
++          { t: E.wail, name: 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
+           { t: E.comes + 0.55, name: 'it', eye: [S_EYE[0] - B_DIR[0] * 0.06, 1.62, S_EYE[2] - B_DIR[1] * 0.06], at: [B_LUNGE[0], B_LUNGE[1] - 0.15, B_LUNGE[2]], fp: 72, fd: 66 },
+-          { t: E.floor + 0.65, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12, turn: true },
++          { t: E.floor + 0.4, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12 },
+           { t: E.hit + 0.1, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.1 },
+           { t: E.hit + 1.1, name: 'fly', eye: B_FLOOR, at: lp3(B_HOVER, B_FLYH, 0.7), fp: 66, fd: 58, roll: 0.08 },
+-          { t: E.back + 1.1, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1, turn: true },
++          { t: E.back + 0.6, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1 },
+           /* (19 Nov: her rise followed, RISE_HEAD: from the floor her head went off a phone's left edge as she leaned) */
+           { t: E.rise, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.14, 1.10, CHAIR.z + 0.06], fp: 66, fd: 58, roll: 0.08 },
+           { t: E.rise + 0.8, name: 'rise', eye: B_FLOOR, at: () => riseAim(t - E.rise, RISE_OFF.B), fp: 66, fd: 58, roll: 0.07 },
+@@ -8444,7 +8439,7 @@
+         visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
+         track(t, [
+           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
+-          { t: 1.3, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50, turn: true },
++          { t: 0.65, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50 },
+           /* (19 Nov, build 29 at 5.8 s: followed, his head was 0.72 m from the lens as he set off, the edge of his face past a
+              phone's: his eyes now step back from half a second before he moves, over 1.6 s, so he passes at 0.91 m. The eye
+              is the same function of the clock in both keys it spans, so the look's timing is the walk's and the step's its own) */
+@@ -8461,10 +8456,8 @@
+              her son's face is not sliced by a phone's right edge through his line, build 28 at 21.0 s) */
+           { t: E.rise + 0.8, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
+           { t: E.rise + 3.4, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
+-          /* (v35.0: a phone has the two women, side by side: her daughter comes to stand beside her as the lens comes to rest) */
+-          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.268, 1.21, 4.295] : [CHAIR.x, 1.22, CHAIR.z + 0.30]), fp: 58, fd: 52 },
+-          ...(isNarrow() ? [{ t: E.Rm - 0.5, name: 'stand', eye: CK_EYE, at: [-0.268, 1.24, 4.295], fp: 58, fd: 52 }, { t: E.Rm + 0.9, name: 'stand', eye: CK_EYE, at: [-0.283, 1.25, 4.334], fp: 64, fd: 52 }] : []),      // (and goes on to her daughter as she speaks, a little back: her opened hand is in the picture whole, not a hand at its edge)
+-          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.283, 1.29, 4.346] : [CHAIR.x, 1.28, CHAIR.z + 0.34]), fp: isNarrow() ? 64 : 58, fd: 52 },
++          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.22, CHAIR.z + 0.30], fp: 58, fd: 52 },
++          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.28, CHAIR.z + 0.34], fp: 58, fd: 52 },
+           { t: E.ph + 0.5, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
+           { t: E.close, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42 }
+         ]);
+@@ -8515,10 +8508,10 @@
+           { t: E.rise, name: 'her', eye: S_EYE, at: [CHAIR.x + 0.09, 0.92, CHAIR.z + 0.08], fp: 60, fd: 52 },
+           /* (19 Nov: her rise followed, RISE_HEAD: from his place the frame held her back as she leaned, her head at its edge) */
+           { t: E.rise + 0.8, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.10]), fp: 70, fd: 58 },
+-          { t: E.rise + 3.0, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.12]), fp: 70, fd: 57 },
++          { t: E.rise + 3.4, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.12]), fp: 70, fd: 57 },
+           /* (v35.0: from S they stood one behind the other: his teacher's arm came out of her son's face, and on a phone both her children spoke to her unseen. He steps back from them as she stands, and has mother and son, the daughter beyond her and his teacher clear at the side; then, as her daughter speaks, round toward the altar until the
+              two women's faces stand apart. On a phone: her face past her son's shoulder, then the two women) */
+-          { t: E.rise + 5.0, name: 'stand', eye: D_ALL[0], at: () => (isNarrow() ? [-0.09, 1.20, 4.02] : [-0.06, 1.31, 3.735]), fp: 44, fd: 50, steps: 2 },
++          { t: E.rise + 5.4, name: 'stand', eye: D_ALL[0], at: () => (isNarrow() ? [-0.09, 1.20, 4.02] : [-0.06, 1.31, 3.735]), fp: 44, fd: 50, steps: 2 },
+           { t: E.ml - 0.6, name: 'stand', eye: [D_ALL[0][0] - 0.03, D_ALL[0][1], D_ALL[0][2] + 0.02], at: () => (isNarrow() ? [-0.10, 1.20, 4.03] : [-0.07, 1.31, 3.745]), fp: 44, fd: 49 },
+           { t: E.ml + 1.3, name: 'stand', eye: D_ALL[1], at: () => (isNarrow() ? [-0.19, 1.27, 4.19] : [-0.146, 1.31, 3.96]), fp: 55, fd: 47 },
+           { t: E.ph - 0.4, name: 'stand', eye: [D_ALL[1][0] - 0.04, D_ALL[1][1], D_ALL[1][2]], at: () => (isNarrow() ? [-0.19, 1.27, 4.20] : [-0.15, 1.31, 3.97]), fp: 54, fd: 46 },
+@@ -8789,8 +8782,8 @@
+              while he speaks, to its middle, before he turns to the corridor) */
+           { t: 0, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
+           { t: T.est + 0.4, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
+-          { t: T.turn - 0.3, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
+-          { t: T.walk + 0.5, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54, turn: true },
++          { t: T.turn, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
++          { t: T.walk, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54 },
+           /* (18 Nov, photographed on build 19: from behind his teacher's shoulder the gate and Ravi behind it were his
+              back; from here, nearer the parapet and further back, his teacher stands at the right in profile and Ravi's
+              face is behind the grille in the middle) */
+@@ -9029,7 +9022,7 @@
+   function noMip(THREE, t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
+ 
+   /* THE FILMS' CLOCKS (c_ufilm.js draws to them): the trance's, each ending's, and the close's, every one from its start */
+-  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.95, rv: 12.8, back: 14.9, end: 17.8 };      // (v35.0: he shouts and then he runs, so the turn of the head to him has a reason and is there before he is half way; and he is left as he arrives, a step from her: his eyes go back to her with her son's)
++  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.7, rv: 13.05, back: 15.2, end: 17.6 };
+   /* the loss's (her life run out: c_ufilm.js FILMS.lost): her cry, his teacher's hand lifted, Mala's gasp, Ravi's word, her
+      eyes to him, his sight shut, black */
+   const LO = { cry: 0.35, lift: 1.4, gasp: 2.2, rv: 3.0, turn: 3.1, shut: 5.0, black: 6.1, end: 7.0 };
+@@ -9046,7 +9039,7 @@
+     A: { grab: 0.0, rv: 0.3, cry: 0.9, scream: 2.95, torn: 6.1, white: 6.3, open: 7.6, sight: 7.75, sightFor: 1.0, rise: 9.0, R1: 9.7, Rm: 12.2, call: 16.05, still: 13.2, go: 17.85, rv2: 18.15, ph: 23.25, q: 30.41, close: 34.41 },
+     /* (R112, Chad, 19 Nov: ending B told plainly: the water seen striking the thing; its frenzy and its wail; his teacher's
+        "Go away, now!" BEFORE his light strikes it; it flung away and gone. No white-out, no second tearing: 2.5 s shorter) */
+-    B: { throw: 0.35, ml1: 0.25, splash: 0.82, wild: 0.85, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
++    B: { throw: 0.15, ml1: 0.25, splash: 0.62, wild: 0.65, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
+     C: { step: 0.0, say: 0.7, kneel: 5.4, mala: 6.4, rv: 7.3, cry: 8.6, torn: 12.2, white: 12.4, open: 13.8, look: 14.6, my: 14.9, sight: 14.1, sightFor: 1.0, rise: 15.4, R1: 16.45, Rv: 20.0, Rm: 24.9, ph: 28.75, q: 34.55, close: 38.65 },
+     D: { reach: 1.0, ph0: 1.9, kneel: 4.6, rv: 4.7, cry: 7.8, torn: 11.2, white: 11.4, open: 12.8, sight: 12.8, sightFor: 0.6, rise: 13.6, R1: 15.1, Rv: 18.2, ml: 23.1, ph: 26.95, q: 38.79, close: 43.39 }
+   };
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+index 7c0c4e96..bf6e2349 100644
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -14928,7 +14928,7 @@
+        the stick once Ton had turned to the doors again: Jun 13 cm further back and 5 cm in from the car's wall (was 0.54,
+        1.99: his shoulder stood 4 cm into it), so his teacher stays where he is put and Jun's arm clears his teacher as he
+        turns back. Ton 0.68 m from the lens and Jun 0.62 (0.82 and 0.68 before)) */
+-    const CAR5 = { eye: [0.05, EYE, 2.55], pho: [0.04, 1.75], ton: [-0.54, 2.22], jun: [0.49, 2.12] };
++    const CAR5 = { eye: [0.05, EYE, 2.55], pho: [0.04, 1.62], ton: [-0.54, 2.22], jun: [0.49, 2.12] };
+ 
+     /* ---------------------------------------------------------------- THE THREAD ACROSS HIS DOORWAY (the plan's 4.4: Jun
+        draws white thread across it and keeps hold of its end; the household behind it): a white cord at knee height from
+@@ -15827,11 +15827,11 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: 0, name: 'estate', eye: [3.0, 12.0, -0.5], at: [15.5, -5.9, -0.8], fp: 56, fd: 48 },
+           { t: T.estate - 0.02, name: 'estate', eye: [4.2, 12.6, -3.2], at: [34.0, 4.5, -7.0], fp: 54, fd: 46 },
+           { t: T.estate, name: 'number', eye: [0.04, EYE, 2.5], at: D, fp: 26, fd: 22, cut: true },
+-          { t: T.ju5o1 - 1.55, name: 'number', eye: [0.04, EYE, 2.52], at: [0, 2.15, LIFT.z0], fp: 36, fd: 30 },
++          { t: T.ju5o1 - 1.4, name: 'number', eye: [0.04, EYE, 2.52], at: [0, 2.15, LIFT.z0], fp: 36, fd: 30 },
+           /* (the car wide at the lens Jun's shot keeps: at 74 and 62 the lens went out and came back 6 and 10 degrees inside
+              1.1 s as the look came round to him, a breathing lens, e4c5filmread BOUNCE) */
+-          { t: T.ju5o1 - 0.6, name: 'car', eye: CAR5.eye, at: [0.08, 1.42, 1.5], fp: 68, fd: 52, turn: true },
+-          { t: T.ju5o1 + 0.5, turn: true, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
++          { t: T.ju5o1 - 0.6, name: 'car', eye: CAR5.eye, at: [0.08, 1.42, 1.5], fp: 68, fd: 52 },
++          { t: T.ju5o1 + 0.5, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
+           /* (a phone's lens for each of the two in the car 68 degrees (a cramped room's wider lens, v24.21): at 60 a talking
+              head swung to the frame's edge, e4c5filmread FRAME, deploy 12)
+              (Jun to Ton on a CUT between their lines: panned over the last 0.3 s of Jun's line, a phone lost him before his
+@@ -15839,9 +15839,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: T.ju5o1 + SECS.ju5o1 + 0.12, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
+           { t: T.ju5o1 + SECS.ju5o1 + 0.15, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52, cut: true },
+           { t: T.tn5o1 + 0.4, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
+-          /* (v35.0: from Ton's last word round to the doors as the chime sounds, there as they begin to open: 59 degrees in over a second; it was half of one) */
+-          { t: T.tn5o1 + SECS.tn5o1 - 0.15, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
+-          { t: T.chime + 0.65, name: 'doors', eye: CAR5.eye, at: [0.03, 1.45, 0.6], fp: 70, fd: 60, turn: true },
++          { t: T.tn5o1 + SECS.tn5o1 - 0.2, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
++          { t: T.chime, name: 'doors', eye: CAR5.eye, at: [0.03, 1.45, 0.6], fp: 70, fd: 60 },
+           { t: T.step, name: 'doors', eye: CAR5.eye, at: [0.02, 1.48, -2.0], fp: 70, fd: 60 },
+           /* (his two steps out, one move at a walk's pace: 2.3 m over 1.9 s; a key between them made it stop and lurch, the
+              eye 45 cm in a tenth of a second, measured: lensread.py) */
+@@ -16175,7 +16174,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: T.ko5d4 + SECS.ko5d4 - 0.5, name: 'koh', eye: [-8.07, EYE, -4.8], at: KOH, fp: 26, fd: 24 },
+           { t: T.ph5d1 + 0.2, name: 'pho', eye: A.eyeIn, at: PHO, fp: 38, fd: 34 },
+           { t: T.ph5d2 + 0.6, name: 'pho', eye: A.eyeIn, at: PHO, fp: 34, fd: 30 },
+-          { t: T.turn - 0.2, name: 'pho', eye: A.eyeIn, at: PHO, fp: 36, fd: 32 },
++          { t: T.turn, name: 'pho', eye: A.eyeIn, at: PHO, fp: 36, fd: 32 },
+           /* (it ends where the hunt begins, inside his doors, and KEEPS that view (z_tail.js: keep.view): ended on the view the
+              film began in, at his gate, it threw the eye 9 m back out of the room in a second, measured: lensread.py) */
+           { t: T.end - 0.1, name: 'hunt', eye: [STATION.hunt.at.x, EYE, STATION.hunt.at.z], yaw: STATION.hunt.at.ry, pitch: -0.04, fp: PLAYFOV5, fd: PLAYFOV5 }
+@@ -16413,8 +16412,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           { t: T.take, name: 'stick', eye: [-8.4, EYE, -9.3], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 46, fd: 40, cut: true },
+           { t: T.thread - 0.05, name: 'stick', eye: [-8.4, EYE, -9.25], at: () => lp3(fmHead(cast.pho, [-8.7, 1.6, -7.75]), [-8.7, 0.9, -7.75], 0.45), fp: 48, fd: 42 },
+           { t: T.thread, name: 'doorway', eye: [-8.15, EYE, -8.6], at: [-8.5, 1.15, -5.3], fp: 50, fd: 44, cut: true },
+-          { t: T.ko5p1 + SECS.ko5p1 - 0.1, name: 'doorway', eye: [-8.15, EYE, -8.6], at: () => lp3([-8.5, 1.35, -5.2], fmHead(cast.koh, [-8.5, 1.55, -4.7]), 0.5), fp: 46, fd: 40 },
+-          { t: T.noans + 0.6, turn: true, name: 'nonanswer', eye: [-8.15, EYE, -8.6], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 44, fd: 38 },
++          { t: T.ko5p1 + SECS.ko5p1, name: 'doorway', eye: [-8.15, EYE, -8.6], at: () => lp3([-8.5, 1.35, -5.2], fmHead(cast.koh, [-8.5, 1.55, -4.7]), 0.5), fp: 46, fd: 40 },
++          { t: T.noans + 0.6, name: 'nonanswer', eye: [-8.15, EYE, -8.6], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 44, fd: 38 },
+           { t: T.teacher, name: 'teacher', eye: [F.zav.x, EYE, F.zav.z], at: () => fmHead(cast.pho, [F.pho.x, 1.6, F.pho.z]), fp: 50, fd: 44, cut: true },
+           { t: T.sink - 0.05, name: 'teacher', eye: [F.zav.x, EYE, F.zav.z], at: () => fmHead(cast.pho, [F.pho.x, 1.6, F.pho.z]), fp: 46, fd: 42 },
+           /* (to the court on a CUT as the lamps sink: his teacher stands behind him, and turned there from him the look swung
+@@ -17708,15 +17707,15 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+           /* (held on Jun to his last word and on his teacher for "Tomorrow.": drifted toward the doors from 79 s, a phone lost
+              Jun from 80.5 s of his line and his teacher's answer: e4c5filmread FRAME) */
+           { t: T.ju5b1 + SECS.ju5b1 - 0.1, name: 'jun', eye: A.liftEye, at: () => fmHead(cast.jun, [A.liftJun[0], 1.6, A.liftJun[1]]), fp: 50, fd: 44 },
+-          { t: T.ph5b6 + 0.35, turn: true, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
++          { t: T.ph5b6 + 0.05, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
+           { t: T.ph5b6 + SECS.ph5b6 + 0.1, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
+-          { t: T.in + 0.4, turn: true, flow: true, name: 'doors', eye: A.liftEye, at: [0.0, 1.45, 1.6], fp: 62, fd: 54 },
++          { t: T.in, name: 'doors', eye: A.liftEye, at: [0.0, 1.45, 1.6], fp: 62, fd: 54 },
+           /* (R75's debug, F8: his eye goes after his teacher toward the doors, then, cut, he is in the car with them, turned to
+              the doors as they close on the walkway: "The lift doors close on black", the plan's 4.6) */
+-          { t: T.in + 2.45, flow: true, name: 'doors', eye: [-0.15, EYE, -0.35], at: [0.1, 1.45, 1.9], fp: 62, fd: 54 },
++          { t: T.in + 2.45, name: 'doors', eye: [-0.15, EYE, -0.35], at: [0.1, 1.45, 1.9], fp: 62, fd: 54 },
+           /* (R75's debug: on to the doors while his teacher reaches his place and turns to them, and only then the cut:
+              cut at 2.5 s, his teacher was still coming in past the lens, his bare shoulder a sliver at a phone's edge) */
+-          { t: T.in + 3.3, flow: true, name: 'doors', eye: [-0.15, EYE, 0.5], at: [0.3, 1.5, 1.9], fp: 62, fd: 54 },
++          { t: T.in + 3.3, name: 'doors', eye: [-0.15, EYE, 0.5], at: [0.3, 1.5, 1.9], fp: 62, fd: 54 },
+           { t: T.in + 3.35, name: 'in', eye: A.inEye, at: [A.inEye[0], 1.35, -1.6], fp: 66, fd: 58, cut: true },
+           { t: T.end, name: 'in', eye: [A.inEye[0], EYE, A.inEye[2] + 0.05], at: [A.inEye[0], 1.33, -1.6], fp: 66, fd: 58 }
+         ]);
+@@ -18051,8 +18050,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              { t: E.co5B2 + 0.2, name: 'row2', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [-0.06, 0.36, 239.78], fp: 40, fd: 34 },   // (the pieces east of the case: PIECES5)
+              { t: E.co5B3 + 0.2, name: 'row3', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [0.12, 0.36, 239.94], fp: 40, fd: 34 },
+              { t: E.co5B4 + 0.3, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+-             { t: E.lid - 0.5, name: 'col', eye: me, at: COL, fp: 42, fd: 36 },
+-             { t: E.lid + 0.65, turn: true, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.33, 0.42, 240.0], fp: 52, fd: 44 },
++             { t: E.lid - 0.2, name: 'col', eye: me, at: COL, fp: 42, fd: 36 },
++             { t: E.lid + 0.4, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.33, 0.42, 240.0], fp: 52, fd: 44 },
+              { t: E.rite - 0.05, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.35, 0.42, 240.12], fp: 52, fd: 44 } ],
+            after: (me, COL, PHO, E) => [
+              { t: E.door, name: 'door', eye: me, at: () => fmHead(cast.col, DOOR5), fp: 50, fd: 44, cut: true },
+@@ -18074,8 +18073,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              /* (each speaker HELD to his line's last word, the look carried to the next in the gap between: keyed only at
+                 each line's first word, the lens eased from one man to the other all through every line, R25 framing) */
+              { t: 0, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+-             { t: E.co5C1 + SECS.co5C1 - 0.2, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+-             { t: E.three + 0.8, turn: true, name: 'three', eye: [me[0], me[1] - 0.04, me[2]], at: [0.045, 0.37, 240.14], fp: 42, fd: 36 },
++             { t: E.co5C1 + SECS.co5C1 - 0.1, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
++             { t: E.three + 0.5, name: 'three', eye: [me[0], me[1] - 0.04, me[2]], at: [0.045, 0.37, 240.14], fp: 42, fd: 36 },
+              { t: E.pack, name: 'pack', eye: [me[0] - 0.12, me[1] - 0.04, me[2]], at: [-0.34, 0.4, 239.95], fp: 40, fd: 34, cut: true },
+              { t: E.see + 1.2, name: 'small', eye: [me[0] - 0.12, me[1] - 0.04, me[2]], at: [-0.33, 0.45, 239.93], fp: 32, fd: 28 },
+              { t: E.ph5C1, name: 'pho', eye: me, at: PHO, fp: 46, fd: 40 },
+@@ -18084,7 +18083,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              { t: E.co5C2 + SECS.co5C2 - 0.1, name: 'col', eye: me, at: COL, fp: 43, fd: 37 },
+              { t: E.ph5C2 + 0.3, name: 'pho', eye: me, at: PHO, fp: 44, fd: 38 },
+              { t: E.ph5C2 + SECS.ph5C2 - 0.1, name: 'pho', eye: me, at: PHO, fp: 43, fd: 37 },
+-             { t: E.across + 0.3, turn: true, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.05], fp: 46, fd: 40 },
++             { t: E.across, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.05], fp: 46, fd: 40 },
+              { t: E.rite - 0.05, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.1], fp: 46, fd: 40 } ],
+            after: (me, COL, PHO, E) => [
+              { t: E.q5C1 + 0.3, name: 'table', eye: me, at: [0, 0.4, 240.0], fp: 52, fd: 46 } ],
+@@ -18103,7 +18102,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+              { t: E.ph5D1 + 0.3, name: 'pho', eye: me, at: PHO, fp: 46, fd: 40 },
+              { t: E.ph5D2 + 0.3, name: 'pho', eye: me, at: PHO, fp: 44, fd: 38 },
+              { t: E.ph5D2 + SECS.ph5D2 - 0.1, name: 'pho', eye: me, at: PHO, fp: 43, fd: 37 },
+-             { t: E.down + 0.55, turn: true, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
++             { t: E.down, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+              { t: E.rite - 0.05, name: 'col', eye: me, at: COL, fp: 44, fd: 38 } ],
+            after: (me, COL, PHO, E) => [
+              { t: E.q5D1 + 0.3, name: 'table', eye: me, at: [0, 0.4, 240.0], fp: 52, fd: 46 } ] }
+@@ -18734,7 +18733,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+   }
+ 
+   /* THE COLLECTOR, THE FILM IN (the plan's 4.7): the card on black; the room in daylight; the pieces laid; his words */
+-  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.85], ['@end']]);
++  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.4], ['@end']]);
+   /* (the laugh is heard for 1.15 s from its mark, u5colaugh's sound from 0.15 to 1.30 s of its file: his next line waits
+      0.2 s past it, so his voice is never over his own laugh) */
+   function filmCollector(c, s, api) {
