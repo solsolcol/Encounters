@@ -184,13 +184,13 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v29.0/keys.py (edit its table, not this list) >>> */
-      'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'p51faces', 'w51keepsake', 'w51bag', 'w51bottle',
-      'w51threadreel', 'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan',
-      'w51shelf', 'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab',
-      'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense',
-      'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion',
-      'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
-      'w51sky',
+      'p51grace', 'p51graceh', 'p51gracehf', 'p51marcus', 'p51marcush', 'p51marcushf', 'p51faces', 'w51keepsake',
+      'w51bag', 'w51bottle', 'w51threadreel', 'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable',
+      'w51gsofa', 'w51rattan', 'w51shelf', 'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair',
+      'w51bed', 'w51altarcab', 'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon',
+      'w51phobag', 'w51incense', 'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2',
+      'w51candle', 'w51cushion', 'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish',
+      'w51paperbag', 'w51wrapped', 'w51sky',
       /* <<< this chapter's own keys <<< */
       /* the shared cast's stand-ins and reuse (masters/v29.0/parts/c_cast.js), each declared in `reuseInEpisode`:
          Grandmaster Pho as episode 4 chapter 5 casts him seated (his own file, look D), the white cloth over his crossed

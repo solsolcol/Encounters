@@ -999,8 +999,10 @@ ASSETS = {
     # e5c1 (people): people
     'p51grace':     ('assets/p51grace.glb', True, False),     # Grace, the near body (40,759 triangles, Meshy's own remesh at 40,000 on her 66-joint rig, every finger), with every take she wears: Idle_3, Walking, Listening_Gesture (Mala's), wsit, rise (Amma's), palmover, Sitting_Answering_Questions (the seated hermit's), gsofa, gcry (written for her); 1.60 m, feet at 0, facing +z (people/RECORD.md)
     'p51graceh':    ('assets/p51graceh.glb', True, False),     # Grace, her full body (every triangle the generator made), drawn within 2.2 m and in the films' close shots; no takes of its own: bound at run time to p51grace's bones by name (v26.5)
+    'p51gracehf':   ('assets/p51gracehf.glb', True, False),     # Grace's FULL body with a face that moves (v35.0, 29 Dec 2026, R307): p51graceh.glb itself, point for point, with the moving face, a mouth and lids laid in it, at rest the same (tools/face/headone.sh, threads.mjs, restwhole.mjs)
     'p51marcus':    ('assets/p51marcus.glb', True, False),     # Marcus, the near body, THIRD THROW (R7: made again at Meshy WITHOUT GLASSES; 41,471 triangles, Meshy's own remesh at 40,000 on his 70-joint rig with every finger: four stray bones under the head hold no point most), with Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, kneelhold, Chair_Sit_Idle_M, Sitting_Answering_Questions, Walking, mknock; 1.72 m, feet at 0, facing +z (people/RECORD.md §9)
     'p51marcush':   ('assets/p51marcush.glb', True, False),     # Marcus, his full body, THIRD THROW (313,333 triangles, every triangle, no glasses), within 2.2 m and in close shots; bound at run time to p51marcus's bones by name (people/RECORD.md §9)
+    'p51marcushf':  ('assets/p51marcushf.glb', True, False),     # Marcus's FULL body with a face that moves (v35.0, 29 Dec 2026, R307): p51marcush.glb itself, point for point, with the moving face, a mouth and lids laid in it, at rest the same (tools/face/headone.sh, threads.mjs, restwhole.mjs)
     'p51faces':     ('assets/faces-e5c1.json', True, False),     # every line's face in this chapter: the lips from its own words, a recorded performance under it, what each speaker feels: Grandmaster Pho, Grace, Marcus (R307); masters/v34.0/faces/chapter.sh e5c1 (notes/e5c1.txt)
     # e5c1 (props): things
     'w51keepsake':  ('assets/w51keepsake.glb', True, False),     # the keepsake: a palm-sized packet of faded pale cream cloth tied with a reddish cord (in Grace's bag; on the white plate). Mended at no credits: the cloth repainted cream, the cord kept, split by its geometry (mend/keep-*.py)
@@ -1424,13 +1426,13 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w5shrub',
            # <<< e4c5 keys <<<
            # >>> e5c1 keys (masters/v29.0/keys.py) >>>
-           'p51grace', 'p51graceh', 'p51marcus', 'p51marcush', 'p51faces', 'w51keepsake', 'w51bag', 'w51bottle',
-           'w51threadreel', 'w51lighter', 'w51jug', 'w51plate', 'w51glass', 'w51ctable', 'w51gsofa', 'w51rattan',
-           'w51shelf', 'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable', 'w51dinchair', 'w51bed', 'w51altarcab',
-           'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock', 'w51aircon', 'w51phobag', 'w51incense',
-           'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm', 'w51altarcab2', 'w51candle', 'w51cushion',
-           'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack', 'w51keydish', 'w51paperbag', 'w51wrapped',
-           'w51sky',
+           'p51grace', 'p51graceh', 'p51gracehf', 'p51marcus', 'p51marcush', 'p51marcushf', 'p51faces',
+           'w51keepsake', 'w51bag', 'w51bottle', 'w51threadreel', 'w51lighter', 'w51jug', 'w51plate', 'w51glass',
+           'w51ctable', 'w51gsofa', 'w51rattan', 'w51shelf', 'w51laptop', 'w51takeaway', 'w51sofa', 'w51dintable',
+           'w51dinchair', 'w51bed', 'w51altarcab', 'w51breakfast', 'w51pills', 'w51keycard', 'w51phone', 'w51clock',
+           'w51aircon', 'w51phobag', 'w51incense', 'w51kettle', 'w51jasmine', 'w51fig', 'w51snake', 'w51palm',
+           'w51altarcab2', 'w51candle', 'w51cushion', 'w51frame', 'w51lamp', 'w51fridge', 'w51bchair', 'w51rack',
+           'w51keydish', 'w51paperbag', 'w51wrapped', 'w51sky',
            # <<< e5c1 keys <<<
            # >>> e5c2 keys (masters/v30.0/keys.py) >>>
            'p52darren', 'p52darrenhf', 'p52darreneyes', 'p52darrenheyes', 'p52faces', 'w52counter', 'w52till',
@@ -1484,7 +1486,7 @@ for _k, _p in json.loads(_wp.stdout).items():
     _new = d / f'assets/wordpack_{_k}.new'; _new.write_text(json.dumps(_p, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); _new.replace(d / f'assets/wordpack_{_k}.json')
     ASSETS[f'wordpack_{_k}'] = (f'assets/wordpack_{_k}.json', True, False); HOSTED_ONLY.add(f'wordpack_{_k}')
 # v35.0 (28 Dec 2026, his R307, R308): THE PLACE'S OWN SHADE, worked out from a chapter's own walls (tools/place): one small file a chapter, found by its name; a chapter without one is drawn as before (src/place/index.mjs)
-for _f in [*sorted((d / 'assets').glob('place_*.bin')), *sorted((d / 'assets').glob('skin_*.jpg')), *sorted((d / 'assets').glob('ph_*.*')), *sorted((d / 'assets').glob('sky_*.jpg')), *sorted((d / 'assets').glob('hand_*.jpg'))]:
+for _f in [*sorted((d / 'assets').glob('place_*.bin')), *sorted((d / 'assets').glob('skin_*.jpg')), *sorted((d / 'assets').glob('ph_*.*')), *sorted((d / 'assets').glob('sky_*.jpg')), *sorted((d / 'assets').glob('hand_*.jpg')), *sorted((d / 'assets').glob('shine_*.bin'))]:
     ASSETS[_f.stem] = (f'assets/{_f.name}', True, False); HOSTED_ONLY.add(_f.stem)
 ASSETS['opuspack'] = ('assets/opuspack.bin', True, False)
 HOSTED_ONLY.add('opuspack')

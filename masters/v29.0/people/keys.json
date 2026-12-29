@@ -13,6 +13,12 @@
  },
  {
   "group": "people",
+  "key": "p51gracehf",
+  "file": "p51gracehf.glb",
+  "note": "Grace's FULL body with a face that moves (v35.0, 29 Dec 2026, R307): p51graceh.glb itself, point for point, with the moving face, a mouth and lids laid in it, at rest the same (tools/face/headone.sh, threads.mjs, restwhole.mjs)"
+ },
+ {
+  "group": "people",
   "key": "p51marcus",
   "file": "p51marcus.glb",
   "note": "Marcus, the near body, THIRD THROW (R7: made again at Meshy WITHOUT GLASSES; 41,471 triangles, Meshy's own remesh at 40,000 on his 70-joint rig with every finger: four stray bones under the head hold no point most), with Idle_3, Listening_Gesture, Stand_and_Chat, Talk_with_Hands_Open, kneelhold, Chair_Sit_Idle_M, Sitting_Answering_Questions, Walking, mknock; 1.72 m, feet at 0, facing +z (people/RECORD.md §9)"
@@ -22,6 +28,12 @@
   "key": "p51marcush",
   "file": "p51marcush.glb",
   "note": "Marcus, his full body, THIRD THROW (313,333 triangles, every triangle, no glasses), within 2.2 m and in close shots; bound at run time to p51marcus's bones by name (people/RECORD.md §9)"
+ },
+ {
+  "group": "people",
+  "key": "p51marcushf",
+  "file": "p51marcushf.glb",
+  "note": "Marcus's FULL body with a face that moves (v35.0, 29 Dec 2026, R307): p51marcush.glb itself, point for point, with the moving face, a mouth and lids laid in it, at rest the same (tools/face/headone.sh, threads.mjs, restwhole.mjs)"
  },
  {
   "group": "people",

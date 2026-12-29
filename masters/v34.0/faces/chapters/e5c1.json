@@ -7,6 +7,18 @@
    "glb": "phohf",
    "marks": "masters/v34.0/faces/rig/eyes/pho-lm.npy",
    "mouth": "0.85"
+  },
+  "grace": {
+   "lines": "gr",
+   "glb": "p51gracehf",
+   "marks": "masters/v34.0/faces/rig/eyes/grace51-lm.npy",
+   "mouth": "0.8"
+  },
+  "marcus": {
+   "lines": "mk",
+   "glb": "p51marcushf",
+   "marks": "masters/v34.0/faces/rig/eyes/marcus-lm.npy",
+   "mouth": "0.86"
   }
  }
 }

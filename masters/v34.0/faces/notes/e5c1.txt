@@ -121,3 +121,36 @@ Feels: calm, a little.
 
 # ph51w3 | Pho | the dawn: he ties a white thread round his wrist (its script: serious)
 Feels: calm, a little.
+
+# mk51o1 | Marcus | the opening, the five-foot way: Marcus comes to meet them (17.0 s) (its script: uneasy)
+Feels: uneasy, a little.
+
+# mk51o2 | Marcus | the opening, the landing: Marcus knocks (35.5 s) (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# gr51o1 | Grace | the opening, the landing: Grace opens her door (38.0 s) (its script: tired)
+Feels: tired, a little.
+
+# gr51r1 | Grace | play, the room: Grace answers, after a long pause (its script: defensive)
+Feels: uneasy, a trace.
+
+# mk51r1 | Marcus | play, the room: Marcus, quietly (its script: worried)
+Feels: concerned, clearly.
+
+# gr51r2 | Grace | play, the room: Grace stands up the first time (40 s) (its script: uneasy)
+Feels: uneasy, a little.
+
+# gr51r3 | Grace | play, the room: Grace stands up the second time (110 s) (its script: calm)
+Feels: calm, a little.
+
+# mk51r2 | Marcus | play, the room: each time Grace stands up (its script: pleading)
+Feels: concerned, clearly.
+
+# mk51c1 | Marcus | film, the cord: Marcus (41.0 s) (its script: relieved)
+Feels: relieved, a little.
+
+# gr51c2 | Grace | film, the cord (R93): after his teacher's "It's alright. It's finished.", in her quiet crying (its script: relieved)
+Feels: relieved, a little.
+
+# gr51c1 | Grace | film, the cord: Grace, small (43.0 s) (its script: relieved)
+Feels: relieved, a little.

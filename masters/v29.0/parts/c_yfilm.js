@@ -455,14 +455,14 @@
     }
     /* A LOOK THAT MOVES FROM ONE THING TO THE NEXT (chapter 5's fmGaze): `list` [[t, target, secs], ...] (a point, a function
        of one, or 'lens'), each from its own time, carried from the last over its secs (0.6) */
-    const _f1G = new THREE.Vector3();
+    const _f1G = new THREE.Vector3(); let LOOKN51 = 0;      // (which picture this is, counted as each film's frame begins: whom a film turned to something in this very picture, and to what, c_zface.js eyeAt51)
     function f1Gaze(P, t, list, k = 0.8, reach = 0.75, down = 0.03) {
       if (!P || !P.ready || !list.length) return;
       const at = (q) => { const g = typeof q === 'function' ? q() : q; if (g === 'lens') { camera.getWorldPosition(_f1G); return [_f1G.x, _f1G.y, _f1G.z]; } return g; };
       let i = 0; while (i < list.length - 1 && t >= list[i + 1][0]) i++;
       if (t < list[0][0]) return;
       const A = list[i], B = list[i - 1], u = B ? smo(c01((t - A[0]) / (A[2] || 0.6))) : smo(c01((t - A[0]) / (A[2] || 0.6)));
-      const ga = at(A[1]); if (!ga) return;
+      const ga = at(A[1]); if (!ga) return; P.look51 = { p: ga, n: LOOKN51 };
       if (!B) { lookNow(P, f1Talk(P, t, ga), k * u, reach, down); return; }
       const gb = at(B[1]); const tg = u >= 1 || !gb ? ga : lp3(gb, ga, u);
       lookNow(P, f1Talk(P, t, tg), k, reach, down);   // (R86: her head moving as she talks)
@@ -1021,7 +1021,7 @@
          tenth of a metre from it, the lens over his head), his teacher at the left, to his place by the windows */
       inEye:   [[-1.55, 2.0], [-0.3, 2.55], [1.2, 2.42], [1.45, 1.9]],
       graceIn: { x: -2.05, z: -2.3, ry: Math.PI / 2 - 0.3 },             // just inside her door, a step back and aside from it (clear of its leaf), facing the room
-      graceSofa: [[-2.05, -2.3], [-0.75, -1.3], [-0.56, 0.36], [0.38, 0.42]],   // (v35.0: its corner 8 cm out, as she rounds it)
+      graceSofa: [[-2.05, -2.3], [-0.75, -1.3], [-0.56, 0.425], [0.38, 0.42]],   // (v35.0: its corner 8 cm out, as she rounds it; 6.5 cm more, 29 Dec: her swinging hand passed over the seat's front edge, out of the picture)
       marcusIn: [[-2.3, -1.95], [-2.24, -1.3], [-2.1, -0.62]]   // (R91: to his chair's new place, along the wall away from the door)
     };
     FILMS1.open = {
@@ -1052,7 +1052,7 @@
            stands, so it is down while he walks and comes up once he kneels, in a turn that cannot see the glass */
         if (WORLD.reflect) WORLD.reflect.strength(t < T.kneel ? 0 : 1);
         /* THE PEOPLE */
-        openMarcus1(t, T); openPho1(t, T); openGrace1(t, T);
+        LOOKN51++; openMarcus1(t, T); openPho1(t, T); openGrace1(t, T);
         /* THE LENS */
         f1Track(t, openKeys1(T));
         /* (v35.0: on a phone, whose picture holds one of them at a time, his look stays on his teacher until he has turned his face to Marcus, and goes to Marcus after it, in nine tenths of a second) */
@@ -1521,7 +1521,7 @@
         /* (R76: the pull, M3, beats from her eyes going to her bag on through the packet's insert, and lets go as his teacher turns) */
         f1Look('LAMP'); f1Beds({ flat: 1, m2: 0.75 * (1 - smo(c01((t - T.lift) / 2.0))), m3: f1Env(t, T.bag, T.turn + 0.4, 0.8, 0.9) });   // (R88: M2 goes as the bowl is lifted)
         WORLD.cloth(1); WORLD.candleLit('candle1', true); keepDim1(t >= T.place - 0.1 && t < T.turn);
-        keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
+        LOOKN51++; keepPho1(t, T); keepGrace1(t, T); keepMarcus1(t, T); keepPacket1(t, T);
         /* THE BOWL: on the cloth until his hands lift it (out of the frame, under Pho's face: 26 s), then in his hands, drawn
            with them (kit.hold, the left hand under it; the engine's `bowl` pose); its water catching the candle */
         keepBowl1(t, T, api);
@@ -1849,7 +1849,7 @@
         WORLD.cloth(1); WORLD.candleLit('candle1', true);
         /* Spirit Vision: the film opens it as the strand snaps, for three seconds of the film's (its 8 to 11), then home */
         f1Vision(t, T.snap - 0.05, 0.45, T.snap + 2.6, 1.4);
-        cordPho1(t, T); cordGrace1(t, T, t); cordMarcus1(t, T); cordPacket1(t, T, t); cordSmoke1(t, tau, T);   // (R94: the smoke, not the wisp)
+        LOOKN51++; cordPho1(t, T); cordGrace1(t, T, t); cordMarcus1(t, T); cordPacket1(t, T, t); cordSmoke1(t, tau, T);   // (R94: the smoke, not the wisp)
         /* (R64: her reflection, standing and turned to the stairs while the pull held her, is her own again as the strand
            snaps: seated, as she is) */
         f1ReflUp(t < T.snap);

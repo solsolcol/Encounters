@@ -527,6 +527,24 @@
     "threads": "fourteen small triangles in the left corner of his mouth, a web no wider than 2 mm, not seen in the near pictures with his mouth open (14.00, at most 0)",
     "seam": "nine points of the rim, under his jaw by the neck, at a jaw wide open, which no line of his asks for (0.45 of it at the most); not seen in the near pictures (1.19 mm, at most 0.02)"
    }
+  },
+  "05c7041663a45307": {
+   "file": "p51gracehf.glb",
+   "limits": {
+    "inside": "the folds at the corner of her left eye as delivered (R200): the skin at rest is the delivered body's own, point for point; no hole is seen in the near pictures (2.91 sq mm, at most 0.6)",
+    "lid_red": "a hundredth over, the colour of her own tired lids as painted (R200) (1.08 times, at most 1.07)",
+    "under_eyes": "the rings painted under her eyes as delivered (R200): a woman who has not slept, as the story has her (0.51 times, at least 0.7)",
+    "nostril": "her nostrils as painted by the generator (R200: nothing of her paint is touched) (0.76 times, at most 0.45)",
+    "brow_gap": "her brows as painted (R200) (1.84 mm, at most 1)",
+    "between": "a hundredth over, the hairs between her brows as painted (R200) (0.11 of a brow, at most 0.1)"
+   }
+  },
+  "32168b6b93cac98b": {
+   "file": "p51marcushf.glb",
+   "limits": {
+    "nostril": "his nostrils as painted by the generator (R200: nothing of his paint is touched) (0.56 times, at most 0.45)",
+    "pinholes": "one hole of a millimetre past the outer corner of his right eye, in the body as delivered too, the same place and size (seen beside it, 29 Dec 2026) (23.00 dots, at most 4)"
+   }
   }
  }
 }

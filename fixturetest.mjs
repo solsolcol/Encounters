@@ -6334,6 +6334,19 @@ K.soundNotAsked = false;      // (until it is seen; 28 Dec 2026: it stood among 
   await pctx.close().catch(() => {});
 }
 await p.evaluate((parts) => { window.__tag = parts; }, tagParts).catch(() => {});
+/* THE HUNDRED-AND-TWENTY-EIGHTH AND -NINTH SEAMS (v35.0, 29 Dec 2026): a chapter that says nothing has neither place, surface, cloud, shadow nor skin laid on it; a thing drawn by a better one stands in the very box, throws no dice of the chapter's, and the old one is still there, only not drawn */
+{
+  const qc = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true }), q = await qc.newPage(); q.on('pageerror', e => errs.push('place pageerror: ' + e.message)); K.placeAbsent = false; K.propsInTheirBox = false;
+  try {
+    await q.goto(PAGE + sep + 'ch=chtest', { waitUntil: 'domcontentloaded', timeout: 180000 }); await q.waitForFunction(() => window.__enc && window.__enc.stage && window.__enc.propsKit, null, { timeout: 180000 });
+    const r = await q.evaluate(() => { const E = window.__enc, P = E.place(), H = E.hand(), out = { places: P.places === 0, paints: P.paints === 0, shadow: !P.who.drawn, hand: H.on === false && H.lit === false, things: E.props().things === 0 };
+      const host = E.scene.children.find(o => o.isGroup || o.type === 'Group') || E.scene, real = Math.random; let n = 0; Math.random = () => { n++; return real(); }; let L; try { L = E.propsKit().put(host, [0.9, 2, 0.1], [[0, 1, -40]], 'leaf', { kind: 'panel' }); } finally { Math.random = real; }
+      let lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9]; for (const m of L) { const a = m.geometry.attributes.position; m.updateMatrix(); const e = m.matrix.elements; for (let i = 0; i < a.count; i++) { const p = [a.getX(i), a.getY(i), a.getZ(i)], w = [0, 1, 2].map(k => e[k] * p[0] + e[4 + k] * p[1] + e[8 + k] * p[2] + e[12 + k]); for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], w[k]); hi[k] = Math.max(hi[k], w[k]); } } }
+      const box = { drawn: L.length > 0, dice: n === 0, wide: Math.abs(hi[0] - 0.45) < 0.02 && Math.abs(lo[0] + 0.45) < 0.02, high: Math.abs(hi[1] - 2) < 0.02 && Math.abs(lo[1]) < 0.02, deep: Math.abs((hi[2] + lo[2]) / 2 + 40) < 0.06 }; for (const m of L) m.parent.remove(m); return { out, box, lo, hi, n, P: { places: P.places, paints: P.paints, who: P.who }, H }; });
+    K.placeAbsent = Object.values(r.out).every(v => v === true); K.propsInTheirBox = Object.values(r.box).every(v => v === true); if (!K.placeAbsent || !K.propsInTheirBox) console.log('place and props parts:', JSON.stringify(r));
+  } catch (e) { console.log('place and props threw', e && e.message); }
+  await qc.close().catch(() => {});
+}
 out.kit = K;
 
 console.log(JSON.stringify(out, null, 1));
