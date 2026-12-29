@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads/q; rm -f /root/heads/same.done; for c in e5c5 e5c2; do BASE=/root/heads/p/dist ENC_DIST=/root/heads/q/dist OUT=/root/heads/same-$c timeout 1500 node tools/gpu/hsame.mjs $c > /root/heads/same-$c.txt 2>&1; echo "RUN_DONE $?" >> /root/heads/same-$c.txt; done; echo OK > /root/heads/same.done
