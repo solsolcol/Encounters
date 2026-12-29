@@ -323,26 +323,26 @@ A = {
  317: [('Say it was a working picture and is mended', 'live', 'Build 293'), ('Every hung picture the right way up, seen in the build', 'live', 'Build 293')],
  318: [('Say what it is', 'live', 'Build 293'), ("The lockers' tops as a real bunk's", 'live', 'Build 293'), ('Every new thing asked whether it would really be there', 'doing', '')],
  319: [('The ferry', 'live', 'Build 293'), ('The sea view', 'live', 'Build 293'), ('The terminal', 'live', 'Build 293'), ('The parade square', 'live', 'Build 293')],
- 320: [("Real photographs of BMTC's blocks, the ferry inside, the terminals and the parade square studied", 'doing', ''), ('The block as it really looks: clean, not old', 'doing', ''), ("The ferry's inside improved further", 'doing', ''), ('The parade square improved further', 'doing', ''), ('The terminal improved further', 'doing', '')],
- 321: [('Real photographs of the Golden Mile and its street studied', 'doing', ''), ('The Golden Mile building made realistic', 'doing', ''), ('The buildings round it made realistic', 'doing', ''), ('The whole look of that street lifted', 'doing', '')],
- 322: [('Say plainly what still looks like the 2000s, shot by shot, against real photographs', 'said', 'Said: a flat drawn face, painted signs in a row, coloured blocks for goods, a rusted wreck on the road, a bus of boxes, one even light'), ('Mend it, the four sets of episode 2 and the Golden Mile first', 'doing', '')],
+ 320: [("Real photographs of BMTC's blocks, the ferry inside, the terminals and the parade square studied", 'done', ''), ('The block as it really looks: clean, not old', 'live', 'Build 297'), ("The ferry's inside improved further", 'live', 'Build 297'), ('The parade square improved further', 'live', 'Build 297'), ('The terminal improved further', 'live', 'Build 297')],
+ 321: [('Real photographs of the Golden Mile and its street studied', 'done', ''), ('The Golden Mile building made realistic', 'live', 'Build 297'), ('The buildings round it made realistic', 'live', 'Build 297'), ('The whole look of that street lifted', 'live', 'Build 297')],
+ 322: [('Say plainly what still looks like the 2000s, shot by shot, against real photographs', 'said', 'Said: a flat drawn face, painted signs in a row, coloured blocks for goods, a rusted wreck on the road, a bus of boxes, one even light'), ('Mend it, the four sets of episode 2 and the Golden Mile first', 'live', 'Build 297')],
  323: [('The list of what still looks generated, chapter by chapter, worst first', 'doing', ''), ('Real models found or made for them, laid in', 'doing', '')],
- 324: [('The Golden Mile as it looks from street level studied and built', 'doing', '')],
- 325: [('Free models looked for before any credit is spent', 'doing', '')],
- 326: [('Every free model credited: title, maker, link, licence, changed', 'doing', ''), ('The build refuses one that is not', 'doing', '')],
- 327: [('The entrance and the row of shops researched from the pavement', 'doing', ''), ('Built as they are', 'doing', '')],
- 328: [('The Beach Road front built from his photographs', 'doing', '')],
+ 324: [('The Golden Mile as it looks from street level studied and built', 'live', 'Build 297')],
+ 325: [('Free models looked for before any credit is spent', 'rule', '')],
+ 326: [('Every free model credited: title, maker, link, licence, changed', 'live', 'Build 297'), ('The build refuses one that is not', 'live', 'Build 297')],
+ 327: [('The entrance and the row of shops researched from the pavement', 'done', ''), ('Built as they are', 'live', 'Build 297')],
+ 328: [('The Beach Road front built from his photographs', 'live', 'Build 297')],
  329: [('Everything picked up again', 'live', '')],
- 330: [('The corner built from it as well', 'doing', '')],
- 331: [('Everything picked up again, listed', 'doing', '')],
- 332: [('The bus the Singapore kind', 'doing', ''), ('Every other thing on the street the Singapore kind', 'doing', '')],
+ 330: [('The corner built from it as well', 'live', 'Build 297')],
+ 331: [('Everything picked up again, listed', 'done', '')],
+ 332: [('The bus the Singapore kind', 'live', 'Build 297'), ('Every other thing on the street the Singapore kind', 'live', 'Build 297')],
  333: [('Every prop held against Singapore', 'doing', '')],
- 334: [('Say what the black outlines are', 'said', "A fault of mine: a face's light was read on its very rim, where no ray had been sent from, so every edge came out black"), ('Take them away everywhere, a soft shade in their place', 'doing', '')],
- 335: [("The bus's seats made again as real ones", 'doing', '')],
- 336: [('Say what the picture was', 'said', ''), ('The cartoon look gone: no lines, real contrast, colours measured from his photographs', 'doing', '')],
+ 334: [('Say what the black outlines are', 'said', "A fault of mine: a face's light was read on its very rim, where no ray had been sent from, so every edge came out black"), ('Take them away everywhere, a soft shade in their place', 'live', 'Build 297')],
+ 335: [("The bus's seats made again as real ones", 'live', 'Build 297')],
+ 336: [('Say what the picture was', 'said', ''), ('The cartoon look gone: no lines, real contrast, colours measured from his photographs', 'live', 'Build 297')],
  337: [('Say what happened to the ferry between the two pictures', 'said', 'Nothing was changed: the same files (18:37) in both pictures; the second was its middle blown up 2.5 times to find the black lines, which were there before, too small to see')],
- 338: [("Say which pictures were Blender's", 'said', ''), ('Every picture says BLENDER or THE GAME', 'done', 'tools/stage/sheet.py writes THE GAME or BLENDER, NOT THE GAME over every picture'), ("The game's picture brought to Blender's of the same shot", 'doing', '')],
- 339: [('The four new places at that level and live', 'doing', ''), ("The same light worked out for every older chapter's rooms", 'doing', '')],
+ 338: [("Say which pictures were Blender's", 'said', ''), ('Every picture says BLENDER or THE GAME', 'done', 'tools/stage/sheet.py writes THE GAME or BLENDER, NOT THE GAME over every picture'), ("The game's picture brought to Blender's of the same shot", 'live', 'Build 297')],
+ 339: [('The four new places at that level and live', 'live', 'Build 297'), ("The same light worked out for every older chapter's rooms", 'doing', "Every older room has its shadows worked out finely (build 298); in most rooms alone too little to notice, so the worst rooms are modelled again from photographs: the Golden Mile's inside first")],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost). Since 240 the lobby itself: a stone floor that gives the light back, a real glass front, nothing glowing in mid-air (9 of 9 for the new)", 'live'),
@@ -370,7 +370,7 @@ def words(n):
         if s.startswith('(tap)'): return ('', 'your tap: Solid dark behind words')
         return ('', 'three pictures, no words' if s.startswith('(three') else 'a picture, no words')
     x = m.group(2) or ''; return (q, 'with a picture' if 'picture' in x or 'screenshot' in x or 'copy' in x else '')
-S = {'live': 'Live', 'now': 'In build ' + NOW, 'doing': 'Being done', 'open': 'Not done', 'you': 'Needs you', 'said': 'Answered', 'rule': 'Always'}
+S = {'live': 'Live', 'now': 'In build ' + NOW, 'doing': 'Being done', 'open': 'Not done', 'you': 'Needs you', 'said': 'Answered', 'rule': 'Always', 'done': 'Done'}
 rows, day = [], ''
 for n in sorted(A):
     day = WHEN.get(n, day); q, x = words(n); rows.append({'n': n, 'd': day, 'q': q.replace(' / ', '\n'), 'x': x, 'a': [{'t': t, 's': s, 'b': b} for t, s, b in A[n]]})
