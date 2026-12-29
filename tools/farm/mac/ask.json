@@ -1,5 +1,5 @@
 {
- "commit": "9a191f0affc87809fe735e3d55a3bd278aaf7d14",
- "run": "bash tools/farm/mac/round.sh flicker 'e3c3 e3c5 ch2 ch4 e2c5 e5c1 e2c2 e3c4 e5c3'",
- "at": "29 Dec 11:59:04"
+ "commit": "6ddd8da0911f3065a0fe86dbefca7029f1380c3a",
+ "run": "node tools/place/chip.mjs e2c1:opening=30 e2c1:opening=24 e2c1:opening=16 e2c1:play=1 ch4:play=1 ch1:play=1 ch3:play=1 e2c5:play=1 -- bare new",
+ "at": "29 Dec 15:19:31"
 }
