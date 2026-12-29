@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads/q; for b in p q; do ENC_DIST=/root/heads/$b/dist SNAP=1 timeout 900 node --max-old-space-size=12000 tools/gpu/pagemem.mjs e5c4 > /root/heads/pagemem-$b.txt 2>&1; echo RUN_DONE >> /root/heads/pagemem-$b.txt; done

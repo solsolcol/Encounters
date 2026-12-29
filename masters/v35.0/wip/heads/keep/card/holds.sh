@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads/q; for b in p q; do ENC_DIST=/root/heads/$b/dist timeout 1700 node tools/gpu/holds.mjs e5c4 > /root/heads/holds-$b.txt 2>&1; echo RUN_DONE >> /root/heads/holds-$b.txt; done

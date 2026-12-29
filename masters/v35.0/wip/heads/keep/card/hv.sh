@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads/q; mkdir -p /root/heads/p/s1; CH=e5c4 ST=rest,restq VARS=/root/heads/smile.json ENC_DIST=/root/heads/q/dist timeout 1200 node tools/gpu/headsv.mjs /root/heads/p/s1 new jason meiling benny rose > /root/heads/p/s1.txt 2>&1; echo RUN_DONE >> /root/heads/p/s1.txt
