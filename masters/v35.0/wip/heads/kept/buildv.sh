@@ -1,3 +1,0 @@
-source /root/env.sh; cd /root/fcast; rm -rf /root/fcast/v; cp -al /root/fcast/t /root/fcast/v; cd /root/fcast/v; rm -rf dist; cp --remove-destination .git/index .git/i && mv .git/i .git/index; cp --remove-destination .git/HEAD .git/h && mv .git/h .git/HEAD
-mkdir -p /root/fcast/l2; curl -sSf https://d2ol7oe51mr4n9.cloudfront.net/user_3J53F2X7lSuZflZy3TcZYKjTgSA/<id>.tar | tar xf - -C /root/fcast/l2; python3 -I /root/fcast/l2/lidsE.py /root/fcast/v; cp /root/fcast/hers/p55cherylh.glb assets/.n.glb && mv assets/.n.glb assets/p55cherylh.glb
-python3 -I tools/assemble.py --chapter e5c5 | tail -n 1 | cut -c1-200; ENC_DISTLINK=1 timeout 900 npm run build > ../buildv.log 2>&1; echo BUILD_EXIT $? >> ../buildv.log

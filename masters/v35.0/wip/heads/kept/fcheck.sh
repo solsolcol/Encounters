@@ -1,1 +1,0 @@
-. /root/faceenv/on.sh; cd /root/fcast/g; mkdir -p /root/fcast/chk; for k in p54ryanhf p53lilyhf p54rosehf p54bennyhf p54jasonhf p54meilinghf p53desmondhf p4malahf p4ravihf; do (sh tools/face/facecheck assets/$k.glb --no-pass > /root/fcast/chk/$k.txt 2>&1) & done; wait; echo FC_DONE > /root/fcast/chk/done
