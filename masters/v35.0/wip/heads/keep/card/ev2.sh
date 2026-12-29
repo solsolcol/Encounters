@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads/q; CHFILE=/root/heads/ch-q.js EVAL=/root/heads/ev2.js ENC_DIST=/root/heads/q/dist OUT=/root/heads/p/ev2 timeout 600 node tools/gpu/hsame.mjs e5c4 opening=21.28,22.34,22.5,22.58,22.64,22.82,23.04 > /root/heads/ev2.txt 2>&1; echo EV_DONE >> /root/heads/ev2.txt
