@@ -153,7 +153,7 @@ class Set:
             i = pic(d['tex']); src = i.outputs[0]; x = T.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; ln(src, x.inputs[6]); x.inputs[7].default_value = col; src = x.outputs[2]
             if d.get('cut'): ln(i.outputs[1], B.inputs['Alpha'])
         if d.get('unlit'):
-            E = T.nodes.new('ShaderNodeEmission'); E.inputs[1].default_value = d.get('lamp', d.get('glow', 1.0))      # (lamp: what it gives the room; glow: how bright it is drawn)
+            E = T.nodes.new('ShaderNodeEmission'); E.inputs[1].default_value = d.get('nlamp', 0) if os.environ.get('NIGHT') else d.get('lamp', d.get('glow', 1.0))      # (lamp: what it gives the room by day; nlamp: at night; glow: how bright it is drawn)
             if src: ln(src, E.inputs[0])
             else: E.inputs[0].default_value = col
             ln(E.outputs[0], T.nodes['Material Output'].inputs[0]); return m
@@ -163,7 +163,7 @@ class Set:
         if d.get('glow'):
             if src: ln(src, B.inputs['Emission Color'])
             else: B.inputs['Emission Color'].default_value = col
-            B.inputs['Emission Strength'].default_value = d['glow']
+            B.inputs['Emission Strength'].default_value = d.get('nlamp', 0) if os.environ.get('NIGHT') else d['glow']
         return m
 def wrong_way():
     """every face seen from behind turns bright pink: the game does not draw those, or draws the dark inside of what stands behind them"""
@@ -229,6 +229,16 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
     from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi; full = np.zeros((n, n), bool)
     for i, C in enumerate(s.C):
         if C[6] in pgs and s.uv1[i] is not None: u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); full[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)] = True
+    from scipy.ndimage import distance_transform_edt; hit = T.sum(-1) > 0; mean = {}                    # (a point on a face's very edge that no ray was sent from takes the light of the point beside it ON THE SAME FACE, or a dark line runs along every joint; from another face it brought specks of sun into a roof)
+    R = [(i, C) for i, C in enumerate(s.C) if C[6] in pgs and s.uv1[i] is not None]; box_ = lambda i: (lambda u: (int(np.floor(u.min(0)[0] + 1e-4)), int(np.floor(u.min(0)[1] + 1e-4)), int(max(np.ceil(u.max(0)[0] - 1e-4), np.floor(u.min(0)[0] + 1e-4) + 1)), int(max(np.ceil(u.max(0)[1] - 1e-4), np.floor(u.min(0)[1] + 1e-4) + 1))))(s.uv1[i] * n); bare = 0
+    for i, C in R:
+        x0, y0, x1, y1 = box_(i); h = hit[y0:y1, x0:x1]
+        if h.all(): (mean.setdefault(C[0], []).append((T[y0:y1, x0:x1].mean((0, 1)), D[y0:y1, x0:x1].mean((0, 1)))) if len(mean.get(C[0], [])) < 400 else None); continue
+        if h.any(): j = distance_transform_edt(~h, return_distances=False, return_indices=True); T[y0:y1, x0:x1] = T[y0:y1, x0:x1][j[0], j[1]]; D[y0:y1, x0:x1] = D[y0:y1, x0:x1][j[0], j[1]]
+    for i, C in R:
+        x0, y0, x1, y1 = box_(i)
+        if not hit[y0:y1, x0:x1].any() and mean.get(C[0]): T[y0:y1, x0:x1] = np.median([m[0] for m in mean[C[0]]], 0); D[y0:y1, x0:x1] = 0; bare += 1
+    print('faces no ray was sent from:', bare, 'of', len(R))
     raw = np.maximum(T - D, 0); T = clean(raw, full); D = clean(D, full)
     for i, C in enumerate(s.C):
         if C[6] not in pgs or s.uv1[i] is None: continue
@@ -267,6 +277,7 @@ def notes(M, out, sizes={}):
         if d.get('unlit'): e['unlit'] = 1; e['glow'] = d.get('glow', 1)
         elif d.get('glow'): e['glow'] = d['glow']
         if d.get('cut'): e['cut'] = 1
+        if d.get('night'): e['night'] = 1
         if d.get('kind') == 'pane': e.update(pane=d.get('alpha', .4), shine=1, f0=.05, lod=0.5, env=d.get('env', 1.5), pow=300)
         elif d.get('kind') == 'glass': e.update(shine=1, f0=.06, lod=0.5, env=1.5, pow=300)
         elif d.get('metal', 0) > .3: e.update(shine=1, f0=.30, lod=3, env=1.2, pow=30)
