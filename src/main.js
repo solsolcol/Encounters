@@ -846,7 +846,7 @@ function rescueTextures(gltf, buf, onMap) {   // onMap(material): optional, call
   if (json && json.materials && parser.associations) {
     let need = false;
     for (const [obj, assoc] of parser.associations) {
-      if (!obj || !obj.isMaterial || assoc.materials === undefined || obj.map) continue;
+      if (!obj || !obj.isMaterial || !assoc || assoc.materials === undefined || obj.map) continue;      // (no paint named for a part: the loader gives it one of its own, that stands for nothing in the file; a borrowed suitcase was thrown away whole for it, 29 Dec 2026)
       const md = json.materials[assoc.materials];
       if (md && md.pbrMetallicRoughness && md.pbrMetallicRoughness.baseColorTexture) { need = true; break; }
     }
@@ -882,7 +882,7 @@ function rescueTextures(gltf, buf, onMap) {   // onMap(material): optional, call
   };
 
   for (const [obj, assoc] of gltf.parser.associations) {
-    if (!obj || !obj.isMaterial || assoc.materials === undefined) continue;
+    if (!obj || !obj.isMaterial || !assoc || assoc.materials === undefined) continue;
     if (obj.map) continue;                     // the normal path worked; leave it alone
     const md = json.materials[assoc.materials];
     const ref = md && md.pbrMetallicRoughness && md.pbrMetallicRoughness.baseColorTexture;
