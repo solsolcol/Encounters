@@ -398,7 +398,7 @@ if __name__ == '__main__':
         from PIL import Image; AS = '/home/user/Encounters/assets/'
         if LIT:
             for k in PG: Image.open(G + 'bake/street-' + k + '.png').save(AS + 'ph_gmc' + k + '.webp', quality=86, method=4)
-            Image.fromarray((np.clip(np.dstack([S.lit[k][1] for k in 'abc'])[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(AS + 'ph_gmcs.webp', lossless=True, quality=60, method=4); print('light', [os.path.getsize(AS + 'ph_gmc' + k + '.webp') // 1024 for k in 'abcs'], 'KB')
+            sun_out(AS + 'ph_gmcs.webp', [S.lit[k][1] for k in 'abc']); print('light', [os.path.getsize(AS + 'ph_gmc' + k + '.webp') // 1024 for k in 'abcs'], 'KB')
     if what == 'env':
         setattr(S, 'uv1', [None] * len(S.C)); S.mesh('all', lambda c: c[6] != 9); day(SUN, 4.6, sky=G + 'sky2.hdr', k=.8, col=GL['col']); round_look(G + 'out/env.png', (4, 9, 13)); from PIL import Image; Image.open(G + 'out/env.png').convert('RGB').save('/home/user/Encounters/assets/ph_gmcenv.webp', quality=88)
     if what in ('look', 'twin'):

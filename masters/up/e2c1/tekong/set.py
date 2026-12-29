@@ -1,7 +1,8 @@
 """set.py: what the three sets share: look through his lens, work the light out, write for the game"""
 import sys, os; sys.path.insert(0, '/home/user/Encounters/tools/stage'); from kit import *; from PIL import Image; G = '/home/user/gm/'; AS = '/home/user/Encounters/assets/'
 def run(g):
-    NI = bool(os.environ.get('NIGHT')); what = sys.argv[1]; S, M, OUT, KEY, SUN, POW, COL = (g[k] for k in ('S', 'M', 'OUT', 'KEY', 'SUN', 'POW', 'COL')); fresh(); g['build'](); PG = [chr(97 + i) for i in range(g.get('PAGES', 1))]; SKY = g.get('SKYK', .8); print(len(S.C), 'charts'); n0 = len(S.C)
+    NI = bool(os.environ.get('NIGHT')); what = sys.argv[1]; S, M, OUT, KEY, SUN, POW, COL = (g[k] for k in ('S', 'M', 'OUT', 'KEY', 'SUN', 'POW', 'COL')); [v.setdefault('dirt', 0 if v.get('unlit') or v.get('kind') in ('glass', 'pane') else .7 if k in ('asphalt', 'pave', 'tile', 'floor') else .30) for k, v in M.items()]      # (a camp is painted every year: Chad's R320, "i think you made the bmtc building look too old")
+    fresh(); g['build'](); PG = [chr(97 + i) for i in range(g.get('PAGES', 1))]; SKY = g.get('SKYK', .8); print(len(S.C), 'charts'); n0 = len(S.C)
     if what in ('bake', 'out'): S.pack(int(os.environ.get('SIZE', 2048)), len(PG)); O = {k: S.mesh('st_' + k, lambda c, i=i: c[6] == i) for i, k in enumerate(PG)}; print('triangles', S.tris)
     if what != 'out':
         g['outside'](); S.uv1 = (S.uv1 if what == 'bake' else [None] * n0) + [None] * (len(S.C) - n0); (S.mesh('all', (lambda c: c[6] == 9) if what == 'bake' else (lambda c: True)) if what != 'bake' or any(c[6] == 9 for c in S.C) else None); stand(S, what == 'bake'); day(SUN, 0 if NI else POW, sky=G + 'sky2.hdr', k=0 if NI else SKY, col=COL)
@@ -19,6 +20,5 @@ def run(g):
             RGB, V = sheet(S, G + 'bake/' + OUT + '-', k, (i,), SUN, POW, COL, top=g.get('TOP', 1.7)); Image.open(G + 'bake/' + OUT + '-' + k + '.png').save(AS + KEY + k + '.webp', quality=88, method=4); VS.append(V)
             NF = G + 'bake/' + OUT + '-' + k + 'n.npz'
             if os.path.exists(NF): sheet(S, G + 'bake/' + OUT + '-', k + 'n', (i,), SUN, POW, COL, top=g.get('NTOP', 1.0)); Image.open(G + 'bake/' + OUT + '-' + k + 'n.png').save(AS + KEY + k + 'n.webp', quality=88, method=4)
-        while len(VS) < 3: VS.append(VS[0] * 0)
-        Image.fromarray((np.clip(np.dstack(VS)[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(AS + KEY + 's.webp', lossless=True, quality=60, method=4); os.makedirs(G + 'out', exist_ok=True); write(G + 'out/' + OUT + '.glb', list(O.values())); used = {c[0] for c in S.C}; notes({k: v for k, v in M.items() if k in used}, G + 'out/' + OUT + '.json', g.get('SIZES', {'tksigns.png': (1024, 1024)}))
+        sun_out(AS + KEY + 's.webp', VS); os.makedirs(G + 'out', exist_ok=True); write(G + 'out/' + OUT + '.glb', list(O.values())); used = {c[0] for c in S.C}; notes({k: v for k, v in M.items() if k in used}, G + 'out/' + OUT + '.json', g.get('SIZES', {'tksigns.png': (1024, 1024)}))
         print('light', [os.path.getsize(AS + KEY + k + '.webp') // 1024 for k in PG + ['s']], 'KB')
