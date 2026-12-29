@@ -15240,7 +15240,7 @@ function ownLamps(ch) {
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
-let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), HAND.on(!!LOOK24[CH_KEY]), NEAR24(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY], (LOOK24[CH_KEY] || {}).sky), HAND.on(!!LOOK24[CH_KEY]), NEAR24(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23948,7 +23948,7 @@ function rebuildStage(next) {
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
-  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); HAND.on(!!LOOK24[k]); NEAR24(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
+  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k], (LOOK24[k] || {}).sky); HAND.on(!!LOOK24[k]); NEAR24(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;

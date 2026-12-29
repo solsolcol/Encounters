@@ -56,6 +56,7 @@ out.cardShowsFixture = await p.evaluate(() =>
 await p.click('#startBtn');
 await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 120000 });
 out.reachesPlay = true;
+out.gradeNotAtBoot = await p.evaluate(() => { const g = window.__enc.grade(); return g.decl === false && g.built === false && g.drawn === 0 && g.copied === 0 && g.tex === false; });
 
 /* ---- v7.0: THE PLAY KIT, on a world the engine has never seen -------------
    Every seam a chapter may declare, driven by STATE on a box that runs at a
@@ -5396,10 +5397,10 @@ K.gradeSeam = await (async () => {
   const R = {};
   R.play = await p.evaluate(() => window.__enc.getState() === 'play');
   const g0 = await gs();
-  R.absent = g0.decl === false && g0.built === false && g0.drawn === 0 && g0.copied === 0 && g0.tex === false;
+  R.absent = g0.decl === false && g0.live === false && out.gradeNotAtBoot === true;      // (29 Dec 2026: nothing built and nothing drawn is asked where the page has just opened, `gradeNotAtBoot`: by here the films' own checks above have asked for a look and a soft background, and given them back)
   await fr(4);
   const g0b = await gs();
-  R.absentNothing = g0b.drawn === 0 && g0b.copied === 0;
+  R.absentNothing = g0b.drawn === g0.drawn && g0b.copied === g0.copied;
   await p.evaluate(() => { const el = document.createElement('style'); el.id = '__gradeBare';
     el.textContent = 'body *{visibility:hidden!important}#scene{visibility:visible!important}'; document.head.appendChild(el); });
   await fr(3);
