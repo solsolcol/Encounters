@@ -312,7 +312,12 @@
     const CARD_SWAY = [0.0, 0.375];                 // (of the idle, of the talking take: nearest to his kept lens, 0.4 of a degree at the most; tools/lens/walk.mjs, eight points tried)
     const cardF = {
       T: KFT,
-      begin() { fLive.lit = null; fLive.shot = 'K'; cntLive.ownerLook = 1; fLive.sway = false; },
+      begin() {
+        fLive.lit = null; fLive.shot = 'K'; cntLive.ownerLook = 1;
+        /* (v35.0, 29 Dec 2026: the lens leans on where his head sways to, and his sway stood wherever it had got to: this film was never twice the same, by up to 1.7 degrees. On the cut that begins it his two takes are set to one point, so every showing is the one Chad's lens was kept from) */
+        const o = cntLive.owner, at = (a, k, r) => { const D = a.getClip().duration, x = k * D - (KFT.k2 + 0.4) * r; a.time = ((x % D) + D) % D; };
+        if (o && o.ready) { if (o.idle) at(o.idle, CARD_SWAY[0], o.o.idleRate || 1); if (o.talk) at(o.talk, CARD_SWAY[1], o.o.talkRate || 1); }
+      },
       end() { cntLive.ownerLook = 0; cntLive.lookPt = null; fLive.shot = ''; lensTo(72); if (fLive.hands) { fLive.hands.visible = true; fLive.hands = null; } kidForce(1, null);
               if (cntLive.owner) cntLive.owner.talkUntil = 0; },   // (CP13: a skip runs all three of his talks at once — 20 s of silent gesture)
       frame(t, api) {
@@ -332,8 +337,6 @@
           const p = lerp3([S_SPAWN.x, 1.62, S_SPAWN.z], [cx + 0.036 - 0.1 * back, cy + 0.15 * back, cz], k);   // (K2's first frame)
           camAt(p[0], p[1], p[2], cx + 0.036 * k, cy, cz);
         } else if (t < KFT.k3) {               // K2 · read down it (its top is +x, away from him): from the first line to the last
-          /* (v35.0, 29 Dec 2026: the lens leans on where his head sways to, and his sway was wherever it had got to: this film was never twice the same, by up to 1.7 degrees. While the card is read, and he is not in the picture, it is set to one point, so every showing is the one Chad's lens was kept from) */
-          if (!fLive.sway && t > KFT.k2 + 0.4) { fLive.sway = true; const o = cntLive.owner; if (o && o.ready) { if (o.idle) o.idle.time = CARD_SWAY[0] * o.idle.getClip().duration; if (o.talk) o.talk.time = CARD_SWAY[1] * o.talk.getClip().duration; } }
           lensTo(44);
           const k = ss(cl01((t - KFT.k2) / (KFT.k3 - 0.6 - KFT.k2)));
           const along = 0.036 - 0.072 * k;      // from 3.6 cm up the card to 3.6 cm down it

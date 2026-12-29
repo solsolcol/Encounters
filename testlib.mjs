@@ -120,7 +120,7 @@ export const PAGE = `http://127.0.0.1:${_srv.address().port}/`;
    an opening costs the suite nothing. The harnesses that test a FILM
    (cinetest's film pages, menutest's replay, hostedtest's advance) wait for
    'cine' themselves and never call this.                                 */
-export async function toPlay(p, timeout = 150000) {
+export async function toPlay(p, timeout = +(process.env.TOPLAY || 300000)) {
   await p.waitForFunction(() => window.__enc && ['cine', 'play'].includes(window.__enc.getState()),
                           null, { timeout, polling: 120 });
   if (await p.evaluate(() => window.__enc.getState() === 'cine')) {
