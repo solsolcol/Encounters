@@ -582,7 +582,7 @@
         // the opening film (CP9; v21.2: one pocket, Golden Mile Complex): its light, the bus, the man in the corridor
         FM, FILM_MORN, OWN,
         pockets(on) {
-          filmG.visible = !!on;
+          filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 420 : 0);      // (v35.0: over Beach Road the town is seen to its edge)
           if (on) streetTidy();                                           // (v35.0: what lands late of the drawn street goes behind the modelled one)
           for (const w of mallWalkers) w.r.group.visible = !!on;          // v21.15: their clocks stop with the pocket
           for (const r of mallSitters) r.group.visible = !!on;

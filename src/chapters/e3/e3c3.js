@@ -4607,7 +4607,10 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       /* (v35.0, R321: the street has its green: along the far pavement and the lawns behind it, and round the towers' feet) */
       if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [[-70, 27], [-54, 31], [-36, 28], [-17, 33], [4, 29], [22, 34], [40, 28], [58, 32], [-76, -14], [-88, -24], [-73, -30], [-100, -12], [-116, -26], [-84, -40]].map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 4) * 1.3 })), { seed: 219, tint: DAYT, lowKeep: 0.55 }));
       /* (and past them the town goes on: blocks and trees where the ground ran out against the sky, seen from the reveal's height on a wide screen) */
-      if (ctx.props && ctx.props.far && ctx.props.place) ctx.props.far(MALLX, { seed: 47, at: [0, 40], gain: 0.94, blocks: [[-116, -56, 0.55, { w: 58, h: 34 }], [-128, -4, 1.25, { w: 40, h: 30, rear: true }], [112, -44, -0.5, { w: 56, h: 36 }], [128, 30, -1.2, { w: 46, h: 30, rear: true }]], rows: [{ from: [-124, 20], to: [-100, 72], n: 30, h: [6, 10], deep: 9 }, { from: [-116, -20], to: [-84, -66], n: 26, h: [7, 12], deep: 10 }, { from: [96, 26], to: [112, 74], n: 26, h: [6, 10], deep: 9 }, { from: [84, -22], to: [112, -34], n: 14, h: [7, 11], deep: 8 }] });
+      if (ctx.props && ctx.props.far && ctx.props.place && ctx.kit && ctx.kit.far) {
+        const gr = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ color: 0x8b9a63, fog: false })); gr.rotation.x = -Math.PI / 2; gr.position.set(0, -0.45, 0); gr.userData.stay = 1; gr.name = 'far:ground'; MALLX.add(gr);
+        ctx.props.far(MALLX, { seed: 47, at: [0, 40], gain: 0.94, blocks: [[-192, -62, 0.5, { w: 84, h: 38 }], [-232, 12, 1.25, { w: 84, h: 42, rear: true }], [-214, 104, 1.8, { w: 70, h: 34 }], [-282, -128, 0.7, { w: 90, h: 44 }], [182, -74, -0.5, { w: 84, h: 38 }], [232, 6, -1.2, { w: 84, h: 42, rear: true }], [212, 98, -1.8, { w: 70, h: 34 }], [-128, -206, 0.2, { w: 96, h: 46, rear: true }], [126, -212, -0.2, { w: 96, h: 46 }], [282, -140, -0.7, { w: 90, h: 44 }], [-318, 60, 1.4, { w: 80, h: 40 }], [318, 70, -1.4, { w: 80, h: 40 }]],
+          rows: [{ from: [-154, 104], to: [-158, -96], n: 64, h: [8, 13], deep: 16 }, { from: [150, 104], to: [152, -96], n: 64, h: [8, 13], deep: 16 }, { from: [-156, -104], to: [150, -118], n: 70, h: [9, 14], deep: 14 }, { from: [-250, 40], to: [-236, -110], n: 34, h: [9, 14], deep: 18 }, { from: [250, 40], to: [236, -110], n: 34, h: [9, 14], deep: 18 }] }); }
       /* ================= v21.15 · BEACH ROAD, FURNISHED (CP6, N7). What a road in front of Golden Mile has on it.
          THE MARKINGS: two lanes each way, dashed between them; a planted median with its edge lines; single yellow
          along the mall's kerb and double yellow along the far one; the coach bay's box; the zebra laid ACROSS the
@@ -4852,7 +4855,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         const oldStreet = () => MALLX.children.filter(o => !stays(o));
         streetTidy = () => { if (!streetOn || tidied === MALLX.children.length) return; tidied = MALLX.children.length; const W = []; for (const o of oldStreet()) o.traverse(q => { if (q.isMesh) W.push(q); }); ctx.props.aside(W); };
         const SUNWAY = FILM_MORN.key.slice(2), GAIN = 0.76, street = ctx.props && ctx.props.place && ctx.props.place(MALLX, 'ph_gmc', { light: ['ph_gmca', 'ph_gmcb', 'ph_gmcc'], shade: 'ph_gmcs', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, lamp: 0.92, with: oldStreet, then: () => {
-          streetOn = true; streetTidy(); ctx.props.dome(MALLX, { r: 118, y: -4, top: 0x3f78c0, mid: 0x86b4dc, low: 0xd4e2ea, cloud: 0.9, way: 0.35, light: 0xffffff, shade: 0xb4c4d2 }).userData.stay = 1;
+          streetOn = true; streetTidy(); ctx.props.dome(MALLX, { r: ctx.kit && ctx.kit.far ? 392 : 118, y: -4, top: 0x3f78c0, mid: 0x86b4dc, low: 0xd4e2ea, cloud: 0.9, way: 0.35, light: 0xffffff, shade: 0xb4c4d2 }).userData.stay = 1;
           for (const T of STREET_THINGS) { const q = ctx.props.dress(MALLX, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) { m.userData.stay = 1; ctx.props.stood(m, { sun: SUNWAY, gain: GAIN, env: 'ph_gmcenv', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: T[8] }); } }); } } });
         /* HIS BUS (R332): one of ours, on the old one's own plan (masters/up/e3c3/street/bus.py), with the light that falls in it; those who ride in it stay in their seats */
         if (ctx.props && ctx.props.place) { const riders = (o) => { let sk = !!o.userData.stay; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; }; ctx.props.place(mallBusG, 'ph_sgbus', { light: ['ph_sgbusa'], shade: 'ph_sgbuss', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, lamp: 1.0, still: false, with: () => mallBusG.children.filter(o => !riders(o)) }); }
@@ -6674,7 +6677,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         // the opening film (CP9; v21.2: one pocket, Golden Mile Complex): its light, the bus, the man in the corridor
         FM, FILM_MORN, OWN,
         pockets(on) {
-          filmG.visible = !!on;
+          filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 420 : 0);      // (v35.0: over Beach Road the town is seen to its edge)
           if (on) streetTidy();                                           // (v35.0: what lands late of the drawn street goes behind the modelled one)
           for (const w of mallWalkers) w.r.group.visible = !!on;          // v21.15: their clocks stop with the pocket
           for (const r of mallSitters) r.group.visible = !!on;

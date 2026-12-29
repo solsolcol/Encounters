@@ -954,9 +954,10 @@ function applyRender() {
   renderer.encFront = frontFor(CH); restHid = restFor(CH); seeing = seeFor(CH);
   const r = pixelRatioFor(CH);
   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
-  const far = farFor(CH);
-  if (camera.far !== far) { camera.far = far; camera.updateProjectionMatrix(); }
+  farAsk(0);
 }
+/* (v35.0, the hundred-and-thirty-first seam, `kit.far(m)`: a film that goes up over a town sees further than its rooms need: the lens draws m metres until it is given back (0), or the chapter changes; never called, nothing is different) */
+function farAsk(m) { const far = m > 0 ? m : farFor(CH); if (camera.far !== far) { camera.far = far; camera.updateProjectionMatrix(); } }
 const canvas = document.getElementById('scene');
 /* (v26.1: smooth edges on a phone too, Chad's pick of 12 Nov 2026: a phone had no anti-aliasing, so every edge of a body,
    a roof or a pole stood in steps; a phone's graphics chip resolves it on the chip, where it costs least) */
@@ -14828,6 +14829,7 @@ function retryClose() {
   if (r) r(null);
 }
 const KIT = {
+  far(m) { farAsk(m); },      // (seam 131)
   film: kitFilm,                   // v21.0: the twenty-sixth seam — a cutscene from play, back to play
   filmPlaying: () => (cine && cine.inPlay) || null,
   objective: kitObjectiveSet, timer: kitTimerStart, waypoint: kitWaypointSet,
