@@ -1,5 +1,5 @@
 {
- "commit": "7a24924563cc662734accb1529bc27982639c2aa",
- "run": "SECS=14 bash tools/farm/mac/round.sh cost 'e5c5 e3c3 e3c4 e3c1 e2c2 ch4 ch1'",
- "at": "29 Dec 11:06:56"
+ "commit": "3e77cf6b8164e129b80ab93b6eabece0b1cbdad7",
+ "run": "SECS=12 bash tools/farm/mac/round.sh cost 'e3c3 e2c2' 'live new cut:who cut:skin cut:ao cut:shine cut:light cut:flesh cut:who,skin,ao,shine,light,flesh'",
+ "at": "29 Dec 11:37:47"
 }
