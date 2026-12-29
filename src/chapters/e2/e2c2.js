@@ -841,14 +841,16 @@
     {
       const bz = -26, bw = 44, bh = 12.5, bd = 12;
       const blk = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), matBlock); blk.position.set(2, bh / 2, bz); blk.receiveShadow = true; world.add(blk);
-      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matRail = nfm({ color: 0x6a7076, roughness: 0.6, metalness: 0.4 });
+      const matBand = nfm({ color: 0xd79a52, roughness: 0.9 }), matRail = nfm({ color: 0x6a7076, roughness: 0.6, metalness: 0.4 }), W8 = [], R8 = [];
       for (let f = 0; f < 3; f++) {
         const y = 0.2 + f * 4.0;
         const slab = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.25, 2.4), matBlock); slab.position.set(2, y + 3.9, bz + bd / 2 + 1.2); world.add(slab);
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(bw, 1.0, 0.12), matRail); rail.position.set(2, y + 4.5, bz + bd / 2 + 2.35); world.add(rail);
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(bw, 1.0, 0.12), matRail); rail.position.set(2, y + 4.5, bz + bd / 2 + 2.35); world.add(rail); R8.push(rail);
         const bnd = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.3, 0.3, 0.3), matBand); bnd.position.set(2, y + 2.2, bz + bd / 2 + 0.05); world.add(bnd);
-        for (let i = 0; i < 11; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.2), nfm({ color: 0x2a3a44, roughness: 0.35 })); w.position.set(2 - bw / 2 + 2.5 + i * 4.0, y + 1.6 + 3.9 - 3.9, bz + bd / 2 + 0.05); w.position.y = y + 2.9 - 1.3; world.add(w); }
+        for (let i = 0; i < 11; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, 0.2), nfm({ color: 0x2a3a44, roughness: 0.35 })); w.position.set(2 - bw / 2 + 2.5 + i * 4.0, y + 1.6 + 3.9 - 3.9, bz + bd / 2 + 0.05); w.position.y = y + 2.9 - 1.3; world.add(w); if (Math.abs(w.position.x + 16) > 4.9) W8.push(w); }
       }
+      /* (v35.0, seam 128: seen from the canteen they were dark blue cards behind solid grey bands) glass louvres in their surrounds with a bunk behind each, and the balconies' rails with air between their bars */
+      if (ctx.props) { ctx.props.swap(W8, 'window', { kind: 'louvre', panes: 2, blades: 8, thick: 0.24, hood: 0.25, paint: { wall: 0xcdc5b0, frame: 0x59625f }, room: { lit: 0.1, curtain: 0, walls: [0xcfd3c4, 0xc9c4b2], wide: 2 } }); ctx.props.swap(R8, 'rail', { post: 2.2, gap: 0.16, thick: 0.05, paint: { tube: 0xdedacb } }); }
       const tower = new THREE.Mesh(new THREE.BoxGeometry(8, bh + 3, bd + 3), matBlock); tower.position.set(-16, (bh + 3) / 2, bz); world.add(tower);
       const tank = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 2.2, 14), nfm({ color: 0xcfd4d6, roughness: 0.5, metalness: 0.3 })); tank.position.set(12, bh + 1.1, bz); world.add(tank);
       const walk = new THREE.Mesh(new THREE.PlaneGeometry(H.x * 2 + 8, 3.0), new THREE.MeshStandardMaterial({ map: terrazzo, color: 0xb8b4a8, roughness: 0.7 }));

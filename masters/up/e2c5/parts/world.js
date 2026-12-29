@@ -335,8 +335,8 @@
     const matRed = new THREE.MeshStandardMaterial({ color: 0xb3261e, roughness: 0.55 });
     // (in the one clear stretch of the face, between the last window, x 2.45,
     // and the stair tower, x 5.0)
-    box(0.7, 0.9, 0.22, 3.0, 1.25, LINE.z + 0.11, matRed);
-    box(0.18, 0.5, 0.18, 3.75, 0.30, LINE.z + 0.18, matRed);
+    const F9 = box(0.7, 0.9, 0.22, 3.0, 1.25, LINE.z + 0.11, matRed), E9 = box(0.18, 0.5, 0.18, 3.75, 0.30, LINE.z + 0.18, matRed);
+    if (ctx.props) { ctx.props.swap(F9, 'hosebox', { paint: { case: matRed } }); ctx.props.swap(E9, 'extinguisher', { paint: { case: matRed } }); }      // (v35.0, seam 128: they were two red blocks)
 
     /* THE DRYING: shirts and towels on the upper balcony rail, which is what a
        company line looks like at four in the afternoon on any day of the
@@ -349,6 +349,7 @@
         const w = 0.42 + hash(i, 43) * 0.3, h = 0.5 + hash(i, 47) * 0.35;
         const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mats[Math.floor(hash(i, 53) * mats.length)]);
         m.position.set(x, 3.33 - h / 2, LINE.z + 0.16); m.rotation.x = 0.04; world.add(m);
+        if (ctx.props) ctx.props.swap(m, 'cloth', { kind: i % 3 === 1 ? 'shirt' : 'towel', seed: i + 3, paint: { cloth: m.material } });      // (v35.0, seam 128: they were flat cards: washing goes over a rail and falls in folds)
       }
     }
 
