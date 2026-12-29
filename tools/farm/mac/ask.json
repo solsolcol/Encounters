@@ -1,5 +1,5 @@
 {
- "commit": "8794dc229e0344235ea9729f80318fa8efd53c98",
- "run": "SECS=14 bash tools/farm/mac/round.sh cost 'e5c5 e3c3 e3c4 e3c1 e2c2 ch4 ch1 e2c4 e3c2'",
- "at": "29 Dec 09:09:07"
+ "commit": "c162d434198a4f7b807ec99e9359da1db827f895",
+ "run": "bash tools/farm/mac/round.sh pics 'ch1 ch2 ch3 ch4 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e5c1 e5c2 e5c3 e5c4' phone; bash tools/farm/mac/round.sh pics 'ch1 ch2 ch3 ch4 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e5c1 e5c2 e5c3 e5c4' desk",
+ "at": "29 Dec 09:09:47"
 }
