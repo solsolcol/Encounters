@@ -1,0 +1,16 @@
+{
+ "id": "29160725-MAIN",
+ "by": "MAIN",
+ "commit": "cebe11a79b625e1d28f904a3c16e54b3c9b94a4b",
+ "rank": 4,
+ "most": 18,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "gate e3c1",
+   "run": "bash -c 'ONLY=e3c1 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
