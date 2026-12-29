@@ -179,7 +179,7 @@
     }
 
     /* (v35.0: the hour on the block across the square: 1 the film's morning, 0 the evening he falls in on, by the corridor lamps) */
-    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.040, 0.050, 0.078], sun: 0, night: 0.85, lamps: 1.0 }); };
+    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.105, 0.128, 0.190], sun: 0, night: 0.85, lamps: 1.0 }); };
     /* --------------------------------------------- THE PARADE SQUARE (v9.2)
        Chad: "instead of falling in at the yellow line at the balcony, i want
        everyone to fall in at the parade square with the carpark type ground.
