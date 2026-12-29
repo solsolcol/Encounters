@@ -1,0 +1,32 @@
+{
+ "id": "29193430-MAIN",
+ "by": "MAIN",
+ "commit": "8f4cb907dd3983d1b7ff9fcc7c69b27c70d0a580",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "light gate a1",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/gate.py a 16 8 1",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light gate a2",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/gate.py a 16 8 2",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light gate a3",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/gate.py a 16 8 3",
+   "mins": 25,
+   "want": ""
+  },
+  {
+   "name": "light gate a4",
+   "run": "sh tools/stage/far.sh masters/up/e2c1/tekong/gate.py a 16 8 4",
+   "mins": 25,
+   "want": ""
+  }
+ ]
+}
