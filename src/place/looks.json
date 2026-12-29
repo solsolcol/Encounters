@@ -40,7 +40,8 @@
   "ao": 0.6,
   "floor": 0.7,
   "lee": 0.75,
-  "gain": 0.66
+  "gain": 0.66,
+  "polish": 0.17
  },
  "ch3": {
   "name": "day",
@@ -64,7 +65,8 @@
     "lee": 0.75,
     "gain": 0.84
    }
-  }
+  },
+  "polish": 0.17
  },
  "e2c1": {
   "name": "room",
@@ -87,7 +89,8 @@
     "lee": 0.75,
     "gain": 0.9
    }
-  }
+  },
+  "polish": 0.22
  },
  "e2c2": {
   "name": "lobby",
@@ -104,7 +107,8 @@
     "lee": 1,
     "gain": 1.08
    }
-  }
+  },
+  "polish": 0.2
  },
  "e2c3": {
   "name": "night",
@@ -166,7 +170,8 @@
     "lee": 1,
     "gain": 0.72
    }
-  }
+  },
+  "polish": 0.2
  },
  "e3c2": {
   "name": "lamps",
@@ -188,7 +193,8 @@
     "lee": 0.75,
     "gain": 1.35
    }
-  }
+  },
+  "polish": 0.24
  },
  "e3c3": {
   "name": "hall",
@@ -210,7 +216,8 @@
     "lee": 1,
     "gain": 1.35
    }
-  }
+  },
+  "polish": 0.2
  },
  "e3c4": {
   "name": "hall",
@@ -232,14 +239,16 @@
     "lee": 0.75,
     "gain": 1.35
    }
-  }
+  },
+  "polish": 0.18
  },
  "e3c5": {
   "name": "room",
   "ao": 0.6,
   "floor": 0.7,
   "lee": 0.75,
-  "gain": 1.0
+  "gain": 1.0,
+  "polish": 0.18
  },
  "e5c1": {
   "name": "room",
@@ -255,7 +264,8 @@
     "lee": 0.75,
     "gain": 0.82
    }
-  }
+  },
+  "polish": 0.22
  },
  "e5c2": {
   "name": "street",
@@ -263,7 +273,8 @@
   "ao": 0.6,
   "floor": 0.7,
   "lee": 0.75,
-  "gain": 1.01
+  "gain": 1.01,
+  "polish": 0.22
  },
  "e5c3": {
   "name": "lobby",
@@ -279,7 +290,8 @@
     "lee": 0.75,
     "gain": 0.79
    }
-  }
+  },
+  "polish": 0.14
  },
  "e5c4": {
   "name": "night",
