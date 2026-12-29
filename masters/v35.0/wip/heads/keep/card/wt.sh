@@ -1,2 +1,0 @@
-# wt.sh [times] : the wait on from e5c3 at a quarter speed, p and q in turn, each by its own finished build (no names kept): the page's own work, seconds
-. /root/env.sh; cd /root/heads; rm -f wt.txt; python3 -I in/waitprof.txt q/tools/probes/startwait.mjs q/tools/probes/waitprof.mjs; for i in $(seq 1 ${1:-3}); do for b in p q; do mkdir -p wt/$b; (cd q; CH=e5c4 SLOW=4 FROM=e5c3 LIMIT=1500 ENC_DIST=/root/heads/$b/dist OUT=/root/heads/wt/$b timeout 900 node tools/probes/waitprof.mjs 2>&1 | grep "ON FROM" | sed "s/^/$b $i /" >> ../wt.txt); done; done; echo WT_DONE >> wt.txt
