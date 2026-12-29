@@ -27260,7 +27260,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
-  props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
+  props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeLooks: () => PLACE.looks(), placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at

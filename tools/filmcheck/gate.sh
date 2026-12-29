@@ -13,4 +13,5 @@ cams() { local K=$1 F=$R/his-$1.txt; timeout ${LIMIT:-400} node tools/lens/his.m
 still() { kept "$1"; cams "$1"; }      # (one after the other: both fetch the same page kit on a new machine, and the second found it half there)
 # (`ONLY=e4c1`: that chapter's own, and nothing of the finale's: a build that changes every chapter has each chapter's gate on a machine of its own, tools/farm/gates.py; `GIVEN=1`: they are being made there, here the finale's alone)
 [ -n "$ONLY" ] && printf 'assets/%s.0000000000.js\n' $ONLY > "$BAD.o" && O=$BAD.o; Q=("one e5c5 phone"); [ -n "$ONLY" ] && Q=(); for K in $([ -z "$GIVEN" ] && sed -nE 's#^(\./)?assets/(ch[1-5]|e[0-9]+c[0-9]+)\.[0-9a-f]{10}\.js$#\2#p' "$O" | sort -u | grep -vx e5c5); do Q+=("one $K" "one $K phone" "still $K"); done
+unset ONLY      # (the walk of the films asks that same word which film: with a chapter's name in it, it walked none)
 for q in "${Q[@]}"; do while [ "$(jobs -rp | wc -l)" -ge "${AT:-1}" ]; do sleep 0.3; done; $q & done; wait; [ ! -s "$BAD" ]
