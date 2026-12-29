@@ -11,6 +11,7 @@ import { hearLib } from './films/hear.mjs';      // v35.0: A PICTURE HEARD FROM 
 import { lightLib } from './light/index.mjs';    // v35.0: THE LIGHT ON PEOPLE, FOR ANY CHAPTER (the hundred-and-twenty-first seam)
 import CHLOOKS from './place/looks.json';
 import { skyLib } from './place/sky.mjs';
+import { nearFirst } from './place/order.mjs';
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
 import { ownDice } from './place/dice.mjs';    // v35.0: what is added to a chapter draws nothing from the chapter's own dice
 import { handLib } from './place/hand.mjs';    // v35.0: REAL SKIN ON HIS OWN HAND, and the light of the place on it (the hundred-and-twenty-ninth seam's)
@@ -1443,7 +1444,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { readAside: true, poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { readAside: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -15120,6 +15121,8 @@ const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE
 /* v35.0 · THE HUNDRED-AND-TWENTY-NINTH SEAM (Chad's R307 and R308, 28 Dec 2026): THE PLACE'S OWN LIGHT AND SHADE. Every chapter that has a `place_<key>.bin` (worked out from its own walls and things by tools/place) has the soft dark where two things meet, the shade a roof or a tree throws, less sky under cover: laid in the paint that is there, no light added, nothing of the chapter touched. No file: to the last bit as before */
 /* (a paint made in a chapter's code is called by the name the chapter gives it, laid on by the build, so that src/place knows a wall's paint from a table's) */
 window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.userData.nm = n; return m; };      // (in a place of its own, where nothing else reads it: a paint's `name` says to the checks which paint it is)
+/* (what stands in front is drawn first, in the chapters that have the finale's light: src/place/order.mjs; ?opt=nearFirst:0) */
+const NEARS = nearFirst(), NEAR24 = (on) => renderer.setOpaqueSort(on && OPT.nearFirst ? NEARS : null);
 const PLACE = ownDice(placeLib)(THREE, { film: () => (state === 'cine' && lifeFilm ? lifeFilm.name : null), scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 const HAND = ownDice(handLib)(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
@@ -15237,7 +15240,7 @@ function ownLamps(ch) {
   if (ch.render && ch.render.ownLamps) for (const o of scene.children.filter(o => o.isLight && !LAMPS.engine.has(o))) { scene.remove(o); LAMPS.aside.push(o); }
   LAMPS.others = new Set(scene.children.filter(o => o.isLight && !LAMPS.engine.has(o)));      // (v35.0, seam 121: what another world left standing here is no lamp of this one's: ctx.lib.light lets it light nobody)
 }
-let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), HAND.on(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY]), HAND.on(!!LOOK24[CH_KEY]), NEAR24(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23945,7 +23948,7 @@ function rebuildStage(next) {
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
   ownLamps(ch);                      // v34.0 (the 114th seam): and no lamp of another world's, where a chapter says its own are all
-  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); HAND.on(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
+  stage = (PEOPLE.clear(), LIGHT.clear(), ((k) => { SKYC.set(!!LOOK24[k]); HAND.on(!!LOOK24[k]); NEAR24(!!LOOK24[k]); return PLACE.begin(k); })(Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === ch) || CH_KEY), PROPS.begin(), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
