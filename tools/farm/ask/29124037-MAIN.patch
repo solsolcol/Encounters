@@ -1,0 +1,38 @@
+diff --git a/farm-with/farmhead.sh b/farm-with/farmhead.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/farmhead.sh
+@@ -0,0 +1,14 @@
++#!/bin/bash
++# tools/face/farmhead.sh <who> <asset> man|woman <fold> [<forward>] · ONE MOVING HEAD ON ONE OF THE FREE MACHINES (FACES, 28 Dec 2026): everything headone.sh needs is laid there first (two to three minutes; no Blender, no card), then the head is made; it comes home by farm.py files. Many at once: one job a person
++#   python3 -I tools/farm/farm.py ask "head koh" 'bash farm-with/farmhead.sh koh p5kohh man 1.0' "head jun" '...' --with farmhead.sh,tools.diff --want assets --by FACES --mins 40
++set -u; WHO=$1; H=$PWD; F=$HOME/fe; O=$FARM_OUT/$WHO; mkdir -p "$O" $F/deps $F/ict/raw; T0=$SECONDS; say() { echo "$((SECONDS - T0))s $*"; }
++[ ! -s farm-with/tools.diff ] || git apply --whitespace=nowarn farm-with/tools.diff || { echo "the tools do not lie on this commit"; exit 1; }
++sed -i '/masters\/\*\*\/\*\.\(npz\|npy\|gz\)/d' .git/info/sparse-checkout; git sparse-checkout reapply > /dev/null 2>&1
++sudo mkdir -p /home/user/mpmodels && sudo chown -R "$(id -u)" /home/user; (sudo apt-get install -y -qq libgles2 libegl1 > /dev/null 2>&1 || (sudo apt-get update -qq; sudo apt-get install -y -qq libgles2 libegl1) > /dev/null 2>&1) &
++curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=$F/bin UV_NO_MODIFY_PATH=1 sh > /dev/null 2>&1; export UV_CACHE_DIR=$F/uvc; $F/bin/uv venv -q --python 3.13 $F/mp && $F/bin/uv pip install -q --python $F/mp/bin/python mediapipe==1.5.0 numpy==2.5.5 scipy==1.18.1 opencv-contrib-python-headless==5.1.0.95 pillow==13.0.0 matplotlib==3.11.2 > $O/pip.txt 2>&1 || $F/bin/uv pip install -q --python $F/mp/bin/python mediapipe numpy scipy opencv-contrib-python-headless pillow matplotlib >> $O/pip.txt 2>&1; say "python: $($F/mp/bin/python -c 'import mediapipe,cv2,scipy;print(mediapipe.__version__,cv2.__version__,scipy.__version__)' 2>&1 | tail -n 1)"
++export PATH=$F/mp/bin:$PATH FACE_PY=$F/mp/bin/python PY=$F/mp/bin/python FACE_ND=$F/deps FACERIG_ICT=$F/ict OMP_NUM_THREADS=4
++(cd $F/deps && echo '{"name":"deps","private":true,"dependencies":{"@gltf-transform/core":"4.5.1","@gltf-transform/extensions":"4.5.1","@gltf-transform/functions":"4.5.1","meshoptimizer":"1.3.0","sharp":"0.35.5"}}' > package.json && npm i --no-audit --no-fund --loglevel=error > npm.log 2>&1) &
++curl -sSf -o /home/user/mpmodels/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task &
++(B=https://raw.githubusercontent.com/USC-ICT/ICT-FaceKit/master/FaceXModel; cp masters/v34.0/faces/rig/ict/* $F/ict/; cd $F/ict && curl -sSf -o vertex_indices.json $B/vertex_indices.json && curl -sSf -o raw/generic_neutral_mesh.obj $B/generic_neutral_mesh.obj && $FACE_PY fetch.py > fetch.txt 2>&1; tail -n 1 fetch.txt) &
++wait; say "laid"; ls -la $F/ict/ict.npz | awk '{print $5}'
++[ -z "${6:-}" ] || export FACEALONE="$6"; bash tools/face/headone.sh "$WHO" "assets/$2.glb" "$3" "$4" $HOME/w-$WHO ${5:-} 2>&1 | tail -n 14; W=$HOME/w-$WHO; cp $W/*.lipmarks.json $W/*.txt $W/*.sheet.jpg $W/${WHO}hf.glb $W/$WHO-lm.npy $O/ 2> /dev/null; cp $W/one/face.sheet.png $W/one/settings.sh $W/one/measure.json $O/ 2> /dev/null; ls $O | tr '\n' ' '; [ -f $O/${WHO}hf.glb ]
+diff --git a/farm-with/tools.diff b/farm-with/tools.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/tools.diff
+@@ -0,0 +1,14 @@
++diff --git a/tools/face/plainbody.mjs b/tools/face/plainbody.mjs
++index 7a013897..d077bfbf 100644
++--- a/tools/face/plainbody.mjs
+++++ b/tools/face/plainbody.mjs
++@@ -8,6 +8,9 @@ const at = opt('piece') ?? all.map(([, p], i) => [share(p), i]).sort((a, b) => b
++ all.forEach(([m, p], i) => { if (i !== at) { m.removePrimitive(p); p.dispose(); } }); for (const m of r.listMeshes()) if (!m.listPrimitives().length) m.dispose(); for (const a of r.listAnimations()) a.dispose();
++ const NEW = { Neck: 'neck', HeadTop_End: 'head_end' }, seen = new Set(); for (const j of J) { let n = j.getName().replace(/^mixamorig:?/, ''); n = NEW[n] || n; if (seen.has(n)) n += '__' + seen.size; seen.add(n); j.setName(n); }
++ await d.transform(dequantize());
+++/* (29 Dec 2026, the sergeant of episode 2) A BODY WITHOUT THE LITTLE BONE THAT STANDS BEFORE THE FACE, `headfront`: the recipe reads from it which way the head looks and how far before the skull its skin is. The working copy is given one, as far before the head and above it as Chad's other models have theirs (0.55 and 0.08 of the skull's own height); the body itself never has it, and nothing hangs on it */
+++if (!J.some(j => j.getName() === 'headfront')) { const h = J.findIndex(j => j.getName() === 'Head'), t = J.findIndex(j => j.getName() === 'head_end'); if (h >= 0 && t >= 0) { const IB = skin.getInverseBindMatrices(), m4 = (i) => IB.getElement(i, []), inv = (m) => { const [a, b, c, , e, f, g, , i, j, k, , x, y, z] = m, D = a * (f * k - g * j) - b * (e * k - g * i) + c * (e * j - f * i), n = [(f * k - g * j) / D, (c * j - b * k) / D, (b * g - c * f) / D, 0, (g * i - e * k) / D, (a * k - c * i) / D, (c * e - a * g) / D, 0, (e * j - f * i) / D, (b * i - a * j) / D, (a * f - b * e) / D, 0]; return [...n, -(n[0] * x + n[4] * y + n[8] * z), -(n[1] * x + n[5] * y + n[9] * z), -(n[2] * x + n[6] * y + n[10] * z), 1]; };
+++  const H = inv(m4(h)), T = inv(m4(t)), L = Math.hypot(T[12] - H[12], T[13] - H[13], T[14] - H[14]), P = [H[12], H[13] + 0.08 * L, H[14] + 0.55 * L], hi = m4(h), q = [0, 1, 2].map(c => hi[c] * P[0] + hi[4 + c] * P[1] + hi[8 + c] * P[2] + hi[12 + c]); const nd = d.createNode('headfront').setTranslation(q); J[h].addChild(nd); const n = IB.getCount(), z = new Float32Array((n + 1) * 16); for (let i = 0; i < n; i++) z.set(m4(i), i * 16); const own = hi.slice(); own[12] -= q[0]; own[13] -= q[1]; own[14] -= q[2]; z.set(own, n * 16); IB.setArray(z); skin.addJoint(nd); console.log('no bone before the face: one laid, ' + (0.55 * L).toFixed(3) + ' before the head'); } }
++ { const a = prim.getAttribute('JOINTS_0'), w = prim.getAttribute('WEIGHTS_0'), k = J.findIndex(j => j.getName() === 'Head'), wa = new Float32Array(w.getCount() * 4), ja = new Uint16Array(w.getCount() * 4); let n = 0; for (let i = 0, j = [], v = []; i < a.getCount(); i++) { a.getElement(i, j); w.getElement(i, v); let s = 0; for (let c = 0; c < 4; c++) if (HEAD[j[c]]) s += v[c]; if (s > 0.35) { ja.set([k, 0, 0, 0], i * 4); wa.set([1, 0, 0, 0], i * 4); n++; } else { ja.set(j, i * 4); wa.set(v, i * 4); } } a.setArray(ja).setNormalized(false); w.setArray(wa).setNormalized(false); console.log(n + ' points hung on the head alone'); }
++ { const p = prim, I = p.getIndices(), a = Array.from(I.getArray()), n = p.getAttribute('POSITION').getCount(), E = new Map(), up = new Int32Array(n).map((_, i) => i), top = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
++   for (let i = 0; i < a.length; i += 3) for (const [u, v] of [[a[i], a[i + 1]], [a[i + 1], a[i + 2]], [a[i + 2], a[i]]]) { E.set(u * n + v, i); up[top(u)] = top(v); }
