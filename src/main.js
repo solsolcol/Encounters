@@ -3775,6 +3775,7 @@ function focusWarm() {
 }
 /* after both passes, the press and the smear: the frame copied with its mip chain, then drawn back graded */
 function gradePass(band) {
+  if (globalThis.__plcut && globalThis.__plcut.grade) return;      // (the lab's: what the film look costs)
   if (!gradeLive() || !grade.mesh || !grade.cur) return;
   renderer.getDrawingBufferSize(_grv);
   const w = _grv.x | 0, h = _grv.y | 0;

@@ -2,6 +2,11 @@
    Here each room of an older chapter has been looked at once from its middle, all round (tools/place/rooms.mjs: six small pictures a room, people out of it, as bright as it really is; `shine_<chapter>.bin`), and whatever is smooth reads that picture where its own reflection falls: not as if the room were far away, but at the wall, window or lamp that stands there (the room's own box: `shLo`, `shHi`), sharper where it is
    smoother. Nothing is drawn twice and no light is added: one small picture is read once a point. The room is the one the lens stands in; it changes at a cut, and fades over in a doorway; its lamps put out, it goes with them. `?opt=place:0`: none */
 export const SHINE_HEAD = `
+#ifdef PLMAPPED
+#define PLMAP9 1.0
+#else
+#define PLMAP9 0.0
+#endif
 uniform samplerCube shT; uniform vec3 shLo; uniform vec3 shHi; uniform vec3 shP; uniform vec4 shK; uniform vec3 shC; uniform vec2 shF; vec3 shW;
 float plInRoom() { if ( shK.x <= 0.0 ) return 0.0; vec3 a = smoothstep( vec3( 0.45 ), vec3( 0.15 ), shLo - shW ) * smoothstep( vec3( 0.45 ), vec3( 0.15 ), shW - shHi ); return shK.x * a.x * a.y * a.z; }
 vec3 plRoom( vec3 v, vec3 n, float r ) { vec3 d = reflect( - v, n ); float r2 = r * r; d = normalize( inverseTransformDirection( mix( d, n, r2 * r2 ), viewMatrix ) );
@@ -14,7 +19,8 @@ export const POLISH = `
 if ( shF.x > 0.0 && shK.x > 0.0 ) { shW = plP; float fl = smoothstep( 0.9, 0.98, plN.y ) * smoothstep( 0.2, 0.1, abs( plP.y - shF.y ) ) * plInRoom(); if ( fl > 0.0 ) { roughnessFactor = mix( roughnessFactor, min( roughnessFactor, shF.x * mix( 0.85, 1.25, clamp( roughnessFactor * 1.4 - 0.2, 0.0, 1.0 ) ) ), fl ); normal = normalize( mix( normal, nonPerturbedNormal, 0.75 * fl ) ); } }
 #endif
 `;
-export const SHINE = (c) => c.replace('radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );', '{ shW = plP; float ro = plInRoom(); vec3 ra = getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); \n#ifdef PLMAPPED\n ro *= 1.0 - 0.75 * metalnessFactor;\n#endif\n if ( ro > 0.0 ) ra = mix( ra, plRoom( geometryViewDir, geometryNormal, material.roughness ), ro ); radiance += ra * mix( 1.0, plAO, 0.6 ); }');
+/* (in a room the grey studio is not asked at all: each asking of it costs as much as the room's own picture four times over; its even light from all round is written down, to a hundredth: `plStu`) */
+export const SHINE = (c) => c.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', 'iblIrradiance += vec3( plStu * ( 3.515 + 1.565 * inverseTransformDirection( normal, viewMatrix ).y ) );').replace('radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );', '{ shW = plP; float ro = plInRoom(); vec3 ra = ro < 0.999 || PLMAP9 * metalnessFactor > 0.01 ? getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ) : vec3( 0.0 ); \n#ifdef PLMAPPED\n ro *= 1.0 - 0.75 * metalnessFactor;\n#endif\n if ( ro > 0.0 ) ra = mix( ra, plRoom( geometryViewDir, geometryNormal, material.roughness ), ro ); radiance += ra * mix( 1.0, plAO, 0.6 ); }');
 export function shineLib(THREE, { scene, camera, bytes, has, freeWay, level }) {
   const none = new THREE.CubeTexture(Array.from({ length: 6 }, () => { const c = document.createElement('canvas'); c.width = c.height = 1; return c; })); none.needsUpdate = true;
   const U = { shT: { value: none }, shLo: { value: new THREE.Vector3() }, shHi: { value: new THREE.Vector3(1, 1, 1) }, shP: { value: new THREE.Vector3() }, shK: { value: new THREE.Vector4(0, 1, 5, 1) }, shC: { value: new THREE.Vector3(1, 1, 1) }, shF: { value: new THREE.Vector2(0, 0) } };
