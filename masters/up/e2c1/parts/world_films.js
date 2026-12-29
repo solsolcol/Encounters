@@ -608,6 +608,7 @@
          sea layer next, the broad one slowest. Two layers moving at
          different speeds is also what breaks up the tiling that any single
          repeated sheet shows at this grazing an angle. */
+      if (filmSea) filmSea.tick(dt);      // (v35.0, R319: world_sets.js)
       seaTex.offset.y -= dt * 0.085;
       seaTex2.offset.y -= dt * 0.026;
       foamTex.offset.y -= dt * 0.55;

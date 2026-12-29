@@ -323,6 +323,7 @@
       m.rotation.y = Math.PI / 2;                       // its length (x) along the counter (z); its +x end lands at −z
       m.position.set(COUNTER.x, COUNTER.h + 0.04 - FOOD_BASE, FOOD_CX);
       world.add(m); foodModel = m;
+      if (ctx.props && ctx.props.told.on) { const st = []; m.traverse(o => { if (!o.isMesh) return; const q = [].concat(o.material)[0]; if (/Food_Warmer/.test(q.name)) { q.metalness = 0.35; q.roughness = 0.3; q.color.set(0xd3d8da); } if (/Stack_of_Plate/.test(o.name) || /Stack_of_Plate/.test((o.parent || {}).name)) st.push(o); }); m.updateMatrixWorld(true); st.forEach((o, i) => { const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); if (ctx.props.put(world, [Math.min(z.x, z.z) * 0.44, z.y * 0.62, Math.min(z.x, z.z) * 0.44], [[c.x - 0.13, b.min.y + z.y * 0.31, c.z - 0.13], [c.x + 0.15, b.min.y + z.y * 0.31, c.z + 0.14]], 'plates', { seed: 3 + i })) o.visible = false; }); }      // (v35.0, R316: two drums of sixteen triangles were the plates)
       for (const w of wells) w.visible = false;
       redoShadows();
     })).catch(() => {});
@@ -330,8 +331,8 @@
     box(0.02, 0.45, COUNTER.z1 - COUNTER.z0, COUNTER.x + 0.3, COUNTER.h + 0.62, 0, matGlass);
     for (const z of [COUNTER.z0, 0, COUNTER.z1]) box(0.03, 0.62, 0.03, COUNTER.x + 0.3, COUNTER.h + 0.45, z, matFrame);
     // the kitchen wall behind: a hatch and the menu board, a sink, a shelf of pots
-    box(3.2, 1.6, 0.06, -H.x + 0.04, 1.75, -1.0, matFrame);
-    box(3.0, 1.4, 0.02, -H.x + 0.08, 1.75, -1.0, new THREE.MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.9 }));
+    const hatch = [box(3.2, 1.6, 0.06, -H.x + 0.04, 1.75, -1.0, matFrame),
+    box(3.0, 1.4, 0.02, -H.x + 0.08, 1.75, -1.0, new THREE.MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.9 }))], potsWere = [];
     const menu = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.2), matMenu);
     menu.position.set(-H.x + 0.02, 2.2, 2.4); menu.rotation.y = Math.PI / 2; world.add(menu);
     const waste = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4), matWaste);
@@ -341,7 +342,7 @@
     box(0.03, 0.3, 0.03, -H.x + 0.32, 1.1, -3.2, matSteel);                  // its tap
     box(0.02, 1.6, 0.02, -H.x + 0.06, 1.7, -4.4, matFrame);                  // stacked pots on a shelf
     box(0.5, 0.04, 2.0, -H.x + 0.3, 2.4, -3.6, matFrame);
-    for (let i = 0; i < 4; i++) { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.15, 0.22, 12), matSteel); pot.position.set(-H.x + 0.3, 2.53, -4.4 + i * 0.45); world.add(pot); }
+    for (let i = 0; i < 4; i++) { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.15, 0.22, 12), matSteel); pot.position.set(-H.x + 0.3, 2.53, -4.4 + i * 0.45); world.add(pot); potsWere.push(pot); }
     // a stack of trays, a water dispenser, a bin
     box(0.5, 0.35, 0.36, -6.6, 0.175 + COUNTER.h, -4.6, matTray);
     solids.push(box(0.45, 1.5, 0.45, -8.4, 0.75, 6.0, matSteel));
@@ -394,6 +395,15 @@
     const hallClock = makeClock(THREE, cnv); madeTex.push(hallClock.tex); hallClock.set('07:10');
     const hallClockFace = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshStandardMaterial({ map: hallClock.tex, transparent: true, roughness: 0.85 }));
     hallClockFace.position.set(H.x - 0.02, 3.0, -2.2); hallClockFace.rotation.y = -Math.PI / 2; world.add(hallClockFace);
+    /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") THE COOKHOUSE WORKS. Its steel had nothing to reflect and stood black, its hatch stuck out of the wall edge on, its ceiling and its kitchen wall were blank. Now: stainless steel that looks it, the hatch in the wall where it was meant with its shutter down, beams and conduit overhead, the kitchen's shelves with their pots, tubs, gas and jerrycans, notices, and the camp's trees past the parade square. Real, scanned things (Poly Haven, CC0; src/props `dress`). Nothing of his is moved or gone, nothing on the way he walks */
+    if (ctx.props && ctx.props.told.on) { const PR = ctx.props, Q = Math.PI / 2, W0 = -H.x;
+      matSteel.color.set(0xc3c8ca); matSteel.metalness = 0.32; matSteel.roughness = 0.38; matFrame.metalness = 0.35; for (const h of hatch) { h.rotation.y = Q; h.position.x = W0 + (h === hatch[0] ? 0.035 : 0.05); }
+      PR.put(world, [2.96, 1.38, 0.12], [[W0 + 0.115, 1.75, -1.0, Q]], 'shutter', {}); PR.swap(counter, 'steelcab', { face: '+x', bays: 12 }); PR.put(world, [0.26, 0.24, H.z * 2 + 0.2], [-6, -3, 0, 3, 6].map(x => [x, H.h - 0.119, 0]), 'post', { b: 0.012, paint: { wall: 0xcfcbbf } });
+      PR.put(world, [17.8, 0.04, 0.04], [[0, H.h - 0.262, -4.2 + 0.32], [0, H.h - 0.262, 4.2 + 0.32]], 'conduit', { r: 0.014, boxes: [-4.4, 0, 4.4] }); PR.put(world, [13.8, 0.06, 0.06], [[W0 + 0.05, 3.62, 0, Q]], 'conduit', { r: 0.026, step: 1.4, paint: { pvc: 0x93989a } });
+      PR.dress(world, [['ph_steel_frame_shelves_01', W0 + 0.30, 0, 4.42, Q, { h: 1.9 }], ['ph_pot_enamel_01', W0 + 0.30, 2.42, -4.32, 0.3, { h: 0.27, with: potsWere }], ['ph_pot_enamel_01', W0 + 0.31, 2.42, -3.86, 1.2, { h: 0.24 }], ['ph_brass_pot_01', W0 + 0.29, 2.42, -3.44, 0.5, { h: 0.24 }], ['ph_plastic_thermos', W0 + 0.31, 2.42, -3.06, 2.2, { h: 0.34 }], ['ph_wooden_bowl_01', W0 + 0.30, 2.42, -2.78, 0, { w: 0.26 }],
+        ['ph_industrial_pastic_container', W0 + 0.42, 0, -5.30, Q, { h: 0.78 }], ['ph_small_lpg_tank', W0 + 0.34, 0, -6.16, 0.4, { h: 0.62 }], ['ph_small_lpg_tank', W0 + 0.78, 0, -6.30, 1.7, { h: 0.62 }], ['ph_plastic_jerrycan', W0 + 0.36, 0.0, 5.32, Q, { h: 0.42 }], ['ph_plastic_jerrycan', W0 + 0.74, 0.0, 5.36, Q + 0.2, { h: 0.42 }], ['ph_plastic_crate_02', W0 + 0.42, 0, 6.62, 0.1, {}], ['ph_electric_stove', W0 + 0.36, 0, 3.30, Q, { h: 0.92 }], ['ph_pot_enamel_01', W0 + 0.34, 0.92, 3.26, 0.9, { h: 0.26 }], ['ph_fire_alarm', H.x - 0.004, 1.42, -3.55, -Q, { h: 0.16 }], ['ph_plastic_broom', H.x - 0.16, 0, 6.72, -Q, { h: 1.35, lean: [-0.09, 0] }]]);
+      PR.put(world, [0.52, 0.78, 0.02], [[H.x - 0.011, 1.78, 2.05, -Q], [W0 + 0.011, 2.30, 0.86, Q]], 'sheet', { curl: 0.006, paint: { face: PR.picture('ph_drinkwater', { wait: 0xcfcabb, rough: 0.8 }) } }); PR.put(world, [0.146, 0.086, 0.02], [[H.x - 0.011, 1.30, -5.9, -Q]], 'plate', { n: 3 }); PR.put(world, [0.024, 2.6, 0.014], [[H.x - 0.008, 2.62, -5.9, -Q]], 'trunk', {});
+      PR.far(world, { seed: 47, at: [0, 0], gain: 1, rows: [{ from: [-62, 60], to: [66, 66], n: 16, h: [10, 15], deep: 10 }, { from: [-64, -30], to: [-58, 50], n: 10, h: [9, 14], deep: 9 }, { from: [62, -34], to: [64, 52], n: 10, h: [9, 14], deep: 9 }, { from: [-60, -48], to: [62, -52], n: 14, h: [10, 15], deep: 9 }] }); }
 
     /* v10.1: CHAD'S CAFE STAFF behind the counter — "Add this cafe staff
        behind the food serve station as a staff". It is a scan (no rig, no
@@ -1600,6 +1610,7 @@
       }
       // the encik: nobody walks through him
       out.push(new THREE.Box3(new THREE.Vector3(ENC.x - 0.42, 0, ENC.z - 0.42), new THREE.Vector3(ENC.x + 0.42, 1.8, ENC.z + 0.42)));
+      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-9.0, 0, 2.8), new THREE.Vector3(-8.1, 1.9, 5.7)), new THREE.Box3(new THREE.Vector3(-9.0, 0, -6.8), new THREE.Vector3(-7.9, 1.0, -4.8)));      // (v35.0, R316: the kitchen's shelves and tubs)
       return out;
     }
     function dispose() {

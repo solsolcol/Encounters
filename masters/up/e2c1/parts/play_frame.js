@@ -228,7 +228,7 @@
         splashT += dt; splashPut(); splashGeo.attributes.position.needsUpdate = true;
       }
       if (ferryRoot.visible) ferryTick(dt);
-      if (jettyRoot.visible) jettyWalk(dt);
+      if (jettyRoot.visible) { jettyWalk(dt); if (jettySea) jettySea.tick(dt); }
       crowdTick(dt);
       if (getState() === 'cine') return;
     }

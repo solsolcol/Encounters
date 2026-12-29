@@ -259,6 +259,7 @@
       }
       // the encik: nobody walks through him
       out.push(new THREE.Box3(new THREE.Vector3(ENC.x - 0.42, 0, ENC.z - 0.42), new THREE.Vector3(ENC.x + 0.42, 1.8, ENC.z + 0.42)));
+      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-9.0, 0, 2.8), new THREE.Vector3(-8.1, 1.9, 5.7)), new THREE.Box3(new THREE.Vector3(-9.0, 0, -6.8), new THREE.Vector3(-7.9, 1.0, -4.8)));      // (v35.0, R316: the kitchen's shelves and tubs)
       return out;
     }
     function dispose() {

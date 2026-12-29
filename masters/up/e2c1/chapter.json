@@ -10,6 +10,7 @@
   "light.js",
   "world_camp.js",
   "world_films.js",
+  "world_sets.js",
   "cast.js",
   "play.js",
   "play_frame.js",
