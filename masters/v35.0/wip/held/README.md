@@ -9,3 +9,5 @@ What was tried and refused by the session's safety check (never to be done anoth
 1. `git apply masters/v35.0/wip/held/six.patch` (his cameras back in the five of episode 4 and chapter 5, chapter 5's windows, doors and fan), then assemble the six
 2. the six rows of `looks.json` here into `src/place/looks.json`, and the six `place_*.bin` into `assets/`
 3. brightness: `calib.py` once more (they were at the third round), then the pictures, then the gates
+
+**Episode 4 chapter 4's moving faces** (Grandmaster Pho, Mala; Ravi without lips) lie ready in `e4c4-faces/` (FACES, 29 Dec 2026; its STATE.md says what is run and what is not): `bash masters/v35.0/wip/held/e4c4-faces/lay.sh /home/user/Encounters`, after the six are laid in. Where every other head stands: `e4c4-faces/ALL-HEADS-STATE.md`.
