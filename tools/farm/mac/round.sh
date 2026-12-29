@@ -1,0 +1,7 @@
+#!/bin/bash
+# round.sh pics "<chapters>" phone|desk [see|live] · round.sh cost "<chapters>" [variants]     THE MAC'S TWO USES (29 Dec 2026), called by an ask of mac.py. pics: the standing moments of each chapter (tools/place/see.mjs), EVERY FRAME DRAWN (ALLDRAW), two chapters at a time, each tried three times; what the free Linux machines need twenty minutes and twenty machines for. cost: tools/place/chip.mjs, one after another, nothing beside it
+W() { case $1 in ch1) echo "opening=10,26,40 B=8 play=1";; ch3) echo "opening=12,34 A=8 play=1";; e2c1) echo "opening=8,40 A=10 play=1";; e2c3) echo "opening=10,36 C=9 play=1";; e4c3) echo "opening=9,22 A=30 play=1";; e4c5) echo "opening=9,22 A=12 play=1";; *) echo "${WANT:-opening=9,22 A=12 play=1}";; esac; }
+if [ "$1" = cost ]; then A=""; for c in $2; do A="$A $c:play=1"; done; exec node tools/place/chip.mjs $A -- ${3:-live new}; fi
+[ "$3" = desk ] && export DESK=1; [ "${4:-}" = live ] && export OPTQ=place:0; export ALLDRAW=1
+one() { c=$1; T0=$(date +%s); for k in 1 2 3; do node tools/place/see.mjs $c "$FARM_OUT/$c" $(W $c) > "$FARM_OUT/$c-log.txt" 2>&1; grep -q DONE "$FARM_OUT/$c-log.txt" && break; done; echo "$c ${DESK:+desk }$(( $(date +%s) - T0 ))s, try $k: $(grep -h "PAGEERROR\|CONSOLE\|BROKEN\|DONE" "$FARM_OUT/$c-log.txt" | tail -n 3 | tr '\n' ' ' | cut -c1-260)"; cat "$FARM_OUT/$c-log.txt" >> "$FARM_OUT/logs-${3:-phone}.txt"; }
+export -f one W; echo $2 | tr ' ' '\n' | xargs -P 2 -I{} bash -c 'one {}'
