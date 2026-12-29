@@ -245,7 +245,7 @@
       [-0.3, 0.3].forEach((tx, i) => {
         const tw = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.62, 0.045),
           new THREE.MeshStandardMaterial({ color: matTowel[i], roughness: 0.95 }));
-        tw.position.set(tx, 1.35, -R.z + 0.10); tw.rotation.z = i ? 0.03 : -0.04; world.add(tw);
+        tw.position.set(tx, 1.35, -R.z + 0.10); tw.rotation.z = i ? 0.03 : -0.04; world.add(tw); if (ctx.props) ctx.props.swap(tw, 'cloth', { kind: 'towel', seed: i + 2, paint: { cloth: tw.material } });      // (v35.0, R316: they were two blocks)
       });
       const aid = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.30, 0.13),
         new THREE.MeshStandardMaterial({ color: 0xe6e2d6, roughness: 0.7 }));
@@ -256,5 +256,21 @@
       const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.16, 0.01),
         new THREE.MeshStandardMaterial({ color: 0xb8241c, roughness: 0.6 }));
       crossV.position.set(1.05, 1.62, -R.z + 0.145); world.add(crossV);
+      /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") THE BUNK IS A BUNK. Lit and still, it was a bare hall with beds: a cylinder for an extinguisher, a block for the first aid, blank walls, a blank ceiling over half of his screen. Now: gloss paint to the shoulder with its line, concrete beams and the conduit that feeds the lamps, the stores' rack, crates and suitcases on the lockers, boots under the beds, notices; real, scanned things (Poly Haven, CC0; src/props `dress`), what no scan gives made properly (src/props/home.mjs). Nothing of his is moved or gone */
+      if (ctx.props && ctx.props.told.on) { const PR = ctx.props, H = Math.PI / 2, P2 = PR.picture, N = -R.z, D = 1.02;
+        PR.swap(ext, 'extinguisher', { with: [extTop], paint: { case: ext.material } }); PR.swap(bin, 'bin', { paint: { body: bin.material } }); PR.swap(bucket, 'bucket', { paint: { body: bucket.material } });
+        PR.paint(matFloor, 'ph_terrazzo', { repeat: [6, 4], rough: 0.4 }); matWall.map = null; matWall.color.set(0xb9b29c);
+        PR.put(world, [R.x * 2, D, 0.006], [[0, D / 2, N + 0.004, 0]], 'dado', {}); PR.put(world, [2.2, D, 0.006], [[-4.9, D / 2, R.z - 0.004, Math.PI]], 'dado', {}); PR.put(world, [8.8, D, 0.006], [[1.6, D / 2, R.z - 0.004, Math.PI]], 'dado', {}); PR.put(world, [R.z * 2, D, 0.006], [[-R.x + 0.004, D / 2, 0, H]], 'dado', {}); PR.put(world, [2.8, D, 0.006], [[R.x - 0.004, D / 2, -2.6, -H], [R.x - 0.004, D / 2, 2.6, -H]], 'dado', {});
+        PR.put(world, [0.24, 0.21, R.z * 2], [-4.25, -1.42, 1.42, 4.25].map(x => [x, R.h - 0.104, 0]), 'post', { b: 0.012, paint: { wall: matCeil } });
+        PR.put(world, [R.z * 2, 0.03, 0.03], [[-2.6, R.h - 0.014, 0, H], [2.6, R.h - 0.014, 0, H]], 'conduit', { boxes: [-2.0, 2.4] }); PR.put(world, [5.2, 0.03, 0.03], [[0, R.h - 0.014, N + 0.12, 0]], 'conduit', {}); PR.put(world, [R.x * 2, 0.05, 0.05], [[0, 2.62, R.z - 0.05, Math.PI]], 'conduit', { r: 0.024, step: 1.5, paint: { pvc: 0x8c9090 } });
+        PR.dress(world, [
+          ['ph_medical_box', 1.05, 1.62, N + 0.012, 0, { w: 0.44, lean: [H, 0], with: [aid, cross, crossV] }], ['ph_wooden_broom', -R.x + 0.24, 0, R.z - 0.42, H, { h: 1.42, lean: [-0.13, 0], with: [broom, head] }], ['ph_fire_alarm', R.x - 0.004, 1.42, -1.42, -H, { h: 0.16 }],
+          ['ph_worn_metal_rack', 2.92, 0, R.z - 0.31, Math.PI, { h: 1.75 }], ['ph_ammo_box', 2.66, 0.40, R.z - 0.32, 0.1, { h: 0.2 }], ['ph_ammo_box', 2.80, 0.40, R.z - 0.32, 0, { h: 0.2 }], ['ph_ammo_box', 2.94, 0.40, R.z - 0.31, -0.08, { h: 0.2 }], ['ph_ammo_box', 3.12, 0.40, R.z - 0.32, 0.3, { h: 0.2 }], ['ph_metal_jerrycan_green', 2.72, 0.85, R.z - 0.31, 1.5, { h: 0.40 }], ['ph_metal_jerrycan_green', 2.94, 0.85, R.z - 0.32, 1.62, { h: 0.40 }], ['ph_metal_jerrycan_green', 3.15, 0.85, R.z - 0.31, 1.5, { h: 0.40 }], ['ph_metal_toolbox', 2.80, 1.30, R.z - 0.31, 3.2, { w: 0.40 }], ['ph_plastic_crate_03', 3.17, 1.30, R.z - 0.31, 1.6, { h: 0.24, tint: 0x9aa89a }], ['ph_wooden_military_crate', 2.92, 1.75, R.z - 0.31, Math.PI, { w: 0.82 }],
+          ['ph_vintage_suitcase', -5.70, 1.80, -2.25, H, { parts: /_01/, w: 0.62 }], ['ph_wooden_military_crate', -5.72, 1.80, -0.75, H, { w: 0.80 }], ['ph_vintage_suitcase', -5.70, 1.80, 0.72, H + 0.1, { parts: /_01/, w: 0.62 }], ['ph_cardboard_box_01', -5.72, 1.80, 2.30, 0.12, { h: 0.27 }], ['ph_vintage_suitcase', 5.70, 1.80, -1.42, -H, { parts: /_01/, w: 0.62 }], ['ph_cardboard_box_01', 5.72, 1.80, 1.36, 0.2, { h: 0.29 }],
+          ...[-3.0, -1.5, 0, 1.5, 3.0].map((z, i) => ['ph_rubber_boots', -3.92, 0, z + (i % 2 ? 0.10 : -0.14), H + (i - 2) * 0.07, { parts: /boots$/, h: 0.27, tint: 0x3d3b39 }]), ...[-3.35, -2.2, 2.2, 3.35].map((z, i) => ['ph_rubber_boots', 3.92, 0, z + (i % 2 ? -0.12 : 0.12), -H + (i - 2) * 0.08, { parts: /boots$/, h: 0.27, tint: 0x3d3b39 }]),
+          ['ph_clipboard', -0.58, 0.762, 2.52, 0.4], ['ph_modified_thermos', 0.60, 0.762, 2.62, 0.7, { h: 0.27 }], ['ph_binder_notebook', 0.58, 0.762, 2.38, 0.2, { w: 0.4 }]
+        ]);
+        const card = { wait: 0xb9b29c, rough: 0.85 }; PR.put(world, [0.44, 0.66, 0.02], [[-2.42, 1.74, N + 0.011, 0], [-0.86, 2.10, R.z - 0.011, Math.PI]], 'sheet', { curl: 0.006, paint: { face: P2('ph_knots', card) } }); PR.put(world, [0.44, 0.66, 0.02], [[3.24, 1.74, N + 0.011, 0], [0.86, 2.10, R.z - 0.011, Math.PI]], 'sheet', { curl: 0.007, paint: { face: P2('ph_drinkwater', card) } });
+        PR.put(world, [0.146, 0.086, 0.02], [[-2.62, 1.30, R.z - 0.015, Math.PI], [1.02, 1.12, N + 0.011, 0]], 'plate', { n: 3 }); PR.put(world, [0.024, 1.62, 0.014], [[-2.62, 2.16, R.z - 0.012, Math.PI]], 'trunk', {}); }
     }
 

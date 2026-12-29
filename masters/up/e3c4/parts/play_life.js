@@ -62,6 +62,8 @@
     }
 
     return (S = {
+      /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's face moves, on Chad's own model of him (src/faces/plain.mjs); what he feels on each line: masters/v34.0/faces/notes/e3c4.txt */
+      faced: { load: 'e3c4faces', secs: SECS, people: { owner: { person: () => hLive.owner, file: 'ownerhf', code: 'ow4', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] } } },
       world, blockers: blockers(),
       ready: () => true,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,

@@ -121,7 +121,7 @@
              'taoistrow', 'ptg_zhenwu', 'ptg_jade',
              /* v21.8: the monk who leads the chant (e3c1's, at full detail), Chad's row of altar statues (e3c1's Sak Yant
                 room), and his five masters for the wall (the sources' own photographs, unaltered) */
-             'monkshop', 'altarrow', 'altarrowfar', 'lersimask', 'cars', 'mstr_somdejtoh', 'mstr_achanmun', 'mstr_lpthuad', 'mstr_lptimpray', 'mstr_lptimbench',
+             'ownerhf', 'mediumhf', 'e3c3faces', 'monkshop', 'altarrow', 'altarrowfar', 'lersimask', 'cars', 'mstr_somdejtoh', 'mstr_achanmun', 'mstr_lpthuad', 'mstr_lptimpray', 'mstr_lptimbench',
              'mstr_lpphiboon',                              // v21.10: LP Phiboon, the sixth on the wall (Chad's photograph, unaltered)
              'traynear', 'trayfar', 'amushelf'],
     items: ['timkp'],

@@ -177,7 +177,27 @@
       shade(g);
       winGroup.add(curtainSwing);
       curtain.visible = false;
+      /* v35.0 (R316): cloth that falls in its pleats, hung on the same rail point, so it swings as it did */
+      if (ctx.props && ctx.props.told.on) { g.visible = false; ctx.props.put(curtainSwing, [0.60, 1.42, 0.085], [[0, -0.70, 0]], 'drape', { seed: 4, folds: 6, paint: { drape: cloth2(), rod: 0x3a2a20 } }); }
     });
+
+    /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") THE BEDROOM IS A BOY'S. Bare walls, a bare ceiling and four pieces of furniture before; now what such a room has, with real, scanned things (Poly Haven, CC0; src/props `dress`) and what every flat has made properly (src/props/home.mjs). Nothing of his is moved or gone; what is new stands against the walls and on what stood there, off every way he walks */
+    let cloth2_ = null; function cloth2() { return cloth2_ || (cloth2_ = new THREE.MeshStandardMaterial({ color: 0xcfc7bb, roughness: 0.94, side: THREE.DoubleSide })); }
+    if (ctx.props && ctx.props.told.on) { const PR = ctx.props, H = Math.PI / 2, P2 = PR.picture, N = -R.z;
+      PR.paint(matFloor, 'ph_terrazzo', { repeat: [0.8, 0.8], rough: 0.36 }); matWall.map = null; matWall.color.set(0x6b6f76);
+      PR.put(world, [0.44, 1.42, 0.085], [[-0.92, WIN.top + 0.14 - 0.70, N + 0.21]], 'drape', { seed: 11, folds: 5, paint: { drape: cloth2(), rod: 0x3a2a20 }, rail: [-0.28, 1.88] });
+      PR.put(world, [R.x * 2, 0.07, 0.07], [[0, R.h - 0.035, N + 0.035, 0], [0, R.h - 0.035, R.z - 0.035, Math.PI]], 'cove', { paint: { wall: matCeil } }); PR.put(world, [R.z * 2, 0.07, 0.07], [[-R.x + 0.035, R.h - 0.035, 0, H], [R.x - 0.035, R.h - 0.035, 0, -H]], 'cove', { paint: { wall: matCeil } });
+      PR.dress(world, [
+        ['ph_vintage_suitcase', 1.61, 2.05, -1.18, -H, { parts: /_01/, w: 0.64 }], ['ph_cardboard_box_01', 1.62, 2.05, -0.66, 0.25, { h: 0.27 }],
+        ['ph_wooden_display_shelves_01', -1.22, 0, R.z - 0.195, H, {}], ['ph_book_encyclopedia_set_01', -1.56, 1.165, R.z - 0.20, Math.PI, { w: 0.31 }], ['ph_carved_wooden_elephant', -1.22, 1.165, R.z - 0.20, 2.6, { h: 0.19 }], ['ph_rubber_duck_toy', -0.87, 1.165, R.z - 0.20, 2.9, { h: 0.2 }], ['ph_cassette_player', -1.22, 0.80, R.z - 0.20, 3.4, { h: 0.24 }], ['ph_chess_set', -1.56, 0.80, R.z - 0.20, 0.1, { w: 0.30 }], ['ph_dirty_football', -0.87, 0.80, R.z - 0.20, 0.6, { h: 0.22 }], ['ph_book_encyclopedia_set_01', -1.22, 0.42, R.z - 0.20, Math.PI, { w: 0.31 }], ['ph_cardboard_box_01', -1.42, 1.555, R.z - 0.20, 1.62, { h: 0.24 }], ['ph_boombox', -0.93, 1.555, R.z - 0.19, Math.PI - 0.1, { w: 0.42 }],
+        ['ph_ukulele_01', -0.50, 0.0, R.z - 0.10, Math.PI, { h: 0.66, lean: [-0.16, 0] }],
+        ['ph_alarm_clock_01', 0.96, 0.742, -1.98, -0.35], ['ph_stationery_supplies', -0.12, 0.742, -1.99, 0.2, { w: 0.24 }], ['ph_binder_notebook', 0.62, 0.742, -1.36, 0.35, { w: 0.42 }],
+        ['ph_hanging_picture_frame_02', 1.95, 1.34, 3.866, Math.PI, { w: 0.62 }], ['ph_chinese_stool', 3.18, 0, 3.52, 0.2, { h: 0.5 }], ['ph_potted_plant_02', 3.18, 0.5, 3.52, 0.9, { h: 0.62 }]
+      ]);
+      PR.put(world, [0.50, 0.75, 0.02], [[-R.x + 0.011, 1.56, -0.52, H]], 'sheet', { curl: 0.007, paint: { face: P2('ph_solar', { wait: 0x1c2740, rough: 0.6 }) } }); PR.put(world, [0.84, 0.56, 0.02], [[R.x - 0.011, 1.58, 0.20, -H]], 'sheet', { curl: 0.009, paint: { face: P2('ph_worldmap', { wait: 0x7c8a94, rough: 0.75 }) } }); PR.put(world, [0.28, 0.25, 0.02], [[0.06, 1.47, R.z + 0.133, 0]], 'sheet', { curl: 0.008, paint: { face: P2('ph_calendar', { wait: 0xb8b0a0 }) } });
+      PR.put(world, [0.62, 0.07, 0.07], [[-0.18, 1.62, R.z - 0.036, Math.PI]], 'pegs', { n: 4 }); PR.put(world, [0.34, 0.44, 0.15], [[-0.40, 1.40, R.z - 0.125, Math.PI]], 'satchel', { paint: { body: 0x27406b, line: 0x15202f } }); PR.put(world, [0.40, 0.60, 0.05], [[0.02, 1.36, R.z - 0.075, Math.PI]], 'cloth', { kind: 'shirt', seed: 5, paint: { cloth: 0xd9dad6 } });
+      PR.put(world, [0.116, 0.086, 0.02], [[0.36, 1.28, R.z - 0.011, Math.PI]], 'plate', { n: 2 }); PR.put(world, [0.086, 0.086, 0.02], [[0.24, 1.28, R.z - 0.011, Math.PI]], 'plate', { kind: 'fan' }); PR.put(world, [0.086, 0.086, 0.03], [[-0.62, 0.34, N + 0.016, 0], [-R.x + 0.016, 0.34, 1.30, H]], 'plate', { kind: 'socket' });
+      PR.put(world, [0.024, 1.19, 0.014], [[0.33, 1.92, R.z - 0.008, Math.PI]], 'trunk', {}); PR.put(world, [2.06, 0.014, 0.024], [[0.33, R.h - 0.007, 1.12, H]], 'trunk', {}); PR.put(world, [0.36, 0.014, 0.024], [[0.15, R.h - 0.007, 0.09, 0]], 'trunk', {}); PR.put(world, [0.02, 0.21, 0.013], [[-0.62, 0.195, N + 0.007, 0], [-R.x + 0.007, 0.195, 1.30, H]], 'trunk', {}); }
 
     return (S = {
       world, noteTex, blockers: blockers(),

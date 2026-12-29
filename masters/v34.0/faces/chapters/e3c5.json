@@ -1,11 +1,17 @@
 {
- "about": "whose faces this chapter has (e5c4.json says what each word means). The amulet shop's owner, laid on his own model by the engine (src/faces/plain.mjs, 29 Dec 2026)",
+ "about": "whose faces this chapter has (e5c4.json says what each word means): owner, monk, each laid on his own model by the engine (src/faces/plain.mjs, 29 Dec 2026)",
  "heads": {
   "owner": {
    "lines": "ow",
    "glb": "ownerhf",
    "marks": "masters/v34.0/faces/rig/eyes/owner-lm.npy",
    "mouth": "0.85"
+  },
+  "monk": {
+   "lines": "mk",
+   "glb": "monkhf",
+   "marks": "masters/v34.0/faces/rig/eyes/monk-lm.npy",
+   "mouth": "0.8"
   }
  }
 }

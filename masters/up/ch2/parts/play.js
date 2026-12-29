@@ -276,6 +276,7 @@
       };
       for (const w of walls) box(w);
       box(frame); box(wardBody); box(deskTop); box(seat);
+      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-1.9, 0, R.z - 0.62), new THREE.Vector3(-0.50, 1.4, R.z)), new THREE.Box3(new THREE.Vector3(2.86, 0, 3.2), new THREE.Vector3(3.6, 1.4, 3.88)));      // (v35.0, R316: the shelf against the wall behind the door, the plant at the corridor's end)
       return out;
     }
 

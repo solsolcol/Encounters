@@ -496,6 +496,10 @@
 
     return (S = {
       world, noteTex, blockers: blockers(),
+      /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's and the medium's faces move, each on Chad's own model of him (src/faces/plain.mjs); what they feel on each line: masters/v34.0/faces/notes/e3c3.txt. The medium's eyes are never turned: they are broken in his scan's own paint */
+      faced: { load: 'e3c3faces', secs: SECS, people: {
+        owner: { person: () => owner, file: 'ownerhf', code: 'ow3', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] },
+        medium: { person: () => medium, file: 'mediumhf', code: 'md3', body: /BakedMaterial/, self: { seed: 12, lead: 'right', shows: 0.6, hold: 0.7, smile: 0.25, frown: 0.4, knit: 0.4, lift: 0.5, blink: 5.6, eye: 0, apart: 1.8, low: 0.2 }, mood: ['calm', 0.3] } } },
       ready: () => true,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,

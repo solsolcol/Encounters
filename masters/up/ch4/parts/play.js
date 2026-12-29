@@ -293,6 +293,7 @@
         out.push(b);
       };
       for (const w of walls) box(w);
+      for (const b of DRESSED) out.push(b);      // (v35.0: the cabinets and the tables against the walls, light.js)
       solid(tableTop); solid(sofaBase); solid(tvConsole); solid(tvBody);
       solid(ptTop); solid(shoeRack); box(doorLeaf);
       for (const c of chairs) solid(c);          // the whole chair, not the seat slab

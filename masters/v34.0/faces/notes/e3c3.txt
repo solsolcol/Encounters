@@ -47,3 +47,68 @@ Feels: concerned, a little; amused, a trace.
 Feels: pensive, a little; reverent, a trace.
 On "lah": shakes his head.
 On "Thevada": lifts his brows.
+
+# THE MEDIUM (Chad's own model): a Taoist medium at his table, sincere and sure of what he was taught, kind to whoever sits before him (Chad's rule: no practice is ever the villain). A long still face: his readings come flat, his kindness shows round the eyes only. HIS EYES ARE NEVER TURNED (they are broken in his scan's paint).
+
+# md3read1 | Medium | the first reading, flat and certain
+Feels: calm, a little.
+
+# md3drink | Medium | the remedy, as he has said it a thousand times
+Feels: calm, a little.
+
+# md3read2 | Medium | the second reading
+Feels: calm, a little; concerned, a trace.
+
+# md3fu | Medium | he gives the father the talisman
+Feels: calm, a little; polite, a trace.
+
+# md3done | Medium | he sends them off
+Feels: polite, a trace.
+On "Okay": nods.
+
+# md3ghost | Medium | the reading at his table: something he does not know
+Feels: uneasy, a little; concerned, a little.
+On "cannot": shakes his head.
+
+# md3gasp | Medium | the Hanuman comes at him
+Feels: terrified, clearly.
+
+# md3chant | Medium | his incantation, whispered, shaken
+Feels: frightened, a little.
+
+# md3A1 | Medium | he reassures the young man
+Feels: concerned, a little; polite, a trace.
+
+# md3A2 | Medium | the talisman water, gently
+Feels: concerned, a trace; polite, a little.
+
+# md3A3 | Medium | the seventh night: he is glad
+Feels: relieved, a little; polite, a trace.
+On "alright": nods.
+
+# md3B1 | Medium | unoffended
+Feels: calm, a little.
+
+# md3B2 | Medium | he offers a talisman all the same
+Feels: concerned, a little.
+
+# md3B3 | Medium | to his back, gently
+Feels: concerned, a little.
+
+# md3C | Medium | he gives him a talisman
+Feels: concerned, a trace; pensive, a trace.
+
+# md3D | Medium | he considers it, honestly
+Feels: pensive, a little.
+On "saw": nods.
+
+# md3D2 | Medium | his honest answer
+Feels: pensive, a little; polite, a trace.
+
+# md3D3 | Medium | warmly
+Feels: polite, a little; relieved, a trace.
+
+# THE MONK (Chad's own model): an old monk, still and kind; his face hardly moves, his eyes are on the one before him or lowered as he chants.
+
+# mk3chant | Monk | he leads the chant, his eyes lowered
+Feels: reverent, a little.

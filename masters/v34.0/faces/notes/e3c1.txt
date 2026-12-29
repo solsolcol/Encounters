@@ -1,0 +1,16 @@
+# notes/e3c1.txt: what each does with their face, line by line
+
+# THE MONK (Chad's own model): an old monk, still and kind; his face hardly moves, his eyes are on the one before him or lowered as he chants.
+
+# mk1come | Monk | he calls him forward
+Feels: calm, a little; polite, a trace.
+
+# mk1chant | Monk | the blessing, chanted
+Feels: reverent, a little.
+
+# mk1iti | Monk | the short Itipiso, chanted
+Feels: reverent, a little.
+
+# mk1teach | Monk | what he tells him after the blessing, gently
+Feels: calm, a little; concerned, a trace.
+On "don't": shakes his head.

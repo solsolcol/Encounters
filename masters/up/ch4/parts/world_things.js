@@ -245,6 +245,7 @@
     handH.position.set(-0.4, 1.95, R.zNear - 0.046);
     handH.rotation.z = -2.1;                     // just past seven, evening
     world.add(handH);
+    if (ctx.props) ctx.props.put(world, [0.31, 0.31, 0.035], [[-0.4, 1.95, R.zNear - 0.018, Math.PI]], 'clock', { with: [clockFace, clockRim], paint: { face: ctx.props.picture('ph_clock', { wait: 0xcfc4a8, rough: 0.55 }), rim: matWoodDark } });      // (v35.0, R316: hours, minutes, a turned rim; its two hands as they were)
 
     /* -------------------------------------------------- the home altar ---- */
     const homeAltar = new THREE.Group();

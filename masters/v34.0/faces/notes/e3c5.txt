@@ -43,3 +43,11 @@ Feels: concerned, a little.
 
 # ow5careful | Owner | the bundle tied again, handed over
 Feels: polite, a little; concerned, a trace.
+
+# THE MONK (Chad's own model): an old monk, still and kind; his face hardly moves, his eyes are on the one before him or lowered as he chants.
+
+# mk5teach | Monk | kindly, to him
+Feels: calm, a little; concerned, a trace.
+
+# mk5metta | Monk | the verse of the Metta Sutta, chanted
+Feels: reverent, a little.

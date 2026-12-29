@@ -107,7 +107,7 @@
                 Hanuman amulet on the owner's stand, the shop's people and the corridor's shopper, and the Hanuman he sees */
              'altarrow', 'altarrowfar', 'amushelf', 'traynear', 'trayfar', 'lersimask', 'hanuamulet', 'hanuamuletlod',
              'mstr_lpthuad', 'mstr_lptimpray', 'mstr_somdejtoh', 'mstr_lptimbench', 'mstr_achanmun', 'mstr_lpphiboon',
-             'owner', 'staffman', 'granny', 'botak', 'admintee', 'hanuman',
+             'ownerhf', 'e3c4faces', 'owner', 'staffman', 'granny', 'botak', 'admintee', 'hanuman',
              /* World T (CP8): the street's parked cars, CHAD'S lersi amulet, his Thao Wessuwan as the tray's second piece,
                 his naga coiled inside the third, the crystal ball (v22.1) — and the presences they call — the towkay */
              'cars', 'lersiamulet', 'lersiamuletlod', 'wessred', 'naga', 'towkay',
