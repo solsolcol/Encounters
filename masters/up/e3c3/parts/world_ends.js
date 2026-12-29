@@ -288,7 +288,7 @@
       radioOn = false; radioLed.visible = false;
       lpAmulet.visible = false; lpHalo.visible = false;
       if (ownerStool) { ownerStool.rotation.z = 0; ownerStool.position.y = 0; }
-      girlPhone.visible = false; danceTo = 0; danceHalt = false; filmG.visible = false;
+      girlPhone.visible = false; danceTo = 0; danceHalt = false; filmG.visible = false; if (ctx.kit && ctx.kit.far) ctx.kit.far(0);
       clockTo(10, 15);
       if (kit) kit.daylight(null, 0);
     }

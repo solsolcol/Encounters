@@ -4347,7 +4347,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       radioOn = false; radioLed.visible = false;
       lpAmulet.visible = false; lpHalo.visible = false;
       if (ownerStool) { ownerStool.rotation.z = 0; ownerStool.position.y = 0; }
-      girlPhone.visible = false; danceTo = 0; danceHalt = false; filmG.visible = false;
+      girlPhone.visible = false; danceTo = 0; danceHalt = false; filmG.visible = false; if (ctx.kit && ctx.kit.far) ctx.kit.far(0);
       clockTo(10, 15);
       if (kit) kit.daylight(null, 0);
     }
@@ -6520,7 +6520,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       bowing = null; chant = null; trance = null; celebrate = null; curTgt = 0; browseT0 = -1;
       galSeen.clear(); galUp = false; galIntro = false;          // v21.10: the masters' gallery unread again (v21.11: and introduced again)
       holdTill = 0;                                              // v21.21: nothing held
-      objWas = null; danceTo = 0; danceHalt = false; passerHeld = false; filmG.visible = false; passer.group.position.z = PASS.z;
+      objWas = null; danceTo = 0; danceHalt = false; passerHeld = false; filmG.visible = false; if (ctx.kit && ctx.kit.far) ctx.kit.far(0); passer.group.position.z = PASS.z;
       inc = null; sitB = null; walkB = null; bowB = null; roarDone = false; rite = false; jossHold(false);
       shrineRun++; shrDark = false;                              // (a warm still running belongs to the run before)
       girlPhone.visible = false;
