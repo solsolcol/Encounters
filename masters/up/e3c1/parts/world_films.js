@@ -57,6 +57,8 @@
       });
       r.culled = true;
     }
+    /* (v35.0, R319: the morning he walked out had the dawn of the temple's yard on it: a sun of its own, high on the right of the road, for the light and for every shade it throws) */
+    const ORD_SUN = [0.62, 0.66, 0.42], ORD_DAY = { stops: [[0.00, '#c9dbe6'], [0.30, '#a9c8e0'], [1.00, '#5f93c6']], bg: 0xb9cfde, fog: [0xc4d4de, 0.004], hemi: [0xe2edf8, 0x7d8468, 0.95], key: [0xffeccd, 2.1, ...ORD_SUN.map(v => v * 26)], fill: [0xc4d2e4, 0.25], stars: 0, moon: 0, sun: 0, clouds: 0 };
     const film = buildFilm();
     function buildFilm() {
       const root = new THREE.Group(); world.add(root);
@@ -127,8 +129,12 @@
           for (const s of [-1, 1]) fbox(0.16, 0.14, 70, s * 3.62, 0.05, -39, kerbM, ord); fbox(1.5, 0.08, 70, -5.0, 0.03, -39, pathM, ord); fbox(0.1, 0.1, 70, -5.8, 0.04, -39, kerbM, ord);
           const n = 150, G = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.7, 0.8), dull, n), M = new THREE.Matrix4(); for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1, z = -5 - hash(i, 21) * 67, w = 0.7 + hash(i, 22) * 0.9, h = 0.5 + hash(i, 23) * 1.1; M.makeScale(w, h, w).setPosition(s * ((s < 0 ? 6.5 : 4.7) + hash(i, 24) * 5), h * 0.33, z); G.setMatrixAt(i, M); } G.instanceMatrix.needsUpdate = true; G.computeBoundingSphere(); ord.add(G); ctx.props.clumps(G, { fog: false, tint: 0xc9e8a0, seed: 29, high: 1.35 });
           for (let i = 0; i < 4; i++) { const z = -12 - i * 17, p = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.1, 8.4, 10), poleM); p.position.set(4.35, 4.2, z); ord.add(p); const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 1.9, 8), poleM); arm.rotation.z = Math.PI / 2 - 0.16; arm.position.set(3.45, 8.52, z); ord.add(arm); fbox(0.72, 0.1, 0.26, 2.35, 8.68, z, poleM, ord).rotation.z = -0.1; fbox(0.24, 0.5, 0.2, 4.35, 0.75, z, poleM, ord); }
-          const far = tex((() => { const S = 256, [c, x] = cnv(S); x.fillStyle = '#cdd6dc'; x.fillRect(0, 0, S, S); for (let r = 0; r < 4; r++) { const y = r * 64; x.fillStyle = '#b9c6cf'; x.fillRect(0, y + 14, S, 34); x.fillStyle = '#dde4e8'; x.fillRect(0, y + 46, S, 12); for (let k = 0; k < 4; k++) { x.fillStyle = (r * 3 + k) % 5 ? '#93a7b6' : '#a9b8c3'; x.fillRect(k * 64 + 10, y + 18, 26, 24); x.fillStyle = '#e3e9ec'; x.fillRect(k * 64 + 22, y + 18, 2, 24); x.fillStyle = '#8297a8'; x.fillRect(k * 64 + 44, y + 16, 12, 30); } } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })());
-          for (const [x, z, w, h, ry, k] of [[-27, -66, 26, 15, 0.22, '#d6e2ea'], [4, -72, 22, 19, -0.1, '#dbe6ee'], [31, -63, 24, 14, -0.35, '#cfdce5'], [-52, -52, 24, 17, 0.7, '#d3dfe8'], [54, -48, 24, 16, -0.75, '#d3dfe8']]) { const t = far.clone(); t.needsUpdate = true; t.repeat.set(w / 14, h / 11); madeTex.push(t); const b = fbox(w, h, 6, x, h / 2, z, basic({ map: t, color: new THREE.Color(k).multiplyScalar(0.62) }), ord); b.rotation.y = ry; }
+          /* what stands at the end of it: blocks of flats over a line of rain trees, as behind every camp here (src/props/far.mjs); they were five boxes with blue bars */
+          ctx.props.far(ord, { fog: false, plain: true, seed: 19, gain: 0.78, at: [0, 0], blocks: [[-25, -70, 0.24, { w: 34, h: 17 }], [9, -74, -0.10, { w: 40, h: 21, rear: true }], [44, -62, -0.55, { w: 34, h: 17 }], [-56, -52, 0.80, { w: 34, h: 19, rear: true }]],
+            rows: [{ from: [-60, -58], to: [58, -60], n: 34, h: [6, 9.5], deep: 4 }, { from: [-34, -60], to: [-22, 14], n: 14, h: [7, 11], deep: 6 }, { from: [24, 14], to: [34, -58], n: 14, h: [7, 11], deep: 6 }] });
+          /* THE SUN ON THE ROAD OUT (Chad's R316, R319): morning, high on the right: the trees' shade lies across the tarmac in patches, and the lamps', the gate's and the hedge's */
+          road.material.color.set(0xb9bcc0); road.material.roughness = 0.95;
+          if (ctx.props.sun) ctx.props.sun(ord, { way: ORD_SUN, dark: 0.44, fog: false, trees: [[8.5, 1.0, 7.5, 4.0]], skip: (o) => o === boom || o.parent === boom, on: [{ at: [-8, 0.01, -34], u: [16, 0, 0], v: [0, 0, 42], px: 2048, edge: 0.0, soft: 0.05, dark: 1 }, { at: [-8, 0.01, -76], u: [16, 0, 0], v: [0, 0, 42], px: 1024, edge: 0.0 }] });
         });
         root.userData.boom = boom;
       }
@@ -524,7 +530,7 @@
         fplane(2.4, 0.3, 0.1, 2.3, 0, basic({ color: 0x3c3a37 }), planeOld, -Math.PI / 2, 0);
       }
       return { root, ord, off, ware, desk, plane, amuletSpin: () => amuletSpin, candleFl: () => candleFl,
-               boom: root.userData.boom, P: { ord: ord.position, off: off.position, ware: ware.position, desk: desk.position, plane: plane.position } };
+               ORD_DAY, boom: root.userData.boom, P: { ord: ord.position, off: off.position, ware: ware.position, desk: desk.position, plane: plane.position } };
     }
     /* the film's live paint: the code scrolls, the chart climbs, the phone lights */
     let codeAt = 0;

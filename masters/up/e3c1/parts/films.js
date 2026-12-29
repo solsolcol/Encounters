@@ -10,7 +10,7 @@
     const F = stage.film, P = F.P;
     const at = (o, x, y, z) => ({ x: o.x + x, y, z: o.z + z });
 
-    step(0, () => { armR.visible = false; F.boom.rotation.z = 0; if (F.amuletSpin()) F.amuletSpin().rotation.y = 0.3; });
+    step(0, () => { if (api.kit) api.kit.daylight(F.ORD_DAY, 0); armR.visible = false; F.boom.rotation.z = 0; if (F.amuletSpin()) F.amuletSpin().rotation.y = 0.3; });
     fade(0.0, 0.0, 1, 1);
     sfx(0.2, 'e3film', 0.85);
 
@@ -23,6 +23,7 @@
     tr(1.3, 4.3, k => { F.boom.rotation.z = -1.32 * k; }, smoothK);
     sfx(2.6, 'z1pro1');                               // 6.27 s → 8.87, under the dip (v18.6, Brian)
     fade(8.7, 9.4, 0, 1);
+    step(9.4, () => { if (api.kit) api.kit.daylight(null, 0); });      // (v35.0: the day of that road is its own)
 
     // 2 · THE OFFICE AT NIGHT (9.4 – 19.4)
     const HD = at(P.off, 1.3, 1.0, 0);
