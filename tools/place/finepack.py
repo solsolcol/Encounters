@@ -1,0 +1,6 @@
+"""finepack.py <folder of take.mjs with FINE=> <chapter>: its fine shadows for the engine: assets/fine_<chapter>.bin (what lies where), fine_<chapter>_<place>.webp (above: how much of the first lamp, the second, the sun; below: how much room there is about a point), exact, in thirty-two steps"""
+import sys, json, gzip, os, numpy as np; from PIL import Image
+D, ch = sys.argv[1:3]; A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/'); J = json.load(open(f'{D}/fine.json')); J = {k: v for k, v in J.items() if v}; t = 0
+for n, P in J.items():
+    a = np.fromfile(f'{D}/{n}.fout', np.uint8).reshape(P['h'], P['w'], 4).astype(np.float32) / 255; q = np.round(a * 32) / 32 * 255; im = np.vstack([q[..., :3], np.repeat(q[..., 3:], 3, 2)]); f = f'{A}fine_{ch}_{n}.webp'; Image.fromarray((im + .5).astype(np.uint8), 'RGB').save(f, lossless=True, quality=90, method=5); t += os.path.getsize(f); print(ch, 'place', n, P['w'], 'x', P['h'], os.path.getsize(f) // 1024, 'KB', len(P['things']), 'things, mean of', (a.mean((0, 1))).round(2))
+open(f'{A}fine_{ch}.bin', 'wb').write(gzip.compress(json.dumps(J, separators=(',', ':')).encode(), 9, mtime=0)); print(ch, len(J), 'places,', (t + os.path.getsize(f'{A}fine_{ch}.bin')) // 1024, 'KB in all')
