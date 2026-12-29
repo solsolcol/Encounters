@@ -8,7 +8,7 @@
    "1": {
     "name": "film",
     "k": 1.3,
-    "gain": 0.88
+    "gain": 0.91
    },
    "2": {
     "name": "film",
@@ -20,7 +20,7 @@
    }
   },
   "floor": 0.6,
-  "gain": 0.85
+  "gain": 0.8
  },
  "ch2": {
   "name": "lamps",
@@ -34,18 +34,19 @@
  "ch4": {
   "name": "lamps",
   "floor": 0.7,
-  "gain": 1.2,
+  "gain": 1.33,
   "at": {
    "3": {
     "name": "lamps",
     "floor": 0.7,
-    "gain": 1.43
+    "gain": 1.28
    }
   }
  },
  "ch5": {
   "name": "dawn",
-  "k": 0.9
+  "k": 0.9,
+  "gain": 0.94
  },
  "e2c1": {
   "name": "room",
@@ -88,7 +89,7 @@
   "name": "night",
   "glow": 0.7,
   "floor": 1.0,
-  "gain": 1.11
+  "gain": 1.27
  },
  "e2c5": {
   "name": "day",
@@ -105,19 +106,19 @@
   "at": {
    "1": {
     "name": "lamps",
-    "gain": 1.2
+    "gain": 1.27
    }
   }
  },
  "e3c3": {
   "name": "hall",
   "lee": 0.8,
-  "gain": 1.23,
+  "gain": 1.45,
   "at": {
    "1": {
     "name": "hall",
     "lee": 0.8,
-    "gain": 1.65
+    "gain": 1.81
    }
   }
  },
@@ -134,12 +135,12 @@
    "1": {
     "name": "lamps",
     "floor": 0.65,
-    "gain": 1.14
+    "gain": 1.31
    },
    "2": {
     "name": "lamps",
     "floor": 0.65,
-    "gain": 0.96
+    "gain": 0.92
    }
   }
  },
@@ -156,24 +157,30 @@
     "name": "day",
     "k": 1.2,
     "vignette": 0.12,
-    "gain": 1.01
+    "gain": 0.97
    },
    "2": {
     "name": "day",
     "k": 1.2,
     "vignette": 0.12,
-    "gain": 1.1
+    "gain": 1.14
    }
   }
  },
  "e4c4": {
   "name": "room",
   "lee": 0.8,
-  "gain": 1.3
+  "gain": 1.66
  },
  "e4c5": {
   "name": "room",
-  "gain": 1.09
+  "gain": 1.14,
+  "at": {
+   "1": {
+    "name": "room",
+    "gain": 1.26
+   }
+  }
  },
  "e5c1": {
   "name": "room",
@@ -182,7 +189,7 @@
    "1": {
     "name": "room",
     "lee": 0.8,
-    "gain": 1.15
+    "gain": 1.19
    }
   }
  },
@@ -190,17 +197,17 @@
   "name": "street",
   "k": 0.85,
   "lee": 0.8,
-  "gain": 1.42
+  "gain": 1.57
  },
  "e5c3": {
   "name": "lobby",
   "lee": 0.8,
-  "gain": 1.52,
+  "gain": 2.15,
   "at": {
    "2": {
     "name": "lobby",
     "lee": 0.8,
-    "gain": 1.64
+    "gain": 1.5
    }
   }
  },

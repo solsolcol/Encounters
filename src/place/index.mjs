@@ -52,7 +52,7 @@ const EVEN = `
   irradiance *= mix( 1.0, plWs, 0.55 * ( 1.0 - plGw ) );
 #ifdef STANDARD
 #if defined( RE_IndirectSpecular )
-  iblIrradiance *= mix( 1.0, plGk.y, plGw ) * mix( 1.0, plWs, 0.5 );      // (the grey studio's: what evened everything out)
+  iblIrradiance *= mix( 1.0, max( plGk.y, 0.8 ), plGw ) * mix( 1.0, plWs, 0.5 );      // (the grey studio's: little of it goes: many a model takes most of its light from there, as its chapter set it)
 #endif
 #endif
 #endif
