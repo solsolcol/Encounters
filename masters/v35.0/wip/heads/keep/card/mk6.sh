@@ -1,7 +1,0 @@
-# mk6.sh <address of the pack> : q made anew on p's commit: the pack's diff, its heads, his lighter body and his loose hairs
-. /root/env.sh; cd /root/heads; exec > mk6.log 2>&1; date; rm -rf up; mkdir up; curl -sSf -o up.tar "$1" && sha256sum up.tar | cut -c1-16 && tar xf up.tar -C up; cd q; rm -f .git/index.lock; git checkout -q -f HEAD; git clean -fdq -e node_modules -e dist .; T=$(git -C ../p rev-parse HEAD); git fetch -q --depth 1 origin $T && git checkout -q -f FETCH_HEAD; git log --oneline -1 | cut -c1-90; git apply --whitespace=nowarn --exclude='masters/v32.0/people/*' ../up/h6.diff && echo LAID; for f in /workspace/fcast/keep3/heads/*.glb /workspace/fcast/keep3/heads/faces-e5c4.json ../up/*.glb; do cp --remove-destination $f assets/; done
-python3 -I tools/assemble.py --chapter e5c4 2>&1 | tail -1 | cut -c60-240; cp ../hvar.mjs tools/gpu/; cp ../in/pagemem.mjs.txt tools/gpu/pagemem.mjs; python3 - <<'P'
-s=open('tools/gpu/hsame.mjs',encoding='utf-8').read(); a="const s = await p.evaluate(() => window.__shot());"; assert s.count(a)==1
-open('tools/gpu/hsame2.mjs','w',encoding='utf-8').write(s.replace(a,a+" if (process.env.ALSO) log(name, 'ALSO ' + await p.evaluate(js => String((0, eval)(js)), fs.readFileSync(process.env.ALSO, 'utf8')));"))
-P
-rm -rf dist; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../q.log 2>&1; echo "q BUILT $?"; cd ..; node door1.mjs /root/heads/q /root/heads/q/dist ch-q.js; date; echo MK_DONE
