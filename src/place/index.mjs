@@ -35,6 +35,10 @@ const SKIN = `
   float nr = 1.0 - smoothstep( 15.0, 22.0, length( vViewPosition ) ); vec3 t = texture( skT, u * skA.x, - 0.4 ).rgb; float w = textureLod( skT, u.yx * skA.x * 0.143 + 0.37, 3.0 ).r; float l = mix( 1.0, min( t.r * t.r * 4.0, 2.6 ), nr ), m = w * w * 4.0 - 1.0;      /* (beyond twenty metres a grain is finer than a point: only the wide look is left) */
   float d = ( 1.0 - plAO ) * skB.y * ( 0.55 + 0.45 * clamp( 1.4 - l, 0.0, 1.0 ) );
   diffuseColor.rgb *= max( 0.25, 1.0 + skA.y * ( l - 1.0 ) + skB.x * clamp( m, -0.8, 0.8 ) ) * ( 1.0 - d ); diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 1.0, 0.93, 0.84 ), min( 1.0, d * 1.5 ) );
+  
+#ifdef STANDARD
+  nr *= 1.0 - smoothstep( 0.2, 0.6, metalnessFactor ); l = mix( l, 1.0, 0.7 * smoothstep( 0.2, 0.6, metalnessFactor ) );      /* (steel is flat and even: a grain laid on it broke what it gives back into flakes of old paint, on the doors of a lift) */
+#endif
   if ( nr > 0.0 ) { vec2 q = ( t.gb * 2.0 - 1.0 ) * skA.z * nr; normal = normalize( normal + ( viewMatrix * vec4( T * q.x + B * q.y, 0.0 ) ).xyz ); }
 #ifdef STANDARD
   roughnessFactor = clamp( roughnessFactor * skA.w * ( 1.0 - 0.22 * ( l - 1.0 ) * step( 0.001, skA.y ) ) + d * 0.3, 0.08, 1.0 );
