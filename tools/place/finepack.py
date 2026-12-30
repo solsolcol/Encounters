@@ -1,10 +1,15 @@
 """finepack.py <folder of take.mjs with FINE=> <chapter>: its fine shadows for the engine: assets/fine_<chapter>.bin (what lies where), fine_<chapter>_<place>.webp (above: how much of the first lamp, the second, the sun; below: how much room there is about a point), exact, in thirty-two steps"""
 import sys, json, gzip, os, numpy as np; from PIL import Image
-D, ch = sys.argv[1:3]; A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/'); J = json.load(open(f'{D}/fine.json')); J = {k: v for k, v in J.items() if v}; t = 0
+D, ch = sys.argv[1:3]; A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/'); J = json.load(open(f'{D}/fine.json')); J = {k: v for k, v in J.items() if v}; t = 0; gone = 0
+# (a curved thing's flat scraps: a triangle or two of a plane's wall, of a mattress, taken for a flat face with a light of its own: they stood in it as dark splinters. What is made of many points keeps only faces of some size; the rest of it takes the light of the air about it, as its curved parts do)
+for P in J.values():
+    for q in P.get('things', []):
+        if q.get('c', 0) >= 400: k = len(q['f']); q['f'] = [f for f in q['f'] if f[9] * f[10] >= .45 and min(f[9], f[10]) >= .2]; gone += k - len(q['f'])
+    P['things'] = [q for q in P.get('things', []) if q['f']]
 for n, P in J.items():
     if P.get('film') and os.path.exists(f'{D}/{n}.film'):      # all the light of the place on the same sheet, as its square root; and each lamp's part in it
         q = np.fromfile(f'{D}/{n}.film', np.float32); e = q[:P['w'] * P['h'] * 3].reshape(P['h'], P['w'], 3); tail = q[P['w'] * P['h'] * 3:]; k = len(P['film']['own']); lit = e[e.max(2) > 0]; top = float(np.percentile(lit.max(1), 99.6)) if len(lit) else 1.0; P['film'] |= {'top': round(top ** .5, 4), 'sh': [round(float(v), 4) for v in tail[:k]], 'mean': round(float(tail[k]), 4), 'dr': round(float(tail[k + 1]), 3) if len(tail) > k + 1 else .5}
         f = f'{A}film_{ch}_{n}.webp'; Image.fromarray((np.sqrt(np.clip(e / top, 0, 1)) * 255 + .5).astype(np.uint8), 'RGB').save(f, quality=90, method=5); t += os.path.getsize(f); print(ch, 'place', n, 'film light', os.path.getsize(f) // 1024, 'KB, brightest', round(top, 2), 'mean', P['film']['mean'], 'lamps', P['film']['sh'], 'drawn', P['film']['dr'])
     if P.get('film') and P['film'].get('G'): old = f'{A}fine_{ch}_{n}.webp'; os.path.exists(old) and os.remove(old); continue      # (its light has the sun's shade in it: filmpack.py; the shadows of single lamps are in the light itself)
     a = np.fromfile(f'{D}/{n}.fout', np.uint8).reshape(P['h'], P['w'], 4).astype(np.float32) / 255; q = np.round(a * 32) / 32 * 255; im = np.vstack([q[..., :3], np.repeat(q[..., 3:], 3, 2)]); f = f'{A}fine_{ch}_{n}.webp'; Image.fromarray((im + .5).astype(np.uint8), 'RGB').save(f, lossless=True, quality=90, method=5); t += os.path.getsize(f); print(ch, 'place', n, P['w'], 'x', P['h'], os.path.getsize(f) // 1024, 'KB', len(P['things']), 'things, mean of', (a.mean((0, 1))).round(2))
-open(f'{A}fine_{ch}.bin', 'wb').write(gzip.compress(json.dumps(J, separators=(',', ':')).encode(), 9, mtime=0)); print(ch, len(J), 'places,', (t + os.path.getsize(f'{A}fine_{ch}.bin')) // 1024, 'KB in all')
+open(f'{A}fine_{ch}.bin', 'wb').write(gzip.compress(json.dumps(J, separators=(',', ':')).encode(), 9, mtime=0)); print(ch, len(J), 'places,', (t + os.path.getsize(f'{A}fine_{ch}.bin')) // 1024, 'KB in all;', gone, 'scraps of curved things left to the air')

@@ -3,7 +3,7 @@ import sys, json, os, numpy as np, cv2; D, N, O = sys.argv[1:4]; CUT = float(sys
 def f(n): global o; v = np.frombuffer(b, np.float32, n, o); o += n * 4; return v
 def u(n): global o; v = np.frombuffer(b, np.uint32, n, o); o += n * 4; return v
 lo = f(3).copy(); cell = float(f(1)[0]); dims = u(3).copy(); nt, nl, ne = (int(v) for v in u(3)); f(3); f(3); f(1); f(6); T = f(nt * 16).reshape(nt, 16).copy(); LV = f(nl * 14).reshape(nl, 14).copy(); eyes = f(ne * 3).reshape(ne, 3); hi = lo + dims * cell; P = T[:, :9].reshape(-1, 3, 3)
-e0, e1 = eyes.min(0) - 14, eyes.max(0) + 14; lo2, hi2 = np.maximum(lo, e0), np.minimum(hi, e1); W, H = hi2[0] - lo2[0], hi2[2] - lo2[2]; K = float(sys.argv[5]) if len(sys.argv) > 5 else min(150, 1500 / max(W, H)); im = np.full((int(H * K) + 1, int(W * K) + 1, 3), 24, np.uint8); fl = float(np.median(eyes[:, 1])) - 1.6
+e0, e1 = eyes.min(0) - 14, eyes.max(0) + 14; lo2, hi2 = np.maximum(lo, e0), np.minimum(hi, e1); W, H = hi2[0] - lo2[0], hi2[2] - lo2[2]; K = float(sys.argv[5]) if len(sys.argv) > 5 else min(150, float(os.environ.get('PXW', 1500)) / max(W, H)); im = np.full((int(H * K) + 1, int(W * K) + 1, 3), 24, np.uint8); fl = float(np.median(eyes[:, 1])) - 1.6
 top = P[:, :, 1].max(1); ok = (P[:, :, 1].min(1) < fl + CUT) & (P[:, :, 0].max(1) > lo2[0]) & (P[:, :, 0].min(1) < hi2[0]) & (P[:, :, 2].max(1) > lo2[2]) & (P[:, :, 2].min(1) < hi2[2]); Q, tp, C, E = P[ok], top[ok], T[ok, 10:13], T[ok, 13:16].sum(1); n = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0]); up = np.abs(n[:, 1]) / np.maximum(np.linalg.norm(n, axis=1), 1e-9)
 for i in np.argsort(np.minimum(tp, fl + CUT)):
     if tp[i] > fl + CUT and up[i] > .5: continue

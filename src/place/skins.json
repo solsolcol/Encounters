@@ -709,7 +709,7 @@
 "matWood|4a2a18/0.55/0": "wood",
 "matRedD|5a1009/0.6/0": "wall",
 "matDado|ffffff/0.55/0/m": "wall v=0.45",
-"fmWall|b0a693/0.96/0/m": "wall v=0.45",
+"fmWall|b0a693/0.96/0/m": "wall v=0.45 bare=1",
 "matRed|8e1d14/0.5/0": "wall",
 "fmCeil|cac4b6/0.99/0": "wall",
 "fmFloor|ffffff/0.6/0.02/m": "cement v=0.3 n=0.5 w=0.25",

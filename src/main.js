@@ -1345,7 +1345,7 @@ applyDaylight();          // whichever chapter booted — ch1's night is the def
    download must cost the player nothing but the art.                      */
 /* (v35.0) what is made for the look laid over an older chapter is thrown by its own dice (src/place/dice.mjs): its papers and smoke lie where they lay */
 const own24 = (f) => (LOOK24[Object.keys(window.__CHAPTERS__).find(k => window.__CHAPTERS__[k] === CH)] ? ownDice(f) : f)();
-const ownPicture = (name, mime = 'image/webp') => assetBytes(name, true).then(b => createImageBitmap(new Blob([b], { type: mime }))).then(ownDice(im => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t; })).catch(() => null);
+const ownPicture = (name, mime = 'image/webp') => assetBytes(name, true).then(b => createImageBitmap(new Blob([b], { type: mime }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then(ownDice(im => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t; })).catch(() => null);
 function loadImageTexture(name, mime = 'image/webp') {
   return assetBytes(name, true)
     .then(bytes => createImageBitmap(new Blob([bytes], { type: mime })))
