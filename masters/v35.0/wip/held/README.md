@@ -1,5 +1,7 @@
 # Held: chapter 5 and episode 4, as they are live (29 Dec 2026)
 
+**SINCE BUILD 299 (30 Dec 2026):** chapter 5 is held no longer: his own shake is back in its ending B, all five films have his cameras (his.mjs) and the motion check finds nothing new. The new look (light, surfaces, film colour) is in all six; what still waits here is episode 4's CAMERAS: its five files are built to the byte as they are live (build.py: they get no paint names).
+
 Everything of the new look for these six is made (light, surfaces, shadows, clouds, film colour, the hand, props for chapter 5) and lies here; they are built as build 285 has them until one question is settled.
 
 **The question.** R307: his cameras are his, and `tools/lens/his.mjs` stops a build that moved one. The motion check (R112) stops a build whose lens jumps in one picture, and his own quick turns of the head in these six do (in the live build they were slowed by me: that is what R307 undid). Both cannot be kept in these six.
