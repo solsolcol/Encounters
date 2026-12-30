@@ -1,6 +1,24 @@
 """filmcalib.py <told.json of filmpairs.py> <folder of folders of take.mjs> [write] [how much of what is off, 1]: EVERY ROOM AS BRIGHT, AND OF THE COLOUR, HE HAD IT, by measure (R348, 30 Dec 2026: "Dont be half assed"): filmpack.py sets a place by what its light should come to; here the pictures themselves are read, before and now, and each place, each of its hours, is moved to where his picture of it stood (a bright one a little less, so that nothing of it is burnt; `up`: mine, after looking: a morning that read as an evening),
 three quarters of the way to its colour (a green gloom stays green; what is warm near a lamp and cool by a window stays so), and one whose dark corners sank to black is given more of what is thrown back. Written into tools/place/lamps.json ("film": {"<place>[.<hour>]": {"bright", "fill", "tint", "sat"}}); then filmpack.py again, pictures again, and here again, until nothing is far off (it says how far)."""
 import sys, json, os, numpy as np; R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); T = json.load(open(sys.argv[1])); D = sys.argv[2]; STEP = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0; F = R + '/tools/place/lamps.json'; J = json.load(open(F)); far = 0; GF = R + '/src/place/filmgain.json'; FG = json.load(open(GF)); NM = {'opening': 'intro', 'A': 'endA', 'B': 'endB', 'C': 'endC', 'D': 'endD'}; W = np.array([.2126, .7152, .0722])
+if 'own' in sys.argv:      # ONLY EACH FILM'S OWN STRENGTH (30 Dec 2026): nothing packed again: how much brighter or darker a film of a place, or the playing between them, must stand to be as bright as he had it, into src/place/filmgain.json, which the game reads as it goes. Colour is left to the place itself: a film whose few pictures were full of a red altar was given a green tint for it, and its walls stood teal (R343: one look). SKIP="<picture> ..": taken in the blink of a flash
+    skip = set(os.environ.get('SKIP', '').split())
+    for c, P in sorted(T.items()):
+        for p, L in sorted(P.items()):
+            fs = {}
+            for x in L:
+                if x[1] > .12 and x[0] not in skip: f_ = x[0].split('-')[1]; fs.setdefault(NM.get(f_, f_), []).append(x)
+            for f_, Y in sorted(fs.items()):
+                y = np.average([z[2:20] for z in Y], 0, weights=[z[1] for z in Y]); wf = (y[0] if y[0] < .3 else .3 + (y[0] - .3) * .92) * J.get(c, {}).get('film', {}).get(p, {}).get('up', 1); res = float(np.log(max(wf, .012) / max(y[9], .012))); o = (FG.get(c, {}).get(p, {}).get(f_) or [1])[0]; far += abs(res) > .15
+                g = 1.0 if abs(o - 1) < .06 and abs(res) < .08 else float(np.clip(o * np.exp(1.6 * STEP * (res if abs(res) > .05 else 0)), .6, 1.6)); FG.setdefault(c, {}).setdefault(p, {})[f_] = [round(g, 3), 1, 1, 1]
+                if abs(res) > .15: print(c, p, f_, '%d pictures, his %.2f, now %.2f, its strength %.2f -> %.2f' % (len(Y), y[0], y[9], o, g))
+    for c in list(FG):
+        for p in list(FG[c]):
+            FG[c][p] = {f_: v for f_, v in FG[c][p].items() if v[0] != 1}
+            if not FG[c][p]: FG[c].pop(p)
+        if not FG[c]: FG.pop(c)
+    if 'write' in sys.argv: json.dump(FG, open(GF, 'w'), separators=(',', ':'))
+    print(far, 'films further than a sixth off'); sys.exit(0)
 for c, P in sorted(T.items()):
     try: fine = json.load(open(f'{D}/{c}/fine.json'))
     except Exception: continue
