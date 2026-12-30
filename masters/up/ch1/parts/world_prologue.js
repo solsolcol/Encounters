@@ -745,7 +745,7 @@
         act.time = Math.max(0, Math.min(d - 1e-4, tt));
       }
       boyMixer.update(0);
-      { const z = boy.position.z - MEM.z, p = memRoot.visible ? (Math.abs(z) < 15 ? 0 : Math.abs(z - POCKET_Z[2]) < 18 ? 2 : -1) : -1; boyShadow.visible = !(p >= 0 && sunP[p]); }      // (v35.0: where the sun throws his own shade, the painted one under him goes: it lay a step before his feet)
+      { const z = boy.position.z - MEM.z, p = memRoot.visible ? (Math.abs(z) < 15 ? 0 : Math.abs(z - POCKET_Z[2]) < 18 ? 2 : -1) : -1; boyShadow.visible = !(p >= 0 && sunP[p]); if (FARG) FARG.visible = !(memRoot.visible && ctx.camera && ctx.camera.matrixWorld.elements[12] < MEM.x + 16); }      // (v35.0: where the sun throws his own shade, the painted one under him goes: it lay a step before his feet)
       boyPalmApply(a, ta, b, tb, k);              // v6.11: the forearm and the hand, set absolutely, turned when a film asks
       /* v6.6: GROUNDED PER FRAME (Chad: "his feet sunken into the ground").
          He was grounded once, from the look take's frame 2.6; the pick take

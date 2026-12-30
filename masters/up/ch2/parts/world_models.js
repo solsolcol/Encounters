@@ -184,7 +184,8 @@
     /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") THE BEDROOM IS A BOY'S. Bare walls, a bare ceiling and four pieces of furniture before; now what such a room has, with real, scanned things (Poly Haven, CC0; src/props `dress`) and what every flat has made properly (src/props/home.mjs). Nothing of his is moved or gone; what is new stands against the walls and on what stood there, off every way he walks */
     let cloth2_ = null; function cloth2() { return cloth2_ || (cloth2_ = new THREE.MeshStandardMaterial({ color: 0xcfc7bb, roughness: 0.94, side: THREE.DoubleSide })); }
     if (ctx.props && ctx.props.told.on) { const PR = ctx.props, H = Math.PI / 2, P2 = PR.picture, N = -R.z;
-      PR.paint(matFloor, 'ph_terrazzo', { repeat: [0.8, 0.8], rough: 0.36 }); matWall.map = null; matWall.color.set(0x6b6f76);
+      PR.paint(matFloor, 'ph_terrazzo', { repeat: [0.8, 0.8], rough: 0.36, tint: 0xd6e1ff });
+      /* (30 Dec 2026, Chad's R360, "Some chapters look completely off from what i intended": here his wall had been given a paint of mine, two to four times as light as his, and the room was another room. His wall is his again, its colour to the point; the scan gives it its grain and nothing else: skins.json) */
       PR.put(world, [0.44, 1.42, 0.085], [[-0.92, WIN.top + 0.14 - 0.70, N + 0.21]], 'drape', { seed: 11, folds: 5, paint: { drape: cloth2(), rod: 0x3a2a20 }, rail: [-0.28, 1.88] });
       PR.put(world, [R.x * 2, 0.07, 0.07], [[0, R.h - 0.035, N + 0.035, 0], [0, R.h - 0.035, R.z - 0.035, Math.PI]], 'cove', { paint: { wall: matCeil } }); PR.put(world, [R.z * 2, 0.07, 0.07], [[-R.x + 0.035, R.h - 0.035, 0, H], [R.x - 0.035, R.h - 0.035, 0, -H]], 'cove', { paint: { wall: matCeil } });
       PR.dress(world, [

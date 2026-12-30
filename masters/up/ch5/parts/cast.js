@@ -147,7 +147,7 @@
     let maMixer = null;
     /* v35.0 (R238 to R242): THE TANG-KI AND MA STAND, WALK AND TURN AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. He set off, stopped and came round in one picture, eight times in the four endings and the opening */
     if (ctx.lib) { const him = { group: tangki, get mixer() { return tangMixer; }, get ready() { return !!tangMixer; } }, her1 = { group: ma, get mixer() { return maMixer; }, get ready() { return !!maMixer; } };
-      ctx.lib.people(THREE, { who: { tangki: { P: () => him, not: ['play'], rock: true, seed: 31, leg: 0.5 }, mother: { P: () => her1, not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
+      ctx.lib.people(THREE, { who: { tangki: { P: () => him, not: ['play'], rock: true, seed: 31, leg: 0.5 }, mother: { P: () => (maNew ? null : her1), /* (the new mother walks, stops and looks by herself: src/people/mum.mjs) */ not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
     /* her four retargeted clips (see ch2 for the bake). Same tiny interface:
        a scene names a clip, a negative rate runs it backwards. */
     let maActs = null, maCur = null, maIdleBuiltin = null, maHead = null, maNew = null;      // (maNew: v35.0, Chad's R356: src/people/mum.mjs)

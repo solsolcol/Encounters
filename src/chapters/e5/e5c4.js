@@ -11908,19 +11908,19 @@ float txR = 0.0; { vec3 c = diffuseColor.rgb; float l = max(c.r, max(c.g, c.b)),
          the sea with its ships; a picture made for it, w54view, its top fifth faded into the sky), on a curved wall 60 m out
          round the living room, 130 degrees of it facing the glass, its horizon at his eye: drawn as it is (no light, no fog),
          behind everything of the flat. Unseen until its picture lands (v4.7) */
-      const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
+      const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 64, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
         const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
-        /* (v35.0: every shot on his balcony looks along it, to the left of the glass, and the picture ended there in the middle of the sky, a straight edge beside his head: the wall it is on is turned that way by 14 degrees, and its two ends go into the haze) */
-        const TO = 14 * Math.PI / 180, ends = new Float32Array((N + 1) * 8);
-        for (let i = 0; i <= N; i++) { const th = A - 2 * A * i / N - TO, x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
-          pos.set([x, top, z, x, bot, z], i * 6); { const a = smo(c01(Math.min(i, N - i) / 2)); ends.set([1, 1, 1, a, 1, 1, 1, a], i * 8); } uv.set([i / N, 0, i / N, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+        /* (v35.0: every shot on his balcony looks along it, to the left of the glass, and the picture ended there in the middle of the sky, a straight edge beside his head. 30 Dec 2026, Chad's R360: it stands where he had it, the block with the washing beside Ryan's head as in his own shots (I had turned the whole picture by 14 degrees, and it was gone); past its two ends it goes on, itself in a mirror, for 24 degrees, and fades into the haze) */
+        const AX = A + 24 * Math.PI / 180, ends = new Float32Array((N + 1) * 8);
+        for (let i = 0; i <= N; i++) { const th = AX - 2 * AX * i / N, u9 = (A - th) / (2 * A), x = C[0] + R * Math.sin(th), z = C[1] + R * Math.cos(th);
+          pos.set([x, top, z, x, bot, z], i * 6); { const a = smo(c01(Math.min(i, N - i) / 2)); ends.set([1, 1, 1, a, 1, 1, 1, a], i * 8); } uv.set([u9, 0, u9, 1], i * 4); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
         const geo = own(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.BufferAttribute(ends, 4)); geo.setIndex(idx);
         const m = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, vertexColors: true, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }); mats.push(m);
         const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
         if (!have('w54view')) waiting.add('w54view');
         else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
           if (!tx) { console.warn('e5c4 world: the view from his balcony did not load: the morning keeps the plain sky'); return; }
-          tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); m.map = tx; m.needsUpdate = true; q.visible = true; })
+          tx.flipY = false; tx.wrapS = THREE.MirroredRepeatWrapping; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; madeTex.push(tx); m.map = tx; m.needsUpdate = true; q.visible = true; })
           .catch(() => { parsePend = Math.max(0, parsePend - 1); }); }
         /* (build 75's balcony shots: looking down from his balcony past the picture's side and under its foot, the lens saw the
            sky's bare white below the city, a white curve at the frame's foot round Ryan. Behind the picture, all round and down to
