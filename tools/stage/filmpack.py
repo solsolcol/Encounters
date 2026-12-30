@@ -1,0 +1,82 @@
+"""filmpack.py <folder of take.mjs> <chapter> [place ...]: HIS PLACE'S LIGHT LAID TOGETHER AND PACKED FOR THE ENGINE (Chad's R341 to R348). filmroom.py worked out in Blender what each thing that gives light there gives by itself (<n>.film.npz: the sky, what is drawn giving light, each of his own lamps); here they are laid together as a room really is lit: BY WHAT CAN BE SEEN GIVING LIGHT THERE, not from everywhere at once.
+   WHAT GIVES HOW MUCH: a lamp of his that hangs where a tube, a bulb, a sign is drawn was standing in for it: the tube gives that light now, as long and as soft as it is, and the lamp hardly any; a lamp with nothing drawn near it stays as he set it; the sky as strong as he set the even light, only where it can come in; the even light that came through every wall is gone but for a twentieth. The first try fitted the layers to his flat picture and came out as flat
+   as before (29 Dec 2026: the cookhouse).  HOW BRIGHT: as a camera would be set: a middle grey near the lens stands about as bright as it stood in his picture where that was dark, less where that was burnt (a floor whose speckle had gone white). Through the film's curve (src/place/curve.mjs).  HIS OWN WORD, or mine after looking, goes before all of it: tools/place/lamps.json "<chapter>": {"film": {"<n>": {"drawn": 1.4, "L0": 0.8, "sky": 1, "even": 0.1, "bright": 1.1}}}.
+     Written: <OUT: assets>/film_<chapter>_<n>.webp (the light on the flat things' sheet, its square root), film_<chapter>.bin (the grid in the air), and in <folder>/fine.json what the engine needs: then finepack.py <folder> <chapter>
+     /home/user/bpyenv/bin/python tools/stage/filmpack.py /tmp/film/e2c2 e2c2"""
+import sys, os, json, math, gzip, struct, runpy, numpy as np; D, CH = sys.argv[1:3]; WANT = sys.argv[3:]; R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.environ.get('OUT') or R + '/assets'; J = json.load(open(f'{D}/fine.json')); PLAN = (json.load(open(f'{R}/tools/place/lamps.json')).get(CH) or {}).get('film') or {}; sys.path.insert(0, os.path.join(R, 'tools/stage')); from kit import clean; from PIL import Image; from scipy.ndimage import gaussian_filter; A = np.array
+lum = lambda v: v @ A([.2126, .7152, .0722]); enc = lambda v: np.where(v <= .0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - .055)
+def his(c): x = c * 1.42 / .6; return enc(np.clip((x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081), 0, 1))
+def film(c): x = np.clip(((np.log2(np.maximum(c, 1e-10)) + 2.473931) * 1.2 - 2.473931 + 12.47393) / 16.499999, 0, 1); return enc(np.clip(15.5 * x ** 6 - 40.14 * x ** 5 + 31.96 * x ** 4 - 6.868 * x ** 3 + .4298 * x ** 2 + .1191 * x - .00232, 0, 1) ** 2.2)
+def wanted(d): return np.where(d < .2, d + .015 * (1 - d / .2), .2 + (d - .2) * .7)
+airs, blob = [], b''
+for n in sorted(J, key=int):
+    if not J[n] or (WANT and n not in WANT) or not os.path.exists(f'{D}/{n}.film.npz'): continue
+    keep = sys.argv; sys.argv = ['x', D, n]; G = runpy.run_path(f'{R}/tools/stage/filmroom.py', run_name='x'); sys.argv = keep; W, H, CF, CI, LV, T, even, eyes, three, sky, gnd, WAY = (G[k] for k in ('W', 'H', 'CF', 'CI', 'LV', 'T', 'even', 'eyes', 'three', 'sky', 'gnd', 'WAY')); F = np.load(f'{D}/{n}.film.npz'); names = [k.split('|')[0] for k in F.files if k.endswith('|sheet')]; full = np.zeros((H, W), bool)
+    if not names: continue                                                                          # (a place made whole as a model: its light came with it)
+    for x, y, w, h in CI: full[y + 2:y + h - 2, x + 2:x + w - 2] = True
+    L = {k: np.where(full[..., None], F[k + '|sheet'].astype(np.float32), 0) for k in names}; vis = (np.fromfile(f'{D}/{n}.fout', np.uint8).reshape(H, W, 4)[..., 2] / 255.0) if os.path.exists(f'{D}/{n}.fout') else np.ones((H, W)); ao = (np.fromfile(f'{D}/{n}.fout', np.uint8).reshape(H, W, 4)[..., 3:] / 255.0) if os.path.exists(f'{D}/{n}.fout') else np.ones((H, W, 1))
+    # points of every face, the nearer to where he looks from the more they count
+    PT, NR, YX, WT = [], [], [], []
+    for c, (x, y, w, h) in zip(CF, CI):
+        k = max(1, int(math.sqrt((w - 4) * (h - 4)) // 14)); ys, xs = np.mgrid[y + 2:y + h - 2:k, x + 2:x + w - 2:k]; ys, xs = ys.ravel(), xs.ravel(); a = (xs - x - 1.5) / c[14]; b = (ys - y - 1.5) / c[14]; P = c[0:3] + a[:, None] * c[3:6] + b[:, None] * c[6:9]; PT.append(P); NR.append(np.repeat(c[9:12][None], len(P), 0)); YX.append(np.stack([ys, xs], 1)); d = np.min(((P[:, None] - eyes[None, ::max(1, len(eyes) // 60)]) ** 2).sum(2), 1); WT.append(k * k / c[14] ** 2 / (1 + d * .06))
+    PT, NR, YX, WT = map(np.concatenate, (PT, NR, YX, WT)); av = lambda v: float(np.average(v, weights=WT)); at = lambda a: a[YX[:, 0], YX[:, 1]]; ky = (.5 + .5 * NR[:, 1])[:, None]; ev = even[3:6] * (1 - ky) + even[0:3] * ky; own = [three(l, PT, NR) for l in LV]; y0 = lum(ev + sum(own, np.zeros_like(ev))); m = {k: av(lum(at(L[k]))) for k in names}; p = [av(lum(o)) for o in own]
+    # which of his lamps hang where something is drawn that gives light
+    em = T[:, 13:16].sum(1) > 0; ce = T[em][:, :9].reshape(-1, 3, 3).mean(1) if em.any() else np.zeros((0, 3)); near = [len(ce) > 0 and l[0] != 0 and float(np.sqrt(((ce - l[1:4]) ** 2).sum(1).min())) < 1.5 for l in LV]; comp = sum(p[i] for i in range(len(LV)) if near[i]); P_ = PLAN.get(str(n), {}); wt = {}
+    for k in names: wt[k] = 1.0 if k == 'sky' else (float(np.clip(.6 * comp / max(m[k], 1e-4), .4, 12)) if comp > 0 else 1.0) if k == 'drawn' else float(np.mean([.5 if near[int(i)] and m.get('drawn', 0) > 0 else 1.0 for i in k[1:].split('+')]))
+    wt = {k: float(P_.get(k, v)) for k, v in wt.items()}; up = np.zeros((H, W, 1), np.float32); on = np.zeros((H, W), bool)
+    for c, (x, y, ww, hh) in zip(CF, CI): up[y:y + hh, x:x + ww] = .5 + .5 * c[10]; on[y:y + hh, x:x + ww] = True
+    # THE HOURS OF A PLACE: a chapter may look at one room by day and again with its lamps out (hours.json: how strong each lamp and the even light were in each film). Films whose light is much alike are one hour; each hour has its own light, its own exposure
+    HR = (json.load(open(f'{D}/hours.json')) if os.path.exists(f'{D}/hours.json') else {}).get(str(n)); c0 = A([max(1e-6, float(lum(l[7:10]))) for l in LV]); h0 = max(1e-6, float(lum(A(J[n]['film']['he'][:3])))); base = [float(v) for v in ([h0] + list(c0))]; lay = {k: m[k] * wt[k] for k in names}
+    def ratios(e, r): return {k: e if k == 'sky' else (float(sum(p[i] * r[i] for i in range(len(LV)) if near[i]) / comp) if comp > 0 else 1.0) if k == 'drawn' else float(np.mean([r[int(i)] for i in k[1:].split('+')])) for k in names}
+    groups = []
+    for fm, bb in sorted((HR or {'by': {}})['by'].items(), key=lambda q: -q[1]['n']):
+        e = min(6.0, (bb['he'][1] + .02) / (h0 + .02)); r = [min(6.0, (bb['L'][i][1] if i < len(bb['L']) else 0) / c0[i]) for i in range(len(LV))]; v = ratios(e, r); v = A([lay[k] * v[k] for k in names]); 
+        g9 = next((q for q in groups if np.abs(q['v'] - v).sum() < .3 * max(q['v'].sum(), v.sum())), None)
+        if g9: g9['f'].append(fm); g9['n'] += bb['n']
+        else: groups.append({'v': v, 'f': [fm], 'n': bb['n'], 'e': e, 'r': r})
+    if not groups: groups = [{'f': [], 'n': 1, 'e': 1.0, 'r': [1.0] * len(LV)}]
+    groups = [q for q in sorted(groups, key=lambda q: -q['n']) if q['n'] >= 3 or q is groups[0]][:4]; hours = []
+    for hi, gq in enumerate(groups):
+        ra = ratios(gq['e'], gq['r']); w_ = {k: wt[k] * ra[k] for k in names}; ow = [o * r for o, r in zip(own, gq['r'])]; ev_, e6 = ev * gq['e'], even * gq['e']; y0 = lum(ev_ + sum(ow, np.zeros_like(ev))); sun = sum((o for o, l in zip(ow, LV) if l[0] == 0), np.zeros_like(ev)); PH = P_ if hi == 0 else {**P_, **(PLAN.get(f'{n}.{hi}', {}))}
+        E = np.maximum(clean(sum(L[k] * w_[k] for k in names), full), 0)
+        # (nothing in a real room is black: what is thrown back and back again reaches under every table; six bounces of these colours leave a ceiling under a round lamp at nothing. A share of the place's own mean, in the colour of his even light, less where there is no room for it)
+        s1 = lum(sun) * at(vis); fill = float(PH.get('fill', .17)) * av(lum(at(E)) + s1); fk = fill / max(1e-6, av(lum(ev_))); E = E + (e6[3:6] * (1 - up) + e6[0:3] * up) * fk * (.35 + .65 * ao); e1 = lum(at(E)); hd = av(his(.4 * y0 / math.pi)); want = float(wanted(np.float64(hd))) * float(PH.get('bright', 1)); g0, g1 = .05, 80.0
+        for _ in range(40):
+            g = math.sqrt(g0 * g1)
+            if av(film(.4 * (e1 + s1) * g / math.pi)) < want: g0 = g
+            else: g1 = g
+        g = float(np.clip(g, .1, 40)); E = np.maximum(E * g, 0); S9 = E.sum(2); top = max(1e-4, float(np.percentile(S9[full], 99.7))); f = f'{OUT}/film_{CH}_{n}' + (f'_{hi}' if hi else '') + '.webp'
+        # HOW IT IS KEPT: how much light (its square root, in 256 steps, the step's edge scattered so that a slow gradient on a wall shows no rings), which colour (two shares, smoothed within each face), and how much of the sun gets there; to the bit, no lossy picture (its blocks stood on the cookhouse's wall as pale patches)
+        r9 = np.stack([E[..., 0], E[..., 2]], 2) / np.maximum(S9, 1e-6)[..., None]
+        for x, y, w, h in CI:
+            q9 = r9[y:y + h, x:x + w]
+            for c in (0, 1): q9[..., c] = gaussian_filter(q9[..., c], 5, mode='nearest')
+        Y9 = np.clip(np.sqrt(np.clip(S9 / top, 0, 1)) * 255 + np.random.default_rng(7).random(S9.shape), 0, 255); sm = np.round(vis * 15) / 15 * 255 if any(l[0] == 0 for l in LV) else np.full(S9.shape, 255.0); Y9[~on] = 0; r9[~on] = 0; sm[~on] = 255
+        Image.fromarray(np.dstack([Y9, r9[..., 0] * 255 + .5, r9[..., 1] * 255 + .5, sm]).clip(0, 255).astype(np.uint8), 'RGBA').save(f, lossless=True, quality=70, method=4, exact=True)
+        # each lamp's part of it: what is drawn goes with the lamps that stood in for it
+        tot = max(1e-9, sum(m[k] * w_[k] for k in names) + fill); part = np.zeros(len(LV)); dr = m.get('drawn', 0) * w_.get('drawn', 0)
+        for k in names:
+            if k[0] == 'L':
+                ids = [int(i) for i in k[1:].split('+')]; s_ = A([max(1e-9, p[i] * gq['r'][i]) for i in ids])
+                for i, v in zip(ids, s_ / s_.sum()): part[i] += m[k] * w_[k] * v / tot
+        cn = sum(p[i] * gq['r'][i] for i in range(len(LV)) if near[i])
+        if cn > 0:
+            for i in range(len(LV)): part[i] += (dr / tot) * p[i] * gq['r'][i] / cn if near[i] else 0
+            dr = 0
+        rest = max(1e-6, 1 - part.sum()); hours.append({'f': gq['f'], 'top': round(top ** .5, 4), 'sh': [round(float(v), 4) for v in part], 'dr': round(min(1.0, dr / tot / rest), 3), 'G': round(g, 3), 'Q': round(float(np.clip(av(e1 + s1) * g / max(1e-6, av(y0)), .2, 6)), 3), 'e': round(gq['e'], 4), 'r': [round(float(v), 4) for v in gq['r']]})
+        # the air: the mean of its fourteen sides, and mostly from where (exact for light from one side, and for light from all round)
+        q14 = A([1 / 15] * 6 + [3 / 40] * 8); V = sum(F[k + '|air'].astype(np.float32) * w_[k] for k in names); kv = (.5 + .5 * WAY[:, 1])[None, :, None]; V = (V + (e6[3:6] * (1 - kv) + e6[0:3] * kv) * fk) * g; C = (V * q14[None, :, None]).sum(1); l_ = lum(V); d = 1.5 * (l_[..., None] * q14[None, :, None] * WAY[None]).sum(1) / np.maximum(lum(C), 1e-7)[:, None]; ln = np.linalg.norm(d, axis=1); d *= np.minimum(1, .985 / np.maximum(ln, 1e-6))[:, None]; nx, ny, nz = (int(v) for v in F['n3']); good = (F['ins'] <= 3).reshape(nz, ny, nx); q = np.concatenate([C, d], 1).reshape(nz, ny, nx, 6).astype(np.float64); q[~good] = 0; ok = good.astype(np.float64)
+        for _ in range(12):                                                                            # (a point inside a thing takes what is round the thing)
+            if (ok > 0).all(): break
+            s9, w9 = np.zeros_like(q), np.zeros_like(ok)
+            for ax in range(3):
+                for sh in (1, -1):
+                    r = np.roll(q * ok[..., None], sh, ax); t = np.roll(ok, sh, ax); e = [slice(None)] * 3; e[ax] = 0 if sh == 1 else -1; r[tuple(e)] = 0; t[tuple(e)] = 0; s9 += r; w9 += t
+            nw_ = (ok == 0) & (w9 > 0); q[nw_] = s9[nw_] / w9[nw_][:, None]; ok[nw_] = 1
+        C, d = q[..., :3], q[..., 3:]; sc = max(1e-4, float(np.percentile(C.max(3), 99.8))); a8 = np.concatenate([np.sqrt(np.clip(C / sc, 0, 1)) * 255 + .5, np.full(C.shape[:3] + (1,), 255.0), d * 127.5 + 128, np.full(C.shape[:3] + (1,), 255.0)], 3).clip(0, 255).astype(np.uint8)
+        for c in range(8): a = a8[..., c].astype(np.int16); de = a.copy(); de[..., 1:] = a[..., 1:] - a[..., :-1]; blob += (de & 255).astype(np.uint8).tobytes()
+        ix = np.clip(((eyes - F['lo']) / float(F['c3'])).astype(int), 0, A([nx - 1, ny - 1, nz - 1])); nw = float(np.mean(lum(C[ix[:, 2], ix[:, 1], ix[:, 0]]))); airs.append({'p': int(n), 'h': hi, 'n': [nx, ny, nz], 'c': round(float(F['c3']), 5), 'lo': [round(float(v), 3) for v in F['lo']], 'sc': round(sc, 5), 'nw': round(nw, 5)})
+        print(CH, 'place', n, 'hour', hi, ','.join(gq['f'])[:70], {k: round(w_[k], 2) for k in names}, 'x %.2f' % g, '· a middle grey stood at %.2f, stands at %.2f (%.2f)' % (hd, want, av(film(.4 * (e1 + s1) * g / math.pi))), '· lamps', hours[-1]['sh'][:6], '·', os.path.getsize(f) // 1024, 'KB', flush=True)
+    J[n]['film'] |= {'hours': hours, 'G': hours[0]['G'], 'sh': hours[0]['sh'], 'top': hours[0]['top'], 'dr': hours[0]['dr']}
+if airs: h = json.dumps(airs, separators=(',', ':')).encode(); f = f'{OUT}/film_{CH}.bin'; open(f, 'wb').write(gzip.compress(struct.pack('<I', len(h)) + h + blob, 9, mtime=0)); print(CH, 'the air of', len(airs), 'places', os.path.getsize(f) // 1024, 'KB')
+json.dump(J, open(f'{D}/fine.json', 'w'), separators=(',', ':'))
