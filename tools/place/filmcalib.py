@@ -7,14 +7,14 @@ if 'own' in sys.argv:      # ONLY EACH FILM'S OWN STRENGTH (30 Dec 2026): nothin
         for p, L in sorted(P.items()):
             fs = {}
             for x in L:
-                if x[1] > .12 and x[0] not in skip: f_ = x[0].split('-')[1]; fs.setdefault(NM.get(f_, f_), []).append(x)
+                if x[1] > .12 and x[0] not in skip: f_ = x[0].split('-')[1]; fs.setdefault(NM.get(f_, f_) + ('.%d' % int(x[20]) if int(x[20]) else ''), []).append(x)
             for f_, Y in sorted(fs.items()):
-                y = np.average([z[2:20] for z in Y], 0, weights=[z[1] for z in Y]); wf = (y[0] if y[0] < .3 else .3 + (y[0] - .3) * .92) * J.get(c, {}).get('film', {}).get(p, {}).get('up', 1); res = float(np.log(max(wf, .012) / max(y[9], .012))); o = (FG.get(c, {}).get(p, {}).get(f_) or [1])[0]; far += abs(res) > .15
-                g = 1.0 if abs(o - 1) < .06 and abs(res) < .08 else float(np.clip(o * np.exp(1.6 * STEP * (res if abs(res) > .05 else 0)), .6, 1.6)); FG.setdefault(c, {}).setdefault(p, {})[f_] = [round(g, 3), 1, 1, 1]
+                y = np.average([z[2:20] for z in Y], 0, weights=[z[1] for z in Y]); wf = (y[0] if y[0] < .3 else .3 + (y[0] - .3) * .92) * J.get(c, {}).get('film', {}).get(p, {}).get('up', 1); res = float(np.log(max(wf, .012) / max(y[9], .012))); o = (FG.get(c, {}).get(p, {}).get(f_) or FG.get(c, {}).get(p, {}).get(f_.split('.')[0]) or [1])[0]; far += abs(res) > .15
+                g = 1.0 if abs(o - 1) < .06 and abs(res) < .08 else float(np.clip(o * np.clip(np.exp((1.6 if min(wf, y[9]) > .1 else .85) * STEP * (res if abs(res) > .05 else 0)), .3, 3), .1, 5)); FG.setdefault(c, {}).setdefault(p, {})[f_] = [round(g, 3), 1, 1, 1]
                 if abs(res) > .15: print(c, p, f_, '%d pictures, his %.2f, now %.2f, its strength %.2f -> %.2f' % (len(Y), y[0], y[9], o, g))
     for c in list(FG):
         for p in list(FG[c]):
-            FG[c][p] = {f_: v for f_, v in FG[c][p].items() if v[0] != 1}
+            FG[c][p] = {f_: v for f_, v in FG[c][p].items() if v[0] != 1 or (f_.split('.')[0] in FG[c][p] and FG[c][p][f_.split('.')[0]][0] != 1)}
             if not FG[c][p]: FG[c].pop(p)
         if not FG[c]: FG.pop(c)
     if 'write' in sys.argv: json.dump(FG, open(GF, 'w'), separators=(',', ':'))
