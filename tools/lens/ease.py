@@ -1,7 +1,7 @@
 """ease9.py <walks' folder> <out.json> · WHERE A LENS OF HIS SETS OFF, STOPS OR JUMPS IN ONE PICTURE, THE LEAST THAT ROUNDS IT (30 Dec 2026). His cameras stay as he made them (Chad's R307); what is laid over the drawn picture alone is worked out here, beforehand: the smallest turn aside, picture by picture, with which
 no picture's look changes its pace by more than LOOK degrees a second, its place by more than WAY metres a second, its width by more than WIDE degrees a second (the motion check's own limits are 9, 0.25 and 9: Chad's R112). Nothing outside the few tenths of a second round such a corner; never over a cut"""
 import json, sys, math, numpy as np
-FPS, LOOK, WAY, WIDE = 30.0, 7.6, 0.20, 7.4
+FPS, LOOK, WAY, WIDE = 30.0, 7.4, 0.20, 6.9
 def paths(film):
     R = film['rows']; t = np.array([r[0] for r in R]); M = np.array([r[2] for r in R]); f = np.array([r[1] for r in R]); b = M[:, 8:11]; yaw = np.unwrap(np.arctan2(b[:, 0], b[:, 2])) * 57.29578; pit = np.arcsin(np.clip(-b[:, 1], -1, 1)) * 57.29578      # (the lens looks along -b)
     return t, np.stack([yaw, pit], 1), M[:, 12:15], f, b
@@ -51,9 +51,11 @@ def solve(film, name, log, want):
             else: U.append([lo, hi])
         ye = np.unwrap(np.arctan2(bb[:, 0], bb[:, 2])) * 57.29578; pe = np.arcsin(np.clip(-bb[:, 1], -1, 1)) * 57.29578
         for q in U:                                                      # (a lens that has come round quickly and then stands like a rock for two seconds: carried, it settles; a quarter of a degree, over one second and a bit)
-            hi = q[1]; T = 38
-            if hi + T + 14 < e - s and np.degrees(np.arccos(np.clip((b[s + hi:s + hi + T + 14] @ b[s + hi]), -1, 1))).max() < .02 and np.degrees(np.arccos(np.clip(b[s + q[0]] @ b[s + hi], -1, 1))) > 8: pe[hi:hi + T + 1] += .25 * np.sin(np.pi * np.arange(T + 1) / T) ** 2; q[1] = hi + T; log.append(f"{name:9s} settles from {t[s + hi]:.2f} s")
-        for lo, hi in U: out.append(dict(t0=round(float(t[s + lo]), 4), dt=round(float((t[s + hi] - t[s + lo]) / (hi - lo)), 5), e=[[round(float(v), 3) for v in [ye[i], pe[i], *(PP[i] * 100), ff[i]]] for i in range(lo, hi + 1)]))
+            hi = q[1]; T = 38; gone = np.degrees(np.arccos(np.clip(b[s + hi:min(e, s + hi + T + 14)] @ b[s + hi], -1, 1))); log.append(f"{name:9s} after {t[s + hi]:.2f} s: moves {gone.max():.3f} deg, came {np.degrees(np.arccos(np.clip(b[s + q[0]] @ b[s + hi], -1, 1))):.1f}") if name in ('call', 'intro') else None
+            if hi + T + 14 < e - s and np.degrees(np.arccos(np.clip((b[s + hi:s + hi + T + 14] @ b[s + hi]), -1, 1))).max() < .09 and np.degrees(np.arccos(np.clip(b[s + q[0]] @ b[s + hi], -1, 1))) > 8: pe[hi:hi + T + 1] += .25 * np.sin(np.pi * np.arange(T + 1) / T) ** 2; q[1] = hi + T; log.append(f"{name:9s} settles from {t[s + hi]:.2f} s")
+        for lo, hi in U:                                                 # (only what is turned aside is kept, in hundredths, each number as its step from the one before: the rounded way, and his own beside it)
+            EE = np.stack([ye, pe, *(PP.T * 100), ff], 1)[lo:hi + 1]; HH = np.stack([a[:, 0], a[:, 1], *(P[s:e].T * 100), f[s:e]], 1)[lo:hi + 1]; EE[:, 0] += np.round((HH[0, 0] - EE[0, 0]) / 360) * 360; c = [k for k in range(6) if np.abs(EE[:, k] - HH[:, k]).max() > .006]
+            code = lambda v: (lambda q: [int(q[0])] + [int(x) for x in np.diff(q)])(np.round(v * 100).astype(int)); out.append(dict(t0=round(float(t[s + lo]), 4), dt=round(float((t[s + hi] - t[s + lo]) / (hi - lo)), 5), c=c, e=[code(EE[:, k]) for k in c], h=[code(HH[:, k]) for k in c]))
     return out
 F, O = sys.argv[1:3]; J = {}; WANT = json.load(open(F + '/ease0.json')); import os, glob
 for c in ('e4c1', 'e4c2', 'e4c3', 'e4c4', 'e4c5'):
