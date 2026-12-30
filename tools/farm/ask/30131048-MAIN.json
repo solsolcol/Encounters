@@ -1,7 +1,7 @@
 {
- "id": "30122445-MAIN",
+ "id": "30131048-MAIN",
  "by": "MAIN",
- "commit": "4643200f9d5c450a73320fe9f61edf4cf027993c",
+ "commit": "9a570cdae276102e7bbb61729118441cb3fc4154",
  "rank": 1,
  "most": 18,
  "jobs": [
@@ -92,36 +92,6 @@
   {
    "name": "gate e3c5",
    "run": "bash -c 'ONLY=e3c5 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
-   "mins": 40,
-   "want": "build browser"
-  },
-  {
-   "name": "gate e4c1",
-   "run": "bash -c 'ONLY=e4c1 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
-   "mins": 40,
-   "want": "build browser"
-  },
-  {
-   "name": "gate e4c2",
-   "run": "bash -c 'ONLY=e4c2 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
-   "mins": 40,
-   "want": "build browser"
-  },
-  {
-   "name": "gate e4c3",
-   "run": "bash -c 'ONLY=e4c3 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
-   "mins": 40,
-   "want": "build browser"
-  },
-  {
-   "name": "gate e4c4",
-   "run": "bash -c 'ONLY=e4c4 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
-   "mins": 40,
-   "want": "build browser"
-  },
-  {
-   "name": "gate e4c5",
-   "run": "bash -c 'ONLY=e4c5 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
    "mins": 40,
    "want": "build browser"
   },
