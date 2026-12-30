@@ -1,1 +1,0 @@
-cd /root/heads; while [ ! -f fc/done ]; do sleep 2; done; sleep 8; P=$(ps -eo pid,args | awk '$2=="bash" && $3=="go7.sh" {print $1}'); [ -n "$P" ] && kill $P; for p in $(ps -eo pid,args | awk '$2=="bash" && $3=="chk.sh" && $4=="c17" {print $1}'); do kill $p; done; while ! grep -q ALL c18/done.txt; do sleep 2; done; sleep 3; bash wt.sh 2; bash pm.sh; echo A7 > after7.done
