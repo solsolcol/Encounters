@@ -194,8 +194,7 @@
         headLook(tangHead, tangki, tangLook, dt, w);
       }
       if (maMixer) {
-        maMixer.update(dt * 0.9);
-        headLook(maHead, ma, maLook, dt, w);
+        if (maNew) maNew.update(dt, w); else { maMixer.update(dt * 0.9); headLook(maHead, ma, maLook, dt, w); }
       }
       if (!LOW) shadesGo();
     }
@@ -392,6 +391,8 @@
     const BLK = blockers();                    // by reference: the altar adds its box on arrival
     return (S = {
       world, noteTex, blockers: BLK,
+      /* v35.0 (Chad's R356 and R307): the new mother's own face moves (src/faces/plain.mjs), laid on the whole of her; what she feels on each line: masters/v34.0/faces/notes/ch5.txt */
+      ...(ctx.lib && ctx.lib.mum && ctx.lib.mum.ready ? { faced: { load: 'ch5faces', secs: { v5ma1: 2.19, v5ma2: 2.12 }, people: { mother: { person: () => maNew && maNew.face, stands: (on) => maNew && maNew.close(on), file: 'e1mumhf', code: 'v5ma', body: /Material_0/, self: { seed: 43, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.7, blink: 4.4, apart: 2.0, low: 0.2 }, mood: ['concerned', 0.25] } } } } : {}),
       ready: () => hdbReady,
       pile: {
         pos: PILE_POS, radius: INTERACT_R, group: chairTh,

@@ -150,8 +150,9 @@
       ctx.lib.people(THREE, { who: { tangki: { P: () => him, not: ['play'], rock: true, seed: 31, leg: 0.5 }, mother: { P: () => her1, not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
     /* her four retargeted clips (see ch2 for the bake). Same tiny interface:
        a scene names a clip, a negative rate runs it backwards. */
-    let maActs = null, maCur = null, maIdleBuiltin = null, maHead = null;
+    let maActs = null, maCur = null, maIdleBuiltin = null, maHead = null, maNew = null;      // (maNew: v35.0, Chad's R356: src/people/mum.mjs)
     function maPlay(name, ts = 1) {
+      if (maNew) return maNew.play(name, 0.28);
       const nx = maActs && maActs[name];
       if (!nx || (nx === maCur && nx.timeScale === ts)) return;
       nx.reset();
@@ -162,7 +163,7 @@
       else nx.setEffectiveWeight(1);
       maCur = nx;
     }
-    assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
+    const herOld = () => assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
       if (!alive) return;
       rescueTextures(gltf, BUF);
       const g = gltf.scene;
@@ -222,6 +223,9 @@
         g.traverse(o => { if (o.isBone && HEAD_RE.test(o.name) && !maHead) maHead = o; });
       }, () => {})).catch(() => {});
     }, () => {})).catch(() => {});
+    /* (R356) the new mother, in the same group, on the same marks; where her files are not, or do not come, the one that stood here */
+    if (ctx.lib && ctx.lib.mum && ctx.lib.mum.ready) ctx.lib.mum.make(THREE, { host: ma, tall: 1.56, shadows: redoShadows, alive: () => alive }).then(M => { if (!M) return; maNew = M; maMixer = M.mixer; maActs = M.acts; maHead = M.head; maProxy.visible = false; maPlay('idle'); }).catch(err => { console.warn('the new mother did not come', err); herOld(); });
+    else herOld();
 
     /* THE NOTE — the found thing itself. build() puts it ON THE TABLE
        (play state = after the film's discovery; the film starts it under

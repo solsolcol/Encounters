@@ -115,8 +115,9 @@
        new, and the most Singaporean thing in the shot. hellnote is the note
        itself, sitting on the desk where he left it: the thread out of chapter
        one, and also what the engine's in-hand note prop is textured from. */
-    assets: ['hdb', 'hellnote', 'mother', 'motheranim', 'altar',
+    assets: ['hdb', 'hellnote', 'e1mum', 'e1mumn', 'e1mumhf', 'ch2faces', 'mother', 'motheranim', 'altar',
              'bed', 'wardrobe', 'table', 'chair', 'curtain'],   // v14.16: the v5.17 bedroom, declared so the download ahead fetches it
+    standby: ['mother', 'motheranim'],            // v35.0 (R356): what the new mother stands in the place of: not fetched ahead, only if she does not come
     noteArt: 'hellnote',
 
     /* No `voiceLine`. Chapter 1 opens on silence and gives him a line three
@@ -821,10 +822,11 @@
        a mixer. Until they land she keeps the model's built-in idle and the
        procedural head-nod below — a failed download costs her walk, never
        the scene. `mumPlay` is the whole interface a cutscene needs.     */
-    let mumActs = null, mumCur = null, mumIdleBuiltin = null;
+    let mumActs = null, mumCur = null, mumIdleBuiltin = null, mumNew = null;      // (mumNew: v35.0, Chad's R356, 30 Dec 2026: "The mother model needs to be replaced with a better one": src/people/mum.mjs)
     const mumLook = { x: 0, y: 0 };
     const _lookP = new THREE.Vector3(), _lookH = new THREE.Vector3();
     function mumPlay(name, ts = 1, fade = 0.34) {
+      if (mumNew) return mumNew.play(name, fade);
       const nx = mumActs && mumActs[name];
       if (!nx || (nx === mumCur && nx.timeScale === ts)) return;
       nx.reset();
@@ -839,7 +841,7 @@
       mumCur = nx;
     }
     const mumPrims = [...mother.children];       // the fallback body
-    assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
+    const herOld = () => assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
       if (!alive) return;                        // disposed while the bytes flew
       rescueTextures(gltf, BUF);
       const g = gltf.scene;
@@ -931,6 +933,9 @@
       }, () => {})).catch(() => {});
     }, (err) => console.warn('mother failed to load', err)))
       .catch(err => console.warn('mother failed to load', err));
+    /* (R356) the new mother, in the same group, on the same marks, with the same four words; where her files are not, or do not come, the one that stood here */
+    if (ctx.lib && ctx.lib.mum && ctx.lib.mum.ready) ctx.lib.mum.make(THREE, { host: mother, tall: 1.56, shadows: redoShadows, alive: () => alive }).then(M => { if (!M) return; mumNew = M; mumMixer = M.mixer; mumActs = M.acts; mumHead = M.head; for (const c of mumPrims) c.visible = false; mumPlay('idle'); }).catch(err => { console.warn('the new mother did not come', err); herOld(); });
+    else herOld();
 
     /* ----------------------------------------------------- the altar shelf */
     const altar = new THREE.Group();
@@ -1149,7 +1154,7 @@
     function updateNotes(dt, t) {
       // the mother's idle, while she is on screen — a mixer is cheap, but a
       // mixer for somebody behind a shut door is still work for nothing
-      if (mumMixer && mother.visible) mumMixer.update(dt);
+      if (mumMixer && mother.visible) { if (mumNew) mumNew.update(dt); else mumMixer.update(dt); }
       /* (v35.0) A SHADOW GOES WITH WHOEVER CASTS IT: the maps are drawn on demand (v15.0), and nobody asked as she walked. While she is on the move, comes or goes, they are drawn again; a phone draws none */
       if (!LOW) { const x = mother.visible ? mother.position.x : 99, z = mother.visible ? mother.position.z : 99; if (Math.abs(x - mumShade.x) + Math.abs(z - mumShade.z) > 0.02) { mumShade.x = x; mumShade.z = z; redoShadows(); } }
       /* v4.8, the talking beat: the file ships one clip — a standing idle,
@@ -1160,7 +1165,7 @@
          appears in scene B — so this needs no per-scene gate, unlike ch5
          where the film cuts to cameras that are nobody. Clamped to a neck's
          range, eased, laid on after the mixer. */
-      if (mumHead) {
+      if (mumHead && !mumNew) {                   // (the new mother looks at him by herself: src/people/mum.mjs)
         camera.getWorldPosition(_lookP);
         mumHead.getWorldPosition(_lookH);
         const dx = _lookP.x - _lookH.x, dz = _lookP.z - _lookH.z;
@@ -1591,6 +1596,8 @@
 
     return (S = {
       world, noteTex, blockers: blockers(),
+      /* v35.0 (Chad's R356 and R307): the new mother's own face moves (src/faces/plain.mjs), laid on the whole of her; what she feels on each line: masters/v34.0/faces/notes/ch2.txt */
+      ...(ctx.lib && ctx.lib.mum && ctx.lib.mum.ready ? { faced: { load: 'ch2faces', secs: { v2ma: 4.99 }, people: { mother: { person: () => mumNew && mumNew.face, stands: (on) => mumNew && mumNew.close(on), file: 'e1mumhf', code: 'v2ma', body: /Material_0/, self: { seed: 43, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.7, blink: 4.4, apart: 2.0, low: 0.2 }, mood: ['tired', 0.3] } } } } : {}),
       ready: () => hdbReady,
       pile: {
         pos: PILE_POS, radius: INTERACT_R, group: gap,

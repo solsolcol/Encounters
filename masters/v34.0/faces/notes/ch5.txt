@@ -1,0 +1,11 @@
+# notes/ch5.txt: what each does with their face, line by line
+
+# THE MOTHER (made new 30 Dec 2026, Chad's R356): forty-three; she has not slept much, she has asked for help for her son and the man has come. What she feels stands in her brows and round her eyes; she smiles only to be polite, and it goes at once.
+
+# v5ma1 | Mother | the medium is at the door: relief, and good manners
+Feels: relieved, a little; polite, a little; concerned, a trace.
+On "in": nods.
+
+# v5ma2 | Mother | it is over; she would thank him all day
+Feels: relieved, clearly; reverent, a little.
+On "Thank": nods.

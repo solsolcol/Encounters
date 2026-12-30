@@ -110,7 +110,8 @@
        tangki is the tang-ki (+ his clips), mother is Ma, hellnote is the note art
        the engine hands back through setNoteTexture: the found note on the
        table carries the photograph, not the drawn card.                 */
-    assets: ['hdb', 'seat', 'tangki', 'tangkianim', 'mother', 'motheranim', 'hellnote', 'altar', 'sofa'],
+    assets: ['hdb', 'seat', 'tangki', 'tangkianim', 'e1mum', 'e1mumn', 'e1mumhf', 'ch5faces', 'mother', 'motheranim', 'hellnote', 'altar', 'sofa'],
+    standby: ['mother', 'motheranim'],            // v35.0 (R356): what the new mother stands in the place of: not fetched ahead, only if she does not come
     noteArt: 'hellnote',
 
     /* Morning sound: the estate awake, far off. The dread bed is all but

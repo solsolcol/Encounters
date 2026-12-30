@@ -73,7 +73,7 @@
     function updateNotes(dt, t) {
       // the mother's idle, while she is on screen — a mixer is cheap, but a
       // mixer for somebody behind a shut door is still work for nothing
-      if (mumMixer && mother.visible) mumMixer.update(dt);
+      if (mumMixer && mother.visible) { if (mumNew) mumNew.update(dt); else mumMixer.update(dt); }
       /* (v35.0) A SHADOW GOES WITH WHOEVER CASTS IT: the maps are drawn on demand (v15.0), and nobody asked as she walked. While she is on the move, comes or goes, they are drawn again; a phone draws none */
       if (!LOW) { const x = mother.visible ? mother.position.x : 99, z = mother.visible ? mother.position.z : 99; if (Math.abs(x - mumShade.x) + Math.abs(z - mumShade.z) > 0.02) { mumShade.x = x; mumShade.z = z; redoShadows(); } }
       /* v4.8, the talking beat: the file ships one clip — a standing idle,
@@ -84,7 +84,7 @@
          appears in scene B — so this needs no per-scene gate, unlike ch5
          where the film cuts to cameras that are nobody. Clamped to a neck's
          range, eased, laid on after the mixer. */
-      if (mumHead) {
+      if (mumHead && !mumNew) {                   // (the new mother looks at him by herself: src/people/mum.mjs)
         camera.getWorldPosition(_lookP);
         mumHead.getWorldPosition(_lookH);
         const dx = _lookP.x - _lookH.x, dz = _lookP.z - _lookH.z;

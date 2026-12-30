@@ -110,7 +110,8 @@
        tangki is the tang-ki (+ his clips), mother is Ma, hellnote is the note art
        the engine hands back through setNoteTexture: the found note on the
        table carries the photograph, not the drawn card.                 */
-    assets: ['hdb', 'seat', 'tangki', 'tangkianim', 'mother', 'motheranim', 'hellnote', 'altar', 'sofa'],
+    assets: ['hdb', 'seat', 'tangki', 'tangkianim', 'e1mum', 'e1mumn', 'e1mumhf', 'ch5faces', 'mother', 'motheranim', 'hellnote', 'altar', 'sofa'],
+    standby: ['mother', 'motheranim'],            // v35.0 (R356): what the new mother stands in the place of: not fetched ahead, only if she does not come
     noteArt: 'hellnote',
 
     /* Morning sound: the estate awake, far off. The dread bed is all but
@@ -1111,8 +1112,9 @@
       ctx.lib.people(THREE, { who: { tangki: { P: () => him, not: ['play'], rock: true, seed: 31, leg: 0.5 }, mother: { P: () => her1, not: ['play'], rock: true, seed: 53, leg: 0.6 } } }); }
     /* her four retargeted clips (see ch2 for the bake). Same tiny interface:
        a scene names a clip, a negative rate runs it backwards. */
-    let maActs = null, maCur = null, maIdleBuiltin = null, maHead = null;
+    let maActs = null, maCur = null, maIdleBuiltin = null, maHead = null, maNew = null;      // (maNew: v35.0, Chad's R356: src/people/mum.mjs)
     function maPlay(name, ts = 1) {
+      if (maNew) return maNew.play(name, 0.28);
       const nx = maActs && maActs[name];
       if (!nx || (nx === maCur && nx.timeScale === ts)) return;
       nx.reset();
@@ -1123,7 +1125,7 @@
       else nx.setEffectiveWeight(1);
       maCur = nx;
     }
-    assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
+    const herOld = () => assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
       if (!alive) return;
       rescueTextures(gltf, BUF);
       const g = gltf.scene;
@@ -1183,6 +1185,9 @@
         g.traverse(o => { if (o.isBone && HEAD_RE.test(o.name) && !maHead) maHead = o; });
       }, () => {})).catch(() => {});
     }, () => {})).catch(() => {});
+    /* (R356) the new mother, in the same group, on the same marks; where her files are not, or do not come, the one that stood here */
+    if (ctx.lib && ctx.lib.mum && ctx.lib.mum.ready) ctx.lib.mum.make(THREE, { host: ma, tall: 1.56, shadows: redoShadows, alive: () => alive }).then(M => { if (!M) return; maNew = M; maMixer = M.mixer; maActs = M.acts; maHead = M.head; maProxy.visible = false; maPlay('idle'); }).catch(err => { console.warn('the new mother did not come', err); herOld(); });
+    else herOld();
 
     /* THE NOTE — the found thing itself. build() puts it ON THE TABLE
        (play state = after the film's discovery; the film starts it under
@@ -1415,8 +1420,7 @@
         headLook(tangHead, tangki, tangLook, dt, w);
       }
       if (maMixer) {
-        maMixer.update(dt * 0.9);
-        headLook(maHead, ma, maLook, dt, w);
+        if (maNew) maNew.update(dt, w); else { maMixer.update(dt * 0.9); headLook(maHead, ma, maLook, dt, w); }
       }
       if (!LOW) shadesGo();
     }
@@ -1613,6 +1617,8 @@
     const BLK = blockers();                    // by reference: the altar adds its box on arrival
     return (S = {
       world, noteTex, blockers: BLK,
+      /* v35.0 (Chad's R356 and R307): the new mother's own face moves (src/faces/plain.mjs), laid on the whole of her; what she feels on each line: masters/v34.0/faces/notes/ch5.txt */
+      ...(ctx.lib && ctx.lib.mum && ctx.lib.mum.ready ? { faced: { load: 'ch5faces', secs: { v5ma1: 2.19, v5ma2: 2.12 }, people: { mother: { person: () => maNew && maNew.face, stands: (on) => maNew && maNew.close(on), file: 'e1mumhf', code: 'v5ma', body: /Material_0/, self: { seed: 43, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.7, blink: 4.4, apart: 2.0, low: 0.2 }, mood: ['concerned', 0.25] } } } } : {}),
       ready: () => hdbReady,
       pile: {
         pos: PILE_POS, radius: INTERACT_R, group: chairTh,

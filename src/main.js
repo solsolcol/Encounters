@@ -19,6 +19,7 @@ import { propsLib } from './props/index.mjs';    // v35.0: A THING OF THE CHAPTE
 import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
+import { mumOf } from './people/mum.mjs';      // v35.0: MA, MADE NEW, for chapters 2 and 5 (R356)
 import { himselfOf, skinOf as HIMSKIN, BODY as HIMBODY, SELF as HIMSELF_ } from './people/himself.mjs';      // v35.0: MASTER ZAVIER IN THE PICTURE of a film shot out of his own eyes (R291)
 import MODEL_CREDITS from './props/credits.json';
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
@@ -1053,7 +1054,7 @@ function paintSky(stops) {
       depthWrite: false, depthTest: false
     }));
   dome.renderOrder = -1000;
-  sky.add(dome); SKYDOME = dome;
+  sky.add(dome); SKYDOME = dome; dome.userData.skydome = 1;
 }
 
 // --- stars: two layers, so the sky has a few bright ones rather than an
@@ -15136,7 +15137,7 @@ const STUDIO = [3.51, 5.08, 1.95], studioNow = [0, 0, 0], LIGHT = lightLib(THREE
 window.__nm = (m, n) => { if (m && m.isMaterial && !m.name) m.userData.nm = n; return m; };      // (in a place of its own, where nothing else reads it: a paint's `name` says to the checks which paint it is)
 /* (what stands in front is drawn first, in the chapters that have the finale's light: src/place/order.mjs; ?opt=nearFirst:0) */
 const NEARS = nearFirst(), NEAR24 = (on) => renderer.setOpaqueSort(on && OPT.nearFirst ? NEARS : null);
-const PLACE = ownDice(placeLib)(THREE, { film: () => (state === 'cine' && lifeFilm ? lifeFilm.name : null), filmT: () => (state === 'cine' && cine ? cine.t : 0), grade: (g) => { grade.room = g; }, scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, turn: () => treeTurn, off: /[?&]opt=[^&]*place:0/.test(location.search) });
+const PLACE = ownDice(placeLib)(THREE, { film: () => (state === 'cine' && lifeFilm ? lifeFilm.name : null), filmT: () => (state === 'cine' && cine ? cine.t : -1), grade: (g) => { grade.room = g; }, scene, camera, bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, turn: () => treeTurn, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 const HAND = ownDice(handLib)(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
 const SKYV = new THREE.Vector3();
@@ -15144,7 +15145,7 @@ const PROPS = ownDice(propsLib)(THREE, { scene, low: LOW, gl: renderer, whole: (
 placeNow = () => PLACE.told.at;
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
-  lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K), himself: Object.assign((T, K) => himselfOf(T, FACES, K), { body: HIMBODY, self: HIMSELF_, skin: HIMSKIN }) },      // v35.0 (seams 112, 121; himself: the hundred-and-twenty-second)
+  lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K), himself: Object.assign((T, K) => himselfOf(T, FACES, K), { body: HIMBODY, self: HIMSELF_, skin: HIMSKIN }), mum: mumOf({ GLTFLoader: GLTFLoaderMO, bytes: (k) => assetBytes(k), has: (k) => !!ASSET_MAP[k], rescue: (g, B) => rescueTextures(g, B), camera, low: LOW }) },      // v35.0 (seams 112, 121; himself: the hundred-and-twenty-second)
   THREE, GLTFLoader: GLTFLoaderMO, cloneSkinned, scene, camera, yaw, pitch, LOW,   // v8.7: `pitch` so a chapter may level the lens as well as turn it
   kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
   plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed
@@ -24547,7 +24548,7 @@ const prefetched = new Set();
 let prefetchQ = [], prefetchBusy = false;
 function chapterFiles(key) {
   const c = window.__CHAPTERS__[key]; if (!c) return [];
-  const out = new Set(Array.isArray(c.assets) ? c.assets : []);
+  const out = new Set(Array.isArray(c.assets) ? c.assets : []); for (const k of c.standby || []) out.delete(k);      // (v35.0: what stands behind a newer model is fetched only if that one does not come)
   const fig = ZAV_FIGURE[episodeOf(key)] || ZAV_ADULT; out.add(fig);
   for (const id of (Array.isArray(c.items) ? c.items : [])) {
     const d = ITEM_DEFS[id];

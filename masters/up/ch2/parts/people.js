@@ -89,10 +89,11 @@
        a mixer. Until they land she keeps the model's built-in idle and the
        procedural head-nod below — a failed download costs her walk, never
        the scene. `mumPlay` is the whole interface a cutscene needs.     */
-    let mumActs = null, mumCur = null, mumIdleBuiltin = null;
+    let mumActs = null, mumCur = null, mumIdleBuiltin = null, mumNew = null;      // (mumNew: v35.0, Chad's R356, 30 Dec 2026: "The mother model needs to be replaced with a better one": src/people/mum.mjs)
     const mumLook = { x: 0, y: 0 };
     const _lookP = new THREE.Vector3(), _lookH = new THREE.Vector3();
     function mumPlay(name, ts = 1, fade = 0.34) {
+      if (mumNew) return mumNew.play(name, fade);
       const nx = mumActs && mumActs[name];
       if (!nx || (nx === mumCur && nx.timeScale === ts)) return;
       nx.reset();
@@ -107,7 +108,7 @@
       mumCur = nx;
     }
     const mumPrims = [...mother.children];       // the fallback body
-    assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
+    const herOld = () => assetBytes('mother').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
       if (!alive) return;                        // disposed while the bytes flew
       rescueTextures(gltf, BUF);
       const g = gltf.scene;
@@ -199,4 +200,7 @@
       }, () => {})).catch(() => {});
     }, (err) => console.warn('mother failed to load', err)))
       .catch(err => console.warn('mother failed to load', err));
+    /* (R356) the new mother, in the same group, on the same marks, with the same four words; where her files are not, or do not come, the one that stood here */
+    if (ctx.lib && ctx.lib.mum && ctx.lib.mum.ready) ctx.lib.mum.make(THREE, { host: mother, tall: 1.56, shadows: redoShadows, alive: () => alive }).then(M => { if (!M) return; mumNew = M; mumMixer = M.mixer; mumActs = M.acts; mumHead = M.head; for (const c of mumPrims) c.visible = false; mumPlay('idle'); }).catch(err => { console.warn('the new mother did not come', err); herOld(); });
+    else herOld();
 

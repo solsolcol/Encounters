@@ -15,6 +15,14 @@ for l in open(SB):
         except Exception: js = None
     m = re.search(CH + r'-(.+)-phone-([\d.]+) place (-?\d+) hour (\d+)', l)
     if m and js: SHOTS.setdefault((m[3], (DES.get('hours') or {}).get(m[3] + '.' + m[4], m[4])), []).append({'film': FILM.get(m[1], m[1]), 't': float(m[2]), 'cam': A(js['cam'], float), 'look': A(js['look'], float), 'fov': js['fov'], 'who': [A(w, float) for w in js['who']]}); js = None
+# which part of his film each photographed moment speaks for: its own shot, or, in a long one, as far as half way to the next
+sys.path.insert(0, R + '/tools/place'); from shotlist import shots as his_shots
+try: HIS = his_shots(CH)
+except Exception as e: HIS = {}; print(CH, 'no record of his shots:', e)
+for v in SHOTS.values():
+    for s in v:
+        if s['film'] not in HIS: s['on'] = ['play', -9, 1e6] if s['film'] == 'play' else [s['film'], -9, 1e6]; continue
+        q = next((q for q in HIS[s['film']] if q['from'] <= s['t'] < q['to']), HIS[s['film']][-1]); T_ = sorted(o['t'] for w in SHOTS.values() for o in w if o['film'] == s['film'] and q['from'] <= o['t'] < q['to']); i = T_.index(s['t']) if s['t'] in T_ else 0; s['on'] = [s['film'], round(q['from'] - .05 if i == 0 else (T_[i - 1] + T_[i]) / 2, 2), round(q['to'] - .02 if i == len(T_) - 1 else (T_[i] + T_[i + 1]) / 2, 2), (1 if i == 0 else 0) + (2 if i == len(T_) - 1 else 0)]      # (1: it begins at a cut of his, 2: it ends at one)
 unit = lambda v: v / max(1e-9, float(np.linalg.norm(v))); UP = A([0, 1.0, 0]); ang = lambda a, b: math.degrees(math.acos(max(-1, min(1, float(unit(a) @ unit(b))))))
 def turn(v, deg): a = math.radians(deg); return A([v[0] * math.cos(a) + v[2] * math.sin(a), v[1], -v[0] * math.sin(a) + v[2] * math.cos(a)])
 def deep(a, b):
@@ -47,7 +55,8 @@ def faces(S, Q, M):
             if a > 27 or d < .35 or d > 8.5 or got >= 2 or not Q['free'](s['cam'], w + (s['cam'] - w) * min(.4, .16 / d)): continue
             if any(np.linalg.norm(w - s['who'][j]) < .18 for _, _, j in cand[:cand.index((a, d, i))]): continue
             got += 1; c = s['cam'] - w; c[1] = 0; c = unit(c) if np.linalg.norm(c) > .05 else -unit(A([s['look'][0], 0, s['look'][2]])); m = Q['comes'](w); sd = 1 if float(np.cross(c, m)[1]) >= 0 else -1; near = [k for k in K if np.linalg.norm(k['p'] - w) < .42]
-            if near and any(ang(k['c'], c) < 50 for k in near): continue
+            old = next((k for k in near if ang(k['c'], c) < 40), None)
+            if old is not None: old['on'].append(s['on']); (old['rim'] or {'on': []})['on'].append(s['on']); continue
             base = w + A([0, .02, 0]); start = lambda v: base + v * .17; pick = None
             for side in (sd, -sd):
                 for el in (34, 44, 24):
@@ -59,7 +68,7 @@ def faces(S, Q, M):
                     if pick: break
                 if pick: break
             if not pick: continue
-            q, side, ds = pick; K.append({'p': w, 'c': c, 'at': q, 'd': ds, 'film': s['film'], 't': s['t']}); rp = None
+            q, side, ds = pick; K.append({'p': w, 'c': c, 'at': q, 'd': ds, 'film': s['film'], 't': s['t'], 'on': [s['on']], 'rim': None}); rp = None
             for el in (32, 46, 20):
                 for az in (142, 156, 126):
                     for de in (1.9, 1.5, 1.2, .95):
@@ -67,7 +76,7 @@ def faces(S, Q, M):
                         if Q['free'](start(v), z + v * .06): rp = (z, de); break
                     if rp: break
                 if rp: break
-            if rp: E.append({'p': w, 'at': rp[0], 'd': rp[1], 'film': s['film'], 't': s['t']})
+            if rp: E.append({'p': w, 'at': rp[0], 'd': rp[1], 'film': s['film'], 't': s['t'], 'on': [s['on']]}); K[-1]['rim'] = E[-1]
     return K, E
 def things(S, Q, K):
     """a shot with nobody in it looks at a thing: a lamp of its own over whatever stands in the middle of it"""
@@ -102,6 +111,22 @@ def walls(S, Q, n, apart=2.4):
         sc = [sum(w for p, nn, w, _ in H if np.linalg.norm(p - q[0]) < 1.1 and nn @ q[1] > .7) for q in H]; i = int(np.argmax(sc)); p, nn, _, al = H[i]; H = [h for h in H if np.linalg.norm(h[0] - p) > apart]; b = p + nn * .5; up_, _, dt = Q['hit'](b, UP, 6); top = min(p[1] + 1.4, b[1] + (dt - .16 if dt is not None else 1.4)); at = A([b[0], max(top, p[1] + .35), b[2]])
         if Q['free'](b, at): out.append({'at': at, 'to': p + nn * .06 - UP * .9, 'p': p, 'alb': al})
     return out
+def shaft(S, Q, el0):
+    """the sun, or the moon, let in by the place's own windows: from where its patches fall where his pictures look, neither everywhere nor nowhere"""
+    H, W = [], []
+    for s in S:
+        f = unit(s['look']); rt = unit(np.cross(f, UP)); u = np.cross(rt, f); tv = math.tan(math.radians(s['fov'] / 2))
+        for x in np.linspace(-.5, .5, 7):
+            for y in np.linspace(-.85, .75, 9):
+                p, nn, d = Q['hit'](s['cam'], f + rt * x * tv + u * y * tv, 20)
+                if p is not None and d > .6: nn = nn if nn @ (s['cam'] - p) > 0 else -nn; H.append((p + nn * .03, nn)); W.append(1.0 / len(S))
+    if len(H) < 20 or sum(Q['free'](s['cam'], s['cam'] + UP * 7) for s in S) > len(S) * .4: return None      # (under the open sky: his own sun stands there)
+    best = None; tot = sum(W)
+    for el in (el0, el0 - 10, el0 + 12):
+        for az in range(0, 360, 15):
+            v = turn(A([1.0, 0, 0]), az) * math.cos(math.radians(el)) + UP * math.sin(math.radians(el)); g = sum(w for (p, nn), w in zip(H, W) if nn @ v > .12 and Q['free'](p, p + v * 45)) / tot
+            if .025 < g < .5: k = g * (1 if g < .2 else .2 / g) * (1.15 if el == el0 else 1); best = (k, g, v, az, el) if best is None or k > best[0] else best
+    return best
 def hangs(S, Q, n, drop, apart=2.8):
     """lamps that are seen, hung from the ceiling over the floor his pictures look along"""
     H = []
@@ -116,6 +141,26 @@ def hangs(S, Q, n, drop, apart=2.8):
         sc = [sum(w for p, w in H if np.linalg.norm(p - q[0]) < 1.2) for q in H]; i = int(np.argmax(sc)); p = H[i][0]; H = [h for h in H if np.linalg.norm(h[0] - p) > apart]; c, nn, d = Q['hit'](p + UP * .1, UP, 6)
         if c is not None and 2.1 < d < 4.6 and not any(np.linalg.norm((s['cam'] - A([p[0], s['cam'][1], p[2]]))) < .7 for s in S): out.append({'at': c - UP * drop, 'floor': p, 'up': drop})
     return out
+def lamps_of(S, Q, M, k):
+    L = []
+    if M.get('key') or M.get('rim'):
+        K, E = faces(S, Q, M)
+        if M.get('key'):
+            for a in K[:M.get('most', 9)]: L.append({'g': 'key', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['p'] - UP * .06), 'deg': 58, 'blend': .85, 'r': .1, 'c': M['key'][0], 'w': round(M['key'][1] * a['d'] ** 2, 3), 'see': 'none', 'air': 0, 'on': [o for i, o in enumerate(a['on']) if o not in a['on'][:i]], 'for': '%s %g' % (a['film'], a['t'])})
+        if M.get('rim'):
+            for a in E[:M.get('most', 9)]: L.append({'g': 'rim', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['p'] - UP * .1), 'deg': 62, 'blend': .85, 'r': .07, 'c': M['rim'][0], 'w': round(M['rim'][1] * a['d'] ** 2, 3), 'see': 'none', 'air': 0, 'on': [o for i, o in enumerate(a['on']) if o not in a['on'][:i]], 'for': '%s %g' % (a['film'], a['t'])})
+    if M.get('thing', 2.2):
+        for a in things(S, Q, L)[:M.get('most', 9)]: L.append({'g': 'thing', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['p']), 'deg': 42, 'blend': .95, 'r': .08, 'c': (M.get('key') or M.get('rim') or ['#ffd0a0'])[0], 'w': round(M.get('thing', 2.2) * float(np.clip(.32 / max(.08, a['alb']), .62, 1.7)) * a['d'] ** 2, 3), 'see': 'none', 'air': 0, 'far': 1, 'for': '%s %g' % (a['film'], a['t'])})
+    for g in ('wash', 'wash2'):
+        if M.get(g) and M[g][2] > 0:
+            W = walls(S, Q, M['wash'][2] + (M.get('wash2') or [0, 0, 0])[2]) if g == 'wash' else W
+            for a in (W[:M['wash'][2]] if g == 'wash' else W[M['wash'][2]:]): L.append({'g': g, 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['to']), 'deg': 92, 'blend': .9, 'r': .05, 'c': M[g][0], 'w': round(M[g][1] * .42 * float(np.clip(.32 / max(.08, a['alb']), .42, 1.7)), 3), 'see': 'none', 'air': 0, 'far': 1})
+    if M.get('shaft'):
+        z = shaft(S, Q, M['shaft'][2] if len(M['shaft']) > 2 else 30)
+        if z: c_ = np.mean([s['cam'] for s in S], 0); L.append({'g': 'shaft', 'k': 'sun', 'at': r3(c_ + z[2] * 40), 'to': r3(c_), 'soft': 1.2, 'c': M['shaft'][0], 'w': M['shaft'][1], 'see': 'none', 'far': 1}); print('   ', CH, k, 'light by the window from', z[3], 'degrees round,', z[4], 'up: on %.0f in a hundred of what his pictures see' % (z[1] * 100))
+    if M.get('hang'):
+        for a in hangs(S, Q, M['hang'][2], M['hang'][3] if len(M['hang']) > 3 else .55): L.append({'g': 'hang', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['floor']), 'deg': 148, 'blend': .7, 'r': .05, 'c': M['hang'][0], 'w': round(M['hang'][1] * max(1.2, float(a['at'][1] - a['floor'][1])) ** 2 * .6, 3), 'see': 'shade', 'up': round(a['up'], 3)})
+    return L
 ALL = {'.'.join(k): v for k, v in SHOTS.items()}
 for k, d in DES.items():      # (`0+home`: a design for one film of a place alone, or a part of it)
     if '+' in k: ALL[k] = [s for q, v in SHOTS.items() if q[0] == k.split('+')[0] for s in v if s['film'] in d['films'] and (not d.get('t') or d['t'][0] <= s['t'] < d['t'][1])]
@@ -125,22 +170,11 @@ for k, S in sorted(ALL.items()):
     if was.get(k, {}).get('keep'): print(CH, k, 'kept as it was set by hand'); continue
     M = deep(mood(spec['mood']), {a: b for a, b in spec.items() if a not in ('mood', 'lamps')})
     if os.environ.get('REMOOD') and k in was:      # (the lamps stay where they hang: only the mood's own numbers are told again, and each group's colour: nothing for Blender to work out)
-        o = was[k]; L = o['lamps']; [q.__setitem__('c', M[q['g']][0]) for q in L if isinstance(M.get(q['g']), list)]; was[k] = {'mood': spec['mood'], **{a: M[a] for a in ('base', 'mid', 'fill', 'knee', 'haze', 'fog', 'folk', 'wet', 'floor', 'grade', 'pho', 'spill', 'x', 'films', 't') if a in M}, 'lamps': L}; continue
-    Q = place(re.split('[.+]', k)[0]); L = []
-    if M.get('key') or M.get('rim'):
-        K, E = faces(S, Q, M)
-        if M.get('key'):
-            for a in K[:M.get('most', 9)]: L.append({'g': 'key', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['p'] - UP * .06), 'deg': 58, 'blend': .85, 'r': .1, 'c': M['key'][0], 'w': round(M['key'][1] * a['d'] ** 2, 3), 'see': 'none', 'air': 0, 'for': '%s %g' % (a['film'], a['t'])})
-        if M.get('rim'):
-            for a in E[:M.get('most', 9)]: L.append({'g': 'rim', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['p'] - UP * .1), 'deg': 62, 'blend': .85, 'r': .07, 'c': M['rim'][0], 'w': round(M['rim'][1] * a['d'] ** 2, 3), 'see': 'none', 'air': 0, 'for': '%s %g' % (a['film'], a['t'])})
-    if M.get('thing', 2.2):
-        for a in things(S, Q, L)[:M.get('most', 9)]: L.append({'g': 'thing', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['p']), 'deg': 42, 'blend': .95, 'r': .08, 'c': (M.get('key') or M.get('rim') or ['#ffd0a0'])[0], 'w': round(M.get('thing', 2.2) * float(np.clip(.32 / max(.08, a['alb']), .62, 1.7)) * a['d'] ** 2, 3), 'see': 'none', 'air': 0, 'far': 1, 'for': '%s %g' % (a['film'], a['t'])})
-    for g in ('wash', 'wash2'):
-        if M.get(g) and M[g][2] > 0:
-            W = walls(S, Q, M['wash'][2] + (M.get('wash2') or [0, 0, 0])[2]) if g == 'wash' else W
-            for a in (W[:M['wash'][2]] if g == 'wash' else W[M['wash'][2]:]): L.append({'g': g, 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['to']), 'deg': 92, 'blend': .9, 'r': .05, 'c': M[g][0], 'w': round(M[g][1] * .42 * float(np.clip(.32 / max(.08, a['alb']), .42, 1.7)), 3), 'see': 'none', 'air': 0, 'far': 1})
-    if M.get('hang'):
-        for a in hangs(S, Q, M['hang'][2], M['hang'][3] if len(M['hang']) > 3 else .55): L.append({'g': 'hang', 'k': 'spot', 'at': r3(a['at']), 'to': r3(a['floor']), 'deg': 148, 'blend': .7, 'r': .05, 'c': M['hang'][0], 'w': round(M['hang'][1] * max(1.2, float(a['at'][1] - a['floor'][1])) ** 2 * .6, 3), 'see': 'shade', 'up': round(a['up'], 3)})
+        PM = {n9: deep(mood(q['mood']), {a: b for a, b in q.items() if a not in ('mood', 'lamps')}) for n9, q in (spec.get('parts') or {}).items()}; o = was[k]; L = o['lamps']; mo = lambda g: (PM.get(g.split('@')[1], {}) if '@' in g else M).get(g.split('@')[0]); [q.__setitem__('c', mo(q['g'])[0]) for q in L if isinstance(mo(q['g']), list)]; was[k] = {'mood': spec['mood'], **{a: M[a] for a in ('base', 'mid', 'pale', 'fill', 'knee', 'haze', 'fog', 'folk', 'wet', 'floor', 'grade', 'pho', 'sky', 'spill', 'x', 'films', 't') if a in M}, **({'parts': {n9: {a: m[a] for a in ('box',) + ('base', 'mid', 'pale', 'fill', 'knee', 'haze', 'fog', 'folk', 'wet', 'floor', 'grade', 'pho', 'sky', 'spill', 'x', 'films', 't') if a in m} for n9, m in PM.items()}} if PM else {}), 'lamps': L}; continue
+    Q = place(re.split('[.+]', k)[0]); PS = {n9: deep(mood(q['mood']), {a: b for a, b in q.items() if a not in ('mood', 'lamps')}) for n9, q in (spec.get('parts') or {}).items()}; inb = lambda c, bx: bx[0] <= c[0] <= bx[2] and bx[1] <= c[2] <= bx[3]
+    L = lamps_of([s for s in S if not any(inb(s['cam'], m['box']) for m in PS.values())] if PS else S, Q, {a: b for a, b in M.items() if a != 'parts'}, k)
     for q in spec.get('lamps', []): L.append({'g': 'own%d' % len(L), **q})
-    was[k] = {'mood': spec['mood'], **{a: M[a] for a in ('base', 'mid', 'fill', 'knee', 'haze', 'fog', 'folk', 'wet', 'floor', 'grade', 'pho', 'spill', 'x', 'films', 't') if a in M}, 'lamps': L}; print(CH, k, spec['mood'], len(S), 'shots;', {g: sum(1 for q in L if q['g'].rstrip('0123456789') == g) for g in sorted({q['g'].rstrip('0123456789') for q in L})}, 'box', Q['lo'].round(1).tolist(), Q['hi'].round(1).tolist(), flush=True)
+    for n9, m in PS.items():      # (a scene of its own in the same place: its own shots, its own mood, its own lamps: `key@temple`)
+        L += [{**q, 'g': q['g'] + '@' + n9} for q in lamps_of([s for s in S if inb(s['cam'], m['box'])], Q, m, k + ' ' + n9) + [{'g': 'own%d' % i, **q} for i, q in enumerate(spec['parts'][n9].get('lamps', []))]]
+    was[k] = {'mood': spec['mood'], **{a: M[a] for a in ('base', 'mid', 'pale', 'fill', 'knee', 'haze', 'fog', 'folk', 'wet', 'floor', 'grade', 'pho', 'sky', 'spill', 'x', 'films', 't') if a in M}, **({'parts': {n9: {a: m[a] for a in ('box',) + ('base', 'mid', 'pale', 'fill', 'knee', 'haze', 'fog', 'folk', 'wet', 'floor', 'grade', 'pho', 'sky', 'spill', 'x', 'films', 't') if a in m} for n9, m in PS.items()}} if PS else {}), 'lamps': L}; print(CH, k, spec['mood'], len(S), 'shots;', {g: sum(1 for q in L if q['g'].rstrip('0123456789') == g) for g in sorted({q['g'].rstrip('0123456789') for q in L})}, 'box', Q['lo'].round(1).tolist(), Q['hi'].round(1).tolist(), flush=True)
 json.dump(was, open(OUT, 'w'), indent=1, ensure_ascii=False)

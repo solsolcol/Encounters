@@ -44,11 +44,25 @@ for n in sorted(J, key=int):
         else: groups.append({'v': v, 'f': [fm], 'x': [xyz], 'e_': [e], 'r_': [r], 'n': 1})
     groups = sorted(groups, key=lambda q: -q['n']); groups = [q for q in groups if q['n'] >= 3 or q is groups[0]][:4] or [{'f': [], 'n': 1, 'x': eyes.tolist(), 'e_': [1.0], 'r_': [[1.0] * len(LV)]}]
     for q in groups: q['e'] = float(np.median(q['e_'])); q['r'] = [float(v) for v in np.median(np.array(q['r_']).reshape(len(q['r_']), -1), 0)]; q['f'] = sorted(set(q['f']), key=q['f'].index)
-    hours = []; WT0, eyes0 = WT, eyes
+    hours = []; WT0, eyes0 = WT, eyes; HIS9 = []
     # A SCENE LIT AS A FILM IS (Chad's R358, R359, 30 Dec 2026: "Cant you add more atmsopheric lighting to elevate the look? Like a wong kar wai movie"; tools/place/gaffer/, src/place/gaffer.mjs): an hour of the place that has a lighting design takes that and nothing of what stands above: its lamps' own light, and as much as it says (`base`: how much, and in which colour)
     # of the sky, of what is drawn giving light, of his lamps, of his sun. Not measured against how bright his picture was: 1 stands as `mid` on a grey card. A group's strength (`x`) and colour may be changed there without Blender working it out again
+    def within(P, bx): d = np.minimum(np.minimum(P[..., 0] - bx[0], bx[2] - P[..., 0]), np.minimum(P[..., 2] - bx[1], bx[3] - P[..., 2])); t = np.clip(d / .8 + .5, 0, 1); return t * t * (3 - 2 * t)
     def designed(gd, gz, wt9, rr9):
-        Q9 = np.load(gz); LS = [str(g) for g in Q9['groups']]; now9 = {q['g']: q['c'] for q in gd['lamps']}; X = gd.get('x', {}); k9 = {g: (tone1(now9.get(g, c)) / np.maximum(tone1(str(c)), 1e-3)).astype(np.float32) * float(X.get(g, 1)) for g, c in zip(LS, Q9['cs'])}; cut9 = {g: float((gd.get('spill') or {}).get(g, {'key': .4, 'rim': .5}.get(g, 1))) for g in LS}; cutA = {g: {'key': .22, 'rim': .12}.get(g, 1) for g in LS};      # (a face's own lamp is flagged off the wall behind it, as on a set; and hardly told to the air: whoever it is for gets it from where it hangs, with a lit side and a dark one)
+        Q9 = np.load(gz); P9 = gd.get('parts') or {}
+        if not P9: return one(gd, Q9, wt9, rr9)
+        # SEVERAL SCENES IN ONE PLACE (`parts`: a box on the ground, [x0, z0, x1, z1], and a design of its own; 30 Dec: the amulet shop, the medium's temple 250 metres off and the night street before it were one place with one light): each told its own strength by what is seen in it, laid where it stands
+        ms = {k: within(PT, q['box']) for k, q in P9.items()}; E, V, g, pp = one(gd, Q9, wt9 * np.clip(1 - sum(ms.values()), 0, 1) + 1e-9, rr9); n9 = [int(v) for v in F['n3']]; CP = F['lo'] + (np.stack(np.meshgrid(*[np.arange(v) for v in n9], indexing='ij'), -1).transpose(2, 1, 0, 3).reshape(-1, 3) + .5) * float(F['c3'])
+        for k, q in P9.items():
+            e2, v2, g2, _ = one({**q, 'lamps': gd['lamps']}, Q9, wt9 * ms[k] + 1e-9, rr9); q['G'] = round(g2, 4)
+            if SHEET:
+                m2 = np.zeros((H, W, 1), np.float32)
+                for c, (x, y, w, h) in zip(CF, CI): ys, xs = np.mgrid[y:y + h, x:x + w]; m2[y:y + h, x:x + w, 0] = within(c[0:3] + ((xs - x - 1.5) / c[14])[..., None] * c[3:6] + ((ys - y - 1.5) / c[14])[..., None] * c[6:9], q['box'])
+                E = E * (1 - m2) + e2 * m2
+            mv = within(CP, q['box'])[:, None, None]; V = V * (1 - mv) + v2 * mv
+        return E, V, g, pp
+    def one(gd, Q9, wt9, rr9):
+        LS = [str(g) for g in Q9['groups']]; now9 = {q['g']: q['c'] for q in gd['lamps']}; X = gd.get('x', {}); k9 = {g: (tone1(now9.get(g, c)) / np.maximum(tone1(str(c)), 1e-3)).astype(np.float32) * float(X.get(g.split('@')[0], 1)) for g, c in zip(LS, Q9['cs'])}; cut9 = {g: float((gd.get('spill') or {}).get(g.split('@')[0], {'key': .4, 'rim': .5}.get(g.split('@')[0], 1))) for g in LS}; cutA = {g: {'key': .22, 'rim': .12}.get(g.split('@')[0], 1) for g in LS};      # (a face's own lamp is flagged off the wall behind it, as on a set; and hardly told to the air: whoever it is for gets it from where it hangs, with a lit side and a dark one)
         bs = gd.get('base', {}); parts = []
         # (each kind keeps its own lamps' natural shares; a kind is as strong as `base` says where it stands strongest: the sky by its window, his sun where it falls, a lamp in its pool. Told by the mean, a sun that touches one tile in fifty burnt it white)
         kinds = {}
@@ -63,10 +77,12 @@ for n in sorted(J, key=int):
         E = sum((np.where(full[..., None], Q9[f'G{g}|sheet'].astype(np.float32), 0) * k9[g] * cut9[g] for g in LS), np.zeros((H, W, 3), np.float32)) + sum(take(L[k], c) * w for k, w, c in parts) if SHEET else None
         V = sum((Q9[f'G{g}|air'].astype(np.float32) * k9[g] * cutA[g] for g in LS), np.zeros_like(F[names[0] + '|air'], np.float32)) + sum(take(F[k + '|air'].astype(np.float32), c) * w for k, w, c in parts); fw, fc = gd.get('fill', [.07, '#4a6a78']); fc = tone1(fc); kv = (.5 + .5 * WAY[:, 1])[None, :, None]; V = V + fc * fw * (.75 + .25 * kv); kn = float(gd.get('knee', 5)); soft9 = lambda v: v * (lambda l: np.where(l > kn, kn + (l - kn) / (1 + (l - kn) / (kn * .9)), l) / np.maximum(l, 1e-9))(lum(v))[..., None]
         if SHEET: E = soft9(np.maximum(clean(E, full), 0) + fc * fw * (.75 + .25 * up) * (.35 + .65 * ao))
+        if os.environ.get('WHERE') and SHEET:      # (WHERE=x,y,z: what each kind of light gives on the wall there, when a pool stands where nobody wanted it)
+            q9 = A([float(v) for v in os.environ['WHERE'].split(',')]); i9 = np.argsort(((PT - q9) ** 2).sum(1))[:24]; print('   there:', {**{g: round(float(lum(at(Q9[f'G{g}|sheet'].astype(np.float32) * k9[g] * cut9[g])[i9]).mean()), 3) for g in LS}, **{k: round(float(lum(at(L[k])[i9]).mean() * w), 3) for k, w, c in parts}}, flush=True)
         g0, g1 = .01, 400.0
         for _ in range(44):
             g = math.sqrt(g0 * g1)
-            if float(film(np.float64(.4 * g / math.pi))) < float(gd.get('mid', .27)): g0 = g
+            if float(film(np.float64(float(gd.get('pale', .4)) * g / math.pi))) < float(gd.get('mid', .27)): g0 = g      # (`pale`: how pale what he looks at is: a wall .4, a wood, a field, a road at night .15)
             else: g1 = g
         return (E * g if SHEET else None), soft9(V) * g, g, parts
     def sheet9(E, f, sm=None):
@@ -86,7 +102,28 @@ for n in sorted(J, key=int):
         C, d = q[..., :3], q[..., 3:]; sc = max(1e-4, float(np.percentile(C.max(3), 99.8))); a8 = np.concatenate([np.sqrt(np.clip(C / sc, 0, 1)) * 255 + .5, np.full(C.shape[:3] + (1,), 255.0), d * 127.5 + 128, np.full(C.shape[:3] + (1,), 255.0)], 3).clip(0, 255).astype(np.uint8); b = b''
         for c in range(8): a = a8[..., c].astype(np.int16); de = a.copy(); de[..., 1:] = a[..., 1:] - a[..., :-1]; b += (de & 255).astype(np.uint8).tobytes()
         ix = np.clip(((eyes - F['lo']) / float(F['c3'])).astype(int), 0, A([nx - 1, ny - 1, nz - 1])); return b, {'p': int(n), 'h': hi, 'n': [nx, ny, nz], 'c': round(float(F['c3']), 5), 'lo': [round(float(v), 3) for v in F['lo']], 'sc': round(sc, 5), 'nw': round(float(np.mean(lum(C[ix[:, 2], ix[:, 1], ix[:, 0]]))), 5)}
-    def dress9(gd, nm, g, base): return {**base, 'dr': 1, 'G': round(g, 4), 'Q': gd.get('floor', .35), 'look': {'name': nm, 'lamps': [{k: v for k, v in {**q, 'w': round(q['w'] * float(gd.get('x', {}).get(q['g'], 1)), 3)}.items() if k not in ('note', 'for')} for q in gd['lamps']], **{k: gd[k] for k in ('haze', 'fog', 'folk', 'wet', 'grade', 'pho') if k in gd}}}
+    # EVERY SCENE KEEPS THE COLOURS, THE HOUR AND THE BRIGHTNESS HE GAVE IT (Chad's R360, 30 Dec 2026: "Now you are trying way too hard with these weird lighting and colour. Some chapters look completely off from what i intended"). `Eb`, `Vb`: his own light followed ray by ray, already as bright and of the colour his picture is.
+    # Of a design only its SHAPE is taken: within every two or three metres it is brought to his light's own level and colour, channel by channel, and then so much of it (`s`) is laid over his: a lamp's pool, a shade that deepens beside it; never another colour of room, never a darker one
+    def hisown(E, V, Eb, Vb, s):
+        n9 = [int(v) for v in F['n3']]; c3 = float(F['c3']); q14 = A([1 / 15] * 6 + [3 / 40] * 8)
+        def field(P, w, b, d, cs=1.1, sg=1.25):
+            lo_ = F['lo']; dm = np.maximum(1, np.ceil(A(n9) * c3 / cs).astype(int)); ix = np.clip(((P - lo_) / cs).astype(int), 0, dm - 1); fl = np.ravel_multi_index(ix.T, dm); B = np.stack([np.bincount(fl, w * b[:, c], minlength=dm.prod()) for c in range(3)] + [np.bincount(fl, w * d[:, c], minlength=dm.prod()) for c in range(3)] + [np.bincount(fl, w, minlength=dm.prod())], -1).reshape(*dm, 7)
+            B = gaussian_filter(B, (sg, sg, sg, 0), mode='nearest', truncate=4); far = gaussian_filter(B, (6, 6, 6, 0), mode='nearest'); B = np.where(B[..., 6:] > 1e-3 * B[..., 6].max(), B, far + 1e-12); m = B[..., 6:] + 1e-12; r = np.clip((B[..., 0:3] / m + 1e-3) / (B[..., 3:6] / m + 1e-3), .02, 60).astype(np.float32)
+            return lambda Q: r[tuple(np.clip(((Q - lo_) / cs), 0, dm - 1).astype(int).T)]
+        CP = F['lo'] + (np.stack(np.meshgrid(*[np.arange(v) for v in n9], indexing='ij'), -1).transpose(2, 1, 0, 3).reshape(-1, 3) + .5) * c3; vb, vd = (Vb * q14[None, :, None]).sum(1), (V * q14[None, :, None]).sum(1); ra = field(CP, (F['ins'] <= 3).astype(np.float64) + 1e-4, vb, vd)(CP); mix9 = lambda b, d: np.exp((1 - s) * np.log(np.maximum(b, 1e-5)) + s * np.log(np.maximum(d, 1e-5))); V2 = mix9(Vb, V * ra[:, None])
+        if not SHEET: return None, V2, vb
+        rf = field(PT, AR, at(Eb).astype(np.float64), at(E).astype(np.float64)); E2 = np.zeros_like(E)
+        for c, (x, y, w, h) in zip(CF, CI):
+            ys, xs = np.mgrid[y:y + h, x:x + w]; P = (c[0:3] + ((xs - x - 1.5) / c[14])[..., None] * c[3:6] + ((ys - y - 1.5) / c[14])[..., None] * c[6:9]).reshape(-1, 3); r = rf(P).reshape(h, w, 3); sg = min(24.0, float(c[14]) * .5); r = np.stack([gaussian_filter(r[..., k], sg, mode='nearest') for k in range(3)], -1) if min(h, w) > 6 else r; E2[y:y + h, x:x + w] = mix9(Eb[y:y + h, x:x + w], E[y:y + h, x:x + w] * r)
+        return E2, V2, vb
+    def lampsown(gd, g, vb):
+        # (a face's own lamps: as strong as his light is where that face stands, and of its colour, a third of the way to the design's)
+        n9 = [int(v) for v in F['n3']]; out = []
+        for q in gd['lamps']:
+            p = A(q.get('to', q['at']), float); i = np.clip(((p - F['lo']) / float(F['c3'])).astype(int), 0, A(n9) - 1); v = vb[(i[2] * n9[1] + i[1]) * n9[0] + i[0]].astype(float); l = max(1e-4, float(lum(v))); gb = q['g'].split('@')[0]; d2 = max(.2, float(((A(q['at'], float) - p) ** 2).sum())); t = np.clip(v / l, .2, 3); c = tone1(q['c']); c = np.clip(t * .65 + c * .35, 0, None); c = c / max(1e-4, float(c.max())); hx = '#%02x%02x%02x' % tuple(int(round(255 * (12.92 * k if k <= .0031308 else 1.055 * k ** (1 / 2.4) - .055))) for k in c)
+            out.append({**q, 'c': hx, 'w': round({'key': 1.05, 'rim': .8}.get(gb, .5) * l * (d2 if q['k'] != 'sun' else 1), 4)})
+        return out
+    def dress9(gd, nm, g, base): return {**base, 'G': round(g, 4), 'look': {'name': nm, 'lamps': [{k: v for k, v in {**q, 'w': round(q['w'] * float(((gd.get('parts') or {}).get(q['g'].split('@')[1], {}) if '@' in q['g'] else gd).get('x', {}).get(q['g'].split('@')[0], 1)), 3)}.items() if k not in ('note', 'for')} for q in gd['lamps']], **{k: gd[k] for k in ('haze', 'fog', 'folk', 'wet', 'grade', 'pho', 'sky') if k in gd}, **({'parts': [{'name': n9, **{k: q[k] for k in ('box', 'G', 'haze', 'fog', 'folk', 'wet', 'grade', 'pho', 'sky') if k in q}} for n9, q in gd['parts'].items()]} if gd.get('parts') else {})}}
     for hi, gq in enumerate(groups):
         blob0 = blob
         eyes = np.array(gq['x'], np.float64).reshape(-1, 3); WT = AR * far2(eyes); m = {k: av(lum(at(L[k]))) for k in names}; p = [av(lum(o)) for o in own]; comp = sum(p[i] for i in range(len(LV)) if near[i])
@@ -134,13 +171,13 @@ for n in sorted(J, key=int):
         WT = WT0; ix = np.clip(((eyes - F['lo']) / float(F['c3'])).astype(int), 0, A([nx - 1, ny - 1, nz - 1])); nw = float(np.mean(lum(C[ix[:, 2], ix[:, 1], ix[:, 0]]))); airs.append({'p': int(n), 'h': hi, 'n': [nx, ny, nz], 'c': round(float(F['c3']), 5), 'lo': [round(float(v), 3) for v in F['lo']], 'sc': round(sc, 5), 'nw': round(nw, 5)})
         nm = f'{n}.{hi}'; gd = GDS.get(nm)
         if gd and os.path.exists(f'{D}/{nm}.gaf.npz'):
-            WT = AR * far2(eyes); E, V, g9_, parts = designed(gd, f'{D}/{nm}.gaf.npz', WT, gq['r']); top = sheet9(E, f) if SHEET else top; b, q = air9(V, hi, eyes); blob = blob0 + b; airs[-1] = q; hours[-1] = dress9(gd, nm, g9_, {**hours[-1], **({'top': round(top ** .5, 4)} if SHEET else {})}); WT = WT0; print(CH, 'place', nm, 'design', gd.get('mood', ''), len(gd['lamps']), 'lamps, x %.2f' % g9_, 'base', {k: round(w, 2) for k, w, c in parts}, os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True); continue
+            WT = AR * far2(eyes); E0_, V0_ = E, V; HIS9.append((E if any(q.startswith(f'{n}+') for q in GDS) else None, V)); E, V, g9_, parts = designed(gd, f'{D}/{nm}.gaf.npz', WT, gq['r']); E, V, vb_ = hisown(E, V, E0_, V0_, float(gd.get('s', os.environ.get('SHAPE', .6)))); gd = {**gd, 'x': {}, 'parts': {k9: {**q9, 'x': {}, 'G': 1.0} for k9, q9 in (gd.get('parts') or {}).items()}, 'lamps': lampsown(gd, g9_, vb_)}; g9_ = 1.0; top = sheet9(E, f) if SHEET else top; b, q = air9(V, hi, eyes); blob = blob0 + b; airs[-1] = q; hours[-1] = dress9(gd, nm, g9_, {**hours[-1], **({'top': round(top ** .5, 4)} if SHEET else {})}); WT = WT0; print(CH, 'place', nm, 'design', gd.get('mood', ''), len(gd['lamps']), 'lamps, x %.2f' % g9_, 'base', {k: round(w, 2) for k, w, c in parts}, os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True); continue
         if gd: print(CH, 'place', nm, 'design NOT WORKED OUT YET (gaffer.sh)', flush=True)
         print(CH, 'place', n, 'hour', hi, ','.join(gq['f'])[:70], {k: round(w_[k], 2) for k in names}, 'x %.2f' % g, '· a middle grey stood at %.2f, stands at %.2f (%.2f)' % (hd, want, av(film(.4 * (e1 + s1) * g / math.pi))), '· lamps', hours[-1]['sh'][:6], '·', os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True)
     # a design that belongs to a part of one film alone (`films`, `t`): one more of the place's hours, chosen by the film's own clock
     for nm, gd in GDS.items():
         if not nm.startswith(f'{n}+') or not os.path.exists(f'{D}/{nm}.gaf.npz'): continue
-        mine = [q for q in states if q[0] in gd['films']] or states; eyes = np.array([q[3] for q in mine], np.float64).reshape(-1, 3) if mine else eyes0; WT = AR * far2(eyes); hi = len(hours); rr = [float(v) for v in np.median(np.array([q[2] for q in mine]).reshape(len(mine), -1), 0)] if mine else [1.0] * len(LV); E, V, g, parts = designed(gd, f'{D}/{nm}.gaf.npz', WT, rr); f = f'{OUT}/film_{CH}_{n}_{hi}.webp'; top = sheet9(E, f) if SHEET else 1; b, q = air9(V, hi, eyes); blob += b; airs.append(q); hours.append(dress9(gd, nm, g, {**hours[0], 'f': gd['films'], 'only': 1, **({'t': gd['t']} if gd.get('t') else {}), 'top': round(top ** .5, 4)})); WT = WT0; print(CH, 'place', n, 'design', nm, 'as hour', hi, 'x %.2f' % g, os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True)
+        mine = [q for q in states if q[0] in gd['films']] or states; eyes = np.array([q[3] for q in mine], np.float64).reshape(-1, 3) if mine else eyes0; WT = AR * far2(eyes); hi = len(hours); rr = [float(v) for v in np.median(np.array([q[2] for q in mine]).reshape(len(mine), -1), 0)] if mine else [1.0] * len(LV); E, V, g, parts = designed(gd, f'{D}/{nm}.gaf.npz', WT, rr); b9 = int(np.argmax(np.bincount([min(range(len(groups)), key=lambda i: float(np.abs(groups[i]['v'] - q[4]).sum())) for q in mine], minlength=len(groups)))) if mine else 0; b9 = min(b9, len(HIS9) - 1); E, V, vb_ = hisown(E, V, *HIS9[b9], float(gd.get('s', os.environ.get('SHAPE', .6)))); gd = {**gd, 'x': {}, 'lamps': lampsown(gd, g, vb_)}; g = 1.0; f = f'{OUT}/film_{CH}_{n}_{hi}.webp'; top = sheet9(E, f) if SHEET else 1; b, q = air9(V, hi, eyes); blob += b; airs.append(q); hours.append(dress9(gd, nm, g, {**hours[0], 'f': gd['films'], 'only': 1, **({'t': gd['t']} if gd.get('t') else {}), 'top': round(top ** .5, 4)})); WT = WT0; print(CH, 'place', n, 'design', nm, 'as hour', hi, 'x %.2f' % g, os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True)
     J[n]['film'] |= {'hours': hours, 'G': hours[0]['G'], 'sh': hours[0]['sh'], 'top': hours[0]['top'], 'dr': hours[0]['dr']}
 if airs: h = json.dumps(airs, separators=(',', ':')).encode(); f = f'{OUT}/film_{CH}.bin'; open(f, 'wb').write(gzip.compress(struct.pack('<I', len(h)) + h + blob, 9, mtime=0)); print(CH, 'the air of', len(airs), 'places', os.path.getsize(f) // 1024, 'KB')
 json.dump(J, open(f'{D}/fine.json', 'w'), separators=(',', ':'))

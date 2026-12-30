@@ -1,0 +1,12 @@
+{
+ "about": "whose face this chapter has (e5c4.json says what each word means): the mother, made new 30 Dec 2026 (Chad's R356), her own face moved by the engine (src/faces/plain.mjs)",
+ "unseen": "^v5(?!ma)",
+ "heads": {
+  "mother": {
+   "lines": "v5",
+   "glb": "e1mumhf",
+   "marks": "masters/v34.0/faces/rig/eyes/e1mum-lm.npy",
+   "mouth": "0.8"
+  }
+ }
+}

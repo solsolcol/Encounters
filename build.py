@@ -409,6 +409,12 @@ ASSETS = {
     # she is nobody's first frame, and the chapter plays correctly with her
     # posed until it lands. docs/V5.02-MOTHER-ANIM.md has the bake.
     'motheranim': ('assets/motheranim.glb', True, False),   # ch2, ch5
+    # v35.0 (30 Dec 2026, Chad's R356: "The mother model needs to be replaced with a better one"): MA, MADE NEW (masters/v35.0/people/mum.sh; src/people/mum.mjs): her lighter body with her takes, and the whole of her for close by. The site's alone: the single file keeps the one that stood here
+    'e1mum': ('assets/e1mum.glb', True, False),   # ch2, ch5
+    'e1mumn': ('assets/e1mumn.glb', True, False),   # ch2, ch5: near
+    'e1mumhf': ('assets/e1mumhf.glb', True, False),   # ch2, ch5: her moving face, laid on the whole of her (src/faces/plain.mjs)
+    'ch2faces': ('assets/faces-ch2.json', True, False),   # her line in chapter 2 (masters/v34.0/faces/notes/ch2.txt)
+    'ch5faces': ('assets/faces-ch5.json', True, False),   # her two in chapter 5
     # v5.08: Chad's Vietnamese altar (Sketchfab) — both tiers in the flat
     # (ch4, ch5), the upper tier alone in the bedroom (ch2); and Master Zav
     # himself, the 3D figure the equipment screen turns. Neither preloaded:
@@ -1355,7 +1361,7 @@ ASSETS = {
 # single-file build carries no URLs, so it simply has no title video — which
 # is correct for decoration in an offline fallback, and keeps a megabyte of
 # H.264 out of a file that is already 15 MB.
-HOSTED_ONLY = {'titlevid', 'titlevidwebm'}
+HOSTED_ONLY = {'titlevid', 'titlevidwebm', 'e1mum', 'e1mumn', 'e1mumhf', 'ch2faces', 'ch5faces'}      # (the new mother, R356: the single file, 15 MB as it is, keeps the one it has)
 
 # v7.1: EPISODE 2's assets are hosted-only too. The single-file build carries
 # episode 1 alone (v7.0, EPISODES-PLAN §9) and inlines everything it carries,
