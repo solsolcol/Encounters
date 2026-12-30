@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads/q; ENC_DIST=/root/heads/d/dist CHFILE=/root/heads/ch-d.js OUT=/root/heads/p/md FIRST=/root/heads/in/mouthd.txt LAST=/root/heads/in/mouthd-last.txt timeout 900 node tools/gpu/hsame.mjs e5c4 opening=50.45,50.55,50.65,50.75 > ../p/md.txt 2>&1; cd ..; /root/mp/bin/python jpg.py p/md j/md; echo MD_DONE >> p/md.txt
