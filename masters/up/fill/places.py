@@ -7,7 +7,7 @@ OUT.setdefault('ch5', []).append({'on': [0, 0, 0], 'things': [t for t in FLAT['t
 
 # ---- episode 3, chapter 2: his own home at night (opening): the same flat again, a grown man's now: without the boy's things and the dining table's; its lamp left as it is
 _boy = _out | {'ph_dirty_football', 'ph_boombox'}
-OUT.setdefault('e3c2', []).append({'on': [-300, 0, 0], 'loose': 1, 'things': [t for t in FLAT['things'] if t[0] not in _boy], 'put': [p for p in FLAT['put'] if p[2] not in ('dome', 'rug')]})
+OUT.setdefault('e3c2', []).append({'on': [-300, 0, 0], 'loose': 1, 'things': [[t[0], t[1] - 300, *t[2:]] for t in FLAT['things'] if t[0] not in _boy], 'put': [[p[0], [[a[0] - 300, *a[1:]] for a in p[1]], *p[2:]] for p in FLAT['put'] if p[2] not in ('dome', 'rug')]})
 
 # ---- episode 2, chapter 2: the cookhouse (x -9 to 9, z -7 to 7, ceiling 4.2): what a camp's cookhouse has: ceiling fans, water dispensers under the board, an extinguisher, plants along the parapets, crates by the trays; and outside the openings the camp's own block, modelled, where one of code stood
 place('e2c2', (0, 0, 0), things=[
@@ -35,11 +35,33 @@ place('ch3', (0, 0, 0), things=[
     ('gascyl', 7.2, 0, 7.72, 0, 0.72), ('gascyl', 6.78, 0, 7.9, 70, 0.72), ('basin', 6.9, 0, 4.85, 0, {'w': 0.55}), ('plastic_crate_01', 7.3, 0, 4.1, 4, 0.27), ('plastic_crate_01', 7.3, 0.27, 4.1, -5, 0.27), ('plastic_crate_02', 6.85, 0, 4.05, 88, 0.25),
     ('boxes', -7.35, 0, 6.3, 25, 0.95), ('trashbag', -6.85, 0, 8.1, 0, 0.55), ('trashbag', -7.4, 0, 8.4, 120, 0.5)])
 
-# ---- episode 4, chapter 4: the flat of the woman in the wheelchair: the long wall behind him (x -0.95) with the family's pictures, a plant by the door
+# ---- episode 4, chapter 4: the flat of the woman in the wheelchair: the long wall behind him (x -0.8) with the family's pictures, a plant by the door
 place('e4c4', (1, 0, 3), things=[
-    ('hanging_picture_frame_03', -0.93, 1.36, 1.42, 90, 0.46), ('fancy_picture_frame_01', -0.93, 1.32, 1.95, 90, 0.34), ('hanging_picture_frame_02', -0.93, 1.42, 3.05, 90, 0.42), ('potted_plant_01', -0.62, 0, 0.72, 40, 1.25)])
+    ('hanging_picture_frame_03', -0.785, 1.4, 1.02, 90, 0.46), ('fancy_picture_frame_01', -0.785, 1.36, 1.62, 90, 0.36), ('hanging_picture_frame_02', -0.785, 1.32, 2.42, 90, 0.42), ('potted_plant_01', -0.42, 0, 0.72, 40, 1.25)])
 
 # ---- episode 4, chapter 5: the collector's room (x -2 to 2, z 237.5 to 242.5): white walls with nothing on them: a collector's cabinets, his pictures, a plant in the corner
 place('e4c5', (0, 0, 239), things=[
-    ('vintage_cabinet_01', -0.15, 0, 242.14, 180, 2.05), ('chinese_cabinet', -1.68, 0, 241.55, 90, 1.95), ('potted_plant_01', 1.62, 0, 242.12, 10, 1.3), ('hanging_picture_frame_02', -1.96, 1.38, 239.75, 90, 0.5), ('hanging_picture_frame_03', -1.96, 1.4, 238.75, 90, 0.46), ('fancy_picture_frame_01', 1.4, 1.55, 242.46, 180, 0.4),
-    ('ceramic_vase_02', -1.66, 0.99, 241.3, 0, 0.26), ('brass_vase_01', -1.66, 0.99, 241.8, 0, 0.34), ('book_encyclopedia_set_01', -0.55, 0.98, 242.1, 180, {'w': 0.5})])
+    ('chinese_cabinet', -1.68, 0, 241.72, 90, 1.95), ('potted_plant_01', 1.62, 0, 242.12, 10, 1.3), ('hanging_picture_frame_02', -1.96, 1.38, 239.75, 90, 0.5), ('hanging_picture_frame_03', -1.96, 1.4, 238.75, 90, 0.46), ('fancy_picture_frame_01', 1.4, 1.55, 242.46, 180, 0.4),
+    ('ceramic_vase_02', -1.66, 0.99, 241.47, 0, 0.26), ('brass_vase_01', -1.66, 0.99, 241.97, 0, 0.34)])      # (nothing on the wall behind Grandmaster Pho: through Spirit Vision dark wood is white, and a cabinet there took his picture)
+
+# ---- chapter 1: the estate on a bright morning (the first film's third memory; its set stands round (-44, 0, -68), out of the night's fog): what stands under and before such blocks: scooters, bins, pots, a rack of extinguishers' sort
+_X, _Z = -44, -68; _c = lambda f, x, y, z, t, h: (f, x + _X, y, z + _Z, t, {**(h if isinstance(h, dict) else {'h': h}), 'fog': False})
+place('ch1', (_X, 0, _Z + 0.7), things=[
+    _c('scooter', -5.6, 0.12, -12.15, 12, 1.12), _c('scooter', -4.5, 0.12, -12.2, 4, 1.12), _c('scooter', -3.4, 0.12, -12.1, 16, 1.12), _c('wheelbin', 5.9, 0.12, -12.55, 0, 1.12), _c('extinguisher', 0.05, 0.98, -10.7, 0, 0.52),
+    _c('potted_plant_01', -7.75, 0.02, -10.35, 30, 1.3), _c('potted_plant_02', -6.9, 0.02, -10.3, 120, 0.85), _c('potted_plant_02', 2.95, 0.02, -10.35, 60, 0.9), _c('potted_plant_01', 7.75, 0.02, -10.35, 200, 1.35),
+    _c('bins', 13.0, 0, 1.55, 180, 1.05), _c('scooter', 13.1, 0, -3.4, -82, 1.12), _c('scooter', 13.1, 0, -2.45, -95, 1.12), _c('potted_plant_02', 11.55, 0, -5.45, 0, 0.85), _c('potted_plant_01', 11.55, 0, 2.6, 80, 1.25)])
+
+# ---- episode 2, chapter 4: the live range: what stands behind a firing line: ammunition crates by the safety table, jerrycans by the truck, the medic's table
+place('e2c4', (0, 0, 6), things=[
+    ('wooden_military_crate', -9.7, 0, 8.05, 8, 0.46), ('wooden_military_crate', -9.65, 0.46, 8.05, 3, 0.46), ('old_military_crate', -9.9, 0, 10.2, 84, 0.3), ('old_military_crate', -9.85, 0.3, 10.2, 80, 0.3), ('ammo_box', -9.4, 0.92, 7.95, 70, 0.19), ('ammo_box', -9.75, 0.92, 8.1, 95, 0.19),
+    ('metal_jerrycan_green', -12.35, 0, 5.35, 90, 0.48), ('metal_jerrycan_green', -12.35, 0, 5.6, 84, 0.48), ('metal_jerrycan_green', -12.3, 0, 5.86, 97, 0.48),
+    ('foldtable', 10.9, 0, 8.9, 12, 0.76), ('medical_box', 10.55, 0.76, 8.95, 20, 0.12), ('plastic_jerrycan', 11.35, 0.76, 8.85, -30, 0.34), ('plastic_crate_02', 10.4, 0, 9.75, 10, 0.25), ('plastic_crate_02', 10.42, 0.25, 9.75, 4, 0.25)])
+
+# ---- episode 5, chapter 4: the boy's home by day: the white wall beside the front door (z -2.5) with the family's pictures
+place('e5c4', (298, 0, -1), things=[('hanging_picture_frame_02', 297.62, 1.36, -2.486, 0, 0.44), ('hanging_picture_frame_03', 298.38, 1.34, -2.486, 0, 0.48), ('fancy_picture_frame_01', 299.02, 1.4, -2.486, 0, 0.36)])
+
+# ---- episode 3, chapter 1: the aeroplane's cabin: every seat's back as a seat's back is: a screen in it, the little table folded up, a pocket under it (the backs lean: at 1.06 m high their face stands at 0.638 + 1.189 a row)
+_sx, _rz = (1597.07, 1597.58, 1598.08, 1599.28, 1599.78, 1600.28), [1.189 * i for i in range(-2, 3)]
+place('e3c1', (1598.7, 0, 0), loose=1, put=[
+    ([0.4, 0.235, 0.05], [[x, 0.8, 0.7 + z] for x in _sx for z in _rz], 'post', {'b': 0.012, 'paint': {'wall': 0xb9b3a8}}), ([0.29, 0.185, 0.045], [[x, 1.055, 0.647 + z] for x in _sx for z in _rz], 'post', {'b': 0.012, 'paint': {'wall': 0x2a2d31}}),
+    ([0.25, 0.145, 0.05], [[x, 1.055, 0.643 + z] for x in _sx for z in _rz], 'post', {'b': 0.004, 'paint': {'wall': 0x10151c}}), ([0.38, 0.2, 0.06], [[x, 0.52, 0.752 + z] for x in _sx for z in _rz], 'post', {'b': 0.015, 'paint': {'wall': 0x3b4a5e}})])
