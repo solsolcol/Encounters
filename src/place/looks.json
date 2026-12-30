@@ -438,5 +438,64 @@
     "gain": 0.78
    }
   }
+ },
+ "ch5": {
+  "name": "dawn",
+  "k": 0.9,
+  "gain": 0.94
+ },
+ "e4c1": {
+  "name": "lamps",
+  "floor": 0.65,
+  "at": {
+   "1": {
+    "name": "lamps",
+    "floor": 0.65,
+    "gain": 1.31
+   },
+   "2": {
+    "name": "lamps",
+    "floor": 0.65,
+    "gain": 0.92
+   }
+  }
+ },
+ "e4c2": {
+  "name": "lobby"
+ },
+ "e4c3": {
+  "name": "day",
+  "k": 1.2,
+  "vignette": 0.12,
+  "gain": 1.05,
+  "at": {
+   "1": {
+    "name": "day",
+    "k": 1.2,
+    "vignette": 0.12,
+    "gain": 0.97
+   },
+   "2": {
+    "name": "day",
+    "k": 1.2,
+    "vignette": 0.12,
+    "gain": 1.14
+   }
+  }
+ },
+ "e4c4": {
+  "name": "room",
+  "lee": 0.8,
+  "gain": 1.66
+ },
+ "e4c5": {
+  "name": "room",
+  "gain": 1.14,
+  "at": {
+   "1": {
+    "name": "room",
+    "gain": 1.26
+   }
+  }
  }
 }

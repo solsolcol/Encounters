@@ -112,6 +112,11 @@ The rented machine was no bottleneck (middle wait 80 s, a job under two minutes)
 
 ---
 
+### HIS OWN CARD AT RUNPOD (R352 to R354, 29 Dec 2026): a tenth of Higgsfield's price, and the first choice now
+`python3 -I tools/gpu/pod.py bal | up | run <name> "<commands>" | wait <name> [s] | put | get | down`. An RTX 4090: 0.34 to 0.89 dollars an hour (community ones are often taken; a secure one is had at once). His key is held by the environment (host api.runpod.io), never seen, never written. The machine ends by itself after five hours, or 25 minutes without work; `down` ends it at once and says what it cost: written in docs/V34.0-GPU-LOG.md.
+Set up by `pod.py run up "$(cat tools/gpu/podup.sh)"` (ten minutes, most of it the project's files); then `podsync.sh` lays what is not pushed yet, `poddist.sh` the build made here (18 s here, three minutes there). Blender with OptiX: 98 in 100 of the card busy with three rooms side by side; Chromium draws on it as on any (`REAL_GPU=1`, Vulkan). Only the public project goes there.
+**THE CARD IS KEPT BUSY (R354):** its processors make the next piece ready while it works (`film.sh`); three or more pieces side by side; how busy it is is written every two seconds (`card.txt`).
+
 ## 5. The fast tools
 
 | For | Tool | How fast (24 Dec 2026) |
