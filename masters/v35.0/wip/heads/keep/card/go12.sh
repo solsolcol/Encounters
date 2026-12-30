@@ -1,3 +1,0 @@
-cd /root/heads; . /root/env.sh; for p in $(ps -eo pid,args | awk '$2=="bash" && $3=="ag.sh" {print $1}'); do kill $p; done; for p in $(ps -eo pid,args | awk '/net.mjs against/ && $2 ~ /node/ {print $1}'); do kill $p; done
-bash mk9.sh "https://d2ol7oe51mr4n9.cloudfront.net/user_3J53F2X7lSuZflZy3TcZYKjTgSA/<id>.tar" 234590c00a11fcbc70843ff36548daa2250df06d
-bash chk24.sh c26; bash wtp.sh 2; rm -f ag.txt; for c in e5c3 e5c2 e4c5; do (cd q; node tools/net/net.mjs against $c --build /root/heads/q/dist --from /root/heads/p/dist > ../ag-$c.txt 2>&1; echo "against p, $c: exit $? · $(tail -1 ../ag-$c.txt | cut -c1-120)" >> ../ag.txt); done; bash pm.sh; echo OK > go12.done
