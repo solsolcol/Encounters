@@ -1,0 +1,87 @@
+{
+ "id": "30205419-MAIN",
+ "by": "MAIN",
+ "commit": "2b2f657274e0a826b12603ca2fa88f6ebcc3efd2",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "hiss-e4c1",
+   "run": "node farm-with/see.mjs e4c1 $FARM_OUT opening=6,16,26",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e4c1",
+   "run": "node farm-with/see.mjs e4c1 $FARM_OUT opening=36,46 play=2",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e4c2",
+   "run": "node farm-with/see.mjs e4c2 $FARM_OUT opening=6,16,26 play=2",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e4c3",
+   "run": "node farm-with/see.mjs e4c3 $FARM_OUT opening=8,20,33 play=2",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e4c4",
+   "run": "node farm-with/see.mjs e4c4 $FARM_OUT opening=4,12,20",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e4c4",
+   "run": "node farm-with/see.mjs e4c4 $FARM_OUT opening=28,36 play=2",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e4c5",
+   "run": "node farm-with/see.mjs e4c5 $FARM_OUT opening=4,10,16",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e4c5",
+   "run": "node farm-with/see.mjs e4c5 $FARM_OUT opening=22,30,40 play=2",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e3c3",
+   "run": "node farm-with/see.mjs e3c3 $FARM_OUT opening=7,19,33",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e3c4",
+   "run": "node farm-with/see.mjs e3c4 $FARM_OUT opening=6,16",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e3c5",
+   "run": "node farm-with/see.mjs e3c5 $FARM_OUT opening=6,16",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-ch4",
+   "run": "node farm-with/see.mjs ch4 $FARM_OUT opening=9 play=2",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "hiss-e5c1",
+   "run": "node farm-with/see.mjs e5c1 $FARM_OUT opening=6,20 play=2",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "30205419-MAIN.patch"
+}
