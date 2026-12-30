@@ -8,15 +8,15 @@
        `who`: how much of its light whoever stands there takes from it (0.62: the light layer's own shadow of the people near, who.mjs), where no sun draws them one
      ctx.props.stood(group or mesh, { up, low, sun }) a thing of somebody else's standing in such a place: lit by the light of its spot (what comes from above, from below, how much sun), not by the chapter's lamps
    The file's paints say what they are in their own notes (`extras`): col, tex, nor, bump, glow, unlit, glass, cut */
-import { WHO, WHO_HEAD } from '../place/who.mjs';
-const V0 = '#include <common>\nvarying vec3 vBn;\nvarying vec3 vBp;', V1 = `#include <project_vertex>
+import { WHO, WHO_HEAD } from '../place/who.mjs'; import { AO } from '../place/ao.mjs';
+const V0 = '#include <common>\nattribute float aOc;\nvarying float vOc;\nvarying vec3 vBn;\nvarying vec3 vBp;', V1 = `#include <project_vertex>
   { vec3 bn = normal; vec4 bp = vec4( transformed, 1.0 );
   #ifdef USE_INSTANCING
     bn = mat3( instanceMatrix ) * bn; bp = instanceMatrix * bp;
   #endif
-  vBn = normalize( mat3( modelMatrix ) * bn ); vBp = ( modelMatrix * bp ).xyz; }`;
+  vBn = normalize( mat3( modelMatrix ) * bn ); vBp = ( modelMatrix * bp ).xyz; vOc = aOc; }`;
 const F0 = `#include <common>
-varying vec3 vBn; varying vec3 vBp; uniform vec3 uSd; uniform vec3 uSc; uniform float uTop; uniform vec4 uGl; uniform sampler2D uEnv; uniform vec3 uUp; uniform vec3 uLow; uniform float uVis;
+varying float vOc; varying vec3 vBn; varying vec3 vBp; uniform vec3 uSd; uniform vec3 uSc; uniform float uTop; uniform vec4 uGl; uniform sampler2D uEnv; uniform vec3 uUp; uniform vec3 uLow; uniform float uVis;
 #ifdef USE_LIGHTMAP
 uniform sampler2D uSun; uniform vec3 uSel;
 #endif
@@ -62,6 +62,7 @@ const F1 = `vec3 outgoingLight;
   #ifdef B_WHO
     ind *= mix( 1.0, plWho( vBp, N ), uWho );
   #endif
+  ind *= 1.0 - 0.92 * vOc; vis *= 1.0 - 0.42 * vOc;      /* (a borrowed model's own shade: src/place/ao.mjs) */
   float nl = max( dot( N, uSd ), 0.0 ); outgoingLight = diffuseColor.rgb * ( ind + uSc * ( nl * vis ) );
   #ifdef B_SHINE
     vec3 R = reflect( -V, N ); float fr = uGl.x + ( 1.0 - uGl.x ) * pow( 1.0 - clamp( dot( N, V ), 0.0, 1.0 ), 5.0 ), oc = clamp( dot( ind, vec3( 0.7 ) ) + vis * 0.6, 0.0, 1.0 );
@@ -106,5 +107,5 @@ export function bakedOf(THREE, { pic, load, has, keep, live, told, aside, dice, 
       g.traverse(q => { if (!q.isMesh) return; let o = q, pg = -1; while (o && pg < 0) { const a = /_([a-h])$/.exec(o.name || '') || /_([a-h])(?:_\d+)?$/.exec(o.name || ''); if (a) pg = a[1].charCodeAt(0) - 97; o = o.parent; } if (pg < 0) pg = 0; const n = (q.material.name || '').replace('mat:', ''), id = pg + n; if (!made.has(id)) made.set(id, paintOf(q.material.userData || {}, L[Math.min(pg, L.length - 1)], U, n, pg)); q.material = made.get(id); q.castShadow = q.receiveShadow = false; if (how.still !== false) q.matrixAutoUpdate = false; if (/lane/.test(n)) { q.material.polygonOffset = true; q.material.polygonOffsetFactor = -2; q.material.polygonOffsetUnits = -4; } q.name = 'place:' + n; out.push(q); told.tris += (q.geometry.index ? q.geometry.index.count : q.geometry.attributes.position.count) / 3; told.drawn++; });
       const was = how.with ? how.with() : null;      /* (asked before the new one stands among them) */ g.name = 'place:' + key; host.add(g); g.updateWorldMatrix(true, true); if (U.box) U.box.at.value.setFromMatrixPosition(g.matrixWorld); told.files++; if (was) { const W = []; for (const o of was) if (o) o.traverse(q => { if (q.isMesh || q.isSprite || q.isPoints || q.isLine) W.push(q); }); aside(W); } if (how.then) how.then(g, U); return g; })).catch(e => { console.warn('props: ' + key, e); return null; }); }
   /* somebody else's model, lit by its spot */
-  function stood(root, how = {}) { const U = { ...light(how), up: { value: new THREE.Vector3(...(how.up || [0.5, 0.55, 0.62])) }, low: { value: new THREE.Vector3(...(how.low || [0.3, 0.28, 0.26])) }, vis: { value: how.vis == null ? 1 : how.vis } }, made = new Map(); root.traverse(q => { if (!q.isMesh || q.isSkinnedMesh) return; const one = (m) => { if (!m || m.userData.placeOff) return m; if (!made.has(m)) { const c = m.color || new THREE.Color(1, 1, 1), gl2 = /glass|window|windscreen|windshield/i.test(m.name || ''), met = m.metalnessMap ? 0 : m.metalness || 0;      /* (where a picture says what is metal, the paint round it is paint) */ made.set(m, paintOf({ col: [c.r, c.g, c.b], map: m.map || undefined, shine: (met > 0.35 || m.roughness < 0.45 || gl2 || m.metalnessMap) ? 1 : 0, f0: gl2 ? 0.07 : met > 0.35 ? 0.35 : 0.05, lod: m.roughness > 0.3 ? 3 : 1, two: m.side === THREE.DoubleSide ? 1 : 0, cut: m.alphaTest > 0 ? 1 : 0 }, null, U, 'stood')); if (m.transparent && m.opacity < 0.95) { const k = made.get(m); k.transparent = true; k.opacity = Math.max(m.opacity, 0.35); k.depthWrite = false; } } return made.get(m); }; q.material = Array.isArray(q.material) ? q.material.map(one) : one(q.material); q.castShadow = q.receiveShadow = false; }); return U; }
+  function stood(root, how = {}) { const U = { ...light(how), up: { value: new THREE.Vector3(...(how.up || [0.5, 0.55, 0.62])) }, low: { value: new THREE.Vector3(...(how.low || [0.3, 0.28, 0.26])) }, vis: { value: how.vis == null ? 1 : how.vis } }, made = new Map(); root.traverse(q => { if (!q.isMesh || q.isSkinnedMesh) return; AO.know(THREE, q); const one = (m) => { if (!m || m.userData.placeOff) return m; if (!made.has(m)) { const c = m.color || new THREE.Color(1, 1, 1), gl2 = /glass|window|windscreen|windshield/i.test(m.name || ''), met = m.metalnessMap ? 0 : m.metalness || 0;      /* (where a picture says what is metal, the paint round it is paint) */ made.set(m, paintOf({ col: [c.r, c.g, c.b], map: m.map || undefined, shine: (met > 0.35 || m.roughness < 0.45 || gl2 || m.metalnessMap) ? 1 : 0, f0: gl2 ? 0.07 : met > 0.35 ? 0.35 : 0.05, lod: m.roughness > 0.3 ? 3 : 1, two: m.side === THREE.DoubleSide ? 1 : 0, cut: m.alphaTest > 0 ? 1 : 0 }, null, U, 'stood')); if (m.transparent && m.opacity < 0.95) { const k = made.get(m); k.transparent = true; k.opacity = Math.max(m.opacity, 0.35); k.depthWrite = false; } } return made.get(m); }; q.material = Array.isArray(q.material) ? q.material.map(one) : one(q.material); q.castShadow = q.receiveShadow = false; }); return U; }
   return { place, stood }; }

@@ -1,0 +1,29 @@
+// ao.cpp <in> <out> [rays] · EVERY MODEL'S OWN AMBIENT OCCLUSION (30 Dec 2026, Chad's R367: "Why are there some object, models, props, characters, environments, with no shadows? Or ambient occlusion"): for every point of every model, how much of the air round it is shut by the model itself, near things more than far ones. One byte a point: 0 open, 255 shut.
+// in: groups; a group: meshes that belong together (one model); a mesh: points, corners, the shape's own points and normals in metres, its corners, and whether its answer is wanted. Written by aodump.mjs
+#include <cstdio>
+#include <cstdint>
+#include <cstdlib>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+#include <unordered_map>
+#include <omp.h>
+using namespace std; struct V{float x,y,z;}; static V operator-(V a,V b){return{a.x-b.x,a.y-b.y,a.z-b.z};} static V operator+(V a,V b){return{a.x+b.x,a.y+b.y,a.z+b.z};} static V operator*(V a,float k){return{a.x*k,a.y*k,a.z*k};} static float dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
+static V cross(V a,V b){return{a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};} static V norm(V a){float l=sqrtf(dot(a,a));return l>1e-9f?a*(1/l):V{0,1,0};}
+struct N{V lo,hi;int l,r,f,c;}; struct T{V a,e1,e2,c;};
+struct Tree{vector<T>t;vector<int>i;vector<N>b;
+ int build(int s,int e){N n;n.lo={1e9,1e9,1e9};n.hi={-1e9,-1e9,-1e9};V cl=n.lo,ch=n.hi;auto mn=[](V a,V b){return V{min(a.x,b.x),min(a.y,b.y),min(a.z,b.z)};};auto mx=[](V a,V b){return V{max(a.x,b.x),max(a.y,b.y),max(a.z,b.z)};};for(int k=s;k<e;k++){const T&q=t[i[k]];V p=q.a,u=p+q.e1,v=p+q.e2;n.lo=mn(n.lo,mn(p,mn(u,v)));n.hi=mx(n.hi,mx(p,mx(u,v)));cl=mn(cl,q.c);ch=mx(ch,q.c);}
+  int k=(int)b.size();n.l=n.r=-1;n.f=s;n.c=e-s;b.push_back(n);if(e-s<=4)return k;V d=ch-cl;int ax=d.x>d.y?(d.x>d.z?0:2):(d.y>d.z?1:2);auto g=[&](int j){return ax==0?t[j].c.x:ax==1?t[j].c.y:t[j].c.z;};int m=(s+e)/2;nth_element(i.begin()+s,i.begin()+m,i.begin()+e,[&](int p,int q){return g(p)<g(q);});int l=build(s,m),r=build(m,e);b[k].l=l;b[k].r=r;return k;}
+ float hit(V o,V d,float far)const{int st[64],n=0;st[n++]=0;V iv={1/d.x,1/d.y,1/d.z};float best=far;while(n){const N&q=b[st[--n]];float x0=(q.lo.x-o.x)*iv.x,x1=(q.hi.x-o.x)*iv.x,y0=(q.lo.y-o.y)*iv.y,y1=(q.hi.y-o.y)*iv.y,z0=(q.lo.z-o.z)*iv.z,z1=(q.hi.z-o.z)*iv.z;float t0=max(max(min(x0,x1),min(y0,y1)),max(min(z0,z1),0.f)),t1=min(min(max(x0,x1),max(y0,y1)),min(max(z0,z1),best));if(!(t0<=t1))continue;
+   if(q.l<0){for(int k=q.f;k<q.f+q.c;k++){const T&w=t[i[k]];V p=cross(d,w.e2);float a=dot(w.e1,p);if(fabsf(a)<1e-12f)continue;float f=1/a;V s=o-w.a;float u=dot(s,p)*f;if(u<0||u>1)continue;V r=cross(s,w.e1);float v=dot(d,r)*f;if(v<0||u+v>1)continue;float h=dot(w.e2,r)*f;if(h>1e-5f&&h<best)best=h;}}else if(n<62){st[n++]=q.l;st[n++]=q.r;}}return best;}};
+int main(int ac,char**av){FILE*f=fopen(av[1],"rb");int R=ac>3?atoi(av[3]):96;auto rd=[&](void*p,size_t n){if(fread(p,1,n,f)!=n){fprintf(stderr,"short\n");exit(2);}};uint32_t ng;rd(&ng,4);FILE*o=fopen(av[2],"wb");vector<V>D(R);for(int k=0;k<R;k++){float u=(k+.5f)/R,a=2.399963f*k,r=sqrtf(u);D[k]={r*cosf(a),r*sinf(a),sqrtf(1-u)};}double t0=omp_get_wtime();size_t all=0;
+ for(uint32_t g=0;g<ng;g++){uint32_t nm;rd(&nm,4);struct M{uint32_t nv,nc,want;vector<V>p,n;vector<uint32_t>t;};vector<M>ms(nm);Tree B;V lo={1e9,1e9,1e9},hi={-1e9,-1e9,-1e9};for(auto&m:ms){rd(&m.nv,12);m.p.resize(m.nv);m.n.resize(m.nv);m.t.resize(m.nc);rd(m.p.data(),m.nv*12);rd(m.n.data(),m.nv*12);rd(m.t.data(),m.nc*4);
+   for(uint32_t i=0;i+2<m.nc;i+=3){V a=m.p[m.t[i]],b=m.p[m.t[i+1]],c=m.p[m.t[i+2]];T t{a,b-a,c-a,(a+b+c)*(1/3.f)};V q=cross(t.e1,t.e2);if(dot(q,q)<1e-20f)continue;B.t.push_back(t);}for(V v:m.p){lo={min(lo.x,v.x),min(lo.y,v.y),min(lo.z,v.z)};hi={max(hi.x,v.x),max(hi.y,v.y),max(hi.z,v.z)};}}
+  B.i.resize(B.t.size());for(size_t i=0;i<B.i.size();i++)B.i[i]=(int)i;if(B.t.empty()){for(auto&m:ms)if(m.want){vector<uint8_t>z(m.nv,0);fwrite(z.data(),1,m.nv,o);}continue;}B.b.reserve(B.t.size());B.build(0,(int)B.t.size());V d=hi-lo;float diag=sqrtf(dot(d,d)),far=min(.30f,max(.008f,diag*.13f));      // (how far a thing shuts the air: an eighth of its size, thirty centimetres at the most: wider, and a whole body stood in its own shade)
+  for(auto&m:ms){if(!m.want)continue;vector<float>ao(m.nv);
+   /* points at one place with one way are one */ unordered_map<uint64_t,int>mp;vector<int>id(m.nv),rep;float s=1.f/max(1e-6f,diag*1e-4f);for(uint32_t i=0;i<m.nv;i++){uint64_t h=1469598103934665603ull;for(int64_t v:{(int64_t)llroundf(m.p[i].x*s),(int64_t)llroundf(m.p[i].y*s),(int64_t)llroundf(m.p[i].z*s),(int64_t)llroundf(m.n[i].x*8),(int64_t)llroundf(m.n[i].y*8),(int64_t)llroundf(m.n[i].z*8)}){h^=(uint64_t)v;h*=1099511628211ull;}auto q=mp.find(h);if(q==mp.end()){mp[h]=id[i]=(int)rep.size();rep.push_back(i);}else id[i]=q->second;}
+   vector<float>a(rep.size());all+=rep.size();
+#pragma omp parallel for schedule(dynamic,128)
+   for(int k=0;k<(int)rep.size();k++){V n=norm(m.n[rep[k]]),u=norm(fabsf(n.x)<.9f?cross(n,{1,0,0}):cross(n,{0,1,0})),w=cross(n,u);uint32_t z=k*2654435761u;z^=z>>15;float r=(z&0xffff)/65536.f*6.2831853f,ca=cosf(r),sa=sinf(r);V p=m.p[rep[k]]+n*(far*.012f+2e-4f);float shut=0;for(int j=0;j<R;j++){float x=D[j].x*ca-D[j].y*sa,y=D[j].x*sa+D[j].y*ca;V e=u*x+w*y+n*D[j].z;float h=B.hit(p,e,far);if(h<far){float q=1-h/far;shut+=q;}}a[k]=shut/R;}
+   /* a grain of so few looks is smoothed once over its own triangles */ vector<float>sm(rep.size(),0),sw(rep.size(),0);for(uint32_t i=0;i+2<m.nc;i+=3){int q[3]={id[m.t[i]],id[m.t[i+1]],id[m.t[i+2]]};for(int x=0;x<3;x++)for(int y=0;y<3;y++)if(x!=y){sm[q[x]]+=a[q[y]];sw[q[x]]+=1;}}vector<uint8_t>out(m.nv);for(uint32_t i=0;i<m.nv;i++){int k=id[i];float v=sw[k]>0?.6f*a[k]+.4f*sm[k]/sw[k]:a[k];out[i]=(uint8_t)lroundf(255*min(1.f,max(0.f,v)));}fwrite(out.data(),1,m.nv,o);}}
+ fclose(o);printf("%u models, %zu points, %.1f s\n",ng,all,omp_get_wtime()-t0);}
