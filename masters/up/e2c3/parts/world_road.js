@@ -108,6 +108,8 @@
     }
     const _seat = new THREE.Vector3();
     function rideCam(t) {
+      /* (30 Dec 2026: the lens rides on the truck, and the truck rocked by the WORLD's clock (updateNotes, below): at another point of its rock each time the film was seen, up to 34 mm aside of where his film of 25 December has it. In the film it rocks by the film's own clock, from the very point it had there: the same picture every time, to the millimetre) */
+      truck.rotation.z = Math.sin((t + 2.186667) * 3.1) * 0.006 * roadK; truck.updateWorldMatrix(true, false);
       _seat.set(CAM_SEAT.x, CAM_SEAT.y, CAM_SEAT.z); truck.localToWorld(_seat);
       yaw.position.copy(_seat);
       yaw.rotation.y = truck.rotation.y + Math.PI + 0.30 + Math.sin(t * 0.7) * 0.03;   // out of the back, turned to the aisle and the opening
