@@ -32,14 +32,14 @@ def main():
         card = a[1] if len(a) > 1 and a[1] else 'NVIDIA GeForce RTX 4090'; hrs = float(a[2]) if len(a) > 2 else 5; key = secrets.token_urlsafe(32); srv = base64.b64encode(open(os.path.join(HERE, 'poddoor.py'), 'rb').read()).decode(); end = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=hrs)).strftime('%Y-%m-%dT%H:%M:%SZ')
         cmd = "bash -c 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq python3 ca-certificates curl xz-utils procps > /dev/null; echo $SRV | base64 -d > /root/door.py; exec python3 -u /root/door.py'"; env = [('ENC_KEY', key), ('SRV', srv), ('NVIDIA_DRIVER_CAPABILITIES', 'all'), ('IDLE', '25')]
         for cloud, mem in (('COMMUNITY', 40), ('COMMUNITY', 24), ('SECURE', 24)) if not os.environ.get('CLOUD') else ((os.environ['CLOUD'], 24),):
-            try: p = ask('mutation { podFindAndDeployOnDemand(input: { cloudType: %s, gpuCount: 1, volumeInGb: 0, containerDiskInGb: 70, minVcpuCount: 8, minMemoryInGb: %d, gpuTypeId: %s, name: "encounters", imageName: %s, dockerArgs: %s, ports: "8888/http", terminateAfter: "%s", env: [%s] }) { id costPerHr machine { gpuDisplayName location } } }' % (cloud, mem, json.dumps(card), json.dumps(os.environ.get('IMAGE', 'ubuntu:24.04')), json.dumps(cmd), end, ', '.join('{ key: %s, value: %s }' % (json.dumps(k), json.dumps(v)) for k, v in env)))['podFindAndDeployOnDemand']
+            try: p = ask('mutation { podFindAndDeployOnDemand(input: { cloudType: %s, gpuCount: 1, volumeInGb: 0, containerDiskInGb: 45, minVcpuCount: 8, minMemoryInGb: %d, gpuTypeId: %s, name: "encounters", imageName: %s, dockerArgs: %s, ports: "8888/http", terminateAfter: "%s", env: [%s] }) { id costPerHr machine { gpuDisplayName location } } }' % (cloud, mem, json.dumps(card), json.dumps(os.environ.get('IMAGE', 'ubuntu:24.04')), json.dumps(cmd), end, ', '.join('{ key: %s, value: %s }' % (json.dumps(k), json.dumps(v)) for k, v in env)))['podFindAndDeployOnDemand']
             except SystemExit as e: print(cloud, mem, 'GB:', str(e)[:200]); p = None
             if p: break
         if not p: raise SystemExit('none free just now')
         fd = os.open(ST, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); os.write(fd, json.dumps({'id': p['id'], 'key': key, 'at': time.time(), 'rate': p['costPerHr'], 'left': m['clientBalance'], 'card': card}).encode()); os.close(fd); print('on:', p['id'], card, '$%.2f an hour' % p['costPerHr'], (p.get('machine') or {}).get('location'), '· ends by itself at', end, flush=True); t = time.time()
         while time.time() - t < 420:
             try: print('its door is open after %ds: %s' % (time.time() - t, door('/', tries=1, t=15).decode())); return
-            except Exception as e: time.sleep(6)
+            except (Exception, SystemExit): time.sleep(6)      # (until its own program is up, its address answers `not found`: that is not the machine being off)
         print('its door has not opened yet; ask again with: wait')
     elif w == 'run': print('begun', door('/run', a[2].encode(), id=a[1]).decode())
     elif w == 'wait':

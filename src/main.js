@@ -13,6 +13,7 @@ import EASED from './films/ease.json';      // v35.0 (30 Dec 2026): his turns, r
 import CHLOOKS from './place/looks.json'; import FILL24 from './props/fill.json';
 import { skyLib } from './place/sky.mjs';
 import { nearFirst } from './place/order.mjs';
+import { loadBar } from './loadbar.mjs';          // v35.0 (R372): the loading number, by time
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
 import { ownDice } from './place/dice.mjs';    // v35.0: what is added to a chapter draws nothing from the chapter's own dice
 import { handLib } from './place/hand.mjs';    // v35.0: REAL SKIN ON HIS OWN HAND, and the light of the place on it (the hundred-and-twenty-ninth seam's)
@@ -1460,7 +1461,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { readAside: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, askStates: true, padLights: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
+const OPT = { readAside: true, picsAhead: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, askStates: true, padLights: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -24900,7 +24901,15 @@ function warmLightStates(ask = false, count = null) {      // (ask: every state'
    the curtain as ever, everything in its place and its hooks run then as they always were, the program is there already. One asked for too early (its picture not landed yet) has another name, serves nobody, and is let go with the stand-ins once the world
    is warm. A body with bones is left until the chapter says its world is ready: its paint is hooked then. The lights are as warmLightStates settles them; a chapter whose play hides every one of them says so (`render: { noLight: true }`), and is asked for
    that too. Only on the title and under a curtain, never while a film or play is on screen. `?opt=askAhead:0` asks for nothing; held by tools/probes/progtext.mjs (the same programs, letter for letter) */
-const ahead = { stage: null, made: new Map(), list: [], i: 0, rt: null, timer: 0, landed: -1, bodies: false, warm: null, asked: 0, ms: 0, wasted: 0 };
+const ahead = { stage: null, made: new Map(), list: [], i: 0, rt: null, timer: 0, landed: -1, bodies: false, warm: null, asked: 0, ms: 0, wasted: 0, pics: [], sent: 0, sentMs: 0, again: 0 };
+const LOADBAR = loadBar();
+/* v35.0 · THE PICTURES SENT TO THE CHIP AS THEY LAND (30 Dec 2026, Chad's R373 to R375: "pure technical optimization", nothing taken away, and "the loading phase should take on as much work and preparation as possible"; the wait laid out second by second, tools/gpu/loadtime.mjs LINE=1). While a chapter's files came down the line the page stood idle, ten seconds of them in episode 4 chapter 4; then,
+   everything in, two hundred pictures were sent to the chip one after another behind the number that said 99. The same pictures, each sent once, a few milliseconds at a time, as soon as it is there and on the thing it is for. Whatever is changed on one afterwards (how it repeats, how it is sampled) sends it again under the curtain, so that what stands on the chip is what always stood there.
+   `?opt=picsAhead:0`: as it was */
+const picSent = new WeakMap(), picSig = (t) => [t.wrapS, t.wrapT, t.magFilter, t.minFilter, t.anisotropy, t.format, t.internalFormat, t.type, t.generateMipmaps, t.premultiplyAlpha, t.flipY, t.unpackAlignment, t.colorSpace].join();
+function aheadPics() { const seenP = new Set(ahead.pics), add = (t) => { if (!t || !t.isTexture || t.isRenderTargetTexture || t.isVideoTexture || t.isCubeTexture || t.isDepthTexture || t.isFramebufferTexture || seenP.has(t) || picSent.has(t) || !(t.version > 0)) return; const im = t.image; if (!im || im.complete === false || !((im.width || 0) > 1 || im.data)) return; seenP.add(t); ahead.pics.push(t); };
+  const go = (root) => root.traverse(o => { if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture) add(v); } }); go(scene); if (handsReady) go(vmScene); try { if (PLACE.any) for (const t of PLACE.pictures()) add(t); } catch { /* sent as ever */ } }
+function aheadSend(ms, most) { const t0 = performance.now(); let n = 0; while (ahead.pics.length && performance.now() - t0 < ms) { const j = most ? ahead.pics.findIndex(t => (t.image.width || 0) * (t.image.height || 0) <= most) : 0; if (j < 0) break; const [t] = ahead.pics.splice(j, 1); if (picSent.has(t)) continue; picSent.set(t, picSig(t)); try { renderer.initTexture(t); ahead.sent++; } catch { /* one bad picture must not stop the rest */ } n++; } ahead.sentMs += performance.now() - t0; return n; }
 function aheadSig(o, m) {
   const g = o.geometry, a = (g && g.attributes) || {}, q = (g && g.morphAttributes) || {}, mo = q.position || q.normal || q.color;
   let s = m.version + (o.isSkinnedMesh ? 's' : o.isInstancedMesh ? (o.instanceColor ? 'I' : 'i') : o.isPoints ? 'p' : o.isLine ? 'l' : o.isSprite ? 'S' : 'm') + (o.receiveShadow ? 'r' : '');
@@ -24935,13 +24944,14 @@ function aheadStep(ms) {
 /* (the stand-ins let go: a program only they were holding goes with them) */
 function aheadDrop() {
   const n0 = renderer.info.programs.length; for (const S of ahead.made.values()) for (const st of S.values()) st.dispatchEvent({ type: 'dispose' });
-  ahead.wasted = n0 - renderer.info.programs.length; ahead.made.clear(); ahead.list.length = 0; ahead.i = 0; ahead.landed = -1; ahead.bodies = false; if (ahead.rt) { ahead.rt.dispose(); ahead.rt = null; }
+  ahead.pics.length = 0; ahead.wasted = n0 - renderer.info.programs.length; ahead.made.clear(); ahead.list.length = 0; ahead.i = 0; ahead.landed = -1; ahead.bodies = false; if (ahead.rt) { ahead.rt.dispose(); ahead.rt = null; }
 }
 function aheadRun() {
   clearTimeout(ahead.timer); ahead.timer = 0; if (!OPT.askAhead || !stage || ahead.warm === stage || !(state === 'title' || state === 'chapter')) return;
   if (ahead.stage !== stage) { aheadDrop(); ahead.stage = stage; try { padPlan(); } catch (err) { console.warn('lamps: plan', err); } }
-  const landed = loadSeq - loadPending; if (landed !== ahead.landed && ahead.i >= ahead.list.length) { ahead.landed = landed; aheadLook(); }
-  const more = aheadStep(state === 'title' ? 12 : 30); ahead.timer = setTimeout(aheadRun, more ? (state === 'title' ? 24 : 8) : 250);
+  const landed = loadSeq - loadPending; if (landed !== ahead.landed && ahead.i >= ahead.list.length) { ahead.landed = landed; aheadLook(); if (OPT.picsAhead) aheadPics(); }
+  let more = aheadStep(state === 'title' ? 12 : 30); if (!more && OPT.picsAhead) more = state === 'title' ? aheadSend(1, 2048 * 2048) > 0 : aheadSend(30) > 0;      // (one at a time while the title is looked at, none of the largest)
+  ahead.timer = setTimeout(aheadRun, more ? (state === 'title' ? 60 : 8) : 250);
 }
 /* (the graphics taken away, as a phone takes them: every program asked for is gone with them. The stand-ins are let go that instant and the asking begins again once they are back; it went on holding the old ones, and START met every program unmade) */
 canvas.addEventListener('webglcontextlost', () => { clearTimeout(ahead.timer); ahead.timer = 0; aheadDrop(); ahead.stage = ahead.warm = null; }, false);
@@ -24956,7 +24966,7 @@ async function warmWorld(items) {
       const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
       for (const m of ms) for (const k in m) { const v = m[k]; if (v && v.isTexture) tex.add(v); }
     });
-    for (const t of tex) { try { r.initTexture(t); } catch { /* one bad texture must not stop the rest */ } }
+    for (const t of tex) { try { if (r === renderer && picSent.has(t) && picSent.get(t) !== picSig(t)) { picSent.set(t, picSig(t)); t.needsUpdate = true; ahead.again++; } r.initTexture(t); } catch { /* one bad texture must not stop the rest */ } }
   };
   /* v19.2: the LEFT prayer hand is built lazily, and its clone's material is
      DoubleSide — a different program from the right hand's — so the first
@@ -24972,7 +24982,7 @@ async function warmWorld(items) {
   try { padPlan(); } catch (err) { PADS.on = false; console.warn('lamps: plan', err); }
   const asksAhead = OPT.askStates && renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
   if (asksAhead) try { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); if (LIGHT.any) LIGHT.warm(() => { renderer.compile(scene, camera); }); warmLightStates(true); } catch (err) { console.warn('programs asked for at once', err); }
-  try { up(renderer, scene); up(renderer, vmScene); } catch {}
+  try { up(renderer, scene); up(renderer, vmScene); if (OPT.picsAhead && PLACE.any) for (const t of PLACE.pictures()) if (t.version > 0) renderer.initTexture(t); } catch {} LOADBAR.step(1);
   if (asksAhead) { const t0 = performance.now(); while (performance.now() - t0 < 15000 && renderer.info.programs.some(q => q.isReady && !q.isReady())) await new Promise(r => setTimeout(r, 8)); }
   /* v14.16: compileAsync only where the driver can compile in the
      background (KHR_parallel_shader_compile); without it three blocks on
@@ -24994,6 +25004,7 @@ async function warmWorld(items) {
      target is unbound the moment the compile has been asked for (compileAsync makes its programs before it first waits),
      so no frame drawn while it finishes is drawn into it. A chapter with no vision never comes here: every chapter before
      episode 4 chapter 4 is unchanged by construction. */
+  LOADBAR.step(2);
   if (vis.decl) try {
     const par = renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
     const tgt = new THREE.WebGLRenderTarget(1, 1), prev = renderer.getRenderTarget();
@@ -25036,7 +25047,8 @@ async function warmWorld(items) {
      construction */
   try { focusWarm(); } catch {}
   try { smearWarm(); } catch {}                 // (and the films' motion blur, for the same chapters)
-  try { warmLightStates(); } catch {}           // v15: the light counts play will reach, compiled now
+  LOADBAR.step(3); try { warmLightStates(); } catch {}           // v15: the light counts play will reach, compiled now
+  LOADBAR.step(4);
   /* v14.16: the geometry of what is hidden, too — v15: into ONE pixel. The
      warm draw exists to upload buffers and build pipelines, which a draw does
      whatever it covers; shading the whole canvas under the cover, with
@@ -25060,7 +25072,7 @@ async function warmWorld(items) {
 }
 let curtainsUp = 0;      // (how many loading screens stand over the world: seam 117)
 function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = false) {
-  const t0 = performance.now(); curtainsUp++; restFrame();      // (whether what is hidden rests is asked as a frame begins: asked here too, the next one may be a quarter of a second away)
+  const t0 = performance.now(); curtainsUp++; LOADBAR.begin(CH_KEY); restFrame();      // (whether what is hidden rests is asked as a frame begins: asked here too, the next one may be a quarter of a second away)
   /* v14.16: the word goes where the player can see it — on the chapter card
      when the card is up, and over the black before an opening film, where
      the card is hidden and the wait used to be a silent black screen */
@@ -25090,7 +25102,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
   Promise.all([packLoad(), packLoad(CH_KEY)]).then(() => { packsIn = true; }, () => { packsIn = true; });
   setTimeout(() => { packsIn = true; }, 20000);   // and never longer than this: sound is not worth a stuck curtain
   const lift = () => {
-    curtainsUp--;
+    curtainsUp--; clearInterval(told); LOADBAR.end();
     /* v15.3: the film path keeps the word up through its own last wait (the
        intro's decodes) and takes it down on the frame the film starts */
     if (!keepWord) load?.classList.add('hide');
@@ -25103,7 +25115,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
     const now = performance.now();
     if (now - t0 > capMs) return lift();
     for (const r of loadLog) if (r.t0 >= t0 || !r.t1) seen.add(r);
-    const extras = packsIn && !zav.loading && items.every(id => iv.state[id] === 'ready' || iv.state[id] === 'none');
+    const extras = !zav.loading && items.every(id => iv.state[id] === 'ready' || iv.state[id] === 'none');      // (and the packs: asked as the curtain is about to lift, just below)
     /* v14.16: SETTLED is nothing in flight; the world is READY when the
        chapter, the hands and the ghost say so. A key model whose download
        FAILED is settled and never ready — it used to hold the curtain the
@@ -25117,8 +25129,8 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
     const quiet = settled && (world || now - quietSince > 6000);
     calm = quiet ? calm + 1 : 0;
     if (calm >= 2 && !warming) {
-      if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
-      warming = true;
+      if (warmedAt >= 0 && loadSeq === warmedAt) { if (packsIn) return lift(); LOADBAR.got(1); setTimeout(gate, 60); return; }   // warmed, and nothing new since: up, once the sounds are in too
+      warming = true; LOADBAR.step(0);
       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
       warmWorld(items).then(() => { if (seeing) try { see.ready(scene); } catch {} try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
       return;
@@ -25127,15 +25139,12 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
        whenever the player waits"): from the FIRST moment of the wait, not
        half a second in — and with no percentage until there is something
        counted, where an empty count used to read as 99 % */
-    if (load) {
-      const done = [...seen].filter(r => r.t1).length;
-      load.textContent = seen.size
-        ? `${T('chapter.loading', 'Loading…')} ${Math.min(99, Math.round(100 * done / seen.size))}%`
-        : T('chapter.loading', 'Loading…');
-      load.classList.remove('hide');
-    }
+    LOADBAR.got(seen.size ? [...seen].filter(r => r.t1).length / seen.size : 0); say();
     setTimeout(gate, 180);
   };
+  /* (R372: told four times a second whatever the curtain is busy with, not only while files are awaited) */
+  const say = () => { if (load) { const n = Math.round(100 * LOADBAR.value()); load.textContent = seen.size || n > 0 ? `${T('chapter.loading', 'Loading…')} ${Math.min(99, n)}%` : T('chapter.loading', 'Loading…'); load.classList.remove('hide'); } };
+  const told = setInterval(say, 220);
   gate();
 }
 
@@ -25308,8 +25317,10 @@ function enterWorld(place, opts = {}) {
      models, then the film — each capped, so nothing can hold the black
      forever. */
   const packWait = Promise.race([packLoad(CH_KEY), new Promise(r => setTimeout(r, 12000))]);
-  packWait.then(painted).then(() => {      // (25 Dec 2026: the black and its word drawn first, then the heavy part: the press used to wait 0.6 to 1.4 s for its first picture on a phone a quarter of this machine's speed)
-    warmIntroSet();
+  /* (30 Dec 2026, Chad's R373 to R375: THE WORLD IS GOT READY WHILE ITS SOUNDS COME DOWN, not after them. A chapter's sounds are its largest file; until it was in, nothing was asked whether it stood ready, no picture was sent, no light warmed: twelve seconds of a phone's line with the page idle, and then all of that. The film still begins only with every one of its sounds unpacked, as it always did: whenWorldReady
+     lifts only once the packs are in, and whenDecoded waits for the film's own) */
+  packWait.then(() => { warmIntroSet(); });
+  painted().then(() => {      // (25 Dec 2026: the black and its word drawn first, then the heavy part: the press used to wait 0.6 to 1.4 s for its first picture on a phone a quarter of this machine's speed)
     pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
        stood ready and waited. The sounds are unpacked while the world is got ready, and waited for once, after it, just below) */
@@ -25339,7 +25350,7 @@ function enterWorld(place, opts = {}) {
 function worldWord(on = true) {
   const w = $('worldLoad');
   if (!w) return;
-  if (on) { w.textContent = T('chapter.loading', 'Loading…'); w.classList.remove('hide'); $('chapLoad')?.classList.add('hide'); }
+  if (on) { if (state === 'chapter') LOADBAR.begin(CH_KEY); const n = Math.round(100 * LOADBAR.value()); w.textContent = T('chapter.loading', 'Loading…') + (n > 0 ? ` ${Math.min(99, n)}%` : ''); w.classList.remove('hide'); $('chapLoad')?.classList.add('hide'); }
   else w.classList.add('hide');
 }
 
@@ -27578,7 +27589,7 @@ window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: s
                  canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
                  picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
-                 ahead: () => ({ asked: ahead.asked, ms: Math.round(ahead.ms), wasted: ahead.wasted, left: ahead.list.length - ahead.i }),
+                 loadBar: () => ({ at: LOADBAR.at, plan: LOADBAR.plan, value: LOADBAR.value() }), ahead: () => ({ pics: ahead.sent, picsMs: Math.round(ahead.sentMs), again: ahead.again, asked: ahead.asked, ms: Math.round(ahead.ms), wasted: ahead.wasted, left: ahead.list.length - ahead.i }),
                  preroll: () => ({ n: pre.n, all: pre.all, same: pre.same, ms: Math.round(pre.ms), capped: pre.capped, runs: pre.runs, on: pre.on }), prerollRun: () => prerollRun(), depthLod: () => focus.lod,
                  decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
                  lightMem: () => lightMemRead(),

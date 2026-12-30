@@ -79,7 +79,7 @@ def stepped(x0, x1, z0, z1, h, w=.36, d=.14, sides='NSWE', wall=0xe8e6e0):
 for _c in ('e5c1', 'e5c4'):
     place(_c, (300, 0, 0), things=[
         ('monstera', 295.86, 0, 2.02, 30, 1.32), ('hanging_picture_frame_02', 295.42, 1.52, -1.38, 90, 0.52), ('hanging_picture_frame_03', 295.42, 1.5, -0.74, 90, 0.44), ('fancy_picture_frame_01', 302.98, 1.5, -1.16, -90, 0.5)],
-        put=[*stepped(295.4, 303.0, -2.5, 2.5, 2.8, wall=0xeeeeea), ([0.62, 2.56, 0.14], [[295.78, 1.34, 2.33]], 'drape', {'seed': 4, 'tie': 0.4, 'side': -1, 'paint': {'drape': 0xa89a84, 'rod': 0x4a4038}}), ([0.5, 2.56, 0.14], [[302.7, 1.34, 2.33]], 'drape', {'seed': 9, 'folds': 5, 'paint': {'drape': 0xa89a84, 'rod': 0x4a4038}}),
+        put=[*stepped(295.4, 303.0, -2.5, 2.5, 2.8, wall=0xeeeeea), ([0.62, 2.56, 0.14], [[295.78, 1.34, 2.33]], 'drape', {'seed': 4, 'paint': {'drape': 0xa89a84, 'rod': 0x4a4038}}), ([0.5, 2.56, 0.14], [[302.7, 1.34, 2.33]], 'drape', {'seed': 9, 'folds': 5, 'paint': {'drape': 0xa89a84, 'rod': 0x4a4038}}),
              ([0.88, 0.29, 0.21], [[302.89, 2.4, -1.72, -1.5708]], 'aircon', {}), ([0.3, 0.3, 0.045], [[302.975, 1.98, -0.3, -1.5708]], 'clock', {}), ([0.086, 0.086, 0.03], [[295.416, 0.34, -1.9, 1.5708], [302.984, 0.34, -0.55, -1.5708]], 'plate', {'kind': 'socket'}), ([0.146, 0.086, 0.02], [[302.989, 1.28, -0.12, -1.5708]], 'plate', {'n': 3})])
 
 # ---- the collector's house (e4c5): its living and dining room, one room round a corner, ceiling 2.7

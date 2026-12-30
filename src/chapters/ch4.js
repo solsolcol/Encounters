@@ -582,7 +582,7 @@
       /* (the floor stays his own terrazzo, poured in one piece, as chapter 5 has it in this same flat: for two builds a scan of square tiles lay here) */
       /* (30 Dec 2026, Chad's R360, "Some chapters look completely off from what i intended": here his wall had been given a paint of mine, two to four times as light as his, and the room was another room. His wall is his again, its colour to the point; the scan gives it its grain and nothing else: skins.json) */
       const damask = P2('ph_damask', { repeat: [1.75, 3.1], both: true, rough: 0.95, wait: 0x7a5a2c, tint: 0xd9cdb8 }), rodM = { color: 0 };
-      PR.put(world, [0.62, 2.28, 0.13], [[-2.36, 1.27, N + 0.15]], 'drape', { seed: 3, tie: 0.55, side: -1, paint: { drape: damask, rod: 0x3a2417 }, rail: [-0.32, 4.22] });
+      PR.put(world, [0.62, 2.28, 0.13], [[-2.36, 1.27, N + 0.15]], 'drape', { seed: 3, paint: { drape: damask, rod: 0x3a2417 }, rail: [-0.32, 4.22] });
       PR.put(world, [0.5, 2.28, 0.13], [[1.32, 1.27, N + 0.15]], 'drape', { seed: 8, folds: 5, paint: { drape: damask, rod: 0x3a2417 } });
       /* (Chad's R361, 30 Dec 2026: "The lights you add just appear out of nowhere like this. Might as well install it as cove lights in the ceiling?") A STEPPED CEILING RUNS ROUND THE ROOM AND DOWN THE PASSAGE, ITS LIGHT HIDDEN BEHIND ITS LIP: what light lies on the ceiling and at the head of the walls comes from it, and dips with the room's own lamp */
       const coveM = new THREE.MeshBasicMaterial({ color: 0xffd9a6 }); coveM.name = 'cove light strip'; const CV = { wall: matCeil, led: coveM }, cd = 0.40, ch = 0.135; COVE.push(coveM);
