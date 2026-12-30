@@ -73,10 +73,11 @@ for d in sorted(glob.glob(B + '/*/log.txt')):
         if rr is None and ff is None: al = np.zeros_like(rm); al[int(Y9 * .115):int(Y9 * .885), 1:-1] = True; rr = off(a, b, al)      # (somebody fills the frame and no face is in it: the medium's robe: the whole picture, then)
         by.setdefault((m[4], NM.get(m[2], m[2]), m[5]), []).append((rr, ff, t))
     SH = SHOTS(c); TOP = lambda v, a, b: float(np.clip(v, a, b))
+    # (HOW FAR IT MAY GO: the light is laid in his colours already (filmpack.py), so a fifth more or less of a colour is all there is to mend. Where a shot shows mostly what this light does not touch (a sky, a view, a car's own cabin) the middle of the picture never moved, and round after round it was pushed on, to four tenths of the red and twice the blue: what little it did touch came out lavender, 30 Dec 2026)
     def step(o, L, say, wide):      # (what stands in the file moved to where his picture is: L: the moments; wide: how far it may go in one round)
         O = [x[0] for x in L if x[0]]; N = [x[1] for x in L if x[1]]; g, tn, fg = o[0], o[1:4], o[4]; r9 = c9 = f9 = None
         if O:
-            r9 = float(np.median([x[0] for x in O])); c9 = np.median(np.array([x[1] for x in O]), 0); g = TOP(g * np.exp(np.clip(r9 * STEP, -wide, wide)), .02, 12); t = np.array(tn, float) * np.exp(np.clip(c9 * .75, -.35, .35)); t = np.clip(t / (t @ W), .4, 2.3); tn = [round(float(x), 3) for x in t]
+            r9 = float(np.median([x[0] for x in O])); c9 = np.median(np.array([x[1] for x in O]), 0); g = TOP(g * np.exp(np.clip(r9 * STEP, -wide, wide)), .25, 3.4); t = np.array(tn, float) * np.exp(np.clip(c9 * .75, -.35, .35)); t = np.clip(t / (t @ W), .8, 1.25); tn = [round(float(x), 3) for x in t]
         if N: f9 = float(np.median([x[0] for x in N])); fg = TOP(fg * np.exp(np.clip(f9 * STEP, -1.2, 1.2)), .2, 4)      # (never more: in his night road the boy was lit as by a flash, a fault of that build he had named himself: R41)
         return [round(g, 3)] + [round(float(x), 3) for x in tn] + [round(fg, 3)], r9, c9, f9
     for (p, f, h), L in sorted(by.items()):

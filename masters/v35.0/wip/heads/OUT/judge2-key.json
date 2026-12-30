@@ -1,0 +1,45 @@
+{
+ "1": {
+  "still": "01-opening-22.5s-phone.jpg",
+  "new": "X",
+  "who": "Ryan: his hair, his eyes, his teeth"
+ },
+ "2": {
+  "still": "02-opening-43s-phone.jpg",
+  "new": "Y",
+  "who": "Desmond: his teeth, his left eye"
+ },
+ "3": {
+  "still": "03-D-20.5s-desk.jpg",
+  "new": "X",
+  "who": "the man in the flowered shirt: his hair"
+ },
+ "4": {
+  "still": "04-D-20.5s-phone.jpg",
+  "new": "X",
+  "who": "the woman in yellow: her parting"
+ },
+ "5": {
+  "still": "05-D-57.2s-desk.jpg",
+  "new": "Y",
+  "who": "Auntie Lily: her neck; Mei Ling, Uncle Benny, Ryan"
+ },
+ "6": {
+  "still": "06-one-word-fence.jpg",
+  "new": "X",
+  "who": "Mei Ling",
+  "line": "fence at 22, 22.2, 22.4 s"
+ },
+ "7": {
+  "still": "07-one-word-opening.jpg",
+  "new": "X",
+  "who": "Desmond",
+  "line": "opening at 42.4, 42.6, 43 s"
+ },
+ "8": {
+  "still": "08-one-word-B.jpg",
+  "new": "Y",
+  "who": "Ryan",
+  "line": "B at 12, 12.2, 12.4 s"
+ }
+}

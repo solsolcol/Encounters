@@ -1,0 +1,14 @@
+# paintprof.py <startwait.mjs> <out.mjs> : the same probe, and what of the page's own work between the press and the picture is painting: every function that itself asks a 2D canvas for something, whole, counted once
+import sys
+s=open(sys.argv[1],encoding='utf-8').read()
+def ed(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+ed("const w0 = await own(), before =","await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start');\nconst w0 = await own(), before =")
+ed("const w1 = await own(), r =","""const PF = (await cdp.send('Profiler.stop')).profile; { const CAN = new Set('fillRect fill stroke clearRect strokeRect createRadialGradient createLinearGradient addColorStop getImageData putImageData createImageData drawImage ellipse arc beginPath moveTo lineTo quadraticCurveTo bezierCurveTo closePath rect clip save restore translate rotate scale setTransform fillText strokeText measureText createPattern'.split(' ')), N = new Map(PF.nodes.map(n => [n.id, n])), par = new Map(), pt = new Set(); for (const n of PF.nodes) for (const c of n.children || []) par.set(c, n.id);
+  const strip = (q) => q.replace(/^(get|set) /, ''); for (const n of PF.nodes) if (!n.callFrame.url && CAN.has(strip(n.callFrame.functionName))) { const q = par.get(n.id); if (q) pt.add(q); }
+  const nm = (n) => { const c = n.callFrame; return (c.functionName || '(anon)') + ' ' + c.url.split('/').pop().replace(/\\.[0-9a-f]{8,}/, '').slice(0, 24) + ':' + c.lineNumber + ':' + c.columnNumber; }, by = new Map(), self = new Map(), tot = new Map(); let all = 0, paint = 0;
+  PF.samples.forEach((id, i) => { const d = Math.max(0, PF.timeDeltas[i]) / 1000; all += d; let n = N.get(id), top = null; const seen = new Set(), leaf = !n.callFrame.url && CAN.has(strip(n.callFrame.functionName)); self.set(nm(n), (self.get(nm(n)) || 0) + d); for (; n; n = N.get(par.get(n.id))) { if (pt.has(n.id) && n.callFrame.functionName !== 'build') top = n; else if (leaf && !top && n.callFrame.functionName === 'build') top = n; const k = nm(n); if (!seen.has(k)) { seen.add(k); tot.set(k, (tot.get(k) || 0) + d); } } if (top) { paint += d; by.set(nm(top), (by.get(nm(top)) || 0) + d); } });
+  const L = (M, k) => [...M].sort((a, b) => b[1] - a[1]).slice(0, k).map(([k, v]) => v.toFixed(0).padStart(7) + ' ' + k).join('\\n'); fs.writeFileSync(OUT + '/prof.cpuprofile', JSON.stringify(PF)); fs.writeFileSync(OUT + '/paint.txt', 'painting ' + paint.toFixed(0) + ' of ' + all.toFixed(0) + '\\n' + L(by, 60)); fs.writeFileSync(OUT + '/self.txt', L(self, 200)); fs.writeFileSync(OUT + '/total.txt', L(tot, 700)); console.log('PAINTING ' + (paint / 1000).toFixed(2) + ' s'); }
+const w1 = await own(), r =""")
+open(sys.argv[2],'w',encoding='utf-8').write(s)

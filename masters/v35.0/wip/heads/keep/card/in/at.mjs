@@ -1,0 +1,2 @@
+import fs from 'node:fs'; const [, , b, file, ...at] = process.argv; const f = fs.readdirSync(`/root/heads/${b}/dist/assets`).find(x => x.startsWith(file)); const L = fs.readFileSync(`/root/heads/${b}/dist/assets/${f}`, 'utf8').split('\n');
+for (const a of at) { const [l, c, n = 700, back = 160] = a.split(':').map(Number); console.log(`--- ${a}\n` + L[l].slice(Math.max(0, c - back), c) + ' <<>> ' + L[l].slice(c, c + n)); }

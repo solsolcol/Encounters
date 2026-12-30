@@ -1,0 +1,4 @@
+#!/bin/bash
+# the director's engine as it stands at home, with my newest piece laid on it: OUT/dir-src.diff, over the tip
+S=/tmp/claude-0/s/917798009212/scratchpad; rm -rf $S/ag/lens/srcup; mkdir -p $S/ag/lens/srcup; cd $S/ag/dir/tree && tar --exclude=src/chapters -cf - src | tar -C $S/ag/lens/srcup -xf -; cd $S/ag/lens/srcup; git init -q .; git apply --include='src/main.js' $S/ag/lens/OUT/lens-5.diff && echo "the lists fit the director's engine" || exit 1
+cd $S/ag/lens/tree; export GIT_INDEX_FILE=$S/ag/lens/src.idx; rm -f $GIT_INDEX_FILE; git read-tree HEAD; (cd $S/ag/lens/srcup && for f in $(find src -type f); do echo "100644 $(git -C $S/ag/lens/tree hash-object -w $S/ag/lens/srcup/$f) 0	$f"; done) | git update-index --index-info; T=$(git write-tree); unset GIT_INDEX_FILE; git diff --binary HEAD $T -- src > $S/ag/lens/OUT/dir-src.diff; ls -la $S/ag/lens/OUT/dir-src.diff | awk '{print $5}'

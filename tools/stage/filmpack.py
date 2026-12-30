@@ -65,7 +65,8 @@ for n in sorted(J, key=int):
             mv = within(CP, q['box'])[:, None, None]; V = V * (1 - mv) + v2 * mv
         return E, V, g, pp
     def one(gd, Q9, wt9, rr9):
-        LS = [str(g) for g in Q9['groups']]; now9 = {q['g']: q['c'] for q in gd['lamps']}; X = gd.get('x', {}); k9 = {g: (tone1(now9.get(g, c)) / np.maximum(tone1(str(c)), 1e-3)).astype(np.float32) * float(X.get(g.split('@')[0], 1)) for g, c in zip(LS, Q9['cs'])}; cut9 = {g: float((gd.get('spill') or {}).get(g.split('@')[0], {'key': .4, 'rim': .5}.get(g.split('@')[0], 1))) for g in LS}; cutA = {g: {'key': .22, 'rim': .12}.get(g.split('@')[0], 1) for g in LS};      # (a face's own lamp is flagged off the wall behind it, as on a set; and hardly told to the air: whoever it is for gets it from where it hangs, with a lit side and a dark one)
+        # (a wash on a bare wall is an oval of light with no lamp to give it: a quarter of it now, R360)
+        LS = [str(g) for g in Q9['groups']]; now9 = {q['g']: q['c'] for q in gd['lamps']}; X = gd.get('x', {}); k9 = {g: (tone1(now9.get(g, c)) / np.maximum(tone1(str(c)), 1e-3)).astype(np.float32) * float(X.get(g.split('@')[0], 1)) * (.25 if g.split('@')[0].startswith('wash') else 1) for g, c in zip(LS, Q9['cs'])}; cut9 = {g: float((gd.get('spill') or {}).get(g.split('@')[0], {'key': .3, 'rim': .4, 'thing': .3}.get(g.split('@')[0], 1))) for g in LS}; cutA = {g: {'key': .22, 'rim': .12}.get(g.split('@')[0], 1) for g in LS};      # (a face's own lamp is flagged off the wall behind it, as on a set; and hardly told to the air: whoever it is for gets it from where it hangs, with a lit side and a dark one)
         bs = gd.get('base', {}); parts = []
         # (each kind keeps its own lamps' natural shares; a kind is as strong as `base` says where it stands strongest: the sky by its window, his sun where it falls, a lamp in its pool. Told by the mean, a sun that touches one tile in fifty burnt it white)
         kinds = {}
@@ -112,10 +113,21 @@ for n in sorted(J, key=int):
     # the wall over it). Of all that is followed ray by ray, his lamps' light and a design's, only the SHAPE is taken: within every two or three metres it is brought to his light's own level, and so much of it (`s`) is laid over his, nowhere more than two stops from it; the colour is his
     LG = np.geomspace(1e-4, 300, 900); RHO = .3; XT = np.geomspace(2e-5, 90, 5000); FT = np.maximum.accumulate(film(XT)); vG = his(RHO * LG / math.pi); kG = np.interp(vG, FT + np.arange(len(FT)) * 1e-9, XT) * math.pi / RHO / LG; okG = np.nonzero((vG > .014) & (vG < .985))[0]; kG[:okG[0]] = kG[okG[0]]; kG[okG[-1]:] = kG[okG[-1]]
     def totone(y): l = np.maximum(lum(y), 1e-6); return y * np.interp(np.log(l), np.log(LG), kG)[..., None]
-    def hislight(P, N, e, r):
+    # HIS LAMP THAT THROWS A SHADOW (episode 1's moon and sun, and chapter 1's lamp under the block: castShadow in his own game, on a phone as well; no lamp of another chapter does): it falls only where it is seen from. Which points those are the rays know: what they brought there of it beside what it would lay with nothing in its way. Without this his moon shone through the roof on every bed and floor, and a grey blanket turned blue (30 Dec 2026)
+    SEE = {}
+    if CH in ('ch1', 'ch2', 'ch3', 'ch4', 'ch5'):
+        D0 = [i for i, l in enumerate(LV) if l[0] == 0]; cast = ([max(D0, key=lambda i: lum(LV[i][7:10]))] if D0 else []) + ([i for i, l in enumerate(LV) if l[0] == 2 and lum(l[7:10]) > 8][:1] if CH == 'ch1' else [])
+        for i in cast:
+            k = next((q for q in names if q[0] == 'L' and str(i) in q[1:].split('+')), None)
+            if k is None or '+' in k: print(CH, n, 'lamp', i, 'throws a shadow, but was followed together with others:', k); continue
+            t9 = lum(three(LV[i], PT, NR)); ok = t9 > .04 * max(1e-6, float(t9.max())); rat = lum(at(L[k])) / np.maximum(t9, 1e-6) if SHEET else None; u9 = float(np.percentile(rat[ok], 97)) if SHEET and ok.sum() > 50 else None
+            A9 = lum(F[k + '|air'].astype(np.float32)); n9 = [int(v) for v in F['n3']]; CQ = F['lo'] + (np.stack(np.meshgrid(*[np.arange(v) for v in n9], indexing='ij'), -1).transpose(2, 1, 0, 3).reshape(-1, 3) + .5) * float(F['c3'])
+            tA = np.stack([np.broadcast_to(lum(three(LV[i], CQ, WAY[q][None])), (len(CQ),)) for q in range(14)], 1); b9 = tA.argmax(1); m9 = tA[np.arange(len(CQ)), b9]; ra = A9[np.arange(len(CQ)), b9] / np.maximum(m9, 1e-6); oa = m9 > .04 * max(1e-6, float(m9.max())); ua = float(np.percentile(ra[oa & (F['ins'] <= 3)], 97)) if (oa & (F['ins'] <= 3)).sum() > 50 else 1.0
+            st = lambda x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - .2) / .45, 0, 1)); SEE[i] = {'air': st(ra / max(ua, 1e-6)), 'pt': st(rat / max(u9, 1e-6)) if u9 else None, 'k': k, 'u': u9}; print(CH, n, 'lamp', i, 'throws a shadow: seen from', round(float(SEE[i]['pt'][ok].mean()) if u9 else -1, 3), 'of what it would reach, in the air', round(float(SEE[i]['air'][oa].mean()), 3))
+    def hislight(P, N, e, r, seen=None):
         k = (.5 + .5 * N[:, 1])[:, None]; y = np.broadcast_to((even[3:6] * (1 - k) + even[0:3] * k) * e, P.shape).astype(np.float64).copy()
-        for l, q in zip(LV, r):
-            if q > .004: y += three(l, P, N) * q
+        for j9, (l, q) in enumerate(zip(LV, r)):
+            if q > .004: v9 = seen.get(j9) if seen else None; y += three(l, P, N) * q * (v9[:, None] if v9 is not None else 1)
         return np.maximum(y, 2e-5)
     def hisown(E, V, s, e, r):
         n9 = [int(v) for v in F['n3']]; c3 = float(F['c3']); q14 = A([1 / 15] * 6 + [3 / 40] * 8)
@@ -123,14 +135,14 @@ for n in sorted(J, key=int):
             lo_ = F['lo']; dm = np.maximum(1, np.ceil(A(n9) * c3 / cs).astype(int)); ix = np.clip(((P - lo_) / cs).astype(int), 0, dm - 1); fl = np.ravel_multi_index(ix.T, dm); B = np.stack([np.bincount(fl, w * b, minlength=dm.prod()), np.bincount(fl, w * d, minlength=dm.prod()), np.bincount(fl, w, minlength=dm.prod())], -1).reshape(*dm, 3)
             B = gaussian_filter(B, (sg, sg, sg, 0), mode='nearest', truncate=4); far = gaussian_filter(B, (6, 6, 6, 0), mode='nearest'); B = np.where(B[..., 2:] > 1e-3 * B[..., 2].max(), B, far + 1e-12); m = B[..., 2] + 1e-12; q = np.clip((B[..., 0] / m + 1e-4) / (B[..., 1] / m + 1e-4), .01, 90).astype(np.float32)
             return lambda Q: q[tuple(np.clip(((Q - lo_) / cs), 0, dm - 1).astype(int).T)]
-        def laid(b, d, q):      # (his light b, the new one d brought to its level by q: how bright, a point at a time; its colour his, an eighth of the way to what the room throws back)
-            lb, ld = np.maximum(lum(b), 1e-6), np.maximum(lum(d), 1e-6); k = np.exp(np.clip(s * (np.log(ld * q) - np.log(lb)), -1.5, 1.25)); c = (b / lb[..., None]) ** .88 * (np.clip(d / ld[..., None], .05, 6)) ** .12; return c / np.maximum(lum(c), 1e-6)[..., None] * (lb * k)[..., None]
-        CP = F['lo'] + (np.stack(np.meshgrid(*[np.arange(v) for v in n9], indexing='ij'), -1).transpose(2, 1, 0, 3).reshape(-1, 3) + .5) * c3; Vh = np.stack([totone(hislight(CP, WAY[k][None], e, r)) for k in range(14)], 1); vb, vd = (Vh * q14[None, :, None]).sum(1), (V * q14[None, :, None]).sum(1); ra = field(CP, (F['ins'] <= 3).astype(np.float64) + 1e-4, lum(vb), lum(vd))(CP); V2 = laid(Vh, V, ra[:, None])
-        y = hislight(PT, NR, e, r); b = totone(y); kq = float(np.average(lum(b), weights=WT0) / max(1e-6, np.average(lum(y), weights=WT0)))
+        def laid(b, d, q):      # (his light b, the new one d brought to its level by q: how bright, a point at a time; its colour his. An eighth of the way to what the room throws back, as it was at first, turned a warm corridor wall in the shade lavender under a blue sky: a fiftieth now)
+            lb, ld = np.maximum(lum(b), 1e-6), np.maximum(lum(d), 1e-6); k = np.exp(np.clip(s * (np.log(ld * q) - np.log(lb)), -1.5, 1.25)); c = (b / lb[..., None]) ** .98 * (np.clip(d / ld[..., None], .05, 6)) ** .02; return c / np.maximum(lum(c), 1e-6)[..., None] * (lb * k)[..., None]
+        CP = F['lo'] + (np.stack(np.meshgrid(*[np.arange(v) for v in n9], indexing='ij'), -1).transpose(2, 1, 0, 3).reshape(-1, 3) + .5) * c3; Vh = np.stack([totone(hislight(CP, WAY[k][None], e, r, {i: q['air'] for i, q in SEE.items()})) for k in range(14)], 1); vb, vd = (Vh * q14[None, :, None]).sum(1), (V * q14[None, :, None]).sum(1); ra = field(CP, (F['ins'] <= 3).astype(np.float64) + 1e-4, lum(vb), lum(vd))(CP); V2 = laid(Vh, V, ra[:, None])
+        y = hislight(PT, NR, e, r, {i: q['pt'] for i, q in SEE.items() if q['pt'] is not None}); b = totone(y); kq = float(np.average(lum(b), weights=WT0) / max(1e-6, np.average(lum(y), weights=WT0)))
         if not SHEET: return None, V2.astype(np.float32), vb, kq
         rf = field(PT, AR, lum(b), lum(at(E)).astype(np.float64)); E2 = np.zeros_like(E)
         for c, (x, yy, w, h) in zip(CF, CI):
-            ys, xs = np.mgrid[yy:yy + h, x:x + w]; P = (c[0:3] + ((xs - x - 1.5) / c[14])[..., None] * c[3:6] + ((ys - yy - 1.5) / c[14])[..., None] * c[6:9]).reshape(-1, 3).astype(np.float64); q = rf(P).reshape(h, w); sg = min(24.0, float(c[14]) * .5); q = gaussian_filter(q, sg, mode='nearest') if min(h, w) > 6 else q; E2[yy:yy + h, x:x + w] = laid(totone(hislight(P, c[9:12][None].astype(np.float64), e, r)).reshape(h, w, 3), E[yy:yy + h, x:x + w], q)
+            ys, xs = np.mgrid[yy:yy + h, x:x + w]; P = (c[0:3] + ((xs - x - 1.5) / c[14])[..., None] * c[3:6] + ((ys - yy - 1.5) / c[14])[..., None] * c[6:9]).reshape(-1, 3).astype(np.float64); q = rf(P).reshape(h, w); sg = min(24.0, float(c[14]) * .5); q = gaussian_filter(q, sg, mode='nearest') if min(h, w) > 6 else q; E2[yy:yy + h, x:x + w] = laid(totone(hislight(P, c[9:12][None].astype(np.float64), e, r, {i: (lambda x9: x9 * x9 * (3 - 2 * x9))(np.clip((lum(L[q['k']][yy:yy + h, x:x + w]).reshape(-1) / np.maximum(np.broadcast_to(lum(three(LV[i], P, c[9:12][None].astype(np.float64))), (len(P),)), 1e-6) / max(q['u'], 1e-6) - .2) / .45, 0, 1)) for i, q in SEE.items() if q['u']})).reshape(h, w, 3), E[yy:yy + h, x:x + w], q)
         return E2, V2.astype(np.float32), vb, kq
     def shares(e, r):      # (whose light it is, by his own sums: a lamp that dims or goes out takes this much with it)
         q = A([p[i] * r[i] for i in range(len(LV))]) if len(LV) else A([]); t = max(1e-9, av(lum(ev)) * e + q.sum()); return {'sh': [round(float(v), 4) for v in q / t], 'dr': 0}

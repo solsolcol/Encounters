@@ -1,0 +1,6 @@
+/* pos.js: TRY={"film":"fence","as":"fence","at":["nobody+2",...]}: where every head is at those moments, which way the body and the head face (degrees), and Master Zavier */
+const Q = JSON.parse(window.__TRY || '{}'), FN = FILM(Q.film), film = FN[0], T = FN[1], E = window.__enc, dur = T.end || T.stop, v = new THREE.Vector3(), q = new THREE.Quaternion(), out = {}; let t = 0; const D = (a) => Math.round(a * 180 / Math.PI);
+const L = Q.at.map(w => { const m = /^(\w+?)([+-][\d.]+)?$/.exec(w); return [w, (isNaN(+m[1]) ? T[m[1]] : +m[1]) + (+m[2] || 0)]; }).sort((a, b) => a[1] - b[1]);
+for (const [w, to] of L) { if (to - 3 > t) t = to - 3; for (; t < to - 1e-6; t += 1 / 12) { film.frame(t); E.lifeAt(Q.as, t, dur); } film.frame(to); E.lifeAt(Q.as, to, dur); const o = out[w] = { t: +to.toFixed(2) };
+  for (const n in cast) { const P = cast[n], h = P && P.head; if (!h) continue; h.updateWorldMatrix(true, false); h.getWorldPosition(v); let a = null; if (P.headRest) { h.getWorldQuaternion(q); const f = new THREE.Vector3(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(q); a = D(Math.atan2(f.x, f.z)); } o[n] = [+v.x.toFixed(2), +(v.y + 0.07).toFixed(2), +v.z.toFixed(2), D(P.group.rotation.y), a, P.group.visible ? 1 : 0]; } }
+return out;

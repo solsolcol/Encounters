@@ -1,0 +1,1 @@
+const o=[]; for (const f of ['endD','endA','endC']) { const [film,T]=FILM(f); const a={}, w={}; for (const k in T) { if (typeof T[k]==='number') a[k]=+T[k].toFixed(2); if (LINES[k]) w[k]=[+T[k].toFixed(2),LINES[k][0],LINES[k][2]]; } o.push(f+' '+JSON.stringify(a)); o.push(JSON.stringify(w)); } return o.join('\n');

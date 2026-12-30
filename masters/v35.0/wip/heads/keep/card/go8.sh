@@ -1,0 +1,2 @@
+cd /root/heads; while [ ! -f fc/done ]; do sleep 1; done; cp q/tools/face/pass.json fc/pass.json; cp -r fc fc-final; bash stop8.sh; for s in chk.sh chk5.sh wt.sh fc2.sh; do for p in $(ps -eo pid,args | awk -v s=$s '$2=="bash" && $3==s {print $1}'); do kill $p; done; done
+bash mk8.sh "https://d2ol7oe51mr4n9.cloudfront.net/user_3J53F2X7lSuZflZy3TcZYKjTgSA/<id>.tar" ab889ea81f2f72e48965ea27a2f5be48ab19d0ef; cp fc-final/pass.json q/tools/face/pass.json; bash jp5.sh g8; bash chk.sh c20; bash wt.sh 2; echo ALL8 > go8.done

@@ -1,0 +1,1 @@
+cd /home/user/Encounters; S=/tmp/claude-0/s/917798009212/scratchpad/ag/lens; for i in 1 2 3 4; do timeout 300 python3 -I tools/farm/farm.py ask "flat light" "bash farm-with/flatlight.sh $1" --patch $S/OUT/flat-try.diff --with $S/w/flatlight.sh --by LENS --on github --mins 45 --no-wait --keep > $S/askl.txt 2>&1; grep -q "^ASKED" $S/askl.txt && break; sleep 9; done

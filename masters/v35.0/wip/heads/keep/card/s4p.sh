@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/q; rm -f ../s4p.done; for s in phone desk; do D=; [ $s = desk ] && D=1; ENC_DIST=/root/heads/p/dist DESK=$D OUT=/root/heads/s4p-$s timeout 1500 node tools/gpu/hsame.mjs e5c4 $(cat ../in/moments13.txt) > ../s4p-$s.txt 2>&1; done; echo OK > ../s4p.done

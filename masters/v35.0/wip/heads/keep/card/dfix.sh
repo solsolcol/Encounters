@@ -1,0 +1,1 @@
+. /root/env.sh; cd /root/heads/d; exec > ../dfix.log 2>&1; base64 -d ../in/dmparts.b64 | tar xzf - ; python3 -I tools/assemble.py --chapter e5c4 2>&1 | tail -3 | cut -c1-240; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../d-build.log 2>&1; echo "d BUILT $?"; cd ..; node door1.mjs /root/heads/d /root/heads/d/dist ch-d.js; tail -3 d-build.log | cut -c1-200; date; echo D2_DONE

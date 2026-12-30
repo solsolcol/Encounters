@@ -1,0 +1,1 @@
+const [film, T] = FILM('open'); const o = []; for (const k in T) if (typeof T[k] === 'number') o.push(k + ' ' + T[k].toFixed(2) + (SECS[k] ? ' (' + SECS[k].toFixed(2) + ' s) ' + LINES[k].slice(1, 3).join(' | ').slice(0, 90) : '')); return o.join('\n');

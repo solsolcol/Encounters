@@ -1,0 +1,3 @@
+# jp4.sh <tag> : the judge's moments, my new build alone (today's are home already)
+. /root/env.sh; cd /root/heads; T=$1; mkdir -p p/$T; rm -f p/$T/done
+for s in phone desk; do (cd q; D=; M="opening=22.4,22.5,42.4,42.6,43 D=20.5 A=68.8 B=12,12.2,12.4 fence=22,22.2,22.4"; [ $s = desk ] && { D=1; M="D=20.5,53.2,57.2,67.2 B=66.2"; }; ENC_DIST=/root/heads/q/dist CHFILE=/root/heads/ch-q.js OUT=/root/heads/p/$T/q-$s DESK=$D timeout 5400 node tools/gpu/hsame.mjs e5c4 $M > ../p/$T/q-$s.txt 2>&1; echo "RUN_DONE $s" >> ../p/$T/q-$s.txt) & done; wait; /root/mp/bin/python jpg.py p/$T j/$T; tar cf p/$T.tar -C j $T; echo ALL_DONE > p/$T/done

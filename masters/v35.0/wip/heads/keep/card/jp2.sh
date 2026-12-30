@@ -1,0 +1,2 @@
+. /root/env.sh; cd /root/heads; T=jp2; mkdir -p p/$T; rm -f p/$T/done
+for b in p q; do for s in phone desk; do (cd q; D=; M="opening=22.4,22.5,22.6,42.4,42.6,43 D=20.5"; [ $s = desk ] && { D=1; M="D=20.5 A=17.6,18.6 opening=43"; }; ENC_DIST=/root/heads/$b/dist CHFILE=/root/heads/ch-$b.js OUT=/root/heads/p/$T/$b-$s DESK=$D timeout 5400 node tools/gpu/hsame.mjs e5c4 $M > ../p/$T/$b-$s.txt 2>&1; echo "RUN_DONE $b $s" >> ../p/$T/$b-$s.txt) & done; done; wait; /root/mp/bin/python jpg.py p/$T j/$T; tar cf p/$T.tar -C j $T; echo ALL_DONE > p/$T/done

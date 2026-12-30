@@ -1,0 +1,212 @@
+{
+ "01": {
+  "moment": "endC_32.08",
+  "page": "phone",
+  "new": "Y"
+ },
+ "02": {
+  "moment": "endB_37.50",
+  "page": "phone",
+  "new": "Y"
+ },
+ "03": {
+  "moment": "door_04.30",
+  "page": "phone",
+  "new": "X"
+ },
+ "04": {
+  "moment": "door_17.90",
+  "page": "desktop",
+  "new": "X"
+ },
+ "05": {
+  "moment": "endB_37.50",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "06": {
+  "moment": "endB_37.80",
+  "page": "phone",
+  "new": "X"
+ },
+ "07": {
+  "moment": "endC_32.14",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "08": {
+  "moment": "door_18.16",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "09": {
+  "moment": "endB_38.10",
+  "page": "phone",
+  "new": "Y"
+ },
+ "10": {
+  "moment": "endC_32.14",
+  "page": "phone",
+  "new": "Y"
+ },
+ "11": {
+  "moment": "endB_38.40",
+  "page": "phone",
+  "new": "Y"
+ },
+ "12": {
+  "moment": "door_18.32",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "13": {
+  "moment": "door_18.02",
+  "page": "phone",
+  "new": "Y"
+ },
+ "14": {
+  "moment": "door_04.66",
+  "page": "phone",
+  "new": "X"
+ },
+ "15": {
+  "moment": "door_04.46",
+  "page": "phone",
+  "new": "Y"
+ },
+ "16": {
+  "moment": "endC_32.08",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "17": {
+  "moment": "door_04.62",
+  "page": "phone",
+  "new": "Y"
+ },
+ "18": {
+  "moment": "endB_38.10",
+  "page": "desktop",
+  "new": "X"
+ },
+ "19": {
+  "moment": "endB_38.70",
+  "page": "desktop",
+  "new": "X"
+ },
+ "20": {
+  "moment": "endC_31.98",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "21": {
+  "moment": "endD_33.20",
+  "page": "desktop",
+  "new": "X"
+ },
+ "22": {
+  "moment": "endD_33.00",
+  "page": "desktop",
+  "new": "X"
+ },
+ "23": {
+  "moment": "door_04.66",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "24": {
+  "moment": "endD_33.12",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "25": {
+  "moment": "door_04.62",
+  "page": "desktop",
+  "new": "X"
+ },
+ "26": {
+  "moment": "door_17.90",
+  "page": "phone",
+  "new": "Y"
+ },
+ "27": {
+  "moment": "door_04.70",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "28": {
+  "moment": "door_04.70",
+  "page": "phone",
+  "new": "Y"
+ },
+ "29": {
+  "moment": "door_18.16",
+  "page": "phone",
+  "new": "X"
+ },
+ "30": {
+  "moment": "endD_33.00",
+  "page": "phone",
+  "new": "X"
+ },
+ "31": {
+  "moment": "door_18.55",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "32": {
+  "moment": "endB_38.70",
+  "page": "phone",
+  "new": "X"
+ },
+ "33": {
+  "moment": "door_04.30",
+  "page": "desktop",
+  "new": "X"
+ },
+ "34": {
+  "moment": "endD_33.20",
+  "page": "phone",
+  "new": "X"
+ },
+ "35": {
+  "moment": "endC_31.98",
+  "page": "phone",
+  "new": "Y"
+ },
+ "36": {
+  "moment": "door_18.55",
+  "page": "phone",
+  "new": "X"
+ },
+ "37": {
+  "moment": "door_18.02",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "38": {
+  "moment": "door_04.46",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "39": {
+  "moment": "endD_33.12",
+  "page": "phone",
+  "new": "Y"
+ },
+ "40": {
+  "moment": "endB_37.80",
+  "page": "desktop",
+  "new": "Y"
+ },
+ "41": {
+  "moment": "door_18.32",
+  "page": "phone",
+  "new": "X"
+ },
+ "42": {
+  "moment": "endB_38.40",
+  "page": "desktop",
+  "new": "Y"
+ }
+}

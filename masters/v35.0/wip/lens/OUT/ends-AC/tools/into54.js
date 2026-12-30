@@ -1,0 +1,1 @@
+{ intro: { shots: [{ t: 0, eyes: true }, { t: 30, into: 'eyes', from: 'shoulder', secs: 2.4 }, { t: 34, into: 'left', secs: 2 }, { t: 37, eyes: true }, { t: 62, into: 'eyes', from: 'right', secs: 2.4 }, { t: 66, eyes: true }, { t: 83.9, into: 'eyes', from: 'shoulder', secs: 2.6 }] } }

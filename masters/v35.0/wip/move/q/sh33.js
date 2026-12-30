@@ -1,0 +1,3 @@
+const lab = (n, tk) => (t) => { armsGiven(); for (const m in cast) if (cast[m] && cast[m].group) cast[m].group.visible = false; const P = cast[n]; P.hidden = false; P.group.visible = true; P.group.position.set(0, 0, 0); P.group.rotation.set(0, 0, 0); pose(P, tk, t, true); };
+const row = (n, tk, d, st) => ({ name: n + '-' + tk, lab: lab(n, tk), t: Array.from({ length: 12 }, (_, i) => 0.05 + i * st), w: 230, h: 400, fov: 34, eye: () => [1.4, 1.35, 3.1], at: () => [0, 0.88, 0], who: [n] });
+const SHOTS = [row('jason', 'Listening_Gesture', 0, 0.6), row('lily', 'Stand_and_Chat', 0, 0.8), row('desmond', 'Listening_Gesture', 0, 0.6), row('meiling', 'Idle_02', 0, 0.6), row('meiling', 'Idle_03', 0, 0.6)];

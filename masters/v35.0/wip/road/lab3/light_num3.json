@@ -1,0 +1,4 @@
+{
+ "hotel": {"lit": 1.45, "follow": 0.6, "low": 0.5, "high": 2.6, "key": 1.0, "round": 1, "fill": 0.75, "grey": 0.3, "near": 0.05, "side": 0, "colour": 0.85, "soft": 1, "edge": 1.6, "wrap": 0.5, "cheek": 0.32, "jaw": 0.9, "black": 2.2, "cloth": 0.5, "satin": 0.5, "red": 2.15, "split": 0.8, "behind": 0.3, "faint": 0.5, "own": 0.6},
+ "street": {"lit": 1.5, "follow": 0.65, "low": 0.5, "high": 2.4, "key": 1.0, "round": 1, "fill": 0.75, "grey": 0.3, "near": 0.05, "side": 0, "colour": 1.0, "soft": 1, "edge": 1.8, "wrap": 0.4, "cheek": 0.42, "jaw": 0.8, "black": 2.5, "cloth": 0.5, "satin": 0.4, "red": 2.1, "split": 0.8, "behind": 0.6, "faint": 0.45, "own": 0.6}
+}

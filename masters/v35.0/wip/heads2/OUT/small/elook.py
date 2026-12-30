@@ -1,0 +1,5 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/917798009212/scratchpad/ag/heads2/w'); import numpy as np, cv2; from texels import view
+who,sheet,out=sys.argv[1:4]; SC={'desmond':0.85,'lily':0.765}[who]; D=np.load('/tmp/claude-0/s/917798009212/scratchpad/ag/heads2/w/dd/%s.npz'%who,allow_pickle=True); D={k:D[k] for k in ('pos','nor','uv','ix')}; T=cv2.imread(sheet); y=D['pos'][:,1]*SC*1000
+import subprocess; ROOT='/tmp/claude-0/s/917798009212/scratchpad/ag/heads2/t270/'; L=np.load(ROOT+'masters/v34.0/faces/rig/eyes/%s54-lm.npy'%who)*1000; print('landmarks',L.shape,L.min(0),L.max(0)); cy=float(L[[33,263],1].mean()) if L.shape[0]>=468 else 0; cx=float(L[[33,263],0].mean()); cz=float(L[[33,263],2].mean()); print(cx,cy,cz)
+Y=y+SC*1000 if L[:,1].min()>900 else y; off=0 if L[:,1].min()<900 else SC*1000; cy-=off; sel=np.flatnonzero((np.abs(y[D['ix']]-cy).max(1)<70)&(D['pos'][D['ix']][:,:,2].min(1)>-0.02)); print(len(sel)); C=np.array([cx,cy,cz])
+for n,yaw,p in (('front',0,8),('left',45,8),('right',-45,8)): view(D,T,SC,sel,C,yaw,p,170,110,9,out+'-'+n+'.jpg')

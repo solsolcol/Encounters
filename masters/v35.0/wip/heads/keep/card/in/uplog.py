@@ -1,0 +1,9 @@
+import sys
+s=open(sys.argv[1],encoding='utf-8').read()
+def ed(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+ed("const ctx = await b.newContext(size), p = await ctx.newPage();","""const ctx = await b.newContext(size), p = await ctx.newPage(); await p.addInitScript(() => { window.__up = []; const P = WebGL2RenderingContext.prototype; for (const n of ['texSubImage2D', 'texImage2D', 'texStorage2D', 'bufferData', 'bufferSubData', 'generateMipmap', 'compileShader', 'shaderSource', 'linkProgram', 'getProgramParameter', 'getProgramInfoLog', 'getShaderParameter', 'getActiveUniform', 'getUniformLocation', 'texSubImage3D', 'readPixels', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'finish', 'clientWaitSync']) { const f = P[n]; if (!f) continue; P[n] = function (...a) { const t = performance.now(), r = f.apply(this, a), d = performance.now() - t; if (window.__pressed) { const q = a[a.length - 1], o = a.find(x => x && typeof x === 'object' && (x.width || x.byteLength)); window.__up.push([n, +d.toFixed(2), o ? (o.constructor.name + ' ' + (o.width ? o.width + 'x' + o.height : (o.byteLength / 1048576).toFixed(1) + 'MB')) : '']); } return r; }; } });""")
+ed("const long = (a, z) =>","""const UP = await p.evaluate(() => window.__up); { const by = {}, bk = {}; for (const [n, d, o] of UP) { (by[n] = by[n] || [0, 0])[0]++; by[n][1] += d; const k = n + ' ' + o; (bk[k] = bk[k] || [0, 0])[0]++; bk[k][1] += d; } const top = (O, k) => Object.entries(O).sort((a, b) => b[1][1] - a[1][1]).slice(0, k).map(([q, v]) => v[1].toFixed(0).padStart(7) + ' ms ' + String(v[0]).padStart(5) + ' x ' + q).join('\\n'); fs.writeFileSync(OUT + '/up.txt', top(by, 30) + '\\n---\\n' + top(bk, 70)); }
+const long = (a, z) =>""")
+open(sys.argv[2],'w',encoding='utf-8').write(s)
