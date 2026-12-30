@@ -1,0 +1,39 @@
+diff --git a/masters/v32.0/parts/b_worldv_village.js b/masters/v32.0/parts/b_worldv_village.js
+index 5a154a0d..2fbd57a5 100644
+--- a/masters/v32.0/parts/b_worldv_village.js
++++ b/masters/v32.0/parts/b_worldv_village.js
+@@ -86,7 +86,7 @@
+       dishes54v(mIn, mSh, tab(X(1), z2, 0), Y, q).cup(0.22, 0.10, 0.9).bowl(-0.24, 0.12).sticks(-0.05, 0.16, 0.2); dishes54v(mIn, mSh, tab(X(4), z1, 0), Y, q).plate(0.30, -0.16).spoon(0.30, -0.16, 1.9).cup(0.02, 0.20, 2.0);
+       /* THE SUPPER'S OWN TABLE, out where the ten stand (DIR's places): Uncle Benny at x -0.9 and Auntie Rose at x -2.3, across it from each other at its near end; the lens that looks down its length stands at (-1.7, 1.26, 93.2). So what lies flat is near (the plate they shared, his two, one scraped clean on the other), what stands is further off (a kopi each, a bowl, the packet
+          of tissue), and at the far end, where Master Zavier stands over them, his own, finished. Nothing under their hands (25 to 50 cm before each of them), nothing on it higher than 7.3 cm */
+-      dishes54v(mMid, mSh, tab(-1.6, 98.2, Math.PI / 2), Y, q, 2).plate(0.42, -0.02, 0, true).spoon(0.42, -0.03, 2.5).plate(0.10, 0.165).plate(0.102, 0.169, 0.0128).spoon(0.10, 0.165, 0.7, 0.034).cup(-0.12, 0.25, 5.4).cup(0.04, -0.245, 1.1).pack(0.16, -0.075, 0.5).napkin(0.29, 0.085, 0.6).bowl(-0.19, -0.09).sticks(-0.19, -0.09, 0.9, 0.062).cup(-0.46, 0.06, 3.6);
++      dishes54v(mMid, mSh, tab(-1.6, 98.2, Math.PI / 2), Y, q, 2).plate(-0.40, -0.03, 0, true).spoon(-0.40, -0.04, 1.3).plate(0.42, -0.02, 0, true).spoon(0.42, -0.03, 2.5).plate(0.10, 0.165).plate(0.102, 0.169, 0.0128).spoon(0.10, 0.165, 0.7, 0.034).cup(-0.12, 0.25, 5.4).cup(0.04, -0.245, 1.1).pack(0.16, -0.075, 0.5).napkin(0.29, 0.085, 0.6).bowl(-0.19, -0.09).sticks(-0.19, -0.09, 0.9, 0.062).cup(-0.46, 0.06, 3.6);
+       /* the two further out, in the dark: a cup nobody took back, a plate */
+       dishes54v(mOut, mSh, tab(-7.2, H.z0 - 5.6, 0.3), Y, q).cup(-0.28, -0.12, 0.5).tissue(0.10, 0.10); dishes54v(mOut, mSh, tab(-12.4, H.z0 - 6.8, -0.2), Y, q).plate(0.24, 0.10).spoon(0.24, 0.10, 1.4);
+       /* wet arcs under a cloth: light laid on the laminate, nothing else */
+diff --git a/masters/v32.0/parts/b_yhill.js b/masters/v32.0/parts/b_yhill.js
+index e1a3d2b8..ed83fb2e 100644
+--- a/masters/v32.0/parts/b_yhill.js
++++ b/masters/v32.0/parts/b_yhill.js
+@@ -398,7 +398,8 @@
+       const now = performance.now(), wdt = Math.min(0.1, Math.max(0, (now - (HILL54.t || now)) / 1000)); HILL54.t = now;
+       let want = 0;
+       if (kit && kit.torchIsOn && kit.torchIsOn()) { cam.getWorldDirection(_hbd.f); _hbd.v.copy(HILL54.at).sub(cam.getWorldPosition(_camW)); const d = _hbd.v.length();
+-        if (d < 70) { const c = Math.max(0, _hbd.f.dot(_hbd.v) / Math.max(1e-3, d)); want = Math.pow(c, 24) * Math.min(1, 1.25 - d / 70) * 0.9; } }
++        if (d < 70) { const c = Math.max(0, _hbd.f.dot(_hbd.v) / Math.max(1e-3, d)); want = Math.pow(c, 24) * Math.min(1, 1.25 - d / 70) * 0.45; } }      // (28 Dec 2026, two strangers: "the sign glows like a television and lights nothing": half its strength)
++      want = Math.max(want, HILL54.lit || 0);      // (somebody else's light on it, in the film at the stair's foot)
+       HILL54.k += (want - HILL54.k) * Math.min(1, wdt * 9);
+       const k = HILL54.k < 0.003 ? 0 : HILL54.k;
+       if (Math.abs(Bd.emissiveIntensity - k) > 0.002) Bd.emissiveIntensity = k;
+diff --git a/masters/v32.0/parts/b_zvillage.js b/masters/v32.0/parts/b_zvillage.js
+index a0dd9773..d23e809b 100644
+--- a/masters/v32.0/parts/b_zvillage.js
++++ b/masters/v32.0/parts/b_zvillage.js
+@@ -474,6 +474,7 @@
+       { const mTopN = lit54v({ map: mTop.map, roughness: 0.4 }, 0.07, 0.42); setAt(-7.2, H.z0 - 5.6, 0.3, mTopN); setAt(-12.4, H.z0 - 6.8, -0.2, mTopN); }      // (28 Dec 2026: out in the dark their tops shone as if the hall's lamps hung over them)
+       /* (28 Dec 2026: THE SUPPER'S OWN TABLE, one more of them, out where the ten stand, its long side to the road: DIR's places for the opening. The old couple sit across it from each other, on stools of 44.5 cm: MOVE's takes lay their hands flat at that height. It is there in play as well, and solid: the footway goes by beside it) */
+       setAt(-1.6, 98.2, Math.PI / 2, lit54v({ map: mTop.map, roughness: 0.4 }, 0.17, 0.50), 0.445); solidBox(1.76, 1.2, 1.24, -1.6, 0.6, 98.2);
++      { const mR = lit({ color: 0xa3231c, roughness: 0.5 }, 0.26, 0.85); lathe(mR, [[0.158, 0.405], [0.170, 0.412], [0.172, 0.432], [0.164, 0.446], [0.120, 0.450], [0.022, 0.446], [0.001, 0.446]], -1.6, 0, 99.07, 18); for (const [a, b] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) bar(mR, [-1.6 + a * 1.15, 0, 99.07 + b * 1.15], [-1.6 + a, 0.42, 99.07 + b], 0.017, 5); }      // (stand-in, DIR 13:20: the stool he pulled up to the head of their table: LENS makes it one of his red ones)
+       supper54v({ H });
+       flush(gV);
+       /* ---- THE FANS: eight under the ceiling, each a rod down from it, a motor and three blades, turning (villageTick) */
