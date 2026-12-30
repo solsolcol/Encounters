@@ -1246,6 +1246,10 @@ scene.add(moon);
 const fill = new THREE.DirectionalLight(0x6a86b8, 0.28);
 fill.position.set(6, 8, 16);
 scene.add(fill);
+/* v35.0 (30 Dec 2026, the wait before a chapter measured: tools/gpu/progwhy.mjs) · ONE NUMBER OF LAMPS FOR A WHOLE CHAPTER, where its places have light of their own (seam 127). How many lamps of each kind burn stands in every lit program's own text, so a lamp that came on, or went out, had every program of the scene made over again: chapter 1 has four such
+   counts, so its shaders were made four times, each three times as heavy as before the film light: 324 of them where his own game had 181, and twice yesterday's wait. Now what is missing to the most that ever burn at once is made up by stand-ins without light, which no point of the picture reckons with (plTake: src/place/index.mjs), so there is one count
+   and one set of programs. A lamp that throws a shadow is no stand-in's business. ?opt=padLights:0: as it was; a chapter without the place's light (the finale): nothing */
+const PADS = { on: false, want: [0, 0, 0], list: [[0, 1], [0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2]].map((l, k) => l.map(() => { const o = k === 0 ? new THREE.DirectionalLight(0xffffff, 0) : k === 1 ? new THREE.PointLight(0xffffff, 0, 1) : new THREE.SpotLight(0xffffff, 0, 1); o.visible = false; o.userData.pad = true; o.name = 'pad'; scene.add(o); return o; })) };
 
 /* ------------------------------------------------- THE TENTH LEAK: THE SKY
 
@@ -1455,7 +1459,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { readAside: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
+const OPT = { readAside: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, askStates: true, padLights: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -6528,10 +6532,19 @@ const darkFor = new WeakMap();
    (visible by default), and every light this function ever HID is in the
    list, because it was in the list when it was hidden. */
 let darkList = [], darkListAge = 1e9, darkListStage = null;
+const padKind = (o) => o.isDirectionalLight ? 0 : o.isPointLight ? 1 : o.isSpotLight ? 2 : -1;
+const padCount = (lights) => { const n = [0, 0, 0]; for (const o of lights) { if (o.userData.pad || o.castShadow) continue; const k = padKind(o); if (k < 0) continue; let v = true; for (let a = o; a && a !== scene; a = a.parent) if (!a.visible) { v = false; break; } if (v) n[k]++; } return n; };
+function padLights(lights = darkList) { const n = PADS.on ? padCount(lights) : null; for (let k = 0; k < 3; k++) { const L = PADS.list[k], m = n ? PADS.want[k] - n[k] : 0; for (let i = 0; i < L.length; i++) { const v = i < m; if (L[i].visible !== v) L[i].visible = v; } } }
+/* (how many of each: the most of any state the curtain knows of, never more than there are lamps) */
+function padPlan() {
+  PADS.on = false; padLights(); if (!OPT.padLights || !OPT.lightWarm || !PLACE.any) return;
+  const all = []; scene.traverse(o => { if (o.isLight && !o.userData.pad && !o.castShadow && padKind(o) >= 0) all.push(o); }); const want = padCount(all), have = [0, 0, 0]; for (const o of all) have[padKind(o)]++;
+  warmLightStates(false, (n) => { for (let k = 0; k < 3; k++) want[k] = Math.max(want[k], n[k]); }); for (let k = 0; k < 3; k++) PADS.want[k] = Math.min(want[k], have[k]); PADS.on = true; padLights(all);
+}
 function darkLights() {
   if (++darkListAge > 30 || darkListStage !== stage) {
     darkList = []; darkListAge = 0; darkListStage = stage;
-    scene.traverse(o => { if (o.isLight && !o.isAmbientLight && !o.isHemisphereLight) darkList.push(o); });
+    scene.traverse(o => { if (o.isLight && !o.isAmbientLight && !o.isHemisphereLight && !o.userData.pad) darkList.push(o); });
   }
   for (const o of darkList) {
     if (o.intensity > 0.0005) {
@@ -24762,7 +24775,7 @@ function lightMemApply(target, lights, set, extra) {
   }
   return lightCounts().join(',') === T.join(',');
 }
-function warmLightStates() {
+function warmLightStates(ask = false, count = null) {      // (ask: every state's programs only asked for, nothing drawn: warmWorld, askStates; count: each state only counted: padPlan)
   if (!OPT.lightWarm) return;
   /* every state is compiled on top of the SETTLED one — the set darkLights
      arrives at twenty frames into play, with every light at zero dropped —
@@ -24770,7 +24783,7 @@ function warmLightStates() {
      when it comes on. A state whose light counts (and her transparency) are
      ones already compiled is skipped: the programs are the same programs. */
   const lights = [];
-  scene.traverse(o => { if (o.isLight && !o.isAmbientLight && !o.isHemisphereLight) lights.push(o); });
+  scene.traverse(o => { if (o.isLight && !o.isAmbientLight && !o.isHemisphereLight && !o.userData.pad) lights.push(o); });
   const sig = () => lightCounts().join(',') + (ghostMats.length && ghostMats[0].transparent ? 't' : 'o');
   const done = new Set([sig()]);             // the state the main compile just covered
   const states = ['settled'];
@@ -24834,7 +24847,7 @@ function warmLightStates() {
   if (weaponDecl && weaponFlash) states.push('flash');
   if (OPT.lightMem) for (const m of lightMemRead()) states.push({ mem: m });
   const allLights = [];
-  if (OPT.lightMem) scene.traverse(o => { if (o.isLight && !o.isAmbientLight) allLights.push(o); });
+  if (OPT.lightMem) scene.traverse(o => { if (o.isLight && !o.isAmbientLight && !o.userData.pad) allLights.push(o); });
   for (const st of states) {
     const undo = [], added = [];
     const set = (o, k, v) => { if (o[k] !== v) { undo.push([o, k, o[k]]); o[k] = v; } };
@@ -24852,11 +24865,18 @@ function warmLightStates() {
         for (const m of ghostMats) set(m, 'transparent', st === 'ghost');
       } else if (st === 'torch') set(torchLight, 'visible', true);
       else if (st === 'flash') set(weaponFlash, 'visible', true);
-      else if (st.mem && !lightMemApply(st.mem, allLights, set, extra)) continue;
+      else if (st.mem) {
+        const T = st.mem.split(',').map(Number); if (count) { if (T.length === 8 && !T.some(v => !Number.isFinite(v))) count([0, 1, 2].map(k => T[k] - T[5 + k])); continue; }
+        if (PADS.on) { for (const l of PADS.list) for (const o of l) o.visible = false; for (let k = 0; k < 3; k++) T[k] = T[5 + k] + PADS.want[k]; }      // (the same shadows, and as many lamps as ever)
+        if (!lightMemApply(PADS.on ? T.join(',') : st.mem, allLights, set, extra)) continue;
+      }
+      if (count) { count(padCount(lights)); continue; }
+      if (PADS.on && !st.mem) padLights(lights);
       const k = sig();
       if (done.has(k)) continue;              // (the finally still restores)
       done.add(k);
       renderer.compile(scene, camera);
+      if (ask) { if (LIGHT.any) LIGHT.warm(() => { renderer.compile(scene, camera); }); continue; }      // (the finally puts the lights back)
       /* and DRAWN once, into one pixel under the cover: a driver may build a
          program's pipeline at its first draw rather than at link (ANGLE on
          Metal does), so a compile alone can leave part of the stall in play */
@@ -24866,7 +24886,8 @@ function warmLightStates() {
     } finally {
       for (let i = undo.length - 1; i >= 0; i--) { const [o, k, v] = undo[i]; o[k] = v; }
       for (const L of added) { scene.remove(L); L.dispose?.(); }
-      for (const m of ghostMats) m.needsUpdate = true;   // re-picks the variant for her real transparency
+      if (PADS.on) padLights(lights);
+      if (!count) for (const m of ghostMats) m.needsUpdate = true;   // re-picks the variant for her real transparency
     }
   }
 }
@@ -24898,15 +24919,15 @@ function aheadStep(ms) {
   const lights = [], off = [], prev = renderer.getRenderTarget(), none = !!(CH.render && CH.render.noLight), n0 = renderer.info.programs.length; if (vis.decl && !ahead.rt) ahead.rt = new THREE.WebGLRenderTarget(1, 1);
   const hide = (all) => { for (const o of lights) if (o.visible && (all || (!o.isHemisphereLight && o.intensity <= 0.0005))) { off.push(o); o.visible = false; } }, show = () => { for (const o of off) o.visible = true; off.length = 0; };
   try {
-    shadowCasterSync(); scene.traverse(o => { if (o.isLight && !o.isAmbientLight) lights.push(o); });
+    shadowCasterSync(); scene.traverse(o => { if (o.isLight && !o.isAmbientLight && !o.userData.pad) lights.push(o); });
     while (ahead.i < L.length && performance.now() - t0 < ms) {
       const vm = L[ahead.i][1], some = []; while (ahead.i < L.length && some.length < (state === 'title' ? 1 : 6) && L[ahead.i][1] === vm) some.push(L[ahead.i++][0]);
       const bag = { traverse(f) { for (const o of some) f(o); }, traverseVisible() {} };      // (three takes what is new from the first and the lights from the second)
-      for (let k = 0; k < (none && !vm ? 2 : 1); k++) { if (!vm) hide(k === 1);
+      for (let k = 0; k < (none && !vm ? 2 : 1); k++) { if (!vm) hide(k === 1); if (PADS.on && !vm) padLights(lights);
         for (const t of vis.decl ? [null, ahead.rt] : [null]) { renderer.setRenderTarget(t); try { renderer.compile(bag, vm ? vmCam : camera, vm ? vmScene : scene); } catch (err) { console.warn('programs ahead', err); } }
         show(); }
     }
-  } finally { show(); renderer.setRenderTarget(prev); ahead.asked += renderer.info.programs.length - n0; ahead.ms += performance.now() - t0; }
+  } finally { show(); if (PADS.on) padLights(lights); renderer.setRenderTarget(prev); ahead.asked += renderer.info.programs.length - n0; ahead.ms += performance.now() - t0; }
   return true;
 }
 /* (the stand-ins let go: a program only they were holding goes with them) */
@@ -24916,7 +24937,7 @@ function aheadDrop() {
 }
 function aheadRun() {
   clearTimeout(ahead.timer); ahead.timer = 0; if (!OPT.askAhead || !stage || ahead.warm === stage || !(state === 'title' || state === 'chapter')) return;
-  if (ahead.stage !== stage) { aheadDrop(); ahead.stage = stage; }
+  if (ahead.stage !== stage) { aheadDrop(); ahead.stage = stage; try { padPlan(); } catch (err) { console.warn('lamps: plan', err); } }
   const landed = loadSeq - loadPending; if (landed !== ahead.landed && ahead.i >= ahead.list.length) { ahead.landed = landed; aheadLook(); }
   const more = aheadStep(state === 'title' ? 12 : 30); ahead.timer = setTimeout(aheadRun, more ? (state === 'title' ? 24 : 8) : 250);
 }
@@ -24943,7 +24964,14 @@ async function warmWorld(items) {
   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
   try { if (PLACE.any) PLACE.dress(); } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
   try { PROPS.warm(); } catch (e) { console.warn('props: warm', e); }      // v35.0 (seam 128): the sun's shade of each set is drawn once under the cover, so that nothing of it is made as the film comes to it
+  /* v35.0 (30 Dec 2026, the wait before a chapter measured part by part: tools/gpu/loadtime.mjs): EVERY LIGHT STATE'S PROGRAMS ARE ASKED FOR AT ONCE, HERE, before the pictures go up. The graphics process makes programs beside the page, several at a time where the chip can;
+     but each state was asked for, drawn and stood waiting for before the next was asked for at all, so they were made one state after another, and with the film light in the older chapters half their wait was that. Now they are all made while the pictures are sent, and every state
+     below finds its own ready. The same programs, letter for letter, nothing drawn otherwise. ?opt=askStates:0 as it was */
+  try { padPlan(); } catch (err) { PADS.on = false; console.warn('lamps: plan', err); }
+  const asksAhead = OPT.askStates && renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
+  if (asksAhead) try { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); if (LIGHT.any) LIGHT.warm(() => { renderer.compile(scene, camera); }); warmLightStates(true); } catch (err) { console.warn('programs asked for at once', err); }
   try { up(renderer, scene); up(renderer, vmScene); } catch {}
+  if (asksAhead) { const t0 = performance.now(); while (performance.now() - t0 < 15000 && renderer.info.programs.some(q => q.isReady && !q.isReady())) await new Promise(r => setTimeout(r, 8)); }
   /* v14.16: compileAsync only where the driver can compile in the
      background (KHR_parallel_shader_compile); without it three blocks on
      each program anyway and says so on the console, so the plain compile
@@ -26847,6 +26875,7 @@ function tick(now = 0) {
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
   if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
   if (HEAR.film) HEAR.look();                // v35.0 (seam 124): who walks in it, while its lens stands
+  if (PADS.on) { if (PLACE.any) padLights(); else { PADS.on = false; padLights(); } }      // v35.0: as many lamps as ever, before the light layer numbers them
   if (PLACE.any) PLACE.sunlit(PROPS.sunny());      // v35.0 (seam 128): where the sun's own shade lies, the light layer's coarser one does not
   if (PLACE.any) PLACE.frame(renderer, (state === 'play' || state === 'cine') && !visionActive());              // v35.0 (seam 127): the place's own shade, for where the lens is
   PROPS.frame();                             // v35.0 (seam 128): what a window gives back is the sky of this hour
