@@ -1,0 +1,20 @@
+{
+ "id": "30193759-MAIN",
+ "by": "MAIN",
+ "commit": "a1cabc04efd0dbc965942f287464c0d8885620ef",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "morn-a",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs ch1 $FARM_OUT opening=2,5,8,14,17,20",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "morn-b",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs ch1 $FARM_OUT opening=23,29,32,35,37,43,47,52",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ]
+}
