@@ -442,7 +442,8 @@
  "ch5": {
   "name": "dawn",
   "k": 0.9,
-  "gain": 0.94
+  "gain": 0.94,
+  "key": 0.55
  },
  "e4c1": {
   "name": "lamps",
@@ -451,17 +452,25 @@
    "1": {
     "name": "lamps",
     "floor": 0.65,
-    "gain": 1.31
+    "gain": 1.31,
+    "key": 0.55,
+    "who": 0.7
    },
    "2": {
     "name": "lamps",
     "floor": 0.65,
-    "gain": 0.92
+    "gain": 0.92,
+    "key": 0.55,
+    "who": 0.7
    }
-  }
+  },
+  "key": 0.55,
+  "who": 0.7
  },
  "e4c2": {
-  "name": "lobby"
+  "name": "lobby",
+  "key": 0.55,
+  "who": 0.74
  },
  "e4c3": {
   "name": "day",
@@ -473,20 +482,27 @@
     "name": "day",
     "k": 1.2,
     "vignette": 0.12,
-    "gain": 0.97
+    "gain": 0.97,
+    "key": 0.3,
+    "who": 0.68
    },
    "2": {
     "name": "day",
     "k": 1.2,
     "vignette": 0.12,
-    "gain": 1.14
+    "gain": 1.14,
+    "key": 0.3,
+    "who": 0.68
    }
-  }
+  },
+  "key": 0.3,
+  "who": 0.68
  },
  "e4c4": {
   "name": "room",
   "lee": 0.8,
-  "gain": 1.66
+  "gain": 1.66,
+  "key": 0.55
  },
  "e4c5": {
   "name": "room",
@@ -494,8 +510,12 @@
   "at": {
    "1": {
     "name": "room",
-    "gain": 1.26
+    "gain": 1.26,
+    "key": 0.55,
+    "who": 0.7
    }
-  }
+  },
+  "key": 0.55,
+  "who": 0.7
  }
 }
