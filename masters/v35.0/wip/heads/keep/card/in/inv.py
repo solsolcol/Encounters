@@ -1,3 +1,0 @@
-s=open('tools/inventory.mjs',encoding='utf8').read()
-a="let tris = 0; for (const m of J.meshes || []) for (const p of m.primitives) tris +="; b="const vs = (J.meshes || []).flatMap(m => m.primitives.map(p => J.accessors[p.attributes.POSITION].count));"
-if s.count(a)==1: s=s.replace(a,"let tris = 0; const PR = (J.meshes || []).map(m => m.primitives.filter(p => p.attributes.POSITION != null)); for (const L of PR) for (const p of L) tris +=").replace(b,"const vs = PR.flatMap(L => L.map(p => J.accessors[p.attributes.POSITION].count));"); open('tools/inventory.mjs','w',encoding='utf8').write(s); print('inventory reads lists')

@@ -1,1 +1,0 @@
-. /root/env.sh; cd /root/heads; for b in ${1:-q p}; do python3 -I in/waitlog.py q/tools/probes/startwait.mjs q/tools/probes/waitlog.mjs; mkdir -p wl/$b; (cd q; CH=e5c4 SLOW=4 FROM=e5c3 LIMIT=1500 ENC_DIST=/root/heads/$b/dist OUT=/root/heads/wl/$b timeout 900 node tools/probes/waitlog.mjs 2>&1 | grep -E "ON FROM|rror" | sed "s/^/$b /" > ../wl/$b.txt); done; echo WL_DONE >> wl/done
