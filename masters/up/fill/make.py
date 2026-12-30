@@ -14,5 +14,17 @@ def place(ch, on, things=(), put=(), words=(), away=(), far=None, loose=0):
     if loose: q['loose'] = 1
     OUT.setdefault(ch, []).append(q)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'places.py'), encoding='utf-8').read())
+# (a thing that has a lighter copy of itself, ph_<name>_far.glb, made by tools/props/prep.mjs: a quarter of the triangles for a phone, the same paint; all of these stand metres from the lens: it is taken unless the row says near=1. Its maker's row carries the copy's name too)
+C9 = json.load(open(R + '/src/props/credits.json')); new9 = 0
+for L in OUT.values():
+    for q in L:
+        for t in q.get('things', []):
+            f = t[0] + '_far'; near = isinstance(t[-1], dict) and t[-1].pop('near', 0)
+            if near or not os.path.exists(f'{R}/assets/{f}.glb'): continue
+            if t[0] in C9['polyhaven'] and f not in C9['polyhaven']: C9['polyhaven'] = sorted(C9['polyhaven'] + [f]); new9 += 1
+            for m in C9['models']:
+                if t[0] in m['files'] and f not in m['files']: m['files'].append(f); new9 += 1
+            t[0] = f
+if new9: json.dump(C9, open(R + '/src/props/credits.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 json.dump(OUT, open(R + '/src/props/fill.json', 'w'), separators=(',', ':'), ensure_ascii=False); files = sorted({t[0] for L in OUT.values() for q in L for t in q.get('things', [])}); C = json.load(open(R + '/src/props/credits.json')); known = set(C['own']) | set(C['polyhaven']) | {f for m in C['models'] for f in m['files']}
 print(len(OUT), 'chapters,', sum(len(q.get('things', [])) for L in OUT.values() for q in L), 'things of', len(files), 'kinds;', 'NOT THERE:', [f for f in files if not os.path.exists(f'{R}/assets/{f}.glb')], 'NOT CREDITED:', [f for f in files if f not in known])

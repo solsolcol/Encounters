@@ -30,7 +30,8 @@
    "url": "https://sketchfab.com/3d-models/model-70f8556e4b3840e7b975f0e000b54757",
    "licence": "CC BY 4.0",
    "files": [
-    "ph_carvan"
+    "ph_carvan",
+    "ph_carvan_far"
    ]
   },
   {
@@ -48,7 +49,8 @@
    "url": "https://sketchfab.com/3d-models/model-2205f4e69bc64df3aab03c71ab9d7492",
    "licence": "CC BY 4.0",
    "files": [
-    "ph_scooter"
+    "ph_scooter",
+    "ph_scooter_far"
    ]
   },
   {
@@ -183,7 +185,8 @@
    "url": "https://sketchfab.com/3d-models/model-7f731275e50143b49dca4a1f224f98ec",
    "licence": "CC BY 4.0",
    "files": [
-    "ph_waterdisp"
+    "ph_waterdisp",
+    "ph_waterdisp_far"
    ]
   },
   {
@@ -257,6 +260,7 @@
   "ph_bananas",
   "ph_binder_notebook",
   "ph_book_encyclopedia_set_01",
+  "ph_book_encyclopedia_set_01_far",
   "ph_boombox",
   "ph_brass_pot_01",
   "ph_brass_vase_01",
@@ -270,6 +274,7 @@
   "ph_chinese_stool",
   "ph_clipboard",
   "ph_dirty_football",
+  "ph_dirty_football_far",
   "ph_electric_stove",
   "ph_exterior_aircon_unit",
   "ph_fancy_picture_frame_01",
@@ -299,7 +304,9 @@
   "ph_plastic_thermos",
   "ph_pot_enamel_01",
   "ph_potted_plant_01",
+  "ph_potted_plant_01_far",
   "ph_potted_plant_02",
+  "ph_potted_plant_02_far",
   "ph_potted_plant_04",
   "ph_rubber_boots",
   "ph_rubber_duck_toy",
