@@ -1,1 +1,0 @@
-cd /tmp/claude-0/s/917798009212/scratchpad/ag/lens/tree; S=/tmp/claude-0/s/917798009212/scratchpad/ag/lens; export CHROMIUM_PATH=/opt/pw-browsers/chromium; rm -rf $S/distf; cp -al dist $S/distf; rm -rf $S/hA; mkdir -p $S/hA; ENC_DIST=$S/distf OUT=$S/hA sh tools/bslot.sh node tools/films/board.mjs e5c4 A with=$S/w/looksA.js one=desk shots=2,5,7,11,12 > $S/homeA.txt 2>&1

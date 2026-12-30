@@ -1,2 +1,0 @@
-cd /home/user/Encounters; S=/tmp/claude-0/s/917798009212/scratchpad/ag/lens; P=$S/tree/masters/v32.0/parts; W=$P/c_ymornroom.js,$S/w/flatedit.py,$S/w/flat.sh; for f in $P/c_ymornsun.js $S/w/w54fl.glb.b64 $S/w/w54flm.webp.b64 $S/w/flatbuild.py; do [ -f $f ] && W=$W,$f; done
-for i in 1 2 3 4; do timeout 300 python3 -I tools/farm/farm.py ask "$1" "bash farm-with/flat.sh $2 $3 $4" --with $W --by LENS --on card1 --mins 20 --no-wait --keep --twice > $S/$5 2>&1; grep -q "^ASKED" $S/$5 && break; sleep 8; done
