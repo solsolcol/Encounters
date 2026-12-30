@@ -1,6 +1,0 @@
-{
- "road": {"lit": 2.1, "follow": 0.8, "low": 0.22, "high": 1.6, "fill": 0.72, "round": 0.22, "key": 0, "floor": 0.16, "colour": 0.7, "soft": 0.16, "edge": 2.2, "cloth": 0.5, "satin": 0.15, "beam": 0.2, "wrap": 0.35, "black": 2.8, "hue": [1.02, 1.0, 0.88], "jaw": 0.75, "torch": 0.1, "behind": 0.7, "red": 1.9, "over": 0.3, "glare": 0.1},
- "hill": {"lit": 1.65, "follow": 0.7, "low": 0.3, "high": 1.6, "fill": 0.74, "round": 0.3, "key": 0, "floor": 0.2, "colour": 0.34, "soft": 0.16, "edge": 2.0, "cloth": 0.5, "satin": 0.15, "beam": 0.2, "wrap": 0.42, "black": 3.0, "hue": [1.0, 1.0, 0.97], "jaw": 0.6, "torch": 0.1, "behind": 0.7, "red": 1.9, "over": 0.3, "glare": 0.1},
- "village": {"lit": 2.2, "follow": 0.4, "fill": 0.78, "key": 0, "low": 1.0, "round": 0.3, "soft": 0.2, "edge": 1.5, "grey": 0.1, "colour": 0.22, "cloth": 0.5, "satin": 0.15, "beam": 0.55, "wrap": 0.45, "black": 1.5, "jaw": 0.8, "behind": 0.75, "split": 0.7, "high": 1.7},
- "flat": {"lit": 1.5, "follow": 0.3, "low": 0.7, "key": 0, "near": 0.1, "fill": 1, "round": 0.9, "soft": 0.5, "edge": 0.8, "grey": 0.15, "colour": 0.4, "cloth": 0.15, "satin": 0.2, "wrap": 0.8, "black": 1.2, "jaw": 0.6}
-}
