@@ -23,15 +23,18 @@
 
     /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") THE FLAT IS FURNISHED. Seen as he plays, it was eight simple things in an empty room: bare walls, a bare ceiling, a window with nothing at it. It is a family's flat now, with real, scanned things (Poly Haven, CC0; src/props `dress`) and what every such flat has made properly (src/props/home.mjs): curtains, plaster coving, switches and sockets and the
        trunking that feeds them, a rug, a scroll, the day's page on the calendar. NOTHING OF HIS IS MOVED OR GONE: every thing he walks to, sits on or sees move stands where it stood; what is new stands against the walls, on tables, on the floor's edges, off every way he walks and out of every lens. `DRESSED`: what of it is solid */
-    const DRESSED = [];
+    const DRESSED = [], COVE = [];
     if (ctx.props) { const PR = ctx.props, H = Math.PI / 2, N = -R.z, P2 = PR.picture, wallAt = (x, z, w, d) => DRESSED.push(new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, 1.4, z + d / 2)));
       PR.paint(matFloor, 'ph_terrazzo', { repeat: [0.8, 0.8], rough: 0.36 });
       /* (30 Dec 2026, Chad's R360, "Some chapters look completely off from what i intended": here his wall had been given a paint of mine, two to four times as light as his, and the room was another room. His wall is his again, its colour to the point; the scan gives it its grain and nothing else: skins.json) */
       const damask = P2('ph_damask', { repeat: [1.75, 3.1], both: true, rough: 0.95, wait: 0x7a5a2c, tint: 0xd9cdb8 }), rodM = { color: 0 };
       PR.put(world, [0.62, 2.28, 0.13], [[-2.36, 1.27, N + 0.15]], 'drape', { seed: 3, tie: 0.55, side: -1, paint: { drape: damask, rod: 0x3a2417 }, rail: [-0.32, 4.22] });
       PR.put(world, [0.5, 2.28, 0.13], [[1.32, 1.27, N + 0.15]], 'drape', { seed: 8, folds: 5, paint: { drape: damask, rod: 0x3a2417 } });
-      PR.put(world, [R.x * 2, 0.075, 0.075], [[0, R.h - 0.0375, N + 0.0375, 0], [0, R.h - 0.0375, R.zNear - 0.0375, Math.PI]], 'cove', { paint: { wall: matCeil } });
-      PR.put(world, [R.z + R.zNear, 0.075, 0.075], [[-R.x + 0.0375, R.h - 0.0375, 0.1, H], [R.x - 0.0375, R.h - 0.0375, 0.1, -H]], 'cove', { paint: { wall: matCeil } });
+      /* (Chad's R361, 30 Dec 2026: "The lights you add just appear out of nowhere like this. Might as well install it as cove lights in the ceiling?") A STEPPED CEILING RUNS ROUND THE ROOM AND DOWN THE PASSAGE, ITS LIGHT HIDDEN BEHIND ITS LIP: what light lies on the ceiling and at the head of the walls comes from it, and dips with the room's own lamp */
+      const coveM = new THREE.MeshBasicMaterial({ color: 0xffd9a6 }); coveM.name = 'cove light strip'; const CV = { wall: matCeil, led: coveM }, cd = 0.40, ch = 0.135; COVE.push(coveM);
+      PR.put(world, [R.x * 2, ch, cd], [[0, R.h - ch / 2, N + cd / 2, 0], [0, R.h - ch / 2, R.zNear - cd / 2, Math.PI]], 'lbox', { paint: CV });
+      PR.put(world, [R.z + R.zNear - cd * 2, ch, cd], [[-R.x + cd / 2, R.h - ch / 2, 0.1, H], [R.x - cd / 2, R.h - ch / 2, 0.1, -H]], 'lbox', { paint: CV });
+      { const hy = R.h - 0.15, w = 0.24, z0 = R.zNear + R.wall, xl = 1.6 - 0.35 + R.wall / 2, xr = 2.5 + 0.35 - R.wall / 2; PR.put(world, [3.0, 0.12, w], [[xl + w / 2, hy - 0.06, z0 + 1.5, H], [xr - w / 2, hy - 0.06, z0 + 1.5, -H]], 'lbox', { trough: 0.13, paint: CV }); }
       PR.put(world, [0.40, 0.10, 0.40], [[0.5, R.h - 0.052, 0.2]], 'dome', { with: [ceilFix, ceilTube], paint: { glow: ceilTube.material, rim: 0xb9b4a6 } });
       PR.dress(world, [
         ['ph_chinese_console_table', -0.42, 0, N + 0.21, 0], ['ph_boombox', -0.02, 0.63, N + 0.22, -0.12, { w: 0.46 }], ['ph_potted_plant_04', -1.12, 0.63, N + 0.2, 0.5, { h: 0.25 }], ['ph_standing_picture_frame_01', -0.78, 0.63, N + 0.2, -H + 0.25], ['ph_standing_picture_frame_02', -0.52, 0.63, N + 0.17, -H - 0.12], ['ph_alarm_clock_01', 0.34, 0.63, N + 0.2, 0.3],

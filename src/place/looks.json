@@ -423,7 +423,8 @@
     "ao": 0.3,
     "floor": 0.9,
     "lee": 1,
-    "gain": 1.53
+    "gain": 1.53,
+    "polish": 0.15
    },
    "2": {
     "name": "night",
@@ -443,7 +444,8 @@
   "name": "dawn",
   "k": 0.9,
   "gain": 0.94,
-  "key": 0.55
+  "key": 0.55,
+  "polish": 0.16
  },
  "e4c1": {
   "name": "lamps",
@@ -470,7 +472,8 @@
  "e4c2": {
   "name": "lobby",
   "key": 0.55,
-  "who": 0.74
+  "who": 0.74,
+  "polish": 0.17
  },
  "e4c3": {
   "name": "day",
@@ -502,7 +505,8 @@
   "name": "room",
   "lee": 0.8,
   "gain": 1.66,
-  "key": 0.55
+  "key": 0.55,
+  "polish": 0.18
  },
  "e4c5": {
   "name": "room",
@@ -516,6 +520,7 @@
    }
   },
   "key": 0.55,
-  "who": 0.7
+  "who": 0.7,
+  "polish": 0.26
  }
 }

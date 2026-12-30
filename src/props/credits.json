@@ -118,7 +118,7 @@
   },
   {
    "title": "Garbage Bin",
-   "by": "Rob Ortiz",
+   "by": "Glen Ortiz",
    "url": "https://sketchfab.com/3d-models/model-fba6b5a8afdd4eb0a43be29aabceb3d6",
    "licence": "CC BY 4.0",
    "files": [
@@ -154,7 +154,7 @@
   },
   {
    "title": "Bag",
-   "by": "Kost_A",
+   "by": "Kost_O",
    "url": "https://sketchfab.com/3d-models/model-f3487c10d13546c29a369188eec6f0ee",
    "licence": "CC BY 4.0",
    "files": [
@@ -241,6 +241,15 @@
    "licence": "CC BY 4.0",
    "files": [
     "ph_bins"
+   ]
+  },
+  {
+   "title": "Potted Monstera Deliciosa Mid-Century",
+   "by": "Pandurus",
+   "url": "https://sketchfab.com/3d-models/model-1ab9bf841df04c07b1819be596327629",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_monstera"
    ]
   }
  ],

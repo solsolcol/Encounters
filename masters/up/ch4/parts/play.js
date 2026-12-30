@@ -185,6 +185,7 @@
       // the ceiling tube glows exactly as bright as its light says it is —
       // which is what makes the film's switch-on beat land with no extra code
       ceilTube.material.color.setScalar(Math.min(1, 0.05 + ceilLight.intensity * 0.30));
+      { const k = Math.min(1, 0.06 + ceilLight.intensity * 0.36); for (const m of COVE) m.color.setRGB(k, 0.70 * k, 0.385 * k); }      // (the cove is on the same switch)
       const fl = 0.88 + Math.sin(t * 2.3) * 0.07 + Math.sin(t * 7.1) * 0.03;
       if (getState() !== 'cine') {
         altLight.intensity = 2.2 * fl;

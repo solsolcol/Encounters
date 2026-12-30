@@ -65,3 +65,23 @@ _sx, _rz = (1597.07, 1597.58, 1598.08, 1599.28, 1599.78, 1600.28), [1.189 * i fo
 place('e3c1', (1598.7, 0, 0), loose=1, put=[
     ([0.4, 0.235, 0.05], [[x, 0.8, 0.7 + z] for x in _sx for z in _rz], 'post', {'b': 0.012, 'paint': {'wall': 0xb9b3a8}}), ([0.29, 0.185, 0.045], [[x, 1.055, 0.647 + z] for x in _sx for z in _rz], 'post', {'b': 0.012, 'paint': {'wall': 0x2a2d31}}),
     ([0.25, 0.145, 0.05], [[x, 1.055, 0.643 + z] for x in _sx for z in _rz], 'post', {'b': 0.004, 'paint': {'wall': 0x10151c}}), ([0.38, 0.2, 0.06], [[x, 0.52, 0.752 + z] for x in _sx for z in _rz], 'post', {'b': 0.015, 'paint': {'wall': 0x3b4a5e}})])
+
+# ==== THE TOTAL UPGRADE (R361 to R363, 30 Dec 2026): a stepped ceiling with its cove light round a Singapore flat's rooms (his own idea: "Might as well install it as cove lights in the ceiling?"), curtains, pictures, an air-conditioner, plants: what a lived-in flat has
+def stepped(x0, x1, z0, z1, h, w=.36, d=.14, sides='NSWE', wall=0xe8e6e0):
+    """round a room: N the wall at z0, S at z1, W at x0, E at x1"""
+    y = round(h - d / 2, 4); how = {'trough': .16, 'paint': {'wall': wall}}; out = []; ns = [[round((x0 + x1) / 2, 3), y, round(z0 + w / 2, 3), 0]] * ('N' in sides) + [[round((x0 + x1) / 2, 3), y, round(z1 - w / 2, 3), 3.1416]] * ('S' in sides)
+    if ns: out.append(([round(x1 - x0, 3), d, w], ns, 'lbox', how))
+    a, b = z0 + w * ('N' in sides), z1 - w * ('S' in sides); we = [[round(x0 + w / 2, 3), y, round((a + b) / 2, 3), 1.5708]] * ('W' in sides) + [[round(x1 - w / 2, 3), y, round((a + b) / 2, 3), -1.5708]] * ('E' in sides)
+    if we: out.append(([round(b - a, 3), d, w], we, 'lbox', how))
+    return out
+
+# ---- his own flat on a high floor (e5c1's films of home, e5c4's mornings): the living and dining room, x 295.4 to 303, z -2.5 to 2.5 (the balcony's glass), ceiling 2.8
+for _c in ('e5c1', 'e5c4'):
+    place(_c, (300, 0, 0), things=[
+        ('monstera', 295.86, 0, 2.02, 30, 1.32), ('hanging_picture_frame_02', 295.42, 1.52, -1.38, 90, 0.52), ('hanging_picture_frame_03', 295.42, 1.5, -0.74, 90, 0.44), ('fancy_picture_frame_01', 302.98, 1.5, -1.16, -90, 0.5)],
+        put=[*stepped(295.4, 303.0, -2.5, 2.5, 2.8, wall=0xeeeeea), ([0.62, 2.56, 0.14], [[295.78, 1.34, 2.33]], 'drape', {'seed': 4, 'tie': 0.4, 'side': -1, 'paint': {'drape': 0xa89a84, 'rod': 0x4a4038}}), ([0.5, 2.56, 0.14], [[302.7, 1.34, 2.33]], 'drape', {'seed': 9, 'folds': 5, 'paint': {'drape': 0xa89a84, 'rod': 0x4a4038}}),
+             ([0.88, 0.29, 0.21], [[302.89, 2.4, -1.72, -1.5708]], 'aircon', {}), ([0.3, 0.3, 0.045], [[302.975, 1.98, -0.3, -1.5708]], 'clock', {}), ([0.086, 0.086, 0.03], [[295.416, 0.34, -1.9, 1.5708], [302.984, 0.34, -0.55, -1.5708]], 'plate', {'kind': 'socket'}), ([0.146, 0.086, 0.02], [[302.989, 1.28, -0.12, -1.5708]], 'plate', {'n': 3})])
+
+# ---- the collector's house (e4c5): its living and dining room, one room round a corner, ceiling 2.7
+_L = {'trough': .16, 'paint': {'wall': 0xe8e4da}}; _y = 2.63
+place('e4c5', (-9, 0, -3), put=[([7.2, 0.14, 0.36], [[-8.7, _y, -5.32, 0]], 'lbox', _L), ([3.18, 0.14, 0.36], [[-5.28, _y, -3.55, -1.5708]], 'lbox', _L), ([3.76, 0.14, 0.36], [[-6.98, _y, -1.78, 3.1416]], 'lbox', {**_L, 'ends': [0, 1]}), ([6.38, 0.14, 0.36], [[-12.12, _y, -1.95, 1.5708]], 'lbox', _L), ([3.8, 0.14, 0.36], [[-10.4, _y, 1.42, 3.1416]], 'lbox', _L), ([2.84, 0.14, 0.36], [[-8.68, _y, -0.18, -1.5708]], 'lbox', _L)])
