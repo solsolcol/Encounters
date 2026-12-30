@@ -1,4 +1,0 @@
-const near = (n, a, d, h = 0.1) => () => { const P = cast[n], p = P.group.position, r = P.group.rotation.y + a; return [p.x + Math.sin(r) * d, 1.15 + h, p.z + Math.cos(r) * d]; }, mid = (n, y = 1.05) => () => { const p = cast[n].group.position; return [p.x, y, p.z]; };
-const SHOTS = [ { name: 'mala', film: 'open', t: [30.5, 30.5, 30.5], w: 560, h: 620, fov: 40, eye: [near('mala', 0, 1.6), near('mala', 1.1, 1.6), near('mala', 0.2, 1.1, 1.4)], at: [mid('mala'), mid('mala'), mid('mala')] },
-  { name: 'ryan', film: 'open', t: [30.5, 30.5, 30.5], w: 560, h: 620, fov: 40, eye: [near('ryan', 0, 1.6), near('ryan', 1.1, 1.6), near('ryan', 0.2, 1.1, 1.4)], at: [mid('ryan'), mid('ryan'), mid('ryan')] },
-  { name: 'meiling', film: 'open', t: [30.5, 30.5, 30.5], w: 560, h: 620, fov: 40, eye: [near('meiling', 0, 1.6), near('meiling', 1.1, 1.6), near('meiling', 0.2, 1.1, 1.4)], at: [mid('meiling'), mid('meiling'), mid('meiling')] } ];
