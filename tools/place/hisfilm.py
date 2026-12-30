@@ -35,6 +35,22 @@ def off(a, b, m):      # (his over the new one, by the middle point: how much li
     # (nowhere much brighter for it: where the middle of a shot is a bowl in its own shade or a view through a window, which no lamp of the place reaches, more light only burnt what stood round it, six times over)
     if r > 0: r = min(r, float(np.percentile(q, 14)) + .9)
     return r, np.median(np.log((x / lx[:, None]) / (y / ly[:, None])), 0), int(k.sum())
+def folk(a, b, j, fc):      # (the people's own light. A face's points where the same face stands in the same place in both pictures: its lights and darks fall together. Where they do not, somebody is a breath further on in what he does (a take runs on its own clock) and the points of his face are a wall in the other: so the first ajahn, leaning over in one and upright in the other, was sent to a fifth of his light. Then it is asked of the people's part of the picture whole, the same share of its points in both: the same cloth and skin, wherever they are)
+    if not j: return None
+    la, lb = a @ W, b @ W
+    if fc.sum() > 25:
+        x, y = np.log(la[fc] + 2e-3), np.log(lb[fc] + 2e-3); x = x - x.mean(); y = y - y.mean(); k = float((x * y).sum() / np.sqrt((x * x).sum() * (y * y).sum() + 1e-9))
+        if k > .62: return off(a, b, fc)
+    c, f = np.array(j['cam'], float), np.array(j['look'], float); f /= np.linalg.norm(f) + 1e-9; r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r) + 1e-9; u = np.cross(r, f); t = np.tan(np.radians(j['fov']) / 2); ys, xs = np.mgrid[0:Y9, 0:X9]; bd = np.zeros((Y9, X9), bool)
+    for h in j.get('who') or []:
+        d = np.array(h, float) - c; z = d @ f
+        if z < .3 or z > 6: continue
+        px, py = X9 / 2 + (d @ r) / (z * t) * Y9 / 2, Y9 / 2 - (d @ u) / (z * t) * Y9 / 2; q = .115 / (z * t) * Y9 / 2
+        if q < 3 or px < -q or px > X9 + q or py < -q or py > Y9 * .8: continue
+        bd |= (np.abs(xs - px) < 1.9 * q) & (ys > py - 1.1 * q) & (ys < py + 5.5 * q)
+    bd[:int(Y9 * .115)] = False; bd[int(Y9 * .885):] = False
+    if bd.sum() < 220: return None
+    P = [35, 50, 65, 78, 88]; v = np.log((np.percentile(la[bd], P) + 2e-3) / (np.percentile(lb[bd], P) + 2e-3)); return float(np.median(v)) * .8, np.zeros(3), int(bd.sum())
 far = n = fo = fn = 0
 for d in sorted(glob.glob(B + '/*/log.txt')):
     c = d.split('/')[-2]; by = {}; j = None
@@ -53,7 +69,7 @@ for d in sorted(glob.glob(B + '/*/log.txt')):
         # (Spirit Vision, a blow, a memory: a picture without colour, some of them drawn as a negative, where more light is less: asked to be as bright as his they ran the wrong way, forty times over in three rounds. Such a shot keeps the light of the film's other shots)
         q9 = (a.max(-1) - a.min(-1)) / (a.max(-1) + 2e-3); rm, fc = masks(jj)
         if np.percentile(q9[Y9 // 8:-Y9 // 8], 78) < .06: by.setdefault((m[4], NM.get(m[2], m[2]), m[5]), []).append((None, None, t)); continue
-        rr, ff = off(a, b, rm), off(a, b, fc) if fc.sum() > 25 else None
+        rr, ff = off(a, b, rm), folk(a, b, jj, fc)
         if rr is None and ff is None: al = np.zeros_like(rm); al[int(Y9 * .115):int(Y9 * .885), 1:-1] = True; rr = off(a, b, al)      # (somebody fills the frame and no face is in it: the medium's robe: the whole picture, then)
         by.setdefault((m[4], NM.get(m[2], m[2]), m[5]), []).append((rr, ff, t))
     SH = SHOTS(c); TOP = lambda v, a, b: float(np.clip(v, a, b))

@@ -134,9 +134,10 @@
     sfx(7.0, 'hallsteps', 1.2);
     sfx(10.0, 'chair', 1.0);
     sfx(12.5, 'hallsteps', 1.1);
-    /* (v35.0) as strong as before and as quick, and never twice the same: it went from side to side like a clock, once every three quarters of a second */
-    const shake = (t) => Math.sin(t * 8.5 + 1.5 * Math.sin(t * 1.7) + 0.9 * Math.sin(t * 3.3 + 1.1)) * (0.021 + 0.008 * Math.sin(t * 2.3 + 0.6)) + Math.sin(t * 23.0 + 2.0 * Math.sin(t * 2.9)) * 0.006;
-    tr(7.0, 15.5, (k, t2) => { camera.rotation.z = shake(t2) * k; }, rawK);
+    /* (his own shake, to the number: R307. Another of mine stood here from 28 to 30 December 2026) */
+    tr(7.0, 15.5, (k, t2) => {
+      camera.rotation.z = (Math.sin(t2 * 8.5) * 0.022 + Math.sin(t2 * 23.0) * 0.006) * k;
+    }, rawK);
     sfx(15.3, 'boom', 0.6);
 
     /* 16.5-23.0 his voice cuts through (6.53 s since v5.15). The first
@@ -150,8 +151,8 @@
       stage.setFogDensity(0.05 - 0.042 * k);
       stage.duskFill.intensity = 0.04 + 0.11 * k;
       stage.altLight.intensity = 0.15 + 0.75 * k;
-      camera.rotation.z = shake(t2) * (1 - k);
     }, smoothK);
+    step(19.5, () => { camera.rotation.z = 0; });
     pitchTo(19.5, 22.0, -0.31, -0.10, smoothK);
 
     /* 24.3-29.9 the boy, shaky (5.64 s). v5.30: 27.0 -> 24.3 — the old cue

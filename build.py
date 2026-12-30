@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "298"
+BUILD = "299"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -89,7 +89,8 @@ for _spec in filter(None, _os.environ.get('ENC_CHAPTER_FROM', '').split(',')):
 # v35.0 (28 Dec 2026, src/place): a paint made in a chapter's code carries the name the chapter calls it by (tools/named.py); the finale is as it is, to the byte
 import sys as _sys; _sys.path.insert(0, 'tools'); from named import named as _named
 _looks = json.loads(pathlib.Path('src/place/looks.json').read_text(encoding='utf-8')) if pathlib.Path('src/place/looks.json').exists() else {}      # (only a chapter with a row there: another is as it was, to the byte)
-chapters = {_k: (_named(_t) if _k in _looks and _k not in ('e5c5', 'chtest') else _t) for _k, _t in chapters.items()}
+# (episode 4's five go out as they are live, to the byte, until his own quick turns of the head may stand in them again: masters/v35.0/wip/held/README.md. Their light asks for no paint by name)
+chapters = {_k: (_named(_t) if _k in _looks and _k not in ('e5c5', 'chtest', 'e4c1', 'e4c2', 'e4c3', 'e4c4', 'e4c5') else _t) for _k, _t in chapters.items()}
 
 def chapter_episode(text):
     m = re.search(r"\bepisode:\s*(\d+)", text)

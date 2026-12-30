@@ -171,6 +171,22 @@
   {
    "what": "space empty now: 0.1 x 0.2 x 0.2 m round 2.45, 1.6, 1.4, painted #ffe7c2",
    "his": "R242: nothing is gone: one of the twenty-six motes that drift in the light, each a centimetre wide and set down by chance; as many are there"
+  },
+  {
+   "what": "person gone in as play begins: mother",
+   "his": "R356 of docs/V33.0-E5C5-PLAN.md (\"The mother model needs to be replaced with a better one, i have never been satisfied with this mother model\"): nothing is gone: the new mother stands in the same group on the same marks for the same seconds (src/people/mum.mjs, asset e1mum); the one that stood here stays behind her and is shown where the new one's files do not come"
+  },
+  {
+   "what": "mother is seen 0 s in opening where it was 12",
+   "his": "R356 of docs/V33.0-E5C5-PLAN.md (\"The mother model needs to be replaced with a better one, i have never been satisfied with this mother model\"): nothing is gone: the new mother stands in the same group on the same marks for the same seconds (src/people/mum.mjs, asset e1mum); the one that stood here stays behind her and is shown where the new one's files do not come"
+  },
+  {
+   "what": "mother is seen 0 s in ending A where it was 2",
+   "his": "R356 of docs/V33.0-E5C5-PLAN.md (\"The mother model needs to be replaced with a better one, i have never been satisfied with this mother model\"): nothing is gone: the new mother stands in the same group on the same marks for the same seconds (src/people/mum.mjs, asset e1mum); the one that stood here stays behind her and is shown where the new one's files do not come"
+  },
+  {
+   "what": "mother is seen 0 s in ending D where it was 22",
+   "his": "R356 of docs/V33.0-E5C5-PLAN.md (\"The mother model needs to be replaced with a better one, i have never been satisfied with this mother model\"): nothing is gone: the new mother stands in the same group on the same marks for the same seconds (src/people/mum.mjs, asset e1mum); the one that stood here stays behind her and is shown where the new one's files do not come"
   }
  ],
  "e2c5": [
@@ -601,6 +617,12 @@
   {
    "what": "space empty now: 0.6 x 1.4 x 0.6 m round 2.5, 1.1, 2.3, painted #8d7a66",
    "his": "his R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\") and R323 (\"better to replace them with real models that are better\"), 29 Dec 2026: nobody is gone: the woman eating at the corridor's kitchen, and the man with her, sit at the modelled kitchen's own table before it, a metre and a half from where the old table stood (parts/world_shop.js `dine`); without the modelled corridor they sit where they sat"
+  }
+ ],
+ "ch2": [
+  {
+   "what": "mother is seen 0 s in ending B where it was 11.5",
+   "his": "R356 of docs/V33.0-E5C5-PLAN.md (\"The mother model needs to be replaced with a better one, i have never been satisfied with this mother model\"): nothing is gone: the new mother stands in the same group on the same marks for the same seconds (src/people/mum.mjs, asset e1mum); the one that stood here stays behind her and is shown where the new one's files do not come"
   }
  ]
 }

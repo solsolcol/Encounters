@@ -44,6 +44,9 @@ for n in sorted(J, key=int):
         else: groups.append({'v': v, 'f': [fm], 'x': [xyz], 'e_': [e], 'r_': [r], 'n': 1})
     groups = sorted(groups, key=lambda q: -q['n']); groups = [q for q in groups if q['n'] >= 3 or q is groups[0]][:4] or [{'f': [], 'n': 1, 'x': eyes.tolist(), 'e_': [1.0], 'r_': [[1.0] * len(LV)]}]
     for q in groups: q['e'] = float(np.median(q['e_'])); q['r'] = [float(v) for v in np.median(np.array(q['r_']).reshape(len(q['r_']), -1), 0)]; q['f'] = sorted(set(q['f']), key=q['f'].index)
+    # (`live`: a small lamp nearer to the ground than the cells this light is kept in are wide: his red lamp in the forest, 35 cm up, in cells of 73: it was gone. It burns live, as his does, and nothing of it is kept here)
+    for q in groups:
+        for j in P_.get('live') or []: q['r'][j] = 0.0
     hours = []; WT0, eyes0 = WT, eyes; HIS9 = []
     # A SCENE LIT AS A FILM IS (Chad's R358, R359, 30 Dec 2026: "Cant you add more atmsopheric lighting to elevate the look? Like a wong kar wai movie"; tools/place/gaffer/, src/place/gaffer.mjs): an hour of the place that has a lighting design takes that and nothing of what stands above: its lamps' own light, and as much as it says (`base`: how much, and in which colour)
     # of the sky, of what is drawn giving light, of his lamps, of his sun. Not measured against how bright his picture was: 1 stands as `mid` on a grey card. A group's strength (`x`) and colour may be changed there without Blender working it out again
