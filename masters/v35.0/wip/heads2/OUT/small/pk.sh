@@ -1,4 +1,0 @@
-#!/bin/bash
-# pk.sh : what the card needs of my copy and of the lab copy with DIR3's films, through my next address
-S=/tmp/claude-0/s/917798009212/scratchpad; cd $S/ag/heads2/t270; T=../w/pk; rm -rf $T; mkdir -p $T/masters/v31.0/parts $T/src/films $T/src/chapters/e5 $T/assets; git diff --binary HEAD -- . ':!node_modules' ':!assets/*.glb' ':!dist' ':!dist.refused' ':!tools/net/*.json.gz' | xz -6 > $T/all.diff.xz
-for f in c_yfilm c_zzahim c_zzbhands c_zzbthrow d_play y_endings z_shots z_tail a_twins; do cp ../o270/masters/v31.0/parts/$f.js $T/masters/v31.0/parts/; done; cp ../o270/src/films/*.mjs $T/src/films/; cp ../o270/src/chapters/e5/e5c3.js $T/src/chapters/e5/; cp assets/p53pimhf.glb assets/p53desmondhf.glb assets/p53lilyhf.glb assets/p55zavn.glb $T/assets/; tar cf ../w/pk.tar -C $T .; rm -rf $T; $S/heads2-private/put.sh $S/ag/heads2/w/pk.tar; git rev-parse HEAD

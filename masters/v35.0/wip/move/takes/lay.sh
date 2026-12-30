@@ -1,4 +1,0 @@
-#!/bin/bash
-# lay.sh <body.glb> <out.glb> <Take>[,<Take>...] : recorded people's stands, talk, walks (takes.txt) laid on a body of ours, one command; prints for each what it measured. A take may be cut otherwise: Listen_1:0.8-6 (seconds of the TAKE are not cut: the recording's are). Any Meshy rig (Hips, Spine.., LeftArm..), mixamorig: names too
-S=/tmp/claude-0/s/917798009212/scratchpad/ag/move; T=$S/takes; IN=$(realpath "$1"); OUT=$(realpath -m "$2"); A=(); for t in ${3//,/ }; do L=$(grep "^$t |" $T/takes.txt | head -1); [ -n "$L" ] || { echo "no take $t; there are: $(grep -v '^#' $T/takes.txt | cut -d'|' -f1 | tr -d ' ' | tr '\n' ' ')"; exit 1; }; A+=("$t=$(echo "$L" | cut -d'|' -f2 | tr -d ' ')"); done
-cd $S/kit && node talklay.mjs "$IN" "$OUT.new.glb" bvh=$S/cmu/bvh "${A[@]}" | cut -c1-520 && mv "$OUT.new.glb" "$OUT"
