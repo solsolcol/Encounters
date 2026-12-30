@@ -1,0 +1,1159 @@
+diff -ruN a/docs/V35.0-E5C4-MOVE.md b/docs/V35.0-E5C4-MOVE.md
+--- a/docs/V35.0-E5C4-MOVE.md	1970-01-01 00:00:00.000000000 +0000
++++ b/docs/V35.0-E5C4-MOVE.md	2026-12-28 13:12:06.852983946 +0000
+@@ -0,0 +1,39 @@
++# v35.0 · e5c4, The Thing In The Tree: how its people walk, turn, stand, sit and go (MOVE, 28 Dec 2026)
++
++Chad, 28 Dec 2026 (R291, R295): "a total upgrade that follows the until dawn style ... over the shoulder, etc, all kinds of movie like angles and framing"; "The shots must all make cinematic and storytelling sense". R270 to R273: how a person walks, stands and turns is somebody's own, recorded, never a take bent by code. R17, R20, R35 to R37: hands, wrists and fingers stay as the takes have them. Until this day every picture of this chapter was his own eyes', and the nine stood for them as for a photograph; a lens that stands anywhere sees everything they had not done.
++
++## What was wrong, seen from outside (the whole list with its seconds was MOVE's reading of 28 Dec, build 264)
++One walk of Meshy's for nine bodies at one beat, four rows of two like a school class. Everybody round in four tenths of a second, on one spot. Hands 10 to 15 cm inside the body on five of them ("stumps sunk in their backs", a stranger). Nobody gone for forty seconds after "Everybody walk". Uncle Benny down on his side with both feet in the air. Sixty-year-olds on a boy's sprint.
++
++## Where it lives
++| what | where |
++|---|---|
++| the takes, whose walk is whose, every number: ONE command makes all of it again | `masters/v32.0/people/moves.sh` (run it LAST on the nine `assets/p54*.glb`, after whoever changes a body; the recordings are fetched and checked by their sums, never kept here) |
++| the ground a stride covers, a body's pace, the two stands and the change of leg, who comes round behind the boy | `parts/c_ygait.js` (`GOES54`, `TWOLEGS`, `STOOD54`) |
++| ways on the ground: `journey(who, { acts })`, its acts `go`, `stop`, `face`, `step`; nobody through anybody: `waysApart` | `parts/c_yfilm.js` |
++| the supper: who sits and stands where until he crosses (`RINGFIRST`: the two old ones side by side at their table, faces to us), after it and in play (`RINGAT`), who turns (`ringTurns`), who looks at whom in every second (`ringAims`), where he is (`heAt`, HIM's `himAt54`); Desmond's metre into the middle (`ringMid`) | `c_yfilm.js`, `c_yhome.js` |
++| the way home and the village: `homeF`, `villageWays`; the morning's door: `morningWays` | `c_yhome.js`, `c_ymorning.js` |
++| five of them rest on `Stand_L` in play too (`TWO54`) | `c_cast.js` |
++
++## Rules this chapter is built on now
++1. A calm turn goes 105 to 140 degrees a second at the most, the head with the body; only a fright goes faster. A look keeps one side for as long as it lasts (ringTurn: the side it will be on when it has got there).
++2. Whoever comes round on the spot stands while he does it: the engine's feet step under him. A walk begins and ends with the feet side by side.
++3. Several looks of one person in one moment are laid once, between them (`lookIn` gathers, `looksLay` lays): two laid one over the other are a head that jumps.
++4. A bone a take does not move is not written anew: what is turned by hand on it (the two who sit turn from the waist) is undone before the next pose (`waistBack`).
++5. A place beside the road's middle is asked of `roadSoft`, not `roadPos`, by anything that moves along it: roadPos hops 4 to 13 mm at every step of the road's table.
++6. The weight goes from leg to leg about every eleven seconds, never two people in one moment, never while somebody walks (`legTimes`; its seconds go with a way that is held back).
++7. Who sets off out of a stand says so (`stood: true` on his journey): his weight stays on the leg it was on, or both feet move six centimetres in one picture.
++8. A glance over a shoulder is asked only as far as a neck goes (54 degrees): asked for more it stays at its end and then comes home in a fifth of a second.
++9. A hand over a table comes up beside the body and goes over the board from above (`tools/onearm.mjs`, `board=`); both forearms of Meshy's seated talk went through it.
++
++## Asked in plain Node, no browser
++`CH=e5c4 CHFILE=<an assembled chapter> ENC_DIST=<a build> node tools/filmcheck/ask.mjs <question.js>`: `FILM('open' | 'fence' | 'turn' | 'endA' ...)` gives the film and its clock; how near each hand is to its own body, how fast every head goes round, where each foot lands were all asked so.
++
++## Checked
++Motion check with the others' pieces together, phone and desktop: nothing new of a body. `tools/filmcheck/e5c4/allow.json` went from 28 meant moments to 9: the eight who come round in a fright (Chad's R88), and Uncle Benny's head as he sits down hard. chaptertest: errors none. Nothing said, no second of a film, no sound, no place play needs moved.
++
++## Whose steps are heard
++The second each foot lands, whose, on what ground, in all seven films: `STEPS.json` in MOVE's folder (masters/v35.0/wip/move), printed by its `steps.sh`; the engine makes them heard by who walks in the picture (SOUND, z_sound.js).
++
++## Still seen
++In play the line behind him goes on Meshy's one walk (`GAIT54`): `goesOf` would give them their own there too. Two hurries come from one recording (Auntie Lily's and Mala's, 143_32). Mala's right hand touches her dress (4 parts in a hundred of it).
+diff -ruN a/docs/animlib.json b/docs/animlib.json
+--- a/docs/animlib.json	2026-12-28 13:12:06.910116097 +0000
++++ b/docs/animlib.json	2026-12-28 13:12:06.911820091 +0000
+@@ -2510,7 +2510,7 @@
+  {
+   "key": "p53desmond",
+   "file": "assets/p53desmond.glb",
+-  "bytes": 1718636,
++  "bytes": 1737712,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2577,7 +2577,7 @@
+  {
+   "key": "p53desmondh",
+   "file": "assets/p53desmondh.glb",
+-  "bytes": 3908644,
++  "bytes": 3879596,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2597,7 +2597,7 @@
+  {
+   "key": "p53lily",
+   "file": "assets/p53lily.glb",
+-  "bytes": 2032588,
++  "bytes": 2012668,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2652,7 +2652,7 @@
+  {
+   "key": "p53lilyh",
+   "file": "assets/p53lilyh.glb",
+-  "bytes": 4472664,
++  "bytes": 4418508,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2672,7 +2672,7 @@
+  {
+   "key": "p53pim",
+   "file": "assets/p53pim.glb",
+-  "bytes": 1588324,
++  "bytes": 1560224,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2715,7 +2715,7 @@
+  {
+   "key": "p53pimh",
+   "file": "assets/p53pimh.glb",
+-  "bytes": 3964104,
++  "bytes": 3890336,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2734,7 +2734,7 @@
+  {
+   "key": "p54benny",
+   "file": "assets/p54benny.glb",
+-  "bytes": 1946316,
++  "bytes": 2107360,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2788,13 +2788,13 @@
+     "take": "Relax_Stand",
+     "secs": 7.97,
+     "kind": "stand",
+-    "note": ""
++    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
+    },
+    {
+     "take": "Hands_Pockets",
+     "secs": 7.97,
+     "kind": "other",
+-    "note": ""
++    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
+    },
+    {
+     "take": "Running",
+@@ -2807,13 +2807,55 @@
+     "secs": 2.3,
+     "kind": "react",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 3.96,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.22,
++    "kind": "other",
++    "note": ""
++   },
++   {
++    "take": "Stand_L",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
++   },
++   {
++    "take": "Stand_R",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
++   },
++   {
++    "take": "Sit_Road",
++    "secs": 4.8,
++    "kind": "sit",
++    "note": "SITTING ON THE GROUND, propped on both arms behind him: Pong's Sit_and_Doze_Off turned back and set on a floor (tools/groundsit.mjs): hips 15.1 cm up, both palms flat on the ground (their flats 1 and 2 degrees off it), knees bent, feet down. The slip into it: Meshy's Fall_Down from 0.28 to 1.02 s."
++   },
++   {
++    "take": "Sit_Stool",
++    "secs": 4.8,
++    "kind": "sit",
++    "note": "SITTING UP ON A STOOL OF 44.5 CM, both hands on the thighs: Sit_Upright set on that seat (tools/seatlay.mjs): left hand 2.6 cm off, right 1.7 in (4 parts in a hundred of it). Auntie Rose wears the same (p54rose). Sit_Talk beside it (Sitting_Answering_Questions, the same seat) for when they speak: a table before them holds the hands' lower half."
++   },
++   {
++    "take": "Sit_Say",
++    "secs": 4.92,
++    "kind": "sit",
++    "note": ""
+    }
+   ]
+  },
+  {
+   "key": "p54bennyh",
+   "file": "assets/p54bennyh.glb",
+-  "bytes": 4081992,
++  "bytes": 4036544,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2832,7 +2874,7 @@
+  {
+   "key": "p54desmond",
+   "file": "assets/p54desmond.glb",
+-  "bytes": 2014696,
++  "bytes": 2132072,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -2898,19 +2940,43 @@
+     "take": "Relax_Stand",
+     "secs": 7.97,
+     "kind": "stand",
+-    "note": ""
++    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
+    },
+    {
+     "take": "Hands_Pockets",
+     "secs": 7.97,
+     "kind": "other",
+-    "note": ""
++    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
+    },
+    {
+     "take": "Running",
+     "secs": 0.67,
+     "kind": "walk",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 3.9,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.26,
++    "kind": "other",
++    "note": ""
++   },
++   {
++    "take": "Stand_L",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": "HIS OWN STAND, weight on the left leg: his body as it was modelled with Idle_3's small life on it (tools/manwalk.mjs @Idle_3, masters/v32.0/people/moves.sh); both arms hanging, hands 1.3 and 2.0 cm off the body, knees 2 and 12 degrees. Stand_R: the same on the right leg: the two are let into one another over 1.2 s and he has shifted his weight. The same pair on Uncle Benny, Mei Ling, Ravi and Mala (Mala's right hand 6 cm in her dress, 4 parts in a hundred of it)."
++   },
++   {
++    "take": "Stand_R",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
+    }
+   ]
+  },
+@@ -3143,7 +3209,7 @@
+  {
+   "key": "p54jason",
+   "file": "assets/p54jason.glb",
+-  "bytes": 2207628,
++  "bytes": 2197668,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3185,13 +3251,13 @@
+     "take": "Relax_Stand",
+     "secs": 7.97,
+     "kind": "stand",
+-    "note": ""
++    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
+    },
+    {
+     "take": "Hands_Pockets",
+     "secs": 7.97,
+     "kind": "other",
+-    "note": ""
++    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
+    },
+    {
+     "take": "Running",
+@@ -3204,13 +3270,25 @@
+     "secs": 2.57,
+     "kind": "sit",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 4.26,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.22,
++    "kind": "other",
++    "note": ""
+    }
+   ]
+  },
+  {
+   "key": "p54jasonh",
+   "file": "assets/p54jasonh.glb",
+-  "bytes": 4339616,
++  "bytes": 4277244,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3229,7 +3307,7 @@
+  {
+   "key": "p54lily",
+   "file": "assets/p54lily.glb",
+-  "bytes": 2325032,
++  "bytes": 2358868,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3283,26 +3361,38 @@
+     "take": "Relax_Stand",
+     "secs": 7.97,
+     "kind": "stand",
+-    "note": ""
++    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
+    },
+    {
+     "take": "Hands_Pockets",
+     "secs": 7.97,
+     "kind": "other",
+-    "note": ""
++    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
+    },
+    {
+     "take": "Running",
+     "secs": 0.67,
+     "kind": "walk",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 3.67,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.07,
++    "kind": "other",
++    "note": ""
+    }
+   ]
+  },
+  {
+   "key": "p54mala",
+   "file": "assets/p54mala.glb",
+-  "bytes": 2550056,
++  "bytes": 2671752,
+   "rig": "mixamo",
+   "joints": 66,
+   "fingers": true,
+@@ -3363,13 +3453,37 @@
+     "secs": 0.63,
+     "kind": "walk",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 3.9,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.14,
++    "kind": "other",
++    "note": ""
++   },
++   {
++    "take": "Stand_L",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
++   },
++   {
++    "take": "Stand_R",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
+    }
+   ]
+  },
+  {
+   "key": "p54meiling",
+   "file": "assets/p54meiling.glb",
+-  "bytes": 1809788,
++  "bytes": 1905832,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3423,26 +3537,50 @@
+     "take": "Relax_Stand",
+     "secs": 7.97,
+     "kind": "stand",
+-    "note": ""
++    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
+    },
+    {
+     "take": "Hands_Pockets",
+     "secs": 7.97,
+     "kind": "other",
+-    "note": ""
++    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
+    },
+    {
+     "take": "Running",
+     "secs": 0.67,
+     "kind": "walk",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 3.94,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.18,
++    "kind": "other",
++    "note": ""
++   },
++   {
++    "take": "Stand_L",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
++   },
++   {
++    "take": "Stand_R",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
+    }
+   ]
+  },
+  {
+   "key": "p54meilingh",
+   "file": "assets/p54meilingh.glb",
+-  "bytes": 3846136,
++  "bytes": 3783592,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3461,7 +3599,7 @@
+  {
+   "key": "p54ravi",
+   "file": "assets/p54ravi.glb",
+-  "bytes": 2473720,
++  "bytes": 2597736,
+   "rig": "mixamo",
+   "joints": 66,
+   "fingers": true,
+@@ -3522,13 +3660,37 @@
+     "secs": 0.63,
+     "kind": "walk",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 4.17,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.18,
++    "kind": "other",
++    "note": ""
++   },
++   {
++    "take": "Stand_L",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
++   },
++   {
++    "take": "Stand_R",
++    "secs": 9.97,
++    "kind": "stand",
++    "note": ""
+    }
+   ]
+  },
+  {
+   "key": "p54rose",
+   "file": "assets/p54rose.glb",
+-  "bytes": 1839652,
++  "bytes": 1935780,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3582,26 +3744,50 @@
+     "take": "Relax_Stand",
+     "secs": 7.97,
+     "kind": "stand",
+-    "note": ""
++    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
+    },
+    {
+     "take": "Hands_Pockets",
+     "secs": 7.97,
+     "kind": "other",
+-    "note": ""
++    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
+    },
+    {
+     "take": "Running",
+     "secs": 0.67,
+     "kind": "walk",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 3.6,
++    "kind": "walk",
++    "note": ""
++   },
++   {
++    "take": "Hurry_Own",
++    "secs": 2.35,
++    "kind": "other",
++    "note": ""
++   },
++   {
++    "take": "Sit_Stool",
++    "secs": 4.8,
++    "kind": "sit",
++    "note": ""
++   },
++   {
++    "take": "Sit_Say",
++    "secs": 3.46,
++    "kind": "sit",
++    "note": ""
+    }
+   ]
+  },
+  {
+   "key": "p54roseh",
+   "file": "assets/p54roseh.glb",
+-  "bytes": 3904424,
++  "bytes": 3815616,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3620,7 +3806,7 @@
+  {
+   "key": "p54ryan",
+   "file": "assets/p54ryan.glb",
+-  "bytes": 1895468,
++  "bytes": 1947432,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3674,26 +3860,32 @@
+     "take": "Relax_Stand",
+     "secs": 7.97,
+     "kind": "stand",
+-    "note": ""
++    "note": "As Hands_Pockets: both hands 9 to 15 cm inside the body, all of each (nine bodies of e5c4, 28 Dec 2026). Never from beside or behind."
+    },
+    {
+     "take": "Hands_Pockets",
+     "secs": 7.97,
+     "kind": "other",
+-    "note": ""
++    "note": "Both hands go 10 to 15 cm INTO the body, 77 to 99 parts in a hundred of each (measured on five of e5c4's bodies, 28 Dec 2026): right from in front alone. From beside or behind the forearms run into the shirt and end: a stranger called them stumps. Where a lens may stand anywhere: Stand_L and Stand_R instead."
+    },
+    {
+     "take": "Running",
+     "secs": 0.67,
+     "kind": "walk",
+     "note": ""
++   },
++   {
++    "take": "Walk_Own",
++    "secs": 4.32,
++    "kind": "walk",
++    "note": "THEIR OWN WALKS, one a person, nine of them (p54*: Walk_Own; eight a Hurry_Own beside it): recordings of people from the CMU library (credited), laid whole on the body as it was modelled (tools/manwalk.mjs; which recording, its numbers: masters/v32.0/people/moves.sh). Each passes tools/gaitsym.mjs and tools/walkread.mjs; the ground each covers in a step is in c_ygait.js GOES54."
+    }
+   ]
+  },
+  {
+   "key": "p54ryanh",
+   "file": "assets/p54ryanh.glb",
+-  "bytes": 3768424,
++  "bytes": 3713432,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3712,7 +3904,7 @@
+  {
+   "key": "p55cheryl",
+   "file": "assets/p55cheryl.glb",
+-  "bytes": 2852272,
++  "bytes": 2984188,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3844,32 +4036,32 @@
+     "take": "Turn_83",
+     "secs": 1.2,
+     "kind": "other",
+-    "note": ""
++    "note": "A turn where she stands, a recorded person's (CMU 69_17, tools/manturn.mjs, masters/v33.0/people/woman.sh): 83 degrees to her left, 1.2 s. Begins and ends in Rest; the film turns the body by c_yfilm.js TURN55. From build 254."
+    },
+    {
+     "take": "Turn_45R",
+     "secs": 0.95,
+     "kind": "other",
+-    "note": ""
++    "note": "A turn where she stands (CMU 69_17): 45 to her right, 0.95 s. Build 254."
+    },
+    {
+     "take": "Turn_162R",
+     "secs": 2.1,
+     "kind": "other",
+-    "note": ""
++    "note": "A turn where she stands (CMU 69_17): 162 to her right, 2.1 s. Build 254."
+    },
+    {
+     "take": "Turn_178",
+     "secs": 2.3,
+     "kind": "other",
+-    "note": ""
++    "note": "A turn where she stands (CMU 69_17): 178 to her left, 2.3 s. Build 254."
+    }
+   ]
+  },
+  {
+   "key": "p55cherylh",
+   "file": "assets/p55cherylh.glb",
+-  "bytes": 7235792,
++  "bytes": 8231596,
+   "rig": "meshy",
+   "joints": 24,
+   "fingers": false,
+@@ -3888,7 +4080,7 @@
+  {
+   "key": "p55clerk",
+   "file": "assets/p55clerk.glb",
+-  "bytes": 5780280,
++  "bytes": 5812260,
+   "rig": "mixamo",
+   "joints": 66,
+   "fingers": true,
+@@ -4038,7 +4230,7 @@
+  {
+   "key": "p55zav",
+   "file": "assets/p55zav.glb",
+-  "bytes": 2868820,
++  "bytes": 3042036,
+   "rig": "mixamo",
+   "joints": 66,
+   "fingers": true,
+diff -ruN a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+--- a/masters/v32.0/parts/c_yfilm.js	2026-12-28 13:12:06.705917741 +0000
++++ b/masters/v32.0/parts/c_yfilm.js	2026-12-28 13:12:06.709327715 +0000
+@@ -143,15 +143,14 @@
+       order.forEach((n) => { const [a, d, deg] = RINGAT[n], [x, z] = roadPos(RS.ring - a, d); at[n] = { x, z, ry: rad54(deg) }; });
+       return { c, me, at, order };
+     })();
+-    /* AND UNTIL HE CROSSES OVER TO THE PATH (28 Dec 2026, two strangers who saw it without a word: "an eating place where nobody eats, sits, cooks or holds anything", "a line-up"; MAIN's decisions, DIR's places): Uncle Benny and Auntie Rose still sit at their table, across it from each other; the old couple stand a little off, under the awning's edge; and he is one of them, on his feet at the table's far side, between the two, until Auntie Lily calls him and he comes round behind the boy's
+-       shoulder. RINGAT is where they all stand from the first picture of him alone (`ringCross`, a cut): nobody sees those four get up and come. World metres, degrees as above; `sit`: a stool of the table (b_zvillage.js: 0.445 m) */
+-    const RINGFIRST = { benny: { x: -0.9, z: 97.84, ry: 270, sit: true }, rose: { x: -2.3, z: 97.84, ry: 90, sit: true }, ravi: { x: -0.95, z: 102.2, ry: 196 }, mala: { x: -1.5, z: 102.4, ry: 138 } };
++    /* AND UNTIL HE CROSSES OVER TO THE PATH (28 Dec 2026, two strangers who saw it without a word: "an eating place where nobody eats, sits, cooks or holds anything", "a line-up"; MAIN's decisions, DIR's places): Uncle Benny and Auntie Rose still sit at their table, side by side on its far side, faces to us; the old couple stand a little off, under the awning's edge; and he is one of them, on his feet behind the two, between them, until Auntie Lily calls him and he comes round to her and stands by
++       the boy. RINGAT is where they all stand from the first picture of him alone (`ringCross`, a cut): nobody sees those four get up and come. World metres, degrees as above; `sit`: a stool of the table (b_zvillage.js: 0.445 m) */
++    const RINGFIRST = { benny: { x: -1.24, z: 98.9, ry: 180, sit: true }, rose: { x: -1.96, z: 98.9, ry: 180, sit: true }, ravi: { x: -0.95, z: 102.2, ry: 184 }, mala: { x: -0.62, z: 101.55, ry: 166 } };
+     for (const n in RINGFIRST) RINGFIRST[n].ry = rad54(RINGFIRST[n].ry);
+     const ringCross = (T) => T && T.zv54o3 != null ? T.zv54o3 - 0.15 : -9, ringMark = (n, t, T) => (T && t < ringCross(T) && RINGFIRST[n]) || RING.at[n];
+-    /* where HE is at the film's moment: at the table's far end; called, round behind Auntie Rose to the boy's shoulder; then through them and out to the path's first light, where the film's own eye always stood. (c_zzahim.js may say it of his body as it stands: `himAt54`; these are the numbers it goes by: [seconds after "Brother, this one my nephew" begins, x, z], and after his own thought) */
+-    const HECOMES = [[0.09, -1.6, 99.2], [1.14, -0.55, 99.25], [2.42, 0.45, 98.45], [3.24, 1.0, 97.9], [4.1, 1.72, 97.55]], HEGOES = [[1.48, 1.72, 97.55], [2.43, 0.6, 96.95], [3.48, 0.35, 95.55], [4.53, 0.2, 94.1]];
++    /* where HE is at the film's moment: behind the two at the table; called, round it to Auntie Lily and the boy; then out to the path, past where the film's own eye always stood, and round to them. (c_zzahim.js may say it of his body as it stands: `himAt54`; these are the numbers it goes by: [seconds after "Brother, this one my nephew" begins, x, z], and after his own thought) */
++    const HECOMES = [[0.09, -1.6, 99.5], [1.10, -0.55, 99.3], [2.10, 0.12, 98.25], [3.20, 0.42, 96.85], [3.80, 0.70, 96.25], [4.40, 1.3, 95.95]], HEGOES = [[0.6, 1.3, 95.95], [3.45, 0.33, 92.6]];
+     let himAt54 = null;
+-    const HEWAY = [[0, 1.72, 97.55], [1.0, 0.64, 97.02], [2.05, 0.33, 95.5], [3.05, 0.2, 94.1]];
+     const heOn = (L, u) => { if (u <= L[0][0]) return [L[0][1], L[0][2]]; let i = 0; while (i < L.length - 2 && u > L[i + 1][0]) i++; const a = L[i], b = L[i + 1], k = c01((u - a[0]) / (b[0] - a[0])); return [lp(a[1], b[1], k), lp(a[2], b[2], k)]; };
+     function heAt(t, T) { const H = himAt54 && himAt54(t, T); if (H) return H; if (!T || T.zv54o3 == null || T.ly54o2 == null) return RING.me; return t < T.zv54o3 + HEGOES[0][0] ? heOn(HECOMES, t - T.ly54o2) : heOn(HEGOES, t - T.zv54o3); }
+     const WHO_KEY = { ry: 'ryan', js: 'jason', ly: 'lily', ds: 'desmond', bn: 'benny', rs: 'rose', ml: 'meiling' };
+@@ -160,10 +159,11 @@
+        dinner talk in the same still idle, each line said by a body that did not move; the speakers' arms held out like
+        mannequins.) Eased in over a third of a second as his line begins, out as it ends, on his role's own talking take;
+        everyone else at rest. `said`: the film's lines (SAID.<film>) */
++    const TALKNOT = { ry54o2: 1, ds54o2: 1 };      // ("Nothing, Auntie.": only his head goes to her, his talking take began by swinging it fifty degrees the other way; "...I walk in the middle.": he says it as he goes)
+     function talkOf(n, T, said, t) {
+       const R = cast[n] && cast[n].takes54; if (!R || !R.talk) return null;
+       let best = null;
+-      for (const key of said) { if (T[key] == null || !LINES[key] || WHO_KEY[LINES[key][0]] !== n) continue; const a = T[key], b = a + (SECS[key] || 2.5);
++      for (const key of said) { if (T[key] == null || !LINES[key] || WHO_KEY[LINES[key][0]] !== n || TALKNOT[key]) continue; const a = T[key], b = a + (SECS[key] || 2.5);
+         if (t >= a - 0.4 && t <= b + 0.5) { const k = smo(c01((t - a + 0.35) / 0.35)) * smo(c01((b + 0.45 - t) / 0.45)); if (!best || k > best.k) best = { k, t2: Math.max(0, t - a + 0.35) }; } }
+       return best && best.k > 0.01 ? { take: R.talk, k: best.k, t2: best.t2 } : null;
+     }
+@@ -199,7 +199,7 @@
+                     stag: [0, 0.25, 0.1, 0, 0.35, 0.05, 0.2, 0.3, 0.15] };
+     const rtEase = (x) => x * x * x * (x * (x * 6 - 15) + 10), rtD = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rtDeg = 180 / Math.PI;
+     /* where a turn looks: his eyes, or a face in the ring */
+-    const rtPt = (to, t, T) => { if (to === 'me') { const h = heAt(t, T); return [h[0], EYE, h[1]]; } if (to === 'road') return P3(RS.ring + 36, 0.8, 1.5); if (to === 'us') return P3(RS.ring + 5.5, 1.85, 1.5); const q = ringMark(to, t, T); return [q.x, 1.55, q.z]; };
++    const rtPt = (to, t, T) => { if (to === 'me') { const h = heAt(t, T); return [h[0], EYE, h[1]]; } if (to === 'road') return P3(RS.ring + 36, 0.8, 1.5); if (to === 'us') return P3(RS.ring + 5.5, 1.85, 1.5); const q = ringPlace(to, t, T); return [q.x, 1.55, q.z]; };
+     /* a look's direction against where n stands turned to at that moment (rel; ringBase, c_yhome.js), the body's share of it, and where the face ends up (body and head) */
+     const rtRel = (ry0, yaw) => rtD(yaw - ry0);
+     /* (somebody who sits turns from the waist, and less: the hands lie on the thighs; the neck a little further for it) */
+@@ -226,14 +226,17 @@
+         ['ravi', S9('bn54o1', 1.5), S9('bn54o1', 4.6), 'benny'], ['ravi', S9('ly54o1', 1.6), S9('ly54o1', 4.4), 'lily'], ['ravi', S9('ds54o1', 1.5), S9('ds54o1', 4.2), 'desmond'], ['ravi', S9('js54o3', 1.0), S9('js54o3', 3.5), 'jason'], ['ravi', S9('ly54o3', 2.0), S9('ly54o3', 6.2), 'lily'],
+         ['meiling', S9('bn54o1', 3.2), S9('rs54o1', 2.0), 'rose'], ['meiling', S9('ly54o1', 0.8), S9('ly54o1', 4.0), 'lily'], ['meiling', S9('ds54o1', 0.8), S9('js54o3', 0.3), 'desmond'], ['meiling', S9('ly54o3', 1.0), S9('ly54o3', 4.8), 'lily'],
+         ['desmond', S9('bn54o1', 1.9), S9('bn54o1', 4.5), 'benny'], ['desmond', S9('ly54o1', 1.2), S9('ly54o1', 4.4), 'lily'], ['desmond', S9('ly54o2', 2.6), S9('zv54o2', 1.4), 'me'], ['desmond', S9('js54o1', 0.5), S9('js54o1', 3.2), 'jason'] ]) if (a < 1e8) I[n].push({ a, b, to });
+-      /* (he stands at their table: the joke is told to him as well, and she has counted for him to hear; and they see him go when he is called) */
+-      if (T.bn54o1 != null && T.rs54o1 != null) { I.benny.push({ a: T.bn54o1 + 1.8, b: T.bn54o1 + 3.4, to: 'me' }, { a: T.ly54o2 + 0.55, b: T.ly54o2 + 1.9, to: 'me' }); I.rose.push({ a: T.rs54o1 + 2.2, b: T.rs54o1 + 4.0, to: 'me' }, { a: T.ly54o2 + 0.35, b: T.ly54o2 + 5.2, to: 'me' }); }      // (she is turned the way he goes and watches him all the way; Uncle Benny till he is behind him)
++      /* (they see him go when he is called) */
++      if (T.ly54o2 != null) { I.benny.push({ a: T.ly54o2 + 1.7, b: T.ly54o2 + 3.9, to: 'me' }); I.rose.push({ a: T.ly54o2 + 1.9, b: T.ly54o2 + 5.2, to: 'me' }); }      // (he stood behind them: they see him go as he comes round the table)
+       if (T.ly54o3 != null) I.ryan.push({ a: T.ly54o3 + 3.8, b: T.js54o4 - 0.1, to: 'us' });      // (he looks up from the road, once)
+       /* (28 Dec 2026, R295: "Old Changi Hospital. Down the road only.": every look in this film goes to what is spoken of, and the picture is taken from behind their backs: they look down the road, a little one after another. Not the boy: he has been looking out there all evening) */
+       if (T.js54o2 != null) RING.order.forEach((n, i) => { if (n !== 'ryan' && n !== 'jason') I[n].push({ a: T.js54o2 + 0.65 + RTURN.stag[i] * 1.6, b: T.js54o2 + 2.9 + RTURN.stag[i] * 1.4, to: 'road', slow: n === 'lily' || n === 'desmond' ? 1.5 : 1 }); });
+       /* (DIR, 28 Dec: at the hospital's name, said and said again, his head comes round a little: he has heard it; and when Master Zavier goes past him to where he has been looking, it lifts and goes after him. The other three in the light look at the boy's back while Jason laughs: then that picture is about him) */
+       if (T.ds54o1 != null) I.ryan.push({ a: T.ds54o1 + 0.5, b: T.ds54o1 + (SECS.ds54o1 || 4) - 0.1, to: 'lily', soft: 0.55 });
+-      if (T.zv54o3 != null) I.ryan.push({ a: T.zv54o3 + 1.6, b: (T.zv54o4 != null ? T.zv54o4 : T.zv54o3 + 4.3) + 2.6, to: 'me', level: 1 });
++      if (T.zv54o2 != null) I.ryan.push({ a: T.zv54o2 + 0.3, b: T.zv54o2 + 1.75, to: 'me' });      // ("Welcome, Ryan.": for a second he looks at him: whoever has seen that knows that he is there)
++      /* ("...I walk in the middle.": the two he puts himself between look at who has come) */
++      if (T.ds54o2 != null) { I.meiling.push({ a: T.ds54o2 + 0.75, b: 1e6, to: 'desmond' }); I.jason.push({ a: T.ds54o2 + 1.1, b: 1e6, to: 'desmond' }); }
++      if (T.zv54o3 != null) I.ryan.push({ a: T.zv54o3 + 0.9, b: (T.zv54o4 != null ? T.zv54o4 : T.zv54o3 + 4.3) + 2.6, to: 'me', level: 1 });
+       if (T.ly54o2 != null) { I.meiling.push({ a: T.ly54o2 + 1.9, b: T.ml54o1 - 0.5, to: 'ryan', soft: 0.9 }); I.ravi.push({ a: T.ly54o2 + 1.5, b: T.js54o2 + 0.6, to: 'ryan', soft: 0.9 }); I.mala.push({ a: T.ly54o2 + 2.2, b: T.js54o2 + 0.5, to: 'ryan', soft: 0.9 }); }
+       const A = {};
+       for (const n of RING.order) { const L = I[n], ts = [...new Set(L.flatMap(e => [e.a, e.b]))].sort((x, y) => x - y), K = [];
+@@ -297,14 +300,18 @@
+       let k = 0, s = 0; const A = P.acts.Sit_Say, d = A ? A.getClip().duration : 0; if (A) for (const key in SITSAY) { if (T[key] == null || !LINES[key] || WHO_KEY[LINES[key][0]] !== n) continue; const a = T[key] + SITSAY[key], w = smo(c01((t - a + 0.3) / 0.3)) * smo(c01((a + d + 0.3 - t) / 0.3)); if (w > k) { k = w; s = Math.max(0, Math.min(d - 1e-3, t - a)); } }
+       pose(P, 'Sit_Stool', restSec(P, t), true, k > 0.001 ? 'Sit_Say' : null, k, s);
+     }
+-    /* THE TWO NEAREST GIVE WAY as he goes through them, half a step, and look after him: Auntie Lily toward the boy, Desmond back: [seconds after his thought begins, over how long, x, z] */
+-    const RINGGIVE = { lily: [1.15, 0.85, 0.17, -0.13], desmond: [1.45, 0.9, 0.1, 0.24] };
++    /* "...I WALK IN THE MIDDLE.": and he goes and stands there: as Master Zavier has said his last word Desmond comes round, goes the metre between Jason and Mei Ling and before them, on his own walk, and turns to the dark again, a friend at either shoulder (DIR's picture from behind them: the gap is shut). `ringPlace`: where each of them is at this moment */
++    const RMIDDLE = { go: [0.29, 99.44], before: 0.5 }, RMID = new WeakMap();
++    function ringMid(n, t, T) { if (n !== 'desmond' || !T || T.ds54o2 == null || t < T.ds54o2 - RMIDDLE.before) return null;
++      if (!RMID.has(T)) { const q = RING.at.desmond, t0 = T.ds54o2 - RMIDDLE.before; RMID.set(T, journey('desmond', { at: [q.x, q.z], ry: ringBase('desmond', t0, T), from: t0, to: T.end + 0.1, off: RING.order.indexOf('desmond') * 0.41, beat: 0, stood: true, acts: [{ t: t0, go: [RMIDDLE.go], v: 1.0, up: 0.45, down: 0.6, then: rad54(180) }] })); }
++      return RMID.get(T); }
++    function ringPlace(n, t, T) { const J = ringMid(n, t, T); if (!J) return ringMark(n, t, T); const [x, z, ry] = journeyAt(J, t); return { x, z, ry }; }
+     function ringF(t, T) { waistBack(); for (const n of RING.order) { const P = cast[n];
+         if (!T) { const q = RING.at[n]; standF(P, q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); continue; }
+         const q = ringMark(n, t, T), tw = ringTurn(n, t, T), dB = tw ? tw.body : 0, ry0 = ringBase(n, t, T); if (!P) continue;
+         if (q.sit) { sitF(P, n, q, t, T); if (P.ready && tw) { fromWaist(P, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k, RSIT.reach); } continue; }
+-        let x = q.x, z = q.z; const G = RINGGIVE[n]; if (G && T.zv54o3 != null) { const k = smo(c01((t - T.zv54o3 - G[0]) / G[1])); x += G[2] * k; z += G[3] * k; }
+-        standTalkF(P, x, z, ry0 + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
++        const J = ringMid(n, t, T); if (J) { journeyF(P, J, t); if (tw && P.ready && tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k, undefined, tw.lev); continue; }
++        standTalkF(P, q.x, q.z, ry0 + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
+         if (tw && P.ready) { if (Math.abs(dB) > 1e-4) pivotHips(P, ry0, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k, undefined, tw.lev); } } }
+     function picOpen(T) {
+       const eye = [RING.me[0], EYE, RING.me[1]], mid = [RING.c[0], 1.45, RING.c[1]];
+@@ -574,7 +581,7 @@
+        comes round or stops: a turn of half a circle in four tenths of a second (449 to 672 degrees a second), a walk eased over a fixed time whatever its length, the standing take's clock jumping as
+        the walk begins and ends). journey(n, o) walks one of the nine through what `acts` asks, sixty steps a second, once, and keeps it; journeyF poses them at the film's moment t from what was kept,
+        so it is a pure function of the clock as everything of a film is (v6.4): a seek, a skip and a slow phone land on one picture.
+-         o: { at: [x, z], ry, from, to, off (the standing take's own clock ahead of the film's), beat (where in the step they set off), side (1 or -1: which way round a half turn goes), quick (degrees a second at the most), acts: [{ t, go: [points on from there], v, up, down, then, flee }, { t, stop: seconds }, { t, face: a turn, or [x, z] }, { t, step: [metres, metres], secs }] }
++         o: { at: [x, z], ry, from, to, off (the standing take's own clock ahead of the film's), beat (where in the step they set off), side (1 or -1: which way round a half turn goes), stood (true: they stood here until now, on the standing take's clock `off` ahead: the weight stays on the leg it is on), quick (degrees a second at the most), acts: [{ t, go: [points on from there], v, up, down, then, flee }, { t, stop: seconds }, { t, face: a turn, or [x, z] }, { t, step: [metres, metres], secs }] }
+        A BODY COMES ROUND BEFORE IT GOES (whoever has more than 50 degrees to turn turns first, and is still finishing it on the first step), at 165 degrees a second at the most, gathering and spending the
+        turn; the legs step while it does. IT GOES by the way's own length at v, picking up over `up` and slowing over `down` (goneBy), through rounded corners (bRound). THE LEGS go as fast as the ground
+        asks: the walk alone up to a tenth over its own beat, the run let into it by as much as a faster pace needs (legsAt), shorter steps for a slower one, so a foot that is down stays down. The
+@@ -620,7 +627,7 @@
+         ph += Math.max(v / (ground * short) * fit, 1.15 * fl / G.h.cyc * 0.7) / JH;
+         if (arrive != null && still == null && mv < 0.004) still = t;
+         A.set([x, z, ry, ph, mv, b, v, s], i * JC); }
+-      end(ph); J = { n, leaves: acts.reduce((m, a) => a.go ? Math.max(m, a.t) : m, -1), from: o.from, off: o.off || 0, N, A, arrive, still, legs: round2 ? legTimes(n, o.from, o.to, (a, c) => { for (let i = Math.max(0, Math.floor((a - o.from) * JH)); i < Math.min(N, (c - o.from) * JH); i++) if (A[i * JC + 4] > 0.001) return true; return false; }).map(c => c - o.from) : [] };       // (arrive: at the way's end; still: come round there and standing)
++      end(ph); J = { n, leaves: acts.reduce((m, a) => a.go ? Math.max(m, a.t) : m, -1), from: o.from, off: o.off || 0, N, A, arrive, still, legs: round2 ? (o.stood && TWOLEGS[n] ? legTimes(n, 0, 200).map(c => c - (o.off || 0)).filter(c => c <= o.from) : []).concat(legTimes(n, o.from, o.to, (a, c) => { for (let i = Math.max(0, Math.floor((a - o.from) * JH)); i < Math.min(N, (c - o.from) * JH); i++) if (A[i * JC + 4] > 0.001) return true; return false; })).map(c => c - o.from) : [] };       // (arrive: at the way's end; still: come round there and standing)
+       if (!round2) SEG.forEach((q, i) => { const d = q[1] - q[0]; if (d < 0.2) { CUT[i] = 1; return; } const goal = Math.max(0.5, Math.round((q[0] + d) * 2) / 2 - q[0]); CUT[i] = Math.max(0.8, Math.min(1.25, goal / d)); });
+       }
+       return J;
+@@ -659,6 +666,7 @@
+        their own, the front a little quicker, so nobody closes on anybody) */
+     /* (28 Dec 2026: from outside, four rows of two at one distance and one speed: a school class. WHO GOES WITH WHOM: they leave from the front, as they stand: the two aunties, Auntie Lily half a step behind and once a look back for her boy; Mala and Mei Ling; her husband behind her with Uncle Benny, who falls back a little; Desmond, who wants
+        to be home, past two of them on the hill's side; and Jason last, by himself, with a look back up at it. `go`: seconds after "Walk first." they begin to come round; `v`, metres a second; `to`: [metres on, metres across the road], where they are by then. Nobody is on the grass by more than a hand) */
++    let SEES54 = {}, RUNS54 = null;      // (ending D, for their eyes, c_zzface.js: the second at which each begins to run, and the one at which each has come round to Uncle Benny on the road)
+     const LWAYS = new WeakMap(), HOME54 = {
+       rose: { go: 0.0, v: 1.30, to: [[3, -0.5]] }, lily: { go: 0.25, v: 1.30, to: [[3, 0.38]] }, mala: { go: 0.35, v: 1.35, to: [[4, -0.36]] }, meiling: { go: 0.5, v: 1.36, to: [[4, 0.52]] },
+       ravi: { go: 0.62, v: 1.43, to: [[4, -0.3]] }, benny: { go: 0.8, v: 1.395, to: [[4, 0.6]] }, desmond: { go: 0.5, v: 1.56, to: [[1.6, -1.27]] }, jason: { go: 1.0, v: 1.455, to: [[5, 0.05]] } };
+@@ -1160,7 +1168,7 @@
+       /* (28 Dec 2026, seen from outside: eight people of eighteen to sixty-five on ONE boy's sprint, heels thrown up behind, at 3 to 3.9 metres a second, and gone within half a second of one another. Each has a recorded person's own hurry now (c_ygait.js), and goes as fast as they would: the two aunties and Uncle Benny two metres a second, small quick steps, their
+          arms close; Mala, with her husband beside her, who does not leave her; Mei Ling, Desmond and Jason run. `j`, the seconds after the scream begins: Desmond first, who has been waiting for it; Auntie Rose, who screamed, a step back first; Jason last: he is still looking. Jason passes Uncle Benny, hears him go down behind him, and is the one who turns back) */
+       const RUN54 = { desmond: { v: 2.8, j: 0.46, A: 0.85, r: 0.95, D: 1.0, d: -1.75, over: 1.5 }, rose: { v: 2.1, j: 0.66, A: 0.7, r: 0.9, D: 0.95, d: -0.72 }, meiling: { v: 2.3, j: 0.6, A: 0.75, r: 0.6, D: 1.1, d: 1.32 }, lily: { v: 1.98, j: 0.8, A: 0.7, r: 0.8, D: 0.9, d: 0.45 },
+-                      mala: { v: 1.85, j: 0.92, A: 0.75, r: 0.5, D: 1.3, d: 0.08 }, ravi: { v: 2.1, j: 1.0, A: 0.75, r: 0.4, D: 1.05, d: -0.74 }, benny: { v: 1.7, j: 0.98, A: 0.8, d: 0.5 }, jason: { v: 2.85, j: 1.02, A: 0.75, r: 0.3, D: 0.85, d: 1.42, over: 2, calm: true } };
++                      mala: { v: 1.85, j: 0.92, A: 0.75, r: 0.5, D: 1.3, d: 0.08 }, ravi: { v: 2.1, j: 1.0, A: 0.75, r: 0.4, D: 1.05, d: -0.74 }, benny: { v: 1.7, j: 0.98, A: 0.8, d: 0.5 }, jason: { v: 2.85, j: 1.12, A: 0.75, r: 0.3, D: 0.85, d: 1.42, over: 2 } };
+       const RUN0 = { v: 2.4, j: 0.6, A: 0.6, r: 0.6, D: 0.9, d: 0 }, runOf = (n) => RUN54[n] || RUN0, startOf = (n) => T.rs54D1 + runOf(n).j;
+       /* (v35.0, the motion check, 167 faults in this film's ten seconds of running: everybody spun round in 0.4 s (672 degrees a second, Auntie Rose 2,707), ran on a run played at three quarters of its
+          beat or snapped from one pose into the next, and stopped, turned and set off again each with a jolt. Every way here is a journey now (c_yfilm.js, "A WAY GONE ON FOOT"): the half turn at the
+@@ -1181,7 +1189,7 @@
+       /* (three walk back to him, R88: where a lens before him or behind him sees him between them; each a metre and more from him, from Jason and from each other. `w`: when each sets off after turning. Not Mei Ling: her face smiles as it was made, and the shot held on him stood her smiling over a fallen man, the first pictures of R88) */
+       const AROUND54 = { ravi: { s: benAt.s - 0.75, d: benAt.d - 1.2, w: 0.85 }, desmond: { s: benAt.s - 2.6, d: benAt.d - 1.5, w: 0.6 }, mala: { s: benAt.s - 1.65, d: benAt.d - 0.85, w: 0.5 } };
+       const benXZ = roadPos(chestAt.s, chestAt.d), benLook = () => [benXZ[0], 0.62, benXZ[1]];
+-      const KNEEL_UP = 1.45, KNEEL_DOWN = 0.2, seesAt = {};
++      const KNEEL_UP = 1.45, KNEEL_DOWN = 0.2, seesAt = SEES54 = {};
+       /* the eight: where they stood; their faces up with the beams; then they RUN (R86, 16 Dec 2026, Chad: "when they run they look
+          clumsy and not like real running, and some clip into each other too": each walked a straight line on its walking take played
+          up to three times over, across the others' lines). Each runs its own run, a real run for every one of them, in its own column
+@@ -1201,6 +1209,7 @@
+         if (W) { const [x, z] = journeyAt(RJ[n], T.village), at = roadPos(W.s, W.d); if (Math.hypot(at[0] - x, at[1] - z) > 0.7) RJ[n] = runWay(n, i, q, run.slice(0, 2).concat([{ t: tT, face: at }, { t: tT + 0.6 + W.w, go: [at], v: 1.3, up: 0.7, down: 0.9, then: benXZ }])); } });
+       /* Ryan: his face up at the tree; he runs after the others when they run, faster than they do (his own run, on the footway's left, past his eyes on their left: R86); and he too stops where he is
+          when Uncle Benny goes down, half a second after, and turns to him (R88) */
++      RUNS54 = (n) => (n === 'ryan' ? tRun : startOf(n));
+       const tRy = tRun;                 // (the lens left him for Auntie Rose half a second before: he comes round out of its sight, and is past it as Uncle Benny goes down)
+       { const tR = tFall + 0.5, sR = STATION.turn.ryan.s; seesAt.ryan = tR + 0.54;
+         RJ.ryan = journey('ryan', { at: [R.x, R.z], ry: R.ry, from: tRun - 0.4, to: T.village + 0.1, off: 0, beat: 0.1, quick: 222,
+@@ -1235,8 +1244,8 @@
+           /* (their faces up, Ryan's from the first, theirs with the beams, and down again as they go; then to Uncle Benny as they come round to him) */
+           const up = (n === 'ryan' ? 1 : smo(c01((t - T.beams - 0.2 * i) / 0.7))) * (1 - (n === 'ryan' ? smo(c01((t - t0 + 0.1) / 0.4)) : smo(c01((t - t0 + 0.36) / 0.32)))), to = seesAt[n] != null ? smo(c01((t - seesAt[n] - 0.2) / 0.8)) : 0;
+           /* (the head goes first, where the body will face a fifth of a second later; and two of them look back over a shoulder as they run) */
+-          const h1 = n === 'ryan' ? 0 : smo(c01((t - t0 + 0.3) / 0.24)) * (1 - smo(c01((t - t0 - 0.45) / 0.45))), BK = BACK54[n], b1 = BK ? smo(c01((t - T.zv54D2 - BK[0]) / 0.3)) * (1 - smo(c01((t - T.zv54D2 - BK[0] - 0.65) / 0.4))) : 0;
+-          const p = P.group.position, y1 = journeyAt(J, t + 0.2)[2], y2 = P.group.rotation.y + (BK ? BK[1] : 0) * 2; lookMix(P, [[crownPt(), up], [benLook(), to], [[p.x + Math.sin(y1) * 4, 1.5, p.z + Math.cos(y1) * 4], h1], [[p.x + Math.sin(y2) * 4, 1.5, p.z + Math.cos(y2) * 4], b1]], 0.95); });
++          const h1 = n === 'ryan' ? 0 : smo(c01((t - t0 + 0.3) / 0.24)) * (1 - smo(c01((t - t0 - 0.45) / 0.45))), BK = BACK54[n], b1 = BK ? smo(c01((t - T.zv54D2 - BK[0]) / 0.3)) * (1 - rtEase(c01((t - T.zv54D2 - BK[0] - 0.5) / 0.75))) : 0;
++          const p = P.group.position, y1 = journeyAt(J, t + 0.2)[2], y2 = P.group.rotation.y + (BK ? BK[1] : 0) * 0.95; lookMix(P, [[crownPt(), up], [benLook(), to], [[p.x + Math.sin(y1) * 4, 1.5, p.z + Math.cos(y1) * 4], h1], [[p.x + Math.sin(y2) * 4, 1.5, p.z + Math.cos(y2) * 4], b1]], 0.95); });
+       }, (t) => {
+         /* the beams: up from their hands toward the tree, swinging as they look; the dropped phone's beam spinning on the road */
+         if (t < T.beams || t >= T.village) { beamsOff(); }
+diff -ruN a/masters/v32.0/parts/c_yhome.js b/masters/v32.0/parts/c_yhome.js
+--- a/masters/v32.0/parts/c_yhome.js	2026-12-28 13:12:06.731284093 +0000
++++ b/masters/v32.0/parts/c_yhome.js	2026-12-28 13:12:06.733165988 +0000
+@@ -5,7 +5,7 @@
+        nine heads went round) those who stand with their backs or sides to it at "Down the road only.": Desmond first, who does not like it, Uncle Benny, Mala; Desmond on to Jason to say so; and at "Brother is here what" the same three to him, chests and all */
+     const RT_BASE = new WeakMap();
+     function ringTurns(T) { if (!RT_BASE.has(T)) RT_BASE.set(T, {
+-      lily: [[T.ly54o1 - 2.1, 2.9, 135], [T.ry54o1 + 0.3, 1.9, 205], [T.ry54o1 + 1.3, 2.4, 292], [T.ly54o2 + 2.5, 2.5, 380], [T.js54o1 + 0.2, 2.9, 330], [T.js54o2 + 0.2, 2.8, 232], [T.js54o2 + 3.3, 2.4, 292], [T.js54o4 + 0.55, 1.7, 335], [T.zv54o3 + 1.6, 1.9, 250], [T.ds54o2 + 0.2, 2.0, 135]],
++      lily: [[T.ly54o1 - 2.1, 2.9, 135], [T.ry54o1 + 0.3, 1.9, 205], [T.ry54o1 + 1.3, 2.4, 292], [T.ly54o2 + 2.2, 2.4, 165], [T.js54o1 + 0.2, 2.9, 330], [T.js54o2 + 0.2, 2.8, 232], [T.js54o2 + 3.3, 2.4, 292], [T.js54o4 + 0.55, 1.9, 215], [T.zv54o3 + 1.6, 1.9, 200], [T.ds54o2 + 0.2, 2.0, 135]],
+       ryan: [[T.ry54o1 - 0.75, 1.5, 222], [T.ry54o1 + 2.15, 2.0, 168]],
+       desmond: [[T.js54o2 + 0.6, 1.9, 212], [T.ds54o1 - 0.6, 2.2, 302], [T.js54o4 + 0.2, 3.0, 184]] }); return RT_BASE.get(T); }
+     function ringBase(n, t, T) { let ry = ringMark(n, t, T).ry; const L = T && ringTurns(T)[n]; if (L) for (const [a, d, to] of L) { if (t <= a) break; ry = lp(ry, rad54(to), rtEase(c01((t - a) / d))); } return ry; }
+diff -ruN a/tools/filmcheck/e5c4/allow.json b/tools/filmcheck/e5c4/allow.json
+--- a/tools/filmcheck/e5c4/allow.json	2026-12-28 13:12:06.818049134 +0000
++++ b/tools/filmcheck/e5c4/allow.json	2026-12-28 13:12:06.819597411 +0000
+@@ -4,180 +4,10 @@
+   "kind": "snap",
+   "who": "benny",
+   "note": "head",
+-  "t0": 25.0,
+-  "t1": 25.83,
+-  "worst": 32,
+-  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it comes out of his run, he thrown forward over his feet as they stop; his head is thrown on by the blow and stops. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "benny",
+-  "note": "hips",
+-  "t0": 25.0,
+-  "t1": 25.83,
+-  "worst": 32,
+-  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it comes out of his run, he thrown forward over his feet as they stop; his hips meet the ground. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "benny",
+-  "note": "handL",
+-  "t0": 25.77,
+-  "t1": 25.77,
+-  "worst": 96,
+-  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it comes out of his run, he thrown forward over his feet as they stop; his left hand slaps the ground. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "benny",
+-  "note": "handR",
+-  "t0": 25.47,
+-  "t1": 25.77,
+-  "worst": 81,
+-  "why": "Uncle Benny goes down at a run and hits the footway: Meshy's own falling_down on his own rig, played as it comes out of his run, he thrown forward over his feet as they stop; his right hand, put out before him, stops on the ground. Looked at picture by picture on 25 Dec 2026, phone and desktop: a man falling hard, no jump"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "rose",
+-  "note": "handL",
+-  "t0": 20.23,
+-  "t1": 20.33,
+-  "worst": 67,
+-  "why": "The first step of Auntie Rose's fright: the left hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "rose",
+-  "note": "handR",
+-  "t0": 20.23,
+-  "t1": 20.27,
+-  "worst": 52,
+-  "why": "The first step of Auntie Rose's fright: the right hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "lily",
+-  "note": "footL",
+-  "t0": 20.4,
+-  "t1": 20.4,
+-  "worst": 83,
+-  "why": "The first step of Auntie Lily's fright: the left foot is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "lily",
+-  "note": "handR",
+-  "t0": 20.43,
+-  "t1": 20.47,
+-  "worst": 68,
+-  "why": "The first step of Auntie Lily's fright: the right hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "meiling",
+-  "note": "footR",
+-  "t0": 20.5,
+-  "t1": 20.5,
+-  "worst": 81,
+-  "why": "The first step of Mei Ling's fright: the right foot is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "meiling",
+-  "note": "handL",
+-  "t0": 20.53,
+-  "t1": 20.57,
+-  "worst": 67,
+-  "why": "The first step of Mei Ling's fright: the left hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "meiling",
+-  "note": "head",
+-  "t0": 20.57,
+-  "t1": 20.6,
+-  "worst": 16,
+-  "why": "The first step of Mei Ling's fright: the head is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "jason",
+-  "note": "handL",
+-  "t0": 20.63,
+-  "t1": 20.67,
+-  "worst": 52,
+-  "why": "The first step of Jason's fright: the left hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "jason",
+-  "note": "footL",
+-  "t0": 20.63,
+-  "t1": 20.77,
+-  "worst": 99,
+-  "why": "The first step of Jason's fright: the left foot is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "mala",
+-  "note": "footL",
+-  "t0": 20.7,
+-  "t1": 20.73,
+-  "worst": 90,
+-  "why": "The first step of Mala's fright: the left foot is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "ravi",
+-  "note": "footR",
+-  "t0": 20.73,
+-  "t1": 20.83,
+-  "worst": 88,
+-  "why": "The first step of Ravi's fright: the right foot is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "jason",
+-  "note": "handR",
+-  "t0": 20.77,
+-  "t1": 20.83,
+-  "worst": 69,
+-  "why": "The first step of Jason's fright: the right hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "desmond",
+-  "note": "handL",
+-  "t0": 20.9,
+-  "t1": 20.93,
+-  "worst": 55,
+-  "why": "The first step of Desmond's fright: the left hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "ravi",
+-  "note": "handL",
+-  "t0": 20.9,
+-  "t1": 20.9,
+-  "worst": 66,
+-  "why": "The first step of Ravi's fright: the left hand is thrown into a run while the body comes round. Looked at picture by picture on 25 Dec 2026, phone and desktop"
++  "t0": 24.7,
++  "t1": 25.0,
++  "worst": 20,
++  "why": "Uncle Benny's foot goes from under him in the middle of a hurried step and he sits down hard on the road: his head is jolted forward as his feet stop (17 mm in one picture, the limit is 16). Looked at picture by picture on 28 Dec 2026, phone and desktop: a man slipping, no jump"
+  },
+  {
+   "film": "endD",
+@@ -258,25 +88,5 @@
+   "t1": 21.2,
+   "worst": 367,
+   "why": "A scream turns Desmond round in half a second, 367 degrees a second at the most, the first step in the turn: a fright (MAIN, 25 Dec 2026, on the word of a judge who was not told which game was which, of the same turn at 165: \"a calm drill ... people told to go home\"). Looked at picture by picture on 25 Dec 2026, phone and desktop"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "ravi",
+-  "note": "footL",
+-  "t0": 20.77,
+-  "t1": 20.83,
+-  "worst": 76,
+-  "why": "Ravi whips round at the scream: the very turn that is meant in this list for his right foot, his left hand and his body. He stands straighter since 28 Dec 2026 (masters/v32.0/people/arms.sh), so his left foot is carried a millimetre further between two pictures and grazes the measure's own limit; read joint by joint from 20.4 to 21.1 s beside the build before it: the same arc, no jump"
+- },
+- {
+-  "film": "endD",
+-  "kind": "snap",
+-  "who": "ravi",
+-  "note": "handR",
+-  "t0": 20.83,
+-  "t1": 20.9,
+-  "worst": 56,
+-  "why": "Ravi whips round at the scream: the very turn that is meant in this list for his right foot, his left hand and his body. He stands straighter since 28 Dec 2026 (masters/v32.0/people/arms.sh), so his right hand is carried a millimetre further between two pictures and grazes the measure's own limit; read joint by joint from 20.4 to 21.1 s beside the build before it: the same arc, no jump"
+  }
+ ]
+diff -ruN a/tools/net/allow/e5c4-move.json b/tools/net/allow/e5c4-move.json
+--- a/tools/net/allow/e5c4-move.json	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/net/allow/e5c4-move.json	2026-12-28 13:12:06.836018473 +0000
+@@ -0,0 +1,131 @@
++[
++ {
++  "chapter": "e5c4",
++  "seg": "opening|film fence|film turn|ending A|ending B|ending C|ending D",
++  "kind": "body",
++  "who": "p54*|p53lily*|p53desmond*|p4ravi*|p4mala*",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): every one of the nine is staged again in every film: their own recorded walks and hurries, twos and threes in place of a row, turns that take the time a person takes, the fence left one by one, the supper seated (the director's page, ag/dir PLACES-OPENING), Uncle Benny sitting on the road; no second, word or sound of a film moves"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "play begins|phase fence|phase back|phase in|phase tree",
++  "kind": "body",
++  "who": "p53desmond*|p54benny*|p54meiling*|p4ravi*|p4mala*|p54desmond*|p54ravi*|p54mala*",
++  "most": 40,
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): these five rested with both hands 10 to 15 cm inside the body (\"stumps sunk in their backs\", a stranger); they stand on a stand of their own, both arms hanging, in play too; their places are where they were"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "mover",
++  "who": "group < e5c4*|group #*",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): each body's own place on the ground, and what goes with it: its shade, his eyes' own way home (even from cut to cut) and the pivot of a lens on somebody's face"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "mover",
++  "who": "Cone 98 < e5c4*|Buffer 4 < e5c4*",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): the torches' beams and their light on the ground go with the hands that hold them, and those stand elsewhere"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "paint",
++  "who": "Cone 98 < e5c4|Buffer 4 < e5c4",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): the beams go out as each one runs, and each runs at a second of their own"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "paint",
++  "who": "Plane 4 < e5c4",
++  "sign": "gone",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): the shade under Uncle Benny as he lay is the shade of him sitting now, drawn from his own body (fallShadow, c_yfilm.js): the same painted plane with another picture on it"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer * < e5c4|char1 * < Armature|Buffer * < SmartRigArmature|Buffer * < LeftFoot|Buffer * < RightFoot|Buffer * < LeftToeBase|Buffer * < RightToeBase",
++  "sign": "changed",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): where a body, a foot or a slipper on it stands as a part of the game begins: on its own stand, at its own place"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending A|ending B|ending C",
++  "kind": "lens",
++  "most": 60,
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): on the road home his eyes set off as the picture came and stopped before it went; they walk evenly from cut to cut"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "lens",
++  "most": 700,
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): his eyes go after them as they really run now, and stop where Uncle Benny sits: he falls 2.6 m nearer, Jason comes back to him"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "seen",
++  "who": "Buffer * < e5c4|char1 * < Armature|Buffer * < SmartRigArmature|Buffer * < LeftFoot|Buffer * < RightFoot|Buffer * < LeftToeBase|Buffer * < RightToeBase|Plane 4 < e5c4",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): whoever comes near the lens is drawn from the full body and from the lighter one further off; they come near at other seconds, and nobody is hidden while the picture is another's any more"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "seen",
++  "who": "Buffer * < e5c4|char1 * < Armature|Buffer * < SmartRigArmature|Buffer * < LeftFoot|Buffer * < RightFoot|Buffer * < LeftToeBase|Buffer * < RightToeBase|Plane 4 < e5c4",
++  "sign": "gone",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): the same bodies: from the full one to the lighter one at another second of the film, or not hidden any more where they had been taken out of the picture (on the road home, in the village, at the door): nobody of the nine is gone from a film"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending A|ending B|ending C|ending D",
++  "kind": "seen",
++  "who": "* < the stool on his balcony",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): the stool the boy sat on stays on the balcony when they have gone (the director's last picture of the morning); it went out of sight with him"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending A|ending B|ending C|ending D",
++  "kind": "seen",
++  "who": "* < the stool on his balcony",
++  "sign": "gone",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): it no longer goes away: the stool the boy sat on stays on the balcony when they have gone"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer * < e5c4|char1 * < Armature|Buffer * < SmartRigArmature|Buffer * < LeftFoot|Buffer * < RightFoot|Buffer * < LeftToeBase|Buffer * < RightToeBase|Plane 4 < e5c4",
++  "sign": "gone",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): a body as it stands where a part of the game begins: the full one gives way to the lighter one of the same person there, or the other way round (the other of the two is told as new)"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "*",
++  "kind": "thing",
++  "who": "Buffer * < e5c4|char1 * < Armature|Buffer * < SmartRigArmature|Buffer * < LeftFoot|Buffer * < RightFoot|Buffer * < LeftToeBase|Buffer * < RightToeBase|Plane 4 < e5c4",
++  "sign": "new",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): a body as it stands where a part of the game begins: the lighter one of the same person in place of the full one, or the other way round"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "body",
++  "who": "p54ryan*|p53lily*|p54lily*|p54benny*|p54rose*|p54meiling*",
++  "sign": "gone",
++  "from": 76,
++  "to": 99,
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): the evening of that day: they have all been seen to and have gone home. They had been left standing one behind another in the dark room behind his eyes, Uncle Benny in the shut door, where no picture of the old film looked; a lens that stands elsewhere sees that room. In every second somebody was in a picture they still are"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "seen",
++  "who": "Cone 98 < e5c4|Buffer 4 < e5c4",
++  "why": "HOW THEY WALK, TURN, STAND, SIT AND GO (MOVE, 28 Dec 2026; docs/V35.0-E5C4-MOVE.md; Chad's R291 and R295, the pictures are taken from anywhere now): a torch's beam goes out as its owner runs, and each runs at a second of their own"
++ }
++]
