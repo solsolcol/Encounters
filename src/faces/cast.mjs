@@ -219,7 +219,7 @@ export function castOf(THREE, K) {
     const put = (X, id, T) => { if (!X || !X.frame) return X; const f0 = X.frame; if (K.onFilm) K.onFilm(X, id); X.frame = (t) => { const r = f0.call(X, t); for (const w in WHO) film(w, T(), t, id); if (K.glint) light(K.camera); return r; }; return X; };
     const lay = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}; return put(fn(...a), nm === 'end' ? a[0] : nm, () => T); };
     for (const n of names) if (films[n]) { if (typeof films[n] === 'function') films[n] = lay(films[n], n); else put(films[n], n, K.times[n]); } if (end) end.end = lay(end.end, 'end');
-    for (const [X, id, T] of more) { const f0 = X.frame; X.frame = function (t) { const r = f0.apply(this, arguments); for (const w in WHO) film(w, T(), t, id()); if (K.glint) light(K.camera); return r; }; }
+    for (const [X, id, T, at] of more) { const f0 = X.frame; X.frame = function (...a) { const r = f0.apply(this, a), t = at ? at(a) : a[0]; for (const w in WHO) film(w, T(a), t, id(a)); if (K.glint) light(K.camera); return r; }; }      // (id, clock and `at`, its second, are each told what the frame was called with)
   }
   const full = (P, d) => !!(P.lv[0] && P.lv[0].length) && d < (P.lvShown === 0 ? FAR * 1.07 : FAR);
   /* in play: every line heard, their own or another's, on the chapter's clock, and what they look at; each change a new script the face they have gives way to, eased */

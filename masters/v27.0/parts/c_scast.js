@@ -362,10 +362,10 @@
       /* RAVI and MALA, standing, turned to their mother; each talks in the library's chat (its head's turn measured
          before it is cast: tools/probes/headturn.mjs) and rests in its stand */
       cast.ravi = mkPerson('p4ravi', AT.ravi.x, AT.ravi.z, faceTo(AT.ravi.x, AT.ravi.z, CHAIR.x, CHAIR.z), { take: 'Idle_3', phase: 0.55,
-        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: 'p4ravih', 2: 'p4ravim' }, blobW: 0.8, blobD: 0.6 });
+        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: have('p44ravihf') ? 'p44ravihf' : 'p4ravih', 2: 'p4ravim' }, blobW: 0.8, blobD: 0.6 });
       cast.ravi.home = { x: AT.ravi.x, z: AT.ravi.z, ry: faceTo(AT.ravi.x, AT.ravi.z, CHAIR.x, CHAIR.z) };
       cast.mala = mkPerson('p4mala', AT.mala.x, AT.mala.z, faceTo(AT.mala.x, AT.mala.z, CHAIR.x, CHAIR.z), { take: 'Idle_3', phase: 0.15,
-        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: 'p4malah', 2: 'p4malam' }, blobW: 0.75, blobD: 0.6 });
+        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: have('p44malahf') ? 'p44malahf' : 'p4malah', 2: 'p4malam' }, blobW: 0.75, blobD: 0.6 });
       cast.mala.home = { x: AT.mala.x, z: AT.mala.z, ry: faceTo(AT.mala.x, AT.mala.z, CHAIR.x, CHAIR.z) };
       /* GRANDMASTER PHO ON HIS STOOL (Chad's own model in his look D, as chapter 3 cast him on his bench: the same
          numbers, the stool's top for the bench's), turned to her; his rest the start of his rise from a seat, both hands
@@ -374,14 +374,14 @@
       cast.pho = mkPerson('pho', AT.phoS.x, AT.phoS.z, phoRy, { take: 'Sit_to_Stand_Transition_M', centre: true,
         win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] },
         seat: { y: STOOL_TOP, takes: /^Sit/, down: Object.assign({}, MASTER_DOWN, { knees: 'keep', tuck: true }), rise: 'Sit_to_Stand_Transition_M' },
-        skins: false, look: lookD, blobW: 0.9, blobD: 0.9, talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD,
+        twin: true, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 0.9, blobD: 0.9, talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD,
         upright: PHO_SIT_UPRIGHT, shoulders: PHO_SIT_SHOULDERS, handsOn: PHO_SIT_HANDS });
       cast.pho.home = { x: AT.phoS.x, z: AT.phoS.z, ry: phoRy };
       /* GRANDMASTER PHO STANDING BEHIND HER CHAIR (the blessing): the same body standing, at rest on the end of his rise
          (upright, both arms down), his right hand laid on her head (handOnHead, c_story.js) */
       const phoBRy = faceTo(AT.phoB.x, AT.phoB.z, CHAIR.x, CHAIR.z);
       cast.phoB = mkPerson('pho', AT.phoB.x, AT.phoB.z, phoBRy, { take: 'Sit_to_Stand_Transition_M', hidden: true,
-        win: { Sit_to_Stand_Transition_M: [5.85, 0.25, PHO_BREATH] }, skins: false, look: lookD, blobW: 0.9, blobD: 0.8,
+        win: { Sit_to_Stand_Transition_M: [5.85, 0.25, PHO_BREATH] }, twin: true, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 0.9, blobD: 0.8,
         centre: true, talk: 'Talk_with_Hands_Open', headDamp: PHO_STAND_HEAD,
         upright: PHO_STAND_UPRIGHT, shoulders: PHO_STAND_SHOULDERS, shWin: PHO_STAND_SHWIN, armRest: PHO_ARM_REST, knees: PHO_KNEES,
         armOut: PHO_ARM_OUT });
@@ -437,7 +437,7 @@
     for (const m of [mWall, mCeil, mFloor, mSkirt]) roomLit(m);
     if (have('w4prayershelf')) parseOnce('w4prayershelf').then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) roomLit(m); }); }).catch(() => {});
     /* (every skin of the three: the near one, the full one and the far one are three files, each with its own sheets) */
-    for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p4malam', 'p4ravi', 'p4ravih', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
+    for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p44malahf', 'p4malam', 'p4ravi', 'p4ravih', 'p44ravihf', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
     /* WHERE A TAKE CARRIES A BODY: its hips over the floor from the take's first moment to `t`, in the person's own
        group's metres (its hips' track read through the fixed frame the armature stands in). Measured 18 Nov: her rise
        ends 0.35 m before the chair's middle and her steps carry her 0.29 m a second; Ravi's rush runs 2.94 m */

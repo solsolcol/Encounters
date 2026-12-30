@@ -29,6 +29,13 @@ E4C3_SHA1 = 'b1aa3e99feaa40bb4e3f77b30a2828373c589d90'      # chapter 3 as of v2
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
+    # (28 Dec 2026, R291) a full body with a face that moves keeps its movements' names and what its file says of them, as in chapter 5
+    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
+     "const mesh = P.o.twin && i === 0 ? ctx.faces.twin(THREE, sm, mat, (g, m) => { owned.push(g); mats.push(m); }) : new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"
+     # a face whose file keeps its list ready made (tools/face/listpack.mjs) (everybody's here, Master Zavier's p55zavn too) has no movements of its own to bring: their names and the list are laid on it as it lands
+     "\n          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }"),
+    # a full body with a face that moves is opened in its turn, not all at once (src/faces/folk.mjs `turn`)
+    ("      parseOnce(key).then(({ scene: src }) => {\n        if (!alive || !P.model) return;\n        const made = [];", "      (i === 0 && FACES44 && /hf$/.test(key) ? FACES44.turn(P, () => parseOnce(key)) : parseOnce(key)).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {\n        if (!alive || !P.model) return;\n        const made = [];"),
     # (25 Dec 2026, the older chapters' wait) A BODY'S OWN PLACE TURNED ROUND ONCE, NOT ONCE A POINT, where a person's skin is read to seat him and to lay his hands: the very same matrix, so the very same numbers
     (r"""          const ys = [], feet = [];
           for (const q of skins) {""", r"""          const ys = [], feet = []; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();      // (25 Dec 2026: his own place turned round once, not once a point: the same each time)

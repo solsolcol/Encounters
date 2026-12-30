@@ -207,17 +207,17 @@
     assets: [
       /* the people, the spirits and the things made for this chapter (masters/v27.0/make.sh) */
       /* >>> this chapter's own keys: written by masters/v27.0/keys.py (edit its table, not this list) >>> */
-      'p4amma', 'p4ammam', 'p4ammah', 'p4ravi', 'p4ravim', 'p4ravih', 'p4mala', 'p4malam', 'p4malah', 'p4oppress',
-      'p4wander', 'p4large', 'p4appa', 'w4wheelchair', 'w4prayershelf', 'w4vilakku', 'w4waterbowl', 'w4bigbowl',
-      'w4sofa', 'w4cabinet', 'w4dintable', 'w4dinechair', 'w4framesmall', 'w4hugger', 'w4folder', 'w4gate',
-      'w4frameport', 'w4armchair', 'w4tubelight', 'w4tvconsole', 'w4stool', 'w4standfan', 'w4shoerack', 'w4tulsi',
-      'w4doorleaf', 'w4fridge', 'w4pilltray', 'w4clock', 'w4phonetable', 'w4bed', 'w4commode', 'w4poles',
-      'w4thoranam', 'w4altartray', 'w4coffee', 'w4garland', 'w4angsana', 'w4foxpalm', 'w4streetlamp', 'w4bougain',
-      'w4corrpots', 'w4bicycle', 'w4clothesrack', 'w4t_kali', 'w4t_ganesha', 'w4t_murugan', 'w4t_appa',
-      'w4t_oldphoto', 'w4t_oldphotofull', 'iconwater',
+      'p4amma', 'p4ammam', 'p4ammah', 'p4ravi', 'p4ravim', 'p4ravih', 'p4mala', 'p4malam', 'p4malah', 'p44ravihf',
+      'p44malahf', 'p44faces', 'p4oppress', 'p4wander', 'p4large', 'p4appa', 'w4wheelchair', 'w4prayershelf',
+      'w4vilakku', 'w4waterbowl', 'w4bigbowl', 'w4sofa', 'w4cabinet', 'w4dintable', 'w4dinechair', 'w4framesmall',
+      'w4hugger', 'w4folder', 'w4gate', 'w4frameport', 'w4armchair', 'w4tubelight', 'w4tvconsole', 'w4stool',
+      'w4standfan', 'w4shoerack', 'w4tulsi', 'w4doorleaf', 'w4fridge', 'w4pilltray', 'w4clock', 'w4phonetable',
+      'w4bed', 'w4commode', 'w4poles', 'w4thoranam', 'w4altartray', 'w4coffee', 'w4garland', 'w4angsana',
+      'w4foxpalm', 'w4streetlamp', 'w4bougain', 'w4corrpots', 'w4bicycle', 'w4clothesrack', 'w4t_kali',
+      'w4t_ganesha', 'w4t_murugan', 'w4t_appa', 'w4t_oldphoto', 'w4t_oldphotofull', 'iconwater',
       /* <<< this chapter's own keys <<< */
       /* Grandmaster Pho, Chad's own model, as chapter 3 cast him (reuseInEpisode) */
-      'pho'
+      'pho', 'phohf'
     ],
     /* FRESH (chaptertest): what this chapter takes from the chapters of its own episode, declared (Chad, v17.4) */
     reuse: {},
@@ -301,8 +301,10 @@
     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4amma f9aefe296422, p4ammah 4cc939127b45, p4ammam 9a0908b137f6, p4appa 57455f92b4b0, p4large a45beb9aa958, p4mala 95cd962c6406, p4malah 5e01dd290629, p4malam cfb2d5523c68, p4oppress 8f1d5ec1dc26, p4ravi 3026cae5a726, p4ravih 992e9a2a530c, p4ravim 5548c13b8088, p4wander 85192af0aadf, pho df95bef025b1 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p44malahf 622d0cc467ca, p44ravihf 6d65f9a0c8b6, p4amma f9aefe296422, p4ammah 4cc939127b45, p4ammam 9a0908b137f6, p4appa 57455f92b4b0, p4large a45beb9aa958, p4mala 95cd962c6406, p4malah 5e01dd290629, p4malam cfb2d5523c68, p4oppress 8f1d5ec1dc26, p4ravi 3026cae5a726, p4ravih 992e9a2a530c, p4ravihf e623e2e2f35a, p4ravim 5548c13b8088, p4wander 85192af0aadf, pho df95bef025b1, phohf d328ea71fc10 */
     const TWINS44 = {
+      p44malahf: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [4118563179, [-0.07300027466658529, 0.620075075533311, -0.037110507522812586, 0.1119418927579577, 0.9039887691885128, 0.14539017914365063]], 2: [3458164042, [-0.09750663777581102, 0.6295052949613946, -0.07208471938230535, 0.13525803399761957, 0.9592272713400677, 0.2616657002471999]], 3: [3794790191, [-0.034638508255256814, 0.8201849421674245, 0.08648945585497604, 0.0738547929319132, 0.8535416730246895, 0.11487166966765343]] },
+      p44ravihf: { 0: [2390953850, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]], 1: [2100822593, [-0.09057893612475967, 0.6151921140171513, -0.007080294198431349, 0.10242011780144658, 0.9157689138462477, 0.13672292245246742]], 2: [3160834462, [-0.08587908566545606, 0.6474806970427567, -0.03857539597766045, 0.09494308297982729, 0.8911099581896417, 0.22714926602984709]], 3: [1813073713, [-0.05160679952391125, 0.8128910184026612, 0.08520767845698417, 0.055787835322122864, 0.8443861201818904, 0.11285744804223762]] },
       p4amma: { 0: [3813177715, [-0.5032502212591937, -1, -0.22461622974333934, 0.5032502212591937, 1, 0.22461622974333934]] },
       p4ammah: { 0: [2342327297, [-0.5033722952970977, -1, -0.22473830378124332, 0.5033722952970977, 1, 0.22473830378124332]] },
       p4ammam: { 0: [934341796, [-0.5033722952970977, -1, -0.22473830378124332, 0.5033722952970977, 1, 0.22473830378124332]] },
@@ -314,9 +316,11 @@
       p4oppress: { 0: [332939769, [-0.4955290383617664, -1, -0.1489303262428663, 0.4955290383617664, 1, 0.1489303262428663]] },
       p4ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
       p4ravih: { 0: [2390953850, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]] },
+      p4ravihf: { 0: [1029661650, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]], 1: [2100822593, [-0.09057893612475967, 0.6151921140171513, -0.007080294198431349, 0.10242011780144658, 0.9157689138462477, 0.13672292245246742]], 2: [3160834462, [-0.08587908566545606, 0.6474806970427567, -0.03857539597766045, 0.09494308297982729, 0.8911099581896417, 0.22714926602984709]], 3: [1813073713, [-0.05160679952391125, 0.8128910184026612, 0.08520767845698417, 0.055787835322122864, 0.8443861201818904, 0.11285744804223762]] },
       p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
       p4wander: { 0: [914751705, [-0.4519486068300424, -1, -0.19617297891170996, 0.4519486068300424, 1, 0.19617297891170996]] },
-      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] }
+      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
+      phohf: { 0: [1774952062, [-0.1064485610522782, 0.6371654408398694, -0.029541917172765282, 0.09155552842799158, 0.9302957243568224, 0.15051728873561815]], 1: [4268499660, [-0.12649922177800832, 0.6584978789635917, -0.05587939085055086, 0.11331522568437756, 0.9860530411694692, 0.27155369731742296]], 2: [769569748, [-0.05859553819391461, 0.8494521927549059, 0.10025330362865079, 0.046449171422467725, 0.8774376659443953, 0.12491225928525651]] }
     };
 
   function build(ctx) {
@@ -2164,7 +2168,7 @@
       const named = P.o.skins && P.o.skins[i], key = named || (P.o.skins ? null : P.key + LEVELS[i][0]);
       if (!key) return;
       if (!have(key)) { if (i !== 0 || named) waiting.add(key); return; }
-      parseOnce(key).then(({ scene: src }) => {
+      (i === 0 && FACES44 && /hf$/.test(key) ? FACES44.turn(P, () => parseOnce(key)) : parseOnce(key)).then((r) => (i === 0 && ctx.faces && ctx.faces.opened ? ctx.faces.opened(r, (d) => { parsePend += d; }) : r)).then(({ scene: src, kept = null }) => {
         if (!alive || !P.model) return;
         const made = [];
         src.traverse(sm => { if (!sm.isSkinnedMesh) return;
@@ -2173,7 +2177,8 @@
           let mat = sm.material;
           if (!mat.map) { let near = null; for (const q of P.lv[1]) for (const nm of [].concat(q.material)) if (nm.name === mat.name) near = nm; if (near) mat = near; }
           if (mat.map) sheetOf(P.key, mat.map);
-          const mesh = new THREE.SkinnedMesh(sm.geometry, mat);
+          const mesh = P.o.twin && i === 0 ? ctx.faces.twin(THREE, sm, mat, (g, m) => { owned.push(g); mats.push(m); }) : new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }
+          else if (kept && mat.name === 'face') { mesh.morphTargetDictionary = Object.fromEntries(kept.names.map((k, j) => [k, j])); mesh.morphTargetInfluences = kept.names.map(() => 0); Object.assign(mesh.userData, sm.userData); mesh.userData.fxL = kept.L; }
           mesh.castShadow = false; mesh.receiveShadow = false; mesh.frustumCulled = false; mesh.visible = false;
           P.model.add(mesh); mesh.bind(new THREE.Skeleton(bones, sm.skeleton.boneInverses), sm.bindMatrix); made.push(mesh); });
         if (!made.length) return;
@@ -5605,10 +5610,10 @@
       /* RAVI and MALA, standing, turned to their mother; each talks in the library's chat (its head's turn measured
          before it is cast: tools/probes/headturn.mjs) and rests in its stand */
       cast.ravi = mkPerson('p4ravi', AT.ravi.x, AT.ravi.z, faceTo(AT.ravi.x, AT.ravi.z, CHAIR.x, CHAIR.z), { take: 'Idle_3', phase: 0.55,
-        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: 'p4ravih', 2: 'p4ravim' }, blobW: 0.8, blobD: 0.6 });
+        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: have('p44ravihf') ? 'p44ravihf' : 'p4ravih', 2: 'p4ravim' }, blobW: 0.8, blobD: 0.6 });
       cast.ravi.home = { x: AT.ravi.x, z: AT.ravi.z, ry: faceTo(AT.ravi.x, AT.ravi.z, CHAIR.x, CHAIR.z) };
       cast.mala = mkPerson('p4mala', AT.mala.x, AT.mala.z, faceTo(AT.mala.x, AT.mala.z, CHAIR.x, CHAIR.z), { take: 'Idle_3', phase: 0.15,
-        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: 'p4malah', 2: 'p4malam' }, blobW: 0.75, blobD: 0.6 });
+        talk: 'Stand_and_Chat', shoulders: STAND_SHOULDERS, skins: { 0: have('p44malahf') ? 'p44malahf' : 'p4malah', 2: 'p4malam' }, blobW: 0.75, blobD: 0.6 });
       cast.mala.home = { x: AT.mala.x, z: AT.mala.z, ry: faceTo(AT.mala.x, AT.mala.z, CHAIR.x, CHAIR.z) };
       /* GRANDMASTER PHO ON HIS STOOL (Chad's own model in his look D, as chapter 3 cast him on his bench: the same
          numbers, the stool's top for the bench's), turned to her; his rest the start of his rise from a seat, both hands
@@ -5617,14 +5622,14 @@
       cast.pho = mkPerson('pho', AT.phoS.x, AT.phoS.z, phoRy, { take: 'Sit_to_Stand_Transition_M', centre: true,
         win: { Sit_to_Stand_Transition_M: [0.02, 0.3, PHO_BREATH] },
         seat: { y: STOOL_TOP, takes: /^Sit/, down: Object.assign({}, MASTER_DOWN, { knees: 'keep', tuck: true }), rise: 'Sit_to_Stand_Transition_M' },
-        skins: false, look: lookD, blobW: 0.9, blobD: 0.9, talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD,
+        twin: true, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 0.9, blobD: 0.9, talk: 'Sitting_Answering_Questions', headDamp: PHO_TALK_HEAD,
         upright: PHO_SIT_UPRIGHT, shoulders: PHO_SIT_SHOULDERS, handsOn: PHO_SIT_HANDS });
       cast.pho.home = { x: AT.phoS.x, z: AT.phoS.z, ry: phoRy };
       /* GRANDMASTER PHO STANDING BEHIND HER CHAIR (the blessing): the same body standing, at rest on the end of his rise
          (upright, both arms down), his right hand laid on her head (handOnHead, c_story.js) */
       const phoBRy = faceTo(AT.phoB.x, AT.phoB.z, CHAIR.x, CHAIR.z);
       cast.phoB = mkPerson('pho', AT.phoB.x, AT.phoB.z, phoBRy, { take: 'Sit_to_Stand_Transition_M', hidden: true,
-        win: { Sit_to_Stand_Transition_M: [5.85, 0.25, PHO_BREATH] }, skins: false, look: lookD, blobW: 0.9, blobD: 0.8,
+        win: { Sit_to_Stand_Transition_M: [5.85, 0.25, PHO_BREATH] }, twin: true, skins: have('phohf') ? { 0: 'phohf' } : false, look: lookD, blobW: 0.9, blobD: 0.8,
         centre: true, talk: 'Talk_with_Hands_Open', headDamp: PHO_STAND_HEAD,
         upright: PHO_STAND_UPRIGHT, shoulders: PHO_STAND_SHOULDERS, shWin: PHO_STAND_SHWIN, armRest: PHO_ARM_REST, knees: PHO_KNEES,
         armOut: PHO_ARM_OUT });
@@ -5680,7 +5685,7 @@
     for (const m of [mWall, mCeil, mFloor, mSkirt]) roomLit(m);
     if (have('w4prayershelf')) parseOnce('w4prayershelf').then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) roomLit(m); }); }).catch(() => {});
     /* (every skin of the three: the near one, the full one and the far one are three files, each with its own sheets) */
-    for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p4malam', 'p4ravi', 'p4ravih', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
+    for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p44malahf', 'p4malam', 'p4ravi', 'p4ravih', 'p44ravihf', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
     /* WHERE A TAKE CARRIES A BODY: its hips over the floor from the take's first moment to `t`, in the person's own
        group's metres (its hips' track read through the fixed frame the armature stands in). Measured 18 Nov: her rise
        ends 0.35 m before the chair's middle and her steps carry her 0.29 m a second; Ravi's rush runs 2.94 m */
@@ -6011,7 +6016,7 @@
     /* ---------------------------------------------------------------- a line said by one of them (v11.4: he talks
        from its own start and rests after it); `face`: the speaker turns his head to the lens while he says it */
     function say(name, P, face = true) {
-      queueLine(name, () => { if (P) { talk(P, SECS[name] || 2.5); if (face) { gaze(P, 'lens', { reach: 0.6, secs: 0.8 }); after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null); }); } } });
+      queueLine(name, () => { if (FACES44) FACES44.say(name); if (P) { talk(P, SECS[name] || 2.5); if (face) { gaze(P, 'lens', { reach: 0.6, secs: 0.8 }); after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null); }); } } });
     }
     /* (R101) his teacher's word to a peek in the history, "Not yet. First, we listen.": said at the NEXT PAUSE between
        lines, never behind the rest of what is queued (a source's lines run to twenty seconds and more; a word that late
@@ -7659,6 +7664,7 @@
       for (let j = 1; j < K.length; j++) if (K[j].t < K[j - 1].t) { const w = (K[j - 1].name || '') + '@' + K[j - 1].t.toFixed(2) + ' > ' + (K[j].name || '') + '@' + K[j].t.toFixed(2);
         if (!keysBad.has(w)) { keysBad.add(w); console.error('e4c4: a film\'s camera keys run backwards in time: ' + w); } }
       let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+      { let c = i; while (c > 0 && !K[c].cut) c--; FM.seg = Math.round(K[c].t * 1000) + K.length * 1e6; FM.segT = K[c].t; }      // (which picture stands, and since when: c_zface.js)
       const A = K[i], B = K[i + 1];
       if (!B || B.cut) { shot(v3(A.eye), v3(A.at), A.fp, A.fd, A.roll || 0); FM.shot = A.name || ''; return; }
       const v = c01((t - A.t) / Math.max(1e-3, B.t - A.t)), u = B.turn === 'quick' ? (v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v)) : smo(v);      // (v35.0: 'quick': a head thrown round, gathering as evenly as it is spent: the most of a turn that a head makes in the time)
@@ -8803,6 +8809,31 @@
       end() { fLens(PLAY_FOV); filmBed.on = false; for (const g of (things.w4gate || []).slice(0, 1)) g.visible = true; if (kit && kit.vision) kit.vision(null); FM.visHeld = false; }
     };
     filmsApi.open = FILMS.open;
+    /* ================================================================ THE FACES OF THIS CHAPTER (masters/v27.0/parts/c_zface.js; v35.0, 29 Dec 2026, Chad's R307: "facial animations", inside his own shots). Grandmaster Pho on his stool and standing: one moving face laid on either body of his, unlit as he is; Ravi and Mala, their
+       full bodies with faces that move, at rest the same to the point (Ravi's lips do not: his moustache hides their line from the tools; he looks, blinks and feels). Whose face moves at a moment, whom the eyes go to, the lips on every sound, the blinks: the engine's (src/faces/folk.mjs). What each feels on a line: masters/v34.0/faces/notes/e4c4.txt. Where a file is not in the build that person is drawn as before */
+    const FACED44 = [...(have('phohf') ? ['pho', 'phoB'] : []), ...(have('p44ravihf') ? ['ravi'] : []), ...(have('p44malahf') ? ['mala'] : [])];
+    /* (its clocks name a line by its place; the faces ask for it by its own name: the very moments z_tail.js says them at) */
+    const T44 = {}, named44 = (k, A, L) => T44[k] || (T44[k] = Object.assign({}, A, L)), TIMES44 = { open: () => { const T = OP; return named44('open', T, { rv4o1: T.rv }); }, trance: () => { const T = TR; return named44('trance', T, { ml4t1: T.ml1, ml4t2: T.ml2, rv4t1: T.rv }); }, lost: () => { const T = LO; return named44('lost', T, { rv4A2: T.rv }); } },
+      ends44 = (k) => { const E = EN[k], C = CL; if (!E) return {}; const t0 = E.close, L = k === 'A' ? { rv4A1: E.rv, ml4A1: E.scream, ml4R1: E.Rm, am4A1: E.call, rv4R1: E.rv2, ph4A1: E.ph } : k === 'B' ? { ml4B1: E.ml1, ph4B0: E.go, ml4B2: E.ml2, ml4R1: E.Rm, rv4R1: E.Rv, ml4B3: E.ok, ph4B1: E.ph } : k === 'C' ? { rv4C1: E.rv, am4C1: E.my, rv4R1: E.Rv, ml4R1: E.Rm, ph4C1: E.ph } : { ph4D0: E.ph0, rv4D1: E.rv, rv4R1: E.Rv, ml4R1: E.ml, ph4D1: E.ph }; return named44('end' + k, E, Object.assign(L, { ph4z0: t0 + C.z0, ml4z1: t0 + C.slow, am4z1: t0 + C.thank, ph4z1: t0 + C.z1 })); };
+    const LINES44 = Object.fromEntries(Object.keys(SECS).map((k) => [k, [k.slice(0, 2)]]));      // (of a line, whose it is: its first two letters)
+    const NONE44 = ['cheekPuff', 'jawLeft', 'jawRight', 'mouthLeft', 'mouthRight', 'foldNaso', 'foldCrow', 'foldNose', 'foldUnder', 'foldChin'];
+    const MUTE44 = [...NONE44, 'cheekSquint', 'jawOpen', 'jawForward', 'mouthClose', 'mouthFunnel', 'mouthPucker', 'mouthShrugLower', 'mouthShrugUpper', 'mouthUpperUp', 'mouthDimple', 'mouthSmile'];      // (what Ravi's file, made for one who only listens, carries nothing of)
+    const PHO44 = { lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.28, side: 0.7, head: 0.4 };
+    /* WHO IS NOT NEAR ENOUGH FOR A FACE STANDS IN THE BODY THIS CHAPTER ALWAYS CHOSE (camAt, c_ufilm.js, by this frame's lens): in an ending, entered from play, the full one to its last picture (FM.whole); where Spirit Vision's wave has reached a body the lighter one, a near face too; else by the distance */
+    function levels44() { const v = kit && kit.vision ? kit.vision() : null, r = v ? v.r : 0, keep = []; camera.getWorldPosition(_ffv);
+      for (const P of [cast.amma, cast.mala, cast.ravi]) if (P) { keep.push([P, P.force]); if (FM.whole) P.force = P.lv[0] ? 0 : 1; else if (r > 0.01 && r > Math.hypot(P.group.position.x - _ffv.x, P.group.position.z - _ffv.z) - 0.35) P.force = 1; else if (!P.faceNear) P.force = null; }
+      peopleLevels(); for (const [P, f] of keep) if (!P.faceNear) P.force = f; }
+    const FACES44 = ctx.faces && ctx.faces.folk && FACED44.length ? ctx.faces.folk(THREE, {
+      names: FACED44, person: (n) => cast[n], code: { pho: 'ph', mala: 'ml' }, num: '4', load: have('p44faces') ? 'p44faces' : null, lines: LINES44, secs: SECS, who: { pho: { re: /^ph4/ }, phoB: { re: /^ph4/ } }, same: { phoB: ['pho', ['open', 'trance', 'lost', 'A', 'B', 'C', 'D']] },
+      beside: { pho: /\(face and hands\)$/, phoB: /\(face and hands\)$/ }, unlit: { pho: phoLook, phoB: phoLook },
+      films: [FILMS, ['open', 'trance', 'lost'], null, [[FILMS.ending, (a) => a[0], (a) => ends44(a[0]), (a) => a[1]]]], times: TIMES44, on: () => getState() === 'cine', track: () => [FM.seg, FM.segT],
+      camera, lookSave: (P) => lookSave(P), levels: () => levels44(), wait: (d) => { parsePend += d; }, made: (t) => madeTex.push(t), held: (g) => owned.push(g), nod: 0, gaze: (who) => (/^pho/.test(who) ? 0 : 0.6), glint: () => 0.35, glintWide: true,
+      self: { pho: { seed: 3, ...PHO44 }, phoB: { seed: 3, ...PHO44 }, ravi: { without: MUTE44, seed: 61, lead: 'right', shows: 0.7, frown: 0.4, blink: 4.6, apart: 1.9, low: 0.3 }, mala: { seed: 62, lead: 'left', shows: 0.75, frown: 0.35, blink: 4.2, apart: 1.8, low: 0.3 } },
+      moods: (() => { const calm = [['calm', 0.3]], him = { pho: calm, phoB: calm }, end = { ...him, ravi: [['frightened', 0.5], ['close', 0, 'relieved', 0.5]], mala: [['frightened', 0.55], ['close', 0, 'relieved', 0.6]] }; return { open: { ...him, ravi: [['tired', 0.5]], mala: [['tired', 0.5]] }, trance: { ...him, ravi: [['frightened', 0.45]], mala: [['frightened', 0.5]] }, lost: { ...him, ravi: [['frightened', 0.55]], mala: [['frightened', 0.55]] }, A: end, B: end, C: end, D: end,
+        play: (n) => (/^pho/.test(n) ? ['calm', 0.3] : ['concerned', 0.45]) }; })()
+    }) : null;
+    /* (by this name the standing motion check reads every face of a chapter, tools/filmcheck/page.js `facesAt`) */
+    const faceOf = FACES44 ? (P) => FACES44.of(P) : () => null;
     /* ================================================================ PLAY (M6: the phases of the plan's §4.1 to §4.3)
        FIRST LIGHT (M5): the flat stands, walked, and nothing in it plays yet. The phase string is the save's receipt
        (v7.3); every later phase will be applied from it here. */
@@ -8873,8 +8904,9 @@
       const st = getState();
       const now = wallNow(), raw = lastWall0 ? Math.max(0, now - lastWall0) : 0, wdt = Math.min(0.25, raw); lastWall0 = now;
       wallClock.t += wdt;
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { crownTick(wdt); oppRidePlay(); peopleLevels(); lodTick(); }
+      if (FACES44) FACES44.before(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zface.js)
+      if (st !== 'cine') { crownTick(wdt); oppRidePlay(); if (FACES44) FACES44.near(); peopleLevels(); if (FACES44) FACES44.mid(); lodTick(); }
+      if (FACES44) FACES44.play(wdt, st);
       decideLook(now, st);
       /* the room's own motion runs under a film too (the fan, the lamp's flames, the photograph's glass) */
       fanTick(wdt); lampTick(wdt, wallClock.t); fogTick(wdt);
@@ -8966,7 +8998,7 @@
          across the estate. The world is ready now only when every body is and no model is still being unpacked, so all
          of it is done under the curtain and warmed with the rest before the black lifts (v14.15: nothing heavy while the
          world is on screen). A model that never lands holds it six quiet seconds at most (the engine's own rule)) */
-      ready: () => parsePend === 0 && people.every(P => P.ready),
+      ready: () => parsePend === 0 && people.every(P => P.ready) && (!FACES44 || FACES44.stand()),
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

@@ -35,6 +35,7 @@ group("e4c4 v27.0 (episode 4 chapter 4, her flat): ITS PEOPLE AND ITS SPIRITS, e
       person('amma', 'Amma, about 72, in her wheelchair: a cotton sari, a shawl, grey hair in a bun', True) +
       person('ravi', 'Ravi, her son, about 48: a polo shirt', True) +
       person('mala', 'Mala, her daughter, about 45: a salwar kameez', True) +
+      [('p44ravihf', 'p44ravihf.glb', "Ravi's FULL body with a face that looks, blinks and feels (his moustache hides the line of his lips from the tools): p4ravihf.glb's face on p4ravih.glb's own body, point for point (tools/face/restwhole.mjs)"), ('p44malahf', 'p44malahf.glb', "Mala's FULL body with a face that moves (v35.0, 29 Dec 2026, R307): p4malah.glb itself, at rest the same to the point; tools/face/headone.sh"), ('p44faces', 'faces-e4c4.json', "every line's face in this chapter: the lips from its own words, a recorded performance under it (notes/e4c4.txt); masters/v34.0/faces/chapter.sh e4c4")] +
       person('oppress', 'the spirit on her back (crimson in the vision): gaunt, crouched, clinging', levels=False) +
       person('wander', 'the wanderers (green in the vision): low and crawling, hungry, come for a share of merit', levels=False) +
       person('large', 'the large wanderer, hunched and tall', levels=False) +
@@ -99,7 +100,8 @@ group("e4c4: the pictures in her flat, each a picture laid in a frame (masters/v
        ('w4t_ganesha', 'w4t_ganesha.jpg', 'Ganesha, chromolithograph (Wellcome V0044933)'),
        ('w4t_murugan', 'w4t_murugan.jpg', 'Kartikeya (Murugan), gouache on mica (Wellcome V0046230)'),
        ('w4t_appa', 'w4t_appa.jpg', "Appa's photograph: the game's own Appa, head and shoulders"),
-       ('w4t_oldphoto', 'w4t_oldphoto.jpg', "her old photograph: a young woman in a yellow sari in trance at a temple festival, 1980s print (GPT Image 2.6, job 013ca386-de47-4e8f-9826-c6e888e14a0e)")])
+       ('w4t_oldphoto', 'w4t_oldphoto.jpg', "her old photograph: a young woman in a yellow sari in trance at a temple festival, 1980s print (GPT Image 2.6, job 013ca386-de47-4e8f-9826-c6e888e14a0e)"),
+       ('w4t_oldphotofull', 'w4t_oldphotofull.jpg', "the same picture whole at its master's own size (1168 x 880, the GPT Image output's bytes unchanged), drawn only when he looks at it (R50: kit.picture)")])
 
 group("e4c4: the holy water's inventory picture, painted in the style of Chad's own (GPT Image 2.6 at high quality, job\n"
       "18b6a0ff-435b-4e06-8c03-1402bf0f66c2: his torch and amulet icons as the style references, the bowl's own reference on\n"

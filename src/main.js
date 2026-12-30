@@ -24960,13 +24960,15 @@ canvas.addEventListener('webglcontextrestored', () => { aheadRun(); }, false);
 function aheadAll() { if (!OPT.askAhead || ahead.warm === stage || ahead.stage !== stage || ahead.bodies) return; ahead.bodies = true; aheadLook(); aheadStep(1e9); }
 async function warmWorld(items) {
   const cap = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
-  const up = (r, root) => {
+  /* (R372, 30 Dec 2026: a breath between two pieces of this work, a tenth of a second apart at the most, so that the number on the screen goes on while it is done; the pieces are the same, in the same order) */
+  let bAt = performance.now(); const breath = () => (performance.now() - bAt < 90 ? null : new Promise(r => setTimeout(r, 0)).then(() => { bAt = performance.now(); }));
+  const up = async (r, root) => {
     const tex = new Set();
     root.traverse(o => {
       const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
       for (const m of ms) for (const k in m) { const v = m[k]; if (v && v.isTexture) tex.add(v); }
     });
-    for (const t of tex) { try { if (r === renderer && picSent.has(t) && picSent.get(t) !== picSig(t)) { picSent.set(t, picSig(t)); t.needsUpdate = true; ahead.again++; } r.initTexture(t); } catch { /* one bad texture must not stop the rest */ } }
+    for (const t of tex) { try { if (r === renderer && picSent.has(t) && picSent.get(t) !== picSig(t)) { picSent.set(t, picSig(t)); t.needsUpdate = true; ahead.again++; } r.initTexture(t); } catch { /* one bad texture must not stop the rest */ } const w = breath(); if (w) await w; }
   };
   /* v19.2: the LEFT prayer hand is built lazily, and its clone's material is
      DoubleSide — a different program from the right hand's — so the first
@@ -24982,7 +24984,7 @@ async function warmWorld(items) {
   try { padPlan(); } catch (err) { PADS.on = false; console.warn('lamps: plan', err); }
   const asksAhead = OPT.askStates && renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
   if (asksAhead) try { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); if (LIGHT.any) LIGHT.warm(() => { renderer.compile(scene, camera); }); warmLightStates(true); } catch (err) { console.warn('programs asked for at once', err); }
-  try { up(renderer, scene); up(renderer, vmScene); if (OPT.picsAhead && PLACE.any) for (const t of PLACE.pictures()) if (t.version > 0) renderer.initTexture(t); } catch {} LOADBAR.step(1);
+  try { await up(renderer, scene); await up(renderer, vmScene); if (OPT.picsAhead && PLACE.any) for (const t of PLACE.pictures()) if (t.version > 0) { renderer.initTexture(t); const w = breath(); if (w) await w; } } catch {} LOADBAR.step(1);
   if (asksAhead) { const t0 = performance.now(); while (performance.now() - t0 < 15000 && renderer.info.programs.some(q => q.isReady && !q.isReady())) await new Promise(r => setTimeout(r, 8)); }
   /* v14.16: compileAsync only where the driver can compile in the
      background (KHR_parallel_shader_compile); without it three blocks on
@@ -25061,7 +25063,7 @@ async function warmWorld(items) {
   try { zavWarm(); } catch {}
   for (const id of items) {
     if (iv.state[id] !== 'ready') continue;
-    try { up(iv.r, iv.models[id]); ivRender(id, 64, 64, 0.6, 0.3, 1); } catch {}
+    try { await up(iv.r, iv.models[id]); ivRender(id, 64, 64, 0.6, 0.3, 1); } catch {}
   }
   /* v33.0 (seam 107): a stage's coming shots, each drawn once as its film will draw it — a no-op unless the stage has a preroll() */
   try { await prerollRun(); } catch (err) { console.warn('preroll', err); }

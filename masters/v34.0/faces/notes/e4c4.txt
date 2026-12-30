@@ -1,0 +1,165 @@
+# notes/e4c4.txt: what each does with their face, line by line
+
+## THE TALK WRITTEN AGAIN WHOLE: each note from the one feeling its script gives it (newtakes.sh), to be made better by hand
+
+# rv4o1 | Ravi | opening film (its script: polite)
+Feels: polite, a little.
+
+# ph4h0 | Pho | play, history (its script: calm)
+Feels: calm, a little.
+
+# rv4h1 | Ravi | play, history (its script: tired)
+Feels: tired, a little.
+
+# rv4h2 | Ravi | play, history (its script: impatient)
+Feels: angry, a trace.
+
+# ml4h1 | Mala | play, history (its script: tired)
+Feels: tired, a little.
+
+# ml4h2 | Mala | play, history (its script: proud)
+Feels: calm, a little.
+
+# ml4h3 | Mala | play, history (its script: pained)
+Feels: hurt, a little.
+
+# ph4h1 | Pho | play, history (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# ph4h2 | Pho | play, history: he opens his sight before he has listened (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph4s0 | Pho | play, the sight (its script: calm)
+Feels: calm, a little.
+
+# ph4s1 | Pho | play, the sight (its script: calm)
+Feels: calm, a little.
+
+# ph4s2 | Pho | play, the sight (its script: serious)
+Feels: calm, a little.
+
+# ph4s3 | Pho | play, the sight (its script: serious)
+Feels: calm, a little.
+
+# ph4s4 | Pho | play, the sight (its script: calm)
+Feels: calm, a little.
+
+# ph4b0 | Pho | play, the blessing (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph4k1 | Pho | play, the blessing: in the dark, before the holy water (R142) (its script: calm)
+Feels: calm, a little.
+
+# ph4k2 | Pho | play, the blessing: in the dark, before the holy water (R142) (its script: serious)
+Feels: calm, a little.
+
+# ph4k3 | Pho | play, the blessing: in the dark, before the holy water (R142) (its script: serious)
+Feels: calm, a little.
+
+# ph4k4 | Pho | play, the blessing: in the dark, before the holy water (R142) (its script: serious)
+Feels: calm, a little.
+
+# ph4b1 | Pho | play, the blessing (its script: calm)
+Feels: calm, a little.
+
+# ph4b2 | Pho | play, the blessing (its script: serious)
+Feels: calm, a little.
+
+# ph4b3 | Pho | play, the blessing: his sight shut too long (its script: firm)
+Feels: calm, a little.
+
+# ph4b4 | Pho | play, the blessing: his sight shut too long (its script: serious)
+Feels: calm, a little.
+
+# ph4b5 | Pho | play, the blessing: his sight shut too long (its script: firm)
+Feels: calm, a little.
+
+# ph4b6 | Pho | play, the blessing: the first time he shuts his sight himself (its script: calm)
+Feels: calm, a little.
+
+# ph4b7 | Pho | play, the blessing: a big moment with his sight shut (its script: urgent)
+Feels: concerned, clearly.
+
+# ph4b8 | Pho | play, the blessing: his sight shut and its strain gone, ready to open again (R128) (its script: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# ph4b9 | Pho | play: his sight open, the strain red at its top (R129) (its script: firm)
+Feels: calm, a little.
+
+# ph4f1 | Pho | play, the fight: the large one stands (its script: firm)
+Feels: calm, a little.
+
+# rv4f1 | Ravi | play, the fight: his mother cries out (its script: frightened)
+Feels: frightened, clearly.
+
+# ph4f2 | Pho | play, the fight: the surge, too many (its script: urgent)
+Feels: concerned, clearly.
+
+# ph4f3 | Pho | play, the fight: the gold in the water (its script: firm)
+Feels: calm, a little.
+
+# ml4t1 | Mala | film: the trance (its script: worried)
+Feels: concerned, clearly.
+
+# ml4t2 | Mala | film: the trance (its script: calm)
+Feels: calm, a little.
+
+# rv4t1 | Ravi | film: the trance (its script: frightened)
+Feels: frightened, clearly.
+
+# rv4A1 | Ravi | ending A (its script: frightened)
+Feels: frightened, clearly.
+
+# ml4A1 | Mala | ending A (its script: calm)
+Feels: calm, a little.
+
+# rv4A2 | Ravi | ending A (its script: upset)
+Feels: hurt, a little.
+
+# ph4A1 | Pho | ending A (its script: serious)
+Feels: calm, a little.
+
+# ml4B1 | Mala | ending B (its script: frightened)
+Feels: frightened, clearly.
+
+# ph4B0 | Pho | ending B (its script: firm)
+Feels: calm, a little.
+
+# ml4B2 | Mala | ending B (its script: frightened)
+Feels: frightened, clearly.
+
+# ml4B3 | Mala | ending B (its script: concerned)
+Feels: concerned, a little.
+
+# ph4B1 | Pho | ending B (its script: serious)
+Feels: calm, a little.
+
+# rv4C1 | Ravi | ending C (its script: upset)
+Feels: hurt, a little.
+
+# ph4C1 | Pho | ending C (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# ph4D0 | Pho | ending D (its script: calm)
+Feels: calm, a little.
+
+# rv4D1 | Ravi | ending D (its script: uneasy)
+Feels: uneasy, a little.
+
+# ph4D1 | Pho | ending D (its script: warm)
+Feels: concerned, a trace; polite, a trace.
+
+# rv4R1 | Ravi | every ending, her rise (its script: polite)
+Feels: polite, a little.
+
+# ml4R1 | Mala | every ending, her rise (its script: polite)
+Feels: polite, a little.
+
+# ph4z0 | Pho | the close (its script: calm)
+Feels: calm, a little.
+
+# ml4z1 | Mala | the close (its script: upset)
+Feels: hurt, a little.
+
+# ph4z1 | Pho | the close (its script: serious)
+Feels: calm, a little.

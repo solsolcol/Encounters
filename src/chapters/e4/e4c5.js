@@ -1674,6 +1674,7 @@
       for (const e of EST5.shade) e.m.color.setRGB(e.c.r * H[0], e.c.g * H[1], e.c.b * H[2]);
       if (EST5.glow) EST5.glow(L[3]);
       if (EST5.low) EST5.low(H[3]);
+      if (EST5.hour) EST5.hour(EST5.name);
     }
     /* a model's materials into the long shadow's list, each with its own colour, at once in the hour that stands */
     function shaded5(made) { const K = SHADE_LOOK5[EST5.name] || SHADE_LOOK5.DUSK; for (const im of [].concat(made)) im.traverse(q => { if (!q.isMesh) return;
@@ -1816,6 +1817,7 @@
       EST5.sun.push({ m: atlas, c: new THREE.Color(1, 1, 1) });
       const BAYW = 7.0, mFaceD = B({ color: 0xcfc8b8, fog: true, side: THREE.DoubleSide }); EST5.sun.push({ m: mFaceD, c: mFaceD.color.clone() });
       for (const e of EST5.sun) e.m.color.setRGB(e.c.r * SUN_LOOK5.DUSK[0], e.c.g * SUN_LOOK5.DUSK[1], e.c.b * SUN_LOOK5.DUSK[2]);   // (the hour it opens in)
+      const mBandS = M({ color: 0x8f8a82, roughness: 0.85 });      // (the other blocks' bands, a paint of their own since v35.0: laid aside with them once the real ones stand)
       const slab = (x0, z0, x1, z1, storeys, seed) => {
         const r = rng(seed), L = Math.hypot(x1 - x0, z1 - z0), ax = (x1 - x0) / L, az = (z1 - z0) / L, nb = Math.max(1, Math.round(L / BAYW)), bw = L / nb;
         const P = (u, y, w = 0) => [x0 + ax * u + az * w, y, z0 + az * u - ax * w];
@@ -1827,7 +1829,7 @@
         const top = G + storeys * STOREY, dp = 12;
         /* (the face's depth: each storey's balcony slab standing 0.5 m out of it, and a fin between every second pair of
            homes, ground to roof: seen across the estate a real block's ledges and shadows, not a picture of one) */
-        const along = Math.abs(ax) > 0.5, bxAt = (u, y, w, la, h, ld) => { const c = P(u, y, w); box(mBand, c[0], c[1], c[2], along ? la : ld, h, along ? ld : la); };
+        const along = Math.abs(ax) > 0.5, bxAt = (u, y, w, la, h, ld) => { const c = P(u, y, w); box(mBandS, c[0], c[1], c[2], along ? la : ld, h, along ? ld : la); };
         for (let st = 1; st < storeys; st++) bxAt(L / 2, G + st * STOREY + 0.05, -0.25, L, 0.16, 0.5);
         /* (R108: each balcony's solid parapet, 0.95 m, on its slab's edge, its face a centimetre behind the slab's and the
            fins': the depth a 1980s block's face has, built, where a railing and the homes' lives were painted on the face) */
@@ -1838,7 +1840,7 @@
         quad(mFaceD, [e1[0], G, e1[2]], [b1[0], G, b1[2]], [b1[0], top, b1[2]], [e1[0], top, e1[2]]);
         quad(mFaceD, [e0[0], top, e0[2]], [e1[0], top, e1[2]], [b1[0], top, b1[2]], [b0[0], top, b0[2]]);
         const c0 = P(-0.3, top - 0.1, 0.3), c1 = P(L + 0.3, top - 0.1, 0.3);
-        box(mBand, (c0[0] + c1[0]) / 2, top + 0.5, (c0[2] + c1[2]) / 2, Math.abs(c1[0] - c0[0]) || 0.4, 1.2, Math.abs(c1[2] - c0[2]) || 0.4);
+        box(mBandS, (c0[0] + c1[0]) / 2, top + 0.5, (c0[2] + c1[2]) / 2, Math.abs(c1[0] - c0[0]) || 0.4, 1.2, Math.abs(c1[2] - c0[2]) || 0.4);
       };
       /* (each slab's face turned toward the walkway: P's w is out of its face) */
       slab(36, -30, 36, 22, 6, 28541);          // east, across the pool, its face to the west
@@ -1941,6 +1943,14 @@
       for (const [x, z] of LAMPS) shade(x + 0.1, z - 0.06, 0.9, 0.8);
       for (const [z] of CARS) shade(32.95, z - 0.05, 5.2, 2.6, 0, G + 0.035);
       shade(PG.x + 0.3, PG.z - 0.2, 6.2, 5.8, 0, G + 0.055);
+      /* THE GROUNDS AND THE OTHER BLOCKS AS REAL ONES (v35.0, 30 Dec 2026; Chad's R363: "it must be a total upgrade, even in buildings, floor, wall, environments, objects, props", R344, R346): masters/up/e4c5/condo/condo.py, on these very lines and in these colours, from photographs of the real kind; its light worked out ray by ray (the low sun
+         past our own block, whose long shadow lies over the lawn; its homes' lamps by night). What stands above is laid aside once it has landed, and stays where it is if it never does; the playground, the cars, the palms, the ixora and the lamps are as they were. Its hours are the chapter's own (estateLook5) */
+      if (ctx.props && ctx.props.place) {
+        const old5 = new Set([mGrass, mPaver, mEdge, mKerb, mRoad, mLine, mEpdm, mEpdmG, mMulch, mDeck, mCoping, mWater, atlas, mFaceD, mBandS, mLow]);
+        const HOUR5 = { DUSK: { amb: [2.3, 2.25, 2.4], sun: 0.56, night: 0.3, lamps: 0.6 }, EVENING: { amb: [0.8, 0.88, 1.2], sun: 0, night: 0.9, lamps: 1 }, NIGHT: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, TRANCE: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, DAY: { amb: [1.7, 1.7, 1.72], sun: 0.35, night: 0, lamps: 0 } };
+        ctx.props.place(world, 'ph_condo', { light: ['ph_condoa', 'ph_condob'], night: ['ph_condoan', 'ph_condobn'], shade: 'ph_condos', env: 'ph_condoenv', sun: [-26, 8.6, 5.5], warm: [1, 0.80, 0.56], power: 3.6, top: 1.6, nightTop: 1.0,
+          with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old5.has(o.material)) L.push(o); }); return L; }, then: (g, U) => { EST5.hour = (n) => U.hour(HOUR5[n] || HOUR5.DUSK); EST5.hour(EST5.name); } });
+      }
     }
     /* ================================================================ THE LIFT CAR (the opening film: through his eyes,
        no chapter has stood him in one). Behind the walkway's end wall: brushed steel, a grey rubber floor, a lit panel

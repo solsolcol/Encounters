@@ -1,0 +1,18 @@
+{
+ "about": "whose faces this chapter has (chapters/e5c4.json says what each word means). Grandmaster Pho (his two bodies wear the one face), Mala. Ravi's face moves too, but not his lips: his moustache hides the line between them from the tools, so his lines are not made",
+ "talk": "masters/v34.0/faces/talk/e4c4.json",
+ "heads": {
+  "pho": {
+   "lines": "ph",
+   "glb": "phohf",
+   "marks": "masters/v34.0/faces/rig/eyes/pho-lm.npy",
+   "mouth": "0.85"
+  },
+  "mala": {
+   "lines": "ml",
+   "glb": "p44malahf",
+   "marks": "masters/v34.0/faces/rig/eyes/mala-lm.npy",
+   "mouth": "0.79"
+  }
+ }
+}

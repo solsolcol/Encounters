@@ -99,7 +99,7 @@
     /* ---------------------------------------------------------------- a line said by one of them (v11.4: he talks
        from its own start and rests after it); `face`: the speaker turns his head to the lens while he says it */
     function say(name, P, face = true) {
-      queueLine(name, () => { if (P) { talk(P, SECS[name] || 2.5); if (face) { gaze(P, 'lens', { reach: 0.6, secs: 0.8 }); after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null); }); } } });
+      queueLine(name, () => { if (FACES44) FACES44.say(name); if (P) { talk(P, SECS[name] || 2.5); if (face) { gaze(P, 'lens', { reach: 0.6, secs: 0.8 }); after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null); }); } } });
     }
     /* (R101) his teacher's word to a peek in the history, "Not yet. First, we listen.": said at the NEXT PAUSE between
        lines, never behind the rest of what is queued (a source's lines run to twenty seconds and more; a word that late

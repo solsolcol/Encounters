@@ -1,0 +1,331 @@
+[
+ {
+  "scene": "e4c4",
+  "lines": [
+   {
+    "key": "rv4o1",
+    "text": "[respectful] Grandmaster. Thank you for coming. Please, come in.",
+    "tag": "polite",
+    "where": "opening film"
+   },
+   {
+    "key": "ph4h0",
+    "text": "[calm] First, learn her story. Talk to her family, and look around her home. Then tell me what you learned.",
+    "tag": "calm",
+    "where": "play, history"
+   },
+   {
+    "key": "rv4h1",
+    "text": "[weary] Seven years. She just... stopped walking properly. First a cane, then this chair.",
+    "tag": "tired",
+    "where": "play, history"
+   },
+   {
+    "key": "rv4h2",
+    "text": "[frustrated] Neurologist, orthopaedic, the MRI, the nerve tests. Everything normal. They said maybe her age.",
+    "tag": "impatient",
+    "where": "play, history"
+   },
+   {
+    "key": "ml4h1",
+    "text": "[tired] We went everywhere. Temple priests, a Chinese medium, an ustaz, a Thai monk in Golden Mile. Everyone tried. Everyone said something different. Nothing changed.",
+    "tag": "tired",
+    "where": "play, history"
+   },
+   {
+    "key": "ml4h2",
+    "text": "[proud] That's Amma. For twenty years, at the festival, Amman came to her. Kali Amman. Everyone came to ask her.",
+    "tag": "proud",
+    "where": "play, history"
+   },
+   {
+    "key": "ml4h3",
+    "text": "[sad] After Appa passed, she stopped. She said she was tired. She never went back.",
+    "tag": "pained",
+    "where": "play, history"
+   },
+   {
+    "key": "ph4h1",
+    "text": "[warm] Good. Now you know her story. Always learn the story first, before you use your Spirit Vision.",
+    "tag": "warm",
+    "where": "play, history"
+   },
+   {
+    "key": "ph4h2",
+    "text": "[gentle] Not yet. First, we listen.",
+    "tag": "gentle",
+    "where": "play, history: he opens his sight before he has listened"
+   },
+   {
+    "key": "ph4s0",
+    "text": "[calm] Now open your Spirit Vision, the way I taught you. Look at each spirit in this room. Only look.",
+    "tag": "calm",
+    "where": "play, the sight"
+   },
+   {
+    "key": "ph4s1",
+    "text": "[calm] Good. Now close it. Kept open too long, it will overwhelm you.",
+    "tag": "calm",
+    "where": "play, the sight"
+   },
+   {
+    "key": "ph4s2",
+    "text": "[serious] A spirit is sitting on her back. I believe it is why these years have been so hard.",
+    "tag": "serious",
+    "where": "play, the sight"
+   },
+   {
+    "key": "ph4s3",
+    "text": "[serious] She served Mae Kali. Past karma, and matters left unresolved: it has stayed with her, and pressed on her.",
+    "tag": "serious",
+    "where": "play, the sight"
+   },
+   {
+    "key": "ph4s4",
+    "text": "[calm] I will bless her, and release the spirit on her back. Take the holy water, and keep the green spirits away from her.",
+    "tag": "calm",
+    "where": "play, the sight"
+   },
+   {
+    "key": "ph4b0",
+    "text": "[gentle] Please light her lamp. Let her goddess see what we do.",
+    "tag": "gentle",
+    "where": "play, the blessing"
+   },
+   {
+    "key": "ph4k1",
+    "text": "[calm] Over many years, Amma served as Mae Kali's medium. She helped many people.",
+    "tag": "calm",
+    "where": "play, the blessing: in the dark, before the holy water (R142)"
+   },
+   {
+    "key": "ph4k2",
+    "text": "[serious] In helping them, she involved herself in their karma.",
+    "tag": "serious",
+    "where": "play, the blessing: in the dark, before the holy water (R142)"
+   },
+   {
+    "key": "ph4k3",
+    "text": "[serious] Sometimes, after she helped someone, their karmic creditors came after her instead.",
+    "tag": "serious",
+    "where": "play, the blessing: in the dark, before the holy water (R142)"
+   },
+   {
+    "key": "ph4k4",
+    "text": "[serious] Their karmic debt is still unresolved. That is why the green spirits are going after Amma.",
+    "tag": "serious",
+    "where": "play, the blessing: in the dark, before the holy water (R142)"
+   },
+   {
+    "key": "ph4b1",
+    "text": "[calm] I am closing your Spirit Vision. Breathe.",
+    "tag": "calm",
+    "where": "play, the blessing"
+   },
+   {
+    "key": "ph4b2",
+    "text": "[serious] Not him. The pale blue spirit is her husband. Only flick the holy water at the green spirits.",
+    "tag": "serious",
+    "where": "play, the blessing"
+   },
+   {
+    "key": "ph4b3",
+    "text": "[firm] Open your Spirit Vision! The green spirits are coming for her.",
+    "tag": "firm",
+    "where": "play, the blessing: his sight shut too long"
+   },
+   {
+    "key": "ph4b4",
+    "text": "[serious] Open your Spirit Vision now. You cannot stop what you cannot see.",
+    "tag": "serious",
+    "where": "play, the blessing: his sight shut too long"
+   },
+   {
+    "key": "ph4b5",
+    "text": "[firm] Open your Spirit Vision, and flick the holy water at the green spirits!",
+    "tag": "firm",
+    "where": "play, the blessing: his sight shut too long"
+   },
+   {
+    "key": "ph4b6",
+    "text": "[calm] Good. Breathe. Now open it again. They are still coming.",
+    "tag": "calm",
+    "where": "play, the blessing: the first time he shuts his sight himself"
+   },
+   {
+    "key": "ph4b7",
+    "text": "[urgent] Open it, now!",
+    "tag": "urgent",
+    "where": "play, the blessing: a big moment with his sight shut"
+   },
+   {
+    "key": "ph4b8",
+    "text": "[gentle] When you feel better, open your Spirit Vision again.",
+    "tag": "gentle",
+    "where": "play, the blessing: his sight shut and its strain gone, ready to open again (R128)"
+   },
+   {
+    "key": "ph4b9",
+    "text": "[firm] You're losing control, close your Spirit Vision, and re-open it again.",
+    "tag": "firm",
+    "where": "play: his sight open, the strain red at its top (R129)"
+   },
+   {
+    "key": "ph4f1",
+    "text": "[firm] That big one is strong. Keep flicking the holy water at it until it goes.",
+    "tag": "firm",
+    "where": "play, the fight: the large one stands"
+   },
+   {
+    "key": "rv4f1",
+    "text": "[panicked] Amma! What's happening to her?",
+    "tag": "frightened",
+    "where": "play, the fight: his mother cries out"
+   },
+   {
+    "key": "ph4f2",
+    "text": "[urgent] Call out to Luang Phor Phiboon, now!",
+    "tag": "urgent",
+    "where": "play, the fight: the surge, too many"
+   },
+   {
+    "key": "ph4f3",
+    "text": "[firm] Luang Phor Phiboon is with you. Flick the golden water at the green spirits!",
+    "tag": "firm",
+    "where": "play, the fight: the gold in the water"
+   },
+   {
+    "key": "ml4t1",
+    "text": "[worried] Amma?",
+    "tag": "worried",
+    "where": "film: the trance"
+   },
+   {
+    "key": "ml4t2",
+    "text": "[awed] It's Amman.",
+    "tag": "calm",
+    "where": "film: the trance"
+   },
+   {
+    "key": "rv4t1",
+    "text": "[panicked] Stop it! You're hurting her!",
+    "tag": "frightened",
+    "where": "film: the trance"
+   },
+   {
+    "key": "rv4A1",
+    "text": "[panicked] Let go of me! Amma! Amma!",
+    "tag": "frightened",
+    "where": "ending A"
+   },
+   {
+    "key": "ml4A1",
+    "text": "[frantic] Stop it! Both of you, stop!",
+    "tag": "calm",
+    "where": "ending A"
+   },
+   {
+    "key": "rv4A2",
+    "text": "[tearful] Amma...",
+    "tag": "upset",
+    "where": "ending A"
+   },
+   {
+    "key": "ph4A1",
+    "text": "[serious] You protected the blessing. You forgot her son. His fear was only love.",
+    "tag": "serious",
+    "where": "ending A"
+   },
+   {
+    "key": "ml4B1",
+    "text": "[shocked] What are you doing?",
+    "tag": "frightened",
+    "where": "ending B"
+   },
+   {
+    "key": "ph4B0",
+    "text": "[fierce] Go away, now!",
+    "tag": "firm",
+    "where": "ending B"
+   },
+   {
+    "key": "ml4B2",
+    "text": "[frightened] Amma!",
+    "tag": "frightened",
+    "where": "ending B"
+   },
+   {
+    "key": "ml4B3",
+    "text": "[concerned] Are you alright?",
+    "tag": "concerned",
+    "where": "ending B"
+   },
+   {
+    "key": "ph4B1",
+    "text": "[serious] Your part was the holy water, and keeping the spirits away from her. The work was mine. Today you were lucky.",
+    "tag": "serious",
+    "where": "ending B"
+   },
+   {
+    "key": "rv4C1",
+    "text": "[tearful] I'm here, Amma. I'm right here.",
+    "tag": "upset",
+    "where": "ending C"
+   },
+   {
+    "key": "ph4C1",
+    "text": "[warm] You saw what was there, and you told him only what you knew. Nothing more.",
+    "tag": "warm",
+    "where": "ending C"
+   },
+   {
+    "key": "ph4D0",
+    "text": "[calm] Ravi. Hold her hand.",
+    "tag": "calm",
+    "where": "ending D"
+   },
+   {
+    "key": "rv4D1",
+    "text": "[nervous] Okay. Okay. I've got you, Amma.",
+    "tag": "uneasy",
+    "where": "ending D"
+   },
+   {
+    "key": "ph4D1",
+    "text": "[warm] You kept your place. That is where it starts. But there were two people afraid in this room, and you are the one who could see.",
+    "tag": "warm",
+    "where": "ending D"
+   },
+   {
+    "key": "rv4R1",
+    "text": "[astonished] Amma... you're standing. After all these years!",
+    "tag": "polite",
+    "where": "every ending, her rise"
+   },
+   {
+    "key": "ml4R1",
+    "text": "[amazed] Unbelievable... Amma, you're on your feet!",
+    "tag": "polite",
+    "where": "every ending, her rise"
+   },
+   {
+    "key": "ph4z0",
+    "text": "[calm] May all beings, without limit, without end, have a share in the merit just now made: those I have seen, and those I have never seen.",
+    "tag": "calm",
+    "where": "the close"
+   },
+   {
+    "key": "ml4z1",
+    "text": "[tearful] Slowly, Amma. Slowly.",
+    "tag": "upset",
+    "where": "the close"
+   },
+   {
+    "key": "ph4z1",
+    "text": "[serious] Keep seeing her doctors. What happened tonight is what happened tonight. It is not a promise.",
+    "tag": "serious",
+    "where": "the close"
+   }
+  ]
+ }
+]

@@ -29,8 +29,9 @@
       const st = getState();
       const now = wallNow(), raw = lastWall0 ? Math.max(0, now - lastWall0) : 0, wdt = Math.min(0.25, raw); lastWall0 = now;
       wallClock.t += wdt;
-      peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { crownTick(wdt); oppRidePlay(); peopleLevels(); lodTick(); }
+      if (FACES44) FACES44.before(); peopleTick(wdt, st !== 'cine');                // (their faces: c_zface.js)
+      if (st !== 'cine') { crownTick(wdt); oppRidePlay(); if (FACES44) FACES44.near(); peopleLevels(); if (FACES44) FACES44.mid(); lodTick(); }
+      if (FACES44) FACES44.play(wdt, st);
       decideLook(now, st);
       /* the room's own motion runs under a film too (the fan, the lamp's flames, the photograph's glass) */
       fanTick(wdt); lampTick(wdt, wallClock.t); fogTick(wdt);
@@ -122,7 +123,7 @@
          across the estate. The world is ready now only when every body is and no model is still being unpacked, so all
          of it is done under the curtain and warmed with the rest before the black lifts (v14.15: nothing heavy while the
          world is on screen). A model that never lands holds it six quiet seconds at most (the engine's own rule)) */
-      ready: () => parsePend === 0 && people.every(P => P.ready),
+      ready: () => parsePend === 0 && people.every(P => P.ready) && (!FACES44 || FACES44.stand()),
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

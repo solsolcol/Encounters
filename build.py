@@ -829,6 +829,9 @@ ASSETS = {
     'p4mala':       ('assets/p4mala.glb', True, False),     # Mala, her daughter, about 45: a salwar kameez
     'p4malam':      ('assets/p4malam.glb', True, False),
     'p4malah':      ('assets/p4malah.glb', True, False),
+    'p44ravihf':    ('assets/p44ravihf.glb', True, False),     # Ravi's FULL body with a face that looks, blinks and feels (his moustache hides the line of his lips from the tools): p4ravihf.glb's face on p4ravih.glb's own body, point for point (tools/face/restwhole.mjs)
+    'p44malahf':    ('assets/p44malahf.glb', True, False),     # Mala's FULL body with a face that moves (v35.0, 29 Dec 2026, R307): p4malah.glb itself, at rest the same to the point; tools/face/headone.sh
+    'p44faces':     ('assets/faces-e4c4.json', True, False),     # every line's face in this chapter: the lips from its own words, a recorded performance under it (notes/e4c4.txt); masters/v34.0/faces/chapter.sh e4c4
     'p4oppress':    ('assets/p4oppress.glb', True, False),     # the spirit on her back (crimson in the vision): gaunt, crouched, clinging
     'p4wander':     ('assets/p4wander.glb', True, False),     # the wanderers (green in the vision): low and crawling, hungry, come for a share of merit
     'p4large':      ('assets/p4large.glb', True, False),     # the large wanderer, hunched and tall
@@ -886,7 +889,7 @@ ASSETS = {
     'w4t_murugan':  ('assets/w4t_murugan.jpg', True, False),     # Kartikeya (Murugan), gouache on mica (Wellcome V0046230)
     'w4t_appa':     ('assets/w4t_appa.jpg', True, False),     # Appa's photograph: the game's own Appa, head and shoulders
     'w4t_oldphoto': ('assets/w4t_oldphoto.jpg', True, False),     # her old photograph: a young woman in a yellow sari in trance at a temple festival, 1980s print (GPT Image 2.6, job 013ca386-de47-4e8f-9826-c6e888e14a0e)
-    'w4t_oldphotofull': ('assets/w4t_oldphotofull.jpg', True, False),     # the same picture whole at its master's own size (1168 x 880, the GPT Image output's bytes unchanged), drawn only when he looks at it (R50: kit.picture)
+    'w4t_oldphotofull':('assets/w4t_oldphotofull.jpg', True, False),     # the same picture whole at its master's own size (1168 x 880, the GPT Image output's bytes unchanged), drawn only when he looks at it (R50: kit.picture)
     # e4c4: the holy water's inventory picture, painted in the style of Chad's own (GPT Image 2.6 at high quality, job
     # 18b6a0ff-435b-4e06-8c03-1402bf0f66c2: his torch and amulet icons as the style references, the bowl's own reference on
     # white, masters/v27.0/props/refs/waterbowl-1024.jpg, as the object; the master at 1024, masters/v27.0/icons)
@@ -1415,13 +1418,14 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e4c3 keys <<<
            # >>> e4c4 keys (masters/v27.0/keys.py) >>>
            'p4amma', 'p4ammam', 'p4ammah', 'p4ravi', 'p4ravim', 'p4ravih', 'p4mala', 'p4malam', 'p4malah',
-           'p4oppress', 'p4wander', 'p4large', 'p4appa', 'w4wheelchair', 'w4prayershelf', 'w4vilakku', 'w4waterbowl',
-           'w4bigbowl', 'w4sofa', 'w4cabinet', 'w4dintable', 'w4dinechair', 'w4framesmall', 'w4hugger', 'w4folder',
-           'w4gate', 'w4frameport', 'w4armchair', 'w4tubelight', 'w4tvconsole', 'w4stool', 'w4standfan',
-           'w4shoerack', 'w4tulsi', 'w4doorleaf', 'w4fridge', 'w4pilltray', 'w4clock', 'w4phonetable', 'w4bed',
-           'w4commode', 'w4poles', 'w4thoranam', 'w4altartray', 'w4coffee', 'w4garland', 'w4angsana', 'w4foxpalm',
-           'w4streetlamp', 'w4bougain', 'w4corrpots', 'w4bicycle', 'w4clothesrack', 'w4t_kali', 'w4t_ganesha',
-           'w4t_murugan', 'w4t_appa', 'w4t_oldphoto', 'w4t_oldphotofull', 'iconwater',
+           'p44ravihf', 'p44malahf', 'p44faces', 'p4oppress', 'p4wander', 'p4large', 'p4appa', 'w4wheelchair',
+           'w4prayershelf', 'w4vilakku', 'w4waterbowl', 'w4bigbowl', 'w4sofa', 'w4cabinet', 'w4dintable',
+           'w4dinechair', 'w4framesmall', 'w4hugger', 'w4folder', 'w4gate', 'w4frameport', 'w4armchair',
+           'w4tubelight', 'w4tvconsole', 'w4stool', 'w4standfan', 'w4shoerack', 'w4tulsi', 'w4doorleaf', 'w4fridge',
+           'w4pilltray', 'w4clock', 'w4phonetable', 'w4bed', 'w4commode', 'w4poles', 'w4thoranam', 'w4altartray',
+           'w4coffee', 'w4garland', 'w4angsana', 'w4foxpalm', 'w4streetlamp', 'w4bougain', 'w4corrpots', 'w4bicycle',
+           'w4clothesrack', 'w4t_kali', 'w4t_ganesha', 'w4t_murugan', 'w4t_appa', 'w4t_oldphoto', 'w4t_oldphotofull',
+           'iconwater',
            # <<< e4c4 keys <<<
            # >>> e4c5 keys (masters/v28.0/keys.py) >>>
            'p5zavier', 'p5zavierh', 'w5nagastaff', 'p5portpho', 'p5portzav', 'p5togwide', 'p5icofire', 'p5icoshock',
