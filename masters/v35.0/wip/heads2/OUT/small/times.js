@@ -1,5 +1,0 @@
-const res = {}, WHO = typeof FACES52 !== 'undefined' ? ['darren'] : ['desmond', 'lily', 'pim'], L = typeof FACES52 !== 'undefined' ? ['open', 'turn', 'call', 'teach', 'endA', 'endB', 'endC', 'endD'] : ['open', 'door', 'lift', 'endA', 'endB', 'endC', 'endD'];
-for (const k of L) { const [X, T] = FILM(k), t = {}; for (const n in T) if (Number.isFinite(T[n])) t[n] = +T[n].toFixed(4); const end = T.end != null ? T.end : T.stop, segs = [], starts = [], vis = Object.fromEntries(WHO.map(w => [w, []])), looks = {}; let sg = null; t.end = end;
-  for (let u = 0; u < end; u += 0.1) { X.frame(u); if (F1.seg !== sg) { sg = F1.seg; segs.push([+u.toFixed(2), sg]); } const st = JSON.stringify(F1.starts || null); if (!starts.length || starts[starts.length - 1][1] !== st) starts.push([+u.toFixed(2), st]);
-    for (const w of WHO) { const P = cast[w], on = !!(P && P.ready && !P.hidden && P.group.visible), v = vis[w]; if (!v.length || v[v.length - 1][1] !== on) v.push([+u.toFixed(2), on]); if (!on) continue; const s = 'null', z = looks[w] || (looks[w] = []); if (!z.length) z.push([+u.toFixed(2), s]); } }
-  res[k] = { T: t, end, segs, starts, vis, looks }; } return res;

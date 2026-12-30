@@ -1,0 +1,12 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -24621,6 +24621,9 @@
+       vc.layers.set(VIS_LAYER);
+       renderer.setRenderTarget(fx.state.spirit); scene.background = null;
+       try { warmGeometry(renderer, scene, vc, true); } finally { scene.background = bg; renderer.setRenderTarget(prev); }
++      /* v35.0 (28 Dec 2026, R157: "do not cause sudden stutter, pauses or performance drops"; tools/probes/glstate.mjs): AND THE WORLD ITSELF, AND HIS HANDS, ONCE INTO THE TARGETS THE OPEN SIGHT DRAWS THEM INTO. Their programs for those targets were made above, but a phone whose browser draws through Vulkan builds what it needs for a program
++         in a target on the frame that first draws it there: with the sight opened in episode 5 chapter 4's film at the fence, thirty-one things at once. Into one pixel, whatever is hidden shown, like every drawing here */
++      try { renderer.setRenderTarget(fx.state.world); warmGeometry(renderer, scene, camera, true, true); renderer.setRenderTarget(fx.state.hands); warmGeometry(renderer, vmScene, vmCam, true); } finally { renderer.setRenderTarget(prev); }
+     }
+   } catch {}
+   /* v33.0 (R40 of episode 5 chapter 5, 21 Dec 2026: "There is an extremely long pause and stutter at the opening intro
