@@ -244,7 +244,7 @@ export function filmLife(THREE, K) {
     } else if (S.foc != null && K.focus) { S.foc = null; S.pull = 0; K.focus(null); }
 
     /* the difference, laid in the world on the lens as it stands: whatever stands above it in the rig, and however it is turned; an added picture's lens whole */
-    const dy = turnTo(y0, R.yaw), dp = R.pitch - p0, o = S.out; o[0] = R.x - b.x; o[1] = R.y - b.y; o[2] = R.z - b.z; o[3] = dy; o[4] = dp; o[5] = R.roll; if (!o.some(v => v !== 0) && !X) { if (!marked.length) return false; M0.copy(camera.matrixWorld); I0.copy(camera.matrixWorldInverse); lights.length = lamps.length = 0; S.laid = true; return true; }      // (the lens as the film has it, and somebody on their mark)
+    const dy = turnTo(y0, R.yaw), dp = R.pitch - p0, o = S.out; o[0] = R.x - b.x; o[1] = R.y - b.y; o[2] = R.z - b.z; o[3] = dy; o[4] = dp; o[5] = R.roll; if (!o.some(v => v !== 0) && !X && fov === camera.fov) { if (!marked.length) return false; M0.copy(camera.matrixWorld); I0.copy(camera.matrixWorldInverse); lights.length = lamps.length = 0; S.laid = true; return true; }      // (the lens as the film has it, and somebody on their mark)
     M0.copy(camera.matrixWorld); I0.copy(camera.matrixWorldInverse);
     if (X) Mr.makeRotationY(R.yaw).multiply(Mq.makeRotationX(R.pitch)).multiply(Mz.makeRotationZ(R.roll)).setPosition(R.x, R.y, R.z);
     else { Mr.makeRotationAxis(ax.set(Math.cos(y0), 0, -Math.sin(y0)), dp).premultiply(Mq.makeRotationY(dy)); Mq.copy(camera.matrixWorld).setPosition(0, 0, 0); Mr.multiply(Mq).multiply(Mz.makeRotationZ(R.roll)).setPosition(R.x, R.y, R.z); }
