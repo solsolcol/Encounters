@@ -8,7 +8,8 @@ lum = lambda v: v @ A([.2126, .7152, .0722]); enc = lambda v: np.where(v <= .003
 def his(c): x = c * 1.42 / .6; return enc(np.clip((x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081), 0, 1))
 def film(c): x = np.clip(((np.log2(np.maximum(c, 1e-10)) + 2.473931) * 1.2 - 2.473931 + 12.47393) / 16.499999, 0, 1); return enc(np.clip(15.5 * x ** 6 - 40.14 * x ** 5 + 31.96 * x ** 4 - 6.868 * x ** 3 + .4298 * x ** 2 + .1191 * x - .00232, 0, 1) ** 2.2)
 def wanted(d): return np.where(d < .2, d + .015 * (1 - d / .2), .2 + (d - .2) * .7)
-airs, blob = [], b''
+airs, blob = [], b''; GDS = json.load(open(f'{R}/tools/place/gaffer/{CH}.json')) if os.path.exists(f'{R}/tools/place/gaffer/{CH}.json') and not os.environ.get('NOGAFFER') else {}
+hexl = lambda h: A([(lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); tone1 = lambda h: hexl(h) / max(.05, float(lum(hexl(h))))
 for n in sorted(J, key=int):
     if (WANT and n not in WANT) or not os.path.exists(f'{D}/{n}.film.npz'): continue
     keep = sys.argv; sys.argv = ['x', D, n]; G = runpy.run_path(f'{R}/tools/stage/filmroom.py', run_name='x'); sys.argv = keep; W, H, CF, CI, LV, T, even, eyes, three, sky, gnd, WAY = (G[k] for k in ('W', 'H', 'CF', 'CI', 'LV', 'T', 'even', 'eyes', 'three', 'sky', 'gnd', 'WAY')); F = np.load(f'{D}/{n}.film.npz'); names = [k.split('|')[0] for k in F.files if k.endswith('|air')]; SHEET = any(k.endswith('|sheet') for k in F.files); full = np.zeros((H, W), bool)
@@ -44,7 +45,50 @@ for n in sorted(J, key=int):
     groups = sorted(groups, key=lambda q: -q['n']); groups = [q for q in groups if q['n'] >= 3 or q is groups[0]][:4] or [{'f': [], 'n': 1, 'x': eyes.tolist(), 'e_': [1.0], 'r_': [[1.0] * len(LV)]}]
     for q in groups: q['e'] = float(np.median(q['e_'])); q['r'] = [float(v) for v in np.median(np.array(q['r_']).reshape(len(q['r_']), -1), 0)]; q['f'] = sorted(set(q['f']), key=q['f'].index)
     hours = []; WT0, eyes0 = WT, eyes
+    # A SCENE LIT AS A FILM IS (Chad's R358, R359, 30 Dec 2026: "Cant you add more atmsopheric lighting to elevate the look? Like a wong kar wai movie"; tools/place/gaffer/, src/place/gaffer.mjs): an hour of the place that has a lighting design takes that and nothing of what stands above: its lamps' own light, and as much as it says (`base`: how much, and in which colour)
+    # of the sky, of what is drawn giving light, of his lamps, of his sun. Not measured against how bright his picture was: 1 stands as `mid` on a grey card. A group's strength (`x`) and colour may be changed there without Blender working it out again
+    def designed(gd, gz, wt9, rr9):
+        Q9 = np.load(gz); LS = [str(g) for g in Q9['groups']]; now9 = {q['g']: q['c'] for q in gd['lamps']}; X = gd.get('x', {}); k9 = {g: (tone1(now9.get(g, c)) / np.maximum(tone1(str(c)), 1e-3)).astype(np.float32) * float(X.get(g, 1)) for g, c in zip(LS, Q9['cs'])}; cut9 = {g: float((gd.get('spill') or {}).get(g, {'key': .4, 'rim': .5}.get(g, 1))) for g in LS}; cutA = {g: {'key': .22, 'rim': .12}.get(g, 1) for g in LS};      # (a face's own lamp is flagged off the wall behind it, as on a set; and hardly told to the air: whoever it is for gets it from where it hangs, with a lit side and a dark one)
+        bs = gd.get('base', {}); parts = []
+        # (each kind keeps its own lamps' natural shares; a kind is as strong as `base` says where it stands strongest: the sky by its window, his sun where it falls, a lamp in its pool. Told by the mean, a sun that touches one tile in fifty burnt it white)
+        kinds = {}
+        for k in names: kinds.setdefault(k if k in bs else 'sky' if k == 'sky' else 'drawn' if k == 'drawn' else 'sun' if LV[int(k[1:].split('+')[0])][0] == 0 else 'own', []).append((k, 1.0 if k in ('sky', 'drawn') else max(.02, float(np.mean([rr9[int(i)] for i in k[1:].split('+')])))))
+        for kd, ks in kinds.items():
+            b = bs.get(kd); b = [b] if isinstance(b, (int, float)) else b
+            if not b or not b[0]: continue
+            v9 = sum(lum(at(L[k])) * r for k, r in ks); o9 = np.argsort(v9); cw = np.cumsum(wt9[o9]) / wt9.sum(); q95, q99 = (float(v9[o9][min(len(o9) - 1, int(np.searchsorted(cw, q)))]) for q in (.95, .992)); ref = max(q95, .4 * q99)
+            if ref < 1e-5: continue
+            parts += [(k, float(b[0]) / ref * r, tone1(b[1]).astype(np.float32) if len(b) > 1 else None) for k, r in ks]
+        take = lambda v, c: v if c is None else lum(v)[..., None] * c
+        E = sum((np.where(full[..., None], Q9[f'G{g}|sheet'].astype(np.float32), 0) * k9[g] * cut9[g] for g in LS), np.zeros((H, W, 3), np.float32)) + sum(take(L[k], c) * w for k, w, c in parts) if SHEET else None
+        V = sum((Q9[f'G{g}|air'].astype(np.float32) * k9[g] * cutA[g] for g in LS), np.zeros_like(F[names[0] + '|air'], np.float32)) + sum(take(F[k + '|air'].astype(np.float32), c) * w for k, w, c in parts); fw, fc = gd.get('fill', [.07, '#4a6a78']); fc = tone1(fc); kv = (.5 + .5 * WAY[:, 1])[None, :, None]; V = V + fc * fw * (.75 + .25 * kv); kn = float(gd.get('knee', 5)); soft9 = lambda v: v * (lambda l: np.where(l > kn, kn + (l - kn) / (1 + (l - kn) / (kn * .9)), l) / np.maximum(l, 1e-9))(lum(v))[..., None]
+        if SHEET: E = soft9(np.maximum(clean(E, full), 0) + fc * fw * (.75 + .25 * up) * (.35 + .65 * ao))
+        g0, g1 = .01, 400.0
+        for _ in range(44):
+            g = math.sqrt(g0 * g1)
+            if float(film(np.float64(.4 * g / math.pi))) < float(gd.get('mid', .27)): g0 = g
+            else: g1 = g
+        return (E * g if SHEET else None), soft9(V) * g, g, parts
+    def sheet9(E, f, sm=None):
+        S9 = E.sum(-1); top = max(1e-4, float(np.percentile(S9[full], 99.8))); r9 = np.stack([E[..., 0], E[..., 2]], 2) / np.maximum(S9, 1e-6)[..., None]
+        for x, y, w, h in CI:
+            for c in (0, 1): r9[y:y + h, x:x + w, c] = gaussian_filter(r9[y:y + h, x:x + w, c], 2.5, mode='nearest')
+        Y9 = np.clip(np.sqrt(np.clip(S9 / top, 0, 1)) * 255 + np.random.default_rng(7).random(S9.shape), 0, 255); Y9[~on] = 0; r9[~on] = 0; Image.fromarray(np.dstack([Y9, r9[..., 0] * 255 + .5, r9[..., 1] * 255 + .5, np.full(S9.shape, 255.0) if sm is None else sm]).clip(0, 255).astype(np.uint8), 'RGBA').save(f, lossless=True, quality=int(os.environ.get('WEBPQ', 70)), method=int(os.environ.get('WEBPM', 4)), exact=True); return top
+    def air9(V, hi, eyes):
+        q14 = A([1 / 15] * 6 + [3 / 40] * 8); C = (V * q14[None, :, None]).sum(1); l_ = lum(V); d = 1.5 * (l_[..., None] * q14[None, :, None] * WAY[None]).sum(1) / np.maximum(lum(C), 1e-7)[:, None]; ln = np.linalg.norm(d, axis=1); d *= np.minimum(1, .985 / np.maximum(ln, 1e-6))[:, None]; nx, ny, nz = (int(v) for v in F['n3']); good = (F['ins'] <= 3).reshape(nz, ny, nx); q = np.concatenate([C, d], 1).reshape(nz, ny, nx, 6).astype(np.float64); q[~good] = 0; ok = good.astype(np.float64)
+        for _ in range(12):
+            if (ok > 0).all(): break
+            s9, w9 = np.zeros_like(q), np.zeros_like(ok)
+            for ax in range(3):
+                for sh in (1, -1):
+                    r = np.roll(q * ok[..., None], sh, ax); t = np.roll(ok, sh, ax); e = [slice(None)] * 3; e[ax] = 0 if sh == 1 else -1; r[tuple(e)] = 0; t[tuple(e)] = 0; s9 += r; w9 += t
+            nw_ = (ok == 0) & (w9 > 0); q[nw_] = s9[nw_] / w9[nw_][:, None]; ok[nw_] = 1
+        C, d = q[..., :3], q[..., 3:]; sc = max(1e-4, float(np.percentile(C.max(3), 99.8))); a8 = np.concatenate([np.sqrt(np.clip(C / sc, 0, 1)) * 255 + .5, np.full(C.shape[:3] + (1,), 255.0), d * 127.5 + 128, np.full(C.shape[:3] + (1,), 255.0)], 3).clip(0, 255).astype(np.uint8); b = b''
+        for c in range(8): a = a8[..., c].astype(np.int16); de = a.copy(); de[..., 1:] = a[..., 1:] - a[..., :-1]; b += (de & 255).astype(np.uint8).tobytes()
+        ix = np.clip(((eyes - F['lo']) / float(F['c3'])).astype(int), 0, A([nx - 1, ny - 1, nz - 1])); return b, {'p': int(n), 'h': hi, 'n': [nx, ny, nz], 'c': round(float(F['c3']), 5), 'lo': [round(float(v), 3) for v in F['lo']], 'sc': round(sc, 5), 'nw': round(float(np.mean(lum(C[ix[:, 2], ix[:, 1], ix[:, 0]]))), 5)}
+    def dress9(gd, nm, g, base): return {**base, 'dr': 1, 'G': round(g, 4), 'Q': gd.get('floor', .35), 'look': {'name': nm, 'lamps': [{k: v for k, v in {**q, 'w': round(q['w'] * float(gd.get('x', {}).get(q['g'], 1)), 3)}.items() if k not in ('note', 'for')} for q in gd['lamps']], **{k: gd[k] for k in ('haze', 'fog', 'folk', 'wet', 'grade', 'pho') if k in gd}}}
     for hi, gq in enumerate(groups):
+        blob0 = blob
         eyes = np.array(gq['x'], np.float64).reshape(-1, 3); WT = AR * far2(eyes); m = {k: av(lum(at(L[k]))) for k in names}; p = [av(lum(o)) for o in own]; comp = sum(p[i] for i in range(len(LV)) if near[i])
         ra = ratios(gq['e'], gq['r']); w_ = {k: wt[k] * ra[k] for k in names}; ow = [o * r for o, r in zip(own, gq['r'])]; ev_, e6 = ev * gq['e'], even * gq['e']; y0 = lum(ev_ + sum(ow, np.zeros_like(ev))); sun = sum((o for o, l in zip(ow, LV) if l[0] == 0), np.zeros_like(ev)); PH = P_ if hi == 0 else {**P_, **(PLAN.get(f'{n}.{hi}', {}))}
         E = sum(L[k] * w_[k] for k in names); E = np.maximum(clean(E, full) if SHEET else E, 0)
@@ -64,7 +108,7 @@ for n in sorted(J, key=int):
                 q9 = r9[y:y + h, x:x + w]
                 for c in (0, 1): q9[..., c] = gaussian_filter(q9[..., c], 5, mode='nearest')
             Y9 = np.clip(np.sqrt(np.clip(S9 / top, 0, 1)) * 255 + np.random.default_rng(7).random(S9.shape), 0, 255); sm = np.round(vis * 15) / 15 * 255 if any(l[0] == 0 for l in LV) else np.full(S9.shape, 255.0); Y9[~on] = 0; r9[~on] = 0; sm[~on] = 255
-            Image.fromarray(np.dstack([Y9, r9[..., 0] * 255 + .5, r9[..., 1] * 255 + .5, sm]).clip(0, 255).astype(np.uint8), 'RGBA').save(f, lossless=True, quality=70, method=4, exact=True)
+            Image.fromarray(np.dstack([Y9, r9[..., 0] * 255 + .5, r9[..., 1] * 255 + .5, sm]).clip(0, 255).astype(np.uint8), 'RGBA').save(f, lossless=True, quality=int(os.environ.get('WEBPQ', 70)), method=int(os.environ.get('WEBPM', 4)), exact=True)
         # each lamp's part of it: what is drawn goes with the lamps that stood in for it
         tot = max(1e-9, sum(m[k] * w_[k] for k in names) + fill); part = np.zeros(len(LV)); dr = m.get('drawn', 0) * w_.get('drawn', 0)
         for k in names:
@@ -88,7 +132,15 @@ for n in sorted(J, key=int):
         C, d = q[..., :3], q[..., 3:]; sc = max(1e-4, float(np.percentile(C.max(3), 99.8))); a8 = np.concatenate([np.sqrt(np.clip(C / sc, 0, 1)) * 255 + .5, np.full(C.shape[:3] + (1,), 255.0), d * 127.5 + 128, np.full(C.shape[:3] + (1,), 255.0)], 3).clip(0, 255).astype(np.uint8)
         for c in range(8): a = a8[..., c].astype(np.int16); de = a.copy(); de[..., 1:] = a[..., 1:] - a[..., :-1]; blob += (de & 255).astype(np.uint8).tobytes()
         WT = WT0; ix = np.clip(((eyes - F['lo']) / float(F['c3'])).astype(int), 0, A([nx - 1, ny - 1, nz - 1])); nw = float(np.mean(lum(C[ix[:, 2], ix[:, 1], ix[:, 0]]))); airs.append({'p': int(n), 'h': hi, 'n': [nx, ny, nz], 'c': round(float(F['c3']), 5), 'lo': [round(float(v), 3) for v in F['lo']], 'sc': round(sc, 5), 'nw': round(nw, 5)})
+        nm = f'{n}.{hi}'; gd = GDS.get(nm)
+        if gd and os.path.exists(f'{D}/{nm}.gaf.npz'):
+            WT = AR * far2(eyes); E, V, g9_, parts = designed(gd, f'{D}/{nm}.gaf.npz', WT, gq['r']); top = sheet9(E, f) if SHEET else top; b, q = air9(V, hi, eyes); blob = blob0 + b; airs[-1] = q; hours[-1] = dress9(gd, nm, g9_, {**hours[-1], **({'top': round(top ** .5, 4)} if SHEET else {})}); WT = WT0; print(CH, 'place', nm, 'design', gd.get('mood', ''), len(gd['lamps']), 'lamps, x %.2f' % g9_, 'base', {k: round(w, 2) for k, w, c in parts}, os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True); continue
+        if gd: print(CH, 'place', nm, 'design NOT WORKED OUT YET (gaffer.sh)', flush=True)
         print(CH, 'place', n, 'hour', hi, ','.join(gq['f'])[:70], {k: round(w_[k], 2) for k in names}, 'x %.2f' % g, '· a middle grey stood at %.2f, stands at %.2f (%.2f)' % (hd, want, av(film(.4 * (e1 + s1) * g / math.pi))), '· lamps', hours[-1]['sh'][:6], '·', os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True)
+    # a design that belongs to a part of one film alone (`films`, `t`): one more of the place's hours, chosen by the film's own clock
+    for nm, gd in GDS.items():
+        if not nm.startswith(f'{n}+') or not os.path.exists(f'{D}/{nm}.gaf.npz'): continue
+        mine = [q for q in states if q[0] in gd['films']] or states; eyes = np.array([q[3] for q in mine], np.float64).reshape(-1, 3) if mine else eyes0; WT = AR * far2(eyes); hi = len(hours); rr = [float(v) for v in np.median(np.array([q[2] for q in mine]).reshape(len(mine), -1), 0)] if mine else [1.0] * len(LV); E, V, g, parts = designed(gd, f'{D}/{nm}.gaf.npz', WT, rr); f = f'{OUT}/film_{CH}_{n}_{hi}.webp'; top = sheet9(E, f) if SHEET else 1; b, q = air9(V, hi, eyes); blob += b; airs.append(q); hours.append(dress9(gd, nm, g, {**hours[0], 'f': gd['films'], 'only': 1, **({'t': gd['t']} if gd.get('t') else {}), 'top': round(top ** .5, 4)})); WT = WT0; print(CH, 'place', n, 'design', nm, 'as hour', hi, 'x %.2f' % g, os.path.getsize(f) // 1024 if SHEET else 0, 'KB', flush=True)
     J[n]['film'] |= {'hours': hours, 'G': hours[0]['G'], 'sh': hours[0]['sh'], 'top': hours[0]['top'], 'dr': hours[0]['dr']}
 if airs: h = json.dumps(airs, separators=(',', ':')).encode(); f = f'{OUT}/film_{CH}.bin'; open(f, 'wb').write(gzip.compress(struct.pack('<I', len(h)) + h + blob, 9, mtime=0)); print(CH, 'the air of', len(airs), 'places', os.path.getsize(f) // 1024, 'KB')
 json.dump(J, open(f'{D}/fine.json', 'w'), separators=(',', ':'))

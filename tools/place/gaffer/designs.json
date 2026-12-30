@@ -1,0 +1,856 @@
+{
+ "_note": "Which mood each hour of each place is in, and what hangs there because the story has it there (gaffer.py). A place's hours are the packer's own (filmpack.py): <place>.<hour>",
+ "ch1": {
+  "0.0": {
+   "mood": "night",
+   "key": [
+    "#ff8c44",
+    2.2
+   ],
+   "wash": [
+    "#ff5a2c",
+    1.4,
+    2
+   ],
+   "wash2": [
+    "#b8ffd4",
+    1.3,
+    2
+   ]
+  },
+  "1.0": {
+   "mood": "sun"
+  },
+  "2.0": {
+   "mood": "morning",
+   "wash": [
+    "#ffd9a0",
+    1.2,
+    2
+   ],
+   "fill": [
+    0.07,
+    "#4a7a74"
+   ]
+  },
+  "3.0": {
+   "mood": "dusk"
+  }
+ },
+ "ch2": {
+  "0.0": {
+   "mood": "moonlamp"
+  },
+  "0.1": {
+   "mood": "moonlamp"
+  }
+ },
+ "ch3": {
+  "0.0": {
+   "mood": "sun",
+   "key": [
+    "#ffdcb0",
+    1.7
+   ],
+   "wash": [
+    "#ff8a48",
+    1.2,
+    2
+   ],
+   "base": {
+    "own": [
+     0.8
+    ],
+    "drawn": [
+     1.3
+    ]
+   }
+  }
+ },
+ "ch4": {
+  "0.0": {
+   "mood": "home",
+   "wash": [
+    "#ffa850",
+    1.8,
+    4
+   ],
+   "wash2": [
+    "#3f78d8",
+    1.7,
+    2
+   ],
+   "thing": 4.0,
+   "base": {
+    "own": [
+     0.16
+    ],
+    "sky": [
+     0.3
+    ]
+   }
+  },
+  "0.1": {
+   "mood": "moon",
+   "wash": [
+    "#ff4a2c",
+    1.3,
+    2
+   ]
+  },
+  "1.0": {
+   "mood": "red"
+  },
+  "2.0": {
+   "mood": "home"
+  },
+  "3.0": {
+   "mood": "altar"
+  }
+ },
+ "ch5": {
+  "0.0": {
+   "mood": "morning",
+   "wash": [
+    "#ff6a3c",
+    1.4,
+    2
+   ],
+   "rim": [
+    "#9fc4ff",
+    2.0
+   ],
+   "base": {
+    "own": [
+     1.0
+    ],
+    "drawn": [
+     1.5
+    ]
+   }
+  }
+ },
+ "e2c1": {
+  "0.0": {
+   "mood": "fluo"
+  },
+  "0.1": {
+   "mood": "morning"
+  },
+  "1.0": {
+   "mood": "sun"
+  },
+  "2.0": {
+   "mood": "morning"
+  }
+ },
+ "e2c2": {
+  "0.0": {
+   "mood": "morning"
+  },
+  "1.0": {
+   "mood": "moon",
+   "wash2": [
+    "#d4ffe0",
+    1.3,
+    2
+   ]
+  }
+ },
+ "e2c3": {
+  "0.0": {
+   "mood": "wood"
+  },
+  "1.0": {
+   "mood": "dusk"
+  }
+ },
+ "e2c4": {
+  "0.0": {
+   "mood": "night",
+   "wash": [
+    "#ff5030",
+    1.3,
+    2
+   ]
+  },
+  "0.1": {
+   "mood": "red",
+   "base": {
+    "sky": [
+     0.8,
+     "#b04040"
+    ],
+    "sun": [
+     1.4,
+     "#ff8060"
+    ]
+   }
+  }
+ },
+ "e2c5": {
+  "0.0": {
+   "mood": "dusk",
+   "base": {
+    "sky": [
+     0.55,
+     "#7fa4e4"
+    ],
+    "sun": [
+     2.5,
+     "#ffb870"
+    ]
+   }
+  }
+ },
+ "e3c1": {
+  "0.0": {
+   "mood": "sun",
+   "base": {
+    "sun": [
+     2.5,
+     "#ffc47c"
+    ]
+   }
+  },
+  "1.0": {
+   "mood": "home"
+  },
+  "2.0": {
+   "mood": "sun"
+  },
+  "3.0": {
+   "mood": "screen"
+  },
+  "4.0": {
+   "mood": "altar"
+  },
+  "5.0": {
+   "mood": "morning"
+  },
+  "6.0": {
+   "mood": "gold",
+   "rim": [
+    "#48c890",
+    2.2
+   ]
+  }
+ },
+ "e3c2": {
+  "0.0": {
+   "mood": "gold"
+  },
+  "1.0": {
+   "mood": "red"
+  },
+  "2.0": {
+   "mood": "home"
+  },
+  "3.0": {
+   "mood": "home"
+  }
+ },
+ "e3c3": {
+  "0.0": {
+   "mood": "shop",
+   "wash": [
+    "#ffae64",
+    1.6,
+    5
+   ],
+   "wash2": [
+    "#ff4028",
+    1.3,
+    4
+   ],
+   "most": 14
+  },
+  "1.0": {
+   "mood": "sun"
+  },
+  "2.0": {
+   "mood": "sun"
+  }
+ },
+ "e3c4": {
+  "0.0": {
+   "mood": "amberteal"
+  },
+  "0.1": {
+   "mood": "amberteal"
+  },
+  "0.2": {
+   "mood": "amberteal",
+   "hang": [
+    "#ffa850",
+    2.2,
+    4,
+    0.5
+   ]
+  },
+  "1.0": {
+   "mood": "red"
+  },
+  "2.1": {
+   "mood": "shop"
+  },
+  "3.0": {
+   "mood": "moonlamp"
+  },
+  "5.0": {
+   "mood": "gold"
+  },
+  "6.0": {
+   "mood": "screen"
+  }
+ },
+ "e3c5": {
+  "0.0": {
+   "mood": "altar",
+   "base": {
+    "sky": [
+     0.55,
+     "#3f70d8"
+    ]
+   }
+  },
+  "0.1": {
+   "mood": "morning"
+  },
+  "0.2": {
+   "mood": "moon"
+  },
+  "0.3": {
+   "mood": "altar",
+   "base": {
+    "sky": [
+     0.55,
+     "#3f70d8"
+    ]
+   }
+  },
+  "1.0": {
+   "mood": "shop"
+  },
+  "2.0": {
+   "mood": "dusk",
+   "base": {
+    "sun": [
+     2.3,
+     "#ffbc74"
+    ]
+   }
+  },
+  "3.0": {
+   "mood": "gold"
+  }
+ },
+ "e4c1": {
+  "0.0": {
+   "mood": "altar",
+   "rim": [
+    "#58d0a0",
+    2.3
+   ],
+   "wash": [
+    "#3aa890",
+    1.0,
+    2
+   ]
+  },
+  "0.1": {
+   "mood": "storm",
+   "key": [
+    "#ffa45c",
+    2.2
+   ]
+  },
+  "0.2": {
+   "mood": "storm",
+   "key": [
+    "#ffa45c",
+    2.2
+   ]
+  },
+  "1.0": {
+   "mood": "dusk"
+  },
+  "1.1": {
+   "mood": "storm"
+  },
+  "2.0": {
+   "mood": "amberteal"
+  },
+  "2.1": {
+   "mood": "shop"
+  },
+  "3.0": {
+   "mood": "night"
+  },
+  "4.0": {
+   "mood": "dusk"
+  },
+  "5.0": {
+   "mood": "dusk"
+  }
+ },
+ "e4c2": {
+  "0.0": {
+   "mood": "gold",
+   "rim": [
+    "#58b8e4",
+    2.2
+   ]
+  },
+  "0.1": {
+   "mood": "shop"
+  },
+  "0.2": {
+   "mood": "amberteal"
+  }
+ },
+ "e4c3": {
+  "0.0": {
+   "mood": "morning",
+   "wash": [
+    "#ffbc6c",
+    1.4,
+    3
+   ]
+  },
+  "1.0": {
+   "mood": "sun"
+  },
+  "1.1": {
+   "mood": "sun"
+  },
+  "1.3": {
+   "mood": "altar"
+  },
+  "2.0": {
+   "mood": "home"
+  },
+  "3.0": {
+   "mood": "morning"
+  }
+ },
+ "e4c4": {
+  "0.0": {
+   "mood": "home"
+  },
+  "0.1": {
+   "mood": "home",
+   "rim": [
+    "#58b0f0",
+    2.2
+   ]
+  }
+ },
+ "e4c5": {
+  "0.0": {
+   "mood": "home"
+  },
+  "0.1": {
+   "mood": "home"
+  },
+  "0.2": {
+   "mood": "neon",
+   "wash": [
+    "#7a4cff",
+    1.3,
+    3
+   ],
+   "rim": [
+    "#58a8ff",
+    2.6
+   ]
+  },
+  "1.0": {
+   "mood": "morning"
+  }
+ },
+ "e5c1": {
+  "hours": {
+   "1.2": "1",
+   "1.3": "1"
+  },
+  "1.0": {
+   "mood": "home"
+  },
+  "1.1": {
+   "mood": "amberteal",
+   "mid": 0.2,
+   "wet": 1.2,
+   "base": {
+    "sky": [
+     0.35,
+     "#3f7488"
+    ]
+   },
+   "wash": [
+    "#ff9a3c",
+    0.9,
+    2
+   ],
+   "wash2": [
+    "#2fb0a8",
+    0.8,
+    2
+   ],
+   "key": [
+    "#ffb46a",
+    3.4
+   ],
+   "rim": [
+    "#46c8c0",
+    3.0
+   ],
+   "lamps": [
+    {
+     "g": "hang",
+     "k": "spot",
+     "at": [
+      2.15,
+      -1.42,
+      -4.15
+     ],
+     "to": [
+      2.15,
+      -4,
+      -4.15
+     ],
+     "deg": 150,
+     "blend": 0.7,
+     "c": "#ffa850",
+     "w": 13,
+     "see": "shade",
+     "up": 0.44,
+     "r": 0.05,
+     "note": "the five-foot way, just past the stairs' door"
+    },
+    {
+     "g": "hang",
+     "k": "spot",
+     "at": [
+      2.15,
+      -1.42,
+      -7.9
+     ],
+     "to": [
+      2.15,
+      -4,
+      -7.9
+     ],
+     "deg": 150,
+     "blend": 0.7,
+     "c": "#ffa850",
+     "w": 13,
+     "see": "shade",
+     "up": 0.44,
+     "r": 0.05
+    },
+    {
+     "g": "hang",
+     "k": "spot",
+     "at": [
+      2.15,
+      -1.42,
+      -11.3
+     ],
+     "to": [
+      2.15,
+      -4,
+      -11.3
+     ],
+     "deg": 150,
+     "blend": 0.7,
+     "c": "#ffa850",
+     "w": 13,
+     "see": "shade",
+     "up": 0.44,
+     "far": 1
+    },
+    {
+     "g": "neon",
+     "k": "tube",
+     "at": [
+      3.3,
+      -1.2,
+      -2.7
+     ],
+     "to": [
+      3.3,
+      -1.2,
+      2.7
+     ],
+     "c": "#ff1c10",
+     "w": 4.5,
+     "see": "tube",
+     "air": 0.5,
+     "down": [
+      -0.4,
+      -1,
+      0
+     ],
+     "note": "a red tube under the KOPI board"
+    },
+    {
+     "g": "sign",
+     "k": "spot",
+     "at": [
+      4.3,
+      0.4,
+      -1.2
+     ],
+     "to": [
+      3.15,
+      -0.7,
+      -0.6
+     ],
+     "deg": 80,
+     "blend": 0.9,
+     "c": "#ffb060",
+     "w": 3.2,
+     "see": "none",
+     "far": 1,
+     "note": "the board lit from above"
+    },
+    {
+     "g": "stairs",
+     "k": "spot",
+     "at": [
+      -2.75,
+      2.05,
+      -3.95
+     ],
+     "to": [
+      -2.75,
+      0,
+      -3.8
+     ],
+     "deg": 150,
+     "blend": 0.7,
+     "c": "#ffbc70",
+     "w": 7,
+     "see": "shade",
+     "up": 0.5,
+     "note": "the head of the stairs"
+    },
+    {
+     "g": "joss",
+     "k": "bulb",
+     "at": [
+      0.98,
+      -1.75,
+      -4.14
+     ],
+     "c": "#ff2210",
+     "w": 2.6,
+     "see": "bulb",
+     "up": 0.05,
+     "note": "the altar light at the foot of the stairs"
+    },
+    {
+     "g": "room",
+     "k": "bulb",
+     "at": [
+      0.6,
+      2.3,
+      -1.4
+     ],
+     "c": "#ffa850",
+     "w": 9,
+     "see": "none",
+     "far": 1,
+     "note": "her room, seen from the street through its windows"
+    },
+    {
+     "g": "room",
+     "k": "bulb",
+     "at": [
+      -0.4,
+      2.3,
+      1.5
+     ],
+     "c": "#ffa850",
+     "w": 8,
+     "see": "none",
+     "far": 1
+    },
+    {
+     "g": "street",
+     "k": "spot",
+     "at": [
+      10.5,
+      4.6,
+      -10.4
+     ],
+     "to": [
+      2.0,
+      -3.4,
+      -6.0
+     ],
+     "deg": 64,
+     "blend": 0.6,
+     "c": "#46c8c0",
+     "w": 70,
+     "see": "none",
+     "far": 1,
+     "note": "the street lamp's cold light"
+    },
+    {
+     "g": "street",
+     "k": "spot",
+     "at": [
+      11.5,
+      4.0,
+      5.5
+     ],
+     "to": [
+      3.0,
+      -0.5,
+      0
+     ],
+     "deg": 56,
+     "blend": 0.8,
+     "c": "#3a8cb8",
+     "w": 26,
+     "see": "none",
+     "far": 1
+    }
+   ]
+  },
+  "0.0": {
+   "mood": "moon",
+   "wash": [
+    "#7fa0e0",
+    0.9,
+    1
+   ],
+   "wash2": [
+    "#ff9a48",
+    1.2,
+    1
+   ]
+  },
+  "0.1": {
+   "mood": "morning",
+   "mid": 0.2,
+   "wash": [
+    "#ffcf98",
+    1.0,
+    2
+   ],
+   "pho": [
+    0.86,
+    0.8,
+    0.74
+   ]
+  },
+  "0+home": {
+   "films": [
+    "home"
+   ],
+   "mood": "moonlamp",
+   "mid": 0.24,
+   "base": {
+    "drawn": [
+     1.7
+    ],
+    "own": [
+     1.2
+    ]
+   }
+  }
+ },
+ "e5c2": {
+  "0.0": {
+   "mood": "amberteal",
+   "x": {
+    "wash": 0.45,
+    "wash2": 0.8
+   },
+   "base": {
+    "drawn": [
+     0.6
+    ]
+   }
+  },
+  "0.1": {
+   "mood": "moonlamp"
+  },
+  "1.0": {
+   "mood": "gold"
+  },
+  "2.0": {
+   "mood": "night"
+  }
+ },
+ "e5c3": {
+  "0.0": {
+   "mood": "amberteal",
+   "fill": [
+    0.055,
+    "#2f6a4c"
+   ]
+  },
+  "0.1": {
+   "mood": "morning"
+  },
+  "0.2": {
+   "mood": "amberteal",
+   "hang": [
+    "#ffa850",
+    2,
+    2,
+    0.5
+   ]
+  },
+  "1.0": {
+   "mood": "fluo"
+  },
+  "1.1": {
+   "mood": "moon",
+   "rim": [
+    "#ff4a30",
+    2.2
+   ]
+  },
+  "2.0": {
+   "mood": "moonlamp"
+  },
+  "2.1": {
+   "mood": "fluo"
+  },
+  "3.0": {
+   "mood": "amberteal"
+  }
+ },
+ "e5c4": {
+  "0.0": {
+   "mood": "morning"
+  },
+  "1.0": {
+   "mood": "night",
+   "fog": [
+    0.01,
+    "#34586c"
+   ]
+  },
+  "2.0": {
+   "mood": "neon",
+   "key": [
+    "#ffc890",
+    2.3
+   ],
+   "wash": [
+    "#ff7a3c",
+    1.4,
+    3
+   ]
+  },
+  "3.0": {
+   "mood": "night"
+  }
+ }
+}
