@@ -1,3 +1,0 @@
-# zm.sh <tag> [first=zoom.txt] : the film's own picture enlarged on a head, today's and mine
-. /root/env.sh; cd /root/heads; T=$1; F=/root/heads/in/${2:-zoom.txt}; mkdir -p p/$T; rm -f p/$T/done; M="${M:-opening=22.5,42.6,43,43.1 B=12.1,12.2,12.3,66.2,66.3 fence=22.2,22.3 D=20.5,20.6,57.2 A=68.8}"
-for b in ${BUILDS:-p q}; do (cd q; ENC_DIST=/root/heads/$b/dist CHFILE=${CHF:-/root/heads/ch-$b.js} SWAP=$SW FIRST=$F OUT=/root/heads/p/$T/$b timeout 5400 node tools/gpu/hsame.mjs e5c4 $M > ../p/$T/$b.txt 2>&1; echo "RUN_DONE $b" >> ../p/$T/$b.txt) & done; wait; /root/mp/bin/python jpg.py p/$T j/$T; tar cf p/$T.tar -C j $T; echo ALL_DONE > p/$T/done
