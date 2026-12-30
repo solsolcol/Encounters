@@ -1,0 +1,26 @@
+{
+ "id": "30140911-MAIN",
+ "by": "MAIN",
+ "commit": "6c29bc554b667cb7152e2a5f90dca8d3fa8e18fa",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "restart",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs restart",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "resume",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs resume",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "state",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs state",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
