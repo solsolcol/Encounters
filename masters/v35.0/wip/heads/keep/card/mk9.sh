@@ -1,6 +1,0 @@
-# mk9.sh <address of a tar with w*.diff> <whole commit> [same] : p = the tip as it is, q = my piece on it ("same": the tip stands already, only q again)
-. /root/env.sh; cd /root/heads; exec > mk9.log 2>&1; date; rm -rf up9; mkdir up9; curl -sSf -o up9.tar "$1" && tar xf up9.tar -C up9; T=$2
-for b in p q; do (cd $b; rm -f .git/index.lock; git checkout -q -f HEAD; git clean -fdq -e node_modules -e dist .; [ "$(git rev-parse HEAD)" = "$T" ] || { git fetch -q --depth 1 origin $T && git checkout -q -f FETCH_HEAD; echo NEW > ../$b.new; }; git log --oneline -1 | cut -c1-90); done
-[ -f p.new ] && (cd p; rm -rf dist dist.refused; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../p.log 2>&1; echo "p BUILT $?"; cd ..; node door1.mjs /root/heads/p /root/heads/p/dist ch-p.js; rm -f p.new q.new) &
-(cd q; git apply --whitespace=nowarn --exclude='masters/v34.0/*' --exclude='docs/*' ../up9/w*.diff && echo LAID; python3 -I tools/assemble.py --chapter e5c4 2>&1 | tail -1 | cut -c60-240; cp ../hvar.mjs tools/gpu/; cp ../in/pagemem.mjs.txt tools/gpu/pagemem.mjs; rm -rf dist dist.refused; ENC_NOZIP=1 ENC_DISTLINK=1 npm run build > ../q.log 2>&1; echo "q BUILT $?"; cd ..; node door1.mjs /root/heads/q /root/heads/q/dist ch-q.js) &
-wait; date; echo MK_DONE
