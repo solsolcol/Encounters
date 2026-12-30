@@ -1,3 +1,0 @@
-# jp.sh <tag> : the judge's moments, today's (p) and mine (q), both screens
-. /root/env.sh; cd /root/heads; T=$1; mkdir -p p/$T; rm -f p/$T/done; M="opening=22.3,43.4 fence=8.2,22,22.2,22.4 A=68.8,92.6,96 B=12,12.2,12.4,22.8,61.4,66.2 C=76.4,100.6 D=20,20.2,53.2,55.2,57.2,67.2"
-for b in p q; do for s in phone desk; do (cd q; D=; [ $s = desk ] && D=1; ENC_DIST=/root/heads/$b/dist CHFILE=/root/heads/ch-$b.js OUT=/root/heads/p/$T/$b-$s DESK=$D timeout 5400 node tools/gpu/hsame.mjs e5c4 $M > ../p/$T/$b-$s.txt 2>&1; echo "RUN_DONE $b $s" >> ../p/$T/$b-$s.txt) & done; done; wait; /root/mp/bin/python jpg.py p/$T j/$T; tar cf p/$T.tar -C j $T; echo ALL_DONE > p/$T/done
