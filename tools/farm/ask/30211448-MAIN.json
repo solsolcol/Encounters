@@ -1,0 +1,158 @@
+{
+ "id": "30211448-MAIN",
+ "by": "MAIN",
+ "commit": "ac8623c9dca1ff9f49064e3b0236a49ab6c4eccb",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "surf-ch1",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs ch1 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-ch2",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs ch2 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-ch3",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs ch3 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-ch4",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs ch4 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-ch5",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs ch5 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e2c1",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e2c1 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e2c2",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e2c2 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e2c3",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e2c3 $FARM_OUT opening=6,18,32 B=9 D=9 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e2c4",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e2c4 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e2c5",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e2c5 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e3c1",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e3c1 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e3c2",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e3c2 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e3c3",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e3c3 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e3c4",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e3c4 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e3c5",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e3c5 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e4c1",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e4c1 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e4c2",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e4c2 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e4c3",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e4c3 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e4c4",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e4c4 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e4c5",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e4c5 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e5c1",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e5c1 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e5c2",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e5c2 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e5c3",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e5c3 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e5c4",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e5c4 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "surf-e5c5",
+   "run": "JS=\"$(cat tools/place/surfaces.js)\" JSALL=1 AS=1 FAST=1 node tools/place/see.mjs e5c5 $FARM_OUT opening=5,14,28 A=10,26 B=14 C=14 D=14 play=2 > $FARM_OUT/surf.txt 2>&1; grep -c JS $FARM_OUT/surf.txt",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
