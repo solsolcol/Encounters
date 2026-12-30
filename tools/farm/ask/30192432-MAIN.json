@@ -1,0 +1,50 @@
+{
+ "id": "30192432-MAIN",
+ "by": "MAIN",
+ "commit": "24bf2f7708c448f70d26a099c936377e439e54da",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "news-ch1",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs ch1 $FARM_OUT opening=10,26,40 B=8 play=1",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "news-ch2",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs ch2 $FARM_OUT opening=9,22 play=1",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "news-ch3",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs ch3 $FARM_OUT opening=12,34,44.3 D=5.5 B=18.2 A=8 play=1",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "news-ch4",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs ch4 $FARM_OUT opening=9,22 A=12 play=1",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "news-ch5",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs ch5 $FARM_OUT opening=9,22 C=22.3 play=1",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "news-e2c1",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs e2c1 $FARM_OUT opening=8,40 A=10",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "news-e3c2",
+   "run": "AS=1 FAST=1 ALLDRAW=1 node tools/place/see.mjs e3c2 $FARM_OUT opening=9,22 A=12 play=1",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
