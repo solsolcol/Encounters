@@ -225,8 +225,17 @@ def twin(js, n=32, exposure=0.0):
     """THE GAME'S OWN PICTURE, TAKEN AGAIN HERE from the very same lens (tools/place/see.mjs with TWIN=<the place's key> writes <picture>.json beside each picture): <picture>-blender.jpg. What the game's lacks beside it is what is left to do"""
     J = json.load(open(js)); sc = bpy.context.scene; c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; W, H = J['size']; k = min(1, 960 / max(W, H)); look(js[:-5] + '-blender.jpg', (0, 0, 0), (0, 0, -1), w=int(W * k), h=int(H * k), fov=J['fov'], n=n, exposure=exposure, m=J['m'])
 # ================================================================ THE LIGHT, worked out once by following it: the sky's and what every wall, floor and lamp throws back (three colours), and how much of the sun each point sees (the fourth)
+def card():
+    """a graphics card where there is one (the rented one: tools/gpu/pod.py); else the processor, as ever"""
+    try:
+        pr = bpy.context.preferences.addons['cycles'].preferences
+        for kind in ('OPTIX', 'CUDA'):
+            pr.compute_device_type = kind; pr.refresh_devices(); on = [x for x in pr.devices if x.type == kind]
+            if on: [setattr(x, 'use', x.type == kind) for x in pr.devices]; bpy.context.scene.cycles.device = 'GPU'; return kind
+    except Exception as e: print('no card:', str(e)[:90])
+    return 'CPU'
 def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048):
-    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.use_adaptive_sampling = False; cy.max_bounces = 4; cy.diffuse_bounces = 4; cy.glossy_bounces = 1; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.bake.margin = 0; cy.seed = int(os.environ.get('SEED') or 0); sc.render.bake.use_clear = True; L = bpy.data.objects['sun']; W = sc.world.node_tree.nodes['Background'].inputs[1]
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; print('on', card()); cy.use_adaptive_sampling = False; cy.max_bounces = 4; cy.diffuse_bounces = 4; cy.glossy_bounces = 1; cy.caustics_reflective = cy.caustics_refractive = False; sc.render.bake.margin = 0; cy.seed = int(os.environ.get('SEED') or 0); sc.render.bake.use_clear = True; L = bpy.data.objects['sun']; W = sc.world.node_tree.nodes['Background'].inputs[1]
     for m in bpy.data.materials:
         if m.use_nodes and 'Principled BSDF' in m.node_tree.nodes: B = m.node_tree.nodes['Principled BSDF'].inputs; B['Metallic'].default_value = 0; [m.node_tree.links.remove(k) for k in list(B['Metallic'].links)]
     if os.environ.get('GROUPS'): pages = {k: v for k, v in pages.items() if k in os.environ['GROUPS'].split()}
@@ -299,6 +308,11 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
         if not hit[y0:y1, x0:x1].any() and mean.get(C[0]): T[y0:y1, x0:x1] = np.median([m[0] for m in mean[C[0]]], 0); D[y0:y1, x0:x1] = 0; bare += 1
     print('faces no ray was sent from:', bare, 'of', len(R))
     raw = np.maximum(T - D, 0); T = clean(raw, full); D = clean(D, full)
+    # a plant on two crossed cards (`even`): a leaf lets the light through, a card does not, and one of the two came out black. Both take the light the two have together, a little of their own kept
+    pair = [i for i, C in R if s.M[C[0]].get('even')]
+    for a, b in zip(pair[::2], pair[1::2]):
+        xa, xb = box_(a), box_(b); k = s.M[s.C[a][0]]['even']; mt = (T[xa[1]:xa[3], xa[0]:xa[2]].mean((0, 1)) + T[xb[1]:xb[3], xb[0]:xb[2]].mean((0, 1))) / 2; md = (D[xa[1]:xa[3], xa[0]:xa[2]].mean((0, 1)) + D[xb[1]:xb[3], xb[0]:xb[2]].mean((0, 1))) / 2
+        for x0, y0, x1, y1 in (xa, xb): T[y0:y1, x0:x1] = T[y0:y1, x0:x1] * (1 - k) + mt * 1.25 * k; D[y0:y1, x0:x1] = D[y0:y1, x0:x1] * (1 - k) + md * 1.5 * k
     OLD = weather(s, pgs, getattr(s, 'ground', 0.0)) if not os.environ.get('CLEAN') else {}
     for i, C in enumerate(s.C):
         if C[6] not in pgs or s.uv1[i] is None: continue

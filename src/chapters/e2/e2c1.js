@@ -2541,8 +2541,8 @@
         for (const m of mats) { m.roughness = 0.95; m.metalness = 0; }
       });
       world.add(blk);
-      hdbReady = true;
-      redoShadows();
+      /* (Chad's R363, 30 Dec 2026) and in its place, once it stands, the block as a real one: src/props/index.mjs, block */
+      const done = () => { hdbReady = true; redoShadows(); }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: [52, -4.0, 6], turn: Math.PI / 2 + 0.12, hour: 'dusk', old: () => [blk] }); if (nb && nb.then) nb.then(done, done); else done();
     }, (err) => console.warn('HDB failed to load', err)))
       .catch(err => console.warn('HDB failed to load', err));
 

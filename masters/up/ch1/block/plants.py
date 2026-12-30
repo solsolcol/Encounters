@@ -1,0 +1,11 @@
+"""plants.py (first: node tools/stage/plain.mjs assets/<file>.glb /home/user/gm/plain/<file>.glb) · the plants on the block's ledges: real models that are in the game already (credited there), photographed once from before them, for the sheet its small cards carry (seen from twelve metres and more)"""
+import bpy, sys, os, json, math, numpy as np; from mathutils import Vector; sys.path.insert(0, '/home/user/Encounters/tools/stage'); from PIL import Image
+G = '/home/user/gm/'; A = '/home/user/gm/plain/'; W = 512
+JOB = [('a', 'ph_potted_plant_01', 0), ('b', 'ph_monstera', 0), ('c', 'ph_potted_plant_02', 0), ('d', 'ph_potted_plant_04', 0)]; pics = {}
+for k, f, turn in JOB:
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=A + f + '.glb'); sc = bpy.context.scene; M = [o for o in sc.objects if o.type == 'MESH']; bpy.context.view_layer.update()
+    P = [o.matrix_world @ Vector(c) for o in M for c in o.bound_box]; lo = [min(p[i] for p in P) for i in range(3)]; hi = [max(p[i] for p in P) for i in range(3)]; w, h = hi[0] - lo[0], hi[2] - lo[2]; s = max(w, h) * 1.03
+    c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(c); sc.camera = c; c.data.type = 'ORTHO'; c.data.ortho_scale = s; c.location = ((lo[0] + hi[0]) / 2, lo[1] - 5, (lo[2] + hi[2]) / 2); c.rotation_euler = (math.pi / 2, 0, 0); wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = (1, 1, 1, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .95
+    L = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); L.data.energy = 1.6; L.rotation_euler = (.7, .3, .4); sc.collection.objects.link(L); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = 24; r.film_transparent = True; r.resolution_x = r.resolution_y = W; sc.view_settings.view_transform = 'Standard'; r.image_settings.color_mode = 'RGBA'; r.filepath = G + 'pl_' + k + '.png'; bpy.ops.render.render(write_still=True)
+    im = Image.open(r.filepath).convert('RGBA'); bb = im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox(); pics[k] = im.crop(bb); print('PL', k, f, bb, [m.name for m in bpy.data.materials])
+json.dump({k: v.size for k, v in pics.items()}, open(G + 'pl.json', 'w')); [v.save(G + 'pl_' + k + '.png') for k, v in pics.items()]

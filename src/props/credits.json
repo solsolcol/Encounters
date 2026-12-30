@@ -255,6 +255,8 @@
  ],
  "own": [
   "ph_gmc",
+  "ph_blk",
+  "ph_blkgd",
   "ph_sgbus",
   "ph_tkferry",
   "ph_tkgate",

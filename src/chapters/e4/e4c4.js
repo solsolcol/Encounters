@@ -7664,13 +7664,8 @@
       const v = c01((t - A.t) / Math.max(1e-3, B.t - A.t)), u = B.turn === 'quick' ? (v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v)) : smo(v);      // (v35.0: 'quick': a head thrown round, gathering as evenly as it is spent: the most of a turn that a head makes in the time)
       const fl = lp(isNarrow() ? A.fp : A.fd, isNarrow() ? B.fp : B.fd, u);
       const e = lp3(v3(A.eye), v3(B.eye), u); if (B.steps && Array.isArray(e)) e[1] -= 0.018 * (0.5 - 0.5 * Math.cos(Math.PI * 2 * B.steps * u)) * Math.sin(Math.PI * u);      // (v35.0: `steps`: he walks this stretch, so many steps of it: a dip of his eyes with each, none at its two ends)
-      fLens(fl); camAt(e, B.turn ? turnAim(v3(A.eye), v3(A.at), v3(B.eye), v3(B.at), e, u) : lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
+      fLens(fl); camAt(e, lp3(v3(A.at), v3(B.at), u), lp(A.roll || 0, B.roll || 0, u));
       FM.shot = (A.name || '') + '>' + (B.name || '');
-    }
-    /* (v35.0) a key marked `turn` is come to by the ANGLE his eyes go round, even from end to end: between two keys the point looked at goes in a straight line, and where the two lie on either side of him it passes his face, and the picture was thrown round at the last (the opening's turn from the estate to her corridor, and to Ravi as he runs in) */
-    function turnAim(ea, a, eb, b, e, u) {
-      const ang = (p, q) => { const x = q[0] - p[0], y = q[1] - p[1], z = q[2] - p[2], h = Math.hypot(x, z); return [Math.atan2(x, z), Math.atan2(y, h), Math.hypot(h, y)]; }, A = ang(ea, a), B = ang(eb, b);
-      const w = lpA(A[0], B[0], u), v = lp(A[1], B[1], u), r = lp(A[2], B[2], u), c = Math.cos(v) * r; return [e[0] + Math.sin(w) * c, e[1] + Math.sin(v) * r, e[2] + Math.cos(w) * c];
     }
     /* a take run between two of its own moments over a stretch of the film's clock (eased at both ends) */
     const runOf = (t, t0, t1, a, b) => lp(a, b, smo(c01((t - t0) / (t1 - t0))));
@@ -7877,17 +7872,17 @@
         const RV = (tk, y) => { const h = RUSH_AT(tk); return [RS.x - 0.05 * h[0] - 0.9987 * h[1], y, RS.z + 0.9987 * h[0] - 0.05 * h[1]]; };
         track(t, [
           { t: 0, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.01, 0.99, CHAIR.z - 0.05], fp: 46, fd: 40 },
-          /* (v35.0: his head goes round no faster than a head does: each turn is given the time its angle asks, begun a little sooner and ended a little later. To Ravi it was 126 degrees in half a second, a smear: his eyes leave her now as the shout begins, are on him while he runs, and come back with him) */
-          { t: TR.ml1 - 0.7, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
-          { t: TR.ml1 + 0.5, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42, turn: true },
-          { t: TR.ml2 + 1.25, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
-          { t: TR.open + 0.55, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48, turn: true },
+          { t: TR.ml1 - 0.5, name: 'her', eye: S_EYE, at: [CHAIR.x - 0.015, 0.99, CHAIR.z], fp: 46, fd: 40 },
+          { t: TR.ml1 + 0.3, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.01, 1.36, MALA_T.z + 0.09], fp: 46, fd: 42 },
+          { t: TR.ml2 + 1.6, name: 'mala', eye: S_EYE, at: [MALA_T.x + 0.05, 1.37, MALA_T.z + 0.08], fp: 46, fd: 42 },
+          { t: TR.open + 0.3, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.04, CHAIR.z + 0.13], fp: 56, fd: 48 },
           { t: TR.cry + 0.4, name: 'vision', eye: S_EYE, at: [CHAIR.x - 0.1, 1.06, CHAIR.z + 0.11], fp: 58, fd: 50 },
-          { t: TR.cry + 1.7, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
-          { t: TR.cry + 1.78, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
-          { t: TR.rush + 0.85, name: 'ravi', eye: S_EYE, at: RV(0.8, 1.3), fp: 60, fd: 54, turn: 'quick' },
-          { t: TR.rush + 1.95, name: 'ravi', eye: S_EYE, at: RV(2.05, 1.27), fp: 60, fd: 54, turn: true },
-          { t: TR.back + 1.45, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58, turn: true },
+          { t: TR.cry + 1.8, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.32, CHAIR.z - 0.1], fp: 66, fd: 56 },
+          { t: TR.rv - 0.1, name: 'cry', eye: S_EYE, at: [CHAIR.x - 0.13, 1.34, CHAIR.z - 0.13], fp: 66, fd: 56 },
+          { t: TR.rv + 0.55, name: 'ravi', eye: S_EYE, at: RV(0.95, 1.32), fp: 60, fd: 54 },
+          { t: TR.rush + 1.6, name: 'ravi', eye: S_EYE, at: RV(1.68, 1.25), fp: 60, fd: 54 },
+          { t: TR.back, name: 'ravi', eye: S_EYE, at: [R1.x, 1.32, R1.z], fp: 60, fd: 56 },
+          { t: TR.back + 1.0, name: 'end', eye: S_EYE, at: END_AIM, fp: 64, fd: 58 },
           { t: TR.end, name: 'end', eye: S_EYE, at: END_AIM, fp: PLAY_FOV, fd: PLAY_FOV }
         ]);
       },
@@ -8252,7 +8247,7 @@
            to her standing; on his teacher for his word */
         track(t, [
           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
-          { t: 1.5, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56, turn: true },
+          { t: 0.55, name: 'held', eye: A_EYE[0], at: [CHAIR.x + 0.1, 1.15, CHAIR.z - 0.05], fp: 64, fd: 56 },
           { t: E.open, name: 'held', eye: A_EYE[1], at: [CHAIR.x + 0.08, 1.1, CHAIR.z], fp: 62, fd: 56 },
           { t: E.rise + 1.9, name: 'her', eye: A_EYE[1], at: [CHAIR.x + 0.02, 1.28, CHAIR.z + 0.24], fp: 58, fd: 53 },
           /* (v35.0: her daughter leans to her as she says it, and from where he had stood the two faces were laid one on the other. He steps round as she begins, has them face to face with a hand between (on a phone from above her wrist up, for her own take rests that hand in the folds of her sari; on a desktop the empty chair beside them and his teacher beyond it, whole), and is behind her brother again as their mother looks round for him) */
@@ -8322,7 +8317,7 @@
             /* (build 50, photographed: its crawl lies low and a metre and more across, under a phone's frame; while it
                burns and wails it keeps its scream upright, arms up (bCry), its body thrashing, and goes down into the crawl
                only as it comes at him) */
-            const kd = smo(c01((t - E.comes) / 0.35)), rc = Math.sin(Math.PI * c01((t - E.splash) / 0.5)) * 0.12;
+            const kd = smo(c01((t - E.comes) / 0.35)), rc = Math.sin(Math.PI * c01((t - E.splash) / 0.5)) * 0.07;
             if (t < E.comes + 0.35) pose(P, 'cry', bCry(t), false, 'claw', kd, pingOf(t, 0.4, 1.0, 0.5));
             g.x += B_DIR[0] * rc; g.z += B_DIR[1] * rc;                   // struck: it recoils from the water, and back
             if (t < E.comes) { /* (the scream and its thrash, above) */ }
@@ -8366,14 +8361,14 @@
         const B_AB = lp3(B_HOVER, [cast.phoB.home.x, 1.5, cast.phoB.home.z], 0.4);   // the thing over him, and his teacher beyond
         track(t, [
           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
-          { t: E.splash + 0.4, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54, turn: true },
-          /* (v35.0: up after it in one move as it burns and tears itself off her: there was a stop on the way, half a second in) */
-          { t: E.wail + 0.1, name: t < E.splash + 0.6 ? 'burn' : 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
+          { t: E.throw + 0.2, name: 'throw', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.62, B_SPC[2]], fp: 60, fd: 54 },
+          { t: E.splash + 0.2, name: 'burn', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.76, B_SPC[2]], fp: 60, fd: 54 },
+          { t: E.wail, name: 'wild', eye: B_LURCH, at: [B_SPC[0] - 0.05, 1.95, B_SPC[2]], fp: 60, fd: 54 },
           { t: E.comes + 0.55, name: 'it', eye: [S_EYE[0] - B_DIR[0] * 0.06, 1.62, S_EYE[2] - B_DIR[1] * 0.06], at: [B_LUNGE[0], B_LUNGE[1] - 0.15, B_LUNGE[2]], fp: 72, fd: 66 },
-          { t: E.floor + 0.65, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12, turn: true },
+          { t: E.floor + 0.4, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.12 },
           { t: E.hit + 0.1, name: 'floor', eye: B_FLOOR, at: B_AB, fp: 66, fd: 58, roll: 0.1 },
           { t: E.hit + 1.1, name: 'fly', eye: B_FLOOR, at: lp3(B_HOVER, B_FLYH, 0.7), fp: 66, fd: 58, roll: 0.08 },
-          { t: E.back + 1.1, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1, turn: true },
+          { t: E.back + 0.6, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.2, 0.95, CHAIR.z], fp: 66, fd: 58, roll: 0.1 },
           /* (19 Nov: her rise followed, RISE_HEAD: from the floor her head went off a phone's left edge as she leaned) */
           { t: E.rise, name: 'floor', eye: B_FLOOR, at: [CHAIR.x + 0.14, 1.10, CHAIR.z + 0.06], fp: 66, fd: 58, roll: 0.08 },
           { t: E.rise + 0.8, name: 'rise', eye: B_FLOOR, at: () => riseAim(t - E.rise, RISE_OFF.B), fp: 66, fd: 58, roll: 0.07 },
@@ -8444,7 +8439,7 @@
         visionAt(t, -1, 0.1, E.sight, E.sightFor);                       // (R55, R65: his sight home to him before she stands)
         track(t, [
           { t: 0, name: 'S', eye: DEC_EYE, at: DEC_AT, fp: PLAY_FOV, fd: PLAY_FOV },
-          { t: 1.3, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50, turn: true },
+          { t: 0.65, name: 'ravi', eye: CR_EYE, at: CR_HEAD, fp: 58, fd: 50 },
           /* (19 Nov, build 29 at 5.8 s: followed, his head was 0.72 m from the lens as he set off, the edge of his face past a
              phone's: his eyes now step back from half a second before he moves, over 1.6 s, so he passes at 0.91 m. The eye
              is the same function of the clock in both keys it spans, so the look's timing is the walk's and the step's its own) */
@@ -8461,10 +8456,8 @@
              her son's face is not sliced by a phone's right edge through his line, build 28 at 21.0 s) */
           { t: E.rise + 0.8, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
           { t: E.rise + 3.4, name: 'rise', eye: CK_EYE, at: () => riseAim(t - E.rise, RISE_OFF.C), fp: 66, fd: 58 },
-          /* (v35.0: a phone has the two women, side by side: her daughter comes to stand beside her as the lens comes to rest) */
-          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.268, 1.21, 4.295] : [CHAIR.x, 1.22, CHAIR.z + 0.30]), fp: 58, fd: 52 },
-          ...(isNarrow() ? [{ t: E.Rm - 0.5, name: 'stand', eye: CK_EYE, at: [-0.268, 1.24, 4.295], fp: 58, fd: 52 }, { t: E.Rm + 0.9, name: 'stand', eye: CK_EYE, at: [-0.283, 1.25, 4.334], fp: 64, fd: 52 }] : []),      // (and goes on to her daughter as she speaks, a little back: her opened hand is in the picture whole, not a hand at its edge)
-          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: () => (isNarrow() ? [-0.283, 1.29, 4.346] : [CHAIR.x, 1.28, CHAIR.z + 0.34]), fp: isNarrow() ? 64 : 58, fd: 52 },
+          { t: E.rise + 4.5, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.22, CHAIR.z + 0.30], fp: 58, fd: 52 },
+          { t: E.ph - 0.4, name: 'stand', eye: CK_EYE, at: [CHAIR.x, 1.28, CHAIR.z + 0.34], fp: 58, fd: 52 },
           { t: E.ph + 0.5, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42, cut: true },   // (R80)
           { t: E.close, name: 'pho', eye: C_PHO_EYE, at: [cast.phoB.home.x, 1.58, cast.phoB.home.z], fp: 46, fd: 42 }
         ]);
@@ -8515,10 +8508,10 @@
           { t: E.rise, name: 'her', eye: S_EYE, at: [CHAIR.x + 0.09, 0.92, CHAIR.z + 0.08], fp: 60, fd: 52 },
           /* (19 Nov: her rise followed, RISE_HEAD: from his place the frame held her back as she leaned, her head at its edge) */
           { t: E.rise + 0.8, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.10]), fp: 70, fd: 58 },
-          { t: E.rise + 3.0, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.12]), fp: 70, fd: 57 },
+          { t: E.rise + 3.4, name: 'rise', eye: S_EYE, at: () => riseAim(t - E.rise, isNarrow() ? RISE_OFF.D : [RISE_OFF.D[0], RISE_OFF.D[1], RISE_OFF.D[2] + 0.12]), fp: 70, fd: 57 },
           /* (v35.0: from S they stood one behind the other: his teacher's arm came out of her son's face, and on a phone both her children spoke to her unseen. He steps back from them as she stands, and has mother and son, the daughter beyond her and his teacher clear at the side; then, as her daughter speaks, round toward the altar until the
              two women's faces stand apart. On a phone: her face past her son's shoulder, then the two women) */
-          { t: E.rise + 5.0, name: 'stand', eye: D_ALL[0], at: () => (isNarrow() ? [-0.09, 1.20, 4.02] : [-0.06, 1.31, 3.735]), fp: 44, fd: 50, steps: 2 },
+          { t: E.rise + 5.4, name: 'stand', eye: D_ALL[0], at: () => (isNarrow() ? [-0.09, 1.20, 4.02] : [-0.06, 1.31, 3.735]), fp: 44, fd: 50, steps: 2 },
           { t: E.ml - 0.6, name: 'stand', eye: [D_ALL[0][0] - 0.03, D_ALL[0][1], D_ALL[0][2] + 0.02], at: () => (isNarrow() ? [-0.10, 1.20, 4.03] : [-0.07, 1.31, 3.745]), fp: 44, fd: 49 },
           { t: E.ml + 1.3, name: 'stand', eye: D_ALL[1], at: () => (isNarrow() ? [-0.19, 1.27, 4.19] : [-0.146, 1.31, 3.96]), fp: 55, fd: 47 },
           { t: E.ph - 0.4, name: 'stand', eye: [D_ALL[1][0] - 0.04, D_ALL[1][1], D_ALL[1][2]], at: () => (isNarrow() ? [-0.19, 1.27, 4.20] : [-0.15, 1.31, 3.97]), fp: 54, fd: 46 },
@@ -8789,8 +8782,8 @@
              while he speaks, to its middle, before he turns to the corridor) */
           { t: 0, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
           { t: T.est + 0.4, name: 'sky', eye: [-6.0, 1.52, -1.35], at: [-20, 26, -60], fp: 54, fd: 48 },
-          { t: T.turn - 0.3, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
-          { t: T.walk + 0.5, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54, turn: true },
+          { t: T.turn, name: 'estate', eye: [-6.0, 1.5, -1.3], at: [-2, 3.5, -42], fp: 52, fd: 46 },
+          { t: T.walk, name: 'corridor', eye: [-6.0, 1.5, -1.05], at: [2, 1.35, -0.85], fp: 60, fd: 54 },
           /* (18 Nov, photographed on build 19: from behind his teacher's shoulder the gate and Ravi behind it were his
              back; from here, nearer the parapet and further back, his teacher stands at the right in profile and Ravi's
              face is behind the grille in the middle) */
@@ -9029,7 +9022,7 @@
   function noMip(THREE, t) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
 
   /* THE FILMS' CLOCKS (c_ufilm.js draws to them): the trance's, each ending's, and the close's, every one from its start */
-  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.95, rv: 12.8, back: 14.9, end: 17.8 };      // (v35.0: he shouts and then he runs, so the turn of the head to him has a reason and is there before he is half way; and he is left as he arrives, a step from her: his eyes go back to her with her son's)
+  const TR = { ml1: 2.6, ml2: 5.7, open: 7.6, claw: 7.6, cry: 10.6, rush: 12.7, rv: 13.05, back: 15.2, end: 17.6 };
   /* the loss's (her life run out: c_ufilm.js FILMS.lost): her cry, his teacher's hand lifted, Mala's gasp, Ravi's word, her
      eyes to him, his sight shut, black */
   const LO = { cry: 0.35, lift: 1.4, gasp: 2.2, rv: 3.0, turn: 3.1, shut: 5.0, black: 6.1, end: 7.0 };
@@ -9046,7 +9039,7 @@
     A: { grab: 0.0, rv: 0.3, cry: 0.9, scream: 2.95, torn: 6.1, white: 6.3, open: 7.6, sight: 7.75, sightFor: 1.0, rise: 9.0, R1: 9.7, Rm: 12.2, call: 16.05, still: 13.2, go: 17.85, rv2: 18.15, ph: 23.25, q: 30.41, close: 34.41 },
     /* (R112, Chad, 19 Nov: ending B told plainly: the water seen striking the thing; its frenzy and its wail; his teacher's
        "Go away, now!" BEFORE his light strikes it; it flung away and gone. No white-out, no second tearing: 2.5 s shorter) */
-    B: { throw: 0.35, ml1: 0.25, splash: 0.82, wild: 0.85, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
+    B: { throw: 0.15, ml1: 0.25, splash: 0.62, wild: 0.65, wail: 1.95, comes: 2.35, floor: 3.05, push: 3.55, falter: 3.55, go: 3.9, fire: 4.95, hit: 5.35, ml2: 5.85, back: 6.6, open: 8.9, sight: 8.7, sightFor: 0.65, rise: 9.5, R1: 10.2, Rm: 12.7, Rv: 16.55, ok: 21.45, ph: 23.05, q: 32.77, close: 36.57 },
     C: { step: 0.0, say: 0.7, kneel: 5.4, mala: 6.4, rv: 7.3, cry: 8.6, torn: 12.2, white: 12.4, open: 13.8, look: 14.6, my: 14.9, sight: 14.1, sightFor: 1.0, rise: 15.4, R1: 16.45, Rv: 20.0, Rm: 24.9, ph: 28.75, q: 34.55, close: 38.65 },
     D: { reach: 1.0, ph0: 1.9, kneel: 4.6, rv: 4.7, cry: 7.8, torn: 11.2, white: 11.4, open: 12.8, sight: 12.8, sightFor: 0.6, rise: 13.6, R1: 15.1, Rv: 18.2, ml: 23.1, ph: 26.95, q: 38.79, close: 43.39 }
   };

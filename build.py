@@ -89,8 +89,7 @@ for _spec in filter(None, _os.environ.get('ENC_CHAPTER_FROM', '').split(',')):
 # v35.0 (28 Dec 2026, src/place): a paint made in a chapter's code carries the name the chapter calls it by (tools/named.py); the finale is as it is, to the byte
 import sys as _sys; _sys.path.insert(0, 'tools'); from named import named as _named
 _looks = json.loads(pathlib.Path('src/place/looks.json').read_text(encoding='utf-8')) if pathlib.Path('src/place/looks.json').exists() else {}      # (only a chapter with a row there: another is as it was, to the byte)
-# (episode 4's five go out as they are live, to the byte, until his own quick turns of the head may stand in them again: masters/v35.0/wip/held/README.md. Their light asks for no paint by name)
-chapters = {_k: (_named(_t) if _k in _looks and _k not in ('e5c5', 'chtest', 'e4c1', 'e4c2', 'e4c3', 'e4c4', 'e4c5') else _t) for _k, _t in chapters.items()}
+chapters = {_k: (_named(_t) if _k in _looks and _k not in ('e5c5', 'chtest') else _t) for _k, _t in chapters.items()}
 
 def chapter_episode(text):
     m = re.search(r"\bepisode:\s*(\d+)", text)

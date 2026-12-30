@@ -411,6 +411,13 @@
       PR.far(world, { seed: 61, gain: 1.0, at: [0, 6], blocks: [[-98, 8, face(-98, 8), { w: 84, h: 31 }], [-84, 92, face(-84, 92), { w: 84, h: 34, rear: true }], [100, 26, face(100, 26), { w: 84, h: 31, rear: true }], [70, 104, face(70, 104), { w: 84, h: 31 }], [-70, -84, 0.7, { w: 84, h: 34, rear: true }], [76, -92, -0.6, { w: 84, h: 36 }]],
         rows: [{ from: [-52, -14], to: [-46, 42], n: 9, h: [9, 13], deep: 8 }, { from: [48, -14], to: [46, 46], n: 9, h: [9, 13], deep: 8 }, { from: [-44, 56], to: [44, 60], n: 13, h: [9, 14], deep: 9 }] });
       PR.put(world, [0.24, 7.2, 0.24], [[-12.45, 3.69, 4.2, 0], [-12.45, 3.69, 26, 0], [12.45, 3.69, 12.4, Math.PI], [12.45, 3.69, 32.5, Math.PI]], 'lamppost', { arm: 1.5 });
+      /* A CAR PARK AS THE ESTATE'S OWN ARE (Chad's R363, 30 Dec 2026: "it must be a total upgrade, even in ... floor, wall, environments"): lots down both sides in worn white paint with their numbers, the way through them told by arrows, cars standing in some of them. All past the tent and to the sides: the middle, where she stands, is as empty as it was */
+      { const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f(g, w, h); let s = 97; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < w * h / 210; i++) { g.globalAlpha = 0.25 + 0.6 * r(); g.beginPath(); g.ellipse(r() * w, r() * h, 0.6 + 3.2 * r() * r(), 0.5 + 1.6 * r(), r() * 3, 0, 7); g.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+        const paint = (t, n) => { const m = new THREE.MeshStandardMaterial({ map: t, color: 0xb9b7ac, roughness: 0.82, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.name = n; return m; }, flat = (w, d, m, x, z, r = 0) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); q.rotation.set(-H, 0, r); q.position.set(x, 0.008, z); q.receiveShadow = true; q.name = 'lot paint'; world.add(q); return q; };
+        const mL = paint(cv(512, 16, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 1, w, h - 2); }), 'lotLine'), mA = paint(cv(96, 256, (g, w, h) => { g.fillStyle = '#fff'; g.beginPath(); for (const [x, y] of [[48, 6], [84, 92], [59, 92], [59, 250], [37, 250], [37, 92], [12, 92]]) g.lineTo(x, y); g.fill(); }), 'lotArrow');
+        for (const s of [-1, 1]) { for (let i = 0; i <= 11; i++) flat(4.8, 0.10, mL, s * 9.24, 9.0 + i * 2.4); for (let i = 0; i < 11; i++) { if (i % 2) continue; const n = String((s < 0 ? 101 : 141) + i); flat(0.92, 0.40, paint(cv(128, 56, (g, w, h) => { g.fillStyle = '#fff'; g.font = 'bold 50px Arial, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, w / 2, h / 2 + 2); }), 'lotNo'), s * 7.05, 10.2 + i * 2.4, s * -H); } }
+        flat(0.62, 1.9, mA, -3.4, 18.0, 0); flat(0.62, 1.9, mA, 4.9, 31.0, Math.PI);
+        PR.dress(world, [['ph_carsedan', -9.5, 0, 12.6, H + 0.02, {}], ['ph_carhatch', -9.4, 0, 22.2, -H + 0.015, {}], ['ph_carmpv', 9.45, 0, 15.05, -H - 0.02, {}], ['ph_carcompact', 9.5, 0, 19.75, H, {}], ['ph_carwagon', 9.4, 0, 31.8, -H, {}], ['ph_carsuv', -9.45, 0, 31.75, H - 0.02, {}]]); }
       /* and the tent has what a seventh-month tent has: lanterns down both slopes, a table of offerings, the crew's crates and stools at its edge */
       const paper = (c, e) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.78, emissive: e, emissiveIntensity: 1 }); m.name = 'paperLamp'; return m; }, hang = (x, k) => Array.from({ length: 12 }, (_, i) => [x, 3.12, -8.1 + i * 1.47]).filter((_, i) => i % 2 === k); PR.put(world, [0.34, 0.66, 0.34], [...hang(-3, 0), ...hang(3, 1)], 'lantern', { paint: { lamp: paper(0xc22a1c, 0x3a0703) } }); PR.put(world, [0.34, 0.66, 0.34], [...hang(-3, 1), ...hang(3, 0)], 'lantern', { paint: { lamp: paper(0xe0a631, 0x4a2c04) } });
       PR.put(world, [2.3, 0.74, 0.72], [[-5.35, 0.37, -3.7, H]], 'table', { paint: { top: 0x9c2018 } });
@@ -512,11 +519,12 @@
          the car park, one off to the right, one behind the player's whole
          walk so turning round no longer faces an empty horizon. All three
          are far outside BOUNDS and deep in the morning haze.             */
+      const FARS = [];
       for (const [bx, bz, ry] of [[-54, -34, 0.95], [46, -48, -0.60], [20, 64, 2.75]]) {
         const far = blk.clone();
         far.position.set(bx, 0, bz);
         far.rotation.y = ry;
-        world.add(far);
+        world.add(far); FARS.push(far);
       }
       /* No fake lit windows. There were fourteen and they were wrong twice —
          first hand-placed into the sky above the roofline, then placed off
@@ -524,8 +532,8 @@
          the export includes its podium, so they landed on a plane in front of
          the tent. The chapter is a morning now and a lit window at ten in the
          morning is not a thing. The block has its own facade. */
-      hdbReady = true;
-      redoShadows();
+      /* (Chad's R363, 30 Dec 2026) and in its place, once it stands, the block as a real one: src/props/index.mjs, block */
+      const done = () => { hdbReady = true; redoShadows(); }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: [-1.7, 0, -15.8], hour: 'day', more: [[-54, -34, 0.95], [46, -48, -0.60], [20, 64, 2.75]], old: () => [blk, ...FARS] }); if (nb && nb.then) nb.then(done, done); else done();
     }, (err) => console.warn('HDB failed to load', err)))
       .catch(err => console.warn('HDB failed to load', err));
 

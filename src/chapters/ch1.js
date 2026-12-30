@@ -174,7 +174,7 @@
   const HDB_OFFSET = new THREE.Vector3(-4.706, 0, -4.30);   // tower centred, face at z=0
   const DECK = { w: 43.5, d: 19.8, zc: -9.8, clear: 3.0 };  // the corridor we build
 
-  let hdbReady = false;
+  let hdbReady = false; const GALS = [];
   assetBytes('hdb').then(HDB_BUF => new GLTFLoader().parse(HDB_BUF, '', (gltf) => {
     if (!alive) return;            // disposed while the bytes were in flight
     rescueTextures(gltf, HDB_BUF);
@@ -190,8 +190,8 @@
       for (const m of mats) { m.roughness = 0.94; m.metalness = 0; }
     });
     world.add(blk);
-    hdbReady = true;
-    redoShadows();                 // the block is most of what casts one
+    /* (Chad's R363, 30 Dec 2026) and in its place, once it stands, the block as a real one: src/props/index.mjs, block */
+    const done = () => { hdbReady = true; redoShadows(); /* the block is most of what casts one */ }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: HDB_OFFSET.toArray(), hour: 'night', upper: true, cast: true, old: () => [blk, ...GALS] }); if (nb && nb.then) nb.then(done, done); else done();
   }, (err) => console.warn('HDB failed to load', err)))
     .catch(err => console.warn('HDB failed to load', err));
 
@@ -227,8 +227,8 @@
   /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") THE BLOCK IS A BLOCK AND STANDS IN ITS ESTATE. Its corridors were a photograph on a flat wall and the grass ran to a bare line of night. Now: three storeys of true common corridor where the painted ones are, in the same colours (src/props/hdb.mjs), tubes burning over some doors, washing, plants; past the trees the other blocks with their few lit windows; under the block what every void deck has: letter boxes, stone tables, a notice or two. Nothing of his moved, nothing on the way from where he starts to the burner */
   let FARG = null;
   if (ctx.props && ctx.props.told.on) { const PR = ctx.props, H = Math.PI / 2, F = [3.215, 5.93, 8.645], teal = 0x3a9a92, yell = 0xe6e286;
-    PR.gallery(world, { at: [-3.32, -5.09], len: 17.42, floors: F, bays: [[0, 5.0, teal], [5.0, 10.42, yell], [10.42, 17.42, teal]], units: [2.35, 7.7, 13.9], night: true, on: 0.45, seed: 11 });
-    PR.gallery(world, { at: [-12.03, -2.66], turn: Math.atan2(0.34, 0.94), len: 5.86, floors: F, bays: [[0, 5.86, yell]], units: [2.9], night: true, on: 0.4, seed: 29, first: 2 });
+    GALS.push(PR.gallery(world, { at: [-3.32, -5.09], len: 17.42, floors: F, bays: [[0, 5.0, teal], [5.0, 10.42, yell], [10.42, 17.42, teal]], units: [2.35, 7.7, 13.9], night: true, on: 0.45, seed: 11 }));
+    GALS.push(PR.gallery(world, { at: [-12.03, -2.66], turn: Math.atan2(0.34, 0.94), len: 5.86, floors: F, bays: [[0, 5.86, yell]], units: [2.9], night: true, on: 0.4, seed: 29, first: 2 }));
     const face = (x, z) => Math.atan2(-x, 6 - z); FARG = new THREE.Group(); FARG.name = 'far'; world.add(FARG); /* (the estate round the block; the memories of the opening stand in a little world of their own beside it, and its trees stood in their skies: a black one behind the boy at the sea. Not there while the lens is: below) */ PR.far(FARG, { night: true, seed: 71, gain: 0.42, at: [0, 8], tint: 0xd6e2ff, blocks: [[-86, -46, face(-86, -46), { w: 84, h: 31 }], [90, -40, face(90, -40), { w: 84, h: 34, rear: true }], [-104, 44, face(-104, 44), { w: 84, h: 31, rear: true }], [98, 58, face(98, 58), { w: 84, h: 31 }], [-20, 112, face(-20, 112), { w: 84, h: 34 }]] });
     PR.far(FARG, { seed: 83, gain: 0.16, tint: 0xb8c8e8, at: [0, 8], rows: [{ from: [-50, -20], to: [-48, 44], n: 8, h: [9, 13], deep: 8 }, { from: [48, -22], to: [48, 44], n: 8, h: [9, 13], deep: 8 }, { from: [-44, 58], to: [46, 56], n: 12, h: [9, 14], deep: 9 }] });
     PR.put(world, [1.75, 0.76, 1.75], [[-15.2, 0.39, -5.2], [11.0, 0.39, -5.6], [15.8, 0.39, -13.4], [-10.6, 0.39, -14.6]], 'stonetable', {}); PR.put(world, [1.9, 1.75, 0.34], [[-9.75, 0.88, -9.52, 0], [5.6, 0.88, -9.52, 0]], 'letterbox', { paint: { case: 0x8f979a, leaf: 0xa9b0b0 } });

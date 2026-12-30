@@ -8135,7 +8135,7 @@
           const col = Q([[FX0, 118], [FX1, 118], [FX1, 708], [FX0, 708]], deskScreen), low = Q([[FX0, 470], [FX1, 470], [FX1, 708], [FX0, 708]], deskScreen);
           const leaf = Q([[540, 60], [1000, 60], [1000, 470], [540, 470]], deskPage);
           if (!col[0] || !leaf[0]) { shot([X, 1.36, Z - 0.66], [X, top + 0.1, Z], 50, 40); return; }
-          const kb = smo(sgk(t, T.o2 - 0.65, T.o2 + 1.85)), kp = smo(sgk(t, T.q3o1 + 0.3, tSend - 0.4)), kq = smo(sgk(t, T.q3o2, T.q3o5 + 6));
+          const kb = smo(sgk(t, T.o2, T.o2 + 1.8)), kp = smo(sgk(t, T.q3o1 + 0.3, tSend - 0.4)), kq = smo(sgk(t, T.q3o2, T.q3o5 + 6));
           const cS = mid(col), cL = mid(leaf), eye = lp3([cS[0], 1.36, Z - 0.68], [cL[0], 1.46, cL[2] - 0.4], kb), nar = isNarrow();
           /* (v26.16, the last round's sweep: DOWN THE PAGE, QUESTION BY QUESTION, AND BACK. The page was held whole, and the
              leaf's width binds a phone held upright, so the push asked for was never given: 25 s on his four lines and not
@@ -8456,8 +8456,8 @@
            of his sight; "You opened your body to the kumanthong", he cannot hold the old man's eyes: down to the petals
            on the carpet at his teacher's foot; his eyes close a moment; "To open when you choose, and to close when you choose", he draws
            back and the gold rises on his teacher. Every change is a move of his eyes or his lens, never a cut (v25.5) */
-        const kB = bump(t, T.ph3n1 + W8.n1diff - 0.3, T.ph3n1 + W8.n1and + 0.5, 1.25, 1.3)      /* (v35.0: 67 degrees down and to the side, and back: in a second each it was a jerk of the head) */, [yB, pB] = aimOf(EK, [BESIDE.x, HF + 0.27, BESIDE.z]);
-        const kH = bump(t, T.ph3n2 + W8.n2born - 0.35, T.ph3n2 + W8.n2and + 0.5, 1.05, 1.05);
+        const kB = bump(t, T.ph3n1 + W8.n1diff - 0.15, T.ph3n1 + W8.n1and + 0.25, 0.9, 1.0), [yB, pB] = aimOf(EK, [BESIDE.x, HF + 0.27, BESIDE.z]);
+        const kH = bump(t, T.ph3n2 + W8.n2born - 0.2, T.ph3n2 + W8.n2and + 0.3, 0.8, 0.8);
         const kC = bump(t, T.ph3n3 + W8.n3you - 0.15, T.ph3n3 + SECS['ph3n3'] + 0.3, 1.0, 1.1), [yC, pC] = aimOf(EK, DROP);
         /* THE LENS, one smooth line through the whole film (its knots: [second, phone, desktop]); a second line after
            his eyes have closed and opened */
@@ -8756,11 +8756,9 @@
           const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3A0 + SECS['q3A0'], 40, 30], [T.ph3A1, 24, 17.5], [T.q3A1, 27, 20], [T.q3A1 + SECS['q3A1'], 23, 17], [T.ph3A2 + SECS['ph3A2'], 34, 25], [T.bow, 46, 34]]);
           const [yF, pT] = toPho(EK, fP, fD, kTalk);
           if (t < T.bow) eyes(EK, yF, pT, fP, fD);
-          else {
-            /* (v35.0: the turn to Ton is half a circle, and was a second and a half: it begins as his head comes up from the bow, and ends as Ton speaks) */
-            const kT = smo(sgk(t, T.ton - 0.5, T.ton + 1.6)), [yN, pN] = aimOf(EK, [Tn.group.position.x, Tn.group.position.y + 1.02, Tn.group.position.z]);
-            if (t < T.ton) bowEyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), (t - T.bow) / (T.ton - T.bow), lp(46, 50, kT), lp(34, 36, kT));
-            else { handsFilm(0); eyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), lp(46, 50, kT), lp(34, 36, kT)); } }
+          else if (t < T.ton) bowEyes(EK, yF, pT, (t - T.bow) / (T.ton - T.bow), 46, 34);
+          else { handsFilm(0); const kT = smo(sgk(t, T.ton, T.ton + 1.5)), [yN, pN] = aimOf(EK, [Tn.group.position.x, Tn.group.position.y + 1.02, Tn.group.position.z]);
+            eyes(EK, yawMix(yF, yN, kT), lp(pT, pN, kT), lp(46, 50, kT), lp(34, 36, kT)); }
         } else {
           if (FL.shot !== 'a2') { FL.shot = 'a2'; handsFilm(0);
             /* THE MATS: Ton has set his down and stands by the stack; two kneel and roll, one carries; he walks up with
@@ -8796,8 +8794,8 @@
           const eye = [ex, HF + EYE + 0.02 * Math.sin(dist * 2 * Math.PI / 0.72) * Math.min(1, 6 * kw * (1 - kw)), ez], ts = t - T.q3A3;
           const [yR, pR] = aimOf(eye, [-7.7 + MATD.x, HF + 0.5, 0.3 + MATD.z]), [yS, pS] = aimOf(eye, [MATS_AT.x + MATD.x, HF + 0.25, MATS_AT.z + MATD.z]), [yT, pT] = aimOf(eye, [Tn.group.position.x, Tn.group.position.y + 1.5, Tn.group.position.z]);
           const [yP, pP] = aimOf(eye, phoFace());
-          const k1 = smo(sgk(t, T.q3A2 + 2.6, T.q3A3 - 0.2)), k2 = smo(sgk(ts, 0.1, 1.15)) * (1 - smo(sgk(ts, 1.45, 2.95)));
-          const ya0 = yawMix(yawMix(yR, yS, k1), yT, k2), pi0 = lp(lp(lp(pR, -0.12, 0.6), pS, k1 * smo(sgk(ts, 1.45, 2.95))), pT, k2);
+          const k1 = smo(sgk(t, T.q3A2 + 2.6, T.q3A3 - 0.2)), k2 = smo(sgk(ts, 0.1, 1.0)) * (1 - smo(sgk(ts, 1.5, 2.3)));
+          const ya0 = yawMix(yawMix(yR, yS, k1), yT, k2), pi0 = lp(lp(lp(pR, -0.12, 0.6), pS, k1 * smo(sgk(ts, 1.5, 2.4))), pT, k2);
           /* (his eyes come UP off the stack first, and then go round to the dais across the hall: turned and lifted on one
              ease, the middle of the move was a frame of floor) */
           const kUp = smo(sgk(ts, 3.3, 4.5)), kRound = smo(sgk(ts, 3.9, 6.3)), kz = smo(sgk(ts, 5.6, 8.8));
@@ -8946,7 +8944,7 @@
           /* (his eyes close on "stay", and open on a plain world: the look changes behind them) */
           if (t >= T.shut + SHUTV.fold[1] && FL.shot !== 'd2') { FL.shot = 'd2'; lit('HALLSHUT', 'two'); mistK = 0; if (kit && kit.hush) kit.hush(0.85, { secs: 0.8 }); }
           phoFace(); phoTalkFace(); const kTalk = speaks(Ph, t, T, ['ph3D1', 'ph3D2', 'ph3D3']); lookNow(Ph, 'lens', 1, 0.5, 0);
-          const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3D0 + SECS['q3D0'], 36, 27], [T.ph3D2 + SECS['ph3D2'], 28, 20], [T.shut, 25, 18], [T.shut + SHUTV.fold[1] - 0.001, 25, 18], [T.shut + SHUTV.fold[1], 48, 36], [T.sit, 44, 33]]);
+          const [fP, fD] = lensAt(t, [[0, 44, 33], [T.q3D0 + SECS['q3D0'], 36, 27], [T.ph3D2 + SECS['ph3D2'], 28, 20], [T.shut, 25, 18], [T.shut + SHUTV.fold[1] - 0.05, 25, 18], [T.shut + SHUTV.fold[1], 48, 36], [T.sit, 44, 33]]);
           const [yF, pT] = toPho(EK, fP, fD, kTalk); eyes(EK, yF, pT, fP, fD);
         } else if (t < T.back) {
           if (FL.shot !== 'd3') { FL.shot = 'd3'; myBai.visible = false; if (cast.ton.ready) cast.ton.group.visible = false; castSolid(); }   // (Ton is clearing the ground: where the morning stood him, his back filled the far look at the bench: photographed)

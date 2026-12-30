@@ -15827,11 +15827,11 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
           { t: 0, name: 'estate', eye: [3.0, 12.0, -0.5], at: [15.5, -5.9, -0.8], fp: 56, fd: 48 },
           { t: T.estate - 0.02, name: 'estate', eye: [4.2, 12.6, -3.2], at: [34.0, 4.5, -7.0], fp: 54, fd: 46 },
           { t: T.estate, name: 'number', eye: [0.04, EYE, 2.5], at: D, fp: 26, fd: 22, cut: true },
-          { t: T.ju5o1 - 1.55, name: 'number', eye: [0.04, EYE, 2.52], at: [0, 2.15, LIFT.z0], fp: 36, fd: 30 },
+          { t: T.ju5o1 - 1.4, name: 'number', eye: [0.04, EYE, 2.52], at: [0, 2.15, LIFT.z0], fp: 36, fd: 30 },
           /* (the car wide at the lens Jun's shot keeps: at 74 and 62 the lens went out and came back 6 and 10 degrees inside
              1.1 s as the look came round to him, a breathing lens, e4c5filmread BOUNCE) */
-          { t: T.ju5o1 - 0.6, name: 'car', eye: CAR5.eye, at: [0.08, 1.42, 1.5], fp: 68, fd: 52, turn: true },
-          { t: T.ju5o1 + 0.5, turn: true, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
+          { t: T.ju5o1 - 0.6, name: 'car', eye: CAR5.eye, at: [0.08, 1.42, 1.5], fp: 68, fd: 52 },
+          { t: T.ju5o1 + 0.5, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
           /* (a phone's lens for each of the two in the car 68 degrees (a cramped room's wider lens, v24.21): at 60 a talking
              head swung to the frame's edge, e4c5filmread FRAME, deploy 12)
              (Jun to Ton on a CUT between their lines: panned over the last 0.3 s of Jun's line, a phone lost him before his
@@ -15839,9 +15839,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
           { t: T.ju5o1 + SECS.ju5o1 + 0.12, name: 'jun', eye: CAR5.eye, at: () => fmHead(cast.jun, [0.5, 1.5, 1.9]), fp: 68, fd: 52 },
           { t: T.ju5o1 + SECS.ju5o1 + 0.15, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52, cut: true },
           { t: T.tn5o1 + 0.4, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
-          /* (v35.0: from Ton's last word round to the doors as the chime sounds, there as they begin to open: 59 degrees in over a second; it was half of one) */
-          { t: T.tn5o1 + SECS.tn5o1 - 0.15, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
-          { t: T.chime + 0.65, name: 'doors', eye: CAR5.eye, at: [0.03, 1.45, 0.6], fp: 70, fd: 60, turn: true },
+          { t: T.tn5o1 + SECS.tn5o1 - 0.2, name: 'ton', eye: CAR5.eye, at: () => fmHead(cast.ton, [-0.5, 1.5, 1.85]), fp: 68, fd: 52 },
+          { t: T.chime, name: 'doors', eye: CAR5.eye, at: [0.03, 1.45, 0.6], fp: 70, fd: 60 },
           { t: T.step, name: 'doors', eye: CAR5.eye, at: [0.02, 1.48, -2.0], fp: 70, fd: 60 },
           /* (his two steps out, one move at a walk's pace: 2.3 m over 1.9 s; a key between them made it stop and lurch, the
              eye 45 cm in a tenth of a second, measured: lensread.py) */
@@ -16175,7 +16174,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
           { t: T.ko5d4 + SECS.ko5d4 - 0.5, name: 'koh', eye: [-8.07, EYE, -4.8], at: KOH, fp: 26, fd: 24 },
           { t: T.ph5d1 + 0.2, name: 'pho', eye: A.eyeIn, at: PHO, fp: 38, fd: 34 },
           { t: T.ph5d2 + 0.6, name: 'pho', eye: A.eyeIn, at: PHO, fp: 34, fd: 30 },
-          { t: T.turn - 0.2, name: 'pho', eye: A.eyeIn, at: PHO, fp: 36, fd: 32 },
+          { t: T.turn, name: 'pho', eye: A.eyeIn, at: PHO, fp: 36, fd: 32 },
           /* (it ends where the hunt begins, inside his doors, and KEEPS that view (z_tail.js: keep.view): ended on the view the
              film began in, at his gate, it threw the eye 9 m back out of the room in a second, measured: lensread.py) */
           { t: T.end - 0.1, name: 'hunt', eye: [STATION.hunt.at.x, EYE, STATION.hunt.at.z], yaw: STATION.hunt.at.ry, pitch: -0.04, fp: PLAYFOV5, fd: PLAYFOV5 }
@@ -16413,8 +16412,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
           { t: T.take, name: 'stick', eye: [-8.4, EYE, -9.3], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 46, fd: 40, cut: true },
           { t: T.thread - 0.05, name: 'stick', eye: [-8.4, EYE, -9.25], at: () => lp3(fmHead(cast.pho, [-8.7, 1.6, -7.75]), [-8.7, 0.9, -7.75], 0.45), fp: 48, fd: 42 },
           { t: T.thread, name: 'doorway', eye: [-8.15, EYE, -8.6], at: [-8.5, 1.15, -5.3], fp: 50, fd: 44, cut: true },
-          { t: T.ko5p1 + SECS.ko5p1 - 0.1, name: 'doorway', eye: [-8.15, EYE, -8.6], at: () => lp3([-8.5, 1.35, -5.2], fmHead(cast.koh, [-8.5, 1.55, -4.7]), 0.5), fp: 46, fd: 40 },
-          { t: T.noans + 0.6, turn: true, name: 'nonanswer', eye: [-8.15, EYE, -8.6], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 44, fd: 38 },
+          { t: T.ko5p1 + SECS.ko5p1, name: 'doorway', eye: [-8.15, EYE, -8.6], at: () => lp3([-8.5, 1.35, -5.2], fmHead(cast.koh, [-8.5, 1.55, -4.7]), 0.5), fp: 46, fd: 40 },
+          { t: T.noans + 0.6, name: 'nonanswer', eye: [-8.15, EYE, -8.6], at: () => fmHead(cast.pho, [-8.7, 1.6, -7.75]), fp: 44, fd: 38 },
           { t: T.teacher, name: 'teacher', eye: [F.zav.x, EYE, F.zav.z], at: () => fmHead(cast.pho, [F.pho.x, 1.6, F.pho.z]), fp: 50, fd: 44, cut: true },
           { t: T.sink - 0.05, name: 'teacher', eye: [F.zav.x, EYE, F.zav.z], at: () => fmHead(cast.pho, [F.pho.x, 1.6, F.pho.z]), fp: 46, fd: 42 },
           /* (to the court on a CUT as the lamps sink: his teacher stands behind him, and turned there from him the look swung
@@ -17708,15 +17707,15 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
           /* (held on Jun to his last word and on his teacher for "Tomorrow.": drifted toward the doors from 79 s, a phone lost
              Jun from 80.5 s of his line and his teacher's answer: e4c5filmread FRAME) */
           { t: T.ju5b1 + SECS.ju5b1 - 0.1, name: 'jun', eye: A.liftEye, at: () => fmHead(cast.jun, [A.liftJun[0], 1.6, A.liftJun[1]]), fp: 50, fd: 44 },
-          { t: T.ph5b6 + 0.35, turn: true, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
+          { t: T.ph5b6 + 0.05, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
           { t: T.ph5b6 + SECS.ph5b6 + 0.1, name: 'pho', eye: A.liftEye, at: () => fmHead(cast.pho, [A.liftPho[0], 1.6, A.liftPho[1]]), fp: 48, fd: 42 },
-          { t: T.in + 0.4, turn: true, flow: true, name: 'doors', eye: A.liftEye, at: [0.0, 1.45, 1.6], fp: 62, fd: 54 },
+          { t: T.in, name: 'doors', eye: A.liftEye, at: [0.0, 1.45, 1.6], fp: 62, fd: 54 },
           /* (R75's debug, F8: his eye goes after his teacher toward the doors, then, cut, he is in the car with them, turned to
              the doors as they close on the walkway: "The lift doors close on black", the plan's 4.6) */
-          { t: T.in + 2.45, flow: true, name: 'doors', eye: [-0.15, EYE, -0.35], at: [0.1, 1.45, 1.9], fp: 62, fd: 54 },
+          { t: T.in + 2.45, name: 'doors', eye: [-0.15, EYE, -0.35], at: [0.1, 1.45, 1.9], fp: 62, fd: 54 },
           /* (R75's debug: on to the doors while his teacher reaches his place and turns to them, and only then the cut:
              cut at 2.5 s, his teacher was still coming in past the lens, his bare shoulder a sliver at a phone's edge) */
-          { t: T.in + 3.3, flow: true, name: 'doors', eye: [-0.15, EYE, 0.5], at: [0.3, 1.5, 1.9], fp: 62, fd: 54 },
+          { t: T.in + 3.3, name: 'doors', eye: [-0.15, EYE, 0.5], at: [0.3, 1.5, 1.9], fp: 62, fd: 54 },
           { t: T.in + 3.35, name: 'in', eye: A.inEye, at: [A.inEye[0], 1.35, -1.6], fp: 66, fd: 58, cut: true },
           { t: T.end, name: 'in', eye: [A.inEye[0], EYE, A.inEye[2] + 0.05], at: [A.inEye[0], 1.33, -1.6], fp: 66, fd: 58 }
         ]);
@@ -18051,8 +18050,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
              { t: E.co5B2 + 0.2, name: 'row2', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [-0.06, 0.36, 239.78], fp: 40, fd: 34 },   // (the pieces east of the case: PIECES5)
              { t: E.co5B3 + 0.2, name: 'row3', eye: [me[0] - 0.05, me[1] - 0.03, me[2]], at: [0.12, 0.36, 239.94], fp: 40, fd: 34 },
              { t: E.co5B4 + 0.3, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
-             { t: E.lid - 0.5, name: 'col', eye: me, at: COL, fp: 42, fd: 36 },
-             { t: E.lid + 0.65, turn: true, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.33, 0.42, 240.0], fp: 52, fd: 44 },
+             { t: E.lid - 0.2, name: 'col', eye: me, at: COL, fp: 42, fd: 36 },
+             { t: E.lid + 0.4, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.33, 0.42, 240.0], fp: 52, fd: 44 },
              { t: E.rite - 0.05, name: 'lid', eye: [me[0] - 0.08, me[1] - 0.04, me[2]], at: [-0.35, 0.42, 240.12], fp: 52, fd: 44 } ],
            after: (me, COL, PHO, E) => [
              { t: E.door, name: 'door', eye: me, at: () => fmHead(cast.col, DOOR5), fp: 50, fd: 44, cut: true },
@@ -18074,8 +18073,8 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
              /* (each speaker HELD to his line's last word, the look carried to the next in the gap between: keyed only at
                 each line's first word, the lens eased from one man to the other all through every line, R25 framing) */
              { t: 0, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
-             { t: E.co5C1 + SECS.co5C1 - 0.2, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
-             { t: E.three + 0.8, turn: true, name: 'three', eye: [me[0], me[1] - 0.04, me[2]], at: [0.045, 0.37, 240.14], fp: 42, fd: 36 },
+             { t: E.co5C1 + SECS.co5C1 - 0.1, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+             { t: E.three + 0.5, name: 'three', eye: [me[0], me[1] - 0.04, me[2]], at: [0.045, 0.37, 240.14], fp: 42, fd: 36 },
              { t: E.pack, name: 'pack', eye: [me[0] - 0.12, me[1] - 0.04, me[2]], at: [-0.34, 0.4, 239.95], fp: 40, fd: 34, cut: true },
              { t: E.see + 1.2, name: 'small', eye: [me[0] - 0.12, me[1] - 0.04, me[2]], at: [-0.33, 0.45, 239.93], fp: 32, fd: 28 },
              { t: E.ph5C1, name: 'pho', eye: me, at: PHO, fp: 46, fd: 40 },
@@ -18084,7 +18083,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
              { t: E.co5C2 + SECS.co5C2 - 0.1, name: 'col', eye: me, at: COL, fp: 43, fd: 37 },
              { t: E.ph5C2 + 0.3, name: 'pho', eye: me, at: PHO, fp: 44, fd: 38 },
              { t: E.ph5C2 + SECS.ph5C2 - 0.1, name: 'pho', eye: me, at: PHO, fp: 43, fd: 37 },
-             { t: E.across + 0.3, turn: true, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.05], fp: 46, fd: 40 },
+             { t: E.across, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.05], fp: 46, fd: 40 },
              { t: E.rite - 0.05, name: 'across', eye: [me[0], me[1] - 0.04, me[2]], at: [0.0, 0.38, 240.1], fp: 46, fd: 40 } ],
            after: (me, COL, PHO, E) => [
              { t: E.q5C1 + 0.3, name: 'table', eye: me, at: [0, 0.4, 240.0], fp: 52, fd: 46 } ],
@@ -18103,7 +18102,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
              { t: E.ph5D1 + 0.3, name: 'pho', eye: me, at: PHO, fp: 46, fd: 40 },
              { t: E.ph5D2 + 0.3, name: 'pho', eye: me, at: PHO, fp: 44, fd: 38 },
              { t: E.ph5D2 + SECS.ph5D2 - 0.1, name: 'pho', eye: me, at: PHO, fp: 43, fd: 37 },
-             { t: E.down + 0.55, turn: true, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
+             { t: E.down, name: 'col', eye: me, at: COL, fp: 44, fd: 38 },
              { t: E.rite - 0.05, name: 'col', eye: me, at: COL, fp: 44, fd: 38 } ],
            after: (me, COL, PHO, E) => [
              { t: E.q5D1 + 0.3, name: 'table', eye: me, at: [0, 0.4, 240.0], fp: 52, fd: 46 } ] }
@@ -18734,7 +18733,7 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
   }
 
   /* THE COLLECTOR, THE FILM IN (the plan's 4.7): the card on black; the room in daylight; the pieces laid; his words */
-  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.85], ['@end']]);
+  const CO5 = tl(0, [[0.3], ['@card'], [2.6], ['@up'], [1.4], ['@case'], [2.2], ['@laid'], [0.6], ['co5t1', 0.6], ['@laugh'], [1.35], ['co5t2', 0.4], ['@end']]);
   /* (the laugh is heard for 1.15 s from its mark, u5colaugh's sound from 0.15 to 1.30 s of its file: his next line waits
      0.2 s past it, so his voice is never over his own laugh) */
   function filmCollector(c, s, api) {

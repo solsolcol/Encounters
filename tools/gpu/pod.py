@@ -19,6 +19,7 @@ def door(way, data=None, t=95, tries=5, **q):
     for k in range(tries):
         try: return urllib.request.urlopen(urllib.request.Request(u, data, {'x-key': s['key'], 'user-agent': 'Mozilla/5.0 encounters', 'content-type': 'application/octet-stream'}), timeout=t).read()
         except Exception as e:
+            if getattr(e, 'code', 0) == 404: sys.exit('the rented card is off (pod.py bal says what is left)')
             if getattr(e, 'code', 0) in (403,) or k == tries - 1: raise
             time.sleep(2 + 2 * k)
 def main():

@@ -314,7 +314,7 @@
        put where a neighbouring block would be and seen only through a metre
        and a half of window — so it costs one already-downloaded file and
        gives the room an outside to be inside of. */
-    let hdbReady = false;
+    let hdbReady = false; const LITS = [];
     assetBytes('hdb').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
       if (!alive) return;                  // disposed while the bytes flew
       rescueTextures(gltf, BUF);
@@ -330,8 +330,8 @@
         for (const m of mats) { m.roughness = 0.95; m.metalness = 0; }
       });
       world.add(blk);
-      hdbReady = true;
-      redoShadows();
+      /* (Chad's R363, 30 Dec 2026) and in its place, once it stands, the block as a real one: src/props/index.mjs, block */
+      const done = () => { hdbReady = true; redoShadows(); }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: [2.0, -1.0, -26.0], turn: 0.22, hour: 'night', old: () => [blk, ...LITS] }); if (nb && nb.then) nb.then(done, done); else done();
     }, (err) => console.warn('HDB failed to load', err)))
       .catch(err => console.warn('HDB failed to load', err));
 
@@ -341,7 +341,7 @@
     for (const [lx, ly] of [[-2.2, 5.4], [1.6, 8.1], [4.4, 3.2], [-4.8, 11.0], [3.1, 13.6]]) {
       const w2 = new THREE.Mesh(litGeo, litMat);
       w2.position.set(lx, ly, -25.4);
-      world.add(w2);
+      world.add(w2); LITS.push(w2);
     }
 
     /* ------------------------------------------------------------ lighting */

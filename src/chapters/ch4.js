@@ -477,8 +477,8 @@
         for (const m of mats) { m.roughness = 0.95; m.metalness = 0; }
       });
       world.add(blk);
-      hdbReady = true;
-      redoShadows();
+      /* (Chad's R363, 30 Dec 2026) and in its place, once it stands, the block as a real one: src/props/index.mjs, block */
+      const done = () => { hdbReady = true; redoShadows(); }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: [-3.5, -4.0, -21.0], turn: -0.14, hour: 'dusk', garden: true, old: () => [blk, world.getObjectByName('window grass')] }); if (nb && nb.then) nb.then(done, done); else done();
     }, (err) => console.warn('HDB failed to load', err)))
       .catch(err => console.warn('HDB failed to load', err));
 
@@ -515,6 +515,7 @@
       const grass = new THREE.Mesh(new THREE.PlaneGeometry(140, 120),
         new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1, metalness: 0 }));
       grass.rotation.x = -Math.PI / 2;
+      grass.name = 'window grass';
       grass.position.set(-3.5, -4.125, -66);    // the block's base is at -4.118
       grass.receiveShadow = false;
       world.add(grass);

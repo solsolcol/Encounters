@@ -3041,6 +3041,7 @@
       blk.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = false;
         o.material = Array.isArray(o.material) ? o.material.map(m => { const c = m.clone(); c.roughness = 0.95; c.metalness = 0; return c; }) : Object.assign(o.material.clone(), { roughness: 0.95, metalness: 0 }); });
       F.add(blk);
+      if (ctx.props && ctx.props.block) ctx.props.block(F, { at: [-3.5, -4.0, -21.0], turn: -0.14, hour: 'dusk', old: () => [blk] });      // (Chad's R363: the block as a real one, in its place)
     }).catch(err => { console.warn('hdb failed to load', err); ctx.loadFail && ctx.loadFail('hdb', err); });
     { const gt = h.tex(makeFlatGrass(THREE, cnv)); gt.repeat.set(34, 30);
       const gr = new THREE.Mesh(new THREE.PlaneGeometry(140, 120), new THREE.MeshStandardMaterial({ map: gt, roughness: 1, metalness: 0 }));

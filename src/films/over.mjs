@@ -22,6 +22,8 @@
               film says here (hand, float, focus, look, blows, still) lies under them; `torch: 0`: what light he carries is not in them, `key`: it stands where they are lit from (never dark by a lamp the less, so no program is made anew). If the stage has a `filmHim`, it is told before and after each picture that is not his own eyes: he stands where they are
      look     the engine's film look by name and part (looks.mjs): eased in as the film begins (at once from black), out as it ends; another from a moment on (`at`) at once: a film's places change at a cut
      still    [[from, to], ...]: held perfectly still (a letter being read, a photograph looked at)
+     ease     { phone: [...], desk: [...] }: HIS TURNS ROUNDED (30 Dec 2026): where a lens of the film sets off, stops or jumps within one picture, the least turn aside, worked out beforehand (tools/lens/ease.py), with which no picture changes its pace by more than a carried lens can (the motion check, Chad's R112); his film's own lens is not touched (R307: tools/lens/his.mjs reads it),
+              and before and after those tenths of a second the picture is his to the last figure. src/films/ease.json holds them; nobody writes one by hand
      blur     [[from, to, k or { k, who: ['zavier'], far }], ...]: MOTION BLUR while somebody is thrown: their body along its own way, and the lens's own flight (streak.mjs, the hundred-and-twenty-fifth seam)
      blows    [[when, how hard], ...]: something strikes: the lens is thrown and the hand is less steady after
      throw    how far a blow throws it (1; 0: only the unsteadiness)
@@ -32,11 +34,21 @@ import { LOOKS, lookFrom } from './looks.mjs';
 import { headsOf } from './heads.mjs';
 import { shotsOf, windowsOf, kindOf, nameOf, namesOf } from './shots.mjs';
 
-const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows', 'blur', 'behind'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
+const IS = (o) => o !== null && typeof o === 'object', KEYS = ['hand', 'breath', 'float', 'walk', 'soft', 'focus', 'keep', 'place', 'cut', 'shots', 'marks', 'look', 'blows', 'blur', 'behind', 'ease'], KEEPMOST = 3.5, PLACEMOST = 6, FLOATMOST = 0.06, HOLD = [0.045, 0.03], PACE = 0.03, PAN = 0.35, QUICK = 0.35, BARS = 0.78, NEAR = 0.2 * BARS, FACEBOX = [0.075, 0.045, 0.115], CUTFAR = 1.3, CUTSIDES = [1, 0.6, -1, -0.6, 1.3, -1.3, 0.2, 1.6, -1.6], BODY = [[0, 0.1], [-0.25, 0.25], [-0.5, 0.29], [-0.8, 0.27], [-1.15, 0.2]];
 /* what is declared for one film: its own over '*'; null: nothing */
 export function declOf(L, name) {
   if (!IS(L) || !name) return null; const own = Object.prototype.hasOwnProperty.call(L, name) ? L[name] : undefined; if (own === 0 || own === false || own === null) return null;
   const all = name === 'play' || name === 'faint' ? undefined : L['*'], one = (v) => (typeof v === 'number' ? { hand: v } : IS(v) ? v : {}), o = Object.assign({}, one(all), one(own)); return KEYS.some(k => o[k]) || (Array.isArray(o.at) && o.at.length) ? o : null;
+}
+
+/* how far aside at this moment: [yaw, pitch (degrees), x, y, z (centimetres), lens (degrees)]; null: nothing. A row: { t0, dt, e: [[six], ...] }: the rounded way itself, where the lens stands, looks and how wide it is at each moment, so that a corner of the film's between two of them is never met; its two ends lie on the film's own way */
+function easeAt(L, t, S) {
+  if (!Array.isArray(L)) return null; for (let n = 0; n < L.length; n++) { const r = L[n];
+    /* a film that sets off from wherever he stands: he comes to its first picture by one even turn, as long as that turn needs (no faster than 105 degrees a second), and is with the film from there */
+    if (r.first) { if (!S.a0) continue; const B = r.to, d = [0, 1, 2, 3, 4, 5].map(k => (k === 0 ? turnTo(B[0] / 57.29578, S.a0[0] / 57.29578) * 57.29578 : S.a0[k] - B[k])), g = Math.hypot(d[0] * Math.cos(B[1] / 57.29578), d[1]), m = Math.hypot(d[2], d[3], d[4]) / 100, T = Math.max(r.T0, 1.9 * g / 105, Math.sqrt(5.78 * g / 185), Math.sqrt(5.78 * m / 5), Math.sqrt(5.78 * Math.abs(d[5]) / 190)); if (t >= T) continue; const v = t / T, k = 1 - v * v * v * (10 - 15 * v + 6 * v * v), from = t < r.T0 ? [turnTo(S.now[0] / 57.29578, B[0] / 57.29578) * 57.29578, ...[1, 2, 3, 4, 5].map(j => B[j] - S.now[j])] : [0, 0, 0, 0, 0, 0]; return d.map((q, j) => from[j] + q * k); }
+    const u = (t - r.t0) / r.dt, m = r.e.length - 1; if (u <= 0 || u >= m) continue; const i = Math.floor(u), f = u - i, a = r.e[i], b = r.e[i + 1];
+    return a.map((v, k) => { const to = v + (b[k] - v) * f; return k === 0 ? turnTo(S.now[0] / 57.29578, to / 57.29578) * 57.29578 : to - S.now[k]; }); }
+  return null;
 }
 
 export function filmLife(THREE, K) {
@@ -184,6 +196,9 @@ export function filmLife(THREE, K) {
       const g = Math.min(1, Math.abs(X.g)), u = X.H.tall / (z * w2), size = PLACE.FACE * u * camera.aspect / (2 * BARS), back = (X.g * X.sd < 0 ? 0.085 * g + Math.hypot(0.115 * g, 0.09 * Math.sqrt(1 - g * g)) : 0.1) * u, room = 0.9 - back + smo(c01((size - 0.36) / 0.08)) * (Math.max(0, 0.78 - 0.032 * u) - 0.9 + back), want = Math.sign(X.sd) * Math.min(Math.abs(X.sd), Math.max(-0.2, room)); X.at = X.eye ? X.at + (want - X.at) * k1(0.4) : want;
       const G = placeFace(X.pf, { id: 'cut' + S.n, t, sx: x / z, sy: up / z, z: z / X.H.tall, gx, one: true, stand: false, th: h2, asp: camera.aspect, narrow: nar, lift: 1, side: X.at }); if (G) {
         const most = (v, l) => v - l * Math.tanh(v / l), ex = Math.atan(x / z) - G.turn, ey = Math.atan(up / z) - G.tip, far = [most(ex - Math.atan(X.at * w2), Math.atan((nar ? 0.13 : 0.09) * w2)), most(ey - X.up0, Math.atan(0.09 * h2))], f = X.f || (X.f = [...far, ...far]), k = k1(0.13); for (const i of [0, 1]) { f[i] += (far[i] - f[i]) * k; f[i + 2] += (f[i] - f[i + 2]) * k; } R.yaw -= G.turn + f[2]; R.pitch += G.tip + f[3]; X.eye = [Math.tan(ex - f[2]) / w2, Math.tan(ey - f[3]) / h2]; } S.d = z; S.stand = 1; }
+    /* his turns rounded (`ease`) */
+    S.now = [y0 * 57.29578, p0 * 57.29578, b.x * 100, b.y * 100, b.z * 100, camera.fov]; if (first) S.a0 = S.now;
+    if (O.ease && !X) { const q = easeAt(camera.aspect < 1 ? O.ease.phone : O.ease.desk, t, S); if (q) { R.yaw += q[0] / 57.29578; R.pitch += q[1] / 57.29578; R.x += q[2] / 100; R.y += q[3] / 100; R.z += q[4] / 100; fov += q[5]; } }
     /* carried, not slid */
     if (O.soft && !X) { const e = softStep(S.soft, w ? [b.x - w.x, b.y - w.y, b.z - w.z, turnTo(Math.atan2(w.bx, w.bz), y0), p0 - Math.asin(Math.max(-1, Math.min(1, -w.by)))] : [0, 0, 0, 0, 0], step, whole, SOFT.W / Math.max(0.2, typeof O.soft === 'number' ? O.soft : 1), [[0, 3, SOFT.EVEN[0]], [3, 5, SOFT.EVEN[1]]]);
       const k = edge * smo(S.ev) * (1 - within(O.still, t, 0.5)) * (Array.isArray(O.soft) ? within(O.soft, t, 0.2) : 1), d = Math.hypot(e[0], e[1], e[2]), g = Math.hypot(e[3], e[4]), a = d > 1e-9 ? k * SOFT.PLACE * Math.tanh(d / SOFT.PLACE) / d : 0, q = g > 1e-9 ? k * SOFT.TURN * Math.tanh(g / SOFT.TURN) / g : 0;
