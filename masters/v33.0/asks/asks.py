@@ -358,11 +358,12 @@ A = {
  352: [('Tell him how to rent the RTX 4090', 'said', ''), ('The rented card used for the light and for filming, once his key is in', 'live', 'In use since 29 Dec, 22:43: the light of all 24 chapters')],
  353: [('The key taken in', 'said', '')],
  354: [('The card kept busy all the time, by measure', 'now', 'Three rooms side by side, its use written every two seconds')],
- 355: [('Say why it happens', 'doing', ''), ('No face or body blown out to white, in any chapter, by measure', 'doing', '')],
+ 355: [('Say why it happens', 'said', "Told why: the makers' skin paint is about twice as pale as real skin, and my test light was laid on people in the wrong measure"), ('No face or body blown out to white, in any chapter, by measure', 'done', 'Nobody burnt in 164 faces measured beside live; goes out with build 299')],
  356: [('A new mother, made and checked', 'doing', ''), ('Laid in every chapter she is in, live', 'doing', '')],
  357: [('Say whether other chapters have it', 'said', ''), ('Look at the skies on a second real graphics chip', 'doing', '')],
  358: [('This scene lit like a Wong Kar-wai film', 'doing', ''), ('Every other cutscene in every chapter given a lighting design of its own', 'doing', '')],
  359: [("Every scene's light changed at a glance, or left as it is", 'rule', '')],
+ 360: [('Every scene keeps the colours, the hour and the brightness he gave it', 'doing', ''), ('Said at once: too far, and none of it is live', 'said', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost). Since 240 the lobby itself: a stone floor that gives the light back, a real glass front, nothing glowing in mid-air (9 of 9 for the new)", 'live'),
