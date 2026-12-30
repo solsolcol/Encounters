@@ -1,0 +1,15 @@
+{
+ "id": "30132935-MAIN",
+ "by": "MAIN",
+ "commit": "3218b5c9f02b91a230e89103a81a5f872f7205f2",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "parcel 299",
+   "run": "bash tools/farm/build.sh",
+   "mins": 25,
+   "want": "assets browser"
+  }
+ ]
+}
