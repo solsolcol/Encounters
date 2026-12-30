@@ -25,7 +25,7 @@
        trunking that feeds them, a rug, a scroll, the day's page on the calendar. NOTHING OF HIS IS MOVED OR GONE: every thing he walks to, sits on or sees move stands where it stood; what is new stands against the walls, on tables, on the floor's edges, off every way he walks and out of every lens. `DRESSED`: what of it is solid */
     const DRESSED = [], COVE = [];
     if (ctx.props) { const PR = ctx.props, H = Math.PI / 2, N = -R.z, P2 = PR.picture, wallAt = (x, z, w, d) => DRESSED.push(new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, 1.4, z + d / 2)));
-      PR.paint(matFloor, 'ph_terrazzo', { repeat: [0.8, 0.8], rough: 0.36 });
+      /* (the floor stays his own terrazzo, poured in one piece, as chapter 5 has it in this same flat: for two builds a scan of square tiles lay here) */
       /* (30 Dec 2026, Chad's R360, "Some chapters look completely off from what i intended": here his wall had been given a paint of mine, two to four times as light as his, and the room was another room. His wall is his again, its colour to the point; the scan gives it its grain and nothing else: skins.json) */
       const damask = P2('ph_damask', { repeat: [1.75, 3.1], both: true, rough: 0.95, wait: 0x7a5a2c, tint: 0xd9cdb8 }), rodM = { color: 0 };
       PR.put(world, [0.62, 2.28, 0.13], [[-2.36, 1.27, N + 0.15]], 'drape', { seed: 3, tie: 0.55, side: -1, paint: { drape: damask, rod: 0x3a2417 }, rail: [-0.32, 4.22] });

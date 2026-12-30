@@ -162,7 +162,7 @@
     });
     const P1 = bubble(POCKET_Z[0], 18, skyEvening), P2 = bubble(POCKET_Z[1], 14, skyNight), P3 = bubble(POCKET_Z[2], 20, skyDay);
     P1.userData.p = 0; P2.userData.p = 1; P3.userData.p = 2;
-    const sunP = [null, null, null];                    // (v35.0: the two that have a sun of their own)
+    const sunP = [null, null, null], STAGED = !!(ctx.props && ctx.props.place && ctx.props.lawn);                    // (v35.0: the two that have a sun of their own; STAGED: they stand as real places, whose own shade lies in their light)
     // shared bits: a bench, a bin. The trees are the engine's kit (v6.15),
     // planted fog-free because a memory bubble stands forty metres out in
     // the world's midnight fog and must not be dimmed by it.
@@ -241,14 +241,14 @@
       // a kite, high over the sand, on its line
       const kite = mesh(P1, new THREE.PlaneGeometry(0.9, 1.2), std({ color: 0xe0303a, side: THREE.DoubleSide }), 5.5, 9.5, 11.0, 0.4, 0.3, 0.6);
       kite.name = 'kite';
-      mesh(P1, new THREE.CylinderGeometry(0.006, 0.006, 11.5, 4), std({ color: 0xdddddd }), 4.2, 5.0, 8.3, 0.25, 0, 0.12);
+      mesh(P1, new THREE.CylinderGeometry(0.006, 0.006, 11.5, 4), std({ color: 0xdddddd }), 4.2, 5.0, 8.3, 0.25, 0, 0.12).name = 'kite line';
       // the sun itself, a soft disc on the sky wall where the painting put it
       const sunTex = makeSoftDot('rgba(255,244,214,1)', 'rgba(255,190,120,0)');
       const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunTex, fog: false, transparent: true, depthWrite: false }));
       sun.position.set(0, 1.55, 17.5); sun.scale.setScalar(5.5);
       P1.add(sun);
       /* (v35.0, R319: and the evening's: low over the water, everything on the lawn throws a long shade toward the lens) */
-      if (ctx.props && ctx.props.sun) sunP[0] = ctx.props.sun(P1, { way: [-2.0, 2.9, 15.0], dark: 0.36, tall: 1.4, men: () => [boy], on: [{ at: [-7, 0.02, -6], u: [14, 0, 0], v: [0, 0, 9], px: 1536, edge: 0.03 }] });
+      if (ctx.props && ctx.props.sun) sunP[0] = ctx.props.sun(P1, { way: [-2.0, 2.9, 15.0], dark: 0.36, tall: 1.4, men: () => [boy], skip: () => STAGED, on: [{ at: [-7, 0.02, -6], u: [14, 0, 0], v: [0, 0, 9], px: 1536, edge: 0.03 }] });
       memLight(P1, 0xffc27a, 34.0, 60, 1.0, -2.0, 2.6, 15.0);   // the sun, low over the water
       memLight(P1, 0xb8c8ff, 30.0, 50, 1.0, 1.5, 9.0, -6.0);    // the sky, from behind the lens
       memLight(P1, 0xffd2a0, 5.0, 12, 1.4, 1.6, 1.3, -1.6);     // a warm bounce on his face and the leaf
@@ -298,8 +298,8 @@
       // letterboxes, three rows of five, on the left wall
       const lbMat = std({ color: 0x8c8c88, roughness: 0.5, metalness: 0.5 }), slotMat2 = std({ color: 0x111111 });
       for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
-        boxAt(P2, 0.12, 0.13, 0.28, lbMat, -3.32, 1.16 + r * 0.15, -2.55 + c * 0.31);
-        boxAt(P2, 0.005, 0.02, 0.18, slotMat2, -3.255, 1.2 + r * 0.15, -2.55 + c * 0.31);
+        boxAt(P2, 0.12, 0.13, 0.28, lbMat, -3.32, 1.16 + r * 0.15, -2.55 + c * 0.31).name = 'letterbox';
+        boxAt(P2, 0.005, 0.02, 0.18, slotMat2, -3.255, 1.2 + r * 0.15, -2.55 + c * 0.31).name = 'letterbox';
       }
       // a shoe rack by the back wall, slippers on it and off it
       const rackMat = std({ color: 0x3a2a1c, roughness: 0.85 });
@@ -311,7 +311,7 @@
         boxAt(P2, 0.1, 0.025, 0.26, std({ color: slipperCols[sl++ % slipperCols.length], roughness: 0.9 }), x, y, z, ry);
       // the bicycle, leaning on the left wall
       const bikeMat = std({ color: 0x1c1c22, roughness: 0.5, metalness: 0.5 }), tyreMat = std({ color: 0x151515, roughness: 1 });
-      const bike = new THREE.Group(); bike.position.set(-3.05, 0, 1.0); bike.rotation.z = 0.13; P2.add(bike);
+      const bike = new THREE.Group(); bike.name = 'bicycle'; bike.position.set(-3.05, 0, 1.0); bike.rotation.z = 0.13; P2.add(bike);
       for (const dz of [-0.52, 0.52]) mesh(bike, new THREE.TorusGeometry(0.33, 0.025, 6, 22), tyreMat, 0, 0.33, dz, 0, Math.PI / 2, 0);
       mesh(bike, new THREE.BoxGeometry(0.03, 0.03, 0.95), bikeMat, 0, 0.55, 0, 0.2, 0, 0);
       mesh(bike, new THREE.BoxGeometry(0.03, 0.55, 0.03), bikeMat, 0, 0.6, 0.12, 0.35, 0, 0);
@@ -325,8 +325,8 @@
       const numTex = (() => { const [c, ctx] = cnv(128); ctx.fillStyle = '#b9b3a4'; ctx.fillRect(0, 0, 128, 128);
         ctx.fillStyle = '#2a2a30'; ctx.font = 'bold 84px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('03', 64, 68); return srgb(new THREE.CanvasTexture(c)); })();
       mesh(P2, new THREE.PlaneGeometry(0.5, 0.5), std({ map: numTex, roughness: 1 }), 0.4, 2.2, -3.075);
-      cylAt(P2, 0.18, 0.14, 0.32, std({ color: 0x9a5a3a, roughness: 0.9 }), -2.9, 0.16, 2.5, 10);
-      for (let i = 0; i < 5; i++) mesh(P2, new THREE.PlaneGeometry(0.34, 0.16), std({ color: 0x3a7a3a, side: THREE.DoubleSide }), -2.9, 0.45 + i * 0.06, 2.5, -0.5, i * 1.25, 0);
+      cylAt(P2, 0.18, 0.14, 0.32, std({ color: 0x9a5a3a, roughness: 0.9 }), -2.9, 0.16, 2.5, 10).name = 'plant pot';
+      for (let i = 0; i < 5; i++) mesh(P2, new THREE.PlaneGeometry(0.34, 0.16), std({ color: 0x3a7a3a, side: THREE.DoubleSide }), -2.9, 0.45 + i * 0.06, 2.5, -0.5, i * 1.25, 0).name = 'plant leaf';
       binAt(P2, -0.9, -2.6, metal);
       const litterMat = std({ color: 0xd8d0c0, roughness: 0.9, side: THREE.DoubleSide });
       for (const [lx, lz, ry] of [[-0.3, -1.9, 0.4], [0.9, -2.4, 1.9], [-1.4, -0.9, 2.6]])
@@ -411,10 +411,10 @@
          wide as the tree is tall. */
       /* v6.17: nine more round the playground's edge, still clear of the
          tracking shot along the apron (|x| < 7 near z = 0). */
-      treeStands.push(plantTrees(P3, [[-10.5, -3.5, 1.35], [10.8, -6.2, 1.25], [-12.5, 10.5, 1.2], [12.8, 10.0, 1.3], [-15.5, 1.5, 1.1], [15.5, 2.0, 1.15],
-                                      [-14.0, -8.0, 1.28], [14.5, -9.5, 1.18], [-17.5, 6.5, 1.22], [17.0, 7.0, 1.12],
+      treeStands.push(plantTrees(P3, [[-10.5, -3.5, 1.35], [10.8, -6.2, 1.25], [-12.5, 10.5, 1.2], [12.8, 10.0, 1.3], [-15.5, 1.5, 1.1], STAGED ? [15.5, 6.6, 1.15] : [15.5, 2.0, 1.15],
+                                      [-14.0, -8.0, 1.28], STAGED ? [15.5, -11.5, 1.18] : [14.5, -9.5, 1.18], [-17.5, 6.5, 1.22], [17.0, 7.0, 1.12],
                                       [-8.5, 14.0, 1.3], [8.0, 14.5, 1.24], [0.0, 16.5, 1.16],
-                                      [-18.0, -3.0, 1.08], [18.5, -2.0, 1.26]]
+                                      [-18.0, -3.0, 1.08], STAGED ? [24.0, -2.0, 1.26] : [18.5, -2.0, 1.26]]
         .map(([x, z, s]) => ({ x, z, h: 6.6 * s })),
         { seed: 31, fog: false, tint: new THREE.Color(1.22, 1.26, 1.10), roughness: 0.92, lowKeep: 0.6 }));
       // two blocks with a void deck under them, at the back and the right; windows as a repeating storey
@@ -447,10 +447,38 @@
         for (let j = 0; j < 3; j++) { for (let i = 0; i < 6; i++) { const x = -8 + 16 / 6 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); A.push([x, y, -10.86]); if ((i * 5 + j * 3) % 7 === 2) U.push([x + 0.95, y - 0.98, -10.72]); } for (let i = 0; i < 4; i++) { const z = -6.5 + 2.5 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); B.push([11.86, y, z, -Math.PI / 2]); if ((i * 3 + j * 5) % 7 === 1) V.push([11.72, y - 0.98, z + 0.9, -Math.PI / 2]); } }
         ctx.props.put(P3, [1.54, 1.26, 0.2], A, 'window', how); ctx.props.put(P3, [1.45, 1.26, 0.2], B, 'window', how); ctx.props.put(P3, [0.8, 0.66, 0.36], [...U, ...V], 'aircon', { fog: false }); });
       /* THE SUN ON IT (v35.0, Chad's R319: "too bare and flat"): the slide, the swings, the dome, the trees and the boy throw their shades, over the apron he walks along and the mat beyond it, from where his own light for this noon stands */
-      if (ctx.props && ctx.props.sun) sunP[2] = ctx.props.sun(P3, { way: [5, 17, 8], dark: 0.44, tall: 1.4, men: () => [boy], trees: [[4.3, 3.1, 5.2, 2.3], [-3.2, 3.5, 5.6, 2.5], [9.2, 3.6, 5.6, 2.6]], on: [{ at: [-8, 0.12, -0.55], u: [16, 0, 0], v: [0, 0, 2.45], px: 2048, edge: 0.004, soft: 0.045 }, { at: [-9, 0.03, -9.9], u: [18, 0, 0], v: [0, 0, 9.2], px: 2048, edge: 0.004, soft: 0.04 }] });
+      if (ctx.props && ctx.props.sun) sunP[2] = ctx.props.sun(P3, { way: STAGED ? [-6, 17, 8] : [5, 17, 8], dark: 0.44, tall: 1.4, men: () => [boy], skip: () => STAGED, trees: STAGED ? [] : [[4.3, 3.1, 5.2, 2.3], [-3.2, 3.5, 5.6, 2.5], [9.2, 3.6, 5.6, 2.6]], on: [{ at: [-8, 0.12, -0.55], u: [16, 0, 0], v: [0, 0, 2.45], px: 2048, edge: 0.004, soft: 0.045 }, { at: [-9, 0.03, -9.9], u: [18, 0, 0], v: [0, 0, 9.2], px: 2048, edge: 0.004, soft: 0.04 }] });
       memLight(P3, 0xfff2dc, 70.0, 80, 1.0, 5.0, 17.0, 8.0);    // the sun, high and behind the lens
       memLight(P3, 0x9fc4ff, 30.0, 60, 1.0, -6.0, 12.0, -6.0);  // the sky
       memLight(P3, 0xffe8c0, 5.0, 10, 1.4, -1.2, 1.4, 1.6);     // bounce off the apron onto him
+    }
+
+    /* THE THREE OF THEM AS REAL PLACES (30 Dec 2026, Chad's R363: "it must be a total upgrade, even in buildings, floor, wall, environments, objects, props, etc"). The first minute of the game was boxes: a green disc and two black ships, coloured cards for slippers, an orange sheet for a playground. Modelled from photographs of the park, of old lift lobbies and of estates' playgrounds
+       (masters/up/ch1/first), each with its own light worked out once and laid on; on the same lines, so every shot, the leaf, the bear and the note are where they were. What each stands for is laid aside, never taken out: a file that does not come costs a nicer place, never the film. What none of his shots sees (the letterboxes, the bicycle, the plant, the kite) stays as it was */
+    if (STAGED) {
+      const PR = ctx.props, POCK = [P1, P2, P3], kids = POCK.map(p => p.children.slice()), REAL = [0, 0, 0], late = [[], [], []], show = (i, o) => { if (o) { o.visible = !!REAL[i]; late[i].push(o); } return o; };
+      for (const p of [P1, P3]) for (const o of p.children) if (/^trees/.test(o.name)) o.position.y -= 0.24;      // (their roots end in a round ball, which stood on the grass)
+      const lay = (i, key, how, stays) => PR.place(POCK[i], key, { light: [key + 'a'], shade: key + 's', env: key + 'env', fog: false, ...how, with: () => kids[i].filter(o => !o.isLight && !stays.test(o.name)), then: () => { REAL[i] = 1; for (const o of late[i]) o.visible = true; } });
+      /* the park: his evening's own colours in a photographed sky, a low sea with the sun's way on it, blades of grass round the leaf, bent under his feet */
+      const SEA = new THREE.Group(); SEA.name = 'props:sea of the park'; SEA.rotation.y = Math.PI; P1.add(SEA); const parkSea = PR.sea(SEA, { y: -0.07, r: 138, top: 0x747a9c, low: 0xbd9c80, deep: 0x1f3841, crest: 0x4b6769, sun: [0.13, 0.10, -1], sunCol: 0xffb566, shore: -10.4, amp: 0.42 }); show(0, SEA);
+      show(0, PR.dome(P1, { r: 146, y: 1.2, top: 0x969fc2, mid: 0xd8bcb0, low: 0xeed2a2, cloud: 0, sky: 'ph_sky2', sun: [0.02, 0.1, 1], lit: 0.58, raw: true }));
+      const heel = [new THREE.Vector3(), new THREE.Vector3()], toe = [new THREE.Vector3(), new THREE.Vector3()], soles = () => { const F = boyFeet.filter(o => /Foot$/.test(o.name)), T = boyFeet.filter(o => /ToeBase$/.test(o.name)); return F.slice(0, 2).map((f, i) => { f.getWorldPosition(heel[i]); (T[i] || f).getWorldPosition(toe[i]); return [heel[i], toe[i]]; }); };
+      show(0, PR.lawn(P1, { y: 0.02, seed: 21, sun: [-2.0, 2.9, 15.0], warm: [1.20, 1.0, 0.62], gain: 1.0, feet: soles, clear: [[0, 0.02, 0.085], [-0.55, 0.85, 0.09], [0.9, -0.35, 0.075]],
+        areas: [{ x: [-0.46, 0.46], z: [-0.46, 0.48], n: 9800, h: 0.032, w: 0.0041, seg: 2, soft: 0.14 }, { x: [-0.95, 0.95], z: [-0.60, 1.30], n: 9600, h: 0.037, w: 0.0058, seg: 2, soft: 0.34, not: [-0.34, 0.34, -0.34, 0.36] }, { x: [-2.3, 2.6], z: [-1.1, 3.02], n: 12500, h: 0.040, w: 0.0095, seg: 1, soft: 0.8, not: [-0.62, 0.62, -0.28, 0.96] }, { x: [-5.5, 5.5], z: [-1.8, 3.04], n: 7200, h: 0.050, w: 0.0185, seg: 1, not: [-1.6, 1.8, -0.4, 2.3] }] }));
+      lay(0, 'ph_1pk', { sun: [-2.0, 2.9, 15.0], gain: 0.95, power: 1.8, top: 1.8, lamp: 1 }, /^props:|^trees|^kite/);
+      /* the landing: nothing but its own tube lights it */
+      lay(1, 'ph_1st', { sun: [0, 1, 0], gain: 0.74, power: 1.8, top: 1.7, lamp: 1 }, /^props:|^letterbox|^bicycle|^plant/);
+      for (const [k, x, y, z, r] of [['ph_shoerack', 0.60, 0.02, -2.90, 0], ['ph_slides', 1.24, 0.02, -2.50, 0.5]]) { const q = PR.dress(P2, [[k, x, y, z, r, { soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) { show(1, m); PR.stood(m, { sun: [0, 1, 0], gain: 0.95, power: 1.8, env: 'ph_1stenv', up: [0.30, 0.34, 0.31], low: [0.10, 0.115, 0.105], vis: 0 }); } }); }
+      /* the playground: its own sky, block 464 of the same estate across the road, the set of slides the estates have */
+      show(2, PR.dome(P3, { r: 54, y: 1.2, top: 0x5f8fc6, mid: 0xa3c2de, low: 0xdfe6e8, cloud: 0.9, way: 0.44, sky: 'ph_sky1', sun: [-6, 17, 8], lit: 0.96 }));
+      show(2, PR.lawn(P3, { y: 0.0, seed: 33, sun: [-6, 17, 8], warm: [1.08, 1.04, 0.86], gain: 1.55, dryness: 0.07, areas: [{ x: [-7.5, 7.5], z: [2.42, 5.4], n: 9000, h: 0.055, w: 0.016, seg: 1 }] }));
+      if (PR.block) { const G = new THREE.Group(); G.name = 'props:block across'; P3.add(G); show(2, G); PR.block(G, { at: [9, 0, 45], turn: Math.PI, hour: { amb: [1.45, 1.5, 1.6], sun: 0, gain: 0.95, power: 1.6, top: 1.75 }, sun: [6, 17, -8] }); }
+      lay(2, 'ph_1pl', { sun: [-6, 17, 8], gain: 0.95, power: 1.8, top: 1.9 }, /^props:|^trees|^dress:/);
+      { const q = PR.dress(P3, [['ph_playset', 3.2, 0.03, -5.9, 0, { soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) { show(2, m); PR.stood(m, { sun: [-6, 17, 8], gain: 0.95, power: 1.8, env: 'ph_1plenv', up: [0.62, 0.68, 0.76], low: [0.34, 0.31, 0.28], vis: 1 }); } }); }
+      /* one memory at a time (their skies are wider than their bubbles were, and one would stand in another); and while he remembers, the estate of tonight is not drawn: it would stand in the sea */
+      const tick0 = pocketTick; pocketTick = (sdt, t) => { tick0(sdt, t); if (REAL[0] && parkSea) parkSea.tick(sdt); const z = ctx.camera.matrixWorld.elements[14] - MEM.z, i = z > -17 ? 0 : z > -54 ? 1 : 2; POCK.forEach((p, k) => { p.visible = k === i || !REAL[i]; }); };
+      let shown = false, gone = null; const walk = (o) => { if (o === memRoot || o === proRoot) return; if ((o.isMesh || o.isSprite || o.isPoints || o.isLine) && (o.layers.mask & 1)) { o.layers.disable(0); gone.push(o); } for (const c of o.children) walk(c); };
+      Object.defineProperty(memRoot, 'visible', { configurable: true, enumerable: true, get: () => shown, set: (v) => { v = !!v; if (v === shown) return; shown = v; if (v) { gone = []; walk(world); for (const c of ctx.scene ? ctx.scene.children : []) if (c !== world) c.traverse(o => { if (o.isPoints && (o.layers.mask & 1)) { o.layers.disable(0); gone.push(o); } }); }      /* (tonight's stars too) */ else { for (const o of gone || []) o.layers.enable(0); gone = null; } } });
     }
 
     /* THE THINGS HE FINDS. Each has two bodies: the one on the ground and

@@ -353,6 +353,7 @@ def notes(M, out, sizes={}):
         e = dict(col=[round(float(c), 4) for c in d.get('col', (.8, .8, .8))])
         if d.get('tex'): e['tex'] = pic(d['tex'])
         if d.get('nor'): e['nor'] = pic(d['nor'], True); e['bump'] = round(d.get('bump', 1) * .9, 2)
+        if d.get('two'): e['two'] = 1      # (seen from both its sides: a hedge's card, cloth on a line)
         if d.get('unlit'): e['unlit'] = 1; e['glow'] = d.get('glow', 1); e['lamp'] = round(float(d.get('lamp', d.get('glow', 1))), 3)      # (lamp: as bright as it really is, for a place that has the film's own curve)
         elif d.get('glow'): e['glow'] = d['glow']
         if d.get('cut'): e['cut'] = 1
