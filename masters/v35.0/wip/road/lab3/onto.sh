@@ -1,6 +1,0 @@
-#!/bin/sh
-# onto.sh : the hotel's light laid over my last cut (which stands in the tree, lab/onto5.sh, and is staged there): OUT/e5c3-light.diff (over the last cut), OUT/both.diff (over the tip, for the machines)
-set -e; R=/tmp/claude-0/s/917798009212/scratchpad/ag/road; cd $R; sh lab/onto5.sh | tail -4; cd tree; git checkout -q HEAD -- masters/v31.0/parts src/chapters/e5/e5c3.js docs/SEAMS.md; rm -f masters/v31.0/parts/c_castlight.js tools/net/allow/e5c3-light.json; git add masters/v32.0/parts src tools/light docs
-python3 -I $R/lab3/cube.py; cp $R/lab3/lib/index.mjs src/light/index.mjs; python3 -I $R/lab3/lay3.py .; python3 -I $R/lab3/docs3.py .; python3 -I tools/assemble.py --chapter e5c3 | tail -1 | cut -c1-200; node --check src/chapters/e5/e5c3.js; node --check src/light/index.mjs
-git add -N masters/v31.0/parts/c_castlight.js tools/net/allow/e5c3-light.json; git diff --binary -- masters/v31.0/parts src docs tools/net tools/light > $R/OUT/e5c3-light.diff; git diff --binary HEAD -- masters/v32.0/parts masters/v31.0/parts src docs tools/net tools/light > $R/OUT/both.diff
-git diff --stat -- masters/v31.0/parts src docs tools/net | tail -8; sha1sum src/chapters/e5/e5c3.js src/chapters/e5/e5c4.js | cut -c1-12; node chaptertest.mjs 2>&1 | tail -1; echo READ3

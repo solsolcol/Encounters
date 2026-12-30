@@ -1,1 +1,0 @@
-bash /tmp/claude-0/s/917798009212/scratchpad/ag/lens/w/askA.sh "flat sun1" flat-all.diff askA1.txt; cp /tmp/claude-0/s/917798009212/scratchpad/ag/lens/OUT/flat-all.diff /tmp/claude-0/s/917798009212/scratchpad/ag/lens/OUT/flat-try.diff; bash /tmp/claude-0/s/917798009212/scratchpad/ag/lens/w/askl.sh 1800
