@@ -1,9 +1,0 @@
-import sys,json,gzip; sys.path.insert(0,'/tmp/claude-0/s/917798009212/scratchpad/ag/heads/scratch/rv'); from rv import *; from who9 import O
-T='/tmp/claude-0/s/917798009212/scratchpad/ag/heads/tree/'; Q=json.load(gzip.open(T+'masters/v34.0/faces/data/e5c4-moments.json.gz')); out='/tmp/claude-0/s/917798009212/scratchpad/ag/heads/pho/'
-for who in sys.argv[1:]:
-    q=Q[who]; nm=q['names'];  A=np.array([a[1:] if len(a)==len(nm)+1 else a for a in q['all']],float); g=lambda *k: np.zeros(len(A))+sum(A[:,nm.index(m)] for n in k for m in ([n] if n in nm else [x for x in nm if x in (n+'Left',n+'Right')])); jaw=g('jawOpen'); wide=g('mouthStretchLeft','mouthStretchRight','mouthSmileLeft','mouthSmileRight'); rnd=g('mouthPucker','mouthFunnel'); brow=g('browInnerUp','browOuterUpLeft','browOuterUpRight','browDownLeft','browDownRight'); lid=g('eyeBlinkLeft','eyeBlinkRight')/2; sp=jaw>0.04
-    print(who,'moments',len(A),'speaking',int(sp.sum()),'| jaw mid %.2f most %.2f | wide %.2f %.2f | round %.2f %.2f | brows mid %.2f most %.2f | lids over half shut %d'%(np.median(jaw[sp]) if sp.any() else 0,np.percentile(jaw,98),np.median(wide[sp]) if sp.any() else 0,np.percentile(wide,98),np.median(rnd[sp]) if sp.any() else 0,np.percentile(rnd,98),np.median(brow),np.percentile(brow,98),int((lid>0.5).sum())),flush=True)
-    op=lid<0.35; pick=lambda v: int(np.argmax(np.where(op,v,-1))); mid=int(np.argmin(np.abs(jaw-np.median(jaw[sp]))+(~op)*9)) if sp.any() else 0; h=Head(out+'op/%s.glb'%O[who]); R=[]
-    for i,y in ((pick(jaw),0),(pick(wide),0),(pick(rnd),0),(mid,0),(pick(jaw),45),(mid,-45)):
-        w=dict(zip(nm,A[i])); R.append(cv2.putText(see(h,w,y,pieces=('face','mouth','lid') if 0 else ('face','mouth'),half=(46,58),k=5.6,at=h.c+np.array([0,22/h.mm,0])).copy(),'%s %d jaw %.2f'%(who,i,jaw[i]),(8,24),0,.6,(0,255,255),2))
-    cv2.imwrite(out+'nine-%s.png'%who,np.vstack([np.hstack(R[:3]),np.hstack(R[3:])]))

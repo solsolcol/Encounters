@@ -1,8 +1,0 @@
-/* what.js: what stands at a point of the picture. TRY={"film":"open","as":"intro","t":36.8,"at":[[0.76,-0.61]]} */
-const Q = JSON.parse(window.__TRY || '{}'), FN = FILM(Q.film), film = FN[0], T = FN[1], E = window.__enc, out = [], dur = T.end || T.stop;
-for (let t = Q.t - 0.5; t <= Q.t + 1e-6; t += 1 / 30) { film.frame(t); E.lifeAt(Q.as, t, dur); }
-const L = E.lifeAt(Q.as, Q.t, dur); camera.updateMatrixWorld(true); out.push('lens ' + L.at.map(v => v.toFixed(2)) + ' fov ' + L.fov.toFixed(1) + ' aspect ' + L.aspect.toFixed(3) + ' laid ' + L.laid + ' shot ' + L.shot);
-const rc = new THREE.Raycaster(), root = E.scene || ctx.scene; root.updateMatrixWorld(true); rc.near = 0.05; rc.far = 200;
-const path = (o) => { const a = []; for (let k = o; k && a.length < 5; k = k.parent) a.push((k.name || k.type) + (k.isMesh && k.material && !Array.isArray(k.material) ? '[' + (k.material.name || k.material.type) + ' ' + (k.material.color ? k.material.color.getHexString() : '') + ']' : '')); return a.join(' < '); };
-for (const [x, y] of Q.at) { rc.setFromCamera(new THREE.Vector2(x, y), camera); const H = []; const go = (o) => { if (!o.visible) return; if (o.isMesh && o.geometry && o.geometry.attributes && o.geometry.attributes.position && !o.isSkinnedMesh) { try { rc.intersectObject(o, false, H); } catch (e) { } } o.children.forEach(go); }; go(root); H.sort((a, b) => a.distance - b.distance); out.push('at ' + x + ',' + y + ':'); H.slice(0, Q.n || 7).forEach(h => out.push('   ' + h.distance.toFixed(2) + ' m ' + h.point.toArray().map(v => v.toFixed(2)) + (h.instanceId != null ? ' #' + h.instanceId : '') + ' ' + path(h.object) + (h.uv ? ' uv ' + h.uv.x.toFixed(2) + ',' + h.uv.y.toFixed(2) : ''))); }
-return out.join('\n');
