@@ -1697,9 +1697,13 @@ ch_outs = []
 if not os.environ.get('ENC_PLAIN'):
     import tempfile, subprocess as _sp
     with tempfile.TemporaryDirectory() as _t:
-        _r = _sp.run(['node_modules/.bin/esbuild', *[str(p) for p in sorted(chap_dir.rglob('*.js'))], '--minify-whitespace', '--charset=utf8', '--legal-comments=none', '--target=es2020', '--log-level=error', '--entry-names=[name]', '--outdir=' + _t], cwd=d, capture_output=True, text=True)
+        # (31 Dec 2026: the text as it stands HERE, with everything this file has laid in it (the paints' names, a chapter read from elsewhere), never the file in src/chapters: for five hours the names were lost on the way, and with them every real wall, floor and wood laid by name, and nothing said so)
+        for k, v in chapters.items(): (pathlib.Path(_t) / (k + '.whole.js')).write_text(v, encoding='utf-8')
+        _r = _sp.run(['node_modules/.bin/esbuild', *[str(pathlib.Path(_t) / (k + '.whole.js')) for k in sorted(chapters)], '--minify-whitespace', '--charset=utf8', '--legal-comments=none', '--target=es2020', '--log-level=error', '--entry-names=[name].out', '--outdir=' + _t], cwd=d, capture_output=True, text=True)
         assert _r.returncode == 0, 'the chapters could not be read by esbuild:\n' + _r.stderr[:2000]
-        _n0 = sum(len(v) for v in chapters.values()); chapters = {k: (pathlib.Path(_t) / (k + '.js')).read_text(encoding='utf-8') for k in chapters}
+        _n0 = sum(len(v) for v in chapters.values()); _sent = {k: (pathlib.Path(_t) / (k + '.whole.out.js')).read_text(encoding='utf-8') for k in chapters}
+        _r = _sp.run(['node', str(d / 'tools' / 'sentsame.mjs'), _t], cwd=d, capture_output=True, text=True); print('  ' + (_r.stdout.strip().splitlines() or ['the check of what is sent said nothing'])[-1]); assert _r.returncode == 0, 'what is sent of a chapter is not what was written:\n' + (_r.stdout + _r.stderr)[-2000:]
+        chapters = _sent
         print(f'  the chapters\' code: {_n0 / 1048576:.1f} million letters as written, {sum(len(v) for v in chapters.values()) / 1048576:.1f} as sent')
 for key in sorted(chapters, key=lambda k: (k != BOOT, k)):
     text = chapters[key]

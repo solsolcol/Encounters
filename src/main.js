@@ -25094,7 +25094,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
   try { zavInit(); zavLoad(); } catch {}
   for (const id of items) { try { ivModel(id); itemArtGet(id); } catch {} }   // the model and the painted icon
   const seen = new Set(loadLog.filter(r => !r.t1));    // what this wait counts, for the percentage
-  let calm = 0, warming = false, warmedAt = -1, quietSince = -1;
+  let calm = 0, looks = 0, warming = false, warmedAt = -1, quietSince = -1;
   /* v14.16: and its SOUNDS. Since the dialogue left the shared pack (build.py,
      the bus tables), a chapter's lines — its opening line a few seconds into
      play, every hotspot's answer — live in its own pack, and a line whose
@@ -25131,7 +25131,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
     const world = stage.ready() && (!FACED || FACED.ready()) && handsReady && ghostReady;
     if (world && settled) aheadAll();
     const quiet = settled && (world || now - quietSince > 6000);
-    calm = quiet ? calm + 1 : 0;
+    calm = quiet && looks > 0 ? calm + 1 : 0; looks++;      // (the first look is taken before the black is even painted: it is not counted, as it never was while the packs were asked first; a curtain with nothing to wait for lifts at the very moment it always lifted, and whoever goes round in a loop behind it is met where he always was: the motion check, 31 Dec 2026)
     if (calm >= 2 && !warming) {
       if (warmedAt >= 0 && loadSeq === warmedAt) { if (packsIn) return lift(); LOADBAR.got(1); setTimeout(gate, 60); return; }   // warmed, and nothing new since: up, once the sounds are in too
       warming = true; LOADBAR.step(0);
