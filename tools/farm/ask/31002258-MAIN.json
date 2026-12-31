@@ -1,0 +1,20 @@
+{
+ "id": "31002258-MAIN",
+ "by": "MAIN",
+ "commit": "2c473f43efce17fb1d9418efdf44089d10bb56c1",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "head lersichin",
+   "run": "bash tools/face/farmhead.sh lersichin lersichin man 1.0 0 material0",
+   "mins": 45,
+   "want": "assets"
+  },
+  {
+   "name": "head pong",
+   "run": "bash tools/face/farmhead.sh pong e4pong man 1.0 0 BakedMaterial",
+   "mins": 45,
+   "want": "assets"
+  }
+ ]
+}
