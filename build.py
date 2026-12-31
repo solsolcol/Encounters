@@ -1703,6 +1703,8 @@ if not os.environ.get('ENC_PLAIN'):
         assert _r.returncode == 0, 'the chapters could not be read by esbuild:\n' + _r.stderr[:2000]
         _n0 = sum(len(v) for v in chapters.values()); _sent = {k: (pathlib.Path(_t) / (k + '.whole.out.js')).read_text(encoding='utf-8') for k in chapters}
         _r = _sp.run(['node', str(d / 'tools' / 'sentsame.mjs'), _t], cwd=d, capture_output=True, text=True); print('  ' + (_r.stdout.strip().splitlines() or ['the check of what is sent said nothing'])[-1]); assert _r.returncode == 0, 'what is sent of a chapter is not what was written:\n' + (_r.stdout + _r.stderr)[-2000:]
+        # (and that every word of it MEANS the same, name by name, line by line: Chad's R381, "Every single line.")
+        _r = _sp.run(['node', '--stack-size=8000', str(d / 'tools' / 'sentproof.mjs'), _t], cwd=d, capture_output=True, text=True); print('  ' + (_r.stdout.strip().splitlines() or ['the proof of what is sent said nothing'])[-1]); assert _r.returncode == 0, 'a line of a chapter does not mean the same as sent:\n' + (_r.stdout + _r.stderr)[-2000:]
         chapters = _sent
         print(f'  the chapters\' code: {_n0 / 1048576:.1f} million letters as written, {sum(len(v) for v in chapters.values()) / 1048576:.1f} as sent')
 for key in sorted(chapters, key=lambda k: (k != BOOT, k)):

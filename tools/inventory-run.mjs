@@ -52,6 +52,7 @@ await toPlay(600); await P.step(100, 1);
 /* everything that stands in its scene, seen or hidden, by the nearest name over it */
 const nameOf = (o) => { const L = []; for (let a = o; a && a !== E.scene && L.length < 2; a = a.parent) if (a.name && !/^(Scene|AuxScene|RootNode|Object_\d+|mesh_?\d*|Node_?\d*)$/i.test(a.name)) L.push(a.name.slice(0, 26)); return L.join('<') || '-'; };
 const put = (T, k, o) => { const q = T[k] || (T[k] = [0, []]); q[0]++; if (q[1].length < 6) { o.updateWorldMatrix(true, false); v.setFromMatrixPosition(o.matrixWorld); q[1].push([r1(v.x), r1(v.y), r1(v.z)]); } };
+if (process.env.SILENT && E.silent) fs.writeFileSync(process.env.SILENT, JSON.stringify(E.silent()));      // (every film, phase and ending has been through: what is laid by a name and met nobody, tools/silent.mjs)
 /* (its lights at the very moment they were first written down, before the fans are swept: a second further on, the evening after a film is on its way and every lamp has another colour, and three chapters' own lamps were told gone, in the live build too, 31 Dec 2026) */
 E.scene.traverse(o => { if (!o.userData.__svTwin && !isMe(o) && o.isLight) put(out.lights, `${o.type} #${o.color ? o.color.getHexString() : ''} ${nameOf(o)}`, o); });
 for (let i = 0; i < 30; i++) { await P.step(40, 1); space(); }      // (what turns by itself, a ceiling's fan, is counted wherever its blades pass: one picture of it stood at another angle on every run, and the same build was told 0, 1, 3 and 5 things gone. Only what has moved is walked again)

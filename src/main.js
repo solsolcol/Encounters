@@ -17085,7 +17085,9 @@ function warmPlaySet() {
 
    Wrapped in try/catch and unioned with the hand-written floor below, so the
    worst this can do if it ever stops working is what the code did before. */
-const CUE_RE = /\bsfx\(\s*[^,)]+,\s*'([a-zA-Z0-9_]+)'/g;
+/* (31 Dec 2026, Chad's R380, "What else went missing?": since 30 December a chapter is sent without its comments and spaces (build.py), and there a text stands between double quotes, where this looked for single ones: not one sound of any film was unpacked ahead any more, and nothing said so. Any quote now; and a name with esbuild's number behind it. tools/sentsame.mjs holds what this finds in every film of every
+   chapter, as written, against what it finds as sent, and the build stops on one that is not the same) */
+const CUE_RE = /\bsfx\d*\(\s*[^,)]+,\s*['"`]([a-zA-Z0-9_]+)['"`]/g;
 function cuesOf(fn) {
   if (typeof fn !== 'function') return [];
   try {
@@ -27345,6 +27347,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+  cuesOf: (f) => cuesOf(f), silent: () => ({ place: PLACE.any ? PLACE.unmet() : null, things: PROPS.unmet(), faces: FACED && FACED.unmet ? FACED.unmet() : null }),      // (what is laid by a name and met nobody: tools/silent.mjs)
   faced: () => (FACED ? FACED.told() : null), facedOf: () => FACED, props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeEach: (f) => PLACE.each(f), placeLooks: () => PLACE.looks(), gaffer: () => PLACE.gaffer(), placeRoom: (p) => PLACE.shine.room(p), placeShoot: (at, s) => PLACE.shine.shoot(renderer, at, s), placeShine: () => PLACE.shine.told, placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
