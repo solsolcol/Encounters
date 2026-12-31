@@ -377,7 +377,7 @@
       if (MYARMS.made) return MYARMS.P; MYARMS.made = true;
       const src = api && api.rightHand && api.rightHand(); if (!src) { console.warn('his arms: the hands model is not here'); return null; }
       const m = cloneSkinned(src), bone = {};
-      m.traverse(o => { if (o.isBone) bone[o.name] = o; if (o.isMesh) { o.material = o.material.clone(); o.frustumCulled = false; } });
+      m.traverse(o => { if (o.isBone) bone[o.name] = o; if (o.isMesh) { o.material = o.material.clone(); o.material.userData.placeOff = true; o.frustumCulled = false; } });      /* (placeOff: his own hand keeps the light he gave it. Read from the air at the table's edge it was dark brown, 31 Dec 2026) */
       for (const n of ['upper_armL', 'handL']) if (bone[n]) bone[n].scale.setScalar(1);          // (the left the engine shrinks away, given back)
       const skins = []; m.traverse(o => { if (o.isSkinnedMesh) skins.push(o); });
       const piv = new THREE.Group(), G = new THREE.Group(); piv.add(m); G.add(piv); world.add(G); G.visible = false;

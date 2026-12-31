@@ -1,0 +1,4 @@
+# Grandmaster Pho's back through his robe (found 31 Dec 2026, R386; NOT mended)
+
+In the over-the-shoulder shots of episode 4 chapter 5 (film `devotee` 15.2 to 16.4 s, `prepare` about 22 s) a patch of his skin, a hand wide, stands in the white robe at the top of his left shoulder. It is in Chad's own game of 26 December too (smaller at some seconds): the model's own, in the takes that lower the left arm (`Talk_with_Left_Hand_on_Hip`, the walk).
+What was tried here: `under.mjs` finds the skin that lies under the cloth in the shape he was modelled in (by paint: `underpaint.py`) and leaves it out, or ties it to the cloth's bones. Neither touches this patch: there the ROBE's flap turns aside and bares the shoulder. The road left: give the robe's points round that flap (behind the neck, left) the same bones as the cloth beside them, look at every take from behind (`--draw`), then lay it as he lands, his file untouched.

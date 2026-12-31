@@ -7206,7 +7206,11 @@
     const floorTk = new THREE.Group(); floorTk.visible = false; worldT.add(floorTk);
     for (const m of E_TK) floorTk.add(m.clone());
     const puddle = new THREE.Mesh(new THREE.CircleGeometry(0.15, 28), M({ color: 0x3a1c08, roughness: 0.06, transparent: true, opacity: 0.8, depthWrite: false }));
-    puddle.rotation.x = -Math.PI / 2; puddle.scale.set(1.5, 0.75, 1); puddle.position.set(0.22, 0.004, -4.62); puddle.visible = false; worldT.add(puddle);
+    /* (31 Dec 2026, Chad's R386: it lay there as a perfect ellipse with a cut edge. Tea on tiles: a crooked rim, thinner where it runs out, a tongue or two, drops thrown clear of it) */
+    { const [c, x] = cnv(256), im = x.createImageData(256, 256), ph = [0, 1.9, 4.1, 0.7, 5.2, 3.3, 2.4, 5.9, 1.1], drops = [[0.66, -0.30, 0.07], [-0.50, 0.62, 0.05], [-0.78, -0.12, 0.04], [0.34, 0.76, 0.055], [0.84, 0.22, 0.03], [0.10, -0.80, 0.035]];
+      for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const u = (i + 0.5) / 128 - 1, v = (j + 0.5) / 128 - 1, r = Math.hypot(u, v), a = Math.atan2(v, u); let e = 0.60; for (let k = 1; k <= 8; k++) e += Math.cos(a * k + ph[k]) * [0, 0.09, 0.08, 0.07, 0.05, 0.045, 0.03, 0.022, 0.018][k]; let w = Math.max(0, Math.min(1, (e - r) / 0.09)); w = w * w * (3 - 2 * w); for (const [fx, fy, fr] of drops) w = Math.max(w, 0.85 * Math.max(0, Math.min(1, (fr - Math.hypot(u - fx, v - fy)) / 0.03))); const q = (j * 256 + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = Math.round(w * 255); im.data[q + 3] = 255; }
+      x.putImageData(im, 0, 0); puddle.material.alphaMap = new THREE.CanvasTexture(c); owned.push(puddle.material.alphaMap); puddle.material.needsUpdate = true; }
+    puddle.rotation.x = -Math.PI / 2; puddle.scale.set(1.85, 1.0, 1); puddle.position.set(0.22, 0.004, -4.62); puddle.visible = false; worldT.add(puddle);
     const glassW = new THREE.Group(); glassW.visible = false; worldT.add(glassW);
     { const gm = M({ color: 0xe2ecef, roughness: 0.04, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide });
       const wall = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.029, 0.11, 20, 1, true), gm); wall.position.y = 0.055; glassW.add(wall);
