@@ -1,0 +1,44 @@
+{
+ "id": "31145017-MAIN",
+ "by": "MAIN",
+ "commit": "0025be6396755634c1131c96986253d6540add84",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "call teach",
+   "run": "node tools/place/callcheck.mjs $OUT teach",
+   "mins": 45,
+   "want": "assets browser"
+  },
+  {
+   "name": "call C",
+   "run": "node tools/place/callcheck.mjs $OUT C",
+   "mins": 45,
+   "want": "assets browser"
+  },
+  {
+   "name": "call D",
+   "run": "node tools/place/callcheck.mjs $OUT D",
+   "mins": 45,
+   "want": "assets browser"
+  },
+  {
+   "name": "call desk teach",
+   "run": "DESK=1 node tools/place/callcheck.mjs $OUT teach",
+   "mins": 45,
+   "want": "assets browser"
+  },
+  {
+   "name": "call desk C",
+   "run": "DESK=1 node tools/place/callcheck.mjs $OUT C",
+   "mins": 45,
+   "want": "assets browser"
+  },
+  {
+   "name": "call desk D",
+   "run": "DESK=1 node tools/place/callcheck.mjs $OUT D",
+   "mins": 45,
+   "want": "assets browser"
+  }
+ ]
+}
