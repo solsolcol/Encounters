@@ -9,7 +9,7 @@ import sys, os, json, glob, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, R + '/tools/place'); from shotlist import shots, asked, NM
 GF = R + '/src/place/filmgain.json'; W = np.array([.2126, .7152, .0722], np.float32); STEP = float(os.environ.get('STEP', .9)); FG = json.load(open(os.environ.get('FG') or GF))
-BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; DEEP = {('ch2', '0'): 5., ('e5c4', '1'): 6., ('e5c4', '2'): 6., ('e5c3', '1'): 8.}
+BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; HI = 6.; DEEP = {('ch2', '0'): 7., ('e5c4', '1'): 8., ('e5c4', '2'): 8., ('e5c3', '1'): 9.}; C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
 LUT = np.arange(256) / 255.; LUT = np.where(LUT <= .04045, LUT / 12.92, ((LUT + .055) / 1.055) ** 2.4).astype(np.float32)
 def off(a, b, m):      # (his over the new one: how much light by the middle point, never more than what is lit well can take; and which colour, by what is lit in both)
     la, lb = a @ W, b @ W; k = m & (np.maximum(la, lb) > .0035) & (np.minimum(la, lb) < .82)
@@ -21,6 +21,11 @@ def off(a, b, m):      # (his over the new one: how much light by the middle poi
     kb = np.minimum(lx, ly) > .012
     if kb.sum() < 150: return r, None
     wq = np.sqrt(np.minimum(lx[kb], ly[kb])); return r, (np.log((x[kb] / lx[kb][:, None]) / (y[kb] / ly[kb][:, None])).clip(-1, 1) * wq[:, None]).sum(0) / wq.sum()
+def edges(a): g = np.log(cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32), (0, 0), 1.2) + 6); m = np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)); H = len(m); m = m[int(.14 * H):int(.86 * H)]; m = cv2.GaussianBlur(np.minimum(m, np.percentile(m, 97)), (0, 0), 1.6); return m
+def alike(a, b):      # (how alike the outlines of two pictures are, a little further to a side or not; 1 where there are none to speak of)
+    x, y = edges(a), edges(b)
+    if min(x.std(), y.std()) < .06: return 1.
+    x, y = x - x.mean(), y - y.mean(); return float(cv2.matchTemplate(np.pad(x / np.sqrt((x * x).sum()), 5).astype(np.float32), (y / np.sqrt((y * y).sum())).astype(np.float32), cv2.TM_CCORR)[0:11, 0:11].max())
 def masks(j, H, Wd):
     room = np.zeros((H, Wd), bool); room[int(H * .13):int(H * .87), 1:-1] = True; bd = np.zeros_like(room)
     if not j: return room, bd
@@ -83,27 +88,38 @@ def chapter(arg):
             if max(float((a[mid] @ W).mean()), float((b[mid] @ W).mean())) < .002: continue
             sat = lambda v: float(np.percentile((v[mid].max(-1) - v[mid].min(-1)) / (v[mid].max(-1) + 2e-3), 78))
             if sat(a) < .06 or sat(b) < .04: continue      # (Spirit Vision, a memory, a blow: a picture without colour, some a negative)
+            if not play and alike(ra, rb) < .16: continue      # (another view than his at this second, a shot he had cut anew: his picture says nothing of it)
             room, bd = masks(j, h9, wd); q = off(a, b, room & live) or off(a, b, live); fk = folk(a, b, bd & live)
             if q is None: continue
-            ph = str(j.get('ph') or '').split(':')[0] or None; DU.append((f, t, str(w[0]), w[1], ph or '', round(q[0], 4), *([None] * 3 if q[1] is None else [round(float(x), 4) for x in q[1]]), None if fk is None else round(fk, 4))); L = level(FGc.get(str(w[0]), {}), f, w[1], t, ph); LG = np.log(np.maximum(L, 1e-3))
-            (PL if play else REC).setdefault((str(w[0]), w[1], ph) if play else (str(w[0]), w[1]), []).append((t, LG[0] + q[0] * STEP, *([np.nan] * 3 if q[1] is None else (LG[1:4] + q[1] * .75)), np.nan if fk is None else LG[4] + fk * STEP))
+            pl = str(j.get('ph') or '').split(':')[0] or None; ph = pl or (nm.split('_')[1] if nm.startswith('phase_') else None); DU.append((f, t, str(w[0]), w[1], ph or '', round(q[0], 4), *([None] * 3 if q[1] is None else [round(float(x), 4) for x in q[1]]), None if fk is None else round(fk, 4))); L = level(FGc.get(str(w[0]), {}), f, w[1], t, pl); LG = np.log(np.maximum(L, 1e-3))
+            (PL if play else REC).setdefault((str(w[0]), w[1], ph) if play else (str(w[0]), w[1]), []).append((t, LG[0] + q[0] * STEP, *([np.nan] * 3 if q[1] is None else (LG[1:4] + q[1] * .75)), np.nan if fk is None else LG[4] + fk * STEP, 3 * float(np.log(max(1e-4, np.cbrt((a[mid] @ W)).mean()))), *(j.get('look') or [0, 0, 0]), *(j.get('cam') or [0, 0, 0])))
         if play: continue
         for (p, h), L in REC.items():
-            L = np.array(L, float); T = L[:, 0]; lo, hi = np.log(.25), np.log(DEEP.get((c, p), 3.4)); flo, fhi = np.log(.6), np.log(BRIGHT.get((c, p), 1.6)); old = FGc.get(p, {}).get(f'{f}.{h}') or FGc.get(p, {}).get(f); base = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; SS = []
+            L = np.array(sorted(L, key=lambda x: x[0]), float); T = L[:, 0]; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(.6), np.log(BRIGHT.get((c, p), 1.6)); old = FGc.get(p, {}).get(f'{f}.{h}') or FGc.get(p, {}).get(f); base = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; SS = []
             fin = lambda v, d: float(np.nanmedian(v)) if np.isfinite(v).any() else d
             def row(M):
-                g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], float(np.log(base[k - 1]))) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), .82, 1.22); fk = float(np.clip(fin(M[:, 5], np.log(base[4])), flo, fhi)); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(fk)), 3)]
+                g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], float(np.log(base[k - 1]))) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), C0, C1); fk = float(np.clip(fin(M[:, 5], np.log(base[4])), flo, fhi)); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(fk)), 3)]
             aa = row(L); S9 = [(q['from'], q['to']) if i + 1 < len(SH[f]) else (q['from'], 1e4) for i, q in enumerate(SH[f])] if f in SH else [(0, 1e4)]
             for t0, t1 in S9:
                 M = L[(T >= t0 - 1e-3) & (T < t1)]
                 if not len(M): continue
-                q = row(M); q[0] = round(float(np.clip(q[0], aa[0] * np.exp(-1.1), aa[0] * np.exp(1.1))), 3); Q = q + [round(t0, 4), round(t1, 4)]; tt = M[:, 0]      # (a shot that shows mostly what this light does not touch, a sky, a car's cabin, is pushed on and on for nothing: never further from its film than three times)
+                q = row(M); q[0] = round(float(np.clip(q[0], aa[0] * np.exp(-2.6), aa[0] * np.exp(1.6))), 3); Q = q + [round(t0, 4), round(t1, 4)]; tt = M[:, 0]      # (a shot that shows mostly what this light does not touch, a sky, a car's cabin, is pushed on and on for nothing: never further from its film than three times)
                 if len(M) > 12 and tt[-1] - tt[0] > 1.5:
-                    V = np.full((len(M), 5), np.nan)
-                    for k, (x0, x1) in enumerate(((lo, hi), (np.log(.82), np.log(1.22)), (np.log(.82), np.log(1.22)), (np.log(.82), np.log(1.22)), (flo, fhi))):
+                    # (WHERE THE LENS TURNS FAST, OR HIS OWN PICTURE JUMPS, the level goes as they do, 31 Dec 2026: a corridor and the room it leads to stood at one level, twice too bright and half too dark; between, as slowly as an eye)
+                    V = np.full((len(M), 5), np.nan); dt = np.maximum(np.diff(tt), 1e-3); lk, cm = M[:, 7:10], M[:, 10:13]; turn = np.degrees(np.arccos(np.clip((lk[1:] * lk[:-1]).sum(1) / np.maximum(1e-6, np.linalg.norm(lk[1:], axis=1) * np.linalg.norm(lk[:-1], axis=1)), -1, 1))) / dt; go = np.linalg.norm(np.diff(cm, axis=0), axis=1) / dt
+                    cutt = (turn > 38) | (go > 3.2) | np.array([abs(M[i + 1, 6] - M[i, 6]) > .3 and abs(np.median(M[i + 1:i + 6, 1]) - np.median(M[max(0, i - 4):i + 1, 1])) > .2 for i in range(len(M) - 1)]); SG = []; a0 = 0
+                    for i in range(len(M) - 1):
+                        if cutt[i]: SG.append((a0, i + 1)); a0 = i + 1
+                    SG = [g for g in SG + [(a0, len(M))] if g[1] - g[0] >= 4] or [(0, len(M))]; inn = np.zeros(len(M), bool)
+                    for g in SG: inn[g[0]:g[1]] = True
+                    for k, (x0, x1) in enumerate(((lo, hi), (np.log(C0), np.log(C1)), (np.log(C0), np.log(C1)), (np.log(C0), np.log(C1)), (flo, fhi))):
                         v = M[:, k + 1]; ok = np.isfinite(v)
                         if ok.sum() < 8: V[:, k] = np.log(q[k]); continue
-                        v = np.interp(tt, tt[ok], v[ok]); mv = np.log(q[k]); v = np.clip(v, mv - .5, mv + .5) if k in (0, 4) else v; v = soft(tt, med(v, 6), .8 if k in (0, 4) else 1.4); V[:, k] = slow(tt, np.clip(v, x0, x1), (.3, .12, .12, .12, .35)[k])
+                        v = np.interp(tt, tt[ok], v[ok]); mv = np.log(q[k])
+                        if k == 0:
+                            for g0, g1 in SG: z = v[g0:g1]; mz = float(np.median(z)); z = np.clip(z, mz - .7, mz + .7); V[g0:g1, 0] = slow(tt[g0:g1], np.clip(soft(tt[g0:g1], med(z, 6), .8), x0, x1), .3)
+                        else: v = np.clip(v, mv - .5, mv + .5) if k == 4 else v; v = soft(tt, med(v, 6), .8 if k == 4 else 1.4); V[:, k] = slow(tt, np.clip(v, x0, x1), (.3, .12, .12, .12, .35)[k])
+                    V, tt = V[inn], tt[inn]
                     I = keys(tt, V * np.array([1, 1.3, 1.3, 1.3, .7]), .06); rng = V.max(0) - V.min(0)
                     if rng[0] > .1 or rng[4] > .16 or rng[1:4].max() > .07: Q.append([[round(float(tt[i]), 2)] + [round(float(np.exp(x)), 3) for x in V[i]] for i in I])
                 SS.append(Q)
@@ -111,9 +127,9 @@ def chapter(arg):
     if os.environ.get('DUMP'): os.makedirs(os.environ['DUMP'], exist_ok=True); json.dump(DU, open(os.environ['DUMP'] + f'/{c}.json', 'w'))
     # play: each place and hour by all of it, a phase of its own where it stands apart
     for p, h in sorted({(k[0], k[1]) for k in PL}):
-        D = {k[2]: np.array(v, float) for k, v in PL.items() if k[:2] == (p, h)}; lo, hi = np.log(.25), np.log(DEEP.get((c, p), 3.4)); flo, fhi = np.log(.6), np.log(BRIGHT.get((c, p), 1.6))
+        D = {k[2]: np.array(v, float) for k, v in PL.items() if k[:2] == (p, h)}; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(.6), np.log(BRIGHT.get((c, p), 1.6))
         def row(M, d):
-            fin = lambda v, x: float(np.nanmedian(v)) if np.isfinite(v).sum() > 6 else x; g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], np.log(d[k - 1])) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), .82, 1.22); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(np.clip(fin(M[:, 5], np.log(d[4])), flo, fhi))), 3)]
+            fin = lambda v, x: float(np.nanmedian(v)) if np.isfinite(v).sum() > 6 else x; g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], np.log(d[k - 1])) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), C0, C1); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(np.clip(fin(M[:, 5], np.log(d[4])), flo, fhi))), 3)]
         old = FGc.get(p, {}).get(f'play.{h}') or FGc.get(p, {}).get('play'); old = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; big = [v for v in D.values() if len(v) >= 12]
         if not big: continue
         allr = row(np.concatenate([v[np.linspace(0, len(v) - 1, 120).astype(int)] if len(v) > 120 else v for v in big]), old); OUT.setdefault(p, {})[f'play.{h}'] = allr
@@ -136,7 +152,7 @@ def judge(H, S1, S2, T1, T2, F1, F2, O):      # (two builds, each drawn whole: S
                 j = J['lit'][i]; w = j and j.get('w')
                 if not w or w[0] is None or w[0] < 0 or X['his'][i][0] < 1.5: continue
                 if not play and (asked(c, q9, t) or any(x <= t < y for x, y in own.get(f, []))): continue
-                ph = str(j.get('ph') or '').split(':')[0] or None; k = L2.get(round(t, 1)); by.setdefault((str(w[0]), f, w[1], ph if play else None), []).append((t, X['his'][i], X['now'][i], Y['now'][k] if k is not None else None))
+                ph = str(j.get('ph') or '').split(':')[0] or (q9.split('_')[1] if q9.startswith('phase_') else None); k = L2.get(round(t, 1)); by.setdefault((str(w[0]), f, w[1], ph if play else None), []).append((t, X['his'][i], X['now'][i], Y['now'][k] if k is not None else None))
         e = lambda h, v: min(abs(v[0] - h[0]) / 9, 3) + .8 * min(float(np.hypot(v[1] - h[1], v[2] - h[2])) / 7, 3)
         def settle(L, g1, g2):      # -> which of the two, and how much more of it
             U = [x for x in L if x[3]]; E1 = float(np.mean([e(x[1], x[2]) for x in L]))
@@ -144,8 +160,9 @@ def judge(H, S1, S2, T1, T2, F1, F2, O):      # (two builds, each drawn whole: S
             E1 = float(np.mean([e(x[1], x[2]) for x in U])); E2 = float(np.mean([e(x[1], x[3]) for x in U])); b = 2 if E2 <= E1 + .02 else 1; d = float(np.log(g2 / g1)); s = float(np.mean([x[3][0] - x[2][0] for x in U])) / d if abs(d) > .07 else None; D = float(np.median([x[1][0] - x[2 + (b == 2)][0] for x in U])); m = float(np.mean([x[1][0] for x in U]))
             if s is None: s = (m + 16) / 3 * .8
             return b, (1. if s < 3 or abs(D) < 2 else float(np.exp(np.clip(.85 * D / s, -.45, .45)))), E1, E2
-        for (p, f, h, ph), L in by.items():
-            lo, hi = .25, DEEP.get((c, p), 3.4); P1, P2 = G1.get(c, {}).get(p, {}), G2.get(c, {}).get(p, {})
+        for (p, f, h, ph), L in by.items():      # (a film drawn twice in one sitting, e5c1's keepsake, gives its moments twice over: in their order first)
+            L.sort(key=lambda x: x[0])
+            lo, hi = .18, DEEP.get((c, p), HI); P1, P2 = G1.get(c, {}).get(p, {}), G2.get(c, {}).get(p, {})
             if f == 'play':
                 g1, g2 = level(P1, f, h, 0, ph), level(P2, f, h, 0, ph); b, k, E1, E2 = settle(L, g1[0], g2[0]); r = list(g2 if b == 2 else g1); r[0] = float(np.clip(r[0] * k, lo, hi)); G.setdefault(c, {}).setdefault(p, {})[f'play@{ph}.{h}' if ph else f'play.{h}'] = [round(x, 3) for x in r]; n[b] += 1; E0[0] += E1 * len(L); E0[1] += min(E1, E2) * len(L); E0[2] += len(L); continue
             q = G[c].get(p, {}).get(f'{f}.{h}')
@@ -155,7 +172,7 @@ def judge(H, S1, S2, T1, T2, F1, F2, O):      # (two builds, each drawn whole: S
                 if len(M) < 3: continue
                 tm = M[len(M) // 2][0]; g1, g2 = level(P1, f, h, tm), level(P2, f, h, tm); b, k, E1, E2 = settle(M, float(np.exp(np.mean([np.log(level(P1, f, h, x[0])[0]) for x in M[::5]]))), float(np.exp(np.mean([np.log(level(P2, f, h, x[0])[0]) for x in M[::5]]))))
                 if b == 1:      # (the row it had, on the exact cuts, its inner moments with it)
-                    o = P1.get(f'{f}.{h}') or P1.get(f); w = next((x for x in o['s'] if x[5] - .1 <= tm < x[6] + .1), None) if isinstance(o, dict) else None; R9 = [*g1, S[5], S[6]] if not w else [*five(w), S[5], S[6], *([[list(z) for z in w[7]]] if len(w) > 7 and w[7] else [])]
+                    o = P1.get(f'{f}.{h}') or P1.get(f); w = next((x for x in o['s'] if x[5] <= tm < x[6]), None) or next((x for x in o['s'] if x[5] - .1 <= tm < x[6] + .1), None) if isinstance(o, dict) else None; R9 = [*g1, S[5], S[6]] if not w else [*five(w), S[5], S[6], *([[list(z) for z in w[7]]] if len(w) > 7 and w[7] else [])]
                 else: R9 = json.loads(json.dumps(S))
                 R9[0] = float(np.clip(R9[0] * k, lo, hi))
                 if len(R9) > 7 and R9[7]:
