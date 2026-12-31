@@ -72,7 +72,7 @@ index 24e2c779..a878da1a 100644
    /* Grandmaster Pho keeps the look Chad approved (his own paint, no lamp of a room on it): only as bright, all of him alike, as the scene's own design says (gaffer.mjs `pho`): at full strength in a dim room he stood like a picture cut out and laid on it */ function phoDim(m) { const was = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey') ? m.customProgramCacheKey : null, k0 = was ? was.toString() : ''; m.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r); sh.uniforms.phK = GA.PHO; sh.fragmentShader = 'uniform vec3 phK;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', () => '#include <opaque_fragment>\n  gl_FragColor.rgb *= phK;'); }; m.customProgramCacheKey = function () { return 'phk|' + (own ? own.call(this) : k0); }; m.needsUpdate = true; }
    function paint(m, body) { if (!m || dressed.has(m)) return; dressed.add(m); const pho = body && isPho(m); if (pho) phoDim(m); if (pho && /^e4/.test(key)) return; if (!(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshToonMaterial) || (m.userData && m.userData.placeOff) || m.blending === THREE.AdditiveBlending) return;
 diff --git a/src/place/skins.json b/src/place/skins.json
-index 3c4d067c..a945381e 100644
+index 3c4d067c..8f7f1def 100644
 --- a/src/place/skins.json
 +++ b/src/place/skins.json
 @@ -451,6 +451,9 @@
@@ -105,7 +105,7 @@ index 3c4d067c..a945381e 100644
  "matMetal|3b3f45/0.55/0.8": "metal v=0.35"
  },
  "ch4": {
-+"ffffff/0.62/0.02/m": "wood v=0.35 n=0.9",
++"ffffff/0.62/0.02/m": "paper v=0.12 n=0.25 b=0.7",
 +"propsframe|a3a7a6/0.42/0.55": "metal v=0.4",
  "matWall|b0a693/0.96/0/m": "plaster v=0.6 f=0.85",
  "matFloor|ffffff/0.6/0.02/m": "cement v=0.3 n=0.5 w=0.25",
@@ -114,7 +114,7 @@ index 3c4d067c..a945381e 100644
  "brassM|9a7a3c/0.35/0.4": "metal"
  },
  "ch5": {
-+"ffffff/0.62/0.02/m": "wood v=0.35 n=0.9",
++"ffffff/0.62/0.02/m": "paper v=0.12 n=0.25 b=0.7",
 +"propswall|cac4b6/0.92/0": "plaster v=0.8",
  "matWall|b0a693/0.96/0/m": "wall v=0.45 f=0.85",
  "matFloor|ffffff/0.6/0.02/m": "cement v=0.3 n=0.5 w=0.25",
@@ -163,7 +163,7 @@ index 3c4d067c..a945381e 100644
  "e3c1": {
 +"mRW|eedcc2/0.95/0/m": "plaster v=0.7 n=1.2",
 +"ffffff/0.85/0/m": "cement v=0.7 n=1 b=1.6",
-+"d8c0a0/0.5/0/m": "wood v=0.4 n=0.8 b=1.2",
++"d8c0a0/0.5/0/m": "paper v=0.18 n=0.3 b=1.2",
 +"leafM|6a3e22/0.55/0": "wood v=0.6",
  "matGrass|a7b27c/1/0/m": "grass v=0.45",
  "matWhite|f1ece0/0.9/0": "wall",
@@ -175,9 +175,9 @@ index 3c4d067c..a945381e 100644
 +"matMat|ffffff/0.95/0/m": "linen v=0.7 b=1",
 +"fmWall|b0a693/0.96/0": "plaster v=0.8",
 +"matBlue|ffffff/0.35/0.25/m": "terrazzo v=0.3 n=0.5 b=1.2",
-+"matCoffer|ffffff/0.7/0/m": "wood v=0.4 b=1",
++"matCoffer|ffffff/0.7/0/m": "paper v=0.18 n=0.3 b=1",
 +"c2b9b0/0.85/0/m": "cement v=0.8 n=1.2 b=1.8",
-+"matCol|ffffff/0.32/0.2/m": "wood v=0.25 n=0.5 b=0.6",
++"matCol|ffffff/0.32/0.2/m": "paper v=0.12 n=0.2 b=0.6",
 +"6f7a62/1/0/m": "grass v=0.95",
 +"ffffff/0.9/0/m": "carpet v=0.6 n=1",
 +"6c6878/0.9/0/m": "cement v=0.7",
@@ -208,8 +208,8 @@ index 3c4d067c..a945381e 100644
 +"ffffff/0.5/0.55/m": "metal v=0.35 n=0.5 b=2.5",
 +"mVel|ffffff/0.95/0/m": "cotton v=0.8 n=1.4",
 +"ffffff/0.58/0/m@512x512": "terrazzo v=0.35 n=0.6 b=1",
-+"ffffff/0.85/0/m@1024x640": "paper v=0.5 n=0.6",
-+"8a1a1c/0.75/0": "wood v=0.5",
++"ffffff/0.85/0/m@1024x640": "paper v=0.18 n=0.5",
++"8a1a1c/0.75/0": "wood v=0.26",
  "mGrassD|ffffff/1/0/m": "plaster v=0.45",
  "mAsph|ffffff/0.9/0/m": "asphalt v=0.45",
  "mEarthY|ffffff/0.95/0/m": "laterite",
@@ -234,7 +234,7 @@ index 3c4d067c..a945381e 100644
  "e5c1": {
 +"mPorcelain|ffffff/0.38/0/m": "terrazzo v=0.25 n=0.4 b=0.8",
 +"mCloth|a2a2a2/0.95/0/m": "linen v=0.8",
-+"mWood|ffffff/0.55/0/m": "wood v=0.35 n=0.7",
++"mWood|ffffff/0.55/0/m": "paper v=0.12 n=0.25 b=0.7",
  "mGround|1c2024/1/0": "cement",
  "mRoofBox|6c6e70/0.95/0": "rooftile",
  "mRoadFar|24262a/1/0": "asphalt",
@@ -242,7 +242,7 @@ index 3c4d067c..a945381e 100644
  "mDome|14171a/0.12/0.5": "metal v=0.35"
  },
  "e3c4": {
-+"ffffff/0.6/0/m@512x400": "wood v=0.4 b=1",
++"ffffff/0.6/0/m@512x400": "paper v=0.15 n=0.25 b=1",
 +"ffffff/0.55/0.15/m": "linen v=0.7 b=0.6",
 +"ffffff/0.55/0.2/m": "metal v=0.35 n=0.5 b=2.5",
  "ffffff/0.92/0": "wall",
@@ -266,8 +266,8 @@ index 3c4d067c..a945381e 100644
  "2a2f3a/0.32/0.55": "metal v=0.35"
  },
  "e5c3": {
-+"venL|f0efef/0.46/0/m": "wood v=0.3 n=0.6",
-+"ffffff/0.42/0/m": "wood v=0.3 n=0.6",
++"venL|f0efef/0.46/0/m": "paper v=0.1 n=0.2 b=0.6",
++"ffffff/0.42/0/m": "paper v=0.1 n=0.2 b=0.6",
 +"eceff6/0.94/0": "linen v=0.8",
  "mFacade|c4c4c4/0.9/0/m": "plaster v=0.4 n=0.5 w=0.2",
  "mPave|c4c4c4/0.85/0/m": "cement v=0.45",

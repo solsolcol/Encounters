@@ -7,12 +7,14 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if sys.argv[1] == 'ask':
     A = []
     for c in sys.argv[2:] or ALL: A += ['gate ' + c, "bash -c 'ONLY=%s AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'" % c]
+    # (R385: the video call of episode 5 chapter 2, the phone's own picture read through all its films: he is in it at every moment)
+    if 'e5c2' in (sys.argv[2:] or ALL): A += [x for i, w in enumerate(('call teach', 'B C D')) for x in (f'gate call {i}', f"bash -c 'STEP=0.5 ENC_DIST=dist node tools/place/callcheck.mjs $FARM_OUT/call {w} > $FARM_OUT/call-e5c2_{i}.txt 2>&1; echo CALL_EXIT $? >> $FARM_OUT/call-e5c2_{i}.txt; tail -n 2 $FARM_OUT/call-e5c2_{i}.txt'")]
     sys.exit(subprocess.call([sys.executable, '-I', 'tools/farm/farm.py', 'ask', *A, '--by', 'MAIN', '--mins', '40', '--most', '18'], cwd=R))
 if sys.argv[1] == 'gather':
     n = 0; to = sys.argv[3]
     for d in glob.glob('/tmp/enc-farm/' + sys.argv[2] + '/files/*/'):
         for f in glob.glob(d + '**/*', recursive=True):
             k = os.path.relpath(f, d)
-            if os.path.isfile(f) and (k.startswith('passes/') or os.path.basename(k).split('-')[0] in ('filmcheck', 'inventory', 'his')): os.makedirs(os.path.dirname(os.path.join(to, k)), exist_ok=True); shutil.copy(f, os.path.join(to, k)); n += 1
-    bad = [os.path.basename(f) for f in glob.glob(to + '/filmcheck-*.txt') if 'PASSED:' not in open(f).read() or 'NOT PASSED' in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/inventory-*.txt') if 'INVENTORY_EXIT 0' not in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/his-*.txt') if 'HIS_EXIT 0' not in open(f).read()]
+            if os.path.isfile(f) and (k.startswith('passes/') or os.path.basename(k).split('-')[0] in ('filmcheck', 'inventory', 'his', 'call')) and not k.startswith('call/'): os.makedirs(os.path.dirname(os.path.join(to, k)), exist_ok=True); shutil.copy(f, os.path.join(to, k)); n += 1
+    bad = [os.path.basename(f) for f in glob.glob(to + '/filmcheck-*.txt') if 'PASSED:' not in open(f).read() or 'NOT PASSED' in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/inventory-*.txt') if 'INVENTORY_EXIT 0' not in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/his-*.txt') if 'HIS_EXIT 0' not in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/call-*.txt') if 'CALL_EXIT 0' not in open(f).read()]
     print(n, 'files laid;', 'every gate passed' if not bad else 'NOT PASSED: ' + ' '.join(sorted(bad)))
