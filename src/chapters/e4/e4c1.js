@@ -2912,7 +2912,7 @@
           ...[1, 2].flatMap(i => [{ x: [F9[i][0], F9[i][2]], z: [5, 15.1], gap: 0.36, across: 1.2 }, { x: [F9[i][0], F9[i][2]], z: [-16.4, 4.6], gap: 0.75, across: 1.6 }])] });
         const RD9 = 0.8, FT9 = WY - 0.08, on9 = (z, s) => [0.15, 0.26, 0.37, 0.48, 0.59, 0.7, 0.81, 0.92].map(k => [z + s * 1.9 * k, RD9 + (FT9 - RD9) * k]);
         ctx.props.bank(worldC, { x: [-150, 150], lines: on9(24.4, 1), h: 0.17 });
-        ctx.props.bank(worldC, { x: [-150, 150], lines: on9(17.6, -1), h: 0.17, seed: 4, not: [[-5.4, 15, 9.2, 18]] });
+        ctx.props.bank(worldC, { x: [-150, 150], lines: on9(17.6, -1), h: 0.17, seed: 4, not: [[-34, 15, 40, 18]] });
         if (G9) for (const m of yard.waterMats) m.uniforms.uRowsOn.value = 1;
       }
       /* grass where nobody walks: tufts along the inside of the fence, round the trees' feet (the rice's cards, dried) */
