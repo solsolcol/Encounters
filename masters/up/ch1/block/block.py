@@ -106,6 +106,7 @@ def liftTower():
     for y in (3.72, 4.10, 4.48, 7.05, 7.43, 7.81): F('stripe', 0, W, y, y + .13, z + .002)
     for y in (11.55, 12.05, 12.55): F('orange', 0, W, y, y + .16, z + .002)
     for s, x in ((-1, -.011), (1, W + .011)):
+        for z0, z1 in ((-.43, -.14), (-.92, -.63)): P = [(x, 0, z0), (x, 0, z1), (x, HH, z1), (x, HH, z0)]; q('stripe', *(P if s < 0 else P[::-1]))      # (31 Dec 2026: two down each side, as his has; laid on the finished file by stripes.mjs until this is made again)
         for y, m, h in [(y, 'stripe', .13) for y in (3.72, 4.10, 4.48, 7.05, 7.43, 7.81)] + [(y, 'orange', .16) for y in (11.55, 12.05, 12.55)]: P = [(x, y, -D), (x, y, 0), (x, y + h, 0), (x, y + h, -D)]; q(m, *(P if s < 0 else P[::-1]))
     box('pale', -.10, W + .10, HH, HH + .16, -D - .10, .10, 'flrudb'); o = low(.5); [box('dframe', 1.62, 2.14, y, y + .42, -.02, .03, 'flrud') for y in (2.45, 5.2, 7.95 + .35, 10.55, 13.6)]; [[F('grid', 1.66, 2.10, y + .05 + i * .06, y + .08 + i * .06, .034) for i in range(6)] for y in (2.45, 5.2, 8.3, 10.55, 13.6)]; S.lm = o
     box('apron', -.25, W + .25, -.02, .14, -D, .30, 'flru')

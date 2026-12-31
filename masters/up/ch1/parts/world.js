@@ -85,7 +85,7 @@
     });
     world.add(blk);
     /* (Chad's R363, 30 Dec 2026) and in its place, once it stands, the block as a real one: src/props/index.mjs, block */
-    const done = () => { hdbReady = true; redoShadows(); /* the block is most of what casts one */ }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: HDB_OFFSET.toArray(), hour: 'night', upper: true, cast: true, old: () => [blk, ...GALS] }); if (nb && nb.then) nb.then(done, done); else done();
+    const done = () => { hdbReady = true; redoShadows(); /* the block is most of what casts one */ }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: HDB_OFFSET.toArray(), hour: 'night', upper: true, cast: true, fire: () => fireLight, old: () => [blk, ...GALS] }); if (nb && nb.then) nb.then(done, done); else done();
   }, (err) => console.warn('HDB failed to load', err)))
     .catch(err => console.warn('HDB failed to load', err));
 

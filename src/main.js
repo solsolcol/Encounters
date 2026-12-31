@@ -27346,7 +27346,7 @@ async function skelLab(key, o = {}) {
   normalMat.dispose(); rt.dispose();
   return out;
 }
-window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
   cuesOf: (f) => cuesOf(f), silent: () => ({ place: PLACE.any ? PLACE.unmet() : null, things: PROPS.unmet(), faces: FACED && FACED.unmet ? FACED.unmet() : null }),      // (what is laid by a name and met nobody: tools/silent.mjs)
   faced: () => (FACED ? FACED.told() : null), facedOf: () => FACED, props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => PLACE.strength(k), placeEach: (f) => PLACE.each(f), placeLooks: () => PLACE.looks(), gaffer: () => PLACE.gaffer(), placeRoom: (p) => PLACE.shine.room(p), placeShoot: (at, s) => PLACE.shine.shoot(renderer, at, s), placeShine: () => PLACE.shine.told, placeWho: (k) => PLACE.whoTest(k),      // v35.0 (seam 127)
