@@ -47,7 +47,7 @@
         const k = (o.name || '').replace(/^temple_/, '').replace(/_\d+$/, '');
         o.material = templeMat[k] || templeMat.wall;
         /* (its white walls are flat, and some of their points look a little aside, as the file shares them between two planes: one great triangle over the door stood a shade darker than the wall it is part of, a wedge pointing up, 31 Dec 2026. Each plane looks its own way; the file is as it came) */
-        if (k === 'wall') { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.computeVertexNormals(); o.geometry = g; owned.push(g); }
+        if (k === 'wall') { const f = o.material.clone(); f.flatShading = true; owned.push(f); o.material = f; }
         o.castShadow = !LOW; o.receiveShadow = true;
       });
       world.add(m);

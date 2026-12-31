@@ -459,7 +459,7 @@
 "hall|e2dccb/0.92/0": "plaster",
 "top|cfc9b6/0.95/0": "plaster",
 "matBlock|dfd8c4/0.95/0/m": "concrete v=0.45",
-"matTarmac|ffffff/0.95/0/m": "asphalt bare=5658717",
+"matTarmac|ffffff/0.95/0/m": "asphalt bare=6378310",
 "roof|6f3a2c/0.85/0": "rooftile",
 "matBand|8e9b74/0.9/0": "plaster",
 "matWhite|e9e6dc/0.9/0": "plaster",
@@ -517,7 +517,6 @@
 "matMetal|4a4f57/0.5/0.8": "metal v=0.35"
 },
 "ch3": {
-"matTarmac|9c9a94/0.95/0.01": "asphalt v=0.95 f=0.9",
 "matTarmac|9c9a94/0.95/0.01/m": "asphalt bare=1 v=0.95 f=0.9",
 "matPole|9aa1a8/0.45/0.75": "metal v=0.35",
 "matKerb|ffffff/0.95/0/m": "cement v=0.45",
@@ -722,7 +721,6 @@
 },
 "e3c2": {
 "matMat|ffffff/0.95/0/m": "linen v=0.7 b=1",
-"fmWall|b0a693/0.96/0": "plaster v=0.8",
 "matBlue|ffffff/0.35/0.25/m": "terrazzo v=0.3 n=0.5 b=1.2",
 "matCoffer|ffffff/0.7/0/m": "paper v=0.18 n=0.3 b=1",
 "c2b9b0/0.85/0/m": "cement v=0.8 n=1.2 b=1.8",
@@ -825,7 +823,6 @@
 "bulk|2a2c2e/0.8/0": "wall",
 "postM|6c757c/0.4/0.5": "metal v=0.35",
 "c9c2b2/0.9/0": "wall",
-"poleM|ffffff/0.6/0/m": "metal",
 "chrome|c8ccd0/0.25/0.8": "metal v=0.35",
 "chr|b8bcc0/0.3/0.8": "metal v=0.35",
 "7a6a58/0.9/0": "wall",
@@ -974,7 +971,6 @@
 },
 "e5c1": {
 "mPorcelain|ffffff/0.38/0/m": "terrazzo v=0.25 n=0.4 b=0.8",
-"mCloth|a2a2a2/0.95/0/m": "linen v=0.8",
 "mWood|ffffff/0.55/0/m": "paper v=0.12 n=0.25 b=0.7",
 "mGround|1c2024/1/0": "cement",
 "mRoofBox|6c6e70/0.95/0": "rooftile",

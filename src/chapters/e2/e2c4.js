@@ -660,7 +660,7 @@
     const flare = new THREE.PointLight(0xfff0d0, 0, 190, 1.35);
     flare.position.set(HIS.x, 48, -70); world.add(flare); owned.push(flare);
     /* (31 Dec 2026, Chad's R386: against the sky it stood as a flat grey disc with a cut edge, a bubble round the spark. A burning light has none: its heart is bright and it thins out to nothing, and it adds to the sky, never covers it) */
-    const flareBall = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 16),
+    const flareBall = new THREE.Mesh(new THREE.SphereGeometry(0.85, 8, 6),
       nfm({ color: 0xfff6e0, emissive: 0xfff0c0, emissiveIntensity: 3, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
     flareBall.material.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a *= pow( clamp( dot( normalize( vNormal ), normalize( vViewPosition ) ), 0.0, 1.0 ), 3.0 );\n#include <opaque_fragment>'); }; flareBall.material.customProgramCacheKey = () => 'flareglow';
     flareBall.position.copy(flare.position); world.add(flareBall); flareBall.userData.smoke = true;      // (never twice in one place: tools/cells.mjs leaves it and its smoke out of the list of what stands here)
