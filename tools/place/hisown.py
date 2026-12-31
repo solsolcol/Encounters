@@ -25,7 +25,8 @@ for d in sorted(glob.glob(B + '/*/')):
     own = {}; said = []
     for (film, w), L in sorted(by.items()):
         n1, n0 = max(x[0][0] for x in L), max(x[1][0] for x in L); e1, e0 = np.mean([x[0][1] for x in L]), np.mean([x[1][1] for x in L])
-        if n1 > 1 and n0 < .8 and n0 < .55 * n1 and e0 < .8 * e1: own.setdefault(film, []).append([round(w[0], 2), round(w[1], 2)]); said.append(f"{film} {w[0]:.1f}-{min(w[1], 999):.1f} ({n1:.1f} -> {n0:.1f})")
+        if min(w[1], L[-1][2] + 3) - w[0] > 20 and not all(x[0][0] > 1 for x in L) or w[1] > 9000 and len(L) < 3: continue      # (a film whose cuts nobody wrote down, or one long look with a single moment off, is not taken out of its light for that)
+        if n1 > 1 and (n0 < .8 and n0 < .55 * n1 or n1 > 2 and n0 < .6 * n1) and e0 < .8 * e1: own.setdefault(film, []).append([round(w[0], 2), round(w[1], 2)]); said.append(f"{film} {w[0]:.1f}-{min(w[1], 999):.1f} ({n1:.1f} -> {n0:.1f})")
     was = G.setdefault(c, {}).get('own')
     if own: G[c]['own'] = own; tot += sum(len(v) for v in own.values()); print(c, '; '.join(said))
     elif was is not None: del G[c]['own']
