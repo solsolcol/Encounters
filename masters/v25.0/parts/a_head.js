@@ -226,7 +226,7 @@
     /* (§3.2) declared reuse, each with its reason — the shop is his (chapter 1's World S, Chad's direction, 9 Nov); Pong
        is the friend who sent him and now vouches first-hand; the piece he took in chapter 1 comes back to be seen as
        what it is; the mall's people are the same mall's */
-    assets: ['lersichin', 'e4pong', 'e4phrangan', 'e4takrut', 'e4phayant', 'e4khannam', 'e4phan',
+    assets: ['lersichin', 'lersichinhf', 'e4pong', 'ponghf', 'e4c2faces', 'e4phrangan', 'e4takrut', 'e4phayant', 'e4khannam', 'e4phan',
              'e4till', 'e4bag', 'e4jacket', 'e4water', 'e4drinks', 'e4wallet', 'e4switch', 'e4shelf', 'e4cloth', 'e4yaam', 'e4phone', 'e4calc', 'e4wreath', 'e4notebook',
              'e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4meedmor', 'e4bucha', 'e4takrutsm', 'filmlaptop',
              'staffman', 'sitwoman', 'wifewalk', 'sitangry', 'fatherwalk', 'e4stall'],
@@ -238,7 +238,8 @@
              sitwoman: "a woman walking past his shop at noon, the same mall's people as in chapter 1, a few metres off and blurred by the fog",
              wifewalk: "her walk, the clip alone",
              sitangry: "a man walking past his shop at noon, the same mall's people as in chapter 1" },
-    reuseInEpisode: { e4stall: "THE WOMAN AT HIS COUNTER in the opening film and ending D (seen since v25.5: Chad, 'there is no female customer in that cut scene, can you add one?'). Chad's own model, and his pick for the part on 11 Nov 2026 after the Yin shop's keeper and then episode 1's auntie had worn it: 'Dont use this auntie as she has been used many times. Use the thai green shoplady that has never been shown to the player before'. She is chapter 1's woman at the roadside stall, who stands far off as the pickup passes in ending C: told to him",
+    reuseInEpisode: { ponghf: "Pong's own face, which moves (his body is his own as chapter 1 has it)",
+      e4stall: "THE WOMAN AT HIS COUNTER in the opening film and ending D (seen since v25.5: Chad, 'there is no female customer in that cut scene, can you add one?'). Chad's own model, and his pick for the part on 11 Nov 2026 after the Yin shop's keeper and then episode 1's auntie had worn it: 'Dont use this auntie as she has been used many times. Use the thai green shoplady that has never been shown to the player before'. She is chapter 1's woman at the roadside stall, who stands far off as the pickup passes in ending C: told to him",
              e4pong: "Pong, the Bangkok dealer of chapter 1 — he sent him to the first master on someone else's word, and vouches first-hand for Lersi Chin here (§3.2)",
              e4phrangan: "the piece he took from the first master's tray in chapter 1 (a Phra Ngan since v29.1, R112; a Nang Kwak before), on a small shelf by his door, away from his Buddha as he was told — Lersi Chin sees it and advises a temple (§2.2 #6)",
              e4takrut: "the same, when the piece he took was the takrut",

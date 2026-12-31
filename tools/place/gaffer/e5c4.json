@@ -1914,28 +1914,16 @@
     "see": "none",
     "air": 0,
     "for": "fence 44.8"
-   },
+   }
+  ],
+  "taken": [
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      10.372,
      1.469,
      -175.15
     ],
-    "to": [
-     10.721,
-     -0.831,
-     -175.418
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffa04c",
-    "w": 1.071,
-    "see": "cup",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  }

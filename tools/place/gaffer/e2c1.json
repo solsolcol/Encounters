@@ -259,28 +259,6 @@
     "g": "wash",
     "k": "spot",
     "at": [
-     -5.125,
-     1.137,
-     1.342
-    ],
-    "to": [
-     -5.437,
-     -0.113,
-     1.03
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#c4ffd8",
-    "w": 0.6,
-    "see": "can",
-    "air": 0,
-    "far": 1
-   },
-   {
-    "g": "wash",
-    "k": "spot",
-    "at": [
      -1.811,
      2.84,
      7.0
@@ -320,6 +298,16 @@
     "see": "can",
     "air": 0,
     "far": 1
+   }
+  ],
+  "taken": [
+   {
+    "at": [
+     -5.125,
+     1.137,
+     1.342
+    ],
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  },

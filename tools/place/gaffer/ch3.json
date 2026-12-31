@@ -234,50 +234,24 @@
     "see": "none",
     "air": 0,
     "for": "endC 8.2"
-   },
+   }
+  ],
+  "taken": [
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      5.485,
      2.944,
      -4.695
     ],
-    "to": [
-     5.891,
-     1.121,
-     -4.527
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ff8a48",
-    "w": 0.458,
-    "see": "can",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    },
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      0.393,
      2.907,
      -7.125
     ],
-    "to": [
-     0.012,
-     0.607,
-     -7.345
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ff8a48",
-    "w": 0.653,
-    "see": "can",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  }

@@ -1190,28 +1190,16 @@
     "air": 0,
     "far": 1,
     "for": "endA 75.3"
-   },
+   }
+  ],
+  "taken": [
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      -499.765,
      1.33,
      -1.045
     ],
-    "to": [
-     -499.325,
-     -0.039,
-     -1.045
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffa04c",
-    "w": 1.071,
-    "see": "can",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  },

@@ -1731,6 +1731,10 @@
 
     return (S = {
       world, noteTex, blockers: blockers(),
+      /* THEIR FACES MOVE (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): his own models untouched, their faces laid on them while they are near enough to be read (src/faces/plain.mjs); what each feels on a line: masters/v34.0/faces/notes/e4c2.txt */
+      faced: { load: 'e4c2faces', secs: SECS, people: {
+        lersi: { person: () => cast.lersi, file: 'lersichinhf', code: 'lc2', body: /material0/, self: { seed: 71, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.6, blink: 5.2, apart: 2.1, low: 0.22 }, mood: ['calm', 0.3] },
+        pong: { person: () => cast.pong, file: 'ponghf', code: 'pg2', body: /BakedMaterial/, self: { seed: 73, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.45, frown: 0.45, knit: 0.4, lift: 0.75, blink: 4.1, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] } } },
       ready: () => true,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,

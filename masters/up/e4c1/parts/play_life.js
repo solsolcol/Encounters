@@ -94,6 +94,8 @@
 
     return (S = {
       world, noteTex, blockers: blockers(), groundAt,
+      /* PONG'S FACE MOVES (31 Dec 2026; Chad's R170, R307, R377): his own model untouched, his face laid on whichever of his three bodies is drawn: in the car, in the yard, in the room (src/faces/plain.mjs); what he feels on a line: masters/v34.0/faces/notes/e4c1.txt */
+      faced: { load: 'e4c1faces', secs: SECS, people: { pong: { person: () => { for (const P of [cast.pongCab, cast.pongR, cast.pong]) { if (!P || !P.ready || !P.group) continue; let on = true; for (let q = P.group; q; q = q.parent) if (!q.visible) { on = false; break; } if (on) return P; } return cast.pong; }, file: 'ponghf', code: 'pg1', body: /BakedMaterial/, self: { seed: 73, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.45, frown: 0.45, knit: 0.4, lift: 0.75, blink: 4.1, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] } } },
       ready: () => true,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,

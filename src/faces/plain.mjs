@@ -15,7 +15,7 @@ import { folkOf, QUIET } from './folk.mjs';
 const UPPER = ['blink', 'blinkHalf', 'lookX', 'lookY', 'eyeSquint', 'eyeWide', 'browDown', 'browInnerUp', 'browOuterUp', 'browWorry', 'browOuterDown', 'foldGlab', 'foldBrowIn', 'foldBrowOut', 'foldCrow', 'foldUnder'];
 export function plainOf(THREE, FACES, K) {
   const D = K.faced, ALL = Object.keys(D.people || {}), names = ALL.filter(n => K.has(D.people[n].file)); if (!names.length) return null;
-  const W = {}, _p = new THREE.Vector3(), _d = new THREE.Vector3(), lastP = new THREE.Vector3(1e9, 0, 0), lastD = new THREE.Vector3(0, 0, -1), code = {}, lines = {}, TI = new WeakMap(), files = {}, SEG = { n: 0, t: null, c: null }; let waits = 0;
+  const HAD = new Map(), W = {}, _p = new THREE.Vector3(), _d = new THREE.Vector3(), lastP = new THREE.Vector3(1e9, 0, 0), lastD = new THREE.Vector3(0, 0, -1), code = {}, lines = {}, TI = new WeakMap(), files = {}, SEG = { n: 0, t: null, c: null }; let waits = 0;
   for (const n of names) if (D.people[n].code) code[n] = D.people[n].code;
   for (const k of Object.keys(D.secs || {})) for (const n of names) if (code[n] && k.startsWith(code[n]) && !(D.not && D.not.test(k))) lines[k] = [code[n]]; if (D.asks) for (const k of Object.keys(D.secs || {})) if (!lines[k] && D.asks.test(k)) lines[k] = ['me'];
   const times = (c) => { let T = TI.get(c); if (!T) { T = {}; for (const s of c.stings || []) if (lines[s.kind] && !(s.kind in T)) T[s.kind] = s.at; TI.set(c, T); } return T; };
@@ -29,9 +29,10 @@ export function plainOf(THREE, FACES, K) {
   /* the file of a face is asked for as the chapter is built, so the curtain waits for it with the rest; laid on as soon as the body it belongs to stands */
   for (const n of names) { waits++; files[n] = K.open(D.people[n].file).then(r => FACES.opened(r, null)).catch(e => { console.warn('faces: ' + D.people[n].file, e); return null; }).finally(() => { waits--; }); }
   function take(n) {
-    const P = people[n].person(); if (!P || !P.ready || !P.model || !P.group) return; let q = W[n]; if (q && q.of === P.model) return; const skins = [], bone = {}; P.model.traverse(o => { if (o.isSkinnedMesh) skins.push(o); if (o.isBone) bone[o.name] = o; }); if (!skins.length) return;
+    const P = people[n].person(); if (!P || !P.ready || !P.model || !P.group) return; let q = W[n]; if (q && q.of === P.model) return; const was9 = HAD.get(P.model); if (was9) { W[n] = was9; return; } const skins = [], bone = {}; P.model.traverse(o => { if (o.isSkinnedMesh) skins.push(o); if (o.isBone) bone[o.name] = o; }); if (!skins.length) return;
     const head = P.head || Object.values(bone).find(b => /(^|[^a-z])Head(_\d+)?$/i.test(b.name)); if (!head) { W[n] = { of: P.model, ready: false, lv: [], group: P.group }; console.warn('faces: ' + n + ' has no head bone'); return; }
     q = W[n] = { key: n, of: P.model, real: P.group, group: standing(P.group), model: P.model, head, headRest: null, bone, ready: true, hidden: false, lv: [null, skins, null, null], lvShown: 1, force: null };
+    HAD.set(P.model, q);      // (31 Dec 2026: somebody who stands in the yard, sits in the car and sits in the room is three bodies: each has the face laid on it once, and keeps it)
     const sk = skins[0].skeleton, i = sk.bones.indexOf(head); if (i >= 0) q.headRest = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(new THREE.Matrix4().copy(sk.boneInverses[i]).invert().premultiply(skins[0].bindMatrix))).invert();
     waits++; FO.turn(q, () => files[n]).then((r) => { if (r && W[n] === q) lay(q, r); }).catch(e => console.warn('faces: ' + n, e)).finally(() => { waits--; });
   }

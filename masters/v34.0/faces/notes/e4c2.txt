@@ -3,82 +3,82 @@
 # LERSI CHIN (Chad's own model; 31 Dec 2026, R170, R307, R377): a hermit master who has all the time in the world. Kind, plain, nothing to prove: calm round the eyes, a brow that asks before he does; never a grin, never sly. When he is stern it is his stillness that says it.
 # PONG (Chad's own model; 31 Dec 2026, R170, R307, R377): a Bangkok dealer in his thirties, quick, friendly, sure of everybody he knows. His face is the liveliest of the chapter, but small: his brows go up, his eyes go to whoever he talks to; he believes what he says as he says it.
 
-# lc2v1 | Lersi Chin | he greets a tired man
+# lc2v1 | Lersi | he greets a tired man
 Feels: polite, a little; concerned, a trace.
 
-# lc2sit | Lersi Chin | he has seen at once that he does not sleep
+# lc2sit | Lersi | he has seen at once that he does not sleep
 Feels: concerned, a little.
 
-# lc2tell | Lersi Chin | he asks
+# lc2tell | Lersi | he asks
 Feels: calm, a little; concerned, a trace.
 
-# lc2tA | Lersi Chin | how he listens: what was seen, not what is thought
+# lc2tA | Lersi | how he listens: what was seen, not what is thought
 Feels: calm, a little.
 On "Good": nods.
 
-# lc2e1 | Lersi Chin | he takes his hand
+# lc2e1 | Lersi | he takes his hand
 Feels: polite, a trace; concerned, a trace.
 
-# lc2e2 | Lersi Chin | he asks
+# lc2e2 | Lersi | he asks
 Feels: concerned, a little.
 
-# lc2e3 | Lersi Chin | he asks
+# lc2e3 | Lersi | he asks
 Feels: concerned, a little.
 
-# lc2e4 | Lersi Chin | the odd thing he was told, asked again
+# lc2e4 | Lersi | the odd thing he was told, asked again
 Feels: puzzled, a trace; concerned, a trace.
 
-# lc2e5 | Lersi Chin | he asks
+# lc2e5 | Lersi | he asks
 Feels: concerned, a little.
 
-# lc2e6 | Lersi Chin | a doctor first: he is pleased with that
+# lc2e6 | Lersi | a doctor first: he is pleased with that
 Feels: calm, a little; polite, a trace.
 On "Good": nods.
 
-# lc2e7 | Lersi Chin | he has seen the thing from the samnak
+# lc2e7 | Lersi | he has seen the thing from the samnak
 Feels: pensive, a little.
 
-# lc2e8 | Lersi Chin | what is to be done with it
+# lc2e8 | Lersi | what is to be done with it
 Feels: calm, a little; concerned, a trace.
 
-# lc2e9 | Lersi Chin | he says what he believes, gravely
+# lc2e9 | Lersi | he says what he believes, gravely
 Feels: concerned, clearly.
 
-# lc2e10 | Lersi Chin | he sets the word right without scolding
+# lc2e10 | Lersi | he sets the word right without scolding
 Feels: calm, a little; pensive, a trace.
 
-# lc2k0 | Lersi Chin | before he begins
+# lc2k0 | Lersi | before he begins
 Feels: reverent, a little.
 
-# lc2om | Lersi Chin | his chant
+# lc2om | Lersi | his chant
 Feels: reverent, clearly.
 
-# lc2drink | Lersi Chin | he gives him the cup
+# lc2drink | Lersi | he gives him the cup
 Feels: polite, a little; concerned, a trace.
 
-# lc2k2 | Lersi Chin | what to do this week
+# lc2k2 | Lersi | what to do this week
 Feels: calm, a little; concerned, a trace.
 
-# lc2w1 | Lersi Chin | the warning
+# lc2w1 | Lersi | the warning
 Feels: concerned, clearly.
 
-# lc2B1 | Lersi Chin | the question that is bigger than his practice
+# lc2B1 | Lersi | the question that is bigger than his practice
 Feels: pensive, a little; polite, a trace.
 
-# lc2B2 | Lersi Chin | how to know a teacher
+# lc2B2 | Lersi | how to know a teacher
 Feels: calm, a little; concerned, a little.
 On "Then go": nods.
 
-# lc2C1 | Lersi Chin | he does not send
+# lc2C1 | Lersi | he does not send
 Feels: calm, a little.
 
-# lc2C2 | Lersi Chin | what sending costs
+# lc2C2 | Lersi | what sending costs
 Feels: concerned, a little; pensive, a trace.
 
-# lc2C3 | Lersi Chin | he lets it lie
+# lc2C3 | Lersi | he lets it lie
 Feels: calm, a little; polite, a trace.
 
-# lc2D1 | Lersi Chin | goodbye
+# lc2D1 | Lersi | goodbye
 Feels: polite, a little.
 
 # pg2c1 | Pong | on the telephone

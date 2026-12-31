@@ -12,6 +12,6 @@ if [ -z "$KEEP" ]; then
 fi
 PLAN=0 LANES=${LANES:-3} bash tools/place/gaffer.sh "$ALL" $O > /root/gaf-$N.txt 2>&1; say "$(tail -n 1 /root/gaf-$N.txt)"; grep -i "rror\|NOT GATHERED\|ANOTHER" /root/gaf-$N.txt | head -8
 npm run build > /root/build-$N.txt 2>&1; say "$(tail -n 1 /root/build-$N.txt | cut -c1-120)"; tar cf /root/home-$N.tar assets/film_* assets/fine_* assets/place_* assets/ao_*.bin src/place/*.json 2>/dev/null
-[ -d /root/dist.257/assets ] || bash /root/mk257.sh; [ -d /root/so ] || LANES=8 bash /root/sb.sh /root/so /root/dist.257 | tail -n 1
-rm -rf /root/sb-$N; LANES=8 bash /root/sb.sh /root/sb-$N /root/enc/dist "$ALL" | tail -n 1; say photographed
+[ -d /root/dist.257/assets ] || bash /root/mk257.sh; [ -d /root/so ] || LANES=6 bash /root/sb.sh /root/so /root/dist.257 | tail -n 1
+rm -rf /root/sb-$N; LANES=6 bash /root/sb.sh /root/sb-$N /root/enc/dist "$ALL" | tail -n 1; say photographed
 /root/mp/bin/python tools/place/true.py /root/so /root/sb-$N | cut -c1-200; /root/mp/bin/python tools/place/hisfilm.py /root/so /root/sb-$N write | tail -n 2; cp src/place/filmgain.json /root/fg-$N.json; kill $W 2>/dev/null; say "STANDARD_DONE · the card was busy $(awk -F, '{s+=$1; n++} END {printf "%d in 100 of %d minutes", s/n, n*2/60}' /root/busy-$N.txt)"

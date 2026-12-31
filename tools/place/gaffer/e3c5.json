@@ -235,50 +235,24 @@
     "see": "can",
     "air": 0,
     "far": 1
-   },
+   }
+  ],
+  "taken": [
    {
-    "g": "wash2",
-    "k": "spot",
     "at": [
      7.57,
      3.718,
      0.411
     ],
-    "to": [
-     8.01,
-     1.418,
-     0.411
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffae50",
-    "w": 0.64,
-    "see": "neck",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    },
    {
-    "g": "wash2",
-    "k": "spot",
     "at": [
      7.57,
      2.392,
      2.817
     ],
-    "to": [
-     8.01,
-     0.092,
-     2.817
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffae50",
-    "w": 0.64,
-    "see": "neck",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  },
@@ -710,72 +684,6 @@
     "for": "red 17.9"
    },
    {
-    "g": "wash",
-    "k": "spot",
-    "at": [
-     7.57,
-     3.915,
-     2.513
-    ],
-    "to": [
-     8.01,
-     1.615,
-     2.513
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ff4a24",
-    "w": 0.555,
-    "see": "neck",
-    "air": 0,
-    "far": 1
-   },
-   {
-    "g": "wash",
-    "k": "spot",
-    "at": [
-     7.57,
-     4.387,
-     -0.193
-    ],
-    "to": [
-     8.01,
-     2.087,
-     -0.193
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ff4a24",
-    "w": 0.555,
-    "see": "neck",
-    "air": 0,
-    "far": 1
-   },
-   {
-    "g": "wash2",
-    "k": "spot",
-    "at": [
-     7.57,
-     1.207,
-     -0.306
-    ],
-    "to": [
-     8.01,
-     -1.093,
-     -0.306
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffae50",
-    "w": 0.64,
-    "see": "neck",
-    "air": 0,
-    "far": 1
-   },
-   {
     "g": "wash2",
     "k": "spot",
     "at": [
@@ -796,6 +704,32 @@
     "see": "can",
     "air": 0,
     "far": 1
+   }
+  ],
+  "taken": [
+   {
+    "at": [
+     7.57,
+     3.915,
+     2.513
+    ],
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
+   },
+   {
+    "at": [
+     7.57,
+     4.387,
+     -0.193
+    ],
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
+   },
+   {
+    "at": [
+     7.57,
+     1.207,
+     -0.306
+    ],
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  },
@@ -1327,50 +1261,24 @@
     "air": 0,
     "far": 1,
     "for": "made 15.4"
-   },
+   }
+  ],
+  "taken": [
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      -255.5,
      4.153,
      -13.152
     ],
-    "to": [
-     -255.94,
-     1.853,
-     -13.152
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffb450",
-    "w": 0.478,
-    "see": "neck",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    },
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      -255.5,
      4.013,
      -10.746
     ],
-    "to": [
-     -255.94,
-     1.713,
-     -10.746
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffb450",
-    "w": 0.478,
-    "see": "neck",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  }

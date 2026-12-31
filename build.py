@@ -1281,6 +1281,10 @@ ASSETS = {
     'hanuman':      ('assets/hanuman.glb', True, False),      # e3c3 v21.0: Chad's Hanuman, the presence that roars at the medium (LONG=1 tools/prepwess.mjs 0.2: 591k -> 118k tris)
     'owner':        ('assets/owner.glb', True, False),        # e3c3 v21.32: the amulet shop's owner — CHAD'S model (Drive 'amulet shop owner.glb', a Meshy scan on a 28-joint Mixamo rig, 598k tris, nine takes of his own), the v16.8 Meshy recipe at a quarter (149k), Idle_9 retargeted in from admintee (mixamo --align — he carries no standing idle), and his seated take's upright stretch baked as 'mixamo.com', the name e3c3 seats him on (masters/v22.0/owners/make.sh). Replaces v21.0's stand-in (the encik scan)
     'ownerhf':      ('assets/ownerhf.glb', True, False),      # the owner's moving face (v35.0, 29 Dec 2026, R307): the piece of owner.glb his face stands in, with its movements, laid on his untouched model by src/faces/plain.mjs (e3c3, e3c4, e3c5); masters/v35.0/people/heads.sh
+    'lersichinhf':  ('assets/lersichinhf.glb', True, False),  # Lersi Chin's moving face (31 Dec 2026, R170, R307, R377): the piece of lersichin.glb his face stands in, with its movements, laid on his untouched model by src/faces/plain.mjs (tools/face/farmhead.sh lersichin lersichin man 1.0 0 material0)
+    'ponghf':       ('assets/ponghf.glb', True, False),       # Pong's, the same way (farmhead.sh pong e4pong man 1.0 0 BakedMaterial)
+    'e4c1faces':    ('assets/faces-e4c1.json', True, False),  # what Pong's face does on each of his thirty-four lines there (masters/v34.0/faces/notes/e4c1.txt, chapter.sh e4c1)
+    'e4c2faces':    ('assets/faces-e4c2.json', True, False),  # Lersi Chin's twenty-five lines and Pong's ten
     'e3c5faces':    ('assets/faces-e3c5.json', True, False),  # what his face does on each of his eleven lines there: his lips from his own words, the rest from masters/v34.0/faces/notes/e3c5.txt (chapter.sh e3c5)
     'e3c3faces':    ('assets/faces-e3c3.json', True, False),  # the owner's, the medium's and the monk's thirty-one lines there
     'e3c4faces':    ('assets/faces-e3c4.json', True, False),  # the owner's and the monk's lines there
@@ -1378,7 +1382,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'kamaz', 'forest', 'rifle', 'ghostcyclist', 'fboaim',
            'muzzle', 'ammocrate', 'ammomags', 'icontorch', 'zavsoldier',
            'thaikit', 'wessred', 'wessgreen', 'naga', 'monk', 'ajarn', 'temple', 'slipper', 'lersimask', 'altarrow', 'customer', 'buddhahd', 'buddhalod', 'sangkathan', 'sitwomantalk', 'filmoffice', 'filmlaptop', 'actioncam', 'planecabin',
-           'cg_woman2', 'cg_man2', 'cg_woman2hd', 'cg_man2hd', 'cg_man2cross', 'monkrow', 'hanuman', 'medium', 'owner', 'ownerhf', 'e3c3faces', 'e3c4faces', 'e3c5faces', 'staffman', 'timkplod', 'wifewalk', 'fatherwalk',
+           'cg_woman2', 'cg_man2', 'cg_woman2hd', 'cg_man2hd', 'cg_man2cross', 'monkrow', 'hanuman', 'medium', 'owner', 'ownerhf', 'e3c3faces', 'e3c4faces', 'e3c5faces', 'lersichinhf', 'ponghf', 'e4c1faces', 'e4c2faces', 'staffman', 'timkplod', 'wifewalk', 'fatherwalk',
            'mstr_somdejtoh', 'mstr_achanmun', 'mstr_lpthuad', 'mstr_lptimpray', 'mstr_lptimbench', 'mstr_lpphiboon',
            'taoistrow', 'ptg_zhenwu', 'ptg_jade', 'yinptg', 'yingirl', 'yinghost', 'yinkeeper', 'yinamulet', 'yinamuletlod', 'yinshelf', 'yinshelflod', 'yinskull',
            'traynear', 'trayfar', 'amushelf', 'altarrowfar', 'monkshop', 'hanuamulet', 'hanuamuletlod',

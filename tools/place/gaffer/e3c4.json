@@ -1259,50 +1259,24 @@
     "see": "neck",
     "air": 0,
     "far": 1
-   },
+   }
+  ],
+  "taken": [
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      3.03,
      1.976,
      234.52
     ],
-    "to": [
-     3.03,
-     -0.324,
-     234.08
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffb450",
-    "w": 1.142,
-    "see": "neck",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    },
    {
-    "g": "wash",
-    "k": "spot",
     "at": [
      -5.47,
      2.757,
      240.629
     ],
-    "to": [
-     -5.91,
-     0.457,
-     240.629
-    ],
-    "deg": 92,
-    "blend": 0.9,
-    "r": 0.05,
-    "c": "#ffb450",
-    "w": 0.508,
-    "see": "neck",
-    "air": 0,
-    "far": 1
+    "why": "nowhere for a lamp to hang there, seen from near (31 Dec 2026: tools/place/hungsheet.py)"
    }
   ]
  },
