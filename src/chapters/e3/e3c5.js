@@ -4442,7 +4442,8 @@
       const mGrass = M({ map: tGrass, roughness: 1, color: 0xa8b090 }); tGrass.repeat.set(8, 8);
       const mWinGlow = new THREE.MeshBasicMaterial({ map: tWin, fog: false }); mats.push(mWinGlow);   // (World M: its handle — at night the windows are dark)
       mLive.winGlow = mWinGlow;
-      const mSilver = M({ color: 0xd8dadc, roughness: 0.3, metalness: 0.55 });   // (v24.7, by photograph: at 0.9 metal with nothing to reflect it read black, v8.9's law)
+      const mSilver = M({ color: 0xd8dadc, roughness: 0.3, metalness: 0.55 }); mSilver.userData.placeOff = 1;      /* (the bowl and its water stay in his own light: in the place's they were a dark grey pool, and his is pale; 31 Dec 2026, R386) */
+        // (v24.7, by photograph: at 0.9 metal with nothing to reflect it read black, v8.9's law)
       const mBrass = M({ color: 0xc89a48, roughness: 0.26, metalness: 0.85 });
       const mSaffron = M({ color: 0xc8701c, roughness: 0.85 });
       const mCarpet = M({ color: 0x8a1c14, roughness: 0.95 });
@@ -4658,7 +4659,7 @@
           const b = new THREE.Mesh(bg, mSilver); bowl.add(b);
           const ring = new THREE.Mesh(new THREE.TorusGeometry(0.096, 0.003, 6, 40), mSilver); ring.rotation.x = Math.PI / 2; ring.position.y = 0.082; bowl.add(ring);
           // its water: a disc whose level rises as it fills (mTick), with the ripples on it
-          const wm = new THREE.MeshStandardMaterial({ color: 0x9fb6c0, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.72 }); mats.push(wm);
+          const wm = new THREE.MeshStandardMaterial({ color: 0x9fb6c0, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.72 }); wm.userData.placeOff = 1; mats.push(wm);
           const water = new THREE.Mesh(new THREE.CircleGeometry(0.08, 32), wm); water.rotation.x = -Math.PI / 2; water.position.y = 0.022; water.visible = false; bowl.add(water);
           mLive.water = water; mLive.bowl = bowl;
           for (let i = 0; i < 5; i++) { const rm = new THREE.MeshBasicMaterial({ map: tRip, transparent: true, opacity: 0, depthWrite: false, color: 0xfff4e8 }); mats.push(rm);
@@ -8084,7 +8085,7 @@
   /* THE GOLDEN MILE'S INSIDE AS IT WAS (made by masters/up/e3c3/street/inside.py `out`; 30 Dec 2026, Chad's R323: "better to replace them with real models that are better", R339: "You really need to push the graphics to a higher level"): the shop corridor and the amulet shop's own room, from photographs taken there before it closed, their light followed once. Every wall, front, column and lift stands where the
      old one stood; the old ones stay behind them, laid aside, and are drawn again only if the file never lands. H: { mallG, shopG, shell: the old room's floor, ceiling, walls, lamps and frame }; what others modelled: [file, x, y, z, turn, size, light from above, from below] */
   function insideAsItWas(ctx, THREE, H) {
-    const P = ctx.props, KEY = 'ph_gmev', GAIN = 1.0, TOP = 2.4, FILM = 1.25; if (!P || !P.place) return null;
+    const P = ctx.props, KEY = 'ph_gmev', GAIN = 2.1 /* (31 Dec 2026, Chad's R386 and R360, held against his own: the corridor he walks down has its lights on, a cream floor under them, and stood at a third of that) */, TOP = 2.4, FILM = 1.25; if (!P || !P.place) return null;
     const THINGS = [];
     const stays = (o) => { if (o.userData.stay || !o.visible || (o.material && o.material.visible === false) || /^(place:|dress:|props:)/.test(o.name)) return true; let k = false; o.traverse(q => { if (q.isSkinnedMesh || q.userData.stay) k = true; }); return k; };
     const lit = { who: 0.62, film: FILM, shine: 16, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [[[-14.05, 0, -0.05], [14.05, 3.6, 5.05], [0, 1.5, 2.5]], [[-4.55, -0.05, -7.05], [4.55, 2.9, 0], [0, 1.45, -3.2]]] };

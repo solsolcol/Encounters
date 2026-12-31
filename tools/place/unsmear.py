@@ -17,6 +17,19 @@ def raster(T9,q,w,h):
     return K
 """what lay there when the light was followed and is taken away in his films (the festival hall's twenty mats, rolled up one by one, left twenty black floors): in this piece of floor (its height; from x, z; to x, z) whatever is a good deal darker than the floor round it is poured"""
 LAID={'e4c3':{'0':[(.483,-4.2,-34.4,3.4,-24.9)]}}
+"""a lamp that is out at that hour, and left the ring of its own glow on the ceiling round it (31 Dec 2026, chapter 4 with the lights gone: a pale ring round a dead lamp): the sheet, the lamp's place on that surface, how far its ring reached. The ring is poured over with the light beyond it. `--dead`: this alone, on the sheets as they stand"""
+DEAD={'film_ch4_0_1.webp':[(.5,2.6,.2,1.15)]}; ONLY='--dead' in sys.argv
+"""a part of a place he had a good deal lighter than the light followed through it leaves it (chapter 2's corridor beyond his open door: a brown wall one can see, and it was a black hole): the sheet, from (x, y, z) to (x, y, z), times how much. Once, by `--lift`"""
+LIFT={'film_ch2_0.webp':[(-9,-1,2.24,9,4,9,2.)],'film_ch2_0_1.webp':[(-9,-1,2.24,9,4,9,2.)]}; LIFTS='--lift' in sys.argv
+def dead(new,f,fn,q,w,h):
+    n=0
+    for (X9,Y9,Z9,r9) in DEAD.get(os.path.basename(fn),[]):
+        o,a,N=(np.array(f[i:i+3],np.float64) for i in (0,3,6)); b=np.cross(N,a); d=np.array([X9,Y9,Z9])-o
+        if abs(d@N)>.08 or not(-.2<d@a<f[9]+.2 and -.2<d@b<f[10]+.2): continue
+        U,V=np.meshgrid(np.arange(w)/q,np.arange(h)/q); D=np.hypot(U-d@a,V-d@b); K=D<r9
+        if not K.any(): continue
+        fil=poured(new,K,q); k=np.clip((r9-D)/.12,0,1)[...,None]; new[...]=new*(1-k)+np.minimum(new,fil)*k; n+=1
+    return n
 def poured(P,K,q):
     """what is covered, filled in from its rim as water finds its level: no cell of it has an edge of its own (the nearest open spot's light alone lay there in many-cornered pieces, on the lawn where the masters' platforms had stood)"""
     ys,xs=np.nonzero(K); g=int(max(24,1.2*q)); y0,y1,x0,x1=max(0,ys.min()-g),ys.max()+g+1,max(0,xs.min()-g),xs.max()+g+1
@@ -57,10 +70,24 @@ for CH in [a for a in sys.argv[1:] if not a.startswith('--')]:
             pre.append((f,K))
         for fn in files:
             im=np.asarray(Image.open(fn).convert('RGBA')).copy()
+            if ONLY and os.path.basename(fn) not in DEAD: continue
+            if LIFTS:
+                n1=0
+                for f in [f for t in S['things'] for f in t['f']]:
+                    o,a,N=(np.array(f[i:i+3],np.float64) for i in (0,3,6)); c=o+a*f[9]/2+np.cross(N,a)*f[10]/2
+                    for x0,y0,z0,x1,y1,z1,k in LIFT.get(os.path.basename(fn),[]):
+                        if x0<c[0]<x1 and y0<c[1]<y1 and z0<c[2]<z1: X,Y,w,h=map(int,f[12:16]); P=im[Y:Y+h,X:X+w]; P[...,0]=np.clip(P[...,0]*k**.5+.5,0,255).astype(np.uint8); n1+=1
+                if n1: Image.fromarray(im,'RGBA').save(f'{OUT}/{os.path.basename(fn)}',lossless=True,quality=70,method=4,exact=True); print(os.path.basename(fn),n1,'faces lifted')
+                continue
             if im.shape[:2]!=(S['h'],S['w']): print(CH,os.path.basename(fn),'of another size'); continue
             n1=n2=n3=0; ar=0.
             for f,K in pre:
                 x,y=int(f[12])+2,int(f[13])+2; w,h=int(f[14])-4,int(f[15])-4; q=f[11]; N8=f[6:9]; P=im[y:y+h,x:x+w]; v=(P[...,0].astype(np.float64)/255)**2; new=P.astype(np.float64)
+                n4=dead(new,f,fn,q,w,h)
+                if ONLY:
+                    if n4: P[...]=np.clip(new+np.random.default_rng(7).random(new.shape)*.98,0,255).astype(np.uint8); n1+=n4
+                    continue
+                if n4: v=(new[...,0]/255)**2
                 if len(f)>16 and isinstance(f[-1],tuple):
                     from scipy.ndimage import percentile_filter
                     s9=max(1,int(q/8)); top=np.kron(percentile_filter(v[::s9,::s9],85,size=int(2.6*q/s9)|1,mode='nearest'),np.ones((s9,s9)))[:h,:w]; top=np.pad(top,((0,h-top.shape[0]),(0,w-top.shape[1])),mode='edge'); L9=f[-1][1]&(v<.8*top); K=binary_dilation(L9,iterations=max(2,int(.05*q)))&f[-1][1]|(K if K is not None else False)

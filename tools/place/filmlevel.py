@@ -9,8 +9,9 @@ import sys, os, json, glob, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, R + '/tools/place'); from shotlist import shots, asked, NM
 VISION = json.load(open(R + '/docs/lens/his/vision.json')) if os.path.exists(R + '/docs/lens/his/vision.json') else {}; GF = R + '/src/place/filmgain.json'; W = np.array([.2126, .7152, .0722], np.float32); STEP = float(os.environ.get('STEP', .9)); FG = json.load(open(os.environ.get('FG') or GF))
-BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; HI = 9.; DIMF = {('e2c3', '0'): .2};      # (how far down people's own light may go: two soldiers under the trees stood like white statues, 31 Dec 2026)
-DEEP = {}; C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
+BRIGHT = {('e4c1', '1'): 6.}; HI = 9.; DIMF = {('e2c3', '0'): .2};      # (how far down people's own light may go: two soldiers under the trees stood like white statues, 31 Dec 2026)
+DEEP = {('e4c1', '1'): 2.};      # (a car seen from within: its seats took what the dark fields outside were meant to get, and stood white)
+C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
 LUT = np.arange(256) / 255.; LUT = np.where(LUT <= .04045, LUT / 12.92, ((LUT + .055) / 1.055) ** 2.4).astype(np.float32)
 def off(a, b, m):      # (his over the new one: how much light by the middle point, never more than what is lit well can take; and which colour, by what is lit in both)
     la, lb = a @ W, b @ W; k = m & (np.maximum(la, lb) > .0035) & (np.minimum(la, lb) < .82)
@@ -21,6 +22,9 @@ def off(a, b, m):      # (his over the new one: how much light by the middle poi
     if r > 0: r = min(r, float(np.percentile(q, 14)) + .9)
     kb = np.minimum(lx, ly) > .012
     if kb.sum() < 150: return r, None
+    # (WHAT COLOUR A LIGHT HAS IS SAID BY WHAT IS WHITE OR GREY IN HIS PICTURE, as a camera is set by a white card, 31 Dec 2026: taken by all of it, a green lawn that stood a little yellower than his turned the whole courtyard blue, and a white wall in it with it)
+    sg = (x.max(1) - x.min(1)) / x.max(1); wh = kb & (sg < .38)
+    if wh.sum() >= max(150, .05 * kb.sum()): kb = wh
     wq = np.sqrt(np.minimum(lx[kb], ly[kb])); return r, (np.log((x[kb] / lx[kb][:, None]) / (y[kb] / ly[kb][:, None])).clip(-1, 1) * wq[:, None]).sum(0) / wq.sum()
 def edges(a): g = np.log(cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32), (0, 0), 1.2) + 6); m = np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)); H = len(m); m = m[int(.14 * H):int(.86 * H)]; m = cv2.GaussianBlur(np.minimum(m, np.percentile(m, 97)), (0, 0), 1.6); return m
 def alike(a, b):      # (how alike the outlines of two pictures are, a little further to a side or not; 1 where there are none to speak of)
@@ -107,7 +111,7 @@ def chapter(arg):
             grey = sat(a) < .06 or sat(b) < .04
             if (j.get('vis') or 0) > .02 or 'vis' not in j and c in VISION and (any(x - .15 <= t <= y + .15 for x, y in VISION[c].get(f, [])) or grey and (play or 116 * float(np.cbrt(a[mid] @ W).mean()) - 16 > 58)): continue
             if not play and alike(ra, rb) < .16: continue      # (another view than his at this second, a shot he had cut anew: his picture says nothing of it)
-            room, bd = masks(j, h9, wd); q = off(a, b, room & live) or off(a, b, live); fk = folk(a, b, bd & live); fc = faces(j, a, b); fk = fc if fk is None else fk if fc is None else .3 * fk + .7 * fc
+            room, bd = masks(j, h9, wd); q = off(a, b, room & live) or off(a, b, live); fk = folk(a, b, bd & live); fc = faces(j, a, b); fk = fc if fk is None else fk if fc is None else .2 * fk + .8 * fc
             if q is None: continue
             pl = str(j.get('ph') or '').split(':')[0] or None; ph = pl or (nm.split('_')[1] if nm.startswith('phase_') else None); DU.append((f, t, str(w[0]), w[1], ph or '', round(q[0], 4), *([None] * 3 if q[1] is None else [round(float(x), 4) for x in q[1]]), None if fk is None else round(fk, 4))); L = level(FGc.get(str(w[0]), {}), f, w[1], t, pl); LG = np.log(np.maximum(L, 1e-3))
             (PL if play else REC).setdefault((str(w[0]), w[1], ph) if play else (str(w[0]), w[1]), []).append((t, LG[0] + q[0] * STEP, *([np.nan] * 3 if q[1] is None else (LG[1:4] + q[1] * .75)), np.nan if fk is None else LG[4] + fk * STEP, 3 * float(np.log(max(1e-4, np.cbrt((a[mid] @ W)).mean()))), *(j.get('look') or [0, 0, 0]), *(j.get('cam') or [0, 0, 0])))

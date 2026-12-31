@@ -100,7 +100,9 @@ const glbWholePlugin = (parser) => ({ name: 'MZ_whole', _markDefs() {
 /* v35.0 · A MESH'S LIGHTER LISTS (tools/listsin.mjs, 28 Dec 2026: nine near people of 380,000 triangles each in one picture, every one of them drawn a second time for the soft focus: 4.2 million a frame on a phone). A file may hold, in a mesh's one index behind its own triangles, lighter lists over the same points; the primitive's extras, which three hands to
    geometry.userData, say how many of the index are the model's own (`own`) and where each list lies and how far it strays, in metres on the person standing (`lists`: [start, count, stray], finest first, entry 0 the model itself; a fourth number 1: shape alone, for the depth). WHOEVER KNOWS NOTHING OF LISTS DRAWS WHAT HE ALWAYS DREW: here, the moment a file is read, every such mesh is set to
    its own triangles and nothing else, in every chapter. Which list the picture draws is the chapter's to say (its draw range); which one the soft focus's depth draws is picked in focusLists. A file without them is not touched */
-function listsParsed(g) { if (g && g.scene) g.scene.traverse(o => { const q = o.isMesh && o.geometry; if (o.material) for (const m of [].concat(o.material)) m.userData.fromFile = 1;      /* (v35.0, seam 127: a model's own paint is its own: src/place leaves its surface alone) */ if (q && q.index && q.userData.own > 0 && q.userData.own <= q.index.count) q.setDrawRange(0, q.userData.own); }); }
+/* WHAT STAYS IN HIS OWN LIGHT WHEREVER IT LIES (31 Dec 2026, Chad's R386 and his v14.14, "every amulet .. keeps full detail"): the light of a place is read from the air in cells of half a metre, soft from all round, and in it the figure carved in a Somdej three fingers high was a pale smear, a white cup on a white table a brown one. Small things a scene is about are lit by his own lamps, as he had them */
+const HISLIGHT = new Set(['e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4takrut', 'e4takruthd', 'e4takrutsm', 'e4rahu', 'hanuamulet', 'hanuamuletlod', 'lersiamulet', 'lersiamuletlod', 'yinamulet', 'yinamuletlod', 'w3hsomdej', 'w52amulet', 'w52kopi']);
+function listsParsed(g, key) { const his = HISLIGHT.has(key); if (g && g.scene) g.scene.traverse(o => { const q = o.isMesh && o.geometry; if (o.material) for (const m of [].concat(o.material)) { m.userData.fromFile = 1; if (his) m.userData.placeOff = 1; }      /* (v35.0, seam 127: a model's own paint is its own: src/place leaves its surface alone) */ if (q && q.index && q.userData.own > 0 && q.userData.own <= q.index.count) q.setDrawRange(0, q.userData.own); }); }
 class GLTFLoaderMO extends GLTFLoader {
   constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); if (HOSTED) this.register(glbWholePlugin); }
   /* v14.15: every parse is TRACKED (see THE LOAD TRACKER below): the world
@@ -133,7 +135,7 @@ class GLTFLoaderMO extends GLTFLoader {
       } finally { r.cbMs = Math.round(performance.now() - c0); loadEnd(r); }
     };
     try {
-      return super.parse(glbWhole(data) || data, path, g => { try { picsParsed(g); } catch {} listsParsed(g); done(onLoad, g); }, e => done(onError, e, true));
+      return super.parse(glbWhole(data) || data, path, g => { try { picsParsed(g); } catch {} listsParsed(g, r.key); done(onLoad, g); }, e => done(onError, e, true));
     } catch (e) {
       /* v14.16: three's parse can throw SYNCHRONOUSLY (a GLB whose JSON
          chunk does not parse is not inside its try) and then calls neither
