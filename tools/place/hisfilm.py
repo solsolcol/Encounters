@@ -3,8 +3,8 @@
    drifted from it itself, in a quarter of them. The two pictures of a moment are taken from the same place through the same lens, so they are held against each other point by point: the ROOM's points (the people in it left out: where their heads are stands in log.txt, see.mjs with cams.js), and the FACES' own. For each SHOT of his (shotlist.py), in each place and hour of it, how much brighter and of what
    other colour the middle point stands is laid into src/place/filmgain.json ({ a: the film's own, s: [[how much, red, green, blue, the people's own, from, to] ..] }), which the game reads as it goes; it changes at his cuts alone. Once more after new pictures, until little is off. A moment that is another place now because he asked for it (ASKED) is measured against what is live (LIVE=<folder>)."""
 import sys, os, re, glob, json, numpy as np, cv2
-R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); A, B = sys.argv[1:3]; LIVE = os.environ.get('LIVE'); STEP = float(os.environ.get('STEP', .85)); GF = R + '/src/place/filmgain.json'; G = json.load(open(GF)); NM = {'opening': 'intro', 'A': 'endA', 'B': 'endB', 'C': 'endC', 'D': 'endD', 'E': 'endE'}
-ASKED = {'e2c1': [('opening', 0, 50)], 'e3c3': [('opening', 0, 60), ('trance', 0, 99), ('C', 0, 99)], 'e3c4': [('opening', 0, 60), ('runout', 0, 99)], 'e3c5': [('opening', 0, 30), ('card', 0, 99)], 'ch1': [('opening', 0, 44)], 'ch3': [('opening', 0, 99)]}      # (the ferry, the terminal, the parade square, the Golden Mile, the car park and the block's front: R319 to R328)
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); A, B = sys.argv[1:3]; LIVE = os.environ.get('LIVE'); STEP = float(os.environ.get('STEP', .85)); GF = R + '/src/place/filmgain.json'; G = json.load(open(GF)); sys.path.insert(0, R + '/tools/place'); from shotlist import ASKED, NM
+# ASKED: what he asked to have changed: shotlist.py
 sys.path.insert(0, R + '/tools/place'); W = np.array([.2126, .7152, .0722]); X9, Y9 = 78, 169
 def SHOTS(c):
     from shotlist import shots
