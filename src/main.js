@@ -3346,7 +3346,7 @@ function gradeOf(o, base) {
   return g;
 }
 const GRADE_FRAG = `
-uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat; uniform float keep;
+uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float toe; uniform float sat; uniform float keep;
 uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed; uniform float skin;
 uniform vec3 shadowC; uniform vec3 highC;
 uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform sampler2D nearTex; uniform vec2 nearUv;
@@ -3446,10 +3446,11 @@ void main() {
        bright has no room for more of it) a glow lies round what shines, on what is darker than it: it gives way over whatever is itself bright, so skin, a shirt and a wall keep their own colour as they brighten */
     col += glow * max(g - knee, 0.0) / max(0.02, 1.0 - knee) * smoothstep(0.0, 0.16, max(g.r, max(g.g, g.b)) - knee) * (1.0 - smoothstep(0.35, 0.95, max(col.r, max(col.g, col.b))));
   }
-  col = max(col - black, 0.0) / (1.0 - black);
+  { float bk = black * (1.0 - toe); col = max(col - bk, 0.0) / (1.0 - bk); }
   col = clamp(col, 0.0, 1.0);
   if (foot > 0.0) { float e = exp(-dot(col, vec3(0.2126, 0.7152, 0.0722)) * 11.0); col = clamp(col * (1.0 + foot * e), 0.0, 1.0); col = mix(col, vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), 0.3 * min(foot, 1.0) * e); }
-  col = mix(col, col * col * (3.0 - 2.0 * col), contrast);
+  /* toe (31 Dec 2026, Chad's R386 and R360: held against his own pictures, a brown night sky, a tree by lamplight, a dark sea stood at three fifths of the light he gave them, and the ground was made too bright to make up for it): in the older chapters the contrast leaves what is dark where it is. 0, the finale's own: not a bit is changed */
+  col = mix(col, col * col * (3.0 - 2.0 * col), toe > 0.0 ? contrast * smoothstep(0.03, 0.36, max(col.r, max(col.g, col.b))) : contrast);
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col *= mix(shadowC, highC, smoothstep(0.0, 0.85, lum));
   lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
@@ -3529,7 +3530,7 @@ function gradeBuild() {
 function gradeBuildIn() {
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
-                black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, keep: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
+                black: { value: 0 }, contrast: { value: 0 }, toe: { value: 0 }, sat: { value: 1 }, keep: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
                 vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
                 depthTex: { value: null }, cocTex: { value: null }, nearTex: { value: null }, nearUv: { value: new THREE.Vector2(1, 1) }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
@@ -3850,7 +3851,7 @@ function gradePass(band) {
     let y0 = 0, y1 = h;
     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
-    U.black.value = G.black; U.contrast.value = G.contrast; U.sat.value = G.sat; U.keep.value = keepOf(); U.glow.value = G.glow; U.knee.value = G.knee;
+    U.black.value = G.black; U.contrast.value = G.contrast; U.toe.value = LOOK24[CH_KEY] && state !== 'title' && !(vis.on || vis.r > 0) ? 1 : 0; U.sat.value = G.sat; U.keep.value = keepOf(); U.glow.value = G.glow; U.knee.value = G.knee;
     U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr; U.foot.value = G.foot; U.skin.value = G.skin || 0;
     U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
     U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);

@@ -475,6 +475,7 @@
           g.traverse(o => {
             if (!o.isMesh) return;
             o.castShadow = false; o.receiveShadow = false;
+            if (/^Wall_|^Chair_/.test(o.name)) o.userData.fineOff = 1;      /* (the shell and the seats are curved: half of a wall took its light from the flat sheet of it, half from the air, and a ragged line ran where the two met: all of it from the air. 31 Dec 2026, R386) */
             const m = o.material.clone(); m.fog = false;
             /* the window panes (blinn5) are one opaque grey sheet in the file:
                glass now, so the sky is what is in the window */

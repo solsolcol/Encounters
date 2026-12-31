@@ -1277,7 +1277,12 @@
     "w": 7,
     "see": "shade",
     "up": 0.5,
-    "note": "the head of the stairs"
+    "note": "the head of the stairs",
+    "show": [
+     -2.75,
+     3.02,
+     -3.95
+    ]
    },
    {
     "g": "joss",

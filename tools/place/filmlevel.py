@@ -9,8 +9,8 @@ import sys, os, json, glob, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, R + '/tools/place'); from shotlist import shots, asked, NM
 VISION = json.load(open(R + '/docs/lens/his/vision.json')) if os.path.exists(R + '/docs/lens/his/vision.json') else {}; GF = R + '/src/place/filmgain.json'; W = np.array([.2126, .7152, .0722], np.float32); STEP = float(os.environ.get('STEP', .9)); FG = json.load(open(os.environ.get('FG') or GF))
-BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; HI = 6.; DIMF = {('e2c3', '0'): .2};      # (how far down people's own light may go: two soldiers under the trees stood like white statues, 31 Dec 2026)
-DEEP = {('ch2', '0'): 7., ('e5c4', '1'): 8., ('e5c4', '2'): 8., ('e5c3', '1'): 9.}; C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
+BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; HI = 9.; DIMF = {('e2c3', '0'): .2};      # (how far down people's own light may go: two soldiers under the trees stood like white statues, 31 Dec 2026)
+DEEP = {}; C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
 LUT = np.arange(256) / 255.; LUT = np.where(LUT <= .04045, LUT / 12.92, ((LUT + .055) / 1.055) ** 2.4).astype(np.float32)
 def off(a, b, m):      # (his over the new one: how much light by the middle point, never more than what is lit well can take; and which colour, by what is lit in both)
     la, lb = a @ W, b @ W; k = m & (np.maximum(la, lb) > .0035) & (np.minimum(la, lb) < .82)
@@ -42,6 +42,21 @@ def masks(j, H, Wd):
 def folk(a, b, bd):      # (the people's part of the picture whole, the same share of its points in both: the same cloth and skin, wherever they are in it)
     if bd.sum() < 380: return None
     P = [35, 50, 65, 78, 88]; v = np.log((np.percentile((a @ W)[bd], P) + 2e-3) / (np.percentile((b @ W)[bd], P) + 2e-3)); return float(np.median(v)) * .8
+def faces(j, a, b):      # (the two nearest heads large enough to be read: his face over the new one, by its middle light. 31 Dec 2026, R386: the people's part of a picture is mostly cloth, and a shopkeeper's face stood at half his for a whole ending while his white shirt was right)
+    if not j or not j.get('who'): return None
+    H, Wd = a.shape[:2]; c, f = np.array(j['cam'], float), np.array(j['look'], float); f /= np.linalg.norm(f) + 1e-9; r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r) + 1e-9; u = np.cross(r, f); t = np.tan(np.radians(j['fov']) / 2); L = []
+    for h in j['who']:
+        d = np.array(h, float) - c; z = d @ f
+        if z < .2: continue
+        px, py, q = Wd / 2 + (d @ r) / (z * t) * H / 2, H / 2 - (d @ u) / (z * t) * H / 2, .115 / (z * t) * H / 2
+        if q > 9 and q * .5 < px < Wd - q * .5 and H * .13 < py < H * .86: L.append((q, px, py))
+    v = []
+    for q, px, py in sorted(L, reverse=True)[:2]:
+        y0, y1, x0, x1 = int(max(0, py - .45 * q)), int(min(H, py + .75 * q)), int(max(0, px - .55 * q)), int(min(Wd, px + .55 * q))
+        if y1 - y0 < 5 or x1 - x0 < 5: continue
+        m, n = (float(np.percentile(o[y0:y1, x0:x1] @ W, 65)) for o in (a, b))
+        if max(m, n) > .004: v.append((q, float(np.clip(np.log((m + .004) / (n + .004)), -1.1, 1.1))))
+    return sum(q * x for q, x in v) / sum(q for q, _ in v) * .85 if v else None
 def five(q): return [q[0], q[1], q[2], q[3], q[4] if len(q) > 4 and q[4] > 0 else 1]
 def level(G, f, h, t, ph=None):      # (what the build drew this moment with: as src/place/index.mjs reads it)
     q = (G.get(f'play@{ph}.{h}') if f == 'play' and ph else None) or G.get(f'{f}.{h}') or G.get(f)
@@ -92,13 +107,13 @@ def chapter(arg):
             grey = sat(a) < .06 or sat(b) < .04
             if (j.get('vis') or 0) > .02 or 'vis' not in j and c in VISION and (any(x - .15 <= t <= y + .15 for x, y in VISION[c].get(f, [])) or grey and (play or 116 * float(np.cbrt(a[mid] @ W).mean()) - 16 > 58)): continue
             if not play and alike(ra, rb) < .16: continue      # (another view than his at this second, a shot he had cut anew: his picture says nothing of it)
-            room, bd = masks(j, h9, wd); q = off(a, b, room & live) or off(a, b, live); fk = folk(a, b, bd & live)
+            room, bd = masks(j, h9, wd); q = off(a, b, room & live) or off(a, b, live); fk = folk(a, b, bd & live); fc = faces(j, a, b); fk = fc if fk is None else fk if fc is None else .3 * fk + .7 * fc
             if q is None: continue
             pl = str(j.get('ph') or '').split(':')[0] or None; ph = pl or (nm.split('_')[1] if nm.startswith('phase_') else None); DU.append((f, t, str(w[0]), w[1], ph or '', round(q[0], 4), *([None] * 3 if q[1] is None else [round(float(x), 4) for x in q[1]]), None if fk is None else round(fk, 4))); L = level(FGc.get(str(w[0]), {}), f, w[1], t, pl); LG = np.log(np.maximum(L, 1e-3))
             (PL if play else REC).setdefault((str(w[0]), w[1], ph) if play else (str(w[0]), w[1]), []).append((t, LG[0] + q[0] * STEP, *([np.nan] * 3 if q[1] is None else (LG[1:4] + q[1] * .75)), np.nan if fk is None else LG[4] + fk * STEP, 3 * float(np.log(max(1e-4, np.cbrt((a[mid] @ W)).mean()))), *(j.get('look') or [0, 0, 0]), *(j.get('cam') or [0, 0, 0])))
         if play: continue
         for (p, h), L in REC.items():
-            L = np.array(sorted(L, key=lambda x: x[0]), float); T = L[:, 0]; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(DIMF.get((c, p), .6)), np.log(BRIGHT.get((c, p), 1.6)); old = FGc.get(p, {}).get(f'{f}.{h}') or FGc.get(p, {}).get(f); base = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; SS = []
+            L = np.array(sorted(L, key=lambda x: x[0]), float); T = L[:, 0]; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(DIMF.get((c, p), .6)), np.log(BRIGHT.get((c, p), 2.4)); old = FGc.get(p, {}).get(f'{f}.{h}') or FGc.get(p, {}).get(f); base = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; SS = []
             fin = lambda v, d: float(np.nanmedian(v)) if np.isfinite(v).any() else d
             def row(M):
                 g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], float(np.log(base[k - 1]))) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), C0, C1); fk = float(np.clip(fin(M[:, 5], np.log(base[4])), flo, fhi)); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(fk)), 3)]
@@ -130,7 +145,7 @@ def chapter(arg):
     if os.environ.get('DUMP'): os.makedirs(os.environ['DUMP'], exist_ok=True); json.dump(DU, open(os.environ['DUMP'] + f'/{c}.json', 'w'))
     # play: each place and hour by all of it, a phase of its own where it stands apart
     for p, h in sorted({(k[0], k[1]) for k in PL}):
-        D = {k[2]: np.array(v, float) for k, v in PL.items() if k[:2] == (p, h)}; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(DIMF.get((c, p), .6)), np.log(BRIGHT.get((c, p), 1.6))
+        D = {k[2]: np.array(v, float) for k, v in PL.items() if k[:2] == (p, h)}; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(DIMF.get((c, p), .6)), np.log(BRIGHT.get((c, p), 2.4))
         def row(M, d):
             fin = lambda v, x: float(np.nanmedian(v)) if np.isfinite(v).sum() > 6 else x; g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], np.log(d[k - 1])) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), C0, C1); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(np.clip(fin(M[:, 5], np.log(d[4])), flo, fhi))), 3)]
         old = FGc.get(p, {}).get(f'play.{h}') or FGc.get(p, {}).get('play'); old = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; big = [v for v in D.values() if len(v) >= 12]

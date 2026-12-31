@@ -314,7 +314,7 @@
          the tent. The chapter is a morning now and a lit window at ten in the
          morning is not a thing. The block has its own facade. */
       /* (Chad's R363, 30 Dec 2026) and in its place, once it stands, the block as a real one: src/props/index.mjs, block */
-      const done = () => { hdbReady = true; redoShadows(); }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: [-1.7, 0, -15.8], hour: 'day', more: [[-54, -34, 0.95], [46, -48, -0.60], [20, 64, 2.75]], old: () => [blk, ...FARS] }); if (nb && nb.then) nb.then(done, done); else done();
+      const done = () => { hdbReady = true; redoShadows(); }, nb = ctx.props && ctx.props.block && ctx.props.block(world, { at: [-1.7, 0, -15.8], hour: { gain: 0.74 } /* (31 Dec 2026, Chad's R386, held against his own: his end wall is a light grey behind the altar, and in the full sun it stood white and pulled the eye off the medium) */, more: [[-54, -34, 0.95], [46, -48, -0.60], [20, 64, 2.75]], old: () => [blk, ...FARS] }); if (nb && nb.then) nb.then(done, done); else done();
     }, (err) => console.warn('HDB failed to load', err)))
       .catch(err => console.warn('HDB failed to load', err));
 

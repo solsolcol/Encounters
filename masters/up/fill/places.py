@@ -63,8 +63,8 @@ place('e5c4', (298, 0, -1), things=[('hanging_picture_frame_02', 297.62, 1.36, -
 # ---- episode 3, chapter 1: the aeroplane's cabin: every seat's back as a seat's back is: a screen in it, the little table folded up, a pocket under it (the backs lean: at 1.06 m high their face stands at 0.638 + 1.189 a row)
 _sx, _rz = (1597.07, 1597.58, 1598.08, 1599.28, 1599.78, 1600.28), [1.189 * i for i in range(-2, 3)]
 place('e3c1', (1598.7, 0, 0), loose=1, put=[
-    ([0.4, 0.235, 0.05], [[x, 0.8, 0.7 + z] for x in _sx for z in _rz], 'post', {'b': 0.012, 'paint': {'wall': 0xb9b3a8}}), ([0.29, 0.185, 0.045], [[x, 1.055, 0.647 + z] for x in _sx for z in _rz], 'post', {'b': 0.012, 'paint': {'wall': 0x2a2d31}}),
-    ([0.25, 0.145, 0.05], [[x, 1.055, 0.643 + z] for x in _sx for z in _rz], 'post', {'b': 0.004, 'paint': {'wall': 0x10151c}}), ([0.38, 0.2, 0.06], [[x, 0.52, 0.752 + z] for x in _sx for z in _rz], 'post', {'b': 0.015, 'paint': {'wall': 0x3b4a5e}})])
+    ([0.4, 0.235, 0.05], [[x, 0.8, 0.7 + z] for x in _sx for z in _rz], 'post', {'b': 0.012, 'paint': {'wall': 0xb9b3a8}}),      # (31 Dec 2026, Chad's R386: the screens let into the backs, two dark boxes each, lay across his own seat covers as black squares: out)
+    ([0.38, 0.2, 0.06], [[x, 0.52, 0.752 + z] for x in _sx for z in _rz], 'post', {'b': 0.015, 'paint': {'wall': 0x3b4a5e}})])
 
 # ==== THE TOTAL UPGRADE (R361 to R363, 30 Dec 2026): a stepped ceiling with its cove light round a Singapore flat's rooms (his own idea: "Might as well install it as cove lights in the ceiling?"), curtains, pictures, an air-conditioner, plants: what a lived-in flat has
 def stepped(x0, x1, z0, z1, h, w=.36, d=.14, sides='NSWE', wall=0xe8e6e0):

@@ -14,6 +14,7 @@
   drum.position.set(-0.2, 0.45, 0.0);
   drum.castShadow = true; drum.receiveShadow = true;
   drum.material.side = THREE.DoubleSide;
+  drum.material = matMetal.clone(); drum.material.userData.placeOff = true;      /* (its inside is lit by the fire that burns in it, as he had it: by the place's own light, which knows that fire in steps of half a metre, it was a dark hole over the flames. 31 Dec 2026, R386) */
   offering.add(drum);
   // glowing ash inside
   const ash = new THREE.Mesh(new THREE.CircleGeometry(0.36, 16),

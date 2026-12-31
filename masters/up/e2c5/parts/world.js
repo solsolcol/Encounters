@@ -480,7 +480,7 @@
       const fw = 1.8, fh = fw * 2 / 3;
       const t = makeSgFlag(THREE, cnv); signTex.push(t);
       const geo = new THREE.PlaneGeometry(fw, fh, 12, 4); geo.translate(fw / 2, 0, 0);
-      const fm2 = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide }));
+      const fm2 = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide })); fm2.material.userData.placeOff = true;      /* (lit as he had it, red and white against the sky: in the depot's own light its white was grey. 31 Dec 2026, R386) */
       fm2.position.set(12.4, 8.0 - 0.2 - fh / 2, -1.0 + 0.07);
       fm2.rotation.y = -Math.PI / 2;           // its fly runs off along +z, across the apron's end
       world.add(fm2);
