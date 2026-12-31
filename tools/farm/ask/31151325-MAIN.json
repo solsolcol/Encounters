@@ -1,0 +1,50 @@
+{
+ "id": "31151325-MAIN",
+ "by": "MAIN",
+ "commit": "1e8fda10b86d0849d894c298f58524d2e172a986",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "call2 call",
+   "run": "node tools/place/callcheck.mjs $FARM_OUT call",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "call2 teach",
+   "run": "node tools/place/callcheck.mjs $FARM_OUT teach",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "call2 B",
+   "run": "STEP=0.1 node tools/place/callcheck.mjs $FARM_OUT B",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "call2 C",
+   "run": "node tools/place/callcheck.mjs $FARM_OUT C",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "call2 D",
+   "run": "node tools/place/callcheck.mjs $FARM_OUT D",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "call2 desk B",
+   "run": "DESK=1 node tools/place/callcheck.mjs $FARM_OUT B",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "call2 desk teach",
+   "run": "DESK=1 node tools/place/callcheck.mjs $FARM_OUT teach",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ]
+}
