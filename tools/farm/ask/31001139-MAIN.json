@@ -1,0 +1,80 @@
+{
+ "id": "31001139-MAIN",
+ "by": "MAIN",
+ "commit": "be3cdf3d6705ec98bf8406fa1b5dc98757b50995",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "shadow2 ch2",
+   "run": "node tools/place/shadowwalk.mjs ch2 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e2c5",
+   "run": "node tools/place/shadowwalk.mjs e2c5 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e3c3",
+   "run": "node tools/place/shadowwalk.mjs e3c3 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e4c2",
+   "run": "node tools/place/shadowwalk.mjs e4c2 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e4c3",
+   "run": "node tools/place/shadowwalk.mjs e4c3 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e4c4",
+   "run": "node tools/place/shadowwalk.mjs e4c4 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e4c5",
+   "run": "node tools/place/shadowwalk.mjs e4c5 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e5c4",
+   "run": "node tools/place/shadowwalk.mjs e5c4 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e3c2",
+   "run": "node tools/place/shadowwalk.mjs e3c2 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e2c3",
+   "run": "node tools/place/shadowwalk.mjs e2c3 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 e5c1",
+   "run": "node tools/place/shadowwalk.mjs e5c1 200",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "shadow2 ch3",
+   "run": "node tools/place/shadowwalk.mjs ch3 200",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ]
+}
