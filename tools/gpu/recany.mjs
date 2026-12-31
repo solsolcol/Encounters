@@ -96,7 +96,7 @@ const DRIVE = () => {
 };
 
 const PROF = path.join(fs.existsSync('/dev/shm') ? '/dev/shm' : os.tmpdir(), 'enc-any-' + process.pid), PARTS = PROF + '-parts'; fs.mkdirSync(PARTS, { recursive: true }); process.on('exit', () => { for (const d of [PROF, PARTS]) fs.rmSync(d, { recursive: true, force: true }); }); for (const x of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(x, () => process.exit(143));
-const ctx = await chromium.launchPersistentContext(PROF, { ...LAUNCH, ...lookOf() }); await ctx.addInitScript(DRIVE);
+const ctx = await chromium.launchPersistentContext(PROF, { ...LAUNCH, ...lookOf() }); if (process.env.GPU_ARGS && process.env.NOCLEAR !== '0') await ctx.addInitScript({ path: new URL('./noclear.js', import.meta.url).pathname }); await ctx.addInitScript(DRIVE);
 await ctx.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));      // (deaf: no sound is fetched or unpacked)
 const once = (a) => new Promise(ok => { const c = spawn('ffmpeg', ['-loglevel', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'pipe'], env: { ...process.env, MALLOC_MMAP_THRESHOLD_: '536870912', MALLOC_TRIM_THRESHOLD_: '4294967296', MALLOC_TOP_PAD_: '67108864' } }); let e = '';      // (its own memory kept from picture to picture)
   c.stderr.on('data', d => { e += d; }); c.on('close', x => ok(x ? String(e).split('\n')[0].slice(0, 200) || 'ffmpeg ' + x : '')); }); let SEQ = 0;
