@@ -248,7 +248,7 @@ assets/e4whitem.b2605e581e.glb
 assets/e4wreath.d1531b084a.glb
 assets/e4yaam.8357a434ab.glb
 assets/e5c1.097b6f6afd.js
-assets/e5c2.e66868f602.js
+assets/e5c2.d67cca0777.js
 assets/e5c3.a841d793ca.js
 assets/e5c4.872b9bf08e.js
 assets/e5c5.cc0cd0d761.js
@@ -493,7 +493,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.c2017cce6c.js
+assets/game.22f4838500.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb
