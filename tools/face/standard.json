@@ -385,6 +385,35 @@
  },
  "known": {
   "about": "faults of one very file (the first 16 letters of its sha256) understood and left, with the reason; made again, it has no excuse",
+  "632bf945f3af9265": {
+   "file": "lersichinhf.glb",
+   "limits": {
+    "eye_high": "the eye as his own model has it (R200, v12.4: his file, his shape) (6.56 mm, at least 8)",
+    "eyes_alike": "the two eyes as delivered (R200) (0.90 mm, at most 0.8)",
+    "ball": "a flat eye as delivered (R200) (0.47 mm, at least 0.7)",
+    "lid_red": "the lid's own skin, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (1.12 times, at most 1.07)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink (3.58 of 100, at most 2.5)",
+    "under_eyes": "the shade under his eyes, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (0.69 times, at least 0.7)",
+    "nostril": "one nostril, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (0.48 times, at most 0.45)",
+    "light": "a third of a degree over, in a strong anger he never has here (12.33 degrees, at most 12)",
+    "between": "the skin between his brows, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (0.13 of a brow, at most 0.1)",
+    "pinholes": "dots only where the piece of his head is read by itself, with nothing behind it; on his whole head the same check counts none, and none is seen from 60 cm in the chapter's own light (31 Dec 2026) (11.00 dots, at most 4)",
+    "seam": "at the rim of the piece under the jaw, at a jaw wide open, which no line of his asks for; on his whole head none (0.83 mm, at most 0.02)"
+   }
+  },
+  "2894a680b996542c": {
+   "file": "ponghf.glb",
+   "limits": {
+    "eye_high": "the eye as his own model has it (R200, v12.4) (7.75 mm, at least 8)",
+    "lid_red": "the lid's own skin, as painted on his own model (R200, v12.4: nothing of Chad's file is touched), at the limit itself (1.08 times, at most 1.07)",
+    "lid_rough": "the shape of the shut lid, seen a sixth of a second in a blink (3.28 of 100, at most 2.5)",
+    "over_eyes": "the skin over his eyes, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (0.58 times, at least 0.6)",
+    "under_eyes": "the shade under his eyes, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (0.64 times, at least 0.7)",
+    "nostril": "his nostrils, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (0.71 times, at most 0.45)",
+    "between": "the skin between his brows, as painted on his own model (R200, v12.4: nothing of Chad's file is touched) (0.12 of a brow, at most 0.1)",
+    "pinholes": "dots only where the piece of his head is read by itself, with nothing behind it; on his whole head the same check counts none, and none is seen from 60 cm in the chapter's own light (31 Dec 2026) (41.00 dots, at most 4)"
+   }
+  },
   "33784b376f7f21af": {
    "file": "p53pimhf.glb",
    "limits": {

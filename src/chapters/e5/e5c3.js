@@ -5600,6 +5600,8 @@
       + '  vec3 d = mix(vec3(l), g, 0.46) * vec3(0.90, 1.02, 1.20) * (1.02 + 0.010 * min(vStP.y, 16.0)); d = mix(d, g * vec3(1.0, 0.92, 0.80), w * 0.8); vec3 n = g * mix(f, max(f, 0.95), w);\n'
       /* (the hotel's own: its lit blade throws its light along the wall, and by the first light the road's last lamps are still warm on it) */
       + '  if (uStWm > 0.0) { float sg = exp(-pow((vStP.x - 4.75) / 1.55, 2.0)) * smoothstep(4.6, 1.8, abs(vStP.y - 10.5)); n += g * vec3(1.0, 0.88, 0.72) * sg * 0.55; d += g * vec3(1.0, 0.80, 0.56) * (0.46 * sg + uStWm * smoothstep(17.0, 3.0, vStP.y)); }\n'
+      /* (31 Dec 2026, Chad's R360: "Some chapters look completely off from what i intended": his own front at the first light is warm; how bright it stands is the hour's, its colours are his, but for a quarter) */
+      + '  float lg = max(dot(g, vec3(0.2126, 0.7152, 0.0722)), 1e-4), ld = dot(d, vec3(0.2126, 0.7152, 0.0722)); d = mix(g * (ld / lg), d, 0.25);\n'
       + '  return mix(n * mix(uStH.y, 1.0, (0.55 - 0.45 * uStH.w) * w), d, uStH.z) * own; }\n';
     function faceHook(m, own, key) { if (!m || m.userData.st53) return; m.userData.st53 = true; const V = street53(), L = lit53()[key] || [], W = { value: Array.from({ length: 6 }, (_, i) => L[i] ? new THREE.Vector4(...L[i]) : new THREE.Vector4(9, 9, -9, -9)) };
       m.onBeforeCompile = (sh) => { sh.uniforms.uStH = V.uH; sh.uniforms.uStL = V.uL; sh.uniforms.uStW = W; sh.uniforms.uStO1 = { value: own }; sh.uniforms.uStWm = { value: key === 'w53fhotel' ? 0.34 : 0 }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vStP;').replace('#include <project_vertex>', '#include <project_vertex>\nvStP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
