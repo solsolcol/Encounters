@@ -1943,16 +1943,17 @@
       /* ---- THE PADDIES: water to the horizon, mirroring the storm sky (the same panorama, reflected), the rice in rows
          on it, a fresnel to the grey of the water when you look down into it */
       const tRice = tex(makeRiceRows(THREE, cnv));
+      const RICE = yard.rice = [[-126, 26.7, 101, 38.2], [-126, -16.6, -25.6, 15.3], [23.6, -16.6, 101, 15.3]];      // (v35.0: x0, z0, x1, z1: where rice stands in rows, buildVegetation: its picture on the water is left out there, near by)
       const waterMat = (pud) => new THREE.ShaderMaterial({
         uniforms: { uSky: { value: null }, uHas: { value: 0 }, uTheta: { value: DOME_THETA }, uTint: { value: new THREE.Color(pud ? 0x2a1812 : 0x3a4246) },
                     uSkyK: { value: new THREE.Color(1, 1, 1) }, uTime: { value: 0 }, uRice: { value: tRice }, uRiceK: { value: 0.85 }, uFlash: { value: 0 },
-                    uRiceOn: { value: 1 },
+                    uRiceOn: { value: 1 }, uRows: { value: RICE.map(f => new THREE.Vector4(...f)) }, uRowsOn: { value: 0 },
                     fogColor: { value: new THREE.Color() }, fogDensity: { value: 0 }, fogNear: { value: 1 }, fogFar: { value: 2 } },
         defines: pud ? { PUD: '' } : {},
         vertexShader: 'varying vec3 vW; varying vec2 vUv;\n#include <fog_pars_vertex>\nvoid main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
         fragmentShader: [
           'uniform sampler2D uSky; uniform float uHas; uniform float uTheta; uniform vec3 uTint; uniform vec3 uSkyK; uniform float uTime;',
-          'uniform sampler2D uRice; uniform float uRiceK; uniform float uFlash; uniform float uRiceOn; varying vec3 vW; varying vec2 vUv;',
+          'uniform sampler2D uRice; uniform float uRiceK; uniform float uFlash; uniform float uRiceOn; uniform vec4 uRows[3]; uniform float uRowsOn; varying vec3 vW; varying vec2 vUv;',
           '#include <fog_pars_fragment>',
           'void main() {',
           '  vec3 v = normalize(vW - cameraPosition);',
@@ -1968,6 +1969,7 @@
           '#ifndef PUD',
           '  vec4 rice = texture2D(uRice, vW.xz / 3.2);',
           '  float far = smoothstep(18.0, 90.0, length(vW.xz - cameraPosition.xz));',
+          '  if (uRowsOn > 0.5) for (int i = 0; i < 3; i++) { vec4 f9 = uRows[i]; if (vW.x > f9.x && vW.x < f9.z && vW.z > f9.y && vW.z < f9.w) rice.a *= 0.12 + 0.88 * far; }',
           '  col = mix(col, rice.rgb * uRiceK, rice.a * uRiceOn * mix(0.75, 0.55, far));',
           '#endif',
           '  col *= 1.0 + uFlash * 1.6;',
@@ -2018,7 +2020,7 @@
       for (const zz of [RZ0 + 0.35, RZ1 - 0.35]) { const l = flat(RL, 0.12, mLine); l.rotation.x = -Math.PI / 2; l.position.set(0, ROADY + 0.004, zz); }
       for (let x = -RL / 2; x < RL / 2; x += 6) { const l = flat(3.0, 0.1, mYel); l.rotation.x = -Math.PI / 2; l.position.set(x + 1.5, ROADY + 0.004, (RZ0 + RZ1) / 2); }
       /* the bunds between the paddies: a grid of low grassy dykes, the compound and the road left clear */
-      { const r = rng(4661), bund = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), b = bx(L, 0.36, 0.7, mGrassD, (x0 + x1) / 2, CMP.WATER_Y + 0.1, (z0 + z1) / 2); b.rotation.y = -Math.atan2(z1 - z0, x1 - x0); b.castShadow = false; };
+      { const r = rng(4661), bund = (x0, z0, x1, z1) => { (yard.bunds = yard.bunds || []).push([x0, z0, x1, z1]); const L = Math.hypot(x1 - x0, z1 - z0), b = bx(L, 0.36, 0.7, mGrassD, (x0 + x1) / 2, CMP.WATER_Y + 0.1, (z0 + z1) / 2); b.rotation.y = -Math.atan2(z1 - z0, x1 - x0); b.castShadow = false; };
         for (const zz of [-32, -55, -80, 40, 62, 86]) bund(-120, zz + (r() - 0.5) * 3, 120, zz + (r() - 0.5) * 3);
         for (const zz of [-18.5]) bund(-60, zz, 60, zz);
         for (const xx of [-24, -48, -74, -100, 22, 46, 70, 96]) { bund(xx, -110, xx + (r() - 0.5) * 4, -17); bund(xx + (r() - 0.5) * 3, 27, xx + (r() - 0.5) * 3, 110); }
@@ -2880,7 +2882,7 @@
       yard.stands.push(plantTrees(worldC, [{ x: CMP.TAKHIAN.x, z: CMP.TAKHIAN.z, h: 19, kind: 0, ry: 0.4, always: true },
                                             { x: CMP.RAINTREE.x, z: CMP.RAINTREE.z, h: 10.5, kind: 3, ry: 1.2, always: true },
                                             { x: CMP.MANGO.x, z: CMP.MANGO.z, h: 8, kind: 4, ry: 2.1, always: true },
-                                            { x: -58, z: 29, y: WY, h: 11, kind: 1 }, { x: 31, z: 30, y: WY, h: 9, kind: 2 }, { x: 84, z: 29.5, y: WY, h: 12, kind: 1 },
+                                            { x: -58, z: 29, y: WY, h: 11, kind: 3 }, { x: 31, z: 30, y: WY, h: 9, kind: 2 }, { x: 84, z: 29.5, y: WY, h: 12, kind: 1 },
                                             { x: -96, z: 30, y: WY, h: 10, kind: 2 }, { x: -30, z: -40, y: WY, h: 9, kind: 2 }, { x: 52, z: -46, y: WY, h: 10, kind: 1 }],
                                           { kit: nearModel, seed: 27, shadow: true }));
       /* (v24.19) two water buffalo standing in the paddy beside the road, for the opening film's huge wide (O5): its lens
@@ -2899,6 +2901,20 @@
       const band = (x0, x1, z0, z1) => { for (let z = z0; z < z1; z += 0.62) for (let x = x0; x < x1; x += 0.55) { if (r() < 0.12) continue; rice.push({ x: x + (r() - 0.5) * 0.12, z: z + (r() - 0.5) * 0.1, y: WY - 0.02, h: 0.48 + r() * 0.12 }); } };
       band(-23, 21, -21.8, -16.6); band(-25, -19.6, -16.6, 12.6); band(17.6, 23, -16.6, 12.6); band(-23, -6.4, 12.4, 15.6); band(6.4, 23, 12.4, 15.6);
       yard.stands.push(plantTrees(worldC, rice, { kit: riceKit, seed: 29, lowKeep: 0.45, shadow: false }));
+      /* v35.0 (31 Dec 2026, Chad's R363) · THE FIELDS THE ROAD GOES THROUGH. Their rice was a picture of green marks laid flat on the water, out to the horizon, and the road's bank a ramp with a
+         blurred green on it: from the car, and from the lens that lies in the field as the pickup goes by, a patterned floor. Young rice stands in its rows now with the sky's water between them,
+         whole plants where that lens passes, grass on the banks and on the dykes between the fields (src/props/rice.mjs); and the rain tree the lens goes behind is the yard's own full one. */
+      if (ctx.props && ctx.props.rice) {
+        const y9 = WY - 0.02, F9 = yard.rice, not = [[-58, 29, 2.7], [31, 30, 1.6], [84, 29.5, 2.4], [-96, 30, 1.6], [-88, 12.4, 1.1], [-83.6, 10.6, 1.1]].map(([x, z, q]) => [x - q, z - q, x + q, z + q]);
+        for (const [x0, z0, x1, z1] of yard.bunds) if (Math.abs(x1 - x0) < Math.abs(z1 - z0)) { const at = (z) => x0 + (x1 - x0) * Math.min(1, Math.max(0, (z - z0) / (z1 - z0))); for (let z = 26; z < 39; z += 3) if (z0 < z + 3 && z1 > z) not.push([Math.min(at(z), at(z + 3)) - 0.42, z, Math.max(at(z), at(z + 3)) + 0.42, z + 3]); }
+        const G9 = ctx.props.rice(worldC, { y: y9, h: 0.36, not, plants: [{ x: [-80, -34], z: [29.75, 32.9], gap: 0.33 }], fields: [
+          { x: [F9[0][0], F9[0][2]], z: [F9[0][1] + 0.2, 29.5], gap: 0.36, across: 1.2 }, { x: [F9[0][0], F9[0][2]], z: [33.2, 38], gap: 0.6, across: 1.2 },
+          ...[1, 2].flatMap(i => [{ x: [F9[i][0], F9[i][2]], z: [5, 15.1], gap: 0.36, across: 1.2 }, { x: [F9[i][0], F9[i][2]], z: [-16.4, 4.6], gap: 0.75, across: 1.6 }])] });
+        const RD9 = 0.8, FT9 = WY - 0.08, on9 = (z, s) => [0.15, 0.26, 0.37, 0.48, 0.59, 0.7, 0.81, 0.92].map(k => [z + s * 1.9 * k, RD9 + (FT9 - RD9) * k]);
+        ctx.props.bank(worldC, { x: [-150, 150], lines: on9(24.4, 1), h: 0.17 });
+        ctx.props.bank(worldC, { x: [-150, 150], lines: on9(17.6, -1), h: 0.17, seed: 4, not: [[-5.4, 15, 9.2, 18]] });
+        if (G9) for (const m of yard.waterMats) m.uniforms.uRowsOn.value = 1;
+      }
       /* grass where nobody walks: tufts along the inside of the fence, round the trees' feet (the rice's cards, dried) */
       const mGrassT = kmat({ map: tRiceC, color: 0xb0a878, roughness: 0.95, alphaTest: 0.38, side: THREE.DoubleSide });
       const grassKit = [[{ geo: riceG, mat: mGrassT, m: I, leaf: true }]];
