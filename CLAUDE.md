@@ -918,6 +918,7 @@ then, and the checks still to run ran on the live build: his word on a deploy st
 - An optimisation is proven, not argued: behind an OPT switch, the same frame compared pixel for pixel and every matrix
   bit for bit, invariants checked. (v15.0)
 - Prove every new check by breaking what it guards, on a throwaway copy, never the real asset. (v14.16)
+- WHAT IS SENT TO HIS PLAYERS IS PROVED TO BE WHAT WAS WRITTEN, IN EVERY BUILD ("Are you very sure the code that got removed is completely redundant?"; "Every single line.", 31 Dec 2026, R379 to R382 of docs/V33.0-E5C5-PLAN.md): the chapters go out without their remarks and spaces, and once that lost 1,632 paints their names and every film the sounds got ready for it, with nothing said. tools/sentsame.mjs and sentproof.mjs stop a build on one word; a change to how anything is sent is played through whole in both forms (tools/formsame.mjs) before it goes near him; whatever is laid by a name is asked which rows nobody met (tools/silent.mjs, in every gate). (v35.0, R379 to R382)
 - What finds nothing says so and stops the build: a search, a replace by words, a measure, a take asked of a body (five faults of one night were silent and read as good: docs/LEARNINGS.md, 24 Dec 2026). (v34.0)
 - Fix the class, not just the instance: the engine default with a console warning, the harness check or the build-time
   static scan that stops it coming back. (v14.1)

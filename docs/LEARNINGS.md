@@ -10361,3 +10361,14 @@ Reading had missed it too: the reader's first print of that file was cut at 1,70
 - TWO THINGS IN ONE PLACE: a new picture frame hung in his small one, a calendar in his calendar. tools/place/twice.mjs asks whether anything of ours stands in a thing of his that is still drawn.
 - A FILM IS PHOTOGRAPHED BEFORE ANY OTHER IS ENTERED: `opening` cannot be gone back to in one page, and see.mjs photographed whatever played instead without a word. It is put first (hungsheet.py).
 - AN AVERAGE HIDES. A shot was held to his by its mean, and a false bright spot on the wall lifted the mean while the bed he looks at stood four times too dark. The mean is asked, then the thing the shot is about.
+
+## WHAT SAYS NOTHING WHEN IT IS GONE (31 Dec 2026, Chad's R379 to R382)
+- **A step that rewrites what is sent takes its input from the step before it, never from the file on disk again.** `esbuild src/chapters/*.js` threw away everything the build had laid into the chapters' text. Everything passed: the tests read the sources, the pictures' levels had been set again on top of it (965 of 1,024 "true").
+- **A program that reads its own code as text breaks with the way it is written.** `CUE_RE` in main.js looked for `sfx(t, 'name'`: single quotes. Before a chapter's text is changed in any way: `grep -n "toString\|matchAll" src/main.js`, and the lab's door (tools/lab/door.mjs), and tools/filmcheck/words.mjs.
+- **"Is it the same?" is answered by playing both, not by arguing.** tools/formsame.mjs: two builds, the whole chapter, everything written down five times a second; first the same build against itself (it must say "the same", or the clock is not in hand).
+- **A proof prints how much it walked, and refuses to pass on too little.** The first sentproof said "every word the same" over 0 names: one skipped key (`expression`) had skipped everything. Then plant faults (tools/sentproof.prove.mjs).
+- **Every table laid by a name is asked which rows nobody met** (tools/silent.mjs, in every gate). A row filed under a helper's variable (`m|...`) died the day names under three letters were no longer given.
+- **Two drawings of the same build are the same to the point only from the second one on**: the first run after a restart compiles as it goes and lands its files at other moments. Draw once to warm, then compare.
+- **A rented card can be taken away from its container without a word** (`nvidia-smi`: "Failed to initialize NVML"): everything goes on, in software, four times as slow. Ask `nvidia-smi` before and after a long run.
+- **A curtain that lifts 180 ms sooner moves everybody who goes round in a loop**: the motion check met a dancer at another moment of his dance and called it new. The first look at whether the world is ready is not counted, as it never was.
+
