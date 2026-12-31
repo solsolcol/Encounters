@@ -5233,7 +5233,7 @@
        round three sides, a rubbed vinyl floor, a cream ceiling with its fan's slots, the house's floors by the door, a framed notice; its lamp tired: one of its two tubes going brown. And over its doors no red figure as in the hall, but the row of floors with the one it stands at lit.
        `zd` the plane of its doors, f the way in (1: toward +z), `side` the wall its buttons are on (1: the +x wall) */
     function carDress(X, zd, f, side) {
-      const K = kit53(), S = K.S, x0 = CAR.x0, x1 = CAR.x1, D = 1.6, H = CAR.h, W = x1 - x0, z = (d) => zd + f * d, lam = K.lam || (K.lam = M({ ...ven53(0x86694b, 0.62, true), roughness: 0.42, emissive: 0x060504 })), strip = mSteel, y0 = 1.00, y1 = 2.16;
+      const K = kit53(), S = K.S, x0 = CAR.x0, x1 = CAR.x1, D = 1.6, H = CAR.h, W = x1 - x0, z = (d) => zd + f * d, lam = K.lam || (K.lam = mSteel)      /* (his brushed steel, as he gave the car its walls: a brown laminate stood here from 28 to 31 Dec 2026; R360) */, strip = mSteel, y0 = 1.00, y1 = 2.16;
       /* (each piece on its wall, proud of the steel by its own thickness) */
       const wall = (s, d0, d1, ya, yb, t, m, r = 0.002) => rbox(m, X + s * (x1 - t / 2), (ya + yb) / 2, z((d0 + d1) / 2), d1 - d0, yb - ya, t, r, Math.PI / 2), back = (a, b, ya, yb, t, m, r = 0.002) => rbox(m, X + (a + b) / 2, (ya + yb) / 2, z(D - t / 2), b - a, yb - ya, t, r);
       for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) wall(s, 0.03 + i * 0.52, 0.03 + i * 0.52 + 0.50, y0 + 0.02, y1 - 0.02, 0.008, lam); for (const y of [y0, y1]) wall(s, 0, D, y - 0.018, y + 0.018, 0.012, strip); wall(s, 0, D, 0, 0.11, 0.010, mSteelDark); for (const d of [0.54, 1.06]) wall(s, d - 0.010, d + 0.010, y0, y1, 0.0095, strip, 0.001); }
