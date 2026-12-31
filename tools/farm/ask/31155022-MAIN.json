@@ -1,0 +1,33 @@
+{
+ "id": "31155022-MAIN",
+ "by": "MAIN",
+ "commit": "9a0c4efae3376fd842b9482192340fbadc957405",
+ "rank": 1,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "gate e5c2",
+   "run": "bash -c 'ONLY=e5c2 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "gate e5c5",
+   "run": "bash -c 'ONLY=e5c5 AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "gate call 0",
+   "run": "bash -c 'STEP=0.5 ENC_DIST=dist node tools/place/callcheck.mjs $FARM_OUT/call call teach > $FARM_OUT/call-e5c2_0.txt 2>&1; echo CALL_EXIT $? >> $FARM_OUT/call-e5c2_0.txt; tail -n 2 $FARM_OUT/call-e5c2_0.txt'",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "gate call 1",
+   "run": "bash -c 'STEP=0.5 ENC_DIST=dist node tools/place/callcheck.mjs $FARM_OUT/call B C D > $FARM_OUT/call-e5c2_1.txt 2>&1; echo CALL_EXIT $? >> $FARM_OUT/call-e5c2_1.txt; tail -n 2 $FARM_OUT/call-e5c2_1.txt'",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
