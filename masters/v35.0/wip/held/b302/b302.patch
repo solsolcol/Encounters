@@ -1,0 +1,295 @@
+diff --git a/masters/up/e2c4/parts/world.js b/masters/up/e2c4/parts/world.js
+index 8961fc13..7c5d8336 100644
+--- a/masters/up/e2c4/parts/world.js
++++ b/masters/up/e2c4/parts/world.js
+@@ -59,9 +59,10 @@
+        makes "forward of the line" impossible in play */
+     const matEarth = nfm({ color: 0x4a4436, roughness: 1 });
+     const berm = box(46, 0.9, 1.6, 2, 0.45, -2.4, matEarth); solids.push(berm);
++    const bags0 = [];
+     for (let i = 0; i < 24; i++) {                       // sandbags along its top
+       const b = box(0.52, 0.2, 0.3, -9.5 + i * 1.0, 0.98, -2.42, nfm({ color: 0x5a5344, roughness: 1 }));
+-      b.rotation.y = (hash(i, 3) - 0.5) * 0.3;
++      b.rotation.y = (hash(i, 3) - 0.5) * 0.3; bags0.push(b);
+     }
+ 
+     /* --------------------------------------------------------- the lanes */
+@@ -291,6 +292,11 @@
+     for (let i = 0; i < 14; i++) TREE_AT.push([-16 + hash(i, 31) * 34, 12 + hash(i, 37) * 10, 6 + hash(i, 41) * 4]);
+     const treeStand = plantTrees ? plantTrees(world, TREE_AT.map(([x, z, h]) => ({ x, z, h })),
+       { seed: 41, tint: new THREE.Color(0.66, 0.78, 0.66), roughness: 0.97, lowKeep: 0.55 }) : null;
++    /* v35.0 (31 Dec 2026, Chad's R363, R346): THE RANGE AS ONE IS (src/props/range.mjs, from the army's own photographs): banks of turf either side and the great one that stops the rounds, a berm of earth with bags of burlap along it, worn red ground where each man lies, his poncho, grass that stands up. Every lane, target, bag and board stands where it stood; what it stands for is laid aside, and is there again if it cannot be made */
++    if (ctx.props && ctx.props.range) try {
++      const G9 = ctx.props.range(world, { lanes: lanes.map(l => l.x), banks: [RANGE.s1, RANGE.s2, RANGE.s3], cx: 2, berm: { x: [-21, 25], z: -2.4, h: 0.9 }, bags: bags0.map(b => [b.position.x, b.position.y, b.position.z, b.rotation.y]), rests: lanes.map(l => [l.x, -0.55]), mats: lanes.map(l => [l.x, 0.35]) });
++      if (G9) { ground.position.y = -0.16; ctx.props.aside([berm, ...bags0, ...lanes.flatMap(l => [l.mat, l.rest])]); }
++    } catch (e) { console.error('the range as one is', e); }
+     /* v16.5: blockers from the trees this device actually PLANTED — built
+        from TREE_AT, every trunk a phone thinned away was an invisible wall */
+     const treeBlockers = (treeStand ? treeStand.userData.planted : []).map(sp => [sp.x, sp.z])
+diff --git a/src/chapters/e2/e2c4.js b/src/chapters/e2/e2c4.js
+index f6a07efe..321325bc 100644
+--- a/src/chapters/e2/e2c4.js
++++ b/src/chapters/e2/e2c4.js
+@@ -409,9 +409,10 @@
+        makes "forward of the line" impossible in play */
+     const matEarth = nfm({ color: 0x4a4436, roughness: 1 });
+     const berm = box(46, 0.9, 1.6, 2, 0.45, -2.4, matEarth); solids.push(berm);
++    const bags0 = [];
+     for (let i = 0; i < 24; i++) {                       // sandbags along its top
+       const b = box(0.52, 0.2, 0.3, -9.5 + i * 1.0, 0.98, -2.42, nfm({ color: 0x5a5344, roughness: 1 }));
+-      b.rotation.y = (hash(i, 3) - 0.5) * 0.3;
++      b.rotation.y = (hash(i, 3) - 0.5) * 0.3; bags0.push(b);
+     }
+ 
+     /* --------------------------------------------------------- the lanes */
+@@ -641,6 +642,11 @@
+     for (let i = 0; i < 14; i++) TREE_AT.push([-16 + hash(i, 31) * 34, 12 + hash(i, 37) * 10, 6 + hash(i, 41) * 4]);
+     const treeStand = plantTrees ? plantTrees(world, TREE_AT.map(([x, z, h]) => ({ x, z, h })),
+       { seed: 41, tint: new THREE.Color(0.66, 0.78, 0.66), roughness: 0.97, lowKeep: 0.55 }) : null;
++    /* v35.0 (31 Dec 2026, Chad's R363, R346): THE RANGE AS ONE IS (src/props/range.mjs, from the army's own photographs): banks of turf either side and the great one that stops the rounds, a berm of earth with bags of burlap along it, worn red ground where each man lies, his poncho, grass that stands up. Every lane, target, bag and board stands where it stood; what it stands for is laid aside, and is there again if it cannot be made */
++    if (ctx.props && ctx.props.range) try {
++      const G9 = ctx.props.range(world, { lanes: lanes.map(l => l.x), banks: [RANGE.s1, RANGE.s2, RANGE.s3], cx: 2, berm: { x: [-21, 25], z: -2.4, h: 0.9 }, bags: bags0.map(b => [b.position.x, b.position.y, b.position.z, b.rotation.y]), rests: lanes.map(l => [l.x, -0.55]), mats: lanes.map(l => [l.x, 0.35]) });
++      if (G9) { ground.position.y = -0.16; ctx.props.aside([berm, ...bags0, ...lanes.flatMap(l => [l.mat, l.rest])]); }
++    } catch (e) { console.error('the range as one is', e); }
+     /* v16.5: blockers from the trees this device actually PLANTED — built
+        from TREE_AT, every trunk a phone thinned away was an invisible wall */
+     const treeBlockers = (treeStand ? treeStand.userData.planted : []).map(sp => [sp.x, sp.z])
+diff --git a/src/place/index.mjs b/src/place/index.mjs
+index 24e2c779..a878da1a 100644
+--- a/src/place/index.mjs
++++ b/src/place/index.mjs
+@@ -200,10 +200,10 @@ export function placeLib(THREE, { scene, camera, bytes, has, beside, off = false
+   const nmOf = (m) => m.name || (m.userData && m.userData.nm) || '', keyOf = (m) => (nmOf(m) ? nmOf(m) + '|' : '') + sign(m);      // (a paint made in code has the name the chapter calls it by: build.py `named`, window.__nm)
+   /* WHAT IS LAID BY A NAME AND FINDS NOBODY SAYS NOTHING (31 Dec 2026, Chad's R379, "What other silent faults are there?"): which rows of the tables here have been met, so that the check can ask for the rest (tools/silent.mjs; __enc.silent) */
+   const MET = { skins: new Set(), film: new Set(), seen: new Set() };
+-  function skinOf(m) { const T = LOOKS[key] && SKINS.chapters && SKINS.chapters[key]; if (!T || !m.color || (m.userData && m.userData.fromFile)) return null; const v = T[keyOf(m)]; MET.seen.add(keyOf(m)); if (v) MET.skins.add(keyOf(m)); if (!v || v === '-') return null; const [k, ...how] = v.split(' '), K = SKINS.kinds[k]; if (!K) { console.warn('place: no such surface', v); return null; } const o = {}; for (const h of how) { const [a, b] = h.split('='); o[a] = b == null ? 1 : +b; } return { k, K, o }; }
++  function skinOf(m) { const T = LOOKS[key] && SKINS.chapters && SKINS.chapters[key]; if (!T || !m.color || (m.userData && m.userData.fromFile)) return null; const k0 = keyOf(m), mp = m.map && m.map.image, k1 = mp && mp.width ? k0 + '@' + mp.width + 'x' + mp.height : k0, v = T[k1] || T[k0]; MET.seen.add(k0); if (k1 !== k0) MET.seen.add(k1); if (v) MET.skins.add(T[k1] ? k1 : k0);      /* (`key@512x400`: only the paint whose picture is that size, where several share a colour) */ if (!v || v === '-') return null; const [k, ...how] = v.split(' '), K = SKINS.kinds[k]; if (!K) { console.warn('place: no such surface', v); return null; } const o = {}; for (const h of how) { const [a, b] = h.split('='); o[a] = b == null ? 1 : +b; } return { k, K, o }; }
+   function sheet(k) { let e = SK.get(k); if (e) return e; const t = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.flipY = false; const grey = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); grey.needsUpdate = true; e = { value: grey }; SK.set(k, e);
+     e.p = bytes('skin_' + k).then(b => createImageBitmap(new Blob([b], { type: 'image/jpeg' }), { imageOrientation: 'flipY', colorSpaceConversion: 'none' })).then(im => { t.image = im; t.needsUpdate = true; e.value = t; told.skins = (told.skins || 0) + 1; }).catch(x => console.warn('place: surface', k, String(x && x.message || x))); if (beside) beside('skin_' + k, e.p); return e; }
+-  function wear(m, own) { const s = skinOf(m); if (!s) return own; const { K, o, k } = s, tile = o.tile || K.tile; if (o.bare && m.map) { m.map = null; m.roughnessMap = null; if (m.color.getHex() === 0xffffff && o.bare > 1) m.color.setHex(o.bare); } return Object.assign({}, own, { skT: sheet(k), skA: { value: new THREE.Vector4(1 / tile, (o.v != null ? o.v : K.v != null ? K.v : 0.8), (o.n != null ? o.n : K.n != null ? K.n : 1), (o.r != null ? o.r : 1)) }, skB: { value: new THREE.Vector4(o.w != null ? o.w : K.w != null ? K.w : 0.35, o.d != null ? o.d : 0.55, o.f || 0, o.g != null ? o.g : K.g || 0) } }); }
++  function wear(m, own) { const s = skinOf(m); if (!s) return own; const { K, o, k } = s, tile = o.tile || K.tile; if (o.b && m.map && !m.bumpMap && !m.normalMap) { m.bumpMap = m.map; m.bumpScale = o.b; }      /* (`b`: a tile's joints, a shutter's slats, a brocade's flowers, drawn flat until 31 Dec 2026, stand up or sink in as the drawing is lighter or darker: its own picture read as its relief) */ if (o.bare && m.map) { m.map = null; m.roughnessMap = null; if (m.color.getHex() === 0xffffff && o.bare > 1) m.color.setHex(o.bare); } return Object.assign({}, own, { skT: sheet(k), skA: { value: new THREE.Vector4(1 / tile, (o.v != null ? o.v : K.v != null ? K.v : 0.8), (o.n != null ? o.n : K.n != null ? K.n : 1), (o.r != null ? o.r : 1)) }, skB: { value: new THREE.Vector4(o.w != null ? o.w : K.w != null ? K.w : 0.35, o.d != null ? o.d : 0.55, o.f || 0, o.g != null ? o.g : K.g || 0) } }); }
+   /* GRANDMASTER PHO STAYS AS CHAD APPROVED HIM (v24.52: "unlit, except for the robe"): in the film light and under this layer's edges his robe broke into dark flecks (30 Dec 2026). In episode 4 nothing of this layer touches him; in episode 5, where he has long worn its shade, he takes none of the film light. */ const isPho = (m) => /^BPY_PBRSource/.test(m.name || ''), NONE = { value: 0 };
+   /* Grandmaster Pho keeps the look Chad approved (his own paint, no lamp of a room on it): only as bright, all of him alike, as the scene's own design says (gaffer.mjs `pho`): at full strength in a dim room he stood like a picture cut out and laid on it */ function phoDim(m) { const was = m.onBeforeCompile, own = Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey') ? m.customProgramCacheKey : null, k0 = was ? was.toString() : ''; m.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r); sh.uniforms.phK = GA.PHO; sh.fragmentShader = 'uniform vec3 phK;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', () => '#include <opaque_fragment>\n  gl_FragColor.rgb *= phK;'); }; m.customProgramCacheKey = function () { return 'phk|' + (own ? own.call(this) : k0); }; m.needsUpdate = true; }
+   function paint(m, body) { if (!m || dressed.has(m)) return; dressed.add(m); const pho = body && isPho(m); if (pho) phoDim(m); if (pho && /^e4/.test(key)) return; if (!(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshToonMaterial) || (m.userData && m.userData.placeOff) || m.blending === THREE.AdditiveBlending) return;
+diff --git a/src/place/skins.json b/src/place/skins.json
+index 3c4d067c..a945381e 100644
+--- a/src/place/skins.json
++++ b/src/place/skins.json
+@@ -451,6 +451,9 @@
+ },
+ "chapters": {
+ "e2c5": {
++"face|ffffff/0.92/0/m": "plaster v=0.7",
++"ffffff/0.85/0/m": "cotton v=0.6",
++"propsleaf|59635a/0.62/0": "deal v=0.45 n=0.8",
+ "matGrass|9fb37a/1/0/m": "grass v=0.45",
+ "plain|d9d2bd/0.95/0": "plaster",
+ "hall|e2dccb/0.92/0": "plaster",
+@@ -503,6 +506,7 @@
+ "bikeMat|1c1c22/0.5/0.5": "metal v=0.35"
+ },
+ "ch2": {
++"cloth2_|cfc7bb/0.94/0": "linen v=0.9 n=1.3",
+ "matWall|9aa2ac/0.97/0/m": "plaster v=0.6 f=0.85",
+ "matFloor|ffffff/0.62/0.02/m": "cement v=0.3 n=0.5 w=0.25",
+ "matCeil|b9c0c8/0.99/0": "wall",
+@@ -513,6 +517,7 @@
+ "matMetal|4a4f57/0.5/0.8": "metal v=0.35"
+ },
+ "ch3": {
++"matTarmac|9c9a94/0.95/0.01": "asphalt v=0.95 f=0.9",
+ "matTarmac|9c9a94/0.95/0.01/m": "asphalt bare=1 v=0.95 f=0.9",
+ "matPole|9aa1a8/0.45/0.75": "metal v=0.35",
+ "matKerb|ffffff/0.95/0/m": "cement v=0.45",
+@@ -521,6 +526,8 @@
+ "matMetal|3b3f45/0.55/0.8": "metal v=0.35"
+ },
+ "ch4": {
++"ffffff/0.62/0.02/m": "wood v=0.35 n=0.9",
++"propsframe|a3a7a6/0.42/0.55": "metal v=0.4",
+ "matWall|b0a693/0.96/0/m": "plaster v=0.6 f=0.85",
+ "matFloor|ffffff/0.6/0.02/m": "cement v=0.3 n=0.5 w=0.25",
+ "matCeil|cac4b6/0.99/0": "wall",
+@@ -543,6 +550,8 @@
+ "brassM|9a7a3c/0.35/0.4": "metal"
+ },
+ "ch5": {
++"ffffff/0.62/0.02/m": "wood v=0.35 n=0.9",
++"propswall|cac4b6/0.92/0": "plaster v=0.8",
+ "matWall|b0a693/0.96/0/m": "wall v=0.45 f=0.85",
+ "matFloor|ffffff/0.6/0.02/m": "cement v=0.3 n=0.5 w=0.25",
+ "matCeil|cac4b6/0.99/0": "wall",
+@@ -559,6 +568,8 @@
+ "brassM|9a7a3c/0.35/0.4": "metal"
+ },
+ "e2c1": {
++"matDoor|6f7a72/0.7/0": "metal v=0.5 n=0.8",
++"matBoard|ffffff/0.9/0/m": "paper v=0.5 n=0.6",
+ "matGrass|9fb37a/1/0/m": "grass v=0.45",
+ "matSq|b9bdbd/0.95/0/m": "cement v=0.3 n=0.5 w=0.25",
+ "matWall|d9d1bc/0.96/0/m": "plaster v=0.6 f=0.85", "propsdado|8a988c/0.55/0": "plaster v=0.35", "mDado|5d5a4c/0.42/0": "plaster v=0.35 n=0.6",
+@@ -604,7 +615,7 @@
+ "matGrate|ffffff/0.42/0.35/m": "metal",
+ "matDrain|1a1c1e/0.4/0.6": "cement"
+ },
+-"e2c2": {"pWall|d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", "d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", 
++"e2c2": {"propswall|cfcbbf/0.92/0": "concrete v=0.7","pDoor|6f7a72/0.7/0": "metal v=0.5 n=0.8","matPink|ffffff/0.35/0.02/m": "paper v=0.3 n=0.35","pWall|d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", "d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", 
+ "matGrass|9fb37a/1/0/m": "grass v=0.45",
+ "matBlock|d9d1bc/0.95/0": "concrete",
+ "matTarmac|ffffff/0.95/0/m": "asphalt v=0.45",
+@@ -645,12 +656,19 @@
+ "pDrain|1a1c1e/0.4/0.6": "cement"
+ },
+ "e2c3": {
++"matSpoil|6a5a40/1/0/m": "cotton v=0.7",
+ "matLitter|9a8a6a/1/0/m": "cement v=0.3 n=0.5 w=0.25",
+ "matBark|3a3028/0.98/0": "bark",
+ "matMud|0f0c08/1/0": "laterite",
+ "matRifle|15171a/0.55/0.4": "metal"
+ },
+ "e2c4": {
++"rgGrass|ffffff/1/0": "grass v=0.95 n=1.3",
++"rgEarth|ffffff/1/0": "laterite v=0.9 n=1.2",
++"rgBag|5a5344/1/0": "linen v=1 n=1.5",
++"rgPoncho|2e3228/1/0": "cotton v=0.8 n=1",
++"matPost|3c3a30/0.95/0": "deal v=0.8",
++"5a5344/1/0": "linen",
+ "matEarth|4a4436/1/0": "plaster",
+ "2e3228/1/0": "plaster",
+ "matSteel|4a4e4a/0.7/0.2": "metal",
+@@ -660,6 +678,10 @@
+ "534e3e/0.95/0": "plaster"
+ },
+ "e3c1": {
++"mRW|eedcc2/0.95/0/m": "plaster v=0.7 n=1.2",
++"ffffff/0.85/0/m": "cement v=0.7 n=1 b=1.6",
++"d8c0a0/0.5/0/m": "wood v=0.4 n=0.8 b=1.2",
++"leafM|6a3e22/0.55/0": "wood v=0.6",
+ "matGrass|a7b27c/1/0/m": "grass v=0.45",
+ "matWhite|f1ece0/0.9/0": "wall",
+ "matStone|cfc6b3/0.95/0": "wall",
+@@ -699,6 +721,16 @@
+ "matSteel|b8bcc0/0.3/0.7": "metal v=0.35"
+ },
+ "e3c2": {
++"matMat|ffffff/0.95/0/m": "linen v=0.7 b=1",
++"fmWall|b0a693/0.96/0": "plaster v=0.8",
++"matBlue|ffffff/0.35/0.25/m": "terrazzo v=0.3 n=0.5 b=1.2",
++"matCoffer|ffffff/0.7/0/m": "wood v=0.4 b=1",
++"c2b9b0/0.85/0/m": "cement v=0.8 n=1.2 b=1.8",
++"matCol|ffffff/0.32/0.2/m": "wood v=0.25 n=0.5 b=0.6",
++"6f7a62/1/0/m": "grass v=0.95",
++"ffffff/0.9/0/m": "carpet v=0.6 n=1",
++"6c6878/0.9/0/m": "cement v=0.7",
++"matPorch|f2e6d2/0.85/0/m": "cement v=0.7 b=1.2",
+ "matCream|8f8a92/0.9/0": "wall",
+ "soffitM|4a2c1a/0.85/0": "wall",
+ "matWall|ffffff/0.9/0/m": "wall v=0.45",
+@@ -722,6 +754,15 @@
+ "patchMat|e9c46a/0.35/0.7": "metal v=0.35"
+ },
+ "e3c3": {
++"matQuarry|ffffff/0.6/0/m": "cement v=0.5 n=1 b=1.6",
++"ffffff/0.5/0/m": "linen v=0.7 n=1.3 b=0.6",
++"ffffff/0.35/0/m": "paper v=0.5 n=0.7",
++"ffffff/0.85/0/m": "linen v=0.7",
++"matFfw|b0aaa0/0.55/0/m": "terrazzo v=0.35 n=0.6 b=1",
++"matMat|ffffff/0.95/0/m": "linen v=0.7 b=1",
++"matStone|8a857a/0.88/0": "cement v=0.9",
++"matRedD|5a1009/0.55/0": "wood v=0.5",
++"flagM|ffffff/0.9/0/m": "cotton v=0.6",
+ "8c877c/0.95/0": "cement",
+ "ffffff/0.78/0": "wall",
+ "podM|c9bfa8/0.93/0": "wall",
+@@ -794,6 +835,11 @@
+ "blade|dfe4ea/0.26/0.42": "metal"
+ },
+ "e4c1": {
++"ffffff/0.5/0.55/m": "metal v=0.35 n=0.5 b=2.5",
++"mVel|ffffff/0.95/0/m": "cotton v=0.8 n=1.4",
++"ffffff/0.58/0/m@512x512": "terrazzo v=0.35 n=0.6 b=1",
++"ffffff/0.85/0/m@1024x640": "paper v=0.5 n=0.6",
++"8a1a1c/0.75/0": "wood v=0.5",
+ "mGrassD|ffffff/1/0/m": "plaster v=0.45",
+ "mAsph|ffffff/0.9/0/m": "asphalt v=0.45",
+ "mEarthY|ffffff/0.95/0/m": "laterite",
+@@ -868,6 +914,14 @@
+ "grass|5a8a3a/0.8/0": "plaster"
+ },
+ "e4c2": {
++"ffffff/0.5/0.55/m": "metal v=0.35 n=0.5 b=2.5",
++"ffffff/0.55/0/m": "linen v=0.7 n=1.3 b=0.6",
++"mVel|ffffff/0.95/0/m": "cotton v=0.8 n=1.4",
++"ffffff/0.85/0/m@1024x640": "paper v=0.5 n=0.6",
++"ffffff/0.92/0/m": "linen v=0.6",
++"ffffff/0.9/0/m": "paper v=0.6 n=0.8",
++"mStand|7a1016/0.5/0": "wood v=0.5",
++"mOak|dcc6a0/0.55/0": "wood v=0.6",
+ "mWall|ebe5da/0.85/0": "wall",
+ "mTer|ffffff/0.4/0/m": "cement v=0.3 n=0.5 w=0.25",
+ "mCeil|f2f0ea/0.9/0": "wall",
+@@ -919,6 +973,9 @@
+ "mJamb|3a2618/0.6/0": "wood"
+ },
+ "e5c1": {
++"mPorcelain|ffffff/0.38/0/m": "terrazzo v=0.25 n=0.4 b=0.8",
++"mCloth|a2a2a2/0.95/0/m": "linen v=0.8",
++"mWood|ffffff/0.55/0/m": "wood v=0.35 n=0.7",
+ "mGround|1c2024/1/0": "cement",
+ "mRoofBox|6c6e70/0.95/0": "rooftile",
+ "mRoadFar|24262a/1/0": "asphalt",
+@@ -966,6 +1023,9 @@
+ "mDome|14171a/0.12/0.5": "metal v=0.35"
+ },
+ "e3c4": {
++"ffffff/0.6/0/m@512x400": "wood v=0.4 b=1",
++"ffffff/0.55/0.15/m": "linen v=0.7 b=0.6",
++"ffffff/0.55/0.2/m": "metal v=0.35 n=0.5 b=2.5",
+ "ffffff/0.92/0": "wall",
+ "mGrass|a8b090/1/0/m": "grass v=0.45",
+ "ffffff/0.78/0": "wall",
+@@ -1134,6 +1194,13 @@
+ "6a6c70/0.4/0.8": "metal v=0.35"
+ },
+ "e4c3": {
++"ffffff/0.96/0/m": "plaster v=0.8 n=1.3",
++"ffffff/0.28/0/m": "terrazzo v=0.25 n=0.35 b=0.5",
++"ffffff/0.94/0/m": "cement v=0.6 n=1 b=2",
++"ffffff/0.95/0/m": "linen v=0.4",
++"ffffff/0.4/0/m": "cotton v=0.5",
++"mTop|2a1c12/0.42/0": "wood v=0.6",
++"ffffff/0.85/0/m@1024x640": "paper v=0.5 n=0.6",
+ "mSoffit|8b8f92/0.8/0": "wall",
+ "mWhite|f2efe6/0.8/0": "wall",
+ "18a044/0.62/0": "cement",
+@@ -1232,6 +1299,9 @@
+ "2a2f3a/0.32/0.55": "metal v=0.35"
+ },
+ "e5c3": {
++"venL|f0efef/0.46/0/m": "wood v=0.3 n=0.6",
++"ffffff/0.42/0/m": "wood v=0.3 n=0.6",
++"eceff6/0.94/0": "linen v=0.8",
+ "mFacade|c4c4c4/0.9/0/m": "plaster v=0.4 n=0.5 w=0.2",
+ "mPave|c4c4c4/0.85/0/m": "cement v=0.45",
+ "mAsphalt|ffffff/0.92/0/m": "asphalt v=0.45",
+diff --git a/src/props/index.mjs b/src/props/index.mjs
+index f635066b..eaaddf2e 100644
+--- a/src/props/index.mjs
++++ b/src/props/index.mjs
+@@ -7,7 +7,7 @@
+      ctx.props.dress(host, [[file, x, y, z, turn, how], ..])      A ROOM FURNISHED (29 Dec 2026, Chad's R316: "The graphic improvements are still not significant enough": seen as he plays, the first two episodes' places were eight simple things in an empty room): scanned models at their own true size, each one's foot at y and its middle over x and z, in the host's metres, turned by `turn` (radians; 0: as it was made, its front to +z).
+        how: { h | w | d: brought to this height, width or depth, in proportion;  s: [x, y, z] by hand;  lean: [forward, aside] radians;  tint: a colour over its paint;  parts: /regex/ only the parts of such a paint;  with: [old things], laid aside once it stands there;  soft: false casts no shadow }      one file in many places is drawn as one
+      a file (`fit`: 'box' each way by itself, up to a fifth; 'h', 'w' or 'd' by that one measure): its floor on the old box's floor, its middle on its middle; `turn` in quarter turns */
+-import { ownDice, dicedAll } from '../place/dice.mjs'; import { lawnOf } from './lawn.mjs'; import { KIT as KIT0 } from './kit.mjs'; import { HOME } from './home.mjs'; import { farOf } from './far.mjs'; import { galleryOf } from './hdb.mjs'; import { SETS } from './sets.mjs'; import { seaOf } from './sea.mjs'; import { sunOf } from './shade.mjs'; import { bakedOf } from './baked.mjs'; import { roomPaint } from './rooms.mjs';
++import { ownDice, dicedAll } from '../place/dice.mjs'; import { lawnOf } from './lawn.mjs'; import { rangeOf } from './range.mjs'; import { KIT as KIT0 } from './kit.mjs'; import { HOME } from './home.mjs'; import { farOf } from './far.mjs'; import { galleryOf } from './hdb.mjs'; import { SETS } from './sets.mjs'; import { seaOf } from './sea.mjs'; import { sunOf } from './shade.mjs'; import { bakedOf } from './baked.mjs'; import { roomPaint } from './rooms.mjs';
+ const KIT = { ...KIT0, ...HOME, ...SETS };
+ const PAINT = { webbing: [0x2b2f2a, 0.9, 0], grip: [0xe3e0d4, 0.4, 0], orange: [0xd4521a, 0.82, 0], canvas: [0x4a5138, 0.95, 0], rope: [0xcfc4a4, 0.95, 0], truss: [0x2f6b4f, 0.55, 0.2], sheet: [0xb9beb9, 0.55, 0.25], pit: [0x0b0c0c, 1, 0], china: [0xe9e6da, 0.28, 0], inox: [0xc3c8ca, 0.36, 0.3], slat: [0xb4b9ba, 0.5, 0.4], galv: [0x8f9596, 0.5, 0.55], lens: [0xe9e4d6, 0.3, 0], stone: [0x9a958a, 0.6, 0], lamp: [0xc4221a, 0.72, 0], gilt: [0xc79a3d, 0.4, 0.55], cord: [0xa81f18, 0.9, 0], dado: [0x8a988c, 0.55, 0], line: [0x39443d, 0.5, 0], body: [0x4a5a4e, 0.6, 0], drape: [0x8f6f47, 0.92, 0], rod: [0x4a3222, 0.45, 0.05], rim: [0xc9c4b6, 0.35, 0.4], face: [0xffffff, 0.8, 0], case: [0xd8d6cd, 0.55, 0.05], case2: [0xc4c3ba, 0.5, 0.1], wall: [0xd9d3c3, 0.92, 0], frame: [0xb9bfc1, 0.42, 0.55], blade: [0xb4c2c2, 0.18, 0.1], bar: [0x8d9295, 0.5, 0.6], leaf: [0x5b665c, 0.62, 0], steel: [0xb7bbbd, 0.32, 0.85], hub: [0xe8e6de, 0.38, 0.1], blade3: [0xe6e4dc, 0.42, 0.05], trough: [0xe9e9e4, 0.5, 0.05], glow: [0xffffff, 0.5, 0], ply: [0xb98f57, 0.42, 0], tube: [0x4c5156, 0.4, 0.6], top: [0xdcd8ca, 0.45, 0], edge: [0xa9adad, 0.35, 0.7], rubber: [0x1b1c1d, 0.85, 0], pvc: [0xd2cdbf, 0.6, 0], cloth: [0x4a70b4, 0.9, 0], band: [0xe9e6dc, 0.92, 0], cover: [0xd8dde2, 0.92, 0], shell: [0x6f7981, 0.55, 0.05] };
+ const TURN = { '+z': 0, '-z': 2, '+x': 1, '-x': 3 };
+@@ -70,6 +70,7 @@ export function propsLib(THREE, { scene, load, pic, has, off, low = false, gl =
+     fill, begin() { run++; for (const m of made) if (m.dispose) m.dispose(); made = []; hemi = null; sky = null; told.things = told.drawn = told.tris = told.files = 0; },
+     /* (the light a window gives back is the sky's own at that hour: the hemisphere's two colours, read as they stand) */
+     ...(() => { let B = null; const it = () => { const r = run; if (!B || B.r !== r) B = { r, ...bakedOf(THREE, { pic, load, has, keep, live: () => r === run, told, aside, dice: ownDice, gl }) }; return B; }; return { /* BLOCK 464, WHEREVER A CHAPTER STANDS IT (30 Dec 2026, Chad's R363: "it must be a total upgrade, even in buildings"): the block of episode 1 modelled from photographs of real ones on the old model's own lines (masters/up/ch1/block), in its place: { at, turn, hour: 'day' | 'shade' (the sun behind it) | 'dusk' | 'night' or U.hour's own numbers, sun, upper: only what stands over the ground floor (chapter 1's void deck is there), cast: it throws the moon's shade, more: [[x, z, turn], ..] of it further off, old: () => what it stands for } */
++      range: (host, o) => (off ? null : rangeOf(THREE, { keep, low })(host, o)),      /* (a rifle range: range.mjs) */
+       lawn: (host, o) => { if (off) return null; const r = run; return lawnOf(THREE, { keep, live: () => r === run, told, low })(host, o); },      /* (blades of grass where the lens lies in it: lawn.mjs) */
+       block: (host, o = {}) => { if (off || !pic || !has('ph_blk')) return null; const G = new THREE.Group(); G.name = 'block 464'; G.position.set(...(o.at || [0, 0, 0])); G.rotation.y = o.turn || 0; host.add(G); G.updateMatrixWorld(true); const h = typeof o.hour === 'string' ? BLOCKHOUR[o.hour] : { ...BLOCKHOUR.day, ...(o.hour || {}) };
+         const GD = o.garden && has('ph_blkgd') ? it().place(G, 'ph_blkgd', { light: ['ph_blkgda'], ...(h.night ? { night: ['ph_blkgdan'] } : {}), shade: 'ph_blkgds', env: 'ph_blkenv', sun: o.gardenSun || [13, 20, -7.9], gain: h.gain, power: 1.7, top: h.night ? h.top : 1.72, nightTop: h.nightTop, lamp: h.lamps, then: (g, U) => { U.hour({ ...h, sun: h.night ? 0 : 1 }); } }) : null;      /* (the garden before it, seen from a flat's window: masters/up/ch1/block/garden.py) */

@@ -8,7 +8,7 @@
 import sys, os, json, glob, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, R + '/tools/place'); from shotlist import shots, asked, NM
-GF = R + '/src/place/filmgain.json'; W = np.array([.2126, .7152, .0722], np.float32); STEP = float(os.environ.get('STEP', .9)); FG = json.load(open(os.environ.get('FG') or GF))
+VISION = json.load(open(R + '/docs/lens/his/vision.json')) if os.path.exists(R + '/docs/lens/his/vision.json') else {}; GF = R + '/src/place/filmgain.json'; W = np.array([.2126, .7152, .0722], np.float32); STEP = float(os.environ.get('STEP', .9)); FG = json.load(open(os.environ.get('FG') or GF))
 BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; HI = 6.; DEEP = {('ch2', '0'): 7., ('e5c4', '1'): 8., ('e5c4', '2'): 8., ('e5c3', '1'): 9.}; C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
 LUT = np.arange(256) / 255.; LUT = np.where(LUT <= .04045, LUT / 12.92, ((LUT + .055) / 1.055) ** 2.4).astype(np.float32)
 def off(a, b, m):      # (his over the new one: how much light by the middle point, never more than what is lit well can take; and which colour, by what is lit in both)
@@ -62,7 +62,7 @@ def slow(t, v, rate):      # (never faster than an eye goes: up or down so much 
     return v
 def keys(t, V, tol):      # (as few as say it: each point between two within `tol` of the way the engine goes from one to the other)
     I = [0, len(t) - 1]
-    while len(I) < 40:
+    while len(I) < max(40, len(t) // 7):      # (an ending of two minutes and a half in one shot has more to follow than a shot of five seconds)
         worst = (0, None)
         for a, b in zip(I, I[1:]):
             if b - a < 2: continue
@@ -87,7 +87,9 @@ def chapter(arg):
             a, b = LUT[ra], LUT[rb]; mid = slice(h9 // 8, -h9 // 8)
             if max(float((a[mid] @ W).mean()), float((b[mid] @ W).mean())) < .002: continue
             sat = lambda v: float(np.percentile((v[mid].max(-1) - v[mid].min(-1)) / (v[mid].max(-1) + 2e-3), 78))
-            if sat(a) < .06 or sat(b) < .04: continue      # (Spirit Vision, a memory, a blow: a picture without colour, some a negative)
+            # (his Spirit Vision, where no light of the place is laid: said by the picture's own note, by the game (docs/lens/his/vision.json: walk.mjs WHEN), or told by a bright picture without colour in a chapter that has it. Until 31 Dec 2026 every picture without colour was passed over, and so were a lift's grey doors, a grey shutter and a dark ceiling: nobody had set them)
+            grey = sat(a) < .06 or sat(b) < .04
+            if (j.get('vis') or 0) > .02 or 'vis' not in j and c in VISION and (any(x - .15 <= t <= y + .15 for x, y in VISION[c].get(f, [])) or grey and (play or 116 * float(np.cbrt(a[mid] @ W).mean()) - 16 > 58)): continue
             if not play and alike(ra, rb) < .16: continue      # (another view than his at this second, a shot he had cut anew: his picture says nothing of it)
             room, bd = masks(j, h9, wd); q = off(a, b, room & live) or off(a, b, live); fk = folk(a, b, bd & live)
             if q is None: continue
@@ -104,7 +106,7 @@ def chapter(arg):
                 M = L[(T >= t0 - 1e-3) & (T < t1)]
                 if not len(M): continue
                 q = row(M); q[0] = round(float(np.clip(q[0], aa[0] * np.exp(-2.6), aa[0] * np.exp(1.6))), 3); Q = q + [round(t0, 4), round(t1, 4)]; tt = M[:, 0]      # (a shot that shows mostly what this light does not touch, a sky, a car's cabin, is pushed on and on for nothing: never further from its film than three times)
-                if len(M) > 12 and tt[-1] - tt[0] > 1.5:
+                if len(M) > 6 and tt[-1] - tt[0] > .55:
                     # (WHERE THE LENS TURNS FAST, OR HIS OWN PICTURE JUMPS, the level goes as they do, 31 Dec 2026: a corridor and the room it leads to stood at one level, twice too bright and half too dark; between, as slowly as an eye)
                     V = np.full((len(M), 5), np.nan); dt = np.maximum(np.diff(tt), 1e-3); lk, cm = M[:, 7:10], M[:, 10:13]; turn = np.degrees(np.arccos(np.clip((lk[1:] * lk[:-1]).sum(1) / np.maximum(1e-6, np.linalg.norm(lk[1:], axis=1) * np.linalg.norm(lk[:-1], axis=1)), -1, 1))) / dt; go = np.linalg.norm(np.diff(cm, axis=0), axis=1) / dt
                     cutt = (turn > 38) | (go > 3.2) | np.array([abs(M[i + 1, 6] - M[i, 6]) > .3 and abs(np.median(M[i + 1:i + 6, 1]) - np.median(M[max(0, i - 4):i + 1, 1])) > .2 for i in range(len(M) - 1)]); SG = []; a0 = 0
