@@ -112,7 +112,7 @@ def chapter(arg):
                     cutt = (turn > 38) | (go > 3.2) | np.array([abs(M[i + 1, 6] - M[i, 6]) > .3 and abs(np.median(M[i + 1:i + 6, 1]) - np.median(M[max(0, i - 4):i + 1, 1])) > .2 for i in range(len(M) - 1)]); SG = []; a0 = 0
                     for i in range(len(M) - 1):
                         if cutt[i]: SG.append((a0, i + 1)); a0 = i + 1
-                    SG = [g for g in SG + [(a0, len(M))] if g[1] - g[0] >= 4] or [(0, len(M))]; inn = np.zeros(len(M), bool)
+                    SG = [g for g in SG + [(a0, len(M))] if g[1] - g[0] >= 2] or [(0, len(M))]; inn = np.zeros(len(M), bool)
                     for g in SG: inn[g[0]:g[1]] = True
                     for k, (x0, x1) in enumerate(((lo, hi), (np.log(C0), np.log(C1)), (np.log(C0), np.log(C1)), (np.log(C0), np.log(C1)), (flo, fhi))):
                         v = M[:, k + 1]; ok = np.isfinite(v)
