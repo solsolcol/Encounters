@@ -1028,7 +1028,7 @@
       // a kite, high over the sand, on its line
       const kite = mesh(P1, new THREE.PlaneGeometry(0.9, 1.2), std({ color: 0xe0303a, side: THREE.DoubleSide }), 5.5, 9.5, 11.0, 0.4, 0.3, 0.6);
       kite.name = 'kite';
-      mesh(P1, new THREE.CylinderGeometry(0.006, 0.006, 11.5, 4), std({ color: 0xdddddd }), 4.2, 5.0, 8.3, 0.25, 0, 0.12).name = 'kite line';
+      mesh(P1, new THREE.CylinderGeometry(0.006, 0.006, 11.5, 4), std({ color: 0xdddddd }), 4.2, 5.0, 8.3, 0.25, 0, 0.12).userData.stays = 1;
       // the sun itself, a soft disc on the sky wall where the painting put it
       const sunTex = makeSoftDot('rgba(255,244,214,1)', 'rgba(255,190,120,0)');
       const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunTex, fog: false, transparent: true, depthWrite: false }));
@@ -1085,8 +1085,8 @@
       // letterboxes, three rows of five, on the left wall
       const lbMat = std({ color: 0x8c8c88, roughness: 0.5, metalness: 0.5 }), slotMat2 = std({ color: 0x111111 });
       for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
-        boxAt(P2, 0.12, 0.13, 0.28, lbMat, -3.32, 1.16 + r * 0.15, -2.55 + c * 0.31).name = 'letterbox';
-        boxAt(P2, 0.005, 0.02, 0.18, slotMat2, -3.255, 1.2 + r * 0.15, -2.55 + c * 0.31).name = 'letterbox';
+        boxAt(P2, 0.12, 0.13, 0.28, lbMat, -3.32, 1.16 + r * 0.15, -2.55 + c * 0.31).userData.stays = 1;
+        boxAt(P2, 0.005, 0.02, 0.18, slotMat2, -3.255, 1.2 + r * 0.15, -2.55 + c * 0.31).userData.stays = 1;
       }
       // a shoe rack by the back wall, slippers on it and off it
       const rackMat = std({ color: 0x3a2a1c, roughness: 0.85 });
@@ -1098,7 +1098,7 @@
         boxAt(P2, 0.1, 0.025, 0.26, std({ color: slipperCols[sl++ % slipperCols.length], roughness: 0.9 }), x, y, z, ry);
       // the bicycle, leaning on the left wall
       const bikeMat = std({ color: 0x1c1c22, roughness: 0.5, metalness: 0.5 }), tyreMat = std({ color: 0x151515, roughness: 1 });
-      const bike = new THREE.Group(); bike.name = 'bicycle'; bike.position.set(-3.05, 0, 1.0); bike.rotation.z = 0.13; P2.add(bike);
+      const bike = new THREE.Group(); bike.userData.stays = 1; bike.position.set(-3.05, 0, 1.0); bike.rotation.z = 0.13; P2.add(bike);
       for (const dz of [-0.52, 0.52]) mesh(bike, new THREE.TorusGeometry(0.33, 0.025, 6, 22), tyreMat, 0, 0.33, dz, 0, Math.PI / 2, 0);
       mesh(bike, new THREE.BoxGeometry(0.03, 0.03, 0.95), bikeMat, 0, 0.55, 0, 0.2, 0, 0);
       mesh(bike, new THREE.BoxGeometry(0.03, 0.55, 0.03), bikeMat, 0, 0.6, 0.12, 0.35, 0, 0);
@@ -1112,8 +1112,8 @@
       const numTex = (() => { const [c, ctx] = cnv(128); ctx.fillStyle = '#b9b3a4'; ctx.fillRect(0, 0, 128, 128);
         ctx.fillStyle = '#2a2a30'; ctx.font = 'bold 84px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('03', 64, 68); return srgb(new THREE.CanvasTexture(c)); })();
       mesh(P2, new THREE.PlaneGeometry(0.5, 0.5), std({ map: numTex, roughness: 1 }), 0.4, 2.2, -3.075);
-      cylAt(P2, 0.18, 0.14, 0.32, std({ color: 0x9a5a3a, roughness: 0.9 }), -2.9, 0.16, 2.5, 10).name = 'plant pot';
-      for (let i = 0; i < 5; i++) mesh(P2, new THREE.PlaneGeometry(0.34, 0.16), std({ color: 0x3a7a3a, side: THREE.DoubleSide }), -2.9, 0.45 + i * 0.06, 2.5, -0.5, i * 1.25, 0).name = 'plant leaf';
+      cylAt(P2, 0.18, 0.14, 0.32, std({ color: 0x9a5a3a, roughness: 0.9 }), -2.9, 0.16, 2.5, 10).userData.stays = 1;
+      for (let i = 0; i < 5; i++) mesh(P2, new THREE.PlaneGeometry(0.34, 0.16), std({ color: 0x3a7a3a, side: THREE.DoubleSide }), -2.9, 0.45 + i * 0.06, 2.5, -0.5, i * 1.25, 0).userData.stays = 1;
       binAt(P2, -0.9, -2.6, metal);
       const litterMat = std({ color: 0xd8d0c0, roughness: 0.9, side: THREE.DoubleSide });
       for (const [lx, lz, ry] of [[-0.3, -1.9, 0.4], [0.9, -2.4, 1.9], [-1.4, -0.9, 2.6]])
@@ -1244,8 +1244,8 @@
        (masters/up/ch1/first), each with its own light worked out once and laid on; on the same lines, so every shot, the leaf, the bear and the note are where they were. What each stands for is laid aside, never taken out: a file that does not come costs a nicer place, never the film. What none of his shots sees (the letterboxes, the bicycle, the plant, the kite) stays as it was */
     if (STAGED) {
       const PR = ctx.props, POCK = [P1, P2, P3], kids = POCK.map(p => p.children.slice()), REAL = [0, 0, 0], late = [[], [], []], show = (i, o) => { if (o) { o.visible = !!REAL[i]; late[i].push(o); } return o; };
-      for (const p of [P1, P3]) for (const o of p.children) if (/^trees/.test(o.name)) o.position.y -= 0.24;      // (their roots end in a round ball, which stood on the grass)
-      const lay = (i, key, how, stays) => PR.place(POCK[i], key, { light: [key + 'a'], shade: key + 's', env: key + 'env', fog: false, ...how, with: () => kids[i].filter(o => !o.isLight && !stays.test(o.name)), then: () => { REAL[i] = 1; for (const o of late[i]) o.visible = true; } });
+      for (const p of [P1, P3]) for (const o of p.children) if (/^trees/.test(o.name)) o.position.y -= 0.19;      // (their roots end in a round ball, which stood on the grass)
+      const lay = (i, key, how, stays) => PR.place(POCK[i], key, { light: [key + 'a'], shade: key + 's', env: key + 'env', fog: false, ...how, with: () => kids[i].filter(o => !o.isLight && !o.userData.stays && !stays.test(o.name)), then: () => { REAL[i] = 1; for (const o of late[i]) o.visible = true; } });
       /* the park: his evening's own colours in a photographed sky, a low sea with the sun's way on it, blades of grass round the leaf, bent under his feet */
       const SEA = new THREE.Group(); SEA.name = 'props:sea of the park'; SEA.rotation.y = Math.PI; P1.add(SEA); const parkSea = PR.sea(SEA, { y: -0.07, r: 138, top: 0x747a9c, low: 0xbd9c80, deep: 0x1f3841, crest: 0x4b6769, sun: [0.13, 0.10, -1], sunCol: 0xffb566, shore: -10.4, amp: 0.42 }); show(0, SEA);
       show(0, PR.dome(P1, { r: 146, y: 1.2, top: 0x969fc2, mid: 0xd8bcb0, low: 0xeed2a2, cloud: 0, sky: 'ph_sky2', sun: [0.02, 0.1, 1], lit: 0.58, raw: true }));
