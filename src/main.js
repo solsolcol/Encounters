@@ -24908,9 +24908,11 @@ const LOADBAR = loadBar();
 /* v35.0 · THE PICTURES SENT TO THE CHIP AS THEY LAND (30 Dec 2026, Chad's R373 to R375: "pure technical optimization", nothing taken away, and "the loading phase should take on as much work and preparation as possible"; the wait laid out second by second, tools/gpu/loadtime.mjs LINE=1). While a chapter's files came down the line the page stood idle, ten seconds of them in episode 4 chapter 4; then,
    everything in, two hundred pictures were sent to the chip one after another behind the number that said 99. The same pictures, each sent once, a few milliseconds at a time, as soon as it is there and on the thing it is for. Whatever is changed on one afterwards (how it repeats, how it is sampled) sends it again under the curtain, so that what stands on the chip is what always stood there.
    `?opt=picsAhead:0`: as it was */
+/* (31 Dec 2026: and what a paint's own hooks ask for, which no paint holds by itself: the light laid on a modelled place, a sky's photograph, a sheet of shade. They were sent as a film first came to them: up to 28 MB in one picture) */
+function hookPics(m, add) { const u = m.uniforms || (renderer.properties.has(m) ? renderer.properties.get(m).uniforms : null); if (u) for (const k in u) { const v = u[k] && u[k].value; if (v && v.isTexture) add(v); else if (Array.isArray(v) && v[0] && v[0].isTexture) for (const t of v) add(t); } }
 const picSent = new WeakMap(), picSig = (t) => [t.wrapS, t.wrapT, t.magFilter, t.minFilter, t.anisotropy, t.format, t.internalFormat, t.type, t.generateMipmaps, t.premultiplyAlpha, t.flipY, t.unpackAlignment, t.colorSpace].join();
 function aheadPics() { const seenP = new Set(ahead.pics), add = (t) => { if (!t || !t.isTexture || t.isRenderTargetTexture || t.isVideoTexture || t.isCubeTexture || t.isDepthTexture || t.isFramebufferTexture || seenP.has(t) || picSent.has(t) || !(t.version > 0)) return; const im = t.image; if (!im || im.complete === false || !((im.width || 0) > 1 || im.data)) return; seenP.add(t); ahead.pics.push(t); };
-  const go = (root) => root.traverse(o => { if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture) add(v); } }); go(scene); if (handsReady) go(vmScene); try { if (PLACE.any) for (const t of PLACE.pictures()) add(t); } catch { /* sent as ever */ } }
+  const go = (root) => root.traverse(o => { if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) { for (const k in m) { const v = m[k]; if (v && v.isTexture) add(v); } hookPics(m, add); } }); go(scene); if (handsReady) go(vmScene); try { if (PLACE.any) for (const t of [...PLACE.pictures(), ...SKYC.pictures()]) add(t); } catch { /* sent as ever */ } }
 function aheadSend(ms, most) { const t0 = performance.now(); let n = 0; while (ahead.pics.length && performance.now() - t0 < ms) { const j = most ? ahead.pics.findIndex(t => (t.image.width || 0) * (t.image.height || 0) <= most) : 0; if (j < 0) break; const [t] = ahead.pics.splice(j, 1); if (picSent.has(t)) continue; picSent.set(t, picSig(t)); try { renderer.initTexture(t); ahead.sent++; } catch { /* one bad picture must not stop the rest */ } n++; } ahead.sentMs += performance.now() - t0; return n; }
 function aheadSig(o, m) {
   const g = o.geometry, a = (g && g.attributes) || {}, q = (g && g.morphAttributes) || {}, mo = q.position || q.normal || q.color;
@@ -24969,6 +24971,7 @@ async function warmWorld(items) {
     root.traverse(o => {
       const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
       for (const m of ms) for (const k in m) { const v = m[k]; if (v && v.isTexture) tex.add(v); }
+      if (r === renderer && OPT.picsAhead) for (const m of ms) if (m) hookPics(m, (t) => { if (t.isRenderTargetTexture || t.isDepthTexture || t.isFramebufferTexture || t.isVideoTexture || !(t.version > 0)) return; const im = t.image; if (im && im.complete !== false && ((im.width || 0) > 1 || im.data)) tex.add(t); });
     });
     for (const t of tex) { try { if (r === renderer && picSent.has(t) && picSent.get(t) !== picSig(t)) { picSent.set(t, picSig(t)); t.needsUpdate = true; ahead.again++; } r.initTexture(t); } catch { /* one bad texture must not stop the rest */ } const w = breath(); if (w) await w; }
   };
@@ -24978,7 +24981,7 @@ async function warmWorld(items) {
      temple-floor shot faded in). Built now, hidden, it is warmed with the
      rest of the viewmodel under the cover; nothing about it is drawn. */
   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
-  try { if (PLACE.any) PLACE.dress(); } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
+  try { if (PLACE.any) { PLACE.dress(); PLACE.ready(renderer); } } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
   try { PROPS.warm(); } catch (e) { console.warn('props: warm', e); }      // v35.0 (seam 128): the sun's shade of each set is drawn once under the cover, so that nothing of it is made as the film comes to it
   /* v35.0 (30 Dec 2026, the wait before a chapter measured part by part: tools/gpu/loadtime.mjs): EVERY LIGHT STATE'S PROGRAMS ARE ASKED FOR AT ONCE, HERE, before the pictures go up. The graphics process makes programs beside the page, several at a time where the chip can;
      but each state was asked for, drawn and stood waiting for before the next was asked for at all, so they were made one state after another, and with the film light in the older chapters half their wait was that. Now they are all made while the pictures are sent, and every state
@@ -24986,7 +24989,7 @@ async function warmWorld(items) {
   try { padPlan(); } catch (err) { PADS.on = false; console.warn('lamps: plan', err); }
   const asksAhead = OPT.askStates && renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
   if (asksAhead) try { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); if (LIGHT.any) LIGHT.warm(() => { renderer.compile(scene, camera); }); warmLightStates(true); } catch (err) { console.warn('programs asked for at once', err); }
-  try { await up(renderer, scene); await up(renderer, vmScene); if (OPT.picsAhead && PLACE.any) for (const t of PLACE.pictures()) if (t.version > 0) { renderer.initTexture(t); const w = breath(); if (w) await w; } } catch {} LOADBAR.step(1);
+  try { await up(renderer, scene); await up(renderer, vmScene); if (OPT.picsAhead && PLACE.any) for (const t of [...PLACE.pictures(), ...SKYC.pictures()]) if (t.version > 0) { renderer.initTexture(t); const w = breath(); if (w) await w; } } catch {} LOADBAR.step(1);
   if (asksAhead) { const t0 = performance.now(); while (performance.now() - t0 < 15000 && renderer.info.programs.some(q => q.isReady && !q.isReady())) await new Promise(r => setTimeout(r, 8)); }
   /* v14.16: compileAsync only where the driver can compile in the
      background (KHR_parallel_shader_compile); without it three blocks on

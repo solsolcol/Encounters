@@ -561,7 +561,7 @@
 "e2c1": {
 "matGrass|9fb37a/1/0/m": "grass v=0.45",
 "matSq|b9bdbd/0.95/0/m": "cement v=0.3 n=0.5 w=0.25",
-"matWall|d9d1bc/0.96/0/m": "plaster v=0.6 f=0.85", "propsdado|8a988c/0.55/0": "plaster v=0.35",
+"matWall|d9d1bc/0.96/0/m": "plaster v=0.6 f=0.85", "propsdado|8a988c/0.55/0": "plaster v=0.35", "mDado|5d5a4c/0.42/0": "plaster v=0.35 n=0.6",
 "matTarmac|ffffff/0.95/0/m": "asphalt v=0.45",
 "8a9a7c/0.9/0": "wall",
 "matLand|7d8f52/0.95/0": "cement",
@@ -604,7 +604,7 @@
 "matGrate|ffffff/0.42/0.35/m": "metal",
 "matDrain|1a1c1e/0.4/0.6": "cement"
 },
-"e2c2": {"pWall|d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", 
+"e2c2": {"pWall|d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", "d9d1bc/0.96/0/m": "wall v=0.45 f=0.85", 
 "matGrass|9fb37a/1/0/m": "grass v=0.45",
 "matBlock|d9d1bc/0.95/0": "concrete",
 "matTarmac|ffffff/0.95/0/m": "asphalt v=0.45",
