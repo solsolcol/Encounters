@@ -1,20 +1,5 @@
 # notes/e4c5.txt: what each does with their face, line by line (31 Dec 2026: from how each line was directed, fromtags.py; to be made better by hand)
 
-# ju5o1 | Jun | opening film: inside the lift car (directed: casual)
-Feels: calm, a little.
-
-# tn5o1 | Ton | opening film: inside the lift car (directed: amused)
-Feels: amused, a little.
-
-# tn5w1 | Ton | play, the walkway: Ton, asked (directed: puzzled)
-Feels: puzzled, a little.
-
-# tn5w2 | Ton | play, the walkway: Ton, after he tries (directed: casual)
-Feels: calm, a little.
-
-# ju5w1 | Jun | play, the walkway: Jun, asked (directed: amused)
-Feels: amused, a little.
-
 # ph5w1 | Pho | play, the walkway: both asked (directed: calm)
 Feels: calm, a little.
 
@@ -24,38 +9,17 @@ Feels: calm, a little; concerned, a trace.
 # ph5w3 | Pho | play, the walkway: he presses the eye before the devotee's film (once) (directed: gentle)
 Feels: calm, a little; concerned, a trace.
 
-# ju5w2 | Jun | play, the walkway: the drain's grating (directed: amused)
-Feels: amused, a little.
-
 # ph5w4 | Pho | play, the walkway: after the drain (directed: warm)
 Feels: calm, a little; polite, a trace.
 
 # ph5w5 | Pho | play, the walkway: at the gate (directed: calm)
 Feels: calm, a little.
 
-# tn5w3 | Ton | play, the walkway: he walks on past six metres without asking (directed: concerned)
-Feels: concerned, a little.
-
 # ph5w6 | Pho | play, the walkway: SMELL not pressed, 8 s (directed: firm)
 Feels: calm, a little; concerned, a trace.
 
 # ph5w7 | Pho | play, the walkway: SMELL not pressed, 20 s, then every 15 s (directed: calm)
 Feels: calm, a little.
-
-# tn5w4 | Ton | play, the walkway: SMELL never pressed (directed: casual)
-Feels: calm, a little.
-
-# ko5d1 | Koh | film, the devotee: at his doors, a wai (directed: anxious)
-Feels: uneasy, clearly.
-
-# ko5d2 | Koh | film, the devotee: his living room (directed: weary)
-Feels: tired, a little.
-
-# ko5d3 | Koh | film, the devotee: his living room, his hand on his chest (directed: exasperated)
-Feels: angry, a trace.
-
-# ko5d4 | Koh | film, the devotee: a breath, lower (directed: ashamed)
-Feels: ashamed, clearly.
 
 # ph5d1 | Pho | film, the devotee: to Mr Koh (directed: calm)
 Feels: calm, a little.
@@ -92,9 +56,6 @@ Feels: calm, a little; concerned, a trace.
 
 # ph5p1 | Pho | film, the preparation: to the household behind the thread (directed: serious)
 Feels: calm, a little; concerned, a trace.
-
-# ko5p1 | Koh | film, the preparation (directed: afraid)
-Feels: frightened, a little.
 
 # ph5p2 | Pho | film, the preparation: to his student (directed: firm)
 Feels: calm, a little; concerned, a trace.
@@ -315,36 +276,6 @@ Feels: calm, a little; concerned, a trace.
 # ph5l2 | Pho | the fight: at START, a player brought up to 40 (directed: warm)
 Feels: calm, a little; polite, a trace.
 
-# tn5c0 | Ton | the fight: at START (directed: concerned)
-Feels: concerned, a little.
-
-# ko5c1 | Koh | the fight: the first fireball (directed: puzzled)
-Feels: puzzled, a little.
-
-# tn5c1 | Ton | the fight: answering Mr Koh (directed: firm)
-Feels: calm, a little; concerned, a trace.
-
-# ju5c1 | Jun | the fight: the first golden shockwave goes out (directed: awed)
-Feels: reverent, a little.
-
-# tn5c2 | Ton | the fight: the cage first under a quarter (directed: afraid)
-Feels: frightened, a little.
-
-# ju5c2 | Jun | the fight: the surge (directed: afraid)
-Feels: frightened, a little.
-
-# ko5c2 | Koh | the fight: the Naga's film, its end (the film's line) (directed: awed)
-Feels: reverent, a little.
-
-# tn5c3 | Ton | the fight: the played one walks to the doorway (once) (directed: concerned)
-Feels: concerned, a little.
-
-# tn5b1 | Ton | film, the bag tied: low, shaken, half laughing (directed: shaken)
-Feels: frightened, a little.
-
-# ko5b1 | Koh | film, the bag tied: his windows open (directed: hopeful)
-Feels: polite, a little.
-
 # ph5b1 | Pho | film, the bag tied: to Mr Koh (directed: warm)
 Feels: calm, a little; polite, a trace.
 
@@ -360,17 +291,8 @@ Feels: calm, a little.
 # ph5b5 | Pho | film, the bag tied: at the lift (directed: serious)
 Feels: calm, a little; concerned, a trace.
 
-# ju5b1 | Jun | film, the bag tied: as the lift's doors open (directed: casual)
-Feels: calm, a little.
-
 # ph5b6 | Pho | film, the bag tied: to Jun (directed: calm)
 Feels: calm, a little.
-
-# co5t1 | Collector | film in, the collector: laying his pieces out (directed: nervous)
-Feels: uneasy, a little.
-
-# co5t2 | Collector | film in, the collector: after a small laugh (directed: tired)
-Feels: tired, a little.
 
 # ph5t1 | Pho | play, the table: the angry one looked at (directed: serious)
 Feels: calm, a little; concerned, a trace.
@@ -381,20 +303,8 @@ Feels: calm, a little; concerned, a trace.
 # ph5t3 | Pho | play, the table: the one looking for energy looked at (directed: gentle)
 Feels: calm, a little; concerned, a trace.
 
-# co5t3 | Collector | play, the table: all three looked at (directed: worried)
-Feels: concerned, clearly.
-
 # ph5t4 | Pho | play, the table: to the man's face, at once (so it is said in every ending) (directed: serious)
 Feels: calm, a little; concerned, a trace.
-
-# co5t4 | Collector | play, the table (directed: sheepish)
-Feels: ashamed, a trace; amused, a trace.
-
-# co5t5 | Collector | play, the table: looking down at his rows (directed: defensive)
-Feels: uneasy, a trace.
-
-# co5t6 | Collector | play, the table: to the student; the decision opens on it (directed: hopeful)
-Feels: polite, a little.
 
 # ph5t5 | Pho | play, the table: SMELL not pressed, 25 s, then every 15 s (directed: firm)
 Feels: calm, a little; concerned, a trace.
@@ -402,53 +312,20 @@ Feels: calm, a little; concerned, a trace.
 # ph5t6 | Pho | play, the table: his Spirit Vision not opened, 30 s, then every 20 s (directed: calm)
 Feels: calm, a little.
 
-# co5t7 | Collector | the decision: 30 s without an answer (once) (directed: gentle)
-Feels: concerned, a trace; polite, a trace.
-
-# co5A1 | Collector | ending A: he flinches, then nods (directed: surprised)
-Feels: puzzled, a little.
-
-# co5A2 | Collector | ending A: at the door, after the rite (directed: eager)
-Feels: polite, a little.
-
 # ph5A1 | Pho | ending A: to the collector (directed: calm)
 Feels: calm, a little.
 
 # ph5A2 | Pho | ending A: when he has gone (directed: gentle)
 Feels: calm, a little; concerned, a trace.
 
-# co5B1 | Collector | ending B: the first row (directed: proud)
-Feels: calm, a little.
-
-# co5B2 | Collector | ending B: the second (directed: embarrassed)
-Feels: ashamed, a little.
-
-# co5B3 | Collector | ending B: the third, turned over twice (directed: confused)
-Feels: puzzled, a little.
-
-# co5B4 | Collector | ending B: his hand on the fourth (directed: thoughtful)
-Feels: pensive, a little.
-
-# co5B5 | Collector | ending B: at the door, after the rite (directed: thoughtful)
-Feels: pensive, a little.
-
 # ph5B1 | Pho | ending B: after he has gone (directed: warm)
 Feels: calm, a little; polite, a trace.
-
-# co5C1 | Collector | ending C: delighted (directed: delighted)
-Feels: amused, a little.
 
 # ph5C1 | Pho | ending C: his hand flat on the case's lid (directed: calm)
 Feels: calm, a little.
 
-# co5C2 | Collector | ending C (directed: embarrassed)
-Feels: ashamed, a little.
-
 # ph5C2 | Pho | ending C: to the student, mildly (directed: gentle)
 Feels: calm, a little; concerned, a trace.
-
-# co5D1 | Collector | ending D: his face clears (directed: excited)
-Feels: amused, a little.
 
 # ph5D1 | Pho | ending D: to the collector (directed: calm)
 Feels: calm, a little.
@@ -456,5 +333,3 @@ Feels: calm, a little.
 # ph5D2 | Pho | ending D: to the student (directed: serious)
 Feels: calm, a little; concerned, a trace.
 
-# co5z1 | Collector | every ending, after the rite (directed: relieved)
-Feels: relieved, a little.

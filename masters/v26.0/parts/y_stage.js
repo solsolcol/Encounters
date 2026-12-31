@@ -1192,9 +1192,15 @@
       minX: Math.min(...KEEP_MORNING_BOXES.map(q => q.minX)), maxX: Math.max(...KEEP_MORNING_BOXES.map(q => q.maxX)),
       minZ: Math.min(...KEEP_MORNING_BOXES.map(q => q.minZ)), maxZ: Math.max(...KEEP_MORNING_BOXES.map(q => q.maxZ)) };
     const KEEP_MORNING_PH = new Set(['dawn', 'hall', 'knelt', 'told', 'breath', 'taught', 'decide']);
+    /* WHOSE FACE MOVES (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): of somebody drawn by several bodies, near and far, the one the face is made for, by itself; and while it is played that body stands (src/faces/plain.mjs `person`, `stands`) */
+    const faceBodies = new Map(), faceBody = (P, i) => { if (!P || !P.ready || !P.lv || !P.lv[i] || !P.lv[i].length) return null; let q = faceBodies.get(P); if (!q) faceBodies.set(P, q = { get ready() { return P.ready; }, group: P.group, head: P.head, model: { traverse: (f) => { for (const m of P.lv[i]) f(m); for (const b in P.bone) f(P.bone[b]); }, add: (m) => P.model.add(m) } }); return q; },
+      faceStands = (P, i) => (on) => { if (!P) return; if (on) { if (!P.fzOn) { P.fzOn = true; P.fz0 = P.force; } P.force = i; } else if (P.fzOn) { P.fzOn = false; P.force = P.fz0 == null ? null : P.fz0; } };
     return (S = {
       world, noteTex, blockers: blockers(),
       ready: () => true,
+      /* (what each feels on a line: masters/v34.0/faces/notes/e4c3.txt; Grandmaster Pho unlit but for his robe, as he is) */
+      faced: { load: 'e4c3faces', secs: SECS, unlit: { pho: phoLook }, people: {
+        pho: { person: () => faceBody(cast.phoH && cast.phoH.group && cast.phoH.group.visible ? cast.phoH : cast.pho, 1), stands: (on) => faceStands(cast.phoH && cast.phoH.group && cast.phoH.group.visible ? cast.phoH : cast.pho, 1)(on), file: 'phohf', code: 'ph3', body: /\(face and hands\)$/, self: { seed: 3, lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.28, side: 0.7, head: 0.4 }, mood: ['calm', 0.3] } } },
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

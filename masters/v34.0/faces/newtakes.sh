@@ -24,7 +24,7 @@ for a in A:
     if os.path.isdir(a):
         for f in sorted(glob.glob(a + '/*')):
             k, e = os.path.splitext(os.path.basename(f))
-            if e.lower() in ('.mp3', '.wav', '.ogg', '.m4a', '.flac') and re.fullmatch(r'[a-z]{2}\w+', k): take[k] = f
+            if e.lower() in ('.mp3', '.wav', '.ogg', '.m4a', '.flac') and re.fullmatch(r'[a-z]\w\w+', k): take[k] = f
     elif a == '@':
         done = set(json.load(open(W + '/rows.json')))
         for k in T:

@@ -10349,3 +10349,15 @@ Reading had missed it too: the reader's first print of that file was cut at 1,70
 - **A failed check is never left out of what a build carries**, even when the build does not touch what failed: the session's own safety check refused to send build 300 so. Mend the cause and run it again.
 - **A stage's two crossed cards**: a leaf lets light through, a card does not; one of two came out black (kit.py `even`).
 - **Forty paints that differ in colour alone are one drawing** when each point carries its colour (pack.mjs MERGE=1): block 464 is 13 drawings, 15,000 triangles, 350 KB, less than the photograph it stands for.
+
+## WHAT THE NIGHT TO 31 DECEMBER 2026 TAUGHT (Chad's R361 to R378)
+
+- A PICTURE OF LIGHT IS NOT A LAMP. The program that lets Blender light his places read every soft glow as a lantern: the mark that floats where the order is (a round spot of light stood on the wall by chapter 2's bed), every pool he had painted on a floor or a desk. tools/place/take.mjs `glows`: only a halo in the air counts, and never the order's mark.
+- WHAT A PROGRAM HANGS IS LOOKED AT FROM NEAR, EVERY ONE. 107 lamps were hung by rule (under a ceiling that is flat, on a wall that is whole) and passed in wide pictures; seen one by one from a metre and a half (tools/place/hungsheet.py), fifteen were nonsense: a can in a taxi, in a tent's cloth roof, under a bunk, goosenecks on the picture of a city outside a window, one in a curtain. tools/place/hangfree.py then asks each whether it touches anything.
+- A LAMP HE CARRIES IS NEVER A LAMP OF THE PLACE. The place's list knew his lamps by where they stood; a torch in his hand came within a hand of one of them for one shot, and the boy it shone on was told its light lay on the walls already: his back was black (src/place/index.mjs `inHand`).
+- ONE MEAN COLOUR FOR ALL SIDES IS A WRONG COLOUR. A thing between an amber lamp and a blue night was lit mauve all round. The colour of the strong side is kept, and beside it how the far side differs (index.mjs `plTwo`).
+- NOTHING OF A PERSON'S SHADOW IS ASKED OF WHERE THE PLAYER STANDS. The lamp a shadow fell from was chosen by the lens, so shadows swung as he walked (R371). It is the lamp over the person (src/place/who.mjs); tools/place/shadowwalk.mjs walks round everybody and counts what turns.
+- A PHOTOGRAPHED SKY HAS AN UPSIDE. It was drawn head down for two days and passed: clouds have no feet. A sky is checked by its horizon.
+- TWO THINGS IN ONE PLACE: a new picture frame hung in his small one, a calendar in his calendar. tools/place/twice.mjs asks whether anything of ours stands in a thing of his that is still drawn.
+- A FILM IS PHOTOGRAPHED BEFORE ANY OTHER IS ENTERED: `opening` cannot be gone back to in one page, and see.mjs photographed whatever played instead without a word. It is put first (hungsheet.py).
+- AN AVERAGE HIDES. A shot was held to his by its mean, and a false bright spot on the wall lifted the mean while the bed he looks at stood four times too dark. The mean is asked, then the thing the shot is about.

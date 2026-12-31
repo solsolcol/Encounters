@@ -1,0 +1,37 @@
+# notes/e2c1.txt: what each does with their face, line by line (31 Dec 2026: from how each line was directed, fromtags.py; to be made better by hand)
+
+# e1knock | Encik | The fall-in ends: the whole section is knocked down
+Feels: calm, a little.
+
+# e1backbunk | Encik | The push-ups done: back to the bunk
+Feels: calm, a little.
+
+# b1day | Buddy | The buddy hotspot, by day
+Feels: polite, a trace; calm, a trace.
+
+# b1sleep | Buddy | Lights out
+Feels: polite, a trace; calm, a trace.
+
+# b1huh | Buddy | Scene C
+Feels: polite, a trace; calm, a trace.
+
+# k1board | Bunkmate | The notice board hotspot
+Feels: polite, a trace; calm, a trace.
+
+# k1three | Bunkmate | The bunkmate hotspot, by day
+Feels: polite, a trace; calm, a trace.
+
+# b1hurry | Buddy | Running back to the bunk, after the push-ups
+Feels: polite, a trace; calm, a trace.
+
+# k1hurry | Bunkmate | Running back to the bunk, a beat after the buddy
+Feels: polite, a trace; calm, a trace.
+
+# e1count | Encik | The push-ups done: report strength
+Feels: calm, a little.
+
+# e1extra | Encik | The headcount comes out one too many
+Feels: calm, a little.
+
+# e1rope | Encik | The standby bed passed: one item too many
+Feels: calm, a little.

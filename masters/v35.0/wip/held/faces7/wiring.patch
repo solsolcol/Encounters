@@ -1,0 +1,866 @@
+diff --git a/build.py b/build.py
+index 5a2fe76b..0c001c50 100644
+--- a/build.py
++++ b/build.py
+@@ -1283,6 +1283,18 @@ ASSETS = {
+     'ownerhf':      ('assets/ownerhf.glb', True, False),      # the owner's moving face (v35.0, 29 Dec 2026, R307): the piece of owner.glb his face stands in, with its movements, laid on his untouched model by src/faces/plain.mjs (e3c3, e3c4, e3c5); masters/v35.0/people/heads.sh
+     'lersichinhf':  ('assets/lersichinhf.glb', True, False),  # Lersi Chin's moving face (31 Dec 2026, R170, R307, R377): the piece of lersichin.glb his face stands in, with its movements, laid on his untouched model by src/faces/plain.mjs (tools/face/farmhead.sh lersichin lersichin man 1.0 0 material0)
+     'ponghf':       ('assets/ponghf.glb', True, False),       # Pong's, the same way (farmhead.sh pong e4pong man 1.0 0 BakedMaterial)
++    'encikhf':      ('assets/encikhf.glb', True, False),  # the encik's moving face (31 Dec 2026, R170, R307, R377): the piece of encik2.glb his face stands in, laid on that body by src/faces/plain.mjs (tools/face/farmhead.sh)
++    'buddyhf':      ('assets/buddyhf.glb', True, False),  # the admin tee's (admintee.glb), the same way: e2c1's buddy and bunkmate, e2c5's man at the store
++    'yinkeeperhf':  ('assets/yinkeeperhf.glb', True, False),  # the yin shop's keeper of e3c4 (yinkeeper.glb)
++    'noihf':        ('assets/noihf.glb', True, False),  # Pa Noi's of e4c1 (e4noi.glb)
++    'junhf':        ('assets/junhf.glb', True, False),  # Jun's of e4c5 (p5junh.glb)
++    'e2c1faces':    ('assets/faces-e2c1.json', True, False),  # twelve lines there: the encik, the buddy, the bunkmate (masters/v34.0/faces/notes/e2c1.txt)
++    'e2c2faces':    ('assets/faces-e2c2.json', True, False),  # the encik's eight lines there
++    'e2c5faces':    ('assets/faces-e2c5.json', True, False),  # the encik's sixteen lines there and the store's three
++    'tonhf':        ('assets/tonhf.glb', True, False),        # Ton's moving face (31 Dec 2026, R170, R307, R377): the piece of e4tonh.glb his face stands in, laid on that body by src/faces/plain.mjs (tools/face/farmhead.sh ton e4tonh man 1.0 0 Material_0)
++    'collectorhf':  ('assets/collectorhf.glb', True, False),  # the collector's of e4c5, the same way (farmhead.sh collector p5collector man 1.0 0 Material_0)
++    'e4c3faces':    ('assets/faces-e4c3.json', True, False),  # Grandmaster Pho's thirty-nine lines there and Ton's eleven (masters/v34.0/faces/notes/e4c3.txt)
++    'e4c5faces':    ('assets/faces-e4c5.json', True, False),  # Grandmaster Pho's hundred and eleven lines there, the collector's eighteen, Ton's ten
+     'e4c1faces':    ('assets/faces-e4c1.json', True, False),  # what Pong's face does on each of his thirty-four lines there (masters/v34.0/faces/notes/e4c1.txt, chapter.sh e4c1)
+     'e4c2faces':    ('assets/faces-e4c2.json', True, False),  # Lersi Chin's twenty-five lines and Pong's ten
+     'e3c5faces':    ('assets/faces-e3c5.json', True, False),  # what his face does on each of his eleven lines there: his lips from his own words, the rest from masters/v34.0/faces/notes/e3c5.txt (chapter.sh e3c5)
+@@ -1382,7 +1394,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
+            'kamaz', 'forest', 'rifle', 'ghostcyclist', 'fboaim',
+            'muzzle', 'ammocrate', 'ammomags', 'icontorch', 'zavsoldier',
+            'thaikit', 'wessred', 'wessgreen', 'naga', 'monk', 'ajarn', 'temple', 'slipper', 'lersimask', 'altarrow', 'customer', 'buddhahd', 'buddhalod', 'sangkathan', 'sitwomantalk', 'filmoffice', 'filmlaptop', 'actioncam', 'planecabin',
+-           'cg_woman2', 'cg_man2', 'cg_woman2hd', 'cg_man2hd', 'cg_man2cross', 'monkrow', 'hanuman', 'medium', 'owner', 'ownerhf', 'e3c3faces', 'e3c4faces', 'e3c5faces', 'lersichinhf', 'ponghf', 'e4c1faces', 'e4c2faces', 'staffman', 'timkplod', 'wifewalk', 'fatherwalk',
++           'cg_woman2', 'cg_man2', 'cg_woman2hd', 'cg_man2hd', 'cg_man2cross', 'monkrow', 'hanuman', 'medium', 'owner', 'ownerhf', 'e3c3faces', 'e3c4faces', 'e3c5faces', 'lersichinhf', 'ponghf', 'e4c1faces', 'e4c2faces', 'tonhf', 'collectorhf', 'e4c3faces', 'e4c5faces', 'encikhf', 'buddyhf', 'yinkeeperhf', 'noihf', 'junhf', 'e2c1faces', 'e2c2faces', 'e2c5faces', 'staffman', 'timkplod', 'wifewalk', 'fatherwalk',
+            'mstr_somdejtoh', 'mstr_achanmun', 'mstr_lpthuad', 'mstr_lptimpray', 'mstr_lptimbench', 'mstr_lpphiboon',
+            'taoistrow', 'ptg_zhenwu', 'ptg_jade', 'yinptg', 'yingirl', 'yinghost', 'yinkeeper', 'yinamulet', 'yinamuletlod', 'yinshelf', 'yinshelflod', 'yinskull',
+            'traynear', 'trayfar', 'amushelf', 'altarrowfar', 'monkshop', 'hanuamulet', 'hanuamuletlod',
+diff --git a/masters/up/e2c1/parts/head.js b/masters/up/e2c1/parts/head.js
+index 3ff98555..4538f015 100644
+--- a/masters/up/e2c1/parts/head.js
++++ b/masters/up/e2c1/parts/head.js
+@@ -93,7 +93,7 @@
+        admin tee now and nobody else was ever the FBO without a rifle, so it
+        stopped being downloaded (4.1 MB off e2c1's asset bill). The key stays
+        in build.py for a later chapter. */
+-    assets: ['fbosling', 'admintee', 'botak', 'encik2', 'sleeper', 'sleepanim',
++    assets: ['fbosling', 'admintee', 'botak', 'encik2', 'encikhf', 'buddyhf', 'e2c1faces', 'sleeper', 'sleepanim',
+              'tree1', 'tree2', 'tree3', 'tree4', 'hdb', 'bunkbed'],   // v14.16: bunkbed declared (v9.0 loaded it undeclared)
+ 
+     /* the explore music bed is chapter 1's title theme and has no place in a
+diff --git a/masters/up/e2c1/parts/play_frame.js b/masters/up/e2c1/parts/play_frame.js
+index 556a5894..f7fe87c0 100644
+--- a/masters/up/e2c1/parts/play_frame.js
++++ b/masters/up/e2c1/parts/play_frame.js
+@@ -471,6 +471,11 @@
+       world, noteTex, blockers: blockers(),
+       // the film shows the sergeant and the buddy — and, since v7.9, opens on a
+       // cabin full of seated recruits: wait for them, but never past twelve seconds
++      /* THEIR FACES MOVE (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): his own models untouched, each face laid on its body while near enough to be read (src/faces/plain.mjs); what each feels on a line: masters/v34.0/faces/notes/e2c1.txt */
++      faced: { load: 'e2c1faces', secs: SECS, people: {
++        encik: { person: () => encik, file: 'encikhf', code: 'e1', body: /BakedMaterial/, self: { seed: 91, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.25, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.6, apart: 2, low: 0.24 }, mood: ['calm', 0.3] },
++        buddy: { person: () => buddy, file: 'buddyhf', code: 'b1', body: /material0/, self: { seed: 93, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.45, knit: 0.4, lift: 0.75, blink: 3.9, apart: 1.8, low: 0.2 }, mood: ['tired', 0.25] },
++        bunkmate: { person: () => bunkmate, file: 'buddyhf', code: 'k1', body: /material0/, self: { seed: 95, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.6, blink: 4.3, apart: 1.9, low: 0.22 }, mood: ['tired', 0.25] } } },
+       ready: () => (sergeant.ready && buddy.ready && ferryRiders.ready) || performance.now() - readyAt > 12000,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/masters/up/e2c2/parts/head.js b/masters/up/e2c2/parts/head.js
+index 4ab99afc..4b2bec66 100644
+--- a/masters/up/e2c2/parts/head.js
++++ b/masters/up/e2c2/parts/head.js
+@@ -96,7 +96,7 @@
+     /* v10.1: the bunk pocket is the whole room, so it needs the room's
+        models — the bunks, the two sleeper files — and the trees outside;
+        the cookhouse gets Chad's staff and his food warmers. */
+-    assets: ['admintee', 'encik2', 'bunkbed', 'sleeper', 'sleepanim',
++    assets: ['admintee', 'encik2', 'encikhf', 'e2c2faces', 'bunkbed', 'sleeper', 'sleepanim',
+              'tree1', 'tree2', 'tree3', 'tree4', 'cafestaff', 'foodwarmer',
+              'fbosling'],   // v14.16: the flagpole ghost (v10.8), declared
+ 
+diff --git a/masters/up/e2c2/parts/play.js b/masters/up/e2c2/parts/play.js
+index 2e46216a..38644baf 100644
+--- a/masters/up/e2c2/parts/play.js
++++ b/masters/up/e2c2/parts/play.js
+@@ -292,6 +292,8 @@
+     const readyAt = performance.now();
+     return (S = {
+       world, noteTex, blockers: blockers(),
++      /* THEIR FACES MOVE (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): his own models untouched, each face laid on its body while near enough to be read (src/faces/plain.mjs); what each feels on a line: masters/v34.0/faces/notes/e2c2.txt */
++      faced: { load: 'e2c2faces', secs: SECS, people: { encik: { person: () => encik, file: 'encikhf', code: 'e2', body: /BakedMaterial/, self: { seed: 91, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.25, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.6, apart: 2, low: 0.24 }, mood: ['calm', 0.3] } } },
+       ready: () => (encik.ready && seated.ready) || performance.now() - readyAt > 12000,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/masters/up/e2c5/parts/head.js b/masters/up/e2c5/parts/head.js
+index dab24646..07f657b6 100644
+--- a/masters/up/e2c5/parts/head.js
++++ b/masters/up/e2c5/parts/head.js
+@@ -108,7 +108,7 @@
+       vmKey: [0xffe2b4, 0.80]
+     },
+ 
+-    assets: ['encik2', 'admintee', 'botak', 'kamaz', 'tree1', 'tree2', 'tree3', 'tree4'],
++    assets: ['encik2', 'encikhf', 'buddyhf', 'e2c5faces', 'admintee', 'botak', 'kamaz', 'tree1', 'tree2', 'tree3', 'tree4'],
+ 
+     /* ONE BED, and it is e2c1's `campamb` rather than a new one. Both takes of
+        the sound generated for this chapter came back with 73 % and 81 % of
+diff --git a/masters/up/e2c5/parts/play.js b/masters/up/e2c5/parts/play.js
+index 8b652a56..bac730ef 100644
+--- a/masters/up/e2c5/parts/play.js
++++ b/masters/up/e2c5/parts/play.js
+@@ -424,6 +424,10 @@
+     const readyAt = performance.now();
+     return (S = {
+       world, noteTex, blockers: blockers(),
++      /* THEIR FACES MOVE (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): his own models untouched, each face laid on its body while near enough to be read (src/faces/plain.mjs); what each feels on a line: masters/v34.0/faces/notes/e2c5.txt */
++      faced: { load: 'e2c5faces', secs: SECS, people: {
++        encik: { person: () => encik, file: 'encikhf', code: 'e5', body: /BakedMaterial/, self: { seed: 91, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.25, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.6, apart: 2, low: 0.24 }, mood: ['calm', 0.3] },
++        store: { person: () => storeman, file: 'buddyhf', code: 'c5', body: /material0/, self: { seed: 95, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.6, blink: 4.3, apart: 1.9, low: 0.22 }, mood: ['polite', 0.2] } } },
+       ready: () => encik.ready || performance.now() - readyAt > 12000,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/masters/up/e3c4/parts/head.js b/masters/up/e3c4/parts/head.js
+index f54aee6f..478ceeeb 100644
+--- a/masters/up/e3c4/parts/head.js
++++ b/masters/up/e3c4/parts/head.js
+@@ -100,7 +100,7 @@
+       vmKey: [0xfff4e4, 0.66]
+     },
+ 
+-    assets: ['yinkeeper', 'yinghost', 'yinptg', 'yingirl', 'yinamulet', 'yinamuletlod', 'yinshelf', 'yinshelflod', 'yinskull',
++    assets: ['yinkeeper', 'yinkeeperhf', 'yinghost', 'yinptg', 'yingirl', 'yinamulet', 'yinamuletlod', 'yinshelf', 'yinshelflod', 'yinskull',
+              /* the merit film's temple (CP6): chapter 3's monk, Chad's Buddha, the Thai kit, the estate's block */
+              'monkshop', 'buddhahd', 'buddhalod', 'thaikit', 'hdb',
+              /* World H (CP7): chapter 3's shop by its own models (an asset is shared by key; its code is copied), CHAD'S
+diff --git a/masters/up/e3c4/parts/play_life.js b/masters/up/e3c4/parts/play_life.js
+index fa6fdf9e..88dc12d3 100644
+--- a/masters/up/e3c4/parts/play_life.js
++++ b/masters/up/e3c4/parts/play_life.js
+@@ -63,7 +63,8 @@
+ 
+     return (S = {
+       /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's face moves, on Chad's own model of him (src/faces/plain.mjs); what he feels on each line: masters/v34.0/faces/notes/e3c4.txt */
+-      faced: { load: 'e3c4faces', secs: SECS, people: { owner: { person: () => hLive.owner, file: 'ownerhf', code: 'ow4', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] } } },
++      faced: { load: 'e3c4faces', secs: SECS, people: { owner: { person: () => hLive.owner, file: 'ownerhf', code: 'ow4', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] },
++        keeper: { person: () => yLive.keeper, file: 'yinkeeperhf', code: 'yk4', body: /BakedMaterial/, self: { seed: 97, lead: 'right', shows: 0.75, hold: 0.5, smile: 0.45, frown: 0.35, knit: 0.3, lift: 0.6, blink: 4.7, apart: 2, low: 0.24 }, mood: ['polite', 0.25] } } },
+       world, blockers: blockers(),
+       ready: () => true,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+diff --git a/masters/up/e4c1/parts/a_twins.js b/masters/up/e4c1/parts/a_twins.js
+index aefcb73a..19e10361 100644
+--- a/masters/up/e4c1/parts/a_twins.js
++++ b/masters/up/e4c1/parts/a_twins.js
+@@ -1,7 +1,7 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, e4noi 81253cfd3e70, e4pong 5567e7c41d27, e4stall 8728ba661eec, firstmaster 56d590d6ea9e, fmshadow c072a33fde43, owner b3deea2bde72, sitangry 130e79f2281e, sitclap 422b4ecb973a, sitman 5237cab7f69a, sitshout 0fdfb75d81d6, sitwoman 11dc3a13767a, staffman ab438a8aa176 */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, e4noi 81253cfd3e70, e4pong 5567e7c41d27, e4stall 8728ba661eec, firstmaster 56d590d6ea9e, fmshadow c072a33fde43, noihf 5d0ac5969f5d, owner b3deea2bde72, ponghf f9a169e2eb06, sitangry 130e79f2281e, sitclap 422b4ecb973a, sitman 5237cab7f69a, sitshout 0fdfb75d81d6, sitwoman 11dc3a13767a, staffman ab438a8aa176 */
+     const TWINS41 = {
+       e4dog: { 0: [3990346950, [-0.29984435560167244, -0.7234717856379894, -1, 0.29984435560167244, 0.7234717856379894, 1], 2726, 2725, 3727, 3731, 17726, 8750, 17731, 8691, 17737, 8526, 17738, 8514, 17739, 8695, 17860, 8476, 17865, 8636, 17868, 8435, 18015, 8435, 18016, 8634] },
+       e4noi: { 0: [3993761516, [-0.40177617725150305, -1, -0.21131015961180455, 0.40177617725150305, 1, 0.21131015961180455]] },
+@@ -9,7 +9,9 @@
+       e4stall: { 0: [1890593977, [-0.543656727805414, -1, -0.2164372692037721, 0.543656727805414, 1, 0.2164372692037721]] },
+       firstmaster: { 0: [3789972988, [-0.5280312509537034, -1, -0.217169713431196, 0.5280312509537034, 1, 0.217169713431196]] },
+       fmshadow: { 0: [2674635946, [-0.5277871028778954, -1, -0.2161931211279641, 0.5277871028778954, 1, 0.2161931211279641]] },
++      noihf: { 0: [1885376053, [-0.09558397167882321, 0.6287423322244942, -0.027588732566301462, 0.09692678609576709, 0.8998077333903012, 0.14624469740897855]], 1: [153689364, [-0.12619403668324836, 0.6296273689992985, -0.06408886989959411, 0.12506485183263646, 0.9606616412854392, 0.2737510299996949]], 2: [1912030817, [-0.0553605761894589, 0.8207342753379925, 0.10074159978026674, 0.05499435407574694, 0.8495437482833339, 0.1273537400433363]] },
+       owner: { 0: [2445750463, [-0.4846644489883114, -1, -0.21362956633198035, 0.4846644489883114, 1, 0.21362956633198035]] },
++      ponghf: { 0: [2452480932, [-0.0925321207312235, 0.6028626361888485, -0.002563554795983764, 0.0902127140110477, 0.8872646259956664, 0.15845210119937742]], 1: [1032526414, [-0.11175878170110173, 0.624011963255715, -0.049592577898495416, 0.11099581896420178, 0.9230628376110107, 0.27689443647572254]], 2: [3892951340, [-0.053285317545091096, 0.8053529465620899, 0.11319315164647357, 0.05236976226081118, 0.8352000488296152, 0.13879818109683523]] },
+       sitangry: { 0: [2447095416, [-0.8899649381637573, 0.04797401651740074, -0.08567901700735092, 0.8900150060653687, 1.75969398021698, 0.14282923936843872]], 1: [4051207144, [-0.19722753763198853, 0.07750266790390015, -0.11625708639621735, 0.19993747770786285, 1.0219385623931885, 0.14020228385925293]], 2: [2539264779, [-0.7100170254707336, 0.9420461654663086, -0.12221834808588028, 0.6774880886077881, 1.530840277671814, 0.15672647953033447]], 3: [2138444484, [-0.08612029254436493, 1.4639297723770142, -0.06889864802360535, 0.08791837841272354, 1.552598237991333, 0.060081418603658676]], 4: [1056541192, [-0.05429799109697342, 1.641102910041809, 0.10170400142669678, 0.05429799109697342, 1.6611756086349487, 0.11912606656551361]], 5: [821092696, [-0.2407316118478775, -0.0019177199574187398, -0.1128278449177742, 0.23984767496585846, 0.11986572295427322, 0.2075314223766327]], 6: [2037672439, [-0.08877939730882645, 1.5673631429672241, -0.09032031148672104, 0.0921061784029007, 1.780165672302246, 0.10956963151693344]] },
+       sitclap: { 0: [452456358, [-0.8338417410850525, 0.01214365940541029, -0.08638941496610641, 0.8339315056800842, 1.7354273796081543, 0.16521891951560974]], 1: [725764796, [-0.23123285174369812, 0.10373689234256744, -0.10207351297140121, 0.22923745214939117, 0.9884051084518433, 0.12642045319080353]], 2: [2104646748, [-0.15051861107349396, 1.3417099714279175, -0.07094164937734604, 0.14883379638195038, 1.502066969871521, 0.13619694113731384]], 3: [535460434, [-0.654100775718689, 0.8986419439315796, -0.09640537202358246, 0.654200553894043, 1.505486249923706, 0.17077282071113586]], 4: [3877049275, [-0.20954614877700806, 0.00020942999981343746, -0.09056348353624344, 0.20954611897468567, 0.13415679335594177, 0.14248718321323395]], 5: [2956946601, [-0.055328208953142166, 1.6156569719314575, 0.1207602247595787, 0.05505051836371422, 1.6368736028671265, 0.13882574439048767]], 6: [4066865799, [-0.10089953988790512, 1.5326188802719116, -0.06986488401889801, 0.1007857397198677, 1.7639355659484863, 0.15440893173217773]] },
+       sitman: { 0: [3400012517, [-0.6823328348643453, -1, -0.17676320688497574, 0.6823328348643453, 1, 0.17676320688497574]] },
+diff --git a/masters/up/e4c1/parts/head_words.js b/masters/up/e4c1/parts/head_words.js
+index 90366611..3bc26349 100644
+--- a/masters/up/e4c1/parts/head_words.js
++++ b/masters/up/e4c1/parts/head_words.js
+@@ -52,7 +52,7 @@
+     /* (v24.15, Chad's models: Pong, Pa Noi, the woman at the stall and the presence are his own — `e4pong` and `e4noi`
+        are his files under the stand-ins' keys, `e4stall` replaces `e4joy`, and `e4ghost`, his old woman, replaces episode
+        1's `granny`; nothing in the chapter is a stand-in for a person any more) */
+-    assets: ['firstmaster', 'ponghf', 'e4c1faces', 'fmshadow', 'e4sky', 'e4pong', 'e4noi', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4ghostjar', 'e4pickup', 'e4nangkwak', 'e4phrangan', 'e4takrut', 'e4phayant',
++    assets: ['firstmaster', 'ponghf', 'noihf', 'e4c1faces', 'fmshadow', 'e4sky', 'e4pong', 'e4noi', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4ghostjar', 'e4pickup', 'e4nangkwak', 'e4phrangan', 'e4takrut', 'e4phayant',
+              'e4bamboo', 'e4takhian', 'e4raintree', 'e4mango', 'e4raintreehd', 'e4mangohd', 'e4buffalo', 'e4sandalsa', 'e4sandalsb', 'e4rahu', 'e4sedan', 'e4truck', 'e4suv', 'e4sedanfar', 'e4truckfar', 'e4suvfar', 'e4moto',
+              'e4seat', 'owner', 'sitman', 'sitclap', 'sitshout',
+              'e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4meedmor', 'e4bucha', 'e4takrutsm', 'filmlaptop',
+diff --git a/masters/up/e4c1/parts/play_life.js b/masters/up/e4c1/parts/play_life.js
+index ed41a37d..6cfcc3e7 100644
+--- a/masters/up/e4c1/parts/play_life.js
++++ b/masters/up/e4c1/parts/play_life.js
+@@ -95,7 +95,8 @@
+     return (S = {
+       world, noteTex, blockers: blockers(), groundAt,
+       /* PONG'S FACE MOVES (31 Dec 2026; Chad's R170, R307, R377): his own model untouched, his face laid on whichever of his three bodies is drawn: in the car, in the yard, in the room (src/faces/plain.mjs); what he feels on a line: masters/v34.0/faces/notes/e4c1.txt */
+-      faced: { load: 'e4c1faces', secs: SECS, people: { pong: { person: () => { for (const P of [cast.pongCab, cast.pongR, cast.pong]) { if (!P || !P.ready || !P.group) continue; let on = true; for (let q = P.group; q; q = q.parent) if (!q.visible) { on = false; break; } if (on) return P; } return cast.pong; }, file: 'ponghf', code: 'pg1', body: /BakedMaterial/, self: { seed: 73, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.45, frown: 0.45, knit: 0.4, lift: 0.75, blink: 4.1, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] } } },
++      faced: { load: 'e4c1faces', secs: SECS, people: { pong: { person: () => { for (const P of [cast.pongCab, cast.pongR, cast.pong]) { if (!P || !P.ready || !P.group) continue; let on = true; for (let q = P.group; q; q = q.parent) if (!q.visible) { on = false; break; } if (on) return P; } return cast.pong; }, file: 'ponghf', code: 'pg1', body: /BakedMaterial/, self: { seed: 73, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.45, frown: 0.45, knit: 0.4, lift: 0.75, blink: 4.1, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] },
++        noi: { person: () => (cast.noiR && cast.noiR.ready && cast.noiR.group && cast.noiR.group.visible && worldR.visible ? cast.noiR : cast.noi), file: 'noihf', code: 'pn1', body: /BakedMaterial/, self: { seed: 99, lead: 'left', shows: 0.75, hold: 0.5, smile: 0.45, frown: 0.35, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.1, low: 0.26 }, mood: ['polite', 0.25] } } },
+       ready: () => true,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/masters/v26.0/parts/a_head.js b/masters/v26.0/parts/a_head.js
+index 1f72519b..8f080302 100644
+--- a/masters/v26.0/parts/a_head.js
++++ b/masters/v26.0/parts/a_head.js
+@@ -311,7 +311,7 @@
+       'e4devbm', 'e4devbf', 'e4devc', 'e4devcm', 'e4devcf', 'e4devch', 'e4devd', 'e4devdm', 'e4devdf', 'e4deve',
+       'e4devem', 'e4devef', 'e4devf', 'e4devfm', 'e4devff', 'e4devfh', 'e4devg', 'e4devgm', 'e4devgf', 'e4devh',
+       'e4devhm', 'e4devhf', 'e4girl', 'e4girlm', 'e4girlf', 'e4boy', 'e4boym', 'e4boyf', 'e4monkb', 'e4monkbm',
+-      'e4monkbf', 'e4monkc', 'e4monkcm', 'e4monkcf', 'pho', 'phof', 'w3baisri', 'w3naga', 'w3wheel', 'w3parasol',
++      'e4monkbf', 'e4monkc', 'e4monkcm', 'e4monkcf', 'pho', 'phohf', 'tonhf', 'e4c3faces', 'phof', 'w3baisri', 'w3naga', 'w3wheel', 'w3parasol',
+       'w3tower', 'w3candle', 'w3fan', 'w3nagastaff', 'w3pewter', 'w3purple', 'w3fruit', 'w3sweets', 'w3khantok',
+       'w3puff', 'w3chair', 'w3lowtable', 'w3bench', 'w3sofa', 'w3petalsteel', 'w3smallbaisri', 'w3candlemid',
+       'w3candlesmall', 'w3kratip', 'w3chicken', 'w3coconut', 'w3soda', 'w3water', 'w3matroll', 'w3shirt', 'w3chrys',
+diff --git a/masters/v26.0/parts/a_twins.js b/masters/v26.0/parts/a_twins.js
+index 00579a31..478081d9 100644
+--- a/masters/v26.0/parts/a_twins.js
++++ b/masters/v26.0/parts/a_twins.js
+@@ -1,7 +1,7 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4bench a96126444363, e4benchf f99f7a3d354c, e4benchh deca7d104394, e4benchm 1b572cdb529e, e4boy 80c76f8d634e, e4boyf 4ac5e36b357f, e4boym 11955a1ba8b6, e4dancera ace6e64ff5ae, e4danceraf fc1c123ec664, e4danceram 86b75d23e6c7, e4dancerb 5aa24cd5f6da, e4dancerbf 0523a61253c3, e4dancerbm c3ac54d24308, e4deva ed9187d902ac, e4devaf 20f56cd156ac, e4devah da2c2dffaa87, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devc e042ece5322d, e4devcf 685a049d5878, e4devch 175715221114, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devef f2c951b29437, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devff 128959b0087a, e4devfh cf8e0a3ccafd, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhf bb856be12047, e4devhm 1429577ea2e8, e4girl 4e8948090253, e4girlf 2fab3c8d4c18, e4girlm 6265e21c6fea, e4hermita 43a3785c4f29, e4hermitaf e111daa5f270, e4hermitah 42872c5f57fb, e4hermitam 5ec589546f94, e4hermitb 515dd4b6d83c, e4hermitbf 81c5fe5415e2, e4hermitbh 0d6cbcad1630, e4hermitbm c41591857f00, e4monkb 9442fd6e440e, e4monkbf 447ac109829e, e4monkbm d831cb16fb14, e4monkc 1d29f7fb7a95, e4monkcf aca452c5e6ca, e4monkcm 4422e4351696, e4red b3eb52ae941e, e4redf 4c70e393dcb0, e4redh 2a5a7f8150de, e4redm 50a14f95493b, e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, e4white 2a27c0672e14, e4whitef 13e1d2adefb3, e4whiteh 6c34bdc1fd6d, e4whitem 6a16de45c894, monkrow 5902226e05ee, monkshop 3b09bef7de18, pho df95bef025b1, phof 2cf9f5a624fb */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4bench a96126444363, e4benchf f99f7a3d354c, e4benchh deca7d104394, e4benchm 1b572cdb529e, e4boy 80c76f8d634e, e4boyf 4ac5e36b357f, e4boym 11955a1ba8b6, e4dancera ace6e64ff5ae, e4danceraf fc1c123ec664, e4danceram 86b75d23e6c7, e4dancerb 5aa24cd5f6da, e4dancerbf 0523a61253c3, e4dancerbm c3ac54d24308, e4deva ed9187d902ac, e4devaf 20f56cd156ac, e4devah da2c2dffaa87, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devc e042ece5322d, e4devcf 685a049d5878, e4devch 175715221114, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devef f2c951b29437, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devff 128959b0087a, e4devfh cf8e0a3ccafd, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhf bb856be12047, e4devhm 1429577ea2e8, e4girl 4e8948090253, e4girlf 2fab3c8d4c18, e4girlm 6265e21c6fea, e4hermita 43a3785c4f29, e4hermitaf e111daa5f270, e4hermitah 42872c5f57fb, e4hermitam 5ec589546f94, e4hermitb 515dd4b6d83c, e4hermitbf 81c5fe5415e2, e4hermitbh 0d6cbcad1630, e4hermitbm c41591857f00, e4monkb 9442fd6e440e, e4monkbf 447ac109829e, e4monkbm d831cb16fb14, e4monkc 1d29f7fb7a95, e4monkcf aca452c5e6ca, e4monkcm 4422e4351696, e4red b3eb52ae941e, e4redf 4c70e393dcb0, e4redh 2a5a7f8150de, e4redm 50a14f95493b, e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, e4white 2a27c0672e14, e4whitef 13e1d2adefb3, e4whiteh 6c34bdc1fd6d, e4whitem 6a16de45c894, monkrow 5902226e05ee, monkshop 3b09bef7de18, pho df95bef025b1, phof 2cf9f5a624fb, phohf d328ea71fc10, tonhf c6e9fd715291 */
+     const TWINS43 = {
+       e4bench: { 0: [2887969857, [-0.5083773308511612, -1, -0.20264290292062137, 0.5083773308511612, 1, 0.20264290292062137]] },
+       e4benchf: { 0: [3689562139, [-0.5065462202826014, -1, -0.2021546067690054, 0.5065462202826014, 1, 0.2021546067690054]] },
+@@ -75,6 +75,8 @@
+       monkrow: { 0: [2290366499, [-0.48783837397381513, -1, -0.2401196325571459, 0.48783837397381513, 1, 0.2401196325571459]] },
+       monkshop: { 0: [1523767200, [-0.4883266701254311, -1, -0.24097415082247384, 0.4883266701254311, 1, 0.24097415082247384]] },
+       pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
+-      phof: { 0: [3677421166, [-0.6472975859859005, -1, -0.2108218634601886, 0.6349681081575976, 0.7405621509445479, 0.24597918637653737]], 1: [3381445505, [-0.6470534379100925, -0.13147373882259591, -0.15076143681142612, 0.6472975859859005, 1, 0.20398571733756524]], 2: [972335369, [-0.2782372508926664, -0.793084505752739, -0.24597918637653737, 0.3645435956907865, 0.195684682760094, 0.24512466811120945]] }
++      phof: { 0: [3677421166, [-0.6472975859859005, -1, -0.2108218634601886, 0.6349681081575976, 0.7405621509445479, 0.24597918637653737]], 1: [3381445505, [-0.6470534379100925, -0.13147373882259591, -0.15076143681142612, 0.6472975859859005, 1, 0.20398571733756524]], 2: [972335369, [-0.2782372508926664, -0.793084505752739, -0.24597918637653737, 0.3645435956907865, 0.195684682760094, 0.24512466811120945]] },
++      phohf: { 0: [1774952062, [-0.1064485610522782, 0.6371654408398694, -0.029541917172765282, 0.09155552842799158, 0.9302957243568224, 0.15051728873561815]], 1: [4268499660, [-0.12649922177800832, 0.6584978789635917, -0.05587939085055086, 0.11331522568437756, 0.9860530411694692, 0.27155369731742296]], 2: [769569748, [-0.05859553819391461, 0.8494521927549059, 0.10025330362865079, 0.046449171422467725, 0.8774376659443953, 0.12491225928525651]] },
++      tonhf: { 0: [463191435, [-0.09057893612475967, 0.6287423322244942, -0.024292733542893765, 0.08423108615375226, 0.9001434369945371, 0.1348918118839076]], 1: [4089231315, [-0.12652974028748437, 0.6283761101107826, -0.08102664265877255, 0.1205786309396649, 0.9652088991973631, 0.2673726615192115]], 2: [527516738, [-0.053743095187231055, 0.8302255317850277, 0.08981597338785974, 0.04815820795312357, 0.8511307107760857, 0.11279641102328562]] }
+     };
+ 
+diff --git a/masters/v26.0/parts/y_stage.js b/masters/v26.0/parts/y_stage.js
+index 5fa4651a..bd5cfe0c 100644
+--- a/masters/v26.0/parts/y_stage.js
++++ b/masters/v26.0/parts/y_stage.js
+@@ -1192,9 +1192,16 @@
+       minX: Math.min(...KEEP_MORNING_BOXES.map(q => q.minX)), maxX: Math.max(...KEEP_MORNING_BOXES.map(q => q.maxX)),
+       minZ: Math.min(...KEEP_MORNING_BOXES.map(q => q.minZ)), maxZ: Math.max(...KEEP_MORNING_BOXES.map(q => q.maxZ)) };
+     const KEEP_MORNING_PH = new Set(['dawn', 'hall', 'knelt', 'told', 'breath', 'taught', 'decide']);
++    /* WHOSE FACE MOVES (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): of somebody drawn by several bodies, near and far, the one the face is made for, by itself; and while it is played that body stands (src/faces/plain.mjs `person`, `stands`) */
++    const faceBodies = new Map(), faceBody = (P, i) => { if (!P || !P.ready || !P.lv || !P.lv[i] || !P.lv[i].length) return null; let q = faceBodies.get(P); if (!q) faceBodies.set(P, q = { get ready() { return P.ready; }, group: P.group, head: P.head, model: { traverse: (f) => { for (const m of P.lv[i]) f(m); for (const b in P.bone) f(P.bone[b]); }, add: (m) => P.model.add(m) } }); return q; },
++      faceStands = (P, i) => (on) => { if (!P) return; if (on) { if (!P.fzOn) { P.fzOn = true; P.fz0 = P.force; } P.force = i; } else if (P.fzOn) { P.fzOn = false; P.force = P.fz0 == null ? null : P.fz0; } };
+     return (S = {
+       world, noteTex, blockers: blockers(),
+       ready: () => true,
++      /* (what each feels on a line: masters/v34.0/faces/notes/e4c3.txt; Grandmaster Pho unlit but for his robe, as he is) */
++      faced: { load: 'e4c3faces', secs: SECS, unlit: { pho: phoLook }, people: {
++        pho: { person: () => faceBody(cast.phoH && cast.phoH.group && cast.phoH.group.visible ? cast.phoH : cast.pho, 1), stands: (on) => faceStands(cast.phoH && cast.phoH.group && cast.phoH.group.visible ? cast.phoH : cast.pho, 1)(on), file: 'phohf', code: 'ph3', body: /\(face and hands\)$/, self: { seed: 3, lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.28, side: 0.7, head: 0.4 }, mood: ['calm', 0.3] },
++        ton: { person: () => faceBody(cast.ton, 0), stands: (on) => faceStands(cast.ton, 0)(on), file: 'tonhf', code: 'tn3', body: /Material_0/, self: { seed: 81, lead: 'left', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.4, knit: 0.35, lift: 0.75, blink: 4.0, apart: 1.8, low: 0.2 }, mood: ['polite', 0.25] } } },
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,
+diff --git a/masters/v28.0/parts/a_head.js b/masters/v28.0/parts/a_head.js
+index 2cbbbb4f..7e6987e9 100644
+--- a/masters/v28.0/parts/a_head.js
++++ b/masters/v28.0/parts/a_head.js
+@@ -239,7 +239,7 @@
+          Chad's word, R88: "Remove the peacock feather fan from pho's hand in the final cutscene"); the holy-water bowls,
+          chapter 4's; and the seven Yin pieces of chapter 1, other men's pieces of the same kinds in the collector's
+          rows (the plan's 9.4) */
+-      'pho', 'e4ton', 'e4tonm', 'e4tonf', 'e4tonh', 'w3pholap', 'w4waterbowl', 'w4bigbowl',
++      'pho', 'phohf', 'tonhf', 'collectorhf', 'junhf', 'e4c5faces', 'e4ton', 'e4tonm', 'e4tonf', 'e4tonh', 'w3pholap', 'w4waterbowl', 'w4bigbowl',
+       'e4kuman', 'e4ngang', 'e4tani', 'e4phraioil', 'e4phraitab', 'e4praicase', 'e4tanitab',
+       /* TODO-WORLD, when each is cast (the plan's 9): Grandmaster Pho (`pho`) and Ton (`e4ton`), each a declared reuse in
+          the episode (reuseInEpisode); Jun, Mr Koh, the collector, the nine, the Naga; the things of the home and the room */
+diff --git a/masters/v28.0/parts/a_twins.js b/masters/v28.0/parts/a_twins.js
+index 169fb73c..3ad4aac7 100644
+--- a/masters/v28.0/parts/a_twins.js
++++ b/masters/v28.0/parts/a_twins.js
+@@ -1,12 +1,14 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, p5collector 5f895cb7b582, p5jun d1a3b5c4a8ac, p5junh 1f9db33aaa6d, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohh 18b67fb2453f, p5kohm 6046873dcd07, p5pho 8a60154bb391, p5praicome 3b3b386e81ca, p5praiheavy 8eafd164574d, p5praihide bab71be593d9, p5zavier a7cd8b3b2994, p5zavierh d05886dd081b, pho df95bef025b1 */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: collectorhf efab38f19c2e, e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, junhf af654d141fdf, p5collector 5f895cb7b582, p5jun d1a3b5c4a8ac, p5junh 1f9db33aaa6d, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohh 18b67fb2453f, p5kohm 6046873dcd07, p5pho 8a60154bb391, p5praicome 3b3b386e81ca, p5praiheavy 8eafd164574d, p5praihide bab71be593d9, p5zavier a7cd8b3b2994, p5zavierh d05886dd081b, pho df95bef025b1, phohf d328ea71fc10, tonhf c6e9fd715291 */
+     const TWINS45 = {
++      collectorhf: { 0: [659689120, [-0.09167760246589557, 0.6126285592211677, 0.01696829126865444, 0.09314249092074343, 0.9249244666890469, 0.16602069154942473]], 1: [2514954655, [-0.10876796777245398, 0.611743522446364, -0.044343394268623916, 0.11090426343577377, 0.9092074343089083, 0.28614154484694976]], 2: [845028301, [-0.05459761345255897, 0.8122501297036652, 0.1141087069307535, 0.056581316568498796, 0.8466750083925901, 0.13852351451155126]] },
+       e4ton: { 0: [3819510698, [-0.489547410504471, -1, -0.1773735770744957, 0.489547410504471, 1, 0.1773735770744957]] },
+       e4tonf: { 0: [3001501579, [-0.488814966277047, -1, -0.1762749107333598, 0.488814966277047, 1, 0.1762749107333598]] },
+       e4tonh: { 0: [2433977943, [-0.489547410504471, -1, -0.1773735770744957, 0.489547410504471, 0.6974700155644399, 0.1773735770744957]], 1: [363225683, [-0.1478316599017304, 0.5929746391186255, -0.13769951475569933, 0.11792352061525316, 1, 0.1348918118839076]] },
+       e4tonm: { 0: [3175439947, [-0.489547410504471, -1, -0.1770073549607837, 0.489547410504471, 1, 0.1770073549607837]] },
++      junhf: { 0: [2981466596, [-0.10046693319498276, 0.6258125553147984, -0.009399700918607135, 0.09765923032319102, 0.9145481734672078, 0.14160588396862697]], 1: [2970097768, [-0.12451551866206853, 0.6377147740104375, -0.05450605792413098, 0.12091433454390088, 0.967040009765923, 0.27228614154484687]], 2: [1499889372, [-0.056581316568498796, 0.8296151615955076, 0.09811700796533097, 0.05423139133884701, 0.859370708334605, 0.12234870448927275]] },
+       p5collector: { 0: [3370628619, [-0.5971251564073611, -1, -0.17432172612689598, 0.5971251564073611, 1, 0.17432172612689598]] },
+       p5jun: { 0: [1519760058, [-0.7423932615131077, -1, -0.1944639423810541, 0.7423932615131077, 1, 0.1944639423810541]] },
+       p5junh: { 0: [896617956, [-0.7422711874752037, -1, -0.1945860164189581, 0.7422711874752037, 1, 0.1945860164189581]] },
+@@ -20,6 +22,8 @@
+       p5praihide: { 0: [3195687047, [-0.5032502212591937, -1, -0.15588854640339367, 0.5032502212591937, 1, 0.15588854640339367]] },
+       p5zavier: { 0: [2789046071, [-0.4938200018311106, -1, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]] },
+       p5zavierh: { 0: [2031243741, [-0.4938200018311106, -1, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]] },
+-      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] }
++      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
++      phohf: { 0: [1774952062, [-0.1064485610522782, 0.6371654408398694, -0.029541917172765282, 0.09155552842799158, 0.9302957243568224, 0.15051728873561815]], 1: [4268499660, [-0.12649922177800832, 0.6584978789635917, -0.05587939085055086, 0.11331522568437756, 0.9860530411694692, 0.27155369731742296]], 2: [769569748, [-0.05859553819391461, 0.8494521927549059, 0.10025330362865079, 0.046449171422467725, 0.8774376659443953, 0.12491225928525651]] },
++      tonhf: { 0: [463191435, [-0.09057893612475967, 0.6287423322244942, -0.024292733542893765, 0.08423108615375226, 0.9001434369945371, 0.1348918118839076]], 1: [4089231315, [-0.12652974028748437, 0.6283761101107826, -0.08102664265877255, 0.1205786309396649, 0.9652088991973631, 0.2673726615192115]], 2: [527516738, [-0.053743095187231055, 0.8302255317850277, 0.08981597338785974, 0.04815820795312357, 0.8511307107760857, 0.11279641102328562]] }
+     };
+ 
+diff --git a/masters/v28.0/parts/d_play.js b/masters/v28.0/parts/d_play.js
+index cfaed8cb..41391a0f 100644
+--- a/masters/v28.0/parts/d_play.js
++++ b/masters/v28.0/parts/d_play.js
+@@ -87,8 +87,17 @@
+       S = null;
+     }
+ 
++    /* WHOSE FACE MOVES (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): of somebody drawn by several bodies, near and far, the one the face is made for, by itself; and while it is played that body stands (src/faces/plain.mjs `person`, `stands`) */
++    const faceBodies = new Map(), faceBody = (P, i) => { if (!P || !P.ready || !P.lv || !P.lv[i] || !P.lv[i].length) return null; let q = faceBodies.get(P); if (!q) faceBodies.set(P, q = { get ready() { return P.ready; }, group: P.group, head: P.head, model: { traverse: (f) => { for (const m of P.lv[i]) f(m); for (const b in P.bone) f(P.bone[b]); }, add: (m) => P.model.add(m) } }); return q; },
++      faceStands = (P, i) => (on) => { if (!P) return; if (on) { if (!P.fzOn) { P.fzOn = true; P.fz0 = P.force; } P.force = i; } else if (P.fzOn) { P.fzOn = false; P.force = P.fz0 == null ? null : P.fz0; } };
+     return (S = {
+       world, noteTex, blockers: blockers(),
++      /* (what each feels on a line: masters/v34.0/faces/notes/e4c5.txt; Grandmaster Pho unlit but for his robe, as he is) */
++      faced: { load: 'e4c5faces', secs: SECS, unlit: { pho: phoLook }, people: {
++        pho: { person: () => (cast.phoS && cast.phoS.group && cast.phoS.group.visible ? cast.phoS : cast.pho), file: 'phohf', code: 'ph5', body: /\(face and hands\)$/, self: { seed: 3, lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.28, side: 0.7, head: 0.4 }, mood: ['calm', 0.3] },
++        ton: { person: () => faceBody(cast.ton, 0), stands: (on) => faceStands(cast.ton, 0)(on), file: 'tonhf', code: 'tn5', body: /Material_0/, self: { seed: 81, lead: 'left', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.4, knit: 0.35, lift: 0.75, blink: 4.0, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] },
++        col: { person: () => cast.col, file: 'collectorhf', code: 'co5', body: /Material_0/, self: { most: [['jawOpen', 0.28], ['mouthFunnel', 0.34], ['mouthPucker', 0.34]], seed: 83, lead: 'right', shows: 0.75, hold: 0.5, smile: 0.3, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.8, apart: 2, low: 0.28 }, mood: ['worried', 0.35] },
++        jun: { person: () => faceBody(cast.jun, 0), stands: (on) => faceStands(cast.jun, 0)(on), file: 'junhf', code: 'ju5', body: /Material_0/, self: { seed: 101, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.4, knit: 0.35, lift: 0.75, blink: 3.8, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] } } },
+       /* TODO-WORLD: true only once every body is ready and no model is still being unpacked, so all of it is done under
+          the curtain and warmed before the black lifts (chapter 4's R51; v14.15) */
+       ready: () => worldReady(),
+diff --git a/masters/v34.0/faces/chapters/e3c4.json b/masters/v34.0/faces/chapters/e3c4.json
+index 66772d42..2de428fe 100644
+--- a/masters/v34.0/faces/chapters/e3c4.json
++++ b/masters/v34.0/faces/chapters/e3c4.json
+@@ -12,6 +12,12 @@
+    "glb": "monkhf",
+    "marks": "masters/v34.0/faces/rig/eyes/monk-lm.npy",
+    "mouth": "0.8"
++  },
++  "yin": {
++   "lines": "yk",
++   "glb": "yinkeeperhf",
++   "marks": "masters/v34.0/faces/rig/eyes/yinkeeper-lm.npy",
++   "mouth": "0.85"
+   }
+  }
+-}
+\ No newline at end of file
++}
+diff --git a/masters/v34.0/faces/chapters/e4c1.json b/masters/v34.0/faces/chapters/e4c1.json
+index 4913b800..b2ae7cdf 100644
+--- a/masters/v34.0/faces/chapters/e4c1.json
++++ b/masters/v34.0/faces/chapters/e4c1.json
+@@ -6,6 +6,12 @@
+    "glb": "ponghf",
+    "marks": "masters/v34.0/faces/rig/eyes/pong-lm.npy",
+    "mouth": "0.85"
++  },
++  "noi": {
++   "lines": "pn",
++   "glb": "noihf",
++   "marks": "masters/v34.0/faces/rig/eyes/noi-lm.npy",
++   "mouth": "0.85"
+   }
+  }
+ }
+diff --git a/masters/v34.0/faces/chapters/e4c3.json b/masters/v34.0/faces/chapters/e4c3.json
+index 233ac6b2..fbc7a365 100644
+--- a/masters/v34.0/faces/chapters/e4c3.json
++++ b/masters/v34.0/faces/chapters/e4c3.json
+@@ -9,7 +9,7 @@
+   },
+   "ton": {
+    "lines": "tn",
+-   "glb": "p43tonhf",
++   "glb": "tonhf",
+    "marks": "masters/v34.0/faces/rig/eyes/ton-lm.npy",
+    "mouth": "0.85"
+   }
+diff --git a/masters/v34.0/faces/chapters/e4c5.json b/masters/v34.0/faces/chapters/e4c5.json
+index 5232b374..429e5cb0 100644
+--- a/masters/v34.0/faces/chapters/e4c5.json
++++ b/masters/v34.0/faces/chapters/e4c5.json
+@@ -9,15 +9,21 @@
+   },
+   "ton": {
+    "lines": "tn",
+-   "glb": "p43tonhf",
++   "glb": "tonhf",
+    "marks": "masters/v34.0/faces/rig/eyes/ton-lm.npy",
+    "mouth": "0.85"
+   },
+   "collector": {
+    "lines": "co",
+-   "glb": "p45collhf",
++   "glb": "collectorhf",
+    "marks": "masters/v34.0/faces/rig/eyes/collector-lm.npy",
+    "mouth": "0.85"
++  },
++  "jun": {
++   "lines": "ju",
++   "glb": "junhf",
++   "marks": "masters/v34.0/faces/rig/eyes/jun-lm.npy",
++   "mouth": "0.85"
+   }
+  }
+-}
+\ No newline at end of file
++}
+diff --git a/masters/v34.0/faces/data/e3c4-lipmarks.json b/masters/v34.0/faces/data/e3c4-lipmarks.json
+index a6a2482a..945d4aed 100644
+--- a/masters/v34.0/faces/data/e3c4-lipmarks.json
++++ b/masters/v34.0/faces/data/e3c4-lipmarks.json
+@@ -1 +1,5 @@
+-{"owner": {"blink": [0, 0], "lookX": [0, 0], "lookY": [0, 0], "browDownLeft": [-0.124, -0.075], "browDownRight": [-0.124, -0.1], "browInnerUpLeft": [0.1, 0.075], "browInnerUpRight": [0.1, 0.075], "browOuterUpLeft": [0.124, 0.075], "browOuterUpRight": [0.1, 0.05], "cheekPuffLeft": [0.1, 0.498], "cheekPuffRight": [-0.075, 0.398], "cheekSquintLeft": [0.224, 0.224], "cheekSquintRight": [0.149, 0.149], "eyeSquintLeft": [0, 0], "eyeSquintRight": [0, 0], "eyeWideLeft": [0, 0], "eyeWideRight": [-0.025, 0], "jawForward": [-0.349, -1.967], "jawLeft": [0.025, 0.324], "jawOpen": [-2.067, -33.114], "jawRight": [0.05, 0.423], "mouthClose": [0, 36.899], "mouthDimpleLeft": [0.1, 0.224], "mouthDimpleRight": [0.149, 0.149], "mouthFrownLeft": [-0.423, -0.373], "mouthFrownRight": [-0.398, -0.398], "mouthFunnel": [5.353, -8.565], "mouthLeft": [0.921, 1.519], "mouthLowerDownLeft": [-0.025, -3.511], "mouthLowerDownRight": [-0.075, -3.262], "mouthPressLeft": [-0.174, 1.17], "mouthPressRight": [-0.075, 1.021], "mouthPucker": [0.224, -0.199], "mouthRight": [0.971, 1.494], "mouthRollLower": [0.124, 5.179], "mouthRollUpper": [0.697, 0.697], "mouthShrugLower": [0.324, 7.345], "mouthShrugUpper": [5.502, 0.05], "mouthSmileLeft": [1.967, 1.967], "mouthSmileRight": [1.743, 1.743], "mouthStretchLeft": [-0.075, 0.1], "mouthStretchRight": [-0.025, 0.025], "mouthUpperUpLeft": [4.606, 0.324], "mouthUpperUpRight": [3.909, 0.349], "noseSneerLeft": [3.959, 0.622], "noseSneerRight": [3.511, 0.573], "nostrilWideLeft": [0, 0], "nostrilWideRight": [0, 0], "browWorryRight": [0, 0], "browOuterDownRight": [0, 0], "browWorryLeft": [0, 0], "browOuterDownLeft": [0, 0], "foldNasoLeft": [0, 0], "foldNasoRight": [0, 0], "foldFrownLeft": [0, 0], "foldFrownRight": [0, 0], "foldGlabLeft": [0, 0], "foldGlabRight": [0, 0], "foldBrowIn": [0, 0], "foldBrowOutLeft": [0, 0], "foldBrowOutRight": [0, 0], "foldCrowLeft": [0, 0], "foldCrowRight": [0, 0], "foldNoseLeft": [0, 0], "foldNoseRight": [0, 0], "foldChin": [0, 0], "foldUnderRight": [0, 0], "foldUnderLeft": [0, 0], "lipMeet0": [0, 0], "lipMeet1": [0, 0], "lipMeet2": [0.448, -0.448], "lipMeet3": [0, 0], "lipMeet4": [0, 0]}, "monk": {"blink": [0, 0], "lookX": [0, 0], "lookY": [0, 0], "browDownLeft": [-0.106, -0.08], "browDownRight": [-0.106, -0.08], "browInnerUpLeft": [0.16, 0.106], "browInnerUpRight": [0.133, 0.106], "browOuterUpLeft": [0.16, 0.106], "browOuterUpRight": [0.133, 0.08], "cheekPuffLeft": [0.266, 0.399], "cheekPuffRight": [0.08, 0.186], "cheekSquintLeft": [0.372, 0.372], "cheekSquintRight": [0.239, 0.239], "eyeSquintLeft": [0, 0], "eyeSquintRight": [0, 0], "eyeWideLeft": [0, 0], "eyeWideRight": [0, 0], "jawForward": [-0.133, -1.489], "jawLeft": [0.053, 0.266], "jawOpen": [-3.244, -37.548], "jawRight": [0.08, 0.346], "mouthClose": [-0.186, 39.09], "mouthDimpleLeft": [0, 0.133], "mouthDimpleRight": [0.027, 0.08], "mouthFrownLeft": [-0.293, -0.16], "mouthFrownRight": [-0.213, -0.186], "mouthFunnel": [5.451, -9.972], "mouthLeft": [0.532, 1.223], "mouthLowerDownLeft": [0, -3.803], "mouthLowerDownRight": [-0.053, -3.537], "mouthPressLeft": [-0.133, 1.303], "mouthPressRight": [-0.08, 1.17], "mouthPucker": [0.08, -0.957], "mouthRight": [0.585, 1.197], "mouthRollLower": [0.452, 7.1], "mouthRollUpper": [0.505, 0.505], "mouthShrugLower": [0.399, 7.18], "mouthShrugUpper": [5.77, -0.027], "mouthSmileLeft": [2.048, 2.048], "mouthSmileRight": [1.808, 1.808], "mouthStretchLeft": [0, 0.266], "mouthStretchRight": [0, 0.16], "mouthUpperUpLeft": [4.946, 0.293], "mouthUpperUpRight": [4.175, 0.319], "noseSneerLeft": [4.361, 0.691], "noseSneerRight": [3.776, 0.665], "nostrilWideLeft": [-0.027, 0], "nostrilWideRight": [0, 0], "browWorryRight": [0.053, 0], "browOuterDownRight": [0, 0], "browWorryLeft": [0.053, 0], "browOuterDownLeft": [0, 0], "foldNasoLeft": [0, 0], "foldNasoRight": [0, 0], "foldFrownLeft": [0, 0], "foldFrownRight": [0, 0], "foldGlabLeft": [0, 0], "foldGlabRight": [0, 0], "foldBrowIn": [0, 0], "foldBrowOutLeft": [0, 0], "foldBrowOutRight": [0, 0], "foldCrowLeft": [0, 0], "foldCrowRight": [0, 0], "foldNoseLeft": [0, 0], "foldNoseRight": [0, 0], "foldChin": [0, 0], "foldUnderRight": [0, 0], "foldUnderLeft": [0, 0], "lipMeet0": [0, 0], "lipMeet1": [0, 0], "lipMeet2": [0.479, -0.479], "lipMeet3": [0, 0], "lipMeet4": [0, 0]}}
+\ No newline at end of file
++{
++"owner": {"blink":[0,0],"lookX":[0,0],"lookY":[0,0],"browDownLeft":[-0.124,-0.075],"browDownRight":[-0.124,-0.1],"browInnerUpLeft":[0.1,0.075],"browInnerUpRight":[0.1,0.075],"browOuterUpLeft":[0.124,0.075],"browOuterUpRight":[0.1,0.05],"cheekPuffLeft":[0.1,0.498],"cheekPuffRight":[-0.075,0.398],"cheekSquintLeft":[0.224,0.224],"cheekSquintRight":[0.149,0.149],"eyeSquintLeft":[0,0],"eyeSquintRight":[0,0],"eyeWideLeft":[0,0],"eyeWideRight":[-0.025,0],"jawForward":[-0.349,-1.967],"jawLeft":[0.025,0.324],"jawOpen":[-2.067,-33.114],"jawRight":[0.05,0.423],"mouthClose":[0,36.899],"mouthDimpleLeft":[0.1,0.224],"mouthDimpleRight":[0.149,0.149],"mouthFrownLeft":[-0.423,-0.373],"mouthFrownRight":[-0.398,-0.398],"mouthFunnel":[5.353,-8.565],"mouthLeft":[0.921,1.519],"mouthLowerDownLeft":[-0.025,-3.511],"mouthLowerDownRight":[-0.075,-3.262],"mouthPressLeft":[-0.174,1.17],"mouthPressRight":[-0.075,1.021],"mouthPucker":[0.224,-0.199],"mouthRight":[0.971,1.494],"mouthRollLower":[0.124,5.179],"mouthRollUpper":[0.697,0.697],"mouthShrugLower":[0.324,7.345],"mouthShrugUpper":[5.502,0.05],"mouthSmileLeft":[1.967,1.967],"mouthSmileRight":[1.743,1.743],"mouthStretchLeft":[-0.075,0.1],"mouthStretchRight":[-0.025,0.025],"mouthUpperUpLeft":[4.606,0.324],"mouthUpperUpRight":[3.909,0.349],"noseSneerLeft":[3.959,0.622],"noseSneerRight":[3.511,0.573],"nostrilWideLeft":[0,0],"nostrilWideRight":[0,0],"browWorryRight":[0,0],"browOuterDownRight":[0,0],"browWorryLeft":[0,0],"browOuterDownLeft":[0,0],"foldNasoLeft":[0,0],"foldNasoRight":[0,0],"foldFrownLeft":[0,0],"foldFrownRight":[0,0],"foldGlabLeft":[0,0],"foldGlabRight":[0,0],"foldBrowIn":[0,0],"foldBrowOutLeft":[0,0],"foldBrowOutRight":[0,0],"foldCrowLeft":[0,0],"foldCrowRight":[0,0],"foldNoseLeft":[0,0],"foldNoseRight":[0,0],"foldChin":[0,0],"foldUnderRight":[0,0],"foldUnderLeft":[0,0],"lipMeet0":[0,0],"lipMeet1":[0,0],"lipMeet2":[0.448,-0.448],"lipMeet3":[0,0],"lipMeet4":[0,0]},
++"monk": {"blink":[0,0],"lookX":[0,0],"lookY":[0,0],"browDownLeft":[-0.106,-0.08],"browDownRight":[-0.106,-0.08],"browInnerUpLeft":[0.16,0.106],"browInnerUpRight":[0.133,0.106],"browOuterUpLeft":[0.16,0.106],"browOuterUpRight":[0.133,0.08],"cheekPuffLeft":[0.266,0.399],"cheekPuffRight":[0.08,0.186],"cheekSquintLeft":[0.372,0.372],"cheekSquintRight":[0.239,0.239],"eyeSquintLeft":[0,0],"eyeSquintRight":[0,0],"eyeWideLeft":[0,0],"eyeWideRight":[0,0],"jawForward":[-0.133,-1.489],"jawLeft":[0.053,0.266],"jawOpen":[-3.244,-37.548],"jawRight":[0.08,0.346],"mouthClose":[-0.186,39.09],"mouthDimpleLeft":[0,0.133],"mouthDimpleRight":[0.027,0.08],"mouthFrownLeft":[-0.293,-0.16],"mouthFrownRight":[-0.213,-0.186],"mouthFunnel":[5.451,-9.972],"mouthLeft":[0.532,1.223],"mouthLowerDownLeft":[0,-3.803],"mouthLowerDownRight":[-0.053,-3.537],"mouthPressLeft":[-0.133,1.303],"mouthPressRight":[-0.08,1.17],"mouthPucker":[0.08,-0.957],"mouthRight":[0.585,1.197],"mouthRollLower":[0.452,7.1],"mouthRollUpper":[0.505,0.505],"mouthShrugLower":[0.399,7.18],"mouthShrugUpper":[5.77,-0.027],"mouthSmileLeft":[2.048,2.048],"mouthSmileRight":[1.808,1.808],"mouthStretchLeft":[0,0.266],"mouthStretchRight":[0,0.16],"mouthUpperUpLeft":[4.946,0.293],"mouthUpperUpRight":[4.175,0.319],"noseSneerLeft":[4.361,0.691],"noseSneerRight":[3.776,0.665],"nostrilWideLeft":[-0.027,0],"nostrilWideRight":[0,0],"browWorryRight":[0.053,0],"browOuterDownRight":[0,0],"browWorryLeft":[0.053,0],"browOuterDownLeft":[0,0],"foldNasoLeft":[0,0],"foldNasoRight":[0,0],"foldFrownLeft":[0,0],"foldFrownRight":[0,0],"foldGlabLeft":[0,0],"foldGlabRight":[0,0],"foldBrowIn":[0,0],"foldBrowOutLeft":[0,0],"foldBrowOutRight":[0,0],"foldCrowLeft":[0,0],"foldCrowRight":[0,0],"foldNoseLeft":[0,0],"foldNoseRight":[0,0],"foldChin":[0,0],"foldUnderRight":[0,0],"foldUnderLeft":[0,0],"lipMeet0":[0,0],"lipMeet1":[0,0],"lipMeet2":[0.479,-0.479],"lipMeet3":[0,0],"lipMeet4":[0,0]},
++"yin": {"blink":[0,0],"lookX":[0,0],"lookY":[0,0],"browDownLeft":[-0.048,-0.048],"browDownRight":[-0.048,-0.048],"browInnerUpLeft":[0.048,0.048],"browInnerUpRight":[0.048,0.048],"browOuterUpLeft":[0,0],"browOuterUpRight":[0,0],"cheekPuffLeft":[0.096,0.313],"cheekPuffRight":[-0.024,0.313],"cheekSquintLeft":[0.217,0.217],"cheekSquintRight":[0.265,0.265],"eyeSquintLeft":[-0.048,0],"eyeSquintRight":[0,0],"eyeWideLeft":[0,0],"eyeWideRight":[0,0],"jawForward":[-0.386,-2.483],"jawLeft":[0.024,0.241],"jawOpen":[-1.977,-32.068],"jawRight":[0.048,0.338],"mouthClose":[-1.013,33.901],"mouthDimpleLeft":[-0.145,0.313],"mouthDimpleRight":[-0.072,0.217],"mouthFrownLeft":[-0.241,-0.072],"mouthFrownRight":[-0.193,-0.096],"mouthFunnel":[4.437,-9.211],"mouthLeft":[0.627,1.133],"mouthLowerDownLeft":[0,-3.352],"mouthLowerDownRight":[-0.024,-3.183],"mouthPressLeft":[-0.265,1.326],"mouthPressRight":[-0.193,1.254],"mouthPucker":[-0.506,-1.181],"mouthRight":[0.892,1.23],"mouthRollLower":[-0.072,6.582],"mouthRollUpper":[0.627,0.603],"mouthShrugLower":[0.386,7.378],"mouthShrugUpper":[5.57,-0.024],"mouthSmileLeft":[1.76,1.76],"mouthSmileRight":[1.664,1.664],"mouthStretchLeft":[0.048,0.386],"mouthStretchRight":[0.072,0.313],"mouthUpperUpLeft":[4.726,0.217],"mouthUpperUpRight":[4.051,0.241],"noseSneerLeft":[3.954,0.506],"noseSneerRight":[3.544,0.482],"nostrilWideLeft":[0,0],"nostrilWideRight":[0,0],"browWorryRight":[0,0],"browOuterDownRight":[0,0],"browWorryLeft":[0,0],"browOuterDownLeft":[0,0],"foldNasoLeft":[0,0],"foldNasoRight":[0,0],"foldFrownLeft":[0,0],"foldFrownRight":[0,0],"foldGlabLeft":[0,0],"foldGlabRight":[0,0],"foldBrowIn":[0,0],"foldBrowOutLeft":[0,0],"foldBrowOutRight":[0,0],"foldCrowLeft":[0,0],"foldCrowRight":[0,0],"foldNoseLeft":[0,0],"foldNoseRight":[0,0],"foldChin":[0,0],"foldUnderRight":[0,0],"foldUnderLeft":[0,0],"lipMeet0":[0,0],"lipMeet1":[0.048,-0.048],"lipMeet2":[0.41,-0.41],"lipMeet3":[0,0],"lipMeet4":[0,0]}
++}
+diff --git a/masters/v34.0/faces/data/e4c1-lipmarks.json b/masters/v34.0/faces/data/e4c1-lipmarks.json
+index 0e4d2918..4ed41627 100644
+--- a/masters/v34.0/faces/data/e4c1-lipmarks.json
++++ b/masters/v34.0/faces/data/e4c1-lipmarks.json
+@@ -1,3 +1,4 @@
+ {
+-"pong": {"blink":[0,0],"lookX":[0,0],"lookY":[0,0],"browDownLeft":[-0.101,-0.075],"browDownRight":[-0.101,-0.075],"browInnerUpLeft":[0.126,0.075],"browInnerUpRight":[0.126,0.075],"browOuterUpLeft":[0.176,0.101],"browOuterUpRight":[0.151,0.101],"cheekPuffLeft":[-0.327,0.101],"cheekPuffRight":[-0.377,0.101],"cheekSquintLeft":[0.402,0.402],"cheekSquintRight":[0.327,0.327],"eyeSquintLeft":[0,0],"eyeSquintRight":[0,0],"eyeWideLeft":[0,0],"eyeWideRight":[0,0],"jawForward":[-0.578,-2.89],"jawLeft":[0.025,0.226],"jawOpen":[-2.086,-30.536],"jawRight":[0.025,0.302],"mouthClose":[-0.151,33.251],"mouthDimpleLeft":[0.025,0.075],"mouthDimpleRight":[0,0],"mouthFrownLeft":[-0.352,-0.276],"mouthFrownRight":[-0.226,-0.176],"mouthFunnel":[4.775,-9.953],"mouthLeft":[0.93,1.533],"mouthLowerDownLeft":[-0.05,-3.368],"mouthLowerDownRight":[-0.101,-3.091],"mouthPressLeft":[-0.226,1.106],"mouthPressRight":[-0.201,0.905],"mouthPucker":[-0.126,-1.659],"mouthRight":[0.905,1.382],"mouthRollLower":[0.226,7.892],"mouthRollUpper":[0.729,0.679],"mouthShrugLower":[0.226,6.132],"mouthShrugUpper":[5.378,0.075],"mouthSmileLeft":[2.011,2.011],"mouthSmileRight":[1.634,1.634],"mouthStretchLeft":[0.025,0.151],"mouthStretchRight":[0.075,0.075],"mouthUpperUpLeft":[4.524,0.327],"mouthUpperUpRight":[3.87,0.352],"noseSneerLeft":[3.921,0.628],"noseSneerRight":[3.368,0.503],"nostrilWideLeft":[0,0],"nostrilWideRight":[0,0],"browWorryRight":[0,0],"browOuterDownRight":[0,0],"browWorryLeft":[0,0],"browOuterDownLeft":[0,0],"foldNasoLeft":[0,0],"foldNasoRight":[0,0],"foldFrownLeft":[0,0],"foldFrownRight":[0,0],"foldGlabLeft":[0,0],"foldGlabRight":[0,0],"foldBrowIn":[0,0],"foldBrowOutLeft":[0,0],"foldBrowOutRight":[0,0],"foldCrowLeft":[0,0],"foldCrowRight":[0,0],"foldNoseLeft":[0,0],"foldNoseRight":[0,0],"foldChin":[0,0],"foldUnderRight":[0,0],"foldUnderLeft":[0,0],"lipMeet0":[0,0],"lipMeet1":[0,0],"lipMeet2":[0.452,-0.452],"lipMeet3":[0,0],"lipMeet4":[0,0]}
++"pong": {"blink":[0,0],"lookX":[0,0],"lookY":[0,0],"browDownLeft":[-0.101,-0.075],"browDownRight":[-0.101,-0.075],"browInnerUpLeft":[0.126,0.075],"browInnerUpRight":[0.126,0.075],"browOuterUpLeft":[0.176,0.101],"browOuterUpRight":[0.151,0.101],"cheekPuffLeft":[-0.327,0.101],"cheekPuffRight":[-0.377,0.101],"cheekSquintLeft":[0.402,0.402],"cheekSquintRight":[0.327,0.327],"eyeSquintLeft":[0,0],"eyeSquintRight":[0,0],"eyeWideLeft":[0,0],"eyeWideRight":[0,0],"jawForward":[-0.578,-2.89],"jawLeft":[0.025,0.226],"jawOpen":[-2.086,-30.536],"jawRight":[0.025,0.302],"mouthClose":[-0.151,33.251],"mouthDimpleLeft":[0.025,0.075],"mouthDimpleRight":[0,0],"mouthFrownLeft":[-0.352,-0.276],"mouthFrownRight":[-0.226,-0.176],"mouthFunnel":[4.775,-9.953],"mouthLeft":[0.93,1.533],"mouthLowerDownLeft":[-0.05,-3.368],"mouthLowerDownRight":[-0.101,-3.091],"mouthPressLeft":[-0.226,1.106],"mouthPressRight":[-0.201,0.905],"mouthPucker":[-0.126,-1.659],"mouthRight":[0.905,1.382],"mouthRollLower":[0.226,7.892],"mouthRollUpper":[0.729,0.679],"mouthShrugLower":[0.226,6.132],"mouthShrugUpper":[5.378,0.075],"mouthSmileLeft":[2.011,2.011],"mouthSmileRight":[1.634,1.634],"mouthStretchLeft":[0.025,0.151],"mouthStretchRight":[0.075,0.075],"mouthUpperUpLeft":[4.524,0.327],"mouthUpperUpRight":[3.87,0.352],"noseSneerLeft":[3.921,0.628],"noseSneerRight":[3.368,0.503],"nostrilWideLeft":[0,0],"nostrilWideRight":[0,0],"browWorryRight":[0,0],"browOuterDownRight":[0,0],"browWorryLeft":[0,0],"browOuterDownLeft":[0,0],"foldNasoLeft":[0,0],"foldNasoRight":[0,0],"foldFrownLeft":[0,0],"foldFrownRight":[0,0],"foldGlabLeft":[0,0],"foldGlabRight":[0,0],"foldBrowIn":[0,0],"foldBrowOutLeft":[0,0],"foldBrowOutRight":[0,0],"foldCrowLeft":[0,0],"foldCrowRight":[0,0],"foldNoseLeft":[0,0],"foldNoseRight":[0,0],"foldChin":[0,0],"foldUnderRight":[0,0],"foldUnderLeft":[0,0],"lipMeet0":[0,0],"lipMeet1":[0,0],"lipMeet2":[0.452,-0.452],"lipMeet3":[0,0],"lipMeet4":[0,0]},
++"noi": {"blink":[0,0],"lookX":[0,0],"lookY":[0,0],"browDownLeft":[-0.072,-0.048],"browDownRight":[-0.072,-0.048],"browInnerUpLeft":[0.144,0.096],"browInnerUpRight":[0.144,0.096],"browOuterUpLeft":[0.072,0],"browOuterUpRight":[0.096,0.048],"cheekPuffLeft":[0.264,0.697],"cheekPuffRight":[0.12,0.528],"cheekSquintLeft":[0.336,0.336],"cheekSquintRight":[0.192,0.192],"eyeSquintLeft":[0,0],"eyeSquintRight":[0,0],"eyeWideLeft":[0,0],"eyeWideRight":[0,0],"jawForward":[-0.408,-2.186],"jawLeft":[0.048,0.36],"jawOpen":[-1.033,-31.468],"jawRight":[0.048,0.456],"mouthClose":[-1.345,35.408],"mouthDimpleLeft":[-0.048,0.144],"mouthDimpleRight":[0.024,0.072],"mouthFrownLeft":[-0.264,-0.264],"mouthFrownRight":[-0.216,-0.216],"mouthFunnel":[5.549,-9.753],"mouthLeft":[0.745,1.417],"mouthLowerDownLeft":[0,-3.363],"mouthLowerDownRight":[0,-3.099],"mouthPressLeft":[-0.168,1.321],"mouthPressRight":[-0.168,1.105],"mouthPucker":[0.528,-1.081],"mouthRight":[0.721,1.177],"mouthRollLower":[0.096,7.062],"mouthRollUpper":[0.336,0.336],"mouthShrugLower":[0.072,6.846],"mouthShrugUpper":[5.477,-0.024],"mouthSmileLeft":[1.826,1.826],"mouthSmileRight":[1.441,1.441],"mouthStretchLeft":[0.096,0.216],"mouthStretchRight":[0.096,0.144],"mouthUpperUpLeft":[4.756,0.336],"mouthUpperUpRight":[3.892,0.24],"noseSneerLeft":[4.132,0.721],"noseSneerRight":[3.555,0.48],"nostrilWideLeft":[0,0],"nostrilWideRight":[0,0],"browWorryRight":[0.048,0],"browOuterDownRight":[0,0],"browWorryLeft":[0.048,0],"browOuterDownLeft":[0,0],"foldNasoLeft":[0,0],"foldNasoRight":[0,0],"foldFrownLeft":[0,0],"foldFrownRight":[0,0],"foldGlabLeft":[0,0],"foldGlabRight":[0,0],"foldBrowIn":[0,0],"foldBrowOutLeft":[0,0],"foldBrowOutRight":[0,0],"foldCrowLeft":[0,0],"foldCrowRight":[0,0],"foldNoseLeft":[0,0],"foldNoseRight":[0,0],"foldChin":[0,0],"foldUnderRight":[0,0],"foldUnderLeft":[0,0],"lipMeet0":[0,0],"lipMeet1":[0,0],"lipMeet2":[0.456,-0.432],"lipMeet3":[0,0],"lipMeet4":[0,0]}
+ }
+diff --git a/masters/v34.0/faces/notes/e3c4.txt b/masters/v34.0/faces/notes/e3c4.txt
+index bff3ac7f..ca905d3e 100644
+--- a/masters/v34.0/faces/notes/e3c4.txt
++++ b/masters/v34.0/faces/notes/e3c4.txt
+@@ -17,3 +17,18 @@ Feels: concerned, clearly; frightened, a trace.
+ 
+ # mk4yatha | Monk | the verse for the departed, chanted
+ Feels: reverent, a little.
++
++# yk4hello | Yin | The Yin shop: the keeper speaks to him from behind her counter (directed: an old woman, soft and slow, knowing)
++Feels: concerned, a trace; polite, a trace.
++
++# yk4show | Yin | The Yin shop: the keeper opens the velvet box and shows him the Yin amulet (directed: an old woman, soft and slow, a little sad)
++Feels: concerned, a trace; polite, a trace.
++
++# yk4gentle | Yin | The Yin shop: the keeper lets him hold it (directed: an old woman, soft and slow, careful)
++Feels: concerned, a trace; polite, a trace.
++
++# yk4heard | Yin | The Yin shop: the keeper, after his promise (directed: an old woman, soft and slow, gentle)
++Feels: concerned, a trace; polite, a trace.
++
++# yk4merit | Yin | The Yin shop: the keeper, as he leaves (directed: an old woman, soft and slow, kind)
++Feels: concerned, a trace; polite, a trace.
+diff --git a/masters/v34.0/faces/notes/e4c1.txt b/masters/v34.0/faces/notes/e4c1.txt
+index ec847703..84050e4b 100644
+--- a/masters/v34.0/faces/notes/e4c1.txt
++++ b/masters/v34.0/faces/notes/e4c1.txt
+@@ -103,3 +103,21 @@ Feels: puzzled, a little.
+ 
+ # pg1D3 | Pong | it has only now come to him
+ Feels: pensive, clearly.
++
++# pn1ready | Noi | The yard: Pa Noi greeting them — 'Hello...' then in English (v24.9: straight in, no queue) (directed: kindly)
++Feels: polite, a little.
++
++# pn1water | Noi | The yard: Pa Noi offering water — 'Drink some water first...' then in English (directed: kindly)
++Feels: polite, a little.
++
++# pn1tray | Noi | The room: Pa Noi setting down the tray of pieces — 'Please.' (directed: softly)
++Feels: concerned, a trace; polite, a trace.
++
++# pn1guava | Noi | Ending A: Pa Noi with a bag of guavas — 'Take some guavas with you...' then in English (directed: cheerful)
++Feels: polite, a little; amused, a trace.
++
++# pn1bye | Noi | Ending B: Pa Noi says goodbye at the door — 'Get home safely...' then in English (v24.32:  (directed: warmly)
++Feels: polite, a little.
++
++# pn1C1 | Noi | Ending C: Pa Noi calling after him — 'Wait, wait, an umbrella!' then in English (directed: calling after him)
++Feels: concerned, a trace.
+diff --git a/masters/v34.0/faces/notes/e4c3.txt b/masters/v34.0/faces/notes/e4c3.txt
+index 1231808e..30d4be36 100644
+--- a/masters/v34.0/faces/notes/e4c3.txt
++++ b/masters/v34.0/faces/notes/e4c3.txt
+@@ -18,12 +18,6 @@ Feels: concerned, a trace; polite, a trace.
+ # tn3c1 | Ton | play, the check (directed: serious)
+ Feels: concerned, a little.
+ 
+-# ds3c1 | Devotee | play, the check (directed: gentle)
+-Feels: concerned, a trace; polite, a trace.
+-
+-# ds3p1 | Devotee | film: between (directed: cheerful)
+-Feels: polite, a little; amused, a trace.
+-
+ # tn3c2 | Ton | play, the check (directed: friendly)
+ Feels: polite, a little.
+ 
+diff --git a/masters/v34.0/faces/notes/e4c5.txt b/masters/v34.0/faces/notes/e4c5.txt
+index 8edb6d23..4f94afe5 100644
+--- a/masters/v34.0/faces/notes/e4c5.txt
++++ b/masters/v34.0/faces/notes/e4c5.txt
+@@ -1,8 +1,5 @@
+ # notes/e4c5.txt: what each does with their face, line by line (31 Dec 2026: from how each line was directed, fromtags.py; to be made better by hand)
+ 
+-# ju5o1 | Jun | opening film: inside the lift car (directed: casual)
+-Feels: calm, a little.
+-
+ # tn5o1 | Ton | opening film: inside the lift car (directed: amused)
+ Feels: amused, a little.
+ 
+@@ -12,9 +9,6 @@ Feels: puzzled, a little.
+ # tn5w2 | Ton | play, the walkway: Ton, after he tries (directed: casual)
+ Feels: calm, a little.
+ 
+-# ju5w1 | Jun | play, the walkway: Jun, asked (directed: amused)
+-Feels: amused, a little.
+-
+ # ph5w1 | Pho | play, the walkway: both asked (directed: calm)
+ Feels: calm, a little.
+ 
+@@ -24,9 +18,6 @@ Feels: calm, a little; concerned, a trace.
+ # ph5w3 | Pho | play, the walkway: he presses the eye before the devotee's film (once) (directed: gentle)
+ Feels: calm, a little; concerned, a trace.
+ 
+-# ju5w2 | Jun | play, the walkway: the drain's grating (directed: amused)
+-Feels: amused, a little.
+-
+ # ph5w4 | Pho | play, the walkway: after the drain (directed: warm)
+ Feels: calm, a little; polite, a trace.
+ 
+@@ -45,18 +36,6 @@ Feels: calm, a little.
+ # tn5w4 | Ton | play, the walkway: SMELL never pressed (directed: casual)
+ Feels: calm, a little.
+ 
+-# ko5d1 | Koh | film, the devotee: at his doors, a wai (directed: anxious)
+-Feels: uneasy, clearly.
+-
+-# ko5d2 | Koh | film, the devotee: his living room (directed: weary)
+-Feels: tired, a little.
+-
+-# ko5d3 | Koh | film, the devotee: his living room, his hand on his chest (directed: exasperated)
+-Feels: angry, a trace.
+-
+-# ko5d4 | Koh | film, the devotee: a breath, lower (directed: ashamed)
+-Feels: ashamed, clearly.
+-
+ # ph5d1 | Pho | film, the devotee: to Mr Koh (directed: calm)
+ Feels: calm, a little.
+ 
+@@ -93,9 +72,6 @@ Feels: calm, a little; concerned, a trace.
+ # ph5p1 | Pho | film, the preparation: to the household behind the thread (directed: serious)
+ Feels: calm, a little; concerned, a trace.
+ 
+-# ko5p1 | Koh | film, the preparation (directed: afraid)
+-Feels: frightened, a little.
+-
+ # ph5p2 | Pho | film, the preparation: to his student (directed: firm)
+ Feels: calm, a little; concerned, a trace.
+ 
+@@ -318,33 +294,18 @@ Feels: calm, a little; polite, a trace.
+ # tn5c0 | Ton | the fight: at START (directed: concerned)
+ Feels: concerned, a little.
+ 
+-# ko5c1 | Koh | the fight: the first fireball (directed: puzzled)
+-Feels: puzzled, a little.
+-
+ # tn5c1 | Ton | the fight: answering Mr Koh (directed: firm)
+ Feels: calm, a little; concerned, a trace.
+ 
+-# ju5c1 | Jun | the fight: the first golden shockwave goes out (directed: awed)
+-Feels: reverent, a little.
+-
+ # tn5c2 | Ton | the fight: the cage first under a quarter (directed: afraid)
+ Feels: frightened, a little.
+ 
+-# ju5c2 | Jun | the fight: the surge (directed: afraid)
+-Feels: frightened, a little.
+-
+-# ko5c2 | Koh | the fight: the Naga's film, its end (the film's line) (directed: awed)
+-Feels: reverent, a little.
+-
+ # tn5c3 | Ton | the fight: the played one walks to the doorway (once) (directed: concerned)
+ Feels: concerned, a little.
+ 
+ # tn5b1 | Ton | film, the bag tied: low, shaken, half laughing (directed: shaken)
+ Feels: frightened, a little.
+ 
+-# ko5b1 | Koh | film, the bag tied: his windows open (directed: hopeful)
+-Feels: polite, a little.
+-
+ # ph5b1 | Pho | film, the bag tied: to Mr Koh (directed: warm)
+ Feels: calm, a little; polite, a trace.
+ 
+@@ -360,9 +321,6 @@ Feels: calm, a little.
+ # ph5b5 | Pho | film, the bag tied: at the lift (directed: serious)
+ Feels: calm, a little; concerned, a trace.
+ 
+-# ju5b1 | Jun | film, the bag tied: as the lift's doors open (directed: casual)
+-Feels: calm, a little.
+-
+ # ph5b6 | Pho | film, the bag tied: to Jun (directed: calm)
+ Feels: calm, a little.
+ 
+@@ -458,3 +416,21 @@ Feels: calm, a little; concerned, a trace.
+ 
+ # co5z1 | Collector | every ending, after the rite (directed: relieved)
+ Feels: relieved, a little.
++
++# ju5o1 | Jun | opening film: inside the lift car (directed: casual)
++Feels: calm, a little.
++
++# ju5w1 | Jun | play, the walkway: Jun, asked (directed: amused)
++Feels: amused, a little.
++
++# ju5w2 | Jun | play, the walkway: the drain's grating (directed: amused)
++Feels: amused, a little.
++
++# ju5c1 | Jun | the fight: the first golden shockwave goes out (directed: awed)
++Feels: reverent, a little.
++
++# ju5c2 | Jun | the fight: the surge (directed: afraid)
++Feels: frightened, a little.
++
++# ju5b1 | Jun | film, the bag tied: as the lift's doors open (directed: casual)
++Feels: calm, a little.
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+index f126f108..3a99b402 100644
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -93,7 +93,7 @@
+        admin tee now and nobody else was ever the FBO without a rifle, so it
+        stopped being downloaded (4.1 MB off e2c1's asset bill). The key stays
+        in build.py for a later chapter. */
+-    assets: ['fbosling', 'admintee', 'botak', 'encik2', 'sleeper', 'sleepanim',
++    assets: ['fbosling', 'admintee', 'botak', 'encik2', 'encikhf', 'buddyhf', 'e2c1faces', 'sleeper', 'sleepanim',
+              'tree1', 'tree2', 'tree3', 'tree4', 'hdb', 'bunkbed'],   // v14.16: bunkbed declared (v9.0 loaded it undeclared)
+ 
+     /* the explore music bed is chapter 1's title theme and has no place in a
+@@ -4930,6 +4930,11 @@
+       world, noteTex, blockers: blockers(),
+       // the film shows the sergeant and the buddy — and, since v7.9, opens on a
+       // cabin full of seated recruits: wait for them, but never past twelve seconds
++      /* THEIR FACES MOVE (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): his own models untouched, each face laid on its body while near enough to be read (src/faces/plain.mjs); what each feels on a line: masters/v34.0/faces/notes/e2c1.txt */
++      faced: { load: 'e2c1faces', secs: SECS, people: {
++        encik: { person: () => encik, file: 'encikhf', code: 'e1', body: /BakedMaterial/, self: { seed: 91, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.25, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.6, apart: 2, low: 0.24 }, mood: ['calm', 0.3] },
++        buddy: { person: () => buddy, file: 'buddyhf', code: 'b1', body: /material0/, self: { seed: 93, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.45, knit: 0.4, lift: 0.75, blink: 3.9, apart: 1.8, low: 0.2 }, mood: ['tired', 0.25] },
++        bunkmate: { person: () => bunkmate, file: 'buddyhf', code: 'k1', body: /material0/, self: { seed: 95, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.6, blink: 4.3, apart: 1.9, low: 0.22 }, mood: ['tired', 0.25] } } },
+       ready: () => (sergeant.ready && buddy.ready && ferryRiders.ready) || performance.now() - readyAt > 12000,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/src/chapters/e2/e2c2.js b/src/chapters/e2/e2c2.js
+index 0bee4aaa..fef995bf 100644
+--- a/src/chapters/e2/e2c2.js
++++ b/src/chapters/e2/e2c2.js
+@@ -96,7 +96,7 @@
+     /* v10.1: the bunk pocket is the whole room, so it needs the room's
+        models — the bunks, the two sleeper files — and the trees outside;
+        the cookhouse gets Chad's staff and his food warmers. */
+-    assets: ['admintee', 'encik2', 'bunkbed', 'sleeper', 'sleepanim',
++    assets: ['admintee', 'encik2', 'encikhf', 'e2c2faces', 'bunkbed', 'sleeper', 'sleepanim',
+              'tree1', 'tree2', 'tree3', 'tree4', 'cafestaff', 'foodwarmer',
+              'fbosling'],   // v14.16: the flagpole ghost (v10.8), declared
+ 
+@@ -1643,6 +1643,8 @@
+     const readyAt = performance.now();
+     return (S = {
+       world, noteTex, blockers: blockers(),
++      /* THEIR FACES MOVE (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): his own models untouched, each face laid on its body while near enough to be read (src/faces/plain.mjs); what each feels on a line: masters/v34.0/faces/notes/e2c2.txt */
++      faced: { load: 'e2c2faces', secs: SECS, people: { encik: { person: () => encik, file: 'encikhf', code: 'e2', body: /BakedMaterial/, self: { seed: 91, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.25, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.6, apart: 2, low: 0.24 }, mood: ['calm', 0.3] } } },
+       ready: () => (encik.ready && seated.ready) || performance.now() - readyAt > 12000,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/src/chapters/e2/e2c5.js b/src/chapters/e2/e2c5.js
+index 303133de..833c2082 100644
+--- a/src/chapters/e2/e2c5.js
++++ b/src/chapters/e2/e2c5.js
+@@ -108,7 +108,7 @@
+       vmKey: [0xffe2b4, 0.80]
+     },
+ 
+-    assets: ['encik2', 'admintee', 'botak', 'kamaz', 'tree1', 'tree2', 'tree3', 'tree4'],
++    assets: ['encik2', 'encikhf', 'buddyhf', 'e2c5faces', 'admintee', 'botak', 'kamaz', 'tree1', 'tree2', 'tree3', 'tree4'],
+ 
+     /* ONE BED, and it is e2c1's `campamb` rather than a new one. Both takes of
+        the sound generated for this chapter came back with 73 % and 81 % of
+@@ -1386,6 +1386,10 @@
+     const readyAt = performance.now();
+     return (S = {
+       world, noteTex, blockers: blockers(),
++      /* THEIR FACES MOVE (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): his own models untouched, each face laid on its body while near enough to be read (src/faces/plain.mjs); what each feels on a line: masters/v34.0/faces/notes/e2c5.txt */
++      faced: { load: 'e2c5faces', secs: SECS, people: {
++        encik: { person: () => encik, file: 'encikhf', code: 'e5', body: /BakedMaterial/, self: { seed: 91, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.25, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.6, apart: 2, low: 0.24 }, mood: ['calm', 0.3] },
++        store: { person: () => storeman, file: 'buddyhf', code: 'c5', body: /material0/, self: { seed: 95, lead: 'left', shows: 0.7, hold: 0.5, smile: 0.35, frown: 0.4, knit: 0.35, lift: 0.6, blink: 4.3, apart: 1.9, low: 0.22 }, mood: ['polite', 0.2] } } },
+       ready: () => encik.ready || performance.now() - readyAt > 12000,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/src/chapters/e3/e3c4.js b/src/chapters/e3/e3c4.js
+index f7eb302a..524dea5e 100644
+--- a/src/chapters/e3/e3c4.js
++++ b/src/chapters/e3/e3c4.js
+@@ -100,7 +100,7 @@
+       vmKey: [0xfff4e4, 0.66]
+     },
+ 
+-    assets: ['yinkeeper', 'yinghost', 'yinptg', 'yingirl', 'yinamulet', 'yinamuletlod', 'yinshelf', 'yinshelflod', 'yinskull',
++    assets: ['yinkeeper', 'yinkeeperhf', 'yinghost', 'yinptg', 'yingirl', 'yinamulet', 'yinamuletlod', 'yinshelf', 'yinshelflod', 'yinskull',
+              /* the merit film's temple (CP6): chapter 3's monk, Chad's Buddha, the Thai kit, the estate's block */
+              'monkshop', 'buddhahd', 'buddhalod', 'thaikit', 'hdb',
+              /* World H (CP7): chapter 3's shop by its own models (an asset is shared by key; its code is copied), CHAD'S
+@@ -8444,7 +8444,8 @@
+ 
+     return (S = {
+       /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's face moves, on Chad's own model of him (src/faces/plain.mjs); what he feels on each line: masters/v34.0/faces/notes/e3c4.txt */
+-      faced: { load: 'e3c4faces', secs: SECS, people: { owner: { person: () => hLive.owner, file: 'ownerhf', code: 'ow4', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] } } },
++      faced: { load: 'e3c4faces', secs: SECS, people: { owner: { person: () => hLive.owner, file: 'ownerhf', code: 'ow4', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] },
++        keeper: { person: () => yLive.keeper, file: 'yinkeeperhf', code: 'yk4', body: /BakedMaterial/, self: { seed: 97, lead: 'right', shows: 0.75, hold: 0.5, smile: 0.45, frown: 0.35, knit: 0.3, lift: 0.6, blink: 4.7, apart: 2, low: 0.24 }, mood: ['polite', 0.25] } } },
+       world, blockers: blockers(),
+       ready: () => true,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+diff --git a/src/chapters/e4/e4c1.js b/src/chapters/e4/e4c1.js
+index 9fdf15fa..9a7ccaf1 100644
+--- a/src/chapters/e4/e4c1.js
++++ b/src/chapters/e4/e4c1.js
+@@ -195,7 +195,7 @@
+     /* (v24.15, Chad's models: Pong, Pa Noi, the woman at the stall and the presence are his own — `e4pong` and `e4noi`
+        are his files under the stand-ins' keys, `e4stall` replaces `e4joy`, and `e4ghost`, his old woman, replaces episode
+        1's `granny`; nothing in the chapter is a stand-in for a person any more) */
+-    assets: ['firstmaster', 'ponghf', 'e4c1faces', 'fmshadow', 'e4sky', 'e4pong', 'e4noi', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4ghostjar', 'e4pickup', 'e4nangkwak', 'e4phrangan', 'e4takrut', 'e4phayant',
++    assets: ['firstmaster', 'ponghf', 'noihf', 'e4c1faces', 'fmshadow', 'e4sky', 'e4pong', 'e4noi', 'e4stall', 'e4ghost', 'e4dog', 'e4palm1', 'e4palm2', 'e4palm1far', 'e4palm2far', 'e4banana', 'e4buddha', 'e4ghostjar', 'e4pickup', 'e4nangkwak', 'e4phrangan', 'e4takrut', 'e4phayant',
+              'e4bamboo', 'e4takhian', 'e4raintree', 'e4mango', 'e4raintreehd', 'e4mangohd', 'e4buffalo', 'e4sandalsa', 'e4sandalsb', 'e4rahu', 'e4sedan', 'e4truck', 'e4suv', 'e4sedanfar', 'e4truckfar', 'e4suvfar', 'e4moto',
+              'e4seat', 'owner', 'sitman', 'sitclap', 'sitshout',
+              'e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4meedmor', 'e4bucha', 'e4takrutsm', 'filmlaptop',
+@@ -393,7 +393,7 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, e4noi 81253cfd3e70, e4pong 5567e7c41d27, e4stall 8728ba661eec, firstmaster 56d590d6ea9e, fmshadow c072a33fde43, owner b3deea2bde72, sitangry 130e79f2281e, sitclap 422b4ecb973a, sitman 5237cab7f69a, sitshout 0fdfb75d81d6, sitwoman 11dc3a13767a, staffman ab438a8aa176 */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, e4noi 81253cfd3e70, e4pong 5567e7c41d27, e4stall 8728ba661eec, firstmaster 56d590d6ea9e, fmshadow c072a33fde43, noihf 5d0ac5969f5d, owner b3deea2bde72, ponghf f9a169e2eb06, sitangry 130e79f2281e, sitclap 422b4ecb973a, sitman 5237cab7f69a, sitshout 0fdfb75d81d6, sitwoman 11dc3a13767a, staffman ab438a8aa176 */
+     const TWINS41 = {
+       e4dog: { 0: [3990346950, [-0.29984435560167244, -0.7234717856379894, -1, 0.29984435560167244, 0.7234717856379894, 1], 2726, 2725, 3727, 3731, 17726, 8750, 17731, 8691, 17737, 8526, 17738, 8514, 17739, 8695, 17860, 8476, 17865, 8636, 17868, 8435, 18015, 8435, 18016, 8634] },
+       e4noi: { 0: [3993761516, [-0.40177617725150305, -1, -0.21131015961180455, 0.40177617725150305, 1, 0.21131015961180455]] },
+@@ -401,7 +401,9 @@
+       e4stall: { 0: [1890593977, [-0.543656727805414, -1, -0.2164372692037721, 0.543656727805414, 1, 0.2164372692037721]] },
+       firstmaster: { 0: [3789972988, [-0.5280312509537034, -1, -0.217169713431196, 0.5280312509537034, 1, 0.217169713431196]] },
+       fmshadow: { 0: [2674635946, [-0.5277871028778954, -1, -0.2161931211279641, 0.5277871028778954, 1, 0.2161931211279641]] },
++      noihf: { 0: [1885376053, [-0.09558397167882321, 0.6287423322244942, -0.027588732566301462, 0.09692678609576709, 0.8998077333903012, 0.14624469740897855]], 1: [153689364, [-0.12619403668324836, 0.6296273689992985, -0.06408886989959411, 0.12506485183263646, 0.9606616412854392, 0.2737510299996949]], 2: [1912030817, [-0.0553605761894589, 0.8207342753379925, 0.10074159978026674, 0.05499435407574694, 0.8495437482833339, 0.1273537400433363]] },
+       owner: { 0: [2445750463, [-0.4846644489883114, -1, -0.21362956633198035, 0.4846644489883114, 1, 0.21362956633198035]] },
++      ponghf: { 0: [2452480932, [-0.0925321207312235, 0.6028626361888485, -0.002563554795983764, 0.0902127140110477, 0.8872646259956664, 0.15845210119937742]], 1: [1032526414, [-0.11175878170110173, 0.624011963255715, -0.049592577898495416, 0.11099581896420178, 0.9230628376110107, 0.27689443647572254]], 2: [3892951340, [-0.053285317545091096, 0.8053529465620899, 0.11319315164647357, 0.05236976226081118, 0.8352000488296152, 0.13879818109683523]] },
+       sitangry: { 0: [2447095416, [-0.8899649381637573, 0.04797401651740074, -0.08567901700735092, 0.8900150060653687, 1.75969398021698, 0.14282923936843872]], 1: [4051207144, [-0.19722753763198853, 0.07750266790390015, -0.11625708639621735, 0.19993747770786285, 1.0219385623931885, 0.14020228385925293]], 2: [2539264779, [-0.7100170254707336, 0.9420461654663086, -0.12221834808588028, 0.6774880886077881, 1.530840277671814, 0.15672647953033447]], 3: [2138444484, [-0.08612029254436493, 1.4639297723770142, -0.06889864802360535, 0.08791837841272354, 1.552598237991333, 0.060081418603658676]], 4: [1056541192, [-0.05429799109697342, 1.641102910041809, 0.10170400142669678, 0.05429799109697342, 1.6611756086349487, 0.11912606656551361]], 5: [821092696, [-0.2407316118478775, -0.0019177199574187398, -0.1128278449177742, 0.23984767496585846, 0.11986572295427322, 0.2075314223766327]], 6: [2037672439, [-0.08877939730882645, 1.5673631429672241, -0.09032031148672104, 0.0921061784029007, 1.780165672302246, 0.10956963151693344]] },
+       sitclap: { 0: [452456358, [-0.8338417410850525, 0.01214365940541029, -0.08638941496610641, 0.8339315056800842, 1.7354273796081543, 0.16521891951560974]], 1: [725764796, [-0.23123285174369812, 0.10373689234256744, -0.10207351297140121, 0.22923745214939117, 0.9884051084518433, 0.12642045319080353]], 2: [2104646748, [-0.15051861107349396, 1.3417099714279175, -0.07094164937734604, 0.14883379638195038, 1.502066969871521, 0.13619694113731384]], 3: [535460434, [-0.654100775718689, 0.8986419439315796, -0.09640537202358246, 0.654200553894043, 1.505486249923706, 0.17077282071113586]], 4: [3877049275, [-0.20954614877700806, 0.00020942999981343746, -0.09056348353624344, 0.20954611897468567, 0.13415679335594177, 0.14248718321323395]], 5: [2956946601, [-0.055328208953142166, 1.6156569719314575, 0.1207602247595787, 0.05505051836371422, 1.6368736028671265, 0.13882574439048767]], 6: [4066865799, [-0.10089953988790512, 1.5326188802719116, -0.06986488401889801, 0.1007857397198677, 1.7639355659484863, 0.15440893173217773]] },
+       sitman: { 0: [3400012517, [-0.6823328348643453, -1, -0.17676320688497574, 0.6823328348643453, 1, 0.17676320688497574]] },
+@@ -8208,7 +8210,8 @@
+     return (S = {
+       world, noteTex, blockers: blockers(), groundAt,
+       /* PONG'S FACE MOVES (31 Dec 2026; Chad's R170, R307, R377): his own model untouched, his face laid on whichever of his three bodies is drawn: in the car, in the yard, in the room (src/faces/plain.mjs); what he feels on a line: masters/v34.0/faces/notes/e4c1.txt */
+-      faced: { load: 'e4c1faces', secs: SECS, people: { pong: { person: () => { for (const P of [cast.pongCab, cast.pongR, cast.pong]) { if (!P || !P.ready || !P.group) continue; let on = true; for (let q = P.group; q; q = q.parent) if (!q.visible) { on = false; break; } if (on) return P; } return cast.pong; }, file: 'ponghf', code: 'pg1', body: /BakedMaterial/, self: { seed: 73, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.45, frown: 0.45, knit: 0.4, lift: 0.75, blink: 4.1, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] } } },
++      faced: { load: 'e4c1faces', secs: SECS, people: { pong: { person: () => { for (const P of [cast.pongCab, cast.pongR, cast.pong]) { if (!P || !P.ready || !P.group) continue; let on = true; for (let q = P.group; q; q = q.parent) if (!q.visible) { on = false; break; } if (on) return P; } return cast.pong; }, file: 'ponghf', code: 'pg1', body: /BakedMaterial/, self: { seed: 73, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.45, frown: 0.45, knit: 0.4, lift: 0.75, blink: 4.1, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] },
++        noi: { person: () => (cast.noiR && cast.noiR.ready && cast.noiR.group && cast.noiR.group.visible && worldR.visible ? cast.noiR : cast.noi), file: 'noihf', code: 'pn1', body: /BakedMaterial/, self: { seed: 99, lead: 'left', shows: 0.75, hold: 0.5, smile: 0.45, frown: 0.35, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.1, low: 0.26 }, mood: ['polite', 0.25] } } },
+       ready: () => true,
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
+index 81c00ada..ae000cb4 100644
+--- a/src/chapters/e4/e4c3.js
++++ b/src/chapters/e4/e4c3.js
+@@ -311,7 +311,7 @@
+       'e4devbm', 'e4devbf', 'e4devc', 'e4devcm', 'e4devcf', 'e4devch', 'e4devd', 'e4devdm', 'e4devdf', 'e4deve',
+       'e4devem', 'e4devef', 'e4devf', 'e4devfm', 'e4devff', 'e4devfh', 'e4devg', 'e4devgm', 'e4devgf', 'e4devh',
+       'e4devhm', 'e4devhf', 'e4girl', 'e4girlm', 'e4girlf', 'e4boy', 'e4boym', 'e4boyf', 'e4monkb', 'e4monkbm',
+-      'e4monkbf', 'e4monkc', 'e4monkcm', 'e4monkcf', 'pho', 'phof', 'w3baisri', 'w3naga', 'w3wheel', 'w3parasol',
++      'e4monkbf', 'e4monkc', 'e4monkcm', 'e4monkcf', 'pho', 'phohf', 'tonhf', 'e4c3faces', 'phof', 'w3baisri', 'w3naga', 'w3wheel', 'w3parasol',
+       'w3tower', 'w3candle', 'w3fan', 'w3nagastaff', 'w3pewter', 'w3purple', 'w3fruit', 'w3sweets', 'w3khantok',
+       'w3puff', 'w3chair', 'w3lowtable', 'w3bench', 'w3sofa', 'w3petalsteel', 'w3smallbaisri', 'w3candlemid',
+       'w3candlesmall', 'w3kratip', 'w3chicken', 'w3coconut', 'w3soda', 'w3water', 'w3matroll', 'w3shirt', 'w3chrys',
+@@ -441,7 +441,7 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4bench a96126444363, e4benchf f99f7a3d354c, e4benchh deca7d104394, e4benchm 1b572cdb529e, e4boy 80c76f8d634e, e4boyf 4ac5e36b357f, e4boym 11955a1ba8b6, e4dancera ace6e64ff5ae, e4danceraf fc1c123ec664, e4danceram 86b75d23e6c7, e4dancerb 5aa24cd5f6da, e4dancerbf 0523a61253c3, e4dancerbm c3ac54d24308, e4deva ed9187d902ac, e4devaf 20f56cd156ac, e4devah da2c2dffaa87, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devc e042ece5322d, e4devcf 685a049d5878, e4devch 175715221114, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devef f2c951b29437, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devff 128959b0087a, e4devfh cf8e0a3ccafd, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhf bb856be12047, e4devhm 1429577ea2e8, e4girl 4e8948090253, e4girlf 2fab3c8d4c18, e4girlm 6265e21c6fea, e4hermita 43a3785c4f29, e4hermitaf e111daa5f270, e4hermitah 42872c5f57fb, e4hermitam 5ec589546f94, e4hermitb 515dd4b6d83c, e4hermitbf 81c5fe5415e2, e4hermitbh 0d6cbcad1630, e4hermitbm c41591857f00, e4monkb 9442fd6e440e, e4monkbf 447ac109829e, e4monkbm d831cb16fb14, e4monkc 1d29f7fb7a95, e4monkcf aca452c5e6ca, e4monkcm 4422e4351696, e4red b3eb52ae941e, e4redf 4c70e393dcb0, e4redh 2a5a7f8150de, e4redm 50a14f95493b, e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, e4white 2a27c0672e14, e4whitef 13e1d2adefb3, e4whiteh 6c34bdc1fd6d, e4whitem 6a16de45c894, monkrow 5902226e05ee, monkshop 3b09bef7de18, pho df95bef025b1, phof 2cf9f5a624fb */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4bench a96126444363, e4benchf f99f7a3d354c, e4benchh deca7d104394, e4benchm 1b572cdb529e, e4boy 80c76f8d634e, e4boyf 4ac5e36b357f, e4boym 11955a1ba8b6, e4dancera ace6e64ff5ae, e4danceraf fc1c123ec664, e4danceram 86b75d23e6c7, e4dancerb 5aa24cd5f6da, e4dancerbf 0523a61253c3, e4dancerbm c3ac54d24308, e4deva ed9187d902ac, e4devaf 20f56cd156ac, e4devah da2c2dffaa87, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devc e042ece5322d, e4devcf 685a049d5878, e4devch 175715221114, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devef f2c951b29437, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devff 128959b0087a, e4devfh cf8e0a3ccafd, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhf bb856be12047, e4devhm 1429577ea2e8, e4girl 4e8948090253, e4girlf 2fab3c8d4c18, e4girlm 6265e21c6fea, e4hermita 43a3785c4f29, e4hermitaf e111daa5f270, e4hermitah 42872c5f57fb, e4hermitam 5ec589546f94, e4hermitb 515dd4b6d83c, e4hermitbf 81c5fe5415e2, e4hermitbh 0d6cbcad1630, e4hermitbm c41591857f00, e4monkb 9442fd6e440e, e4monkbf 447ac109829e, e4monkbm d831cb16fb14, e4monkc 1d29f7fb7a95, e4monkcf aca452c5e6ca, e4monkcm 4422e4351696, e4red b3eb52ae941e, e4redf 4c70e393dcb0, e4redh 2a5a7f8150de, e4redm 50a14f95493b, e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, e4white 2a27c0672e14, e4whitef 13e1d2adefb3, e4whiteh 6c34bdc1fd6d, e4whitem 6a16de45c894, monkrow 5902226e05ee, monkshop 3b09bef7de18, pho df95bef025b1, phof 2cf9f5a624fb, phohf d328ea71fc10, tonhf c6e9fd715291 */
+     const TWINS43 = {
+       e4bench: { 0: [2887969857, [-0.5083773308511612, -1, -0.20264290292062137, 0.5083773308511612, 1, 0.20264290292062137]] },
+       e4benchf: { 0: [3689562139, [-0.5065462202826014, -1, -0.2021546067690054, 0.5065462202826014, 1, 0.2021546067690054]] },
+@@ -515,7 +515,9 @@
+       monkrow: { 0: [2290366499, [-0.48783837397381513, -1, -0.2401196325571459, 0.48783837397381513, 1, 0.2401196325571459]] },
+       monkshop: { 0: [1523767200, [-0.4883266701254311, -1, -0.24097415082247384, 0.4883266701254311, 1, 0.24097415082247384]] },
+       pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
+-      phof: { 0: [3677421166, [-0.6472975859859005, -1, -0.2108218634601886, 0.6349681081575976, 0.7405621509445479, 0.24597918637653737]], 1: [3381445505, [-0.6470534379100925, -0.13147373882259591, -0.15076143681142612, 0.6472975859859005, 1, 0.20398571733756524]], 2: [972335369, [-0.2782372508926664, -0.793084505752739, -0.24597918637653737, 0.3645435956907865, 0.195684682760094, 0.24512466811120945]] }
++      phof: { 0: [3677421166, [-0.6472975859859005, -1, -0.2108218634601886, 0.6349681081575976, 0.7405621509445479, 0.24597918637653737]], 1: [3381445505, [-0.6470534379100925, -0.13147373882259591, -0.15076143681142612, 0.6472975859859005, 1, 0.20398571733756524]], 2: [972335369, [-0.2782372508926664, -0.793084505752739, -0.24597918637653737, 0.3645435956907865, 0.195684682760094, 0.24512466811120945]] },
++      phohf: { 0: [1774952062, [-0.1064485610522782, 0.6371654408398694, -0.029541917172765282, 0.09155552842799158, 0.9302957243568224, 0.15051728873561815]], 1: [4268499660, [-0.12649922177800832, 0.6584978789635917, -0.05587939085055086, 0.11331522568437756, 0.9860530411694692, 0.27155369731742296]], 2: [769569748, [-0.05859553819391461, 0.8494521927549059, 0.10025330362865079, 0.046449171422467725, 0.8774376659443953, 0.12491225928525651]] },
++      tonhf: { 0: [463191435, [-0.09057893612475967, 0.6287423322244942, -0.024292733542893765, 0.08423108615375226, 0.9001434369945371, 0.1348918118839076]], 1: [4089231315, [-0.12652974028748437, 0.6283761101107826, -0.08102664265877255, 0.1205786309396649, 0.9652088991973631, 0.2673726615192115]], 2: [527516738, [-0.053743095187231055, 0.8302255317850277, 0.08981597338785974, 0.04815820795312357, 0.8511307107760857, 0.11279641102328562]] }
+     };
+ 
+   function build(ctx) {
+@@ -9127,9 +9129,16 @@
+       minX: Math.min(...KEEP_MORNING_BOXES.map(q => q.minX)), maxX: Math.max(...KEEP_MORNING_BOXES.map(q => q.maxX)),
+       minZ: Math.min(...KEEP_MORNING_BOXES.map(q => q.minZ)), maxZ: Math.max(...KEEP_MORNING_BOXES.map(q => q.maxZ)) };
+     const KEEP_MORNING_PH = new Set(['dawn', 'hall', 'knelt', 'told', 'breath', 'taught', 'decide']);
++    /* WHOSE FACE MOVES (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): of somebody drawn by several bodies, near and far, the one the face is made for, by itself; and while it is played that body stands (src/faces/plain.mjs `person`, `stands`) */
++    const faceBodies = new Map(), faceBody = (P, i) => { if (!P || !P.ready || !P.lv || !P.lv[i] || !P.lv[i].length) return null; let q = faceBodies.get(P); if (!q) faceBodies.set(P, q = { get ready() { return P.ready; }, group: P.group, head: P.head, model: { traverse: (f) => { for (const m of P.lv[i]) f(m); for (const b in P.bone) f(P.bone[b]); }, add: (m) => P.model.add(m) } }); return q; },
++      faceStands = (P, i) => (on) => { if (!P) return; if (on) { if (!P.fzOn) { P.fzOn = true; P.fz0 = P.force; } P.force = i; } else if (P.fzOn) { P.fzOn = false; P.force = P.fz0 == null ? null : P.fz0; } };
+     return (S = {
+       world, noteTex, blockers: blockers(),
+       ready: () => true,
++      /* (what each feels on a line: masters/v34.0/faces/notes/e4c3.txt; Grandmaster Pho unlit but for his robe, as he is) */
++      faced: { load: 'e4c3faces', secs: SECS, unlit: { pho: phoLook }, people: {
++        pho: { person: () => faceBody(cast.phoH && cast.phoH.group && cast.phoH.group.visible ? cast.phoH : cast.pho, 1), stands: (on) => faceStands(cast.phoH && cast.phoH.group && cast.phoH.group.visible ? cast.phoH : cast.pho, 1)(on), file: 'phohf', code: 'ph3', body: /\(face and hands\)$/, self: { seed: 3, lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.28, side: 0.7, head: 0.4 }, mood: ['calm', 0.3] },
++        ton: { person: () => faceBody(cast.ton, 0), stands: (on) => faceStands(cast.ton, 0)(on), file: 'tonhf', code: 'tn3', body: /Material_0/, self: { seed: 81, lead: 'left', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.4, knit: 0.35, lift: 0.75, blink: 4.0, apart: 1.8, low: 0.2 }, mood: ['polite', 0.25] } } },
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+index b7aea29f..ab44e781 100644
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -493,7 +493,7 @@
+          Chad's word, R88: "Remove the peacock feather fan from pho's hand in the final cutscene"); the holy-water bowls,
+          chapter 4's; and the seven Yin pieces of chapter 1, other men's pieces of the same kinds in the collector's
+          rows (the plan's 9.4) */
+-      'pho', 'e4ton', 'e4tonm', 'e4tonf', 'e4tonh', 'w3pholap', 'w4waterbowl', 'w4bigbowl',
++      'pho', 'phohf', 'tonhf', 'collectorhf', 'junhf', 'e4c5faces', 'e4ton', 'e4tonm', 'e4tonf', 'e4tonh', 'w3pholap', 'w4waterbowl', 'w4bigbowl',
+       'e4kuman', 'e4ngang', 'e4tani', 'e4phraioil', 'e4phraitab', 'e4praicase', 'e4tanitab',
+       /* TODO-WORLD, when each is cast (the plan's 9): Grandmaster Pho (`pho`) and Ton (`e4ton`), each a declared reuse in
+          the episode (reuseInEpisode); Jun, Mr Koh, the collector, the nine, the Naga; the things of the home and the room */
+@@ -620,12 +620,14 @@
+     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, p5collector 5f895cb7b582, p5jun d1a3b5c4a8ac, p5junh 1f9db33aaa6d, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohh 18b67fb2453f, p5kohm 6046873dcd07, p5pho 8a60154bb391, p5praicome 3b3b386e81ca, p5praiheavy 8eafd164574d, p5praihide bab71be593d9, p5zavier a7cd8b3b2994, p5zavierh d05886dd081b, pho df95bef025b1 */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: collectorhf efab38f19c2e, e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, junhf af654d141fdf, p5collector 5f895cb7b582, p5jun d1a3b5c4a8ac, p5junh 1f9db33aaa6d, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohh 18b67fb2453f, p5kohm 6046873dcd07, p5pho 8a60154bb391, p5praicome 3b3b386e81ca, p5praiheavy 8eafd164574d, p5praihide bab71be593d9, p5zavier a7cd8b3b2994, p5zavierh d05886dd081b, pho df95bef025b1, phohf d328ea71fc10, tonhf c6e9fd715291 */
+     const TWINS45 = {
++      collectorhf: { 0: [659689120, [-0.09167760246589557, 0.6126285592211677, 0.01696829126865444, 0.09314249092074343, 0.9249244666890469, 0.16602069154942473]], 1: [2514954655, [-0.10876796777245398, 0.611743522446364, -0.044343394268623916, 0.11090426343577377, 0.9092074343089083, 0.28614154484694976]], 2: [845028301, [-0.05459761345255897, 0.8122501297036652, 0.1141087069307535, 0.056581316568498796, 0.8466750083925901, 0.13852351451155126]] },
+       e4ton: { 0: [3819510698, [-0.489547410504471, -1, -0.1773735770744957, 0.489547410504471, 1, 0.1773735770744957]] },
+       e4tonf: { 0: [3001501579, [-0.488814966277047, -1, -0.1762749107333598, 0.488814966277047, 1, 0.1762749107333598]] },
+       e4tonh: { 0: [2433977943, [-0.489547410504471, -1, -0.1773735770744957, 0.489547410504471, 0.6974700155644399, 0.1773735770744957]], 1: [363225683, [-0.1478316599017304, 0.5929746391186255, -0.13769951475569933, 0.11792352061525316, 1, 0.1348918118839076]] },
+       e4tonm: { 0: [3175439947, [-0.489547410504471, -1, -0.1770073549607837, 0.489547410504471, 1, 0.1770073549607837]] },
++      junhf: { 0: [2981466596, [-0.10046693319498276, 0.6258125553147984, -0.009399700918607135, 0.09765923032319102, 0.9145481734672078, 0.14160588396862697]], 1: [2970097768, [-0.12451551866206853, 0.6377147740104375, -0.05450605792413098, 0.12091433454390088, 0.967040009765923, 0.27228614154484687]], 2: [1499889372, [-0.056581316568498796, 0.8296151615955076, 0.09811700796533097, 0.05423139133884701, 0.859370708334605, 0.12234870448927275]] },
+       p5collector: { 0: [3370628619, [-0.5971251564073611, -1, -0.17432172612689598, 0.5971251564073611, 1, 0.17432172612689598]] },
+       p5jun: { 0: [1519760058, [-0.7423932615131077, -1, -0.1944639423810541, 0.7423932615131077, 1, 0.1944639423810541]] },
+       p5junh: { 0: [896617956, [-0.7422711874752037, -1, -0.1945860164189581, 0.7422711874752037, 1, 0.1945860164189581]] },
+@@ -639,7 +641,9 @@
+       p5praihide: { 0: [3195687047, [-0.5032502212591937, -1, -0.15588854640339367, 0.5032502212591937, 1, 0.15588854640339367]] },
+       p5zavier: { 0: [2789046071, [-0.4938200018311106, -1, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]] },
+       p5zavierh: { 0: [2031243741, [-0.4938200018311106, -1, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]] },
+-      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] }
++      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
++      phohf: { 0: [1774952062, [-0.1064485610522782, 0.6371654408398694, -0.029541917172765282, 0.09155552842799158, 0.9302957243568224, 0.15051728873561815]], 1: [4268499660, [-0.12649922177800832, 0.6584978789635917, -0.05587939085055086, 0.11331522568437756, 0.9860530411694692, 0.27155369731742296]], 2: [769569748, [-0.05859553819391461, 0.8494521927549059, 0.10025330362865079, 0.046449171422467725, 0.8774376659443953, 0.12491225928525651]] },
++      tonhf: { 0: [463191435, [-0.09057893612475967, 0.6287423322244942, -0.024292733542893765, 0.08423108615375226, 0.9001434369945371, 0.1348918118839076]], 1: [4089231315, [-0.12652974028748437, 0.6283761101107826, -0.08102664265877255, 0.1205786309396649, 0.9652088991973631, 0.2673726615192115]], 2: [527516738, [-0.053743095187231055, 0.8302255317850277, 0.08981597338785974, 0.04815820795312357, 0.8511307107760857, 0.11279641102328562]] }
+     };
+ 
+   function build(ctx) {
+@@ -18306,8 +18310,17 @@ varying vec3 vNWp; varying vec3 vNWn; varying float vNS; varying vec2 vNCS; vary
+       S = null;
+     }
+ 
++    /* WHOSE FACE MOVES (31 Dec 2026; Chad's R170, R307 "facial animations", inside his own shots, R377): of somebody drawn by several bodies, near and far, the one the face is made for, by itself; and while it is played that body stands (src/faces/plain.mjs `person`, `stands`) */
++    const faceBodies = new Map(), faceBody = (P, i) => { if (!P || !P.ready || !P.lv || !P.lv[i] || !P.lv[i].length) return null; let q = faceBodies.get(P); if (!q) faceBodies.set(P, q = { get ready() { return P.ready; }, group: P.group, head: P.head, model: { traverse: (f) => { for (const m of P.lv[i]) f(m); for (const b in P.bone) f(P.bone[b]); }, add: (m) => P.model.add(m) } }); return q; },
++      faceStands = (P, i) => (on) => { if (!P) return; if (on) { if (!P.fzOn) { P.fzOn = true; P.fz0 = P.force; } P.force = i; } else if (P.fzOn) { P.fzOn = false; P.force = P.fz0 == null ? null : P.fz0; } };
+     return (S = {
+       world, noteTex, blockers: blockers(),
++      /* (what each feels on a line: masters/v34.0/faces/notes/e4c5.txt; Grandmaster Pho unlit but for his robe, as he is) */
++      faced: { load: 'e4c5faces', secs: SECS, unlit: { pho: phoLook }, people: {
++        pho: { person: () => (cast.phoS && cast.phoS.group && cast.phoS.group.visible ? cast.phoS : cast.pho), file: 'phohf', code: 'ph5', body: /\(face and hands\)$/, self: { seed: 3, lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.28, side: 0.7, head: 0.4 }, mood: ['calm', 0.3] },
++        ton: { person: () => faceBody(cast.ton, 0), stands: (on) => faceStands(cast.ton, 0)(on), file: 'tonhf', code: 'tn5', body: /Material_0/, self: { seed: 81, lead: 'left', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.4, knit: 0.35, lift: 0.75, blink: 4.0, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] },
++        col: { person: () => cast.col, file: 'collectorhf', code: 'co5', body: /Material_0/, self: { most: [['jawOpen', 0.28], ['mouthFunnel', 0.34], ['mouthPucker', 0.34]], seed: 83, lead: 'right', shows: 0.75, hold: 0.5, smile: 0.3, frown: 0.5, knit: 0.5, lift: 0.6, blink: 4.8, apart: 2, low: 0.28 }, mood: ['worried', 0.35] },
++        jun: { person: () => faceBody(cast.jun, 0), stands: (on) => faceStands(cast.jun, 0)(on), file: 'junhf', code: 'ju5', body: /Material_0/, self: { seed: 101, lead: 'right', shows: 0.8, hold: 0.5, smile: 0.5, frown: 0.4, knit: 0.35, lift: 0.75, blink: 3.8, apart: 1.8, low: 0.2 }, mood: ['polite', 0.2] } } },
+       /* TODO-WORLD: true only once every body is ready and no model is still being unpacked, so all of it is done under
+          the curtain and warmed before the black lifts (chapter 4's R51; v14.15) */
+       ready: () => worldReady(),
+diff --git a/src/faces/cast.mjs b/src/faces/cast.mjs
+index 0c9e2e07..9ff7f81e 100644
+--- a/src/faces/cast.mjs
++++ b/src/faces/cast.mjs
+@@ -169,7 +169,7 @@ export function castOf(THREE, K) {
+   function lacks(P, H, w) { const L = H.lack || (H.lack = H.names.map((n, i) => [n, i]).filter(([n]) => P.self.without.includes(n) || P.self.without.includes(n.replace(/(Left|Right)$/, '')))); if (H.lost) return; for (const [n, i] of L) if (w[i] > 0.125) { H.lost = [n, w[i]]; console.warn('a face is asked for ' + n + ', which this chapter left out of it (without)'); return; } }
+   /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
+   function write(P, F, o, key, taken) {
+-    if (K.px) K.px(PXU.value); eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o, P.self ? P.self.made : null, F.glad || 0); if (P.self && P.self.level) for (const [n, v] of P.self.level) if (n in F.hd.D) w[F.hd.D[n]] += v; if (P.self && P.self.whites > 0 && F.hd.D.eyeWideLeft !== undefined) { /* (lids that stand higher do not hang a little as well: the hair's breadth a look down lays on them would be a line of skin across the raised eye) */ const b = w[F.hd.J.blink], u = c01(w[F.hd.D.eyeWideLeft] / 0.3); if (b > 0 && u > 0) w[F.hd.J.blink] = b - Math.min(b, 0.08) * u * (1 - smo(c01((b - 0.10) / 0.25))); } if (P.self && P.self.without) lacks(P, F.hd, w); const J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
++    if (K.px) K.px(PXU.value); eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o, P.self ? P.self.made : null, F.glad || 0); if (P.self && P.self.level) for (const [n, v] of P.self.level) if (n in F.hd.D) w[F.hd.D[n]] += v; if (P.self && P.self.most) for (const [n, v] of P.self.most) if (n in F.hd.D) { const i9 = F.hd.D[n], x9 = w[i9], k9 = v * 0.6; if (x9 > k9) w[i9] = k9 + (v - k9) * (1 - Math.exp(-(x9 - k9) / (v - k9))); }      /* (`most`: [['jawOpen', 0.28], ..]: how far a movement ever goes on this head, coming to rest there softly: a jaw past a third tore the skin under one man's lip, 31 Dec 2026) */ if (P.self && P.self.whites > 0 && F.hd.D.eyeWideLeft !== undefined) { /* (lids that stand higher do not hang a little as well: the hair's breadth a look down lays on them would be a line of skin across the raised eye) */ const b = w[F.hd.J.blink], u = c01(w[F.hd.D.eyeWideLeft] / 0.3); if (b > 0 && u > 0) w[F.hd.J.blink] = b - Math.min(b, 0.08) * u * (1 - smo(c01((b - 0.10) / 0.25))); } if (P.self && P.self.without) lacks(P, F.hd, w); const J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
+     else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
+       if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
+     if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }

@@ -1,0 +1,58 @@
+# notes/e2c5.txt: what each does with their face, line by line (31 Dec 2026: from how each line was directed, fromtags.py; to be made better by hand)
+
+# c5arms | Storeman | Play: the armskote counter, handing the rifle in
+Feels: polite, a trace; calm, a trace.
+
+# c5store | Storeman | Play: the stores counter, handing the torch in
+Feels: polite, a trace; calm, a trace.
+
+# c5form | Storeman | Play: the company office, the form signed
+Feels: polite, a trace; calm, a trace.
+
+# e5hi | Encik | Play: he recognises him
+Feels: calm, a little.
+
+# e5ord | Encik | Play: the small talk
+Feels: calm, a little.
+
+# e5turn | Encik | Play: the turn — unprompted, halfway through
+Feels: calm, a little.
+
+# e5A1 | Encik | Scene A: the recruit in bed one
+Feels: calm, a little.
+
+# e5A2 | Encik | Scene A: the morning they found him
+Feels: calm, a little.
+
+# e5A3 | Encik | Scene A: after
+Feels: calm, a little.
+
+# e5A4 | Encik | Scene A: the attachment line — the episode's teaching
+Feels: calm, a little.
+
+# e5A5 | Encik | Scene A: and he closes it
+Feels: calm, a little.
+
+# e5B1 | Encik | Scene B: the nod
+Feels: calm, a little.
+
+# e5B2 | Encik | Scene B: his own night in that bunk
+Feels: calm, a little.
+
+# e5B3 | Encik | Scene B: why he said nothing in the cookhouse
+Feels: calm, a little.
+
+# e5B4 | Encik | Scene B: the line that closes the episode
+Feels: calm, a little.
+
+# e5C | Encik | Scene C: the whole scene
+Feels: calm, a little.
+
+# e5D1 | Encik | Scene D: the boy he told once
+Feels: calm, a little.
+
+# e5D2 | Encik | Scene D: the rule he made after
+Feels: calm, a little.
+
+# e5D3 | Encik | Scene D: and the quiet
+Feels: calm, a little.

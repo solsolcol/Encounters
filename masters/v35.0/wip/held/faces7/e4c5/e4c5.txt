@@ -1,0 +1,436 @@
+# notes/e4c5.txt: what each does with their face, line by line (31 Dec 2026: from how each line was directed, fromtags.py; to be made better by hand)
+
+# tn5o1 | Ton | opening film: inside the lift car (directed: amused)
+Feels: amused, a little.
+
+# tn5w1 | Ton | play, the walkway: Ton, asked (directed: puzzled)
+Feels: puzzled, a little.
+
+# tn5w2 | Ton | play, the walkway: Ton, after he tries (directed: casual)
+Feels: calm, a little.
+
+# ph5w1 | Pho | play, the walkway: both asked (directed: calm)
+Feels: calm, a little.
+
+# ph5w2 | Pho | play, the walkway: both asked; the SMELL button appears (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5w3 | Pho | play, the walkway: he presses the eye before the devotee's film (once) (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5w4 | Pho | play, the walkway: after the drain (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# ph5w5 | Pho | play, the walkway: at the gate (directed: calm)
+Feels: calm, a little.
+
+# tn5w3 | Ton | play, the walkway: he walks on past six metres without asking (directed: concerned)
+Feels: concerned, a little.
+
+# ph5w6 | Pho | play, the walkway: SMELL not pressed, 8 s (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5w7 | Pho | play, the walkway: SMELL not pressed, 20 s, then every 15 s (directed: calm)
+Feels: calm, a little.
+
+# tn5w4 | Ton | play, the walkway: SMELL never pressed (directed: casual)
+Feels: calm, a little.
+
+# ph5d1 | Pho | film, the devotee: to Mr Koh (directed: calm)
+Feels: calm, a little.
+
+# ph5d2 | Pho | film, the devotee: to his student (directed: calm)
+Feels: calm, a little.
+
+# ph5h1 | Pho | play, the hunt: his Spirit Vision first open in the court (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5h2 | Pho | play, the hunt: the nine seen, stains still unfound (directed: calm)
+Feels: calm, a little.
+
+# ph5h3 | Pho | play, the hunt: the three stains found and the nine seen (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5h4 | Pho | play, the hunt: the armchair, his nose behind the truth (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5h5 | Pho | play, the hunt: he idles 25 s (a hint, once) (directed: calm)
+Feels: calm, a little.
+
+# ph5h6 | Pho | play, the hunt: he idles 25 s (a hint, once) (directed: calm)
+Feels: calm, a little.
+
+# ph5h7 | Pho | play, the hunt: he idles 25 s (a hint, once) (directed: calm)
+Feels: calm, a little.
+
+# ph5v1 | Pho | play: his Spirit Vision open, the strain red at its top (the hunt and the table) (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5v2 | Pho | play: his Spirit Vision shut and its strain gone (the hunt and the table) (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5p1 | Pho | film, the preparation: to the household behind the thread (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5p2 | Pho | film, the preparation: to his student (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5f0 | Pho | the fight: at START, before the lesson's first Prai (directed: calm)
+Feels: calm, a little.
+
+# ph5f1 | Pho | the fight: the lesson's first Prai; and the short wording of every FIRE need (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5f2 | Pho | the fight: the lesson: the first Prai chased away (once) (directed: calm)
+Feels: calm, a little.
+
+# ph5f4 | Pho | the fight: the short wording of every BIND need (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5f5 | Pho | the fight: need bound, Master Zavier played: first wording (said in the lesson) (directed: calm)
+Feels: calm, a little.
+
+# ph5f6 | Pho | the fight: need bound, Grandmaster Pho played: first wording (said in the lesson) (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5f8 | Pho | the fight: need shown, Master Zavier played: first wording (said in the lesson) (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5f9 | Pho | the fight: the first golden shockwave, whoever is played: first wording (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5f10 | Pho | the fight: after the first golden shockwave (once) (directed: calm)
+Feels: calm, a little.
+
+# ph5fa | Pho | the fight: the lesson: the bound Prai tired (once) (directed: calm)
+Feels: calm, a little.
+
+# ph5fc | Pho | the fight: the fight proper begins (once) (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5fd | Pho | the fight: need waveB (the gold is ready and nothing is bound): first wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5fe | Pho | the fight: a golden shockwave broken in its gathering (each time) (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5fi | Pho | the fight: the first hold begins (once) (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5fj | Pho | the fight: the first BIND refused because three are bound already (once) (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5fh | Pho | the fight: the last hold begins, at four left (once) (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5fb1 | Pho | the fight, the bag open: his answer to q5fb1 (once) (directed: calm)
+Feels: calm, a little.
+
+# ph5fb2 | Pho | the fight, in a hold (the bag shut): his answer when they keep breaking out (once) (directed: calm)
+Feels: calm, a little.
+
+# ph5na1 | Pho | the fight: need cage (Grandmaster Pho played; a Prai at the bars, the cage under a third): (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5na2 | Pho | the fight: need cage: second wording (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5na3 | Pho | the fight: need press, Grandmaster Pho played: first wording (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nb1 | Pho | the fight: need press, Master Zavier played: first wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nb2 | Pho | the fight: need press, Master Zavier played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nc2 | Pho | the fight: need bound, Master Zavier played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nc3 | Pho | the fight: need bound, Master Zavier played: the short one (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nd2 | Pho | the fight: need tired, Grandmaster Pho played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nd3 | Pho | the fight: need tired: the short one; and the last three (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5ne1 | Pho | the fight: the first time a tired Prai rises again (once) (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5ng1 | Pho | the fight: need come, Master Zavier played: first wording (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5ng2 | Pho | the fight: need come, Master Zavier played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nh1 | Pho | the fight: need waveSafe (ready, a Prai bound, nothing free near him): first wording (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nh2 | Pho | the fight: needs waveSafe and waveGo, Grandmaster Pho played: the short one (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5ni1 | Pho | the fight: need tired, Master Zavier played: first wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5ni2 | Pho | the fight: need tired, Master Zavier played: second wording and the short one (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nj1 | Pho | the fight: need athimF (Grandmaster Pho played; a Prai at him that the fire can chase off) (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nj2 | Pho | the fight: need athimF: second wording (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nk1 | Pho | the fight: need athimS (Grandmaster Pho played; at him, a Prai that slips the fire): first (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nk2 | Pho | the fight: need come, Grandmaster Pho played: first wording (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nl1 | Pho | the fight: need athimB (Master Zavier played; a Prai at him): first wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nl2 | Pho | the fight: need athimB: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nl3 | Pho | the fight: need athimSw (Master Zavier played; at him, his BIND far off): first wording (directed: calm)
+Feels: calm, a little.
+
+# ph5no1 | Pho | the fight: need waveGo (his cage lent; Master Zavier played): first wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5no2 | Pho | the fight: needs waveGo and athimSw, Master Zavier played: second wording and the short on (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5np1 | Pho | the fight: need waveGo, Grandmaster Pho played: first wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nq1 | Pho | the fight: need bound, Grandmaster Pho played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nr1 | Pho | the fight: need keep (Master Zavier played; a tired Prai whose ring is half closed): first (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nr2 | Pho | the fight: need keep: second wording (directed: calm)
+Feels: calm, a little.
+
+# ph5ns2 | Pho | the fight: need shown, Master Zavier played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5ns3 | Pho | the fight: every need that sends the player from Grandmaster Pho to Master Zavier: the sho (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nt1 | Pho | the fight: need shown, Grandmaster Pho played: first wording (directed: calm)
+Feels: calm, a little.
+
+# ph5nt2 | Pho | the fight: needs shown, come, press and waveB, Grandmaster Pho played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nu1 | Pho | the fight: need waveLend, Grandmaster Pho played: first wording (waveL's second) (directed: calm)
+Feels: calm, a little.
+
+# ph5nu2 | Pho | the fight: need waveLend, Grandmaster Pho played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nv1 | Pho | the fight: need waveLend, Master Zavier played: first wording (waveL's second) (directed: calm)
+Feels: calm, a little.
+
+# ph5nv2 | Pho | the fight: need waveLend, Master Zavier played: second wording (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nv3 | Pho | the fight: needs waveLend and waveL, Master Zavier played: the short one (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nw1 | Pho | the fight: need slip, Grandmaster Pho played: first wording (directed: calm)
+Feels: calm, a little.
+
+# ph5nw2 | Pho | the fight: need slip (and athimS), Grandmaster Pho played: second wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nx1 | Pho | the fight: need slip, Master Zavier played: first wording (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5nx2 | Pho | the fight: need slip, Master Zavier played: second wording (directed: calm)
+Feels: calm, a little.
+
+# ph5g1 | Pho | the fight: praise: the lesson's Prai bagged (once) (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# ph5g2 | Pho | the fight: praise: the first bound Prai tired in the fight proper (once) (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# ph5g3 | Pho | the fight: praise: the first golden shockwave, when it has gathered (once) (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# ph5g4 | Pho | the fight: praise: the lesson's shown Prai bound (once) (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# ph5ca | Pho | the fight: the surge: need together, first wording (directed: urgent)
+Feels: calm, a little; concerned, a trace.
+
+# ph5cb | Pho | the fight: the surge: need together, the short one (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5c1 | Pho | the fight: the last three, as stage 6 opens (moved from the surge) (directed: calm)
+Feels: calm, a little.
+
+# ph5c2 | Pho | the fight: the Naga's film (the film's line, not the rules') (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5c3 | Pho | the fight: the last three (once) (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5c4 | Pho | the fight: the last bag (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5l1 | Pho | the fight: the fight lost (said as the card opens) (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5l2 | Pho | the fight: at START, a player brought up to 40 (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# tn5c0 | Ton | the fight: at START (directed: concerned)
+Feels: concerned, a little.
+
+# tn5c1 | Ton | the fight: answering Mr Koh (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# tn5c2 | Ton | the fight: the cage first under a quarter (directed: afraid)
+Feels: frightened, a little.
+
+# tn5c3 | Ton | the fight: the played one walks to the doorway (once) (directed: concerned)
+Feels: concerned, a little.
+
+# tn5b1 | Ton | film, the bag tied: low, shaken, half laughing (directed: shaken)
+Feels: frightened, a little.
+
+# ph5b1 | Pho | film, the bag tied: to Mr Koh (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# ph5b2 | Pho | film, the bag tied: after Mr Koh's wai (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5b3 | Pho | film, the bag tied: to Mr Koh (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# ph5b4 | Pho | film, the bag tied: at the lift (directed: calm)
+Feels: calm, a little.
+
+# ph5b5 | Pho | film, the bag tied: at the lift (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5b6 | Pho | film, the bag tied: to Jun (directed: calm)
+Feels: calm, a little.
+
+# co5t1 | Collector | film in, the collector: laying his pieces out (directed: nervous)
+Feels: uneasy, a little.
+
+# co5t2 | Collector | film in, the collector: after a small laugh (directed: tired)
+Feels: tired, a little.
+
+# ph5t1 | Pho | play, the table: the angry one looked at (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# ph5t2 | Pho | play, the table: the hungry one looked at (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# ph5t3 | Pho | play, the table: the one looking for energy looked at (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# co5t3 | Collector | play, the table: all three looked at (directed: worried)
+Feels: concerned, clearly.
+
+# ph5t4 | Pho | play, the table: to the man's face, at once (so it is said in every ending) (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# co5t4 | Collector | play, the table (directed: sheepish)
+Feels: ashamed, a trace; amused, a trace.
+
+# co5t5 | Collector | play, the table: looking down at his rows (directed: defensive)
+Feels: uneasy, a trace.
+
+# co5t6 | Collector | play, the table: to the student; the decision opens on it (directed: hopeful)
+Feels: polite, a little.
+
+# ph5t5 | Pho | play, the table: SMELL not pressed, 25 s, then every 15 s (directed: firm)
+Feels: calm, a little; concerned, a trace.
+
+# ph5t6 | Pho | play, the table: his Spirit Vision not opened, 30 s, then every 20 s (directed: calm)
+Feels: calm, a little.
+
+# co5t7 | Collector | the decision: 30 s without an answer (once) (directed: gentle)
+Feels: concerned, a trace; polite, a trace.
+
+# co5A1 | Collector | ending A: he flinches, then nods (directed: surprised)
+Feels: puzzled, a little.
+
+# co5A2 | Collector | ending A: at the door, after the rite (directed: eager)
+Feels: polite, a little.
+
+# ph5A1 | Pho | ending A: to the collector (directed: calm)
+Feels: calm, a little.
+
+# ph5A2 | Pho | ending A: when he has gone (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# co5B1 | Collector | ending B: the first row (directed: proud)
+Feels: calm, a little.
+
+# co5B2 | Collector | ending B: the second (directed: embarrassed)
+Feels: ashamed, a little.
+
+# co5B3 | Collector | ending B: the third, turned over twice (directed: confused)
+Feels: puzzled, a little.
+
+# co5B4 | Collector | ending B: his hand on the fourth (directed: thoughtful)
+Feels: pensive, a little.
+
+# co5B5 | Collector | ending B: at the door, after the rite (directed: thoughtful)
+Feels: pensive, a little.
+
+# ph5B1 | Pho | ending B: after he has gone (directed: warm)
+Feels: calm, a little; polite, a trace.
+
+# co5C1 | Collector | ending C: delighted (directed: delighted)
+Feels: amused, a little.
+
+# ph5C1 | Pho | ending C: his hand flat on the case's lid (directed: calm)
+Feels: calm, a little.
+
+# co5C2 | Collector | ending C (directed: embarrassed)
+Feels: ashamed, a little.
+
+# ph5C2 | Pho | ending C: to the student, mildly (directed: gentle)
+Feels: calm, a little; concerned, a trace.
+
+# co5D1 | Collector | ending D: his face clears (directed: excited)
+Feels: amused, a little.
+
+# ph5D1 | Pho | ending D: to the collector (directed: calm)
+Feels: calm, a little.
+
+# ph5D2 | Pho | ending D: to the student (directed: serious)
+Feels: calm, a little; concerned, a trace.
+
+# co5z1 | Collector | every ending, after the rite (directed: relieved)
+Feels: relieved, a little.
+
+# ju5o1 | Jun | opening film: inside the lift car (directed: casual)
+Feels: calm, a little.
+
+# ju5w1 | Jun | play, the walkway: Jun, asked (directed: amused)
+Feels: amused, a little.
+
+# ju5w2 | Jun | play, the walkway: the drain's grating (directed: amused)
+Feels: amused, a little.
+
+# ju5c1 | Jun | the fight: the first golden shockwave goes out (directed: awed)
+Feels: reverent, a little.
+
+# ju5c2 | Jun | the fight: the surge (directed: afraid)
+Feels: frightened, a little.
+
+# ju5b1 | Jun | film, the bag tied: as the lift's doors open (directed: casual)
+Feels: calm, a little.

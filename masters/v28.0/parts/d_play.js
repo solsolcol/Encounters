@@ -89,6 +89,9 @@
 
     return (S = {
       world, noteTex, blockers: blockers(),
+      /* (what each feels on a line: masters/v34.0/faces/notes/e4c5.txt; Grandmaster Pho unlit but for his robe, as he is) */
+      faced: { load: 'e4c5faces', secs: SECS, unlit: { pho: phoLook }, people: {
+        pho: { person: () => (cast.phoS && cast.phoS.group && cast.phoS.group.visible ? cast.phoS : cast.pho), file: 'phohf', code: 'ph5', body: /\(face and hands\)$/, self: { seed: 3, lead: 'left', shows: 0.6, hold: 0.5, smile: 0.35, frown: 0.25, knit: 0.2, lift: 0.4, blink: 5.6, apart: 2.3, bed: 0.15, low: 0.28, side: 0.7, head: 0.4 }, mood: ['calm', 0.3] } } },
       /* TODO-WORLD: true only once every body is ready and no model is still being unpacked, so all of it is done under
          the curtain and warmed before the black lifts (chapter 4's R51; v14.15) */
       ready: () => worldReady(),

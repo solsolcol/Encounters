@@ -1,0 +1,25 @@
+# notes/e2c2.txt: what each does with their face, line by line (31 Dec 2026: from how each line was directed, fromtags.py; to be made better by hand)
+
+# e2hurry | Encik | Breakfast: the encik shouts the table back to its food, right after that thought
+Feels: calm, a little.
+
+# e2A | Encik | Scene A: the encik's answer, before he walks off
+Feels: calm, a little.
+
+# e2saw | Encik | Scene B: the encik's challenge
+Feels: calm, a little.
+
+# e2cock | Encik | Scene B: the encik shuts it down; the table goes quiet
+Feels: calm, a little.
+
+# e2ok | Encik | Scene C: after a look that lasts a beat too long (SUPERSEDED at v10.8 by e2hmm; the file s
+Feels: calm, a little.
+
+# e2hmm | Encik | Scene C: after a look that lasts a beat too long — contemplative, not a verdict
+Feels: calm, a little.
+
+# e2D1 | Encik | Scene D: the encik's three answers
+Feels: calm, a little.
+
+# e2D2 | Encik | Scene D: the shrug, and the rule
+Feels: calm, a little.

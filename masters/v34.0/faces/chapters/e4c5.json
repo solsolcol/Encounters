@@ -6,18 +6,6 @@
    "glb": "phohf",
    "marks": "masters/v34.0/faces/rig/eyes/pho-lm.npy",
    "mouth": "0.85"
-  },
-  "ton": {
-   "lines": "tn",
-   "glb": "p43tonhf",
-   "marks": "masters/v34.0/faces/rig/eyes/ton-lm.npy",
-   "mouth": "0.85"
-  },
-  "collector": {
-   "lines": "co",
-   "glb": "p45collhf",
-   "marks": "masters/v34.0/faces/rig/eyes/collector-lm.npy",
-   "mouth": "0.85"
   }
  }
 }

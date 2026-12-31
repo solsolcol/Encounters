@@ -1,41 +1,5 @@
 # notes/e4c3.txt: what each does with their face, line by line (31 Dec 2026: from how each line was directed, fromtags.py; to be made better by hand)
 
-# tn3a1 | Ton | play, day one (directed: friendly)
-Feels: polite, a little.
-
-# tn3a2 | Ton | play, day one (directed: friendly)
-Feels: polite, a little.
-
-# tn3d1 | Ton | film: festival (directed: quiet)
-Feels: pensive, a little.
-
-# tn3m1 | Ton | play, the pull (directed: encouraging)
-Feels: polite, a little.
-
-# tn3m2 | Ton | play, the pull (directed: gentle)
-Feels: concerned, a trace; polite, a trace.
-
-# tn3c1 | Ton | play, the check (directed: serious)
-Feels: concerned, a little.
-
-# ds3c1 | Devotee | play, the check (directed: gentle)
-Feels: concerned, a trace; polite, a trace.
-
-# ds3p1 | Devotee | film: between (directed: cheerful)
-Feels: polite, a little; amused, a trace.
-
-# tn3c2 | Ton | play, the check (directed: friendly)
-Feels: polite, a little.
-
-# tn3n1 | Ton | film: between (directed: quiet)
-Feels: pensive, a little.
-
-# tn3h1 | Ton | play, the morning (directed: friendly)
-Feels: polite, a little.
-
-# tn3h2 | Ton | play, at the hall's door (directed: quiet)
-Feels: pensive, a little.
-
 # ph3g1 | Pho | play, day two (directed: warm)
 Feels: calm, a little; polite, a trace.
 
@@ -83,9 +47,6 @@ Feels: calm, a little; amused, a trace.
 
 # ph3A2 | Pho | ending A (directed: warm)
 Feels: calm, a little; polite, a trace.
-
-# tn3A1 | Ton | ending A (directed: cheerful)
-Feels: polite, a little; amused, a trace.
 
 # ph3B1 | Pho | ending B (directed: calm)
 Feels: calm, a little.

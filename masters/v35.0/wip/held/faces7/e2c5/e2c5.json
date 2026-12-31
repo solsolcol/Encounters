@@ -1,0 +1,17 @@
+{
+ "about": "whose faces this chapter has (e5c4.json says what each word means), each laid on his own model by the engine (src/faces/plain.mjs)",
+ "heads": {
+  "encik": {
+   "lines": "e5",
+   "glb": "encikhf",
+   "marks": "masters/v34.0/faces/rig/eyes/encik-lm.npy",
+   "mouth": "0.85"
+  },
+  "store": {
+   "lines": "c5",
+   "glb": "buddyhf",
+   "marks": "masters/v34.0/faces/rig/eyes/buddy-lm.npy",
+   "mouth": "0.85"
+  }
+ }
+}
