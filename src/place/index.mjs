@@ -153,7 +153,9 @@ const TONE = `
 #endif
 ` + GF_AIR + `  if ( plFw > 0.0 && plVs.y >= 0.0 ) gl_FragColor.rgb = plFw > 0.995 ? plCurve( gl_FragColor.rgb, plVs.x, plVs.y ) : mix( toneMapping( gl_FragColor.rgb ), plCurve( gl_FragColor.rgb, plVs.x, plVs.y ), plFw ); else gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );      /* (R360: a room is shown by HIS OWN curve, as the people in it always were: the softer one of 29 Dec made every warm room redder and every colour stronger than he had it. That one is for a scene with a light all its own: free) */
 #endif
-`;
+#undef TONE_MAPPING
+#include <tonemapping_fragment>
+`;      /* (the engine's own line stays where it was, with nothing left for it to do: whoever lays a skin's own colour after the tone finds its place whichever of the two came first. Until 31 Dec 2026 it was taken out: where the light of the place reached Grandmaster Pho's moving face before its own paint was laid on it, the program could not be made, and the picture in the phone stayed black) */
 const KIND = /#include <lights_(?:physical|lambert|phong|toon)_fragment>/;
 let VER = 0;
 export function placeLib(THREE, { scene, camera, bytes, has, beside, off = false, film = null, filmT = null, grade = null, turn = () => 0, sight = () => 0 }) {

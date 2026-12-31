@@ -9910,7 +9910,8 @@
         if (L.key) { L.key.color.setHex(D.key[0]); L.key.intensity = D.key[1]; L.key.position.set(D.key[2], D.key[3], D.key[4]); L.key.updateMatrixWorld(); }
         if (L.fill) { L.fill.color.setHex(D.fill[0]); L.fill.intensity = D.fill[1]; }
         f1PhoLevel('THAI');
-        if (!warm) peopleLevels(PHV.cam);
+        /* (and whoever has a moving face is put together for this lens too: from 28 to 31 December 2026 his level alone was chosen for it, which is his face, and the rest of him, cut out for the face to stand in, was put round it only for the main lens: a face hung in the phone with no head and no body) */
+        if (!warm) { peopleLevels(PHV.cam); if (FACES52) FACES52.mid(PHV.cam); }
         /* (Pho's body taken off the main lens by the engine's sphere culling (v15: his meshes' layers emptied while his
            sphere is outside that lens, 300 m away in the café) is put on this lens's for the picture, and off again after) */
         { const u = cast.pho && cast.pho.group && cast.pho.group.userData.__sc;
@@ -9930,7 +9931,7 @@
         if (L.key) { L.key.color.setHex(K.kc); L.key.intensity = K.ki; L.key.position.copy(K.kp); L.key.updateMatrixWorld(); }
         if (L.fill) { L.fill.color.setHex(K.lc); L.fill.intensity = K.li; }
         if (PL && K.lv != null) PL.value = K.lv;
-        if (!warm) peopleLevels(camera);
+        if (!warm) { peopleLevels(camera); if (FACES52) FACES52.mid(); }
         try { worldTick(outerCam || camera); } catch (e) { /* (the places shown and the look follow the frame's own lens again) */ }
         PHV.busy = false;
       }
