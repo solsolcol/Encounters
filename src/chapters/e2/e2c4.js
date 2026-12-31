@@ -409,9 +409,10 @@
        makes "forward of the line" impossible in play */
     const matEarth = nfm({ color: 0x4a4436, roughness: 1 });
     const berm = box(46, 0.9, 1.6, 2, 0.45, -2.4, matEarth); solids.push(berm);
+    const bags0 = [];
     for (let i = 0; i < 24; i++) {                       // sandbags along its top
       const b = box(0.52, 0.2, 0.3, -9.5 + i * 1.0, 0.98, -2.42, nfm({ color: 0x5a5344, roughness: 1 }));
-      b.rotation.y = (hash(i, 3) - 0.5) * 0.3;
+      b.rotation.y = (hash(i, 3) - 0.5) * 0.3; bags0.push(b);
     }
 
     /* --------------------------------------------------------- the lanes */
@@ -641,6 +642,11 @@
     for (let i = 0; i < 14; i++) TREE_AT.push([-16 + hash(i, 31) * 34, 12 + hash(i, 37) * 10, 6 + hash(i, 41) * 4]);
     const treeStand = plantTrees ? plantTrees(world, TREE_AT.map(([x, z, h]) => ({ x, z, h })),
       { seed: 41, tint: new THREE.Color(0.66, 0.78, 0.66), roughness: 0.97, lowKeep: 0.55 }) : null;
+    /* v35.0 (31 Dec 2026, Chad's R363, R346): THE RANGE AS ONE IS (src/props/range.mjs, from the army's own photographs): banks of turf either side and the great one that stops the rounds, a berm of earth with bags of burlap along it, worn red ground where each man lies, his poncho, grass that stands up. Every lane, target, bag and board stands where it stood; what it stands for is laid aside, and is there again if it cannot be made */
+    if (ctx.props && ctx.props.range) try {
+      const G9 = ctx.props.range(world, { lanes: lanes.map(l => l.x), banks: [RANGE.s1, RANGE.s2, RANGE.s3], cx: 2, berm: { x: [-21, 25], z: -2.4, h: 0.9 }, bags: bags0.map(b => [b.position.x, b.position.y, b.position.z, b.rotation.y]), rests: lanes.map(l => [l.x, -0.55]), mats: lanes.map(l => [l.x, 0.35]) });
+      if (G9) { ground.position.y = -0.16; ctx.props.aside([berm, ...bags0, ...lanes.flatMap(l => [l.mat, l.rest])]); }
+    } catch (e) { console.error('the range as one is', e); }
     /* v16.5: blockers from the trees this device actually PLANTED — built
        from TREE_AT, every trunk a phone thinned away was an invisible wall */
     const treeBlockers = (treeStand ? treeStand.userData.planted : []).map(sp => [sp.x, sp.z])
