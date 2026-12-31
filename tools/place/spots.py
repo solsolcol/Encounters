@@ -18,7 +18,8 @@ for c in CHS:
             for cf, (x, y, w, hh) in zip(CF, CI):
                 px = float(cf[14]);
                 if min(w, hh) < .7 * px or px < 4: continue
-                s = gaussian_filter(Y[y:y + hh, x:x + w], max(.6, .06 * px), mode='nearest'); m = s.copy()
+                s = gaussian_filter(Y[y:y + hh, x:x + w], max(.6, .06 * px), mode='nearest'); m = s.copy(); hh, w = s.shape
+                if min(w, hh) < 3: continue
                 for _ in range(4):
                     j = int(np.argmax(m)); v, u = divmod(j, w); pk = float(m[v, u])
                     if pk < .16 * ref: break
