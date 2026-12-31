@@ -1,5 +1,5 @@
 {
- "commit": "ea0d92051b82b7f0313580ed1f2f92a77ecb9690",
- "run": "npm run build > /dev/null 2>&1; for i in 1 2; do ENC_DIST=dist timeout 600 node tools/gpu/mipwatch.mjs e5c4 2>&1 | cut -c1-700 | tail -n 25; done; ENC_DIST=dist timeout 600 node tools/gpu/mipwatch.mjs e4c3 2>&1 | cut -c1-700 | tail -n 25",
- "at": "31 Dec 07:10:22"
+ "commit": "a328a6a6ca6371858cd392bf05a498d3b9da620e",
+ "run": "npm run build > /dev/null 2>&1; for i in 1 2; do ENC_DIST=dist node tools/gpu/mipwatch.mjs e5c4 2>&1 | cut -c1-500 | tail -n 14; done; ENC_DIST=dist node tools/gpu/mipwatch.mjs e4c3 2>&1 | cut -c1-500 | tail -n 14",
+ "at": "31 Dec 07:23:24"
 }
