@@ -23926,6 +23926,7 @@ function buildPrayerArm() {
       o.frustumCulled = false;
       o.material = o.material.clone();
       o.material.side = THREE.DoubleSide;
+      HAND.dress(o.material);              // v35.0 (R383): the same real skin as the right hand's (a copied paint loses it)
     }
   });
   const mir = new THREE.Group();

@@ -3,7 +3,7 @@
    Here the films themselves say it, ten pictures a second, his and the new one by the same clock (tools/gpu/hsame.mjs SMALL=10 WALK=1), each picture with the place and the hour of the light it stands in, where the lens is and where the heads are. For every shot (his own cuts, to the thousandth: cuts.py), in each place and hour it stands in, the level goes with the film as slowly as an eye: a passing back, a flash, a flicker of his lamps moves nothing.
    Play: each phase in each place and hour by all the pictures of a walk through it: `play.<hour>`, and `play@<phase>.<hour>` where a phase stands apart.
    Written: <out.json>: { chapter: { place: { film.hour: row | { a: row, s: [[how much, red, green, blue, the people's own, from, to, [[second, the same five] ..]] ..] } } } } for src/place/filmgain.json (merge: filmlevel.py merge <out.json> [chapter ..]; `own`, the shots left in his own light, is kept). What he asked to have changed (shotlist.py ASKED) keeps its level: his old picture is no measure of it.
-   Then once more on the build made with it (DUMP=<folder> each time), and: filmlevel.py judge <dump before> <dump after> <filmgain before> <filmgain after> <out>: shot by shot the nearer of the two stays.
+   Then once more on the build made with it, and: filmlevel.py judge <folder his> <pictures before> <pictures after> <filmtrue folder before> <after> <filmgain before> <after> <out>: shot by shot the nearer of the two stays, by the measure he is held to.
      FG=<the filmgain.json the new build was made with, src/place/filmgain.json>    JOBS=<at a time, 8>"""
 import sys, os, json, glob, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
@@ -15,6 +15,8 @@ def off(a, b, m):      # (his over the new one: how much light by the middle poi
     la, lb = a @ W, b @ W; k = m & (np.maximum(la, lb) > .0035) & (np.minimum(la, lb) < .82)
     if k.sum() < 150: return None
     x, y = a[k] + 1.2e-3, b[k] + 1.2e-3; lx, ly = x @ W, y @ W; q = np.log(lx / ly); r = float(np.median(q))
+    # (what the eye calls bright is the whole of it, lamps and pale walls too: two thirds by that, as true.py and filmtrue.py measure, a third by the middle point)
+    mk = m & (np.maximum(la, lb) > 1e-4); r = .35 * r + .65 * 3 * float(np.log(np.cbrt(la[mk]).mean() / max(1e-4, np.cbrt(lb[mk]).mean())))
     if r > 0: r = min(r, float(np.percentile(q, 14)) + .9)
     kb = np.minimum(lx, ly) > .012
     if kb.sum() < 150: return r, None
@@ -120,30 +122,48 @@ def chapter(arg):
             r = row(v, allr)
             if abs(np.log(r[0] / allr[0])) > .08 or max(abs(np.log(r[k] / allr[k])) for k in (1, 2, 3)) > .05 or abs(np.log(r[4] / allr[4])) > .16: OUT[p][f'play@{ph}.{h}'] = r
     return c, OUT, say
-def judge(D1, D2, F1, F2, O):      # (the level before and the level after, each by how far its own pictures stand from his: shot by shot, phase by phase, the better one is kept: what this light does not touch is pushed no further, and nothing is made worse)
-    G1, G2 = json.load(open(F1)), json.load(open(F2)); back = kept = 0; E = lambda L: float(np.mean([min(abs(x[5]), 1.2) for x in L])) + .5 * float(np.mean([sum(abs(v) for v in x[6:9]) / 3 for x in L if x[6] is not None] or [0])) + .25 * float(np.mean([min(abs(x[9]), 1.2) for x in L if x[9] is not None] or [0])); a0 = a1 = n0 = 0
-    for fn in sorted(glob.glob(D2 + '/*.json')):
-        c = os.path.basename(fn)[:-5]; X, Y = json.load(open(f'{D1}/{c}.json')), json.load(open(fn)); by = {}
-        for k, Z in ((0, X), (1, Y)):
-            for x in Z: by.setdefault((x[2], x[0], x[3], x[4] if x[0] == 'play' else ''), ([], []))[k].append(x)
-        for (p, f, h, ph), (U, V) in by.items():
+def judge(H, S1, S2, T1, T2, F1, F2, O):      # (two builds, each drawn whole: S1, S2 their pictures, T1, T2 what filmtrue.py wrote of them, F1, F2 the levels they were made with. Shot by shot, phase by phase, the one that stands nearer to his stays, by the very measure he is held to; and what neither has reached is moved by what the step from the one to the other did to it. A light that does not move a picture is pushed no further)
+    G1, G2 = json.load(open(F1)), json.load(open(F2)); G = json.loads(json.dumps(G2)); n = [0, 0, 0, 0]; E0 = [0, 0, 0, 0]
+    for c in sorted(os.listdir(S2)):
+        if not os.path.exists(f'{T1}/{c}.json') or not os.path.exists(f'{T2}/{c}.json'): continue
+        A, B = json.load(open(f'{T1}/{c}.json')), json.load(open(f'{T2}/{c}.json')); own = (G1.get(c, {}).get('own') or {}); by = {}
+        for nm in A:
+            fl = f'{S1}/{c}/{nm}.json'
+            if not os.path.exists(fl): continue
+            J = json.load(open(fl)); q9 = nm.rsplit('-', 1)[0]; play = q9.startswith(('phase_', 'play_')); f = 'play' if play else NM.get(q9, q9); X, Y = A[nm], B.get(nm); L2 = {round(t, 1): i for i, t in enumerate(Y['at'])} if Y else {}
+            for i, t in enumerate(X['at']):
+                if i >= len(J.get('lit') or []): break
+                j = J['lit'][i]; w = j and j.get('w')
+                if not w or w[0] is None or w[0] < 0 or X['his'][i][0] < 1.5: continue
+                if not play and (asked(c, q9, t) or any(x <= t < y for x, y in own.get(f, []))): continue
+                ph = str(j.get('ph') or '').split(':')[0] or None; k = L2.get(round(t, 1)); by.setdefault((str(w[0]), f, w[1], ph if play else None), []).append((t, X['his'][i], X['now'][i], Y['now'][k] if k is not None else None))
+        e = lambda h, v: min(abs(v[0] - h[0]) / 9, 3) + .8 * min(float(np.hypot(v[1] - h[1], v[2] - h[2])) / 7, 3)
+        def settle(L, g1, g2):      # -> which of the two, and how much more of it
+            U = [x for x in L if x[3]]; E1 = float(np.mean([e(x[1], x[2]) for x in L]))
+            if len(U) < max(3, len(L) * .5): return 1, 1., E1, E1
+            E1 = float(np.mean([e(x[1], x[2]) for x in U])); E2 = float(np.mean([e(x[1], x[3]) for x in U])); b = 2 if E2 <= E1 + .02 else 1; d = float(np.log(g2 / g1)); s = float(np.mean([x[3][0] - x[2][0] for x in U])) / d if abs(d) > .07 else None; D = float(np.median([x[1][0] - x[2 + (b == 2)][0] for x in U])); m = float(np.mean([x[1][0] for x in U]))
+            if s is None: s = (m + 16) / 3 * .8
+            return b, (1. if s < 3 or abs(D) < 2 else float(np.exp(np.clip(.85 * D / s, -.45, .45)))), E1, E2
+        for (p, f, h, ph), L in by.items():
+            lo, hi = .25, DEEP.get((c, p), 3.4); P1, P2 = G1.get(c, {}).get(p, {}), G2.get(c, {}).get(p, {})
             if f == 'play':
-                if len(U) < 8 or len(V) < 8: continue
-                e1, e2 = E(U), E(V); a0 += e1 * len(V); a1 += min(e1, e2) * len(V); n0 += len(V)
-                if e2 > e1 + .015: k = f'play@{ph}.{h}' if ph else f'play.{h}'; G2.setdefault(c, {}).setdefault(p, {})[k] = [round(x, 3) for x in level(G1.get(c, {}).get(p, {}), 'play', h, 0, ph or None)]; back += 1; print(f'{c} {p} {k}: the level before kept ({e1:.2f} -> {e2:.2f})')
-                else: kept += 1
-                continue
-            q = G2.get(c, {}).get(p, {}).get(f'{f}.{h}'); o = G1.get(c, {}).get(p, {}).get(f'{f}.{h}') or G1.get(c, {}).get(p, {}).get(f)
+                g1, g2 = level(P1, f, h, 0, ph), level(P2, f, h, 0, ph); b, k, E1, E2 = settle(L, g1[0], g2[0]); r = list(g2 if b == 2 else g1); r[0] = float(np.clip(r[0] * k, lo, hi)); G.setdefault(c, {}).setdefault(p, {})[f'play@{ph}.{h}' if ph else f'play.{h}'] = [round(x, 3) for x in r]; n[b] += 1; E0[0] += E1 * len(L); E0[1] += min(E1, E2) * len(L); E0[2] += len(L); continue
+            q = G[c].get(p, {}).get(f'{f}.{h}')
             if not isinstance(q, dict): continue
             for i, S in enumerate(q['s']):
-                u, v = [x for x in U if S[5] <= x[1] < S[6]], [x for x in V if S[5] <= x[1] < S[6]]
-                if len(u) < 3 or len(v) < 3: continue
-                e1, e2 = E(u), E(v); a0 += e1 * len(v); a1 += min(e1, e2) * len(v); n0 += len(v)
-                if e2 > e1 + .015: r = level({f: o} if o is not None else {}, f, h, (max(S[5], v[0][1]) + v[-1][1]) / 2); q['s'][i] = [round(x, 3) for x in r] + S[5:7]; back += 1; print(f'{c} {p} {f}.{h} {S[5]:.1f}s: the level before kept ({e1:.2f} -> {e2:.2f})')
-                else: kept += 1
-    json.dump(G2, open(O, 'w'), separators=(',', ':')); print(f'JUDGED: {kept} shots and phases nearer to his now or as near, {back} given back the level they had; how far off on the mean: {a0 / n0:.3f} before, {a1 / n0:.3f} now')
+                M = [x for x in L if S[5] <= x[0] < S[6]]
+                if len(M) < 3: continue
+                tm = M[len(M) // 2][0]; g1, g2 = level(P1, f, h, tm), level(P2, f, h, tm); b, k, E1, E2 = settle(M, float(np.exp(np.mean([np.log(level(P1, f, h, x[0])[0]) for x in M[::5]]))), float(np.exp(np.mean([np.log(level(P2, f, h, x[0])[0]) for x in M[::5]]))))
+                if b == 1:      # (the row it had, on the exact cuts, its inner moments with it)
+                    o = P1.get(f'{f}.{h}') or P1.get(f); w = next((x for x in o['s'] if x[5] - .1 <= tm < x[6] + .1), None) if isinstance(o, dict) else None; R9 = [*g1, S[5], S[6]] if not w else [*five(w), S[5], S[6], *([[list(z) for z in w[7]]] if len(w) > 7 and w[7] else [])]
+                else: R9 = json.loads(json.dumps(S))
+                R9[0] = float(np.clip(R9[0] * k, lo, hi))
+                if len(R9) > 7 and R9[7]:
+                    for z in R9[7]: z[1] = round(float(np.clip(z[1] * k, lo, hi)), 3)
+                q['s'][i] = [round(x, 4) if not isinstance(x, list) else x for x in R9]; n[b] += 1; n[3] += k != 1; E0[0] += E1 * len(M); E0[1] += min(E1, E2) * len(M); E0[2] += len(M)
+    json.dump(G, open(O, 'w'), separators=(',', ':')); print(f'JUDGED: {n[2]} shots and phases by the new level, {n[1]} by the one before, {n[3]} of them moved a little further; off by {E0[0] / max(1, E0[2]):.3f} before, {E0[1] / max(1, E0[2]):.3f} now')
 if __name__ == '__main__':
-    if sys.argv[1] == 'judge': judge(*sys.argv[2:7]); sys.exit()
+    if sys.argv[1] == 'judge': judge(*sys.argv[2:10]); sys.exit()
     if sys.argv[1] == 'merge':
         N = json.load(open(sys.argv[2])); G = json.load(open(GF)); want = sys.argv[3:]
         for c, P in N.items():

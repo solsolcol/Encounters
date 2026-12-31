@@ -83,6 +83,8 @@ col = np.repeat(B[None], len(p), 0) * (1 + 0.07 * big + 0.06 * med + 0.045 * fin
 col = mix(col, lin(0xB4674F), 0.62 * red * (1 + 0.25 * med)); col = mix(col, lin(0xD9AA8E), 0.75 * pale * skin); col = mix(col, lin(0x9C8672), 0.42 * blue)
 nc = np.repeat(lin(0xD39C88)[None], len(p), 0) * (1 + 0.05 * med)[:, None]; nc = mix(nc, lin(0xEADBCB), pale); col = col * skin[:, None] + nc * nail[:, None]; col *= (1 - np.clip(dark, 0, 0.62))[:, None]
 hm = (on > 0.5) | (whk > 0.5); g = B / col[hm & (n @ dors > 0.2)].mean(0); print('to his colour', g.round(3)); col *= g
+# (the wrist's skin gives way to the plain arm before the hand's piece of the map ends: it ended in a straight line across the wrist: 31 Dec 2026)
+fd = smo(-9.0, 17.0, (p - W) @ fwd); col = col * fd[:, None] + B * (1 - fd)[:, None]; H = H * fd; rough = rough * fd + 0.62 * (1 - fd)
 img = np.zeros((M, M, 3), np.float32); img[K] = col; hh = np.zeros((M, M), np.float32); hh[K] = H; ro = np.full((M, M), 0.62, np.float32); ro[K] = rough
 # ---- which way it leans: the heights in millimetres over the map's own millimetres
 def out(a, k, n=24):      # past every piece's edge the paint goes on
