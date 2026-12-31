@@ -1661,7 +1661,7 @@
       if (ctx.props && ctx.props.place) {
         const old7 = new Set([mFlats, mCeil7, mFloor7, mBat, mPara, mParaIn, mFin, mDark, mRoofEdge, mStair, mNum, mVoidCeil, mVoidFloor, ...farPaints]);
         ctx.props.place(world, 'ph_b236', { light: ['ph_b236a', 'ph_b236b'], night: ['ph_b236an', 'ph_b236bn'], shade: 'ph_b236s', env: 'ph_b236env', sun: [0, 1, 0], power: 0.0005, top: 1.0, nightTop: 1.6,
-          with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old7.has(o.material)) L.push(o); }); return L; }, then: (g, U) => { U.hour({ amb: [6.2, 5.9, 5.9], sun: 0, night: 7.0, lamps: 1.25 }); } });
+          with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old7.has(o.material)) L.push(o); }); return L; }, then: (g, U) => { U.hour({ amb: [2.9, 2.45, 2.1], sun: 0, night: 5.6, lamps: 1.1 }); } });
       }
     }
 

@@ -1,0 +1,105 @@
+# notes/e4c1.txt: what each does with their face, line by line
+
+# PONG (Chad's own model; 31 Dec 2026, R170, R307, R377): a Bangkok dealer in his thirties, quick, friendly, sure of everybody he knows. His face is the liveliest of the chapter, but small: his brows go up, his eyes go to whoever he talks to; he believes what he says as he says it.
+
+# pg1car | Pong | in the pickup, proud of the ajahn he has never met
+Feels: amused, a little; polite, a little.
+
+# pg1here | Pong | they have arrived
+Feels: polite, a little; amused, a trace.
+
+# pg1come | Pong | he shows him round
+Feels: polite, a little.
+
+# pg1me | Pong | he owns up that it is his first time too
+Feels: ashamed, a trace; amused, a trace.
+
+# pg1go | Pong | their turn
+Feels: polite, a little.
+
+# pg1tree | Pong | he drops his voice for the lady in the tree
+Feels: uneasy, a little.
+
+# pg1shop | Pong | he passes a question on
+Feels: calm, a little.
+
+# pg1th1 | Pong | to the ajahn, in Thai, politely
+Feels: polite, a little; reverent, a trace.
+
+# pg1good | Pong | he is delighted for him
+Feels: amused, a little; polite, a trace.
+
+# pg1read | Pong | what the ajahn sees in the shop
+Feels: concerned, a trace; polite, a trace.
+
+# pg1items | Pong | he shows him the tray
+Feels: polite, a little.
+
+# pg1nk | Pong | the Phra Ngan
+Feels: amused, a trace; polite, a trace.
+
+# pg1tk | Pong | the takrut
+Feels: polite, a little.
+
+# pg1py | Pong | the pha yant
+Feels: polite, a little.
+
+# pg1offer | Pong | the teacher's offering
+Feels: polite, a little.
+
+# pg1eyes | Pong | whispered
+Feels: calm, a little.
+
+# pg1power | Pong | the lights have gone and he does not like it
+Feels: frightened, a trace; uneasy, a little.
+
+# pg1Ank | Pong | the blessing passed on
+Feels: polite, a little.
+
+# pg1Atk | Pong | the blessing passed on
+Feels: polite, a little.
+
+# pg1Apy | Pong | the blessing passed on
+Feels: polite, a little.
+
+# pg1A1 | Pong | he told him so
+Feels: amused, a little.
+
+# pg1A2 | Pong | he wants to hear it
+Feels: amused, a trace.
+
+# pg1B1 | Pong | behind the master? he has to ask it
+Feels: frightened, a little; puzzled, a trace.
+
+# pg1B2 | Pong | he asks it, in Thai, very politely
+Feels: uneasy, clearly; reverent, a trace.
+
+# pg1B3 | Pong | the answer, and he does not like it
+Feels: uneasy, clearly.
+
+# pg1B4 | Pong | he passes it on
+Feels: uneasy, a little; puzzled, a trace.
+
+# pg1B5 | Pong | he passes it on
+Feels: uneasy, a trace; polite, a trace.
+
+# pg1B6 | Pong | he can SEE
+Feels: disbelieving, a little; amused, a little.
+
+# pg1B7 | Pong | his own future next
+Feels: amused, a little.
+
+# pg1C1 | Pong | the ajahn has gone cold and he feels it
+Feels: uneasy, clearly.
+
+# pg1C2 | Pong | he is embarrassed for him
+Feels: concerned, a little; ashamed, a trace.
+
+# pg1D1 | Pong | thank you, enough for today, in Thai
+Feels: polite, clearly.
+
+# pg1D2 | Pong | finished already?
+Feels: puzzled, a little.
+
+# pg1D3 | Pong | it has only now come to him
+Feels: pensive, clearly.

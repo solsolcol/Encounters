@@ -1,0 +1,17 @@
+{
+ "about": "whose faces this chapter has (e5c4.json says what each word means): Grandmaster Pho, Ton (31 Dec 2026, Chad's R170, R291, R307, R377)",
+ "heads": {
+  "pho": {
+   "lines": "ph",
+   "glb": "phohf",
+   "marks": "masters/v34.0/faces/rig/eyes/pho-lm.npy",
+   "mouth": "0.85"
+  },
+  "ton": {
+   "lines": "tn",
+   "glb": "p43tonhf",
+   "marks": "masters/v34.0/faces/rig/eyes/ton-lm.npy",
+   "mouth": "0.85"
+  }
+ }
+}

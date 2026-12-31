@@ -1,0 +1,17 @@
+{
+ "about": "whose faces this chapter has (e5c4.json says what each word means): Lersi Chin and Pong, each laid on his own untouched model by the engine (src/faces/plain.mjs; 31 Dec 2026, Chad's R170, R291, R307, R377)",
+ "heads": {
+  "lersi": {
+   "lines": "lc",
+   "glb": "lersichinhf",
+   "marks": "masters/v34.0/faces/rig/eyes/lersichin-lm.npy",
+   "mouth": "0.85"
+  },
+  "pong": {
+   "lines": "pg",
+   "glb": "ponghf",
+   "marks": "masters/v34.0/faces/rig/eyes/pong-lm.npy",
+   "mouth": "0.85"
+  }
+ }
+}

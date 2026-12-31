@@ -51,7 +51,7 @@ def folk(a, b, j, fc):      # (the people's own light. A face's points where the
     bd[:int(Y9 * .115)] = False; bd[int(Y9 * .885):] = False
     if bd.sum() < 220: return None
     P = [35, 50, 65, 78, 88]; v = np.log((np.percentile(la[bd], P) + 2e-3) / (np.percentile(lb[bd], P) + 2e-3)); return float(np.median(v)) * .8, np.zeros(3), int(bd.sum())
-far = n = fo = fn = 0; BRIGHT = {('e5c4', '3'): 3.4}      # (where he himself lit them far brighter than the place they stand in: the wire at the fence)
+far = n = fo = fn = 0; BRIGHT = {('e5c4', '1'): 8., ('e5c4', '2'): 8., ('e5c4', '3'): 8.}; DEEP = {('ch2', '0'): 6., ('e5c4', '1'): 6., ('e5c4', '2'): 6., ('e5c3', '1'): 5.}      # (where he himself lit them far brighter than the place they stand in: the wire at the fence)
 for d in sorted(glob.glob(B + '/*/log.txt')):
     c = d.split('/')[-2]; by = {}; j = None
     for l in open(d):
@@ -77,7 +77,7 @@ for d in sorted(glob.glob(B + '/*/log.txt')):
     def step(o, L, say, wide):      # (what stands in the file moved to where his picture is: L: the moments; wide: how far it may go in one round)
         O = [x[0] for x in L if x[0]]; N = [x[1] for x in L if x[1]]; g, tn, fg = o[0], o[1:4], o[4]; r9 = c9 = f9 = None
         if O:
-            r9 = float(np.median([x[0] for x in O])); c9 = np.median(np.array([x[1] for x in O]), 0); g = TOP(g * np.exp(np.clip(r9 * STEP, -wide, wide)), .25, 3.4); t = np.array(tn, float) * np.exp(np.clip(c9 * .75, -.35, .35)); t = np.clip(t / (t @ W), .8, 1.25); tn = [round(float(x), 3) for x in t]
+            r9 = float(np.median([x[0] for x in O])); c9 = np.median(np.array([x[1] for x in O]), 0); g = TOP(g * np.exp(np.clip(r9 * STEP, -wide, wide)), .25, DEEP.get((c, p), 3.4)); t = np.array(tn, float) * np.exp(np.clip(c9 * .75, -.35, .35)); t = np.clip(t / (t @ W), .62, 1.6); tn = [round(float(x), 3) for x in t]
         if N: f9 = float(np.median([x[0] for x in N])); fg = TOP(fg * np.exp(np.clip(f9 * STEP, -1.2, 1.2)), .6, BRIGHT.get((c, p), 1.6))      # (30 Dec 2026, evening: it had been let run from a fifth to four times: sixty shots with somebody lit like a lamp, the woman at his counter in e4c2 three times as bright as he had her: a room's people are lit by the room)
              # (never more: in his night road the boy was lit as by a flash, a fault of that build he had named himself: R41)
         return [round(g, 3)] + [round(float(x), 3) for x in tn] + [round(fg, 3)], r9, c9, f9
