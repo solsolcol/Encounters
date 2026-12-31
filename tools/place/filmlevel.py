@@ -9,7 +9,8 @@ import sys, os, json, glob, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, R + '/tools/place'); from shotlist import shots, asked, NM
 VISION = json.load(open(R + '/docs/lens/his/vision.json')) if os.path.exists(R + '/docs/lens/his/vision.json') else {}; GF = R + '/src/place/filmgain.json'; W = np.array([.2126, .7152, .0722], np.float32); STEP = float(os.environ.get('STEP', .9)); FG = json.load(open(os.environ.get('FG') or GF))
-BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; HI = 6.; DEEP = {('ch2', '0'): 7., ('e5c4', '1'): 8., ('e5c4', '2'): 8., ('e5c3', '1'): 9.}; C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
+BRIGHT = {('e5c4', '1'): 2.5, ('e5c4', '2'): 2.5, ('e5c4', '3'): 2.5}; HI = 6.; DIMF = {('e2c3', '0'): .2};      # (how far down people's own light may go: two soldiers under the trees stood like white statues, 31 Dec 2026)
+DEEP = {('ch2', '0'): 7., ('e5c4', '1'): 8., ('e5c4', '2'): 8., ('e5c3', '1'): 9.}; C0, C1 = .70, 1.45      # (how far a level and a colour may be moved; until 31 Dec 2026 at noon 3.4 and .82 to 1.22: a closing shot of four endings, a shop seen through its glass, stood a fifth too dark for it)
 LUT = np.arange(256) / 255.; LUT = np.where(LUT <= .04045, LUT / 12.92, ((LUT + .055) / 1.055) ** 2.4).astype(np.float32)
 def off(a, b, m):      # (his over the new one: how much light by the middle point, never more than what is lit well can take; and which colour, by what is lit in both)
     la, lb = a @ W, b @ W; k = m & (np.maximum(la, lb) > .0035) & (np.minimum(la, lb) < .82)
@@ -97,7 +98,7 @@ def chapter(arg):
             (PL if play else REC).setdefault((str(w[0]), w[1], ph) if play else (str(w[0]), w[1]), []).append((t, LG[0] + q[0] * STEP, *([np.nan] * 3 if q[1] is None else (LG[1:4] + q[1] * .75)), np.nan if fk is None else LG[4] + fk * STEP, 3 * float(np.log(max(1e-4, np.cbrt((a[mid] @ W)).mean()))), *(j.get('look') or [0, 0, 0]), *(j.get('cam') or [0, 0, 0])))
         if play: continue
         for (p, h), L in REC.items():
-            L = np.array(sorted(L, key=lambda x: x[0]), float); T = L[:, 0]; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(.6), np.log(BRIGHT.get((c, p), 1.6)); old = FGc.get(p, {}).get(f'{f}.{h}') or FGc.get(p, {}).get(f); base = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; SS = []
+            L = np.array(sorted(L, key=lambda x: x[0]), float); T = L[:, 0]; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(DIMF.get((c, p), .6)), np.log(BRIGHT.get((c, p), 1.6)); old = FGc.get(p, {}).get(f'{f}.{h}') or FGc.get(p, {}).get(f); base = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; SS = []
             fin = lambda v, d: float(np.nanmedian(v)) if np.isfinite(v).any() else d
             def row(M):
                 g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], float(np.log(base[k - 1]))) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), C0, C1); fk = float(np.clip(fin(M[:, 5], np.log(base[4])), flo, fhi)); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(fk)), 3)]
@@ -129,7 +130,7 @@ def chapter(arg):
     if os.environ.get('DUMP'): os.makedirs(os.environ['DUMP'], exist_ok=True); json.dump(DU, open(os.environ['DUMP'] + f'/{c}.json', 'w'))
     # play: each place and hour by all of it, a phase of its own where it stands apart
     for p, h in sorted({(k[0], k[1]) for k in PL}):
-        D = {k[2]: np.array(v, float) for k, v in PL.items() if k[:2] == (p, h)}; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(.6), np.log(BRIGHT.get((c, p), 1.6))
+        D = {k[2]: np.array(v, float) for k, v in PL.items() if k[:2] == (p, h)}; lo, hi = np.log(.18), np.log(DEEP.get((c, p), HI)); flo, fhi = np.log(DIMF.get((c, p), .6)), np.log(BRIGHT.get((c, p), 1.6))
         def row(M, d):
             fin = lambda v, x: float(np.nanmedian(v)) if np.isfinite(v).sum() > 6 else x; g = float(np.clip(np.median(M[:, 1]), lo, hi)); tn = np.exp([fin(M[:, k], np.log(d[k - 1])) for k in (2, 3, 4)]); tn = np.clip(tn / (tn @ W), C0, C1); return [round(float(np.exp(g)), 3)] + [round(float(x), 3) for x in tn] + [round(float(np.exp(np.clip(fin(M[:, 5], np.log(d[4])), flo, fhi))), 3)]
         old = FGc.get(p, {}).get(f'play.{h}') or FGc.get(p, {}).get('play'); old = five(old['a'] if isinstance(old, dict) else old) if old else [1.] * 5; big = [v for v in D.values() if len(v) >= 12]

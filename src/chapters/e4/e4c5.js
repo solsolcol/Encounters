@@ -1679,6 +1679,7 @@
       if (EST5.glow) EST5.glow(L[3]);
       if (EST5.low) EST5.low(H[3]);
       if (EST5.hour) EST5.hour(EST5.name);
+      if (EST5.west) EST5.west();
     }
     /* a model's materials into the long shadow's list, each with its own colour, at once in the hour that stands */
     function shaded5(made) { const K = SHADE_LOOK5[EST5.name] || SHADE_LOOK5.DUSK; for (const im of [].concat(made)) im.traverse(q => { if (!q.isMesh) return;
@@ -1954,6 +1955,17 @@
         const HOUR5 = { DUSK: { amb: [2.9, 2.8, 2.9], sun: 0.56, night: 0.3, lamps: 0.6 }, EVENING: { amb: [0.8, 0.88, 1.2], sun: 0, night: 0.9, lamps: 1 }, NIGHT: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, TRANCE: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, DAY: { amb: [1.7, 1.7, 1.72], sun: 0.35, night: 0, lamps: 0 } };
         ctx.props.place(world, 'ph_condo', { light: ['ph_condoa', 'ph_condob'], night: ['ph_condoan', 'ph_condobn'], shade: 'ph_condos', env: 'ph_condoenv', sun: [-26, 10.5, 5.5], warm: [1, 0.80, 0.56], power: 3.6, top: 1.6, nightTop: 1.0,
           with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old5.has(o.material)) L.push(o); }); return L; }, then: (g, U) => { EST5.hour = (n) => U.hour(HOUR5[n] || HOUR5.DUSK); EST5.hour(EST5.name); } });
+      }
+      /* THE WEST SIDE, WHAT THE DINING ROOM'S WINDOW LOOKS OUT ON (31 Dec 2026, Chad's R346, R386). For half a minute of the devotee's film it stood beside his face as two bands, grey and violet: the old lawn that ran out there was laid aside with the rest when the grounds were made anew, and beyond it there never was anything. A lawn again, two uneven rows of rain trees and palms, and past them the slabs of the next estate, their windows lit after dark. All of it painted, coloured by the chapter's own hours as the rest of the estate is */
+      if (ctx.props && ctx.props.far) {
+        const mLawnW = EB({ map: mGrass.map }); floor(mLawnW, -128, -96, -13.5, 88, G + 0.02);
+        const W5 = new THREE.Group(), day = new THREE.Group(), dark = new THREE.Group(); W5.name = 'the west side'; W5.position.y = G - 0.03; W5.add(day, dark); world.add(W5);
+        const TREE5 = { DUSK: [0.54, 0.37, 0.43], EVENING: [0.27, 0.25, 0.36], NIGHT: [0.12, 0.13, 0.19], TRANCE: [0.12, 0.13, 0.19], DAY: [0.95, 0.90, 0.88] }, FACE5 = { DUSK: [0.66, 0.53, 0.58], DAY: [0.95, 0.94, 0.92] };
+        EST5.west = () => { const n = EST5.name, nt = !FACE5[n], T5 = TREE5[n] || TREE5.DUSK, F5 = FACE5[n] || FACE5.DUSK; day.visible = !nt; dark.visible = nt; W5.traverse(o => { if (!o.isMesh || !o.material || !o.material.map) return; if (/fartree/.test(o.name)) o.material.color.setRGB(...T5); else if (o.parent === day) o.material.color.setRGB(...F5); }); };
+        /* (his lens there is a long one: through the window it sees from eight degrees under the horizon to seven over it, so the lawn from fifty metres out, the trees' heads a little over the horizon, the slabs half way up the rest and sky above them) */
+        const B5 = [[-122, -40, 1.45, { w: 58, h: 19 }], [-126, 22, 1.68, { w: 66, h: 22, rear: true }], [-108, -98, 1.05, { w: 56, h: 18, rear: true }], [-112, 78, 2.15, { w: 58, h: 20 }]], o5 = { flat: true, seed: 53, at: [-9, -5], then: EST5.west };
+        ctx.props.far(day, Object.assign({ blocks: B5 }, o5)); ctx.props.far(dark, Object.assign({ blocks: B5, night: true, gain: 0.72 }, o5));
+        ctx.props.far(W5, Object.assign({ rows: [{ from: [-62, -70], to: [-62, 62], n: 19, h: [6.5, 9.5], deep: 9 }, { from: [-84, -88], to: [-84, 80], n: 30, h: [8.5, 12], deep: 10 }, { from: [-100, -96], to: [-100, 90], n: 46, h: [6.5, 9], deep: 6 }] }, o5)); EST5.west();
       }
     }
     /* ================================================================ THE LIFT CAR (the opening film: through his eyes,

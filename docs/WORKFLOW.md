@@ -115,6 +115,7 @@ The rented machine was no bottleneck (middle wait 80 s, a job under two minutes)
 ### HIS OWN CARD AT RUNPOD (R352 to R354, 29 Dec 2026): a tenth of Higgsfield's price, and the first choice now
 `python3 -I tools/gpu/pod.py bal | up | run <name> "<commands>" | wait <name> [s] | put | get | down`. An RTX 4090: 0.34 to 0.89 dollars an hour (community ones are often taken; a secure one is had at once). His key is held by the environment (host api.runpod.io), never seen, never written. The machine ends by itself after five hours, or 25 minutes without work; `down` ends it at once and says what it cost: written in docs/V34.0-GPU-LOG.md.
 Set up by `pod.py run up "$(cat tools/gpu/podup.sh)"` (ten minutes, most of it the project's files); then `podsync.sh` lays what is not pushed yet, `poddist.sh` the build made here (18 s here, three minutes there). Blender with OptiX: 98 in 100 of the card busy with three rooms side by side; Chromium draws on it as on any (`REAL_GPU=1`, Vulkan). Only the public project goes there.
+**EIGHT GAMES AT ONCE AND NO MORE** on a card of 24 GB: a page of the game holds 2.4 GB of it while it draws (31 Dec 2026: at twelve every page lost its picture at once, and a machine given twenty-five stopped answering for good and had to be thrown away). `see.mjs` and `hsame.mjs` say THE CHIP LET THIS PAGE GO: whatever that page drew after it is no picture, and the chapter is drawn again.
 **THE CARD IS KEPT BUSY (R354):** its processors make the next piece ready while it works (`film.sh`); three or more pieces side by side; how busy it is is written every two seconds (`card.txt`).
 
 ## 5. The fast tools
@@ -192,6 +193,14 @@ Two or three pieces go into one build when they are ready together; nothing wait
 **The motion check** (tools/filmcheck, its README): 26 films stepped 30 times a second: lens, snaps, trembling, gliding, pace, walls, doors, the car, seats, distance, faces, eyes, no smile on Zavier, every body's shade. A fault of a kind he has named goes into it the same day.
 
 **A real performance is checked with its sound on**: a face timed on a lab machine twitched at the first word on every real phone (tools/face/lates.mjs holds it now).
+
+**EVERY VIEW LOOKED AT FOR WHAT IS WRONG IN IT (R386, 31 Dec 2026: "I wonder how many more bugs and issues and problems there are if i didnt look for it").** A measure of a whole picture passes a black square beside a desk. After anything that changes the light, the ground or the things of a chapter, and before it goes out:
+1. `python3 tools/place/everyview.py <lists>`: one moment for every view his films hold that is really another (1,369 in 24 chapters); each chapter's line goes to `tools/place/see.mjs <chapter> <out> opening=5,8 A=12 ...` (no `FAST=1`: the film is played, the truth), and the same of play: `'phase:<name>=0,1,2,3'` looks round him in each phase.
+2. `tools/place/rowsheet.py` lays them small, many to a sheet; every sheet is LOOKED AT, only for what is wrong. What looks wrong is noted with its second.
+3. The same seconds of HIS OWN GAME (build 257, /home/user/live257, on the card as /root/dist.257) beside them: about half was always there. What is mine is mended now; what is old and ugly is mended if it can be without touching a shot of his.
+4. The cause, not the spot: `WHAT="0.5,0.3 0.2,0.8"` before `see.mjs` prints everything that stands at those points of the picture, near to far, with its paint.
+5. After the mends: `tools/place/patches.py <his> <new> <out.jpg>` over every pair: marks his picture has not (dark or bright, without grain), worst first, a sheet of them for the eye. On the 113 suspects of 31 Dec it put the black square first.
+The tools that clean the light's sheets, in their order: `unsmear.py` (needs the geometry the light was followed through), `evenband.py`, `papers.py`; then the levels again (`tools/gpu/lv.sh`, `ms.sh`, `filmlevel.py`).
 
 **A mend is a change**: it goes through the same road. Several of that day's faults were made by the mend of another.
 
