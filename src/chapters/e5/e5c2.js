@@ -9795,8 +9795,12 @@
       const P = phoneObj(who);
       /* (R21: the video call: the picture of Grandmaster Pho, asked for this frame, his name and the minutes over it) */
       const vid = state === 'video' && !!P.vm;
-      if (P.scr) P.scr.material = vid ? P.vm : P.sm;
-      if (vid) { PHV.want = true; phvWords(P, o); return; }
+      /* (31 Dec 2026, Chad's R385: "Theres also a part where it is all black and he is totally missing in the video call": whenever his teacher's name stands on this phone, his teacher is on it: while it rings, his picture in the circle and the same behind it, soft and dim, as a phone shows whoever calls; and as the call ends, its last
+         picture. ONE picture of him, drawn as it begins to ring, and kept) */
+      const his = !vid && !!P.vm && /Grandmaster Pho/.test(o.name || 'Grandmaster Pho') && (state === 'calling' || state === 'incoming' || state === 'ended');
+      if (P.scr) P.scr.material = vid || his ? P.vm : P.sm;
+      if (vid) { PHV.want = true; PHV.kept = false; P.vm.uniforms.uStill.value = 0; phvWords(P, o, 'video'); return; }
+      if (his) { if (state !== 'ended' && !PHV.kept) PHV.want = PHV.kept = true; P.vm.uniforms.uStill.value = state === 'ended' ? 2 : 1; phvWords(P, o, state); return; }
       const key = state + '|' + (o.name || '') + '|' + (o.sub || '') + '|' + (o.text || '') + '|' + (o.step || 0) + '|' + (o.clock || '');
       if (key === P.key) return; P.key = key;
       const x = P.ctx2, w = P.cv.width, h = P.cv.height;
@@ -9848,7 +9852,7 @@
        (three's nested render, as its mirrors do). The call's words (his name, the minutes) on a canvas laid over it. Under
        the curtain a mesh never shown (the engine's warm passes alone draw it) draws his room once into the picture and once
        to the canvas, so every program either needs is built before the black lifts (v14.15) */
-    const PHV = { rt: null, cam: null, want: false, busy: false, warmed: false, lit: null, sc: null };
+    const PHV = { rt: null, cam: null, want: false, kept: false, face: new THREE.Vector3(0.4, 0.57, 0.3), busy: false, warmed: false, lit: null, sc: null };
     const PHV_W = 320, PHV_H = 700, PHV_FOV = 54;
     const PHV_EYE = [HX, 0.98, 0.18], PHV_AT = [HX, 0.76, -0.8];        // (the film's 'thai' shot, [HX, 0.99, 0.22] to [HX, 0.9, -0.8], tipped down so his face stands in the screen's upper third, clear of the film's bar where the phone runs under it)
     function phvInit() {
@@ -9864,11 +9868,15 @@
        the cut), and the call's words over it as drawn (not tone-mapped: the screen's own white, as every other screen state) */
     function phvMaterial(ui) {
       return new THREE.ShaderMaterial({
-        uniforms: { uVid: { value: PHV.rt.texture }, uUI: { value: ui } },
+        uniforms: { uVid: { value: PHV.rt.texture }, uUI: { value: ui }, uStill: { value: 0 }, uFace: { value: PHV.face } },      // (uStill: 0 the call itself, 1 while it rings, 2 as it ends; uFace: where his face stands in the picture, and how wide)
         vertexShader: 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: ['uniform sampler2D uVid; uniform sampler2D uUI; varying vec2 vUv;',
+        fragmentShader: ['uniform sampler2D uVid; uniform sampler2D uUI; uniform float uStill; uniform vec3 uFace; varying vec2 vUv;',
           'void main() {',
           '  vec3 v = texture2D(uVid, vUv).rgb;',
+          '  if (uStill > 0.5) { vec2 o = vec2(0.045, 0.02);',
+          '    v = (textureLod(uVid, vUv, 4.0).rgb * 2.0 + textureLod(uVid, vUv + o, 4.0).rgb + textureLod(uVid, vUv - o, 4.0).rgb + textureLod(uVid, vUv + vec2(o.x, -o.y), 4.0).rgb + textureLod(uVid, vUv + vec2(-o.x, o.y), 4.0).rgb) * 0.055;',
+          '    vec2 d = (vUv - vec2(0.5, 0.6569)) * vec2(1.0, 2.125) / 0.2014; vec3 f = texture2D(uVid, uFace.xy + d * uFace.z * vec2(1.0, ' + (PHV_W / PHV_H).toFixed(4) + ')).rgb;',
+          '    if (uStill < 1.5) v = mix(f, v, smoothstep(0.965, 1.0, length(d))); }',
           '#ifdef TONE_MAPPING',
           '  v = toneMapping(v);',
           '#endif',
@@ -9920,6 +9928,7 @@
         if (!warm) scene.matrixWorldAutoUpdate = false;           // (every matrix is this frame's already: the outer drawing made them)
         r.setRenderTarget(target);
         r.render(scene, PHV.cam);
+        if (!warm) phvFace();
       } catch (e) { console.warn('e5c2: the phone\'s picture of the call', e); }
       finally {
         r.setRenderTarget(prevT);
@@ -9936,6 +9945,16 @@
         PHV.busy = false;
       }
     }
+    /* (where his face stands in that picture and how wide it is, for the round picture of him while it rings) */
+    const _phf = new THREE.Vector3(), _phu = new THREE.Vector3();
+    function phvFace() {
+      const P = cast.pho; if (!P || !P.model) return;
+      if (PHV.of !== P.model) { PHV.of = P.model; PHV.head = null; P.model.traverse((q) => { if (q.isBone && /head$/i.test(q.name) && !PHV.head) PHV.head = q; }); }
+      if (!PHV.head) return;
+      const e = PHV.head.matrixWorld.elements; _phu.set(e[4], e[5], e[6]).normalize(); _phf.set(e[12], e[13], e[14]).addScaledVector(_phu, 0.09);
+      const d = _phf.distanceTo(PHV.cam.position); _phf.project(PHV.cam);
+      if (Math.abs(_phf.x) < 0.95 && Math.abs(_phf.y) < 0.95) PHV.face.set(_phf.x * 0.5 + 0.5, _phf.y * 0.5 + 0.5, 0.165 / (2 * d * Math.tan(PHV_FOV * Math.PI / 360) * PHV_W / PHV_H));
+    }
     /* the warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing, under
        the curtain) ever draw it; the first such pass with the world ready draws his room into the picture and to the canvas */
     {
@@ -9951,11 +9970,24 @@
     }
     /* the call's words over the picture: his name and the call's minutes at the top on a soft dark band, the call's three
        buttons at the foot (the microphone, the camera, the red one that ends it); drawn again only when the minutes change */
-    function phvWords(P, o) {
-      const key = (o.name || '') + '|' + (o.clock || '');
+    function phvWords(P, o, state = 'video') {
+      const ring = state === 'calling' || state === 'incoming', key = state + '|' + (o.name || '') + '|' + (o.clock || '') + (state === 'video' ? '' : '|' + (o.sub || '') + '|' + (ring ? o.step || 0 : ''));
       if (key === P.key2) return; P.key2 = key;
       const x = P.ctx3, w = P.cv2.width, h = P.cv2.height;
       x.clearRect(0, 0, w, h);
+      /* (while it rings, and as it ends: the same words as ever, over him) */
+      if (state !== 'video') {
+        const pulse = (o.step || 0) / 8, y = ring ? 340 : 300;
+        x.textAlign = 'center'; x.fillStyle = '#d6dde6'; x.font = '500 20px sans-serif'; x.fillText(o.clock || '10:57', w / 2, 34);
+        if (ring) { x.strokeStyle = 'rgba(255,255,255,0.5)'; x.lineWidth = 2; x.beginPath(); x.arc(w / 2, 210, 59, 0, Math.PI * 2); x.stroke();
+          x.strokeStyle = 'rgba(140,215,160,' + (0.6 - 0.55 * pulse).toFixed(3) + ')'; x.lineWidth = 6; x.beginPath(); x.arc(w / 2, 210, 62 + 34 * pulse, 0, Math.PI * 2); x.stroke(); }
+        x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 6;
+        x.fillStyle = '#f2f5f8'; x.font = '600 ' + (ring ? 30 : 28) + 'px sans-serif'; x.fillText(o.name || 'Grandmaster Pho', w / 2, y);
+        x.fillStyle = '#d6dde6'; x.font = '22px sans-serif'; x.fillText(o.sub || (state === 'calling' ? 'Video calling…' : 'Incoming video call…'), w / 2, y + 40); x.shadowBlur = 0; x.shadowColor = 'rgba(0,0,0,0)';
+        if (state === 'incoming') { x.fillStyle = '#2f9e5a'; x.beginPath(); x.arc(w / 2 + 70, 520, 34, 0, Math.PI * 2); x.fill(); }
+        if (ring) { x.fillStyle = '#c8423e'; x.beginPath(); x.arc(state === 'incoming' ? w / 2 - 70 : w / 2, 520, 34, 0, Math.PI * 2); x.fill(); }
+        P.tx2.needsUpdate = true; return;
+      }
       let gr = x.createLinearGradient(0, 0, 0, 130); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, 130);
       gr = x.createLinearGradient(0, h - 140, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.5)'); x.fillStyle = gr; x.fillRect(0, h - 140, w, 140);
       x.textAlign = 'center'; x.fillStyle = '#f2f5f8'; x.font = '600 24px sans-serif'; x.fillText(o.name || 'Grandmaster Pho', w / 2, 54);
@@ -10120,7 +10152,7 @@
           const rise = smo(c01((t - 0.25) / 1.1));
           phone2At(true, 0.02, -0.12 - 0.28 * (1 - rise), -0.45, false, 0.2);
           /* (R21: Grandmaster Pho live on the screen, the call a minute and five seconds in as the teaching begins; then ended) */
-          if (t >= T.ph52t4 + SECS.ph52t4) phone2Screen('live', { name: 'Grandmaster Pho', sub: 'Call ended', clock: '10:58' });
+          if (t >= T.ph52t4 + SECS.ph52t4) phone2Screen('ended', { name: 'Grandmaster Pho', sub: 'Call ended', clock: '10:58' });
           else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(65 + t) }); }
         f1Levels();
       },
@@ -10329,7 +10361,10 @@
              the frame and is lowered out of it as the call ends, as a hand does) */
           if (t >= T.pho - 0.2 && t < T.back - 0.3) {
             phone2At(true, 0.02, -0.11 - 0.22 * (1 - smo(c01((t - T.pho + 0.2) / 0.5))) - 0.36 * smo(c01((t - T.back + 0.8) / 0.5)), -0.43, false, 0.2);
-            phone2Screen(t < T.ph52eb1 - 0.3 ? 'incoming' : 'live', { name: 'Grandmaster Pho', sub: t < T.ph52eb1 - 0.3 ? 'Incoming call…' : 'On a call', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:22' });
+            /* (31 Dec 2026, Chad's R385: he spoke here for nine seconds out of a black screen with only his name on it: a video call as every other of that night, he in his room as his own phone sees him) */
+            f2Speak(cast.pho, t, PHO_REST, [[T.ph52eb1, SECS.ph52eb1, 'Sitting_Answering_Questions', 0.6]]); f1Show(cast.pho, true);
+            if (t < T.ph52eb1 - 0.3) phone2Screen('incoming', { name: 'Grandmaster Pho', sub: 'Incoming video call…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:22' });
+            else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(t - T.ph52eb1 + 0.3) });
           } else phone2At(false);
           f1Levels();
         },
@@ -10436,6 +10471,7 @@
             if (t < T.call + 1.4) phone2Screen('calling', { name: 'Grandmaster Pho', initials: 'GP', sub: 'Video calling…', step: Math.floor(((t * 1.3) % 1) * 8), clock: '11:31' });
             else phone2Screen('video', { name: 'Grandmaster Pho', clock: callClock(t - T.call - 1.4) }); }
           else phone2At(false);
+          if (t < T.shelf) f1Show(cast.pho, true);      // (whatever was on before this film: he is there when the phone shows him)
           if (t < T.shelf) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ec1, SECS.ph52ec1, 'Sitting_Answering_Questions', 0.6]]);
           f1Levels();
         },
@@ -10545,6 +10581,7 @@
           if (t >= T.run && t < T.glass) runHead(t - T.run, T.glass - T.run);
           else if (t >= T.glass && t < T.inside) breathHead(t - T.glass);
           /* (R116) Grandmaster Pho in his room, alive on the video call (his own phone's camera draws him there: phvDraw) */
+          if (t >= T.inside) f1Show(cast.pho, true);
           if (t >= T.inside) f2Speak(cast.pho, t, PHO_REST, [[T.ph52ed1, SECS.ph52ed1, 'Sitting_Answering_Questions', 0.6], [T.ph52ed2, SECS.ph52ed2, 'Sitting_Answering_Questions', 0.6]]);
           /* his phone: Darren calling at the stop; held to Darren on the floor while Pho murmurs */
           /* (R48's debug: the phone came up from 7 cm inside the frame's foot, and went 0.2 s before the cut to the run, then came
