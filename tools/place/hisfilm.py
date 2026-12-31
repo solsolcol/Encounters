@@ -73,7 +73,7 @@ for d in sorted(glob.glob(B + '/*/log.txt')):
         q9 = (a.max(-1) - a.min(-1)) / (a.max(-1) + 2e-3); rm, fc = masks(jj)
         if np.percentile(q9[Y9 // 8:-Y9 // 8], 78) < .06: by.setdefault((m[4], NM.get(m[2], m[2]), m[5]), []).append((None, None, t)); continue
         rr, ff = off(a, b, rm), folk(a, b, jj, fc)
-        if rr is None and ff is None: al = np.zeros_like(rm); al[int(Y9 * .115):int(Y9 * .885), 1:-1] = True; rr = off(a, b, al)      # (somebody fills the frame and no face is in it: the medium's robe: the whole picture, then)
+        if rr is None: al = np.zeros_like(rm); al[int(Y9 * .115):int(Y9 * .885), 1:-1] = True; rr = off(a, b, al)      # (somebody fills the frame and no face is in it: the medium's robe: the whole picture, then)
         by.setdefault((m[4], NM.get(m[2], m[2]), m[5]), []).append((rr, ff, t))
     SH = SHOTS(c); TOP = lambda v, a, b: float(np.clip(v, a, b))
     # (HOW FAR IT MAY GO: the light is laid in his colours already (filmpack.py), so a fifth more or less of a colour is all there is to mend. Where a shot shows mostly what this light does not touch (a sky, a view, a car's own cabin) the middle of the picture never moved, and round after round it was pushed on, to four tenths of the red and twice the blue: what little it did touch came out lavender, 30 Dec 2026)
