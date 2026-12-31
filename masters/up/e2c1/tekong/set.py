@@ -16,11 +16,11 @@ def run(g):
         E = g['ENV'] if isinstance(g['ENV'], list) else [g['ENV']]; [round_look(G + 'out/' + OUT + '-env%d.png' % i, e, w=1024 if len(E) > 1 else 512, exposure=g.get('ENVX', -.7)) for i, e in enumerate(E)]; I = [Image.open(G + 'out/' + OUT + '-env%d.png' % i).convert('RGB') for i in range(len(E))]; im = Image.new('RGB', (I[0].width, I[0].height * len(I))); [im.paste(p, (0, i * p.height)) for i, p in enumerate(I)]; im.save(AS + KEY + 'env.webp', quality=84)      # (two rooms: one over the other)
     if what == 'bake': bake(S, G + 'bake/' + OUT + '-', {(k + 'n' if NI else k): v for k, v in O.items()}, spp=int(os.environ.get('N', 48)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=POW, size=S.size)
     if what == 'out':
-        VS = []
+        VS = []; lean = lambda im, k: im.resize((g['LEAN'][k],) * 2, Image.BOX) if k in g.get('LEAN', {}) else im      # (LEAN: {'an': 1024}: a page of soft light needs no 2048 points a side, and a phone holds each at twenty megabytes)
         for i, k in enumerate(PG):
-            RGB, V = sheet(S, G + 'bake/' + OUT + '-', k, (i,), SUN, POW, COL, top=g.get('TOP', 1.7)); Image.open(G + 'bake/' + OUT + '-' + k + '.png').save(AS + KEY + k + '.webp', quality=88, method=4); VS.append(V); S.lit = {**getattr(S, 'lit', {}), k: (RGB, V)}      # (kept: a borrowed thing is lit by its own spot)
+            RGB, V = sheet(S, G + 'bake/' + OUT + '-', k, (i,), SUN, POW, COL, top=g.get('TOP', 1.7)); lean(Image.open(G + 'bake/' + OUT + '-' + k + '.png'), k).save(AS + KEY + k + '.webp', quality=88, method=4); VS.append(V); S.lit = {**getattr(S, 'lit', {}), k: (RGB, V)}      # (kept: a borrowed thing is lit by its own spot)
             NF = G + 'bake/' + OUT + '-' + k + 'n.npz'
-            if os.path.exists(NF): sheet(S, G + 'bake/' + OUT + '-', k + 'n', (i,), SUN, POW, COL, top=g.get('NTOP', 1.0)); Image.open(G + 'bake/' + OUT + '-' + k + 'n.png').save(AS + KEY + k + 'n.webp', quality=88, method=4)
+            if os.path.exists(NF): sheet(S, G + 'bake/' + OUT + '-', k + 'n', (i,), SUN, POW, COL, top=g.get('NTOP', 1.0)); lean(Image.open(G + 'bake/' + OUT + '-' + k + 'n.png'), k + 'n').save(AS + KEY + k + 'n.webp', quality=88, method=4)
         sun_out(AS + KEY + 's.webp', VS) if POW > .001 else Image.new('RGB', (8, 8)).save(AS + KEY + 's.webp', lossless=True)      # (a room no sun comes into: nothing to keep of it, and a phone holds a 2048 sheet for nothing)
         os.makedirs(G + 'out', exist_ok=True); write(G + 'out/' + OUT + '.glb', list(O.values())); used = {c[0] for c in S.C}; notes({k: v for k, v in M.items() if k in used}, G + 'out/' + OUT + '.json', g.get('SIZES', {'tksigns.png': (1024, 1024)}))
         print('light', [os.path.getsize(AS + KEY + k + '.webp') // 1024 for k in PG + ['s']], 'KB')

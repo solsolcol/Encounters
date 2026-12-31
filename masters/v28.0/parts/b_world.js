@@ -779,8 +779,8 @@
          past our own block, whose long shadow lies over the lawn; its homes' lamps by night). What stands above is laid aside once it has landed, and stays where it is if it never does; the playground, the cars, the palms, the ixora and the lamps are as they were. Its hours are the chapter's own (estateLook5) */
       if (ctx.props && ctx.props.place) {
         const old5 = new Set([mGrass, mPaver, mEdge, mKerb, mRoad, mLine, mEpdm, mEpdmG, mMulch, mDeck, mCoping, mWater, atlas, mFaceD, mBandS, mLow]);
-        const HOUR5 = { DUSK: { amb: [2.3, 2.25, 2.4], sun: 0.56, night: 0.3, lamps: 0.6 }, EVENING: { amb: [0.8, 0.88, 1.2], sun: 0, night: 0.9, lamps: 1 }, NIGHT: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, TRANCE: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, DAY: { amb: [1.7, 1.7, 1.72], sun: 0.35, night: 0, lamps: 0 } };
-        ctx.props.place(world, 'ph_condo', { light: ['ph_condoa', 'ph_condob'], night: ['ph_condoan', 'ph_condobn'], shade: 'ph_condos', env: 'ph_condoenv', sun: [-26, 8.6, 5.5], warm: [1, 0.80, 0.56], power: 3.6, top: 1.6, nightTop: 1.0,
+        const HOUR5 = { DUSK: { amb: [2.9, 2.8, 2.9], sun: 0.56, night: 0.3, lamps: 0.6 }, EVENING: { amb: [0.8, 0.88, 1.2], sun: 0, night: 0.9, lamps: 1 }, NIGHT: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, TRANCE: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, DAY: { amb: [1.7, 1.7, 1.72], sun: 0.35, night: 0, lamps: 0 } };
+        ctx.props.place(world, 'ph_condo', { light: ['ph_condoa', 'ph_condob'], night: ['ph_condoan', 'ph_condobn'], shade: 'ph_condos', env: 'ph_condoenv', sun: [-26, 10.5, 5.5], warm: [1, 0.80, 0.56], power: 3.6, top: 1.6, nightTop: 1.0,
           with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old5.has(o.material)) L.push(o); }); return L; }, then: (g, U) => { EST5.hour = (n) => U.hour(HOUR5[n] || HOUR5.DUSK); EST5.hour(EST5.name); } });
       }
     }

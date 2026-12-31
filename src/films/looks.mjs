@@ -24,10 +24,12 @@ export const LOOKS = {
   /* what is not there, and seen */
   vision: GR({ black: 0.035, contrast: 0.44, sat: 1.0, glow: 0.9, knee: 0.5, grain: 0.06, vignette: 0.7, split: 1.4, foot: 0.4, shadow: [0.72, 1.01, 1.48], high: [0.97, 1.09, 1.2] })
 };
+/* how much of a look's own colour (its shadows cool, its lights warm) an older chapter takes: a quarter (31 Dec 2026, his R360, "some chapters look completely off from what i intended": every light thing of them stood five to nine points yellower than he made it) */
+const HUE = 0.25;
 /* what a film declared, as the engine's look: a name, a name with a part of it and numbers of its own, or a look written out whole */
 export function lookFrom(d) {
   if (!d) return null; if (typeof d === 'string') d = { name: d };
   const L = LOOKS[d.name] || (d.name ? null : NONE), k = d.k == null ? 1 : Math.max(0, Math.min(1.5, +d.k || 0)), o = {}; if (!L) { console.warn('filmLife: no look is called ' + d.name); return null; }
-  for (const n in NONE) { const a = NONE[n], b = L[n]; o[n] = d[n] != null ? d[n] : Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : n === 'knee' || n === 'skin' ? b : a + (b - a) * k; }
+  for (const n in NONE) { const a = NONE[n], b = L[n]; o[n] = d[n] != null ? d[n] : Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k * HUE) : n === 'knee' || n === 'skin' ? b : a + (b - a) * k; }
   return o;
 }

@@ -3346,7 +3346,7 @@ function gradeOf(o, base) {
   return g;
 }
 const GRADE_FRAG = `
-uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
+uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat; uniform float keep;
 uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed; uniform float skin;
 uniform vec3 shadowC; uniform vec3 highC;
 uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar; uniform sampler2D nearTex; uniform vec2 nearUv;
@@ -3458,6 +3458,7 @@ void main() {
      twentieth of its strength). Where a point has skin's colour, its own three colours stay in the measure they stood in, so its hue and its strength are to the last bit what the game drew, and only its light follows the look, half the way. "skin" 0 (every look that does not name it: the finale's own): not a word of this is run */
   if (skin > 0.0) { float hi = own.r, lo = own.b, ch = hi - lo, tn = (own.g - lo) / max(ch, 1e-4), st = ch / max(hi, 1e-4), is = step(lo, own.g) * step(own.g, hi) * smoothstep(0.0, 0.08, tn) * (1.0 - smoothstep(0.55, 0.72, tn)) * smoothstep(0.06, 0.18, st) * (1.0 - smoothstep(0.72, 0.86, st));
     float l0 = dot(own, vec3(0.2126, 0.7152, 0.0722)), l1 = 0.5 * (l0 + dot(col, vec3(0.2126, 0.7152, 0.0722))); col = mix(col, own * min(l1 / max(l0, 1e-4), 1.0 / max(hi, 1e-4)), skin * is); }
+  if (keep < 1.0) col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, keep);      // (31 Dec 2026, R360: how strong a chapter's colours stand, held to his own: looks.json, keep; 1, and the finale's own: not a word of this is run)
   col *= 1.0 - vig * smoothstep(0.12, 1.0, r2);
   col += (gh(floor(p), seed) - 0.5) * grain * (1.0 - 0.6 * lum);
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -3467,6 +3468,7 @@ const GRADE_DEAD = [0x1801, 0x1802], _grc = new THREE.Color();   // the default 
 const LOOK24 = /[?&]opt=[^&]*place:0/.test(location.search) ? {} : CHLOOKS, look24 = new Map(); for (const [k, c] of Object.entries(window.__CHAPTERS__ || {})) if (c && LOOK24[k]) { const d = LOOK24[k], by = {}; for (const i in d.at || {}) by[i] = lookFrom(d.at[i]); look24.set(c, { all: lookFrom(d), by }); if (!c.filmLife) c.filmLife = { '*': { focus: true, behind: true } }; else if (!c.filmLife['*']) c.filmLife = Object.assign({ '*': { focus: true, behind: true } }, c.filmLife); }      // (behind: only what stands behind the face is softened: a tray of amulets held out before a man is what the shot is of)
 for (const k in EASED) { const c = (window.__CHAPTERS__ || {})[k]; if (!c || /[?&]opt=[^&]*ease:0/.test(location.search)) continue; const L = Object.assign({}, c.filmLife); for (const f in EASED[k]) { const own = L[f]; L[f] = Object.assign({}, typeof own === 'number' ? { hand: own } : own || {}, EASED[k][f]); } c.filmLife = L; }      // (his turns rounded where one sets off or stops in a single picture: src/films/ease.json, tools/lens/ease.py)
 let placeNow = () => -1;      // (which place of the chapter the lens is in: src/place, told as soon as it is there)
+const keepOf = () => { const d = LOOK24[CH_KEY]; if (!d || state === 'title' || vis.on || vis.r > 0) return 1; const a = d.at && d.at[placeNow()]; return a && a.keep != null ? a.keep : d.keep != null ? d.keep : 1; };
 function look24Of(ch) { const L = ch && !(vis.on || vis.r > 0) && look24.get(ch); return L ? L.by[placeNow()] || L.all : null; }      // (a chapter's places: tools/place, by their number: a morning remembered in a chapter of the night has the morning's)
 function gradeDeclOf(ch) { if (grade.room && ch === CH && state !== 'title' && !(ch.render && ch.render.grade) && !(vis.on || vis.r > 0)) return grade.room;      /* (a scene with a lighting design has its own colour, in its films and in play: src/place/gaffer.mjs) */ return (ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : ch && ch.filmLife && lifeFilm && !(vis.on || vis.r > 0) ? LIFE.lookOf(ch.filmLife, lifeFilm.name, lifeFilm.t) : null) || look24Of(ch); }      // (never over Spirit Vision: that has its own white and its own red)
 /* v35.0 · THE HUNDRED-AND-ELEVENTH SEAM, `filmLife` (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; R241: nothing in an older chapter is removed): THE LIFE THE FINALE'S
@@ -3527,7 +3529,7 @@ function gradeBuild() {
 function gradeBuildIn() {
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
-                black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
+                black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, keep: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
                 vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
                 depthTex: { value: null }, cocTex: { value: null }, nearTex: { value: null }, nearUv: { value: new THREE.Vector2(1, 1) }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
@@ -3848,7 +3850,7 @@ function gradePass(band) {
     let y0 = 0, y1 = h;
     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
-    U.black.value = G.black; U.contrast.value = G.contrast; U.sat.value = G.sat; U.glow.value = G.glow; U.knee.value = G.knee;
+    U.black.value = G.black; U.contrast.value = G.contrast; U.sat.value = G.sat; U.keep.value = keepOf(); U.glow.value = G.glow; U.knee.value = G.knee;
     U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr; U.foot.value = G.foot; U.skin.value = G.skin || 0;
     U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
     U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);

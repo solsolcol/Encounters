@@ -548,7 +548,7 @@
       /* (these and every atlas below are laid with their own UVs, quadUV: one picture a tile, so no repeat is set on them) */
       const mCeil7 = B({ map: lit(strip(512, 128, '#55524b', 'rgba(255,250,236,0.62)', 'rgba(255,250,236,0.18)', 7101)), fog: true });
       const mFloor7 = B({ map: lit(strip(512, 128, '#3a3833', 'rgba(255,248,230,0.42)', 'rgba(255,248,230,0.12)', 7102, true)), fog: true });
-      const mBat = B({ color: 0xf6f9ff, fog: true });
+      const mBat = B({ color: 0xf6f9ff, fog: true }), mBatHer = B({ color: 0xf6f9ff, fog: true });
       /* the parapet's outer face (its paint, its accent band, a coping catching the corridor's light on its edge, rain
          streaks under it), the slab's edge under it: a 5 m tile */
       /* (R103, Chad, 19 Nov: "the overall hdb environment can be improved much further, the streets, the environment below,
@@ -584,7 +584,7 @@
         x.fillStyle = g; x.fillRect(0, 0, 64, 512); x.fillStyle = 'rgba(255,255,255,0.05)'; x.fillRect(0, 0, 6, 512);
         x.fillStyle = P.band; x.fillRect(52, 0, 12, 512);                                // the accent up its edge
         return c; })()) });
-      const mPara = paraMat(PAINT.across, 7103);
+      const mPara = paraMat(PAINT.across, 7103), mParaHer = paraMat(PAINT.across, 7103), farPaints = [];
       const mParaIn = B({ color: 0x6e695f, fog: true });                                // its inner face and top, in the corridor's light
       const mFin = finMat(PAINT.across);
       const mDark = B({ color: 0x24242a, fog: true });                                  // ends and backs, in the night
@@ -713,9 +713,10 @@
       floor(mPath, -160, -6.0, 160, -3.2, G + 0.025);                                     // the path under her own block
       /* the covered walkway along her block's foot: its roof on posts, the tubes under it lit (seen over the parapet) */
       const WK = { z: -12.5, w: 3.0, h: 3.0 };
-      box(mDark, 0, G + WK.h + 0.08, WK.z, 120, 0.16, WK.w);
+      const mWalkRoof = B({ color: 0x24242a, fog: true }), mWalkPost = B({ color: 0x6e695f, fog: true });      // (paints of their own since v35.0: the blocks' are laid aside with the drawn blocks)
+      box(mWalkRoof, 0, G + WK.h + 0.08, WK.z, 120, 0.16, WK.w);
       quad(B({ color: 0xcfc9b8, fog: true }), [-60, G + WK.h, WK.z + WK.w / 2], [60, G + WK.h, WK.z + WK.w / 2], [60, G + WK.h, WK.z - WK.w / 2], [-60, G + WK.h, WK.z - WK.w / 2]);
-      for (let px = -58; px <= 58; px += 6) for (const pz of [WK.z - 1.35, WK.z + 1.35]) post(mParaIn, px, pz, 0.06, G, G + WK.h, 6);
+      for (let px = -58; px <= 58; px += 6) for (const pz of [WK.z - 1.35, WK.z + 1.35]) post(mWalkPost, px, pz, 0.06, G, G + WK.h, 6);
       floor(mPath, -60, WK.z - WK.w / 2, 60, WK.z + WK.w / 2, G + 0.03);
       /* the street lamps' light on the ground (painted pools: their heads are the models') */
       const poolT = lit((() => { const [c, x] = canvas(128, 128); const g = x.createRadialGradient(64, 64, 2, 64, 64, 62);
@@ -754,7 +755,7 @@
       const SLAB_FAR = 152, SLAB_EYES = [[-6, 1.5, -1.3], [0, 1.6, 1]];
       const slab = (x0, z0, x1, z1, h, paint, seed, d = 12) => {
         /* (R103) each in its own paint: its parapets' band and its fins' (the block across's materials otherwise) */
-        const sPara = paraMat(paint, seed), sFin = finMat(paint);
+        const sPara = paraMat(paint, seed), sFin = finMat(paint); farPaints.push(sPara, sFin);
         const L = Math.hypot(x1 - x0, z1 - z0), ax = (x1 - x0) / L, az = (z1 - z0) / L, bx = az, bz = -ax;   // along; into the block
         const P = (u, y, w) => [x0 + ax * u - bx * w, y, z0 + az * u - bz * w];                             // w: out toward her
         const NSf = Math.max(4, Math.round(h / SH)), top = G + NSf * SH, PIN = 1.9, POU = 2.05, ry = Math.atan2(-az, ax);
@@ -808,8 +809,15 @@
       /* her own block's corridor face below her storey (each storey's band, its lit line and the parapet) */
       for (let s = 1; s <= 7; s++) { const y = -s * 2.85;
         const zo = CORR.para - 0.075;
-        quadUV(mPara, [CORR.x1, y - 0.3, zo], [CORR.x0, y - 0.3, zo], [CORR.x0, y + 1.0, zo], [CORR.x1, y + 1.0, zo], 0, 0, (CORR.x1 - CORR.x0) / 5, 1);
-        box(mBat, 0, y + 2.5, CORR.para + 0.6, CORR.x1 - CORR.x0, 0.02, 0.02); }
+        quadUV(mParaHer, [CORR.x1, y - 0.3, zo], [CORR.x0, y - 0.3, zo], [CORR.x0, y + 1.0, zo], [CORR.x1, y + 1.0, zo], 0, 0, (CORR.x1 - CORR.x0) / 5, 1);
+        box(mBatHer, 0, y + 2.5, CORR.para + 0.6, CORR.x1 - CORR.x0, 0.02, 0.02); }
+      /* BLOCK 236 AND THE TWO BESIDE IT AS REAL ONES (v35.0, 31 Dec 2026; Chad's R363: "it must be a total upgrade, even in buildings, floor, wall, environments, objects, props", R344, R346): masters/up/e4c4/b236/b236.py, on these very lines and in these paints, every corridor one can look into, its tubes' light followed ray by ray. What
+         is drawn above is laid aside once it has landed, and stays where it is if it never does; the ground, the road, the trees, the lamps, the covered walkway and her own block are as they were */
+      if (ctx.props && ctx.props.place) {
+        const old7 = new Set([mFlats, mCeil7, mFloor7, mBat, mPara, mParaIn, mFin, mDark, mRoofEdge, mStair, mNum, mVoidCeil, mVoidFloor, ...farPaints]);
+        ctx.props.place(world, 'ph_b236', { light: ['ph_b236a', 'ph_b236b'], night: ['ph_b236an', 'ph_b236bn'], shade: 'ph_b236s', env: 'ph_b236env', sun: [0, 1, 0], power: 0.0005, top: 1.0, nightTop: 1.6,
+          with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old7.has(o.material)) L.push(o); }); return L; }, then: (g, U) => { U.hour({ amb: [6.2, 5.9, 5.9], sun: 0, night: 7.0, lamps: 1.25 }); } });
+      }
     }
 
     /* the glass of every window, drawn last (see-through: after the opaque) */
