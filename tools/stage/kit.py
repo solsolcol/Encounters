@@ -93,9 +93,9 @@ class Set:
         s.chart(m, P, F, pts, n, uv)
         if depth:
             for i in range(len(pts)): a, b = P[i], P[(i + 1) % len(P)]; s.q(side or m, a - n * depth, b - n * depth, b, a)
-    def text(s, m, words, font, size, at, eu=(1, 0, 0), ev=(0, 1, 0), depth=0.06, space=1.0, width=None, bold=None):
+    def text(s, m, words, font, size, at, eu=(1, 0, 0), ev=(0, 1, 0), depth=0.06, space=1.0, width=None, bold=None, fat=0.0):
         """raised letters, standing out from `at` (the middle of the line's foot); width: the line brought to it"""
-        c = bpy.data.curves.new('t', 'FONT'); c.body = words; c.font = bpy.data.fonts.load(font, check_existing=True); c.size = size; c.space_character = space; c.align_x = 'CENTER'; c.fill_mode = 'FRONT'; c.resolution_u = 3
+        c = bpy.data.curves.new('t', 'FONT'); c.body = words; c.font = bpy.data.fonts.load(font, check_existing=True); c.size = size; c.offset = fat; c.space_character = space; c.align_x = 'CENTER'; c.fill_mode = 'FRONT'; c.resolution_u = 3
         o = bpy.data.objects.new('t', c); bpy.context.scene.collection.objects.link(o); dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); V = A([v.co[:2] for v in me.vertices]); w = V[:, 0].max() - V[:, 0].min(); k = (width / w) if width else 1
         eu, ev, at = A(eu, float), A(ev, float), A(at, float); n = np.cross(eu, ev); mid = (V[:, 0].max() + V[:, 0].min()) / 2; V = (V - (mid, 0)) * k; P = lambda i, d: at + eu * V[i][0] + ev * V[i][1] + n * d
         F = [tuple(p.vertices) for p in me.polygons]; F = [f if sum(cr(V[f[i]], V[f[(i + 1) % len(f)]]) for i in range(len(f))) > 0 else f[::-1] for f in F]; s.chart(m, [P(i, depth) for i in range(len(V))], F, V, n, V * 1.0)
@@ -351,6 +351,23 @@ def weather(s, pgs, ground=0.0):
         else: k = 1 - d * np.clip(.12 * np.clip(big - .45, 0, 1) / .4 + .02 * fine, 0, .3)
         out[i] = np.asarray(k, np.float32)
     return out
+def evened(s, R, box_, T, small=.09, reach=.45):
+    """a small piece of a moulding whose few points happen to lie inside its neighbour is black, or white where one ray found a lamp: it takes the light of the pieces round it that look the same way (1 Jan 2027: a row of shophouses, its capitals, brackets and bevels black and white at random)"""
+    from scipy.spatial import cKDTree; n = len(R); ctr = np.zeros((n, 3)); nor = np.zeros((n, 3)); ar = np.zeros(n); val = np.zeros((n, 3)); W = A([.2126, .7152, .0722])
+    for k, (i, C) in enumerate(R):
+        x0, y0, x1, y1 = box_(i); ctr[k] = C[1].mean(0); v = C[5].mean(0); nor[k] = v / max(1e-9, np.linalg.norm(v)); ar[k] = max(1e-5, float(np.prod(np.ptp(C[4], 0)))); val[k] = T[y0:y1, x0:x1].mean((0, 1))
+    lum = val @ W; tree = cKDTree(ctr); did = 0
+    for k in np.nonzero(ar < small)[0]:
+        J = A([j for j in tree.query_ball_point(ctr[k], reach) if j != k], int)
+        if len(J) < 3: continue
+        J = J[nor[J] @ nor[k] > .8]
+        if len(J) < 3: continue
+        w = np.sqrt(np.minimum(ar[J], .2)) * np.exp(-(((ctr[J] - ctr[k]) ** 2).sum(1)) / (2 * .18 ** 2)) + 1e-9; o = np.argsort(lum[J]); c = np.cumsum(w[o]); med = lum[J][o][np.searchsorted(c, c[-1] * .5)]
+        if med <= 1e-5: continue
+        r = lum[k] / med
+        if .55 <= r <= 1.7: continue
+        g = np.abs(np.log(np.maximum(lum[J], 1e-6) / med)) < .7; tone = (val[J][g] * w[g][:, None]).sum(0) / w[g].sum() if g.any() else val[J].mean(0); tone = tone / max(1e-6, float(tone @ W)); x0, y0, x1, y1 = box_(R[k][0]); aim = med * (.75 if r < .55 else 1.35); t = T[y0:y1, x0:x1]; l = t @ W; T[y0:y1, x0:x1] = (tone * aim * np.clip(l / max(1e-6, float(l.mean())), .6, 1.5)[..., None]).astype(np.float32); did += 1
+    print('pieces evened with those round them:', did, 'of', n)
 def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
     """the baked light made one picture: its grain smoothed inside each face alone, the sun's part turned to how much of the sun is seen, the edges carried out a point"""
     from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi; full = np.zeros((n, n), bool)
@@ -367,6 +384,7 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
         if not hit[y0:y1, x0:x1].any() and mean.get(C[0]): T[y0:y1, x0:x1] = np.median([m[0] for m in mean[C[0]]], 0); D[y0:y1, x0:x1] = 0; bare += 1
     print('faces no ray was sent from:', bare, 'of', len(R))
     raw = np.maximum(T - D, 0); T = clean(raw, full); D = clean(D, full)
+    if getattr(s, 'evened', 0): evened(s, R, box_, T)
     # a plant on two crossed cards (`even`): a leaf lets the light through, a card does not, and one of the two came out black. Both take the light the two have together, a little of their own kept
     pair = [i for i, C in R if s.M[C[0]].get('even')]
     for a, b in zip(pair[::2], pair[1::2]):

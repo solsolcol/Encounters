@@ -1166,7 +1166,7 @@
     "blend": 0.7,
     "c": "#ffa850",
     "w": 13,
-    "see": "shade",
+    "see": "none",
     "up": 0.44,
     "r": 0.05,
     "note": "the five-foot way, just past the stairs' door"
@@ -1188,7 +1188,7 @@
     "blend": 0.7,
     "c": "#ffa850",
     "w": 13,
-    "see": "shade",
+    "see": "none",
     "up": 0.44,
     "r": 0.05
    },
@@ -1209,7 +1209,7 @@
     "blend": 0.7,
     "c": "#ffa850",
     "w": 13,
-    "see": "shade",
+    "see": "none",
     "up": 0.44,
     "far": 1
    },
