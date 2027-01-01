@@ -41,12 +41,13 @@ What still holds, one short page a subject, stands in `.claude/rules/` and comes
 | people, faces, how they move | people.md | people.md |
 | the engine, speed, phones, the HUD | engine.md | engine.md, architecture.md, phones-and-hud.md, docs/SEAMS.md, docs/HUD-LAYOUT-PLAN.md |
 | checking, machines, building, sending | checks-and-shipping.md | docs/WORKFLOW.md, checking.md, testing.md, working.md, sending.md |
-| sound, music, voices; a game, a spirit; one chapter's own papers | | sound.md; games.md; chapters.md, state.md |
+| sound, music, voices | sound.md | sound.md |
+| a game, a spirit; one chapter's own papers | | games.md; chapters.md, state.md |
 
 Every release, word for word: docs/HISTORY.md. What went wrong and why: docs/LEARNINGS.md.
 
 ## Hands
 
-- A chapter is made of parts: change `masters/up/<chapter>/parts` or the chapter's file, then `tools/chapterparts.py take <chapter> --sure`. Made files (`dist/`, `bundle.js`, `hellnote.html`) are never edited.
+- A chapter is made of parts: change `masters/up/<chapter>/parts` or the chapter's file, then `tools/chapterparts.py same <chapter>`: one command, whichever side was changed; it never lays an older copy over a newer one, and nothing forces it. Made files (`dist/`, `bundle.js`, `hellnote.html`) are never edited.
 - Targeted changes on unique words, never by line numbers; the whole diff read before it is saved; saved with `tools/gitsave.sh`.
 - The disk is small: clear only what can be made again, and look before clearing.

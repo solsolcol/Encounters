@@ -112,7 +112,7 @@
 
     /* the stand-in cast (docs/V21.0-E3C3-PLAN.md §3) — each behind its own
        key, so a model of Chad's is a one-line swap */
-    assets: ['p55zav', 'buddhahd', 'buddhalod', 'timkp', 'timkplod', 'thaikit', 'hanuman', 'medium', 'owner', 'staffman', 'hdb',
+    assets: ['p55zav', 'p55zavn', 'buddhahd', 'buddhalod', 'timkp', 'timkplod', 'thaikit', 'hanuman', 'medium', 'owner', 'staffman', 'hdb',
              'cg_woman2hd', 'cg_man2hd', 'sitclap', 'sitshout', 'botak',
              'sitman', 'sitwoman', 'sitwomantalk', 'wifewalk',
              /* v21.11: Chad's row of six Taoist deities on the medium's altar (in Guan Gong's place), and the two

@@ -498,6 +498,7 @@
       world, noteTex, blockers: blockers(),
       /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's face moves, on Chad's own model of him (src/faces/plain.mjs); what he feels on each line: masters/v34.0/faces/notes/e3c3.txt. The medium's is made and held until his eyes stay his file's own (masters/v35.0/wip/held/faces-e3) */
       faced: { load: 'e3c3faces', secs: SECS, people: {
+        zavier: { person: () => HIM3.r, file: 'p55zavn', whole: true, self: ctx.lib && ctx.lib.himself && ctx.lib.himself.self, mood: ['pensive', 1] },      /* (1 Jan 2027, his R428: his face is seen in his own opening now: near the lens his whole near body, with the face that moves, on the bones he walks on) */
         owner: { person: () => owner, file: 'ownerhf', code: 'ow3', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] } } },
       ready: () => true,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
@@ -594,10 +595,10 @@
           for (const w of mallWalkers) { w.r.group.position.x = w.x0 + w.v * t; w.r.group.position.z = w.z; }
         },
         /* (k 0: the road's morning; 1: the chapter's own light indoors: on him as he comes in off the road, by the film's clock) */
-        hourIn(k) {
-          k = Math.round(cl01(k) * 160) / 160; if (k === hourWas || !ctx.kit || !ctx.kit.daylight) return; hourWas = k; if (k >= 1) { ctx.kit.daylight(null, 0); return; } if (k <= 0) { ctx.kit.daylight(FILM_MORN, 0); return; }
+        hourIn(k, sun = k) {      /* (`sun`: what lights him and throws his shadow goes over as he steps in under the roof, and not with the air: a shadow of the sun had gone with him down the hall for four seconds, 1 Jan 2027) */
+          k = Math.round(cl01(k) * 160) / 160; sun = Math.round(cl01(sun) * 160) / 160; if (k + sun * 1000 === hourWas || !ctx.kit || !ctx.kit.daylight) return; hourWas = k + sun * 1000; if (k >= 1 && sun >= 1) { ctx.kit.daylight(null, 0); return; } if (k <= 0 && sun <= 0) { ctx.kit.daylight(FILM_MORN, 0); return; }
           const A = FILM_MORN, B = DATA.daylight, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k).getHex(), n = (x, y) => x + (y - x) * k, mixed = { ...A, bg: c(A.bg, B.bg), fog: [c(A.fog[0], B.fog[0]), n(A.fog[1], B.fog[1])] };
-          for (const q of ['hemi', 'key', 'fill', 'vmHemi', 'vmKey']) mixed[q] = A[q].map((v, i) => (i === 0 || (i === 1 && /emi$/.test(q)) ? c(v, B[q][i]) : n(v, B[q][i]))); ctx.kit.daylight(mixed, 0);
+          for (const q of ['hemi', 'key', 'fill', 'vmHemi', 'vmKey']) { const w = /ey$|^fill$/.test(q) ? sun : k; mixed[q] = A[q].map((v, i) => (i === 0 || (i === 1 && /emi$/.test(q)) ? new THREE.Color(v).lerp(new THREE.Color(B[q][i]), w).getHex() : v + (B[q][i] - v) * w)); } ctx.kit.daylight(mixed, 0);
         },
         hallDoors, HALLAT, HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
         /* v21.19: the bus he rides in on, by the film's clock (busRideX); its glass a passenger's window while he is

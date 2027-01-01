@@ -13,7 +13,7 @@
                                                                 the file forgotten: 1 when one is not, with which of the two was changed, where, and the command that mends it. Nothing is written
     git status --porcelain | cut -c4- | python3 -I tools/assemble.py --touched       AFTER ANY PATCH IS LAID (the farm and the rented card do it by themselves): every chapter whose folder (parts, script, chapter.json, pinned,
                                                                 its old assembler) holds one of the paths, assembled and written; and one whose FILE alone is among them (a patch made against src/chapters/ch5.js) has that
-                                                                change carried into its parts (tools/chapterparts.py take)
+                                                                change carried into its parts (tools/chapterparts.py same)
     python3 -I tools/assemble.py --own e5c4                     its old assembler's constants written into its chapter.json, each edit with its reason; from then on that file is
                                                                 the one place they are changed, and masters/v32.0/assemble.py is a record
 
@@ -481,7 +481,7 @@ def why_not(C, made, there, trace):
     """a chapter whose file is not what its parts make: where the two part, which was changed, and what mends it"""
     a, b = made.decode('utf-8').split('\n'), there.decode('utf-8', 'replace').split('\n'); i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
     from_, k = trace[min(i, len(trace) - 1)] if trace else (None, 'nothing'), C['key']
-    take, put = 'python3 -I tools/chapterparts.py take %s' % k, 'python3 -I tools/assemble.py --chapter %s' % k
+    take, put = 'python3 -I tools/chapterparts.py same %s' % k, 'python3 -I tools/assemble.py --chapter %s' % k
     say = ['%s IS NOT WHAT ITS PARTS MAKE: they part at line %d of it (%s)' % (C['out'], i + 1, '%s, line %d' % (from_[0], from_[1] + 1) if from_[0] else from_[1]),
            '    the file:  ' + (b[i].strip()[:150] if i < len(b) else '(it has ended)'), '    its parts: ' + (a[i].strip()[:150] if i < len(a) else '(they have ended)') + (' (only the blanks differ)' if i < min(len(a), len(b)) and a[i].split() == b[i].split() else '')]
     say.append({'file': '    THE FILE WAS CHANGED BY HAND, its parts were not. Carry the change into them: ' + take,
@@ -505,7 +505,7 @@ def same(keys, brief=False):
         if H and sha(there) == H['file'] and sha(made) == H.get('made', sha(made)): good += 1; brief or print('%-6s held at %s, as it is live; its parts are ahead of it: %s' % (k, H['file'][:12], H['why'])); continue
         if H and sha(there) == H['file']: bad.append('%-6s ITS PARTS WERE CHANGED, and the change is not in the game (they hold work that is set aside besides: %s). This lays the change alone on its file: python3 -I tools/assemble.py --chapter %s' % (k, H['why'], k)); continue
         if made == there: bad.append('%-6s WHAT IS SET ASIDE IS IN %s NOW (%s). If it is not meant to be: git checkout -- %s ; if today is the day: python3 -I tools/assemble.py --chapter %s --with-ahead' % (k, C['out'], H['why'], C['out'], k)); continue
-        if H: bad.append('%-6s %s WAS CHANGED while its parts are ahead of it (%s). This lays the change on them too, and holds the file at what it is now: python3 -I tools/chapterparts.py take %s' % (k, C['out'], H['why'], k)); continue
+        if H: bad.append('%-6s %s WAS CHANGED while its parts are ahead of it (%s). This lays the change on them too, and holds the file at what it is now: python3 -I tools/chapterparts.py same %s' % (k, C['out'], H['why'], k)); continue
         bad.append('%-6s %s' % (k, why_not(C, made, there, trace)))
     if not keys:
         told = {config(k)['out'] for k in where}
@@ -541,6 +541,16 @@ def wrote(out, b=None):
     except (OSError, ValueError): M = {}
     if b is None: return M.get(out, '')
     M[out] = sha(b); open(f + '.tmp', 'w', encoding='utf-8').write(json.dumps(M)); os.replace(f + '.tmp', f)
+    d = memory('enc-same'); os.makedirs(d, exist_ok=True); open(os.path.join(d, os.path.basename(out) + '.tmp'), 'wb').write(b if isinstance(b, bytes) else b.encode('utf-8')); os.replace(os.path.join(d, os.path.basename(out) + '.tmp'), os.path.join(d, os.path.basename(out)))
+
+
+def same_last(out):
+    """THE VERY TEXT THE FILE AND ITS PARTS LAST BOTH WERE, in this working copy (Chad's R427, 1 Jan 2027: "Why did you keep overwriting things you are not supposed to?"): what either side is held against to know which of them has changed since; else the last commit's"""
+    f = memory('enc-same'); f = f and os.path.join(f, os.path.basename(out))
+    if f and os.path.isfile(f):
+        b = open(f, 'rb').read()
+        if sha(b) == wrote(out): return b
+    r = subprocess.run(['git', 'show', 'HEAD:' + out], cwd=ROOT, capture_output=True); return r.stdout if r.returncode == 0 else None
 
 
 def by_hand(C, text, out):
@@ -551,7 +561,7 @@ def by_hand(C, text, out):
     B = subprocess.run(['git', 'show', 'HEAD:' + C['out']], cwd=ROOT, capture_output=True).stdout if side == 'both' else made
     F, P, B = (collections.Counter(x.decode('utf-8', 'replace').split('\n')) for x in (there, made, B))
     put, gone = [l for l in F if l.strip() and F[l] > max(P[l], B[l]) and not SEAM_ROW.match(l)], [l for l in B if l.strip() and F[l] < min(P[l], B[l]) and not SEAM_ROW.match(l)]
-    if put or gone: die('%s holds what neither its parts nor the last commit has (%s): it was changed by hand, or is an older putting together. Nothing is written over it. Changed by hand: python3 -I tools/chapterparts.py take %s lays the change on the parts. Only older: --over' % (C['out'],
+    if put or gone: die('%s holds what neither its parts nor the last commit has (%s): it was changed by hand, or is an older putting together. Nothing is written over it. Changed by hand: python3 -I tools/chapterparts.py same %s lays the change on the parts. Only older: --over' % (C['out'],
                         ' and '.join((['%d lines put in (the first: %s)' % (len(put), put[0].strip()[:100])] if put else []) + (['%d taken out (the first: %s)' % (len(gone), gone[0].strip()[:100])] if gone else [])), C['key']))
 
 
@@ -601,7 +611,7 @@ def held(C, H, text, parts):
     """A CHAPTER WHOSE PARTS ARE AHEAD OF IT (25 Dec 2026: a list of sounds was changed in episode 5 chapter 2's parts, and --touched put Darren's moving face, begun and set aside, into the game with a NOTE for a word of warning): what was changed in its parts,
     and nothing else of them, is laid on its file"""
     f, k = os.path.join(ROOT, C['out']), C['key']; there, made = open(f, 'rb').read() if os.path.isfile(f) else b'', text.encode('utf-8')
-    if sha(there) != H['file']: die('%s was changed while its parts are ahead of it (%s). This lays the change on them too, and holds the file at what it is now: python3 -I tools/chapterparts.py take %s\nNothing is written' % (C['out'], H['why'], k))
+    if sha(there) != H['file']: die('%s was changed while its parts are ahead of it (%s). This lays the change on them too, and holds the file at what it is now: python3 -I tools/chapterparts.py same %s\nNothing is written' % (C['out'], H['why'], k))
     if sha(made) == H.get('made'): print('%s: held at %s, as it is live: nothing of its parts was changed (set aside in them: %s)' % (k, H['file'][:12], H['why'])); return
     had = stood(C)
     if had is None: die('%s: git cannot say here what its parts made before this change, so it cannot be told from what is set aside in them (%s). Nothing is written' % (k, H['why']))

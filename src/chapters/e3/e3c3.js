@@ -112,7 +112,7 @@
 
     /* the stand-in cast (docs/V21.0-E3C3-PLAN.md §3) — each behind its own
        key, so a model of Chad's is a one-line swap */
-    assets: ['p55zav', 'buddhahd', 'buddhalod', 'timkp', 'timkplod', 'thaikit', 'hanuman', 'medium', 'owner', 'staffman', 'hdb',
+    assets: ['p55zav', 'p55zavn', 'buddhahd', 'buddhalod', 'timkp', 'timkplod', 'thaikit', 'hanuman', 'medium', 'owner', 'staffman', 'hdb',
              'cg_woman2hd', 'cg_man2hd', 'sitclap', 'sitshout', 'botak',
              'sitman', 'sitwoman', 'sitwomantalk', 'wifewalk',
              /* v21.11: Chad's row of six Taoist deities on the medium's altar (in Guan Gong's place), and the two
@@ -4359,32 +4359,32 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     }
 
   /* (made by masters/up/e3c3/street/set.py `out`: what others modelled, where each stands on the street, and the light of its spot: [file, x, y, z, turn, size, light from above, from below, how much sun]) */
-  const STREET_THINGS = [["ph_fruitbk", 9.3, 0.03, 1.02, 0.0, {"w": 1.9}, [0.159, 0.137, 0.137], [0.251, 0.166, 0.099], 0.61],
-    ["ph_noodles", 6.98, 0.03, 0.66, 0.14, {"w": 0.95}, [0.171, 0.152, 0.154], [0.217, 0.151, 0.107], 0.8],
-    ["ph_noodles", 6.96, 0.29, 0.64, -0.105, {"w": 0.95}, [0.179, 0.159, 0.16], [0.21, 0.145, 0.103], 0.81],
-    ["ph_bluetray", 7.75, 0.03, 0.7, 0.07, {"w": 0.62}, [0.127, 0.11, 0.111], [0.241, 0.158, 0.09], 0.2],
-    ["ph_bluetray", 7.75, 0.24, 0.7, -0.087, {"w": 0.62}, [0.127, 0.11, 0.111], [0.241, 0.158, 0.09], 0.2],
-    ["ph_plchair", -12.2, 0.03, 1.0, 3.491, {"h": 0.82}, [0.162, 0.145, 0.141], [0.204, 0.112, 0.08], 0.74],
-    ["ph_monobloc", -11.2, 0.03, 0.95, 2.967, {"h": 0.82}, [0.148, 0.139, 0.137], [0.161, 0.11, 0.082], 0.77],
-    ["ph_luggage", -14.9, 0.03, 0.95, 0.436, {"h": 1.05}, [0.185, 0.156, 0.161], [0.222, 0.125, 0.092], 0.84],
-    ["ph_palmpot", 11.55, 0.03, 0.75, 0.0, {"h": 1.35}, [0.161, 0.131, 0.127], [0.225, 0.139, 0.106], 0.91],
-    ["ph_palmpot", 15.55, 0.03, 0.75, 2.1, {"h": 1.2}, [0.203, 0.161, 0.136], [0.144, 0.079, 0.073], 0.12],
-    ["ph_wheelbin", -17.7, 0.025, 3.98, 3.142, {"h": 1.1}, [0.165, 0.161, 0.182], [0.074, 0.073, 0.082], 0.67],
-    ["ph_redlantern", -20.6, 3.62, 2.3, 0.0, {"h": 0.5}, [0.186, 0.179, 0.2], [0.232, 0.181, 0.152], 0.88],
-    ["ph_redlantern", -19.58, 3.62, 2.3, 0.0, {"h": 0.5}, [0.182, 0.172, 0.185], [0.208, 0.16, 0.133], 0.8],
-    ["ph_redlantern", -18.56, 3.62, 2.3, 0.0, {"h": 0.5}, [0.166, 0.156, 0.173], [0.28, 0.234, 0.205], 0.56],
-    ["ph_redlantern", -17.54, 3.62, 2.3, 0.0, {"h": 0.5}, [0.171, 0.162, 0.182], [0.201, 0.153, 0.127], 0.86],
-    ["ph_redlantern", -16.52, 3.62, 2.3, 0.0, {"h": 0.5}, [0.181, 0.166, 0.187], [0.233, 0.181, 0.153], 0.94],
-    ["ph_scooter", 17.8, 0.0, 5.95, -1.257, {"h": 1.08}, [0.244, 0.243, 0.282], [0.11, 0.109, 0.127], 0.93],
-    ["ph_scooter", 19.35, 0.0, 5.95, -1.187, {"h": 1.08}, [0.222, 0.224, 0.258], [0.1, 0.101, 0.116], 0.83],
-    ["ph_scooter", 20.9, 0.0, 5.95, -1.117, {"h": 1.08}, [0.214, 0.216, 0.25], [0.096, 0.097, 0.112], 0.84],
-    ["ph_scooter", 22.45, 0.0, 5.95, -1.047, {"h": 1.08}, [0.211, 0.214, 0.249], [0.095, 0.096, 0.112], 0.92],
-    ["ph_scooter", 29.2, 0.0, 5.95, -0.977, {"h": 1.08}, [0.171, 0.176, 0.218], [0.077, 0.079, 0.098], 0.0],
-    ["ph_coconut", 31.9, 0.0, 2.2, 31.9, {"h": 8.6}, [0.164, 0.168, 0.205], [0.074, 0.076, 0.092], 0.44],
-    ["ph_coconut", 33.8, 0.0, -1.5, 33.8, {"h": 7.4}, [0.138, 0.146, 0.18], [0.062, 0.066, 0.081], 0.21],
-    ["ph_coconut", -66.5, 0.0, 2.6, -66.5, {"h": 8.4}, [0.243, 0.254, 0.321], [0.11, 0.114, 0.144], 0.95]];
+  const STREET_THINGS = [["ph_fruitbk", 9.3, 0.03, 1.02, 0.0, {"w": 1.9}, [0.157, 0.132, 0.128], [0.25, 0.164, 0.097], 0.61],
+    ["ph_noodles", 6.98, 0.03, 0.66, 0.14, {"w": 0.95}, [0.171, 0.149, 0.145], [0.215, 0.148, 0.104], 0.8],
+    ["ph_noodles", 6.96, 0.29, 0.64, -0.105, {"w": 0.95}, [0.178, 0.155, 0.151], [0.208, 0.142, 0.1], 0.81],
+    ["ph_bluetray", 7.75, 0.03, 0.7, 0.07, {"w": 0.62}, [0.126, 0.107, 0.104], [0.24, 0.156, 0.088], 0.2],
+    ["ph_bluetray", 7.75, 0.24, 0.7, -0.087, {"w": 0.62}, [0.126, 0.107, 0.104], [0.24, 0.156, 0.088], 0.2],
+    ["ph_plchair", -12.2, 0.03, 1.0, 3.491, {"h": 0.82}, [0.173, 0.148, 0.141], [0.215, 0.12, 0.086], 0.74],
+    ["ph_monobloc", -11.2, 0.03, 0.95, 2.967, {"h": 0.82}, [0.155, 0.143, 0.139], [0.176, 0.12, 0.091], 0.83],
+    ["ph_luggage", -14.9, 0.03, 0.95, 0.436, {"h": 1.05}, [0.186, 0.154, 0.154], [0.225, 0.126, 0.092], 0.84],
+    ["ph_palmpot", 11.55, 0.03, 0.75, 0.0, {"h": 1.35}, [0.16, 0.126, 0.117], [0.223, 0.136, 0.103], 0.91],
+    ["ph_palmpot", 15.55, 0.03, 0.75, 2.1, {"h": 1.2}, [0.201, 0.155, 0.127], [0.143, 0.077, 0.071], 0.12],
+    ["ph_wheelbin", -17.7, 0.025, 3.98, 3.142, {"h": 1.1}, [0.16, 0.156, 0.175], [0.072, 0.07, 0.079], 0.59],
+    ["ph_redlantern", -20.6, 3.62, 2.3, 0.0, {"h": 0.5}, [0.186, 0.175, 0.191], [0.231, 0.179, 0.15], 0.88],
+    ["ph_redlantern", -19.58, 3.62, 2.3, 0.0, {"h": 0.5}, [0.182, 0.168, 0.176], [0.207, 0.158, 0.131], 0.8],
+    ["ph_redlantern", -18.56, 3.62, 2.3, 0.0, {"h": 0.5}, [0.168, 0.156, 0.171], [0.28, 0.233, 0.204], 0.56],
+    ["ph_redlantern", -17.54, 3.62, 2.3, 0.0, {"h": 0.5}, [0.173, 0.162, 0.181], [0.201, 0.152, 0.126], 0.86],
+    ["ph_redlantern", -16.52, 3.62, 2.3, 0.0, {"h": 0.5}, [0.183, 0.166, 0.183], [0.233, 0.18, 0.152], 0.94],
+    ["ph_scooter", 17.8, 0.0, 5.95, -1.257, {"h": 1.08}, [0.241, 0.236, 0.269], [0.108, 0.106, 0.121], 0.86],
+    ["ph_scooter", 19.35, 0.0, 5.95, -1.187, {"h": 1.08}, [0.224, 0.224, 0.261], [0.101, 0.101, 0.117], 0.76],
+    ["ph_scooter", 20.9, 0.0, 5.95, -1.117, {"h": 1.08}, [0.215, 0.214, 0.246], [0.097, 0.096, 0.111], 0.8],
+    ["ph_scooter", 22.45, 0.0, 5.95, -1.047, {"h": 1.08}, [0.21, 0.209, 0.238], [0.094, 0.094, 0.107], 0.9],
+    ["ph_scooter", 29.2, 0.0, 5.95, -0.977, {"h": 1.08}, [0.171, 0.173, 0.213], [0.077, 0.078, 0.096], 0.0],
+    ["ph_coconut", 31.9, 0.0, 2.2, 31.9, {"h": 8.6}, [0.166, 0.169, 0.205], [0.075, 0.076, 0.092], 0.44],
+    ["ph_coconut", 33.8, 0.0, -1.5, 33.8, {"h": 7.4}, [0.136, 0.142, 0.173], [0.061, 0.064, 0.078], 0.19],
+    ["ph_coconut", -66.5, 0.0, 2.6, -66.5, {"h": 8.4}, [0.242, 0.249, 0.312], [0.109, 0.112, 0.141], 0.95]];
   /* (the housing estate's car park across the road: which car, x, z, its turn; and the light that falls there) */
-  const STREET_PARKED = [["ph_carhatch", -193.78, 31.55, 4.689], ["ph_carhatch", -183.81, 44.6, 1.578], ["ph_carsuv", -178.75, 44.36, -1.55], ["ph_carsuv", -176.35, 31.49, 4.7], ["ph_carsuv", -176.26, 44.56, -1.562], ["ph_carsedan", -171.13, 44.23, -1.577], ["ph_carwagon", -153.86, 44.29, 1.592], ["ph_carcompact", -151.15, 31.63, 4.69], ["ph_carsedan", -148.75, 31.48, 1.575], ["ph_carwagon", -148.73, 44.38, -1.552], ["ph_carsuv", -146.34, 31.71, 4.722], ["ph_carwagon", -143.78, 44.46, -1.564], ["ph_carmpv", -141.33, 31.61, 1.548], ["ph_carcompact", -126.15, 44.42, -1.549], ["ph_carmpv", -123.79, 31.51, 1.564], ["ph_carwagon", -123.66, 44.27, -1.588], ["ph_carwagon", -121.17, 44.21, -1.589], ["ph_carsedan", -118.87, 31.71, 1.554], ["ph_carsuv", -116.15, 44.26, -1.576], ["ph_carsedan", -106.23, 44.32, 1.549], ["ph_carsedan", -101.19, 44.41, 1.594], ["ph_carsuv", -96.2, 31.79, 4.687], ["ph_carhatch", -76.29, 44.46, 1.56], ["ph_carmpv", -68.64, 44.2, -1.586], ["ph_carcompact", -66.36, 31.79, 1.596], ["ph_carcompact", 30.17, 31.54, 1.551], ["ph_carhatch", 37.78, 31.6, 1.553], ["ph_carsedan", 37.66, 44.49, -1.559], ["ph_carcompact", 47.8, 44.49, -1.576], ["ph_carmpv", 55.24, 31.42, 4.692], ["ph_carhatch", 62.8, 31.68, 1.546], ["ph_carmpv", 72.83, 31.61, 1.584], ["ph_carcompact", 72.75, 44.48, 1.557], ["ph_carcompact", 77.72, 44.41, 1.56], ["ph_carmpv", 80.35, 31.7, 1.596], ["ph_carhatch", 80.28, 44.23, -1.558], ["ph_carwagon", 82.83, 31.61, 1.595], ["ph_carmpv", 85.29, 31.44, 1.564]], PARKED_LIGHT = [[0.256, 0.288, 0.404], [0.19, 0.201, 0.242], 0.97];
+  const STREET_PARKED = [["ph_carhatch", -193.78, 31.55, 4.689], ["ph_carhatch", -183.81, 44.6, 1.578], ["ph_carsuv", -178.75, 44.36, -1.55], ["ph_carsuv", -176.35, 31.49, 4.7], ["ph_carsuv", -176.26, 44.56, -1.562], ["ph_carsedan", -171.13, 44.23, -1.577], ["ph_carwagon", -153.86, 44.29, 1.592], ["ph_carcompact", -151.15, 31.63, 4.69], ["ph_carsedan", -148.75, 31.48, 1.575], ["ph_carwagon", -148.73, 44.38, -1.552], ["ph_carsuv", -146.34, 31.71, 4.722], ["ph_carwagon", -143.78, 44.46, -1.564], ["ph_carmpv", -141.33, 31.61, 1.548], ["ph_carcompact", -126.15, 44.42, -1.549], ["ph_carmpv", -123.79, 31.51, 1.564], ["ph_carwagon", -123.66, 44.27, -1.588], ["ph_carwagon", -121.17, 44.21, -1.589], ["ph_carsedan", -118.87, 31.71, 1.554], ["ph_carsuv", -116.15, 44.26, -1.576], ["ph_carsedan", -106.23, 44.32, 1.549], ["ph_carsedan", -101.19, 44.41, 1.594], ["ph_carsuv", -96.2, 31.79, 4.687], ["ph_carhatch", -76.29, 44.46, 1.56], ["ph_carmpv", -68.64, 44.2, -1.586], ["ph_carcompact", -66.36, 31.79, 1.596], ["ph_carcompact", 30.17, 31.54, 1.551], ["ph_carhatch", 37.78, 31.6, 1.553], ["ph_carsedan", 37.66, 44.49, -1.559], ["ph_carcompact", 47.8, 44.49, -1.576], ["ph_carmpv", 55.24, 31.42, 4.692], ["ph_carhatch", 62.8, 31.68, 1.546], ["ph_carmpv", 72.83, 31.61, 1.584], ["ph_carcompact", 72.75, 44.48, 1.557], ["ph_carcompact", 77.72, 44.41, 1.56], ["ph_carmpv", 80.35, 31.7, 1.596], ["ph_carhatch", 80.28, 44.23, -1.558], ["ph_carwagon", 82.83, 31.61, 1.595], ["ph_carmpv", 85.29, 31.44, 1.564]], PARKED_LIGHT = [[0.255, 0.285, 0.4], [0.189, 0.2, 0.24], 0.97];
     /* ================================================== THE FILM'S POCKET
        Context only (Chad: "The opening film should not already have him
        trancing. It should only set the stage and context for what is about to
@@ -4449,7 +4449,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     /* WHERE HE IS in that film at its second t (1 Jan 2027, R398), from his seat in the bus to the shop's glass: one walk at the pace his own recorded walk was walked at (1.306 m/s), his stride where the ground behind him puts it, so a seek and a skip find him where he was. Off at the stop behind the bus's back, along the pavement to the zebra, over it, and straight on through the glass doors of the building's own hall (the street's model and the inside's stand one behind the other: HALLAT), left at its end, along the corridor to the glass. At `cut`, in the middle of that hall, with nothing round him but the hall, the picture goes over from the street's pocket to the place the chapter is played in: the same hall, the same light, the same step (his R399: no cut) */
     let hourWas = -1; const slideLeaf = []; function hallDoors(t) { const k = sm(cl01((t - 32.1) / 1.1)); for (const g of slideLeaf) g.position.x = 8 + g.userData.side * 0.84 * k; }
     const HALLAT = { x: -8, y: 0.03, z: -15 };      // (where the inside stands behind the street's front, in the street's metres: the hall's middle, its x 8, on the crossing's line; its doors, its z 15, at the front's z 0)
-    const HIMT = { off: 9.9, cut: 38.4, end: 62.0, v: 1.306, loop: 4.21053 };      // (end: the picture is black by then: from there on he is nobody's to see, whatever lays the film's tracks again after its last step)
+    const HIMT = { off: 9.9, cut: 37.6, end: 62.0, v: 1.306, loop: 4.21053, back: [15.6, 21.8, 4.0], on: 4.4 };      // (end: the picture is black by then: from there on he is nobody's to see, whatever lays the film's tracks again after its last step)
     function wayBy(P) {      // a walk through these points, [x, z, how round the corner], by the metre
       const Q = [], add = (x, z) => { const l = Q[Q.length - 1]; if (!l || Math.hypot(x - l[0], z - l[1]) > 1e-4) Q.push([x, z]); };
       P.forEach((p, i) => { if (!i || i === P.length - 1) { add(p[0], p[1]); return; } const a = P[i - 1], b = P[i + 1], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(p[0] - b[0], p[1] - b[1]), r = Math.min(p[2], la * 0.48, lb * 0.48), A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb]; for (let k = 0; k <= 32; k++) { const u = k / 32, v = 1 - u; add(v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]); } });
@@ -4460,16 +4460,17 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     const WAY = wayBy([[12.75, 18.75], [0.1, 18.75, 1.2], [0.1, 1.95 + HALLAT.z, 1.8], [0.05 + HALLAT.x, 1.95 + HALLAT.z, 0.7], [-0.45 + HALLAT.x, 1.45 + HALLAT.z, 0.3], [-0.45 + HALLAT.x, 0.86 + HALLAT.z]]);
     function himWay(t) {      // (the world's metres; `d`: how far he has walked; `go`: how much of a walk it is, 0 standing)
       const V = HIMT.v; if (t < HIMT.off) return { sit: 1, x: FM.x + busRideX(t) + 0.64, z: FM.z + RIDE.z - 0.88, ry: -Math.PI / 2, d: 0, go: 0 };
-      const E = 0.7, D = WAY.len / V + E / 2, u = Math.min(D, t - HIMT.off), d = u > D - E ? WAY.len - V * (D - u) * (D - u) / (2 * E) : V * u, p = WAY.at(d), ins = t >= HIMT.cut;
+      const E = 0.7, D = WAY.len / V + E / 2, u = Math.min(D, t - HIMT.off + (t >= HIMT.cut ? HIMT.on / V : 0)), d = u > D - E ? WAY.len - V * (D - u) * (D - u) / (2 * E) : V * u - (t >= HIMT.back[0] && t < HIMT.back[1] ? HIMT.back[2] : 0),      /* (`back`: the two shots along the pavement find him so many metres before where he would be, so that both are on the straight of it; `on`: and past the cut in the hall so many on, so that the corridor does not stand empty) */
+        p = WAY.at(d), ins = t >= HIMT.cut;
       return { x: p[0] + (ins ? -HALLAT.x : FM.x), z: p[1] + (ins ? -HALLAT.z : FM.z), ry: WAY.ry(d), d, go: u > D - E ? (D - u) / E : 1, sz: p[1] };
     }
     const _hv = new THREE.Vector3();
     function himFilm(t) {
-      const R = HIM3.r; if (!R || !R.acts || !R.acts.Sit_Up || !R.ready) return; const H = himWay(t), G = R.group, A = R.acts; G.visible = (t < 9.6 || t > 10.7) && t < HIMT.end; G.position.set(H.x, 0, H.z); G.rotation.y = H.ry;      // (from his seat to the kerb nobody sees him: the lens is on the star)
+      const R = HIM3.r; if (!R || !R.acts || !R.acts.Sit_Up || !R.ready) return; const H = himWay(t), G = R.group, A = R.acts; G.visible = (t < 9.8 || t >= HIMT.back[0]) && t < HIMT.end; G.position.set(H.x, 0, H.z); G.rotation.y = H.ry;      // (from his seat to the kerb nobody sees him: the lens is on the star)
       const lay = { Sit_Up: H.sit ? 1 : 0, Walk_Even: H.sit ? 0 : H.go, Rest: H.sit ? 0 : 1 - H.go };
       for (const n in A) { const a = A[n], w = lay[n] || 0; if (!w) { if (a.isRunning() || a.getEffectiveWeight() > 0) a.stop(); continue; } if (!a.isScheduled()) a.reset().play(); a.enabled = true; a.paused = true; a.setEffectiveWeight(w); a.time = n === 'Sit_Up' ? 0.8 + 0.65 * (1 - Math.cos(t * 0.9)) : n === 'Rest' ? 1.0 : (H.d / HIMT.v) % HIMT.loop; }
       R.cur = H.sit ? 'Sit_Up' : 'Walk_Even';
-      if (H.sit) { if (HIM3.sitY === undefined && R.hips) { R.mixer.update(0); G.updateMatrixWorld(true); R.hips.getWorldPosition(_hv); HIM3.sitY = mallBusG.userData.pan + 0.10 - _hv.y; } G.position.y = HIM3.sitY || 0; R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); R.lookAt.set(H.x - 2.0, G.position.y + 2.0, H.z - 3.4); } else { const a = H.sz; G.position.y = t < HIMT.cut ? 0.02 * (1 - sm(cl01((a - 4.55) / 0.6)) + sm(cl01((a - 16.8) / 0.6))) + 0.01 * sm(cl01((0.3 - a) / 0.6)) : 0;      /* (up the kerb in two steps, not in one picture) */ R.look = 0; R.lookAt = null; }
+      if (H.sit) { if (HIM3.sitY === undefined && R.hips) { R.mixer.update(0); G.updateMatrixWorld(true); R.hips.getWorldPosition(_hv); HIM3.sitY = mallBusG.userData.pan + 0.10 - _hv.y; } G.position.y = HIM3.sitY || 0; R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); { const k = sm(cl01((t - 6.2) / 1.9)); R.lookAt.set(H.x - 3.6 + 1.6 * k, G.position.y + 1.45 + 0.55 * k, H.z - 0.5 - 2.9 * k); } }      /* (before him as he rides; then out of the window, and up) */ else { const a = H.sz; G.position.y = t < HIMT.cut ? 0.02 * (1 - sm(cl01((a - 4.55) / 0.6)) + sm(cl01((a - 16.8) / 0.6))) + 0.01 * sm(cl01((0.3 - a) / 0.6)) : 0;      /* (up the kerb in two steps, not in one picture) */ if (t >= 21.8 && t < 25.4) { const k = sm(cl01((t - 22.6) / 1.2)); R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); R.lookAt.set(H.x + Math.sin(H.ry) * 1.6, 0.55 + 1.0 * k, H.z + Math.cos(H.ry) * 1.6); } else { R.look = 0; R.lookAt = null; } }      /* (over the crossing: from his hand, up) */
     }
     function busRideX(t) {
       const R = RIDE, db = R.v0 * R.v0 / (2 * R.a), tb = R.stop - R.v0 / R.a;
@@ -6637,6 +6638,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       world, noteTex, blockers: blockers(),
       /* v35.0 (Chad's R307, 29 Dec 2026: "facial animations", inside his own shots): the owner's face moves, on Chad's own model of him (src/faces/plain.mjs); what he feels on each line: masters/v34.0/faces/notes/e3c3.txt. The medium's is made and held until his eyes stay his file's own (masters/v35.0/wip/held/faces-e3) */
       faced: { load: 'e3c3faces', secs: SECS, people: {
+        zavier: { person: () => HIM3.r, file: 'p55zavn', whole: true, self: ctx.lib && ctx.lib.himself && ctx.lib.himself.self, mood: ['pensive', 1] },      /* (1 Jan 2027, his R428: his face is seen in his own opening now: near the lens his whole near body, with the face that moves, on the bones he walks on) */
         owner: { person: () => owner, file: 'ownerhf', code: 'ow3', body: /BakedMaterial/, self: { seed: 7, lead: 'left', shows: 0.7, hold: 0.55, smile: 0.35, frown: 0.45, knit: 0.35, lift: 0.6, blink: 4.9, apart: 2.0, low: 0.22 }, mood: ['calm', 0.3] } } },
       ready: () => true,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
@@ -6733,10 +6735,10 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
           for (const w of mallWalkers) { w.r.group.position.x = w.x0 + w.v * t; w.r.group.position.z = w.z; }
         },
         /* (k 0: the road's morning; 1: the chapter's own light indoors: on him as he comes in off the road, by the film's clock) */
-        hourIn(k) {
-          k = Math.round(cl01(k) * 160) / 160; if (k === hourWas || !ctx.kit || !ctx.kit.daylight) return; hourWas = k; if (k >= 1) { ctx.kit.daylight(null, 0); return; } if (k <= 0) { ctx.kit.daylight(FILM_MORN, 0); return; }
+        hourIn(k, sun = k) {      /* (`sun`: what lights him and throws his shadow goes over as he steps in under the roof, and not with the air: a shadow of the sun had gone with him down the hall for four seconds, 1 Jan 2027) */
+          k = Math.round(cl01(k) * 160) / 160; sun = Math.round(cl01(sun) * 160) / 160; if (k + sun * 1000 === hourWas || !ctx.kit || !ctx.kit.daylight) return; hourWas = k + sun * 1000; if (k >= 1 && sun >= 1) { ctx.kit.daylight(null, 0); return; } if (k <= 0 && sun <= 0) { ctx.kit.daylight(FILM_MORN, 0); return; }
           const A = FILM_MORN, B = DATA.daylight, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k).getHex(), n = (x, y) => x + (y - x) * k, mixed = { ...A, bg: c(A.bg, B.bg), fog: [c(A.fog[0], B.fog[0]), n(A.fog[1], B.fog[1])] };
-          for (const q of ['hemi', 'key', 'fill', 'vmHemi', 'vmKey']) mixed[q] = A[q].map((v, i) => (i === 0 || (i === 1 && /emi$/.test(q)) ? c(v, B[q][i]) : n(v, B[q][i]))); ctx.kit.daylight(mixed, 0);
+          for (const q of ['hemi', 'key', 'fill', 'vmHemi', 'vmKey']) { const w = /ey$|^fill$/.test(q) ? sun : k; mixed[q] = A[q].map((v, i) => (i === 0 || (i === 1 && /emi$/.test(q)) ? new THREE.Color(v).lerp(new THREE.Color(B[q][i]), w).getHex() : v + (B[q][i] - v) * w)); } ctx.kit.daylight(mixed, 0);
         },
         hallDoors, HALLAT, HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
         /* v21.19: the bus he rides in on, by the film's clock (busRideX); its glass a passenger's window while he is
@@ -6847,63 +6849,61 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
 
     step(0, () => { handsRoot.visible = false; daylight(F.FILM_MORN); });
     tr(0, END, (k, t) => F.pockets(t < CUT), rawK);              // a track: a seek always answers the clock
-    tr(0, END, (k, t) => duck('mallamb', t < 31.6 ? 0 : t < 36.4 ? sm((t - 31.6) / 4.8) : t < 60.2 ? 1 : Math.max(0, 1 - (t - 60.2) / 1.6)), rawK);      // the building's murmur: it comes out to meet him as its doors slide, and goes down with the picture
-    tr(0, CUT, (k, t) => { F.busRide(t); F.mallLife(t); F.hallDoors(t); F.hourIn(t < 30 ? 0 : sm(cl01((t - 31.2) / 5.4))); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
+    tr(0, END, (k, t) => duck('mallamb', t < 31.9 ? 0 : t < 36.0 ? sm((t - 31.9) / 4.1) : t < 60.2 ? 1 : Math.max(0, 1 - (t - 60.2) / 1.6)), rawK);      // the building's murmur: it comes out to meet him as its doors slide, and goes down with the picture
+    tr(0, CUT, (k, t) => { F.busRide(t); F.mallLife(t); F.hallDoors(t); F.hourIn(t < 30 ? 0 : sm(cl01((t - 33.4) / 3.4)), t < 30 ? 0 : sm(cl01((t - 33.35) / 0.9))); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
     tr(0, END, (k, t) => F.him(t), rawK);
     tr(CUT, 52.6, (k, t) => { if (t <= 52.6) F.passerTo(-7.0 + 1.3 * (t - 42.25), 3.95, Math.PI / 2); }, rawK);      // a man coming the other way, on the far side
 
-    /* THE LENS, in the street's own metres (x along the road, z from the building's front to the road), the whole way: where it is, what it looks at, how wide it sees. ONE JOURNEY (his R398 to R400: nothing clunky, no cut; the whole of the building from further back): with him on the bus, out by its window, up to the star and the name, along the front and away over the road until all of it stands in the picture; down to him as he crosses; in through the doors behind him, down the hall, round its corner and along to the shop. While the bus runs, its keys run with the bus (they are written as if it stood at its stop), and what it looks at goes over from the cabin to the building as he turns his head */
-    const LENS = journeyOf(keys([
-      [0.0, [18.30, 2.36, 15.74, 9.0, 1.86, 15.52, 70], [18.30, 2.36, 15.74, 9.0, 1.92, 15.50, 58]],
-      [3.0, [16.95, 2.31, 15.74, 8.5, 1.92, 15.25, 70], [17.00, 2.30, 15.74, 8.3, 1.95, 15.20, 57]],
-      [5.0, [15.85, 2.20, 15.68, 11.4, 2.02, 14.15, 70], [16.05, 2.20, 15.70, 11.0, 2.02, 14.20, 56]],
-      [6.5, [15.35, 2.08, 15.55, 12.70, 2.10, 13.85, 69], [15.50, 2.08, 15.57, 12.3, 2.10, 13.70, 54]],
-      [7.7, [15.12, 2.02, 15.26, 11.9, 2.75, 10.60, 70], [15.20, 2.02, 15.28, 11.0, 2.60, 10.60, 55]],
-      [8.7, [14.97, 1.96, 14.80, 12.6, 4.3, 4.0, 70], [15.00, 1.96, 14.82, 11.6, 4.0, 4.2, 57]],      // (out by the middle of the window behind him: its posts stand at 14.30 and 15.62, its bar at 2.33)
-      [9.6, [14.80, 2.12, 14.05, 13.7, 6.5, 0.0, 71], [14.82, 2.10, 14.07, 12.5, 5.6, 0.0, 59]],
-      [11.0, [13.9, 3.8, 12.1, 11.2, 7.9, 0.0, 72], [13.6, 3.5, 12.5, 10.6, 7.0, 0.0, 61]],
-      [12.7, [11.4, 7.3, 10.8, 1.5, 10.1, 0.0, 72], [10.8, 6.8, 11.4, -2.5, 9.6, 0.0, 62]],
-      [14.5, [8.6, 13.0, 13.0, -12.5, 14.2, -1.0, 73], [7.6, 12.6, 13.8, -15.5, 14.6, -2.0, 62]],
-      [16.8, [13.5, 21.5, 22.5, -17.5, 20.5, -8.0, 74], [11.5, 21.0, 25.0, -20.0, 20.5, -6.0, 61]],
-      [19.6, [33.0, 30.8, 39.5, -16.0, 23.5, -10.0, 74], [27.0, 30.0, 45.0, -18.5, 24.0, -9.0, 60]],
-      [22.6, [58.0, 33.6, 50.5, -16.5, 22.8, -6.5, 75], [47.0, 34.0, 61.0, -16.0, 24.6, -9.0, 60]],
-      [25.4, [46.0, 28.2, 42.5, -7.5, 14.8, -3.5, 73], [37.5, 28.0, 50.0, -9.0, 15.5, -3.0, 60]],
-      [28.4, [13.4, 12.6, 25.6, 0.1, 2.8, 5.4, 70], [13.4, 12.6, 27.4, -0.1, 2.9, 5.4, 58]],
-      [30.5, [2.10, 4.55, 11.9, 0.10, 1.62, 1.4, 67], [2.3, 4.4, 12.4, 0.05, 1.62, 1.4, 54]],
-      [32.0, [0.72, 2.62, 6.55, 0.10, 1.52, -1.4, 66], [0.78, 2.50, 6.75, 0.08, 1.52, -1.4, 53]],
-      [33.8, [0.46, 1.98, 3.10, 0.06, 1.47, -4.8, 65], [0.50, 1.92, 3.15, 0.04, 1.47, -4.8, 52]],
-      [35.6, [0.42, 1.76, 0.42, 0.02, 1.45, -9.0, 65], [0.46, 1.74, 0.44, 0.00, 1.45, -9.0, 52]],
-      [38.4, [0.40, 1.70, -3.44, 0.00, 1.44, -14.2, 65], [0.44, 1.70, -3.42, -0.02, 1.44, -14.2, 52]],
-      [40.6, [0.40, 1.70, -6.45, -0.02, 1.44, -14.4, 65], [0.43, 1.70, -6.42, -0.04, 1.44, -14.4, 52]],
-      [42.2, [0.44, 1.71, -8.75, -0.16, 1.44, -13.7, 65], [0.46, 1.71, -8.72, -0.18, 1.44, -13.7, 53]],
-      [43.2, [0.46, 1.72, -10.20, -0.70, 1.43, -13.7, 65], [0.48, 1.72, -10.18, -0.74, 1.43, -13.7, 53]],
-      [44.2, [0.36, 1.73, -11.50, -2.55, 1.43, -13.9, 65], [0.39, 1.73, -11.50, -2.62, 1.43, -13.9, 52]],
-      [45.3, [-0.12, 1.74, -12.40, -5.90, 1.44, -13.9, 65], [-0.04, 1.74, -12.40, -5.95, 1.44, -13.9, 52]],
-      [47.85, [-3.45, 1.73, -12.32, -9.3, 1.45, -14.40, 65], [-3.25, 1.73, -12.32, -9.5, 1.45, -14.55, 52]],
-      [49.55, [-5.95, 1.73, -12.00, -9.45, 1.45, -15.15, 67], [-5.70, 1.73, -11.98, -8.5, 1.45, -16.4, 55]],
-      [50.95, [-7.54, 1.71, -12.44, -9.55, 1.45, -20.2, 68], [-7.38, 1.71, -12.54, -8.05, 1.45, -20.0, 56]],
-      [52.45, [-7.73, 1.68, -14.72, -6.65, 1.47, -19.8, 69], [-7.70, 1.68, -14.74, -6.80, 1.47, -19.7, 56]],
-      [54.25, [-7.80, 1.65, -15.90, -4.90, 1.51, -17.75, 66], [-7.86, 1.65, -15.95, -5.25, 1.49, -18.0, 49]],
-      [56.55, [-7.75, 1.63, -16.30, -4.80, 1.50, -17.75, 61], [-7.82, 1.63, -16.35, -5.25, 1.49, -18.1, 45]],
-      [59.05, [-7.96, 1.59, -17.05, -7.88, 1.40, -21.6, 66], [-7.96, 1.59, -17.05, -7.90, 1.41, -21.6, 50]],
-      [END, [-7.97, 1.53, -17.95, -7.95, 1.37, -21.69, 62], [-7.97, 1.53, -17.95, -7.95, 1.38, -21.69, 46]]
-    ]), [-0.42, -0.02, 0, -0.2, 0.01, -0.06, 0, 0], null);
-    const at = (t) => {                                // the lens at t, in the world's metres: the street's pocket, and from `CUT` on, in the middle of the hall, the same hall at the world's middle
-      const q = LENS(t), o = t < CUT ? FM : { x: -IM.x, y: 0, z: -IM.z }, oy = t < CUT ? 0 : -IM.y, b = t < 7 ? F.busAt(Math.max(0, t)) - 13.0 : 0;
-      const p = [q[0] + o.x + b, q[1] + oy, q[2] + o.z], l = [q[3] + o.x + b * (1 - sm(cl01((t - 2.6) / 3.0))), q[4] + oy, q[5] + o.z];
-      return { p, yaw: faceFrom(p[0], p[2], l[0], l[2]), pitch: Math.atan2(l[1] - p[1], Math.hypot(l[0] - p[0], l[2] - p[2])), fov: q[6] };
+    /* THE SHOTS (1 Jan 2027, his R428 to R433: "The environment, streets, buildings, interior should be shown off more, with occassional shots of his face , and more wide shots of him walking around from different angles"; "Cinematography with storytelling"). What each is for, beside the line it stands under, and his own list they are held against: docs/telling/e3c3-opening.md. His walk goes on across every cut, and nothing goes black between.
+       `f`: whose metres the lens is given in: 'bus' (x from the bus's middle, z the street's), 'seat' (from his head in it: to his left, up, before him), 'him' (from where he stands, turned as `ry` says for the whole of the shot), 'street' (x along the road, z from the building's front; from `CUT` on the same metres in the hall and the corridor).
+       `k`: [second, a phone's (where it is, what it looks at, how wide), a wide screen's], one even move; `on`: what is sharp: how high on him, how deep, how soft the rest */
+    const PI = Math.PI, SHOTS = [
+      // "On my days off, I'd take the bus down to ..." The bus, the length of it, the morning in every window, him by one of them
+      { a: 0.0, f: 'bus', k: [[0.0, [-3.5, 2.24, 15.96, 2.6, 1.62, 14.95, 60], [-3.5, 2.20, 15.96, 2.6, 1.66, 14.95, 46]], [4.4, [-2.5, 2.08, 15.96, 2.4, 1.62, 14.85, 58], [-2.6, 2.06, 15.96, 2.4, 1.66, 14.85, 45]]] },
+      // "... Beach Road." Low by the kerb: his bus comes in to its stop, the building over it
+      { a: 4.4, f: 'street', k: [[4.4, [2.2, 1.00, 19.75, 14.4, 5.9, 8.6, 66], [1.6, 1.00, 19.9, 13.6, 4.9, 8.8, 50]], [8.0, [2.8, 1.22, 19.45, 13.8, 5.3, 9.0, 66], [2.3, 1.20, 19.6, 13.0, 4.5, 9.0, 50]]] },
+      // his face, once, at the window: he looks up at it
+      { a: 8.0, f: 'seat', k: [[8.0, [-1.34, 0.07, 0.58, 0.03, -0.02, 0.0, 38], [-1.42, 0.06, 0.56, 0.12, -0.02, 0.05, 30]], [9.9, [-1.24, 0.06, 0.50, 0.03, -0.01, 0.0, 37], [-1.32, 0.05, 0.48, 0.12, -0.01, 0.05, 30]]], on: [1.84, 0.35, 2.4] },
+      // "Back home, the closest thing to Thailand was Golden Mile Complex." Up and back until all of it stands in the picture (R400), the estate and the towers round it
+      { a: 9.9, f: 'street', k: [[9.9, [31.0, 15.5, 31.0, -9.0, 15.5, -3.5, 72], [27.0, 16.5, 35.0, -13.0, 17.0, -5.0, 57]], [15.6, [61.8, 35.0, 55.0, -11.8, 21.9, -6.5, 75], [48.6, 34.8, 62.8, -16.0, 24.9, -9.0, 60]]] },
+      // "By then, whenever I heard chanting in a temple," Him walking along the pavement; his bus goes off behind him as a curtain goes, and there is the building over him
+      { a: 15.6, f: 'street', k: [[15.6, [6.4, 1.22, 25.6, 6.6, 2.9, 12.0, 62], [6.4, 1.22, 25.6, 6.2, 2.5, 12.0, 47]], [18.9, [4.2, 1.22, 25.3, 4.0, 3.5, 12.0, 62], [4.2, 1.22, 25.3, 3.8, 2.9, 12.0, 47]]] },
+      // "my hands would move on their own." His hand
+      { a: 18.9, f: 'him', ry: -PI / 2, k: [[18.9, [-0.74, 0.97, 0.95, -0.27, 0.80, 0.04, 36], [-0.82, 0.95, 1.00, -0.20, 0.82, 0.04, 29]], [21.8, [-0.64, 0.92, 0.77, -0.27, 0.79, 0.04, 33], [-0.72, 0.91, 0.84, -0.20, 0.81, 0.04, 27]]], on: [0.82, 0.22, 3.0] },
+      // "I couldn't explain it, and it scared me." From far down the road, with a long lens: him among the traffic, and nobody in it knows
+      { a: 21.8, f: 'street', k: [[21.8, [-38.0, 1.50, 13.0, 0.2, 1.75, 13.6, 16.5], [-38.0, 1.50, 13.0, 0.2, 1.65, 13.4, 11.5]], [25.4, [-36.5, 1.50, 13.0, 0.2, 1.72, 12.4, 16], [-36.5, 1.50, 13.0, 0.2, 1.62, 12.4, 11.2]]], on: [1.3, 6.0, 1.8] },
+      // "There was an amulet shop I often visited. The owner knew me well. / I never told him about my hands. I didn't think I had to. It was only a shop." ONE SHOT (R399: no jump from outside to inside): from high over the crossing, down to him and along under the arcade, in through the doors after him, and there we stop and let him go on down the hall
+      { a: 25.4, f: 'street', k: [
+        [25.4, [13.4, 12.6, 25.4, 0.4, 0.9, 8.8, 50], [13.8, 12.6, 26.6, -0.4, 1.0, 8.4, 42]], [28.2, [9.0, 8.0, 18.8, 0.2, 1.3, 6.4, 53], [9.4, 7.8, 19.6, -0.2, 1.4, 6.0, 43]], [30.4, [4.4, 3.9, 12.2, 0.1, 1.6, 3.4, 57], [4.8, 3.7, 12.8, 0.1, 1.6, 3.2, 45]],
+        [32.2, [2.35, 2.05, 7.2, -0.1, 1.55, 0.4, 60], [2.5, 2.0, 7.4, 0.0, 1.55, 0.4, 47]], [33.9, [1.20, 1.70, 3.7, -0.1, 1.50, -3.4, 61], [1.25, 1.68, 3.8, 0.0, 1.50, -3.4, 48]], [35.4, [0.46, 1.60, 1.1, -0.02, 1.46, -6.4, 61], [0.48, 1.60, 1.15, 0.0, 1.48, -6.4, 48]], [37.6, [0.44, 1.57, -0.9, 0.02, 1.44, -9.4, 60], [0.46, 1.57, -0.85, 0.02, 1.47, -9.4, 47]]] },
+      // (his steps) The corridor from its far end, the amulet shop beside us, its sign and its light: him coming round the corner, small, toward it
+      { a: 37.6, f: 'street', k: [[37.6, [-15.2, 1.42, -11.85, -6.0, 2.02, -13.75, 51], [-15.0, 1.42, -11.85, -5.0, 1.90, -13.5, 39]], [42.4, [-14.3, 1.46, -11.95, -5.6, 1.94, -13.75, 49], [-14.1, 1.46, -11.95, -4.8, 1.84, -13.5, 37]]] },
+      // "Every Buddha Day, he held a small chanting for his regular customers. That morning," From behind the altar: the Buddhas, the monk and the people before them, and through the glass beyond, him coming along it. The chanting is here before he is
+      { a: 42.4, f: 'street', k: [[42.4, [-7.25, 1.98, -22.1, -7.6, 1.34, -14.0, 55], [-7.25, 1.98, -22.1, -7.2, 1.36, -14.0, 42]], [47.7, [-7.35, 1.88, -21.7, -8.15, 1.34, -14.0, 52], [-7.35, 1.88, -21.7, -8.0, 1.36, -14.0, 40]]] },
+      // "I went to pay my respects." His face, the second time, the glass between us and him: he looks at what we have just seen
+      { a: 47.7, f: 'him', ry: PI, k: [[47.7, [-0.64, 1.60, 1.34, 0.0, 1.50, 0, 38], [-0.68, 1.59, 1.42, 0.12, 1.50, 0, 28]], [50.1, [-0.57, 1.60, 1.22, 0.0, 1.51, 0, 37], [-0.61, 1.59, 1.30, 0.12, 1.51, 0, 27]]], on: [1.58, 0.4, 2.6] },
+      // (the bell) Over his shoulder: the owner looks up, knows him, and nods
+      { a: 50.1, f: 'street', k: [[50.1, [-9.00, 1.71, -13.14, -5.4, 1.46, -17.4, 51], [-9.08, 1.70, -13.10, -5.7, 1.44, -17.2, 40]], [54.4, [-8.94, 1.69, -13.34, -5.0, 1.49, -17.7, 47], [-9.00, 1.69, -13.30, -5.4, 1.47, -17.5, 37]]] },
+      // "I only meant to stay for the chanting... but something else happened..." The room from the floor, among the people, slowly on to the altar, where it will happen (his own words' end, v21.7)
+      { a: 54.4, f: 'street', k: [[54.4, [-9.35, 0.72, -16.4, -7.9, 1.28, -21.6, 60], [-9.35, 0.74, -16.3, -7.9, 1.20, -21.6, 46]], [58.4, [-8.95, 0.92, -17.1, -7.94, 1.36, -21.6, 56], [-8.95, 0.92, -17.0, -7.94, 1.30, -21.6, 43]], [END, [-8.30, 1.22, -18.2, -7.95, 1.42, -21.69, 52], [-8.30, 1.22, -18.1, -7.95, 1.40, -21.69, 40]]] }
+    ];
+    for (const S of SHOTS) S.at = journeyOf(keys(S.k), null, null);
+    const shotOf = (t) => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].a) i++; return SHOTS[i]; }, HEAD = [0.19, 1.82, -0.46];      // (HEAD: where his head is, seated, from the place he is put on)
+    const at = (t) => {                                // the lens at t, in the world's metres
+      const S = shotOf(t), q = S.at(t), H = S.f === 'street' || S.f === 'bus' ? null : F.himAt(t); let p, l;
+      if (H) { const ry = S.f === 'seat' ? -PI / 2 : S.ry, c = Math.cos(ry), n = Math.sin(ry), o = S.f === 'seat' ? HEAD : [0, 0, 0], put = (x, y, z) => [H.x + (x + o[0]) * c + (z + o[2]) * n, y + o[1], H.z - (x + o[0]) * n + (z + o[2]) * c]; p = put(q[0], q[1], q[2]); l = put(q[3], q[4], q[5]); }
+      else { const o = S.f === 'bus' ? [FM.x + F.busAt(t), 0, FM.z] : t < CUT ? [FM.x, 0, FM.z] : [-IM.x, -IM.y, -IM.z]; p = [q[0] + o[0], q[1] + o[1], q[2] + o[2]]; l = [q[3] + o[0], q[4] + o[1], q[5] + o[2]]; }
+      return { S, p, yaw: faceFrom(p[0], p[2], l[0], l[2]), pitch: Math.atan2(l[1] - p[1], Math.hypot(l[0] - p[0], l[2] - p[2])), fov: q[6] };
     };
-    const turn = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+    const sharp = (t, A) => { const S = A.S; const K = api.kit; if (!K || !K.focus) return; if (!S.on) { K.focus(null, { secs: 0 }); return; } const H = F.himAt(t), d = Math.hypot(H.x - A.p[0], S.on[0] - A.p[1], H.z - A.p[2]); K.focus({ dist: d, range: S.on[1], blur: S.on[2], edge: true }, { secs: 0 }); };
     tr(0, END, (k, t) => {
-      t = Math.min(END, t); const A = at(t), on = 1 - sm(cl01((t - 7.6) / 1.4)), hand = 0.55 + 0.45 * sm(cl01((t - 30) / 4));      // the bus shakes it while it is aboard; a hand holds it, more so behind him on foot
-      const e = 0.06, lo = Math.max(0, t - e), hi = Math.min(END, t + e), rate = hi > lo ? turn(at(hi).yaw, at(lo).yaw) / (hi - lo) : 0;
-      yaw.position.set(A.p[0], A.p[1] + on * (0.004 * Math.sin(t * 37) + 0.0025 * Math.sin(t * 23.1)) + (t > 29 && t < 50.9 ? 0.010 * sm(cl01((t - 29) / 2)) * (1 - sm(cl01((t - 49.35) / 1.5))) * Math.sin(t * 2 * Math.PI / 0.526) : 0), A.p[2]);
+      t = Math.min(END, t); const A = at(t), bus = A.S.f === 'bus' || A.S.f === 'seat' ? 1 : 0, foot = A.S.f === 'him' && t < 46 ? 1 : 0, far = A.fov < 20, hand = far ? 0.25 : bus ? 0.5 : t < 15.6 ? 0.35 : 0.9;      // the bus shakes it while it is aboard; then somebody holds it
+      yaw.position.set(A.p[0], A.p[1] + bus * (0.0022 * Math.sin(t * 37) + 0.0014 * Math.sin(t * 23.1)) + foot * 0.006 * Math.sin(t * 2 * PI / 0.526), A.p[2]);
       yaw.rotation.y = A.yaw + hand * (0.0036 * Math.sin(t * 0.83) + 0.0021 * Math.sin(t * 1.97 + 1.3));
       pitch.rotation.x = A.pitch + hand * (0.0030 * Math.sin(t * 1.07 + 0.4) + 0.0016 * Math.sin(t * 2.31));
-      camera.rotation.z = Math.max(-0.04, Math.min(0.04, rate * 0.075)) * sm(cl01((t - 9) / 2)) * (1 - sm(cl01((t - 30) / 3)));      // and in the air it leans into its turn, two degrees at most
-      if (Math.abs(camera.fov - A.fov) > 1e-3) { camera.fov = A.fov; camera.updateProjectionMatrix(); }
+      if (Math.abs(camera.fov - A.fov) > 1e-3) { camera.fov = A.fov; camera.updateProjectionMatrix(); } sharp(t, A);
     }, rawK);
-    step(END, () => { camera.rotation.z = 0; if (camera.fov !== FOV0) { camera.fov = FOV0; camera.updateProjectionMatrix(); } });      // (under the black)
+    step(END, () => { if (api.kit && api.kit.focus) api.kit.focus(null, { secs: 0 }); camera.rotation.z = 0; if (camera.fov !== FOV0) { camera.fov = FOV0; camera.updateProjectionMatrix(); } });      // (under the black)
 
     fade(0, 0, 1, 1); fade(0.3, 1.7, 1, 0);
     sfx(0.2, 'e3film3', 0.74);
@@ -6920,19 +6920,20 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     sfx(12.3, 'busdoorshut', 0.4); sfx(13.0, 'busaway', 0.55);
     sfx(15.9, 'z3pro8');                               // 8.40 → 24.3: over the whole of it: what he carries with him (v35.0, his R399, R414: a line or two more, and about him)
     sfx(25.3, 'z3pro3');                               // 4.0 → 29.3: as it comes down to him
-    sfx(32.0, 'gmslide', 0.3);                         // the doors
+    sfx(32.0, 'gmslide', 0.36);                        // the doors
     sfx(30.9, 'z3pro9');                               // 6.30 → 37.2: what he never told him; its last words as he steps in
-    for (let t = 28.9; t < 50.4; t += 0.526) { const on = +t.toFixed(2); sfx(on, 'step', on < 30 ? 0.3 : on < 31.5 ? 0.45 : 0.62); }      // his feet, as the lens is near enough to hear them
+    { const FEET = [[15.6, 0.16, 0.30], [18.9, 0.50, 0.50], [21.8, 0.10, 0.12], [25.4, 0.10, 0.55], [37.6, 0.14, 0.34], [42.4, 0.24, 0.30], [46.9]], V = 1.306, B = [15.6, 21.8, 4.0];      // (HIMT's own numbers, world_films.js: written out, for what reads a film's sounds without playing it) his feet, each where his own walk puts it down, as near as the lens of each shot is
+      for (let i = 0; i < FEET.length - 1; i++) { const [a, v0, v1] = FEET[i], b = FEET[i + 1][0], o = 9.964 + (a >= B[0] && a < B[1] ? B[2] / V : a >= 37.6 ? -4.4 / V : 0); for (let n = Math.ceil((a + 0.04 - o) / 0.526), t = o + n * 0.526; t < b - 0.04; t += 0.526) sfx(+t.toFixed(2), 'step', +(v0 + (v1 - v0) * (t - a) / (b - a)).toFixed(3)); } }
     step(CUT, () => { daylight(null); });
-    sfx(42.0, 'z3pro4');                               // 6.84 → 48.84
+    sfx(42.5, 'z3pro4');                               // 6.84 → 49.34: the shop first, and on "I went to pay my respects" his face
     // the shop
-    sfx(52.2, 'shopbell', 0.8);
+    sfx(50.9, 'shopbell', 0.8);
     step(52.62, () => { F.passerOut(); });
     step(62.05, () => { F.passerFree(); });             // (under the black)
     step(CUT, () => { const O = F.cast.owner; if (O.filmX === undefined) { O.filmX = O.group.position.x; O.group.position.x -= 0.06; } });      // (a hand's breadth off the cabinet behind him, which he stood 5 cm into)
     step(62.1, () => { const O = F.cast.owner; if (O.filmX !== undefined) { O.group.position.x = O.filmX; O.filmX = undefined; } });
-    step(52.85, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
-    step(53.85, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
+    step(51.5, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
+    step(52.5, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
     /* (v21.7: the last line is Chad's own words. Its first half is said on the owner; in its pause, 2.42 to 3.5 s into the take, the lens goes on to the altar at the back, where it will happen, and arrives on "...something else happened...") */
     sfx(54.45, 'z3pro5');                             // 4.80 → 59.25
     fade(60.35, 61.85, 0, 1);

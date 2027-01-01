@@ -4,10 +4,9 @@
     python3 -I tools/chapterparts.py split e2c5 [--to DIR]      cuts src/chapters/e2/e2c5.js into masters/up/e2c5/parts/*.js, and proves that joined again they are that file to the byte (tools/assemble.py --chapter e2c5).
                                                                 From then on the parts are where the chapter is changed, and src/chapters/e2/e2c5.js is made: never edited by hand again.
                                                                 (All sixteen were cut on 24 Dec 2026: masters/up/README.md)
-    python3 -I tools/chapterparts.py take ch5 [--sure]          THE CHAPTER'S FILE WAS CHANGED (a patch made against src/chapters/ch5.js, a word from his sheet): the change is laid on its parts, each line in the part it came from, and proved: put
+    python3 -I tools/chapterparts.py same ch5                   THE ONE COMMAND, WHICHEVER OF THE TWO WAS CHANGED, its parts or its file (`take` is the same). THE CHAPTER'S FILE WAS CHANGED (a patch made against src/chapters/ch5.js, a word from his sheet): the change is laid on its parts, each line in the part it came from, and proved: put
                                                                 together again they are that file to the byte. Any of the twenty-five. Where the parts hold work of their own, what was changed in the file since the last commit is laid on it (a place both
                                                                 changed stops it) and the file put together. A line no part owns (copied from a pinned file, written from the script, or by an edit) is named, and nothing is written.
-                                                                --sure: the file is the one that is right, whatever its parts hold
     python3 -I tools/chapterparts.py show e2c5                  its parts (or, not cut yet, the parts it would be cut into): each with its lines and the words it begins with
     python3 -I tools/chapterparts.py --prove [key ...]          every chapter to the byte: put together from its parts and held against the file in src/chapters, and the nine against their own old assembler as well (one not
                                                                 cut yet is cut and joined in a folder thrown away)
@@ -79,21 +78,19 @@ def merged(key, ours, base, theirs):
     finally: shutil.rmtree(d, ignore_errors=True)
     if r.returncode:
         m = re.search(rb'(?ms)^<<<<<<< [^\n]*\n(.*?)^>>>>>>> ', r.stdout)
-        A.die('%s: the file and its parts were both changed in one place (%d such places), and which is right is a person\'s to say: %s\nLay it in the parts by hand; or, if the file is right whatever the parts hold: take %s --sure' % (key, r.returncode, m[1].decode('utf-8', 'replace')[:600] if m else '', key))
+        A.die('%s: the file and its parts were both changed in one place (%d such places), and which is right is a person\'s to say: %s\nLay it in the parts by hand' % (key, r.returncode, m[1].decode('utf-8', 'replace')[:600] if m else ''))
     return r.stdout
 
 
-def take(key, sure=False):
-    """a change made in the chapter's file, laid on its parts"""
+def take(key):
+    """a change made in the chapter's file, laid on its parts. What the two last both were (assemble.py same_last) says which side changed: one side's change is carried over, both sides' are joined line by line, and a line both changed stops it. NOTHING FORCES IT (1 Jan 2027, Chad's R427: `--sure` wrote a chapter's older file over the parts that had just been laid in, and a modelled hall was gone)"""
     C = A.config(key); folder = os.path.join(C['here'], C.get('parts', 'parts')); name = C['out']; there = open(os.path.join(A.ROOT, name), 'rb').read(); trace = []; H = C.get('ahead')
-    have = A.assemble(C, folder, tests=False, trace=trace)[0].encode('utf-8'); was = A.versions(name)
+    have = A.assemble(C, folder, tests=False, trace=trace)[0].encode('utf-8'); pass
     if have == there or (H and A.sha(there) == H['file']): print('%s: nothing to take: %s is %s' % (key, name, 'what its parts make' if have == there else 'as it is held while its parts are ahead of it' + ('' if A.sha(have) == H.get('made', A.sha(have)) else '; its PARTS were changed: python3 -I tools/assemble.py --chapter %s lays that change on it' % key))); return
-    if sure and H: A.die('%s: --sure makes the parts what the file is, and what is set aside in them (%s) would be gone. If both were changed by hand and both are right: python3 -I tools/assemble.py --hold %s' % (key, H['why'], key))
-    if sure: want = there
-    elif not was: A.die('%s: git cannot say here whether its parts were changed too: if %s is the one that is right: take %s --sure' % (key, name, key))
-    elif not H and A.changed(C, have, there) == 'parts': A.die('%s: only its parts were changed: python3 -I tools/assemble.py --chapter %s' % (key, key))
-    elif not H and A.blob(have) in was: want = there
-    else: want = merged(key, have, subprocess.run(['git', 'show', 'HEAD:' + name], cwd=A.ROOT, capture_output=True).stdout, there)      # (the parts hold work of their own: what was changed in the file since the last commit is laid on it)
+    base = subprocess.run(['git', 'show', 'HEAD:' + name], cwd=A.ROOT, capture_output=True).stdout if H else A.same_last(name)
+    if base is None: A.die('%s: neither this copy nor git knows what %s and its parts last both were' % (key, name))
+    if not H and there == base: A.die('%s: only its parts were changed: python3 -I tools/chapterparts.py same %s' % (key, key))
+    want = there if not H and have == base else merged(key, have, base, there)
     for b, whose in ((want, name), (have, 'what its parts make')):
         if not b.endswith(b'\n'): A.die('%s: %s does not end with a line of its own' % (key, whose))
     W, lay, said, d = want.decode('utf-8').split('\n')[:-1], {}, [], tempfile.mkdtemp(prefix='take-' + key)
@@ -135,6 +132,14 @@ def take(key, sure=False):
         A.hold(C, file=A.sha(there), made=A.sha(want)); print('  %s is held at %s now; its parts are still ahead of it' % (name, A.sha(there)[:12]))
     elif want == there: A.wrote(name, there); print('  put together they are %s to the byte (sha1 %s)' % (name, A.sha(there)[:12]))
     else: A.write(A.config(key), over=True)
+
+
+def same(key):
+    """THE ONE COMMAND, WHICHEVER SIDE WAS CHANGED: the parts' change goes into the file, the file's into the parts, both are joined; nothing newer is ever written over"""
+    C = A.config(key); name = C['out']; there = open(os.path.join(A.ROOT, name), 'rb').read(); have = A.assemble(C, os.path.join(C['here'], C.get('parts', 'parts')), tests=False)[0].encode('utf-8')
+    if have == there: A.wrote(name, there); print('%s: the same already' % key); return
+    if C.get('ahead') or there != A.same_last(name): return take(key)
+    A.write(C); print('%s: its parts were changed: laid into %s' % (key, name))
 
 
 def prove(keys):
@@ -183,8 +188,9 @@ def main():
     if args and args[0] == '--prove': sys.exit(prove(args[1:]))
     if len(args) == 2 and args[0] == 'show': return show(args[1])
     if len(args) in (2, 4) and args[0] == 'split' and (len(args) == 2 or args[2] == '--to'): return split(args[1], args[3] if len(args) == 4 else None)
-    if args and args[0] == 'take' and len([a for a in args if a != '--sure']) == 2: return take([a for a in args if a != '--sure'][1], '--sure' in args)
-    A.die('chapterparts.py split <key> [--to DIR] | take <key> [--sure] | show <key> | --prove [key ...]')
+    if '--sure' in args: A.die('there is no --sure any more: it wrote an older copy over a newer one (Chad\'s R427). Say: chapterparts.py same %s' % (args[1] if len(args) > 1 else '<key>'))
+    if len(args) >= 2 and args[0] in ('take', 'same'): return [same(k) for k in args[1:]] and None
+    A.die('chapterparts.py split <key> [--to DIR] | same <key ..> (take: the same) | show <key> | --prove [key ...]')
 
 
 if __name__ == '__main__':

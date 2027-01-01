@@ -10,7 +10,7 @@ M = dict(
     white=dict(tex=G + 'paint.png', tile=(9, 9), col=(.83, .83, .81), rough=.75), rib=dict(tex=G + 'paint.png', tile=(7, 7), col=(.66, .675, .695), rough=.5), grey=dict(tex=G + 'paint.png', tile=(9, 9), col=(.27, .285, .30), rough=.7),
     yellow=dict(tex=G + 'paint.png', tile=(9, 9), col=(.88, .42, .008), rough=.55), tower=tx('long_white_tiles', (2.4, 2.4), (.66, .70, .76), .45, turn=True, bump=.5), joint=dict(col=(.22, .23, .24), rough=.9),
     pod=dict(col=(.045, .05, .058), rough=.35), glass=dict(tex=G + 'office.png', tile=(1, 1), col=(.9, .95, 1.), rough=.12, kind='glass'), dark=dict(col=(.02, .024, .03), rough=.12, kind='glass'), frame=dict(col=(.16, .165, .17), rough=.5, metal=.6), steel=dict(col=(.52, .54, .56), rough=.42, metal=.7),
-    gold=dict(col=(.50, .29, .075), rough=.38, metal=.55), star=dict(tex=G + 'paint.png', tile=(5, 5), col=(.46, .105, .135), rough=.5), soffit=dict(tex=G + 'paint.png', tile=(9, 9), col=(.70, .69, .66), rough=.9), tube=dict(col=(1, .98, .94), unlit=True, glow=2.2),
+    gold=dict(col=(.50, .29, .075), rough=.38, metal=.55), goldlit=dict(col=(1., .70, .27), unlit=True, glow=1.15), star=dict(tex=G + 'paint.png', tile=(5, 5), col=(.46, .105, .135), rough=.5), soffit=dict(tex=G + 'paint.png', tile=(9, 9), col=(.70, .69, .66), rough=.9), tube=dict(col=(1, .98, .94), unlit=True, glow=2.2),
     road=tx('asphalt_04', (4.2, 4.2), (.30, .305, .315), .93, bump=.7), brick=tx('red_brick_pavers', (2.0, 2.0), (1.15, .92, .82), .85), pave=tx('concrete_pavement', (3.0, 3.0), (.88, .90, .94), .9), floor=tx('terrazzo_tiles', (2.4, 2.4), (.86, .88, .90), .35, bump=.4), kerb=dict(tex=G + 'paint.png', tile=(3, 3), col=(.56, .55, .52), rough=.95),
     ky=dict(tex=G + 'paint.png', tile=(3, 3), col=(.72, .43, .03), rough=.85), kb=dict(tex=G + 'paint.png', tile=(3, 3), col=(.035, .035, .037), rough=.85), soil=dict(col=(.075, .055, .035), rough=1), lawn=dict(tex=G + 'grass.png', tile=(3, 3), rough=1),
     signs=dict(tex=G + 'signs.png', unlit=True, glow=.95, uv='cell'), boards=dict(tex=G + 'signs.png', rough=.6, uv='cell'), rooms=dict(tex=G + 'rooms.png', unlit=True, glow=.92, uv='cell'), shutter=tx('painted_metal_shutter', (1.6, 1.6), (1.0, 1.0, .98), .5, bump=1), rubber=dict(col=(.03, .03, .03), rough=.9),
@@ -90,7 +90,7 @@ def entrance(xc=0.0):
     w = 3.86; p = (PB - w) / 2; y1 = 3.15; z = 0.0
     for sx in (-1, 1): box('white', xc + sx * (w / 2 + p / 2) - p / 2, xc + sx * (w / 2 + p / 2) + p / 2, 0, YA, z - .05, z + .22, 'flr', b=.02); box('steel', *sorted((xc + sx * (w / 2 - .09), xc + sx * (w / 2 + .02))), 0, y1, z - .05, z + .12, 'flr', b=.008)
     box('steel', xc - w / 2, xc + w / 2, y1 - .02, y1 + .09, z - .05, z + .12, 'fd', b=.006); box('white', xc - w / 2, xc + w / 2, y1 + .05, YA, z - .05, z + .02, 'f'); box('frame', xc - 2.10, xc + 2.10, y1 + .17, y1 + 1.07, z + .02, z + .30, 'fudlr', b=.02); [box('gold', xc - 2.06, xc + 2.06, y, y + .018, z + .30, z + .306, 'fud', b=0) for y in (y1 + .225, y1 + .997)]
-    S.text('gold', 'GOLDEN MILE COMPLEX', F + 'Jost.ttf', .34, (xc - .28, y1 + .47, z + .30), width=3.10, depth=.035, space=1.1); S.text('gold', '黄金坊', F + 'NotoSansSC.ttf', .32, (xc + 1.66, y1 + .47, z + .30), width=.66, depth=.035); pg = S.page; S.page = 9; q('halllight', (xc - 1.8, .1, z - .5), (xc + 1.8, .1, z - .5), (xc + 1.8, 3.0, z - .5), (xc - 1.8, 3.0, z - .5)); S.page = pg
+    S.text('goldlit', 'GOLDEN MILE COMPLEX', F + 'Jost.ttf', .34, (xc - .28, y1 + .47, z + .30), width=3.10, depth=.035, space=1.1); S.text('goldlit', '黄金坊', F + 'NotoSansSC.ttf', .32, (xc + 1.66, y1 + .47, z + .30), width=.66, depth=.035); pg = S.page; S.page = 9; q('halllight', (xc - 1.8, .1, z - .5), (xc + 1.8, .1, z - .5), (xc + 1.8, 3.0, z - .5), (xc - 1.8, 3.0, z - .5)); S.page = pg
 def arcade():
     S.page = 1; q('soffit', (X0, YA, PF + .0), (X0, YA, -.1), (X1, YA, -.1), (X1, YA, PF + .0)); q('soffit', (7.4, YA, PF + .55), (7.4, YA, PF), (X1, YA, PF), (X1, YA, PF + .55))
     q('floor', (X0, .03, -.02), (X0, .03, 3.42), (X1, .03, 3.42), (X1, .03, -.02)); box('kerb', X0, X1, -.02, .03, 3.42, 3.56, 'fu')
@@ -251,6 +251,14 @@ def furniture():
     for z in (4.55, 18.9): box('white', bx - .32, bx + .32, 0, y, z - .28, z + .28, 'fblr', b=.04); box('white', bx - 1.1, bx + 1.1, y - .45, y, z - .3, z + .3, 'fbdlr', b=.03)
     for i in range(16): box('soffit', bx - bw, bx + bw, y - i * .36, y + .42 - i * .36, zc + i * .34, zc + (i + 1) * .34 + .1, 'fudlr')
     for i in range(1, 9): box(('kb', 'ky')[i % 2], bx - .33, bx + .33, i * .16, i * .16 + .16, 4.26, 4.84, 'fblr') if i < 6 else None
+def flats(x0, x1, z, d, floors, red='brick2', two=False, lm=.32):
+    """a long block of flats: a white gallery a floor, dark behind it, brick-red stair towers at its ends and middle"""
+    S.lm = lm; H = 2.85; h = floors * H + 3.2; q('white', (x0, 0, z - 1.5), (x1, 0, z - 1.5), (x1, h, z - 1.5), (x0, h, z - 1.5)); box('white', x0, x1, h, h + 1.2, z - d, z + .1, 'fbulr'); q('white', (x1, 0, z - d), (x0, 0, z - d), (x0, h, z - d), (x1, h, z - d)); q('pink', (x1, 0, z), (x1, 0, z - d), (x1, h, z - d), (x1, h, z)); q('pink', (x0, 0, z - d), (x0, 0, z), (x0, h, z), (x0, h, z - d))
+    for k in range(floors):
+        y = 3.2 + k * H; box('white' if (k // 3) % 2 or not two else 'pink', x0, x1, y - .15, y + .95, z - .12, z, 'fbu'); q('soffit', (x0, y - .15, z), (x0, y - .15, z - 1.5), (x1, y - .15, z - 1.5), (x1, y - .15, z)); n = int((x1 - x0) / 3.6)
+        for i in range(n):
+            a = x0 + (i + .12) * (x1 - x0) / n; u, v = R.randrange(7) / 8, R.randrange(3) / 3; q('glass', (a, y + .95, z - 1.47), (a + 1.7, y + .95, z - 1.47), (a + 1.7, y + 2.2, z - 1.47), (a, y + 2.2, z - 1.47), uv=[(u + .008, v + .02), (u + .242, v + .02), (u + .242, v + .3), (u + .008, v + .3)])
+    for x in (x0 - 1.2, (x0 + x1) / 2 - 2.4, x1 - 3.6): box(red, x, x + 4.8, 0, h + 4.5, z - d + 1, z + 1.6, 'fbulr', b=.05); [q('dark', (x + 1.9, 4.6 + k * H, z + 1.61), (x + 2.9, 4.6 + k * H, z + 1.61), (x + 2.9, 5.6 + k * H, z + 1.61), (x + 1.9, 5.6 + k * H, z + 1.61)) for k in range(floors)]
 def tower2():
     """what stands round it: Golden Mile Tower next door, the white tower behind it, the red and white blocks of flats"""
     S.page = 3; S.lm = .5
@@ -272,14 +280,6 @@ def tower2():
             for i in range(8):
                 t0, t1 = [math.pi / 4 * (i + o) + math.pi / 8 for o in (0, 1)]; p = lambda t, yy: (cx + r2 * math.cos(t), y + yy, cz + r2 * math.sin(t)); q(m, p(t1, a), p(t0, a), p(t0, b), p(t1, b))
         S.lathe('white', (cx, y, cz), 'y', [(r - .5, 1.7), (r, 1.7)], 8, arc=(math.pi / 8, 2 * math.pi + math.pi / 8)); 
-    def flats(x0, x1, z, d, floors, red='brick2', two=False):
-        """a long block of flats: a white gallery a floor, dark behind it, brick-red stair towers at its ends and middle"""
-        S.lm = .32; H = 2.85; h = floors * H + 3.2; q('white', (x0, 0, z - 1.5), (x1, 0, z - 1.5), (x1, h, z - 1.5), (x0, h, z - 1.5)); box('white', x0, x1, h, h + 1.2, z - d, z + .1, 'fbulr'); q('white', (x1, 0, z - d), (x0, 0, z - d), (x0, h, z - d), (x1, h, z - d)); q('pink', (x1, 0, z), (x1, 0, z - d), (x1, h, z - d), (x1, h, z)); q('pink', (x0, 0, z - d), (x0, 0, z), (x0, h, z), (x0, h, z - d))
-        for k in range(floors):
-            y = 3.2 + k * H; box('white' if (k // 3) % 2 or not two else 'pink', x0, x1, y - .15, y + .95, z - .12, z, 'fbu'); q('soffit', (x0, y - .15, z), (x0, y - .15, z - 1.5), (x1, y - .15, z - 1.5), (x1, y - .15, z)); n = int((x1 - x0) / 3.6)
-            for i in range(n):
-                a = x0 + (i + .12) * (x1 - x0) / n; u, v = R.randrange(7) / 8, R.randrange(3) / 3; q('glass', (a, y + .95, z - 1.47), (a + 1.7, y + .95, z - 1.47), (a + 1.7, y + 2.2, z - 1.47), (a, y + 2.2, z - 1.47), uv=[(u + .008, v + .02), (u + .242, v + .02), (u + .242, v + .3), (u + .008, v + .3)])
-        for x in (x0 - 1.2, (x0 + x1) / 2 - 2.4, x1 - 3.6): box(red, x, x + 4.8, 0, h + 4.5, z - d + 1, z + 1.6, 'fbulr', b=.05); [q('dark', (x + 1.9, 4.6 + k * H, z + 1.61), (x + 2.9, 4.6 + k * H, z + 1.61), (x + 2.9, 5.6 + k * H, z + 1.61), (x + 1.9, 5.6 + k * H, z + 1.61)) for k in range(floors)]
     flats(-150, -86, -46, 12, 20); flats(-205, -160, -20, 12, 14, two=True); flats(-128, -78, -110, 12, 24, two=True); flats(78, 128, -112, 12, 22, two=True); flats(72, 118, -24, 11, 12)
     # along the road on the left: an old block of shops with offices over them
     S.lm = .55; a, b, z = -152, -76, -2.0; q('soffit', (a, 3.9, z + 2.6), (a, 3.9, z), (b, 3.9, z), (b, 3.9, z + 2.6)); box('white', a, b, 3.9, 5.1, z - 12, z + 2.6, 'fblr'); W = [('phones', 'phones'), ('clothes', 'clothes'), ('travel', 'tours'), ('kitchen', 'kitchen'), ('grocery', 'snacks'), ('money', 'remit'), ('massage', 'hair')]
@@ -296,6 +296,9 @@ CARPARK = ((-200, -62), (24, 92)); ISLE = (-187.5, -162.5, -137.5, -112.5, -87.5
 def estate():
     """ACROSS THE ROAD, where a lawn lay flat and empty: what faces the Golden Mile along Beach Road: a housing estate's car park behind a covered way and a hedge, a tall point block at its end. (The game stands its own trees and parked cars here; `leaves` and `parked` are only their shade)"""
     S.page = 4
+    # the estate's own long blocks, over the lawn right across from the doors: what stands behind him as he comes toward us (1 Jan 2027, his R428: he is seen from in front now, and there was nothing there but grass and a white sky)
+    for x0, x1, z, n, two in ((-58, -20, 60, 13, False), (-12, 21, 68, 16, True)): c = len(S.C); flats(x0, x1, z, 12, n, two=two, lm=.17); S.moved(c, turn=(0, 180, 0), about=((x0 + x1) / 2, 0, z))
+    S.lm = .3; flat('pave', -60, 24, 52, 62, .02); [box('kerb', -60 + i * 12, -48 + i * 12, 0, .16, 51.8, 52.0, 'fbu', b=.02) for i in range(7)]; S.lm = 1.0
     for a, b in CARPARK:
         S.lm = .34; flat('road', a, b, 29.0, 47.0, .03); [box('kerb', x, min(b, x + 23), 0, .17, z, z + .2, 'fbu', b=.02) for z in (28.8, 47.0) for x in range(a, b, 23)]; S.lm = .5; x = a + 2.5
         while x < b - 1: flat('lane', x - .055, x + .055, 29.3, 34.1, .05); flat('lane', x - .055, x + .055, 41.9, 46.7, .05); x += 2.5
@@ -374,7 +377,8 @@ def build(parts='podium arcade bands homes towers ground furniture tower2 estate
         elif p == 'homes': V = homes(Y)
         elif p == 'towers': towers(V)
         else: globals()[p]()
-    [leaves(x, z, h, 1.7 + h * .16, 420 if h > 6 else 300, i) for i, (x, z, h) in enumerate(TREES)]; goods(); print('foot of the deck %.1f, roof %.1f' % (Y, V), len(S.C), 'charts')
+    # (a tree close by the front lets most of the sun through: its shade lay on the white wall as black blots, 1 Jan 2027)
+    [leaves(x, z, h, 1.7 + h * .16, (150 if z < 6 else 420) if h > 6 else 300, i) for i, (x, z, h) in enumerate(TREES)]; goods(); print('foot of the deck %.1f, roof %.1f' % (Y, V), len(S.C), 'charts')
 SUN = (-6, 10, 9)
 def cams():
     """his own places, from films.js: the end of each outside shot; the reveal's place solved as the film solves it"""

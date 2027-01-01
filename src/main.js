@@ -27598,6 +27598,7 @@ window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBo
                    return a ? { twins: a.twins.length, at: best.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(2)) } : null;
                  },
                  /* v26.18: what the picture check measured and chose (THE PICTURES A BROWSER DIMS) */
+                 hole: (w, h) => new THREE.WebGLRenderTarget(w, h), holePaint: (c) => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, fog: false, depthWrite: false, toneMapped: false }), holeRay: (p) => { const r = new THREE.Raycaster(p, new THREE.Vector3(0, 1, 0), 0.05, 14), L = r.intersectObjects(scene.children.filter(o => o.visible), true).filter(h => { const m = [].concat(h.object.material)[0]; return h.object.isMesh && m && m.visible && !(m.transparent && m.opacity < 0.5) && !(m.side === 1 && h.distance > 13); }); return L.length ? +L[0].distance.toFixed(2) : null; },      /* (the check that no sky is seen where one stands inside: tools/place/see.mjs HOLE=1) */
                  picTwins: () => ({ again: TWIN.met, MB: Math.round(TWIN.bytes / 1048576), shared: TWIN.one }),
                  picRoute: () => picrCheck().then(() => ({ route: PICR.route, sim: PICR.sim, m: PICR.m, why: PICR.why, lut: !!PICR.lut })),
                  pics: () => ({ on: picsOn(), freed: PICS.freed.size, closed: PICS.closed, mb: +(PICS.bytes / 1048576).toFixed(1), redone: PICS.redone, hold: PICS.hold, waits: PICS.waits, copies: PICS.copies, asked: PICS.hits, where: PICS.hitWhere.slice() }),
