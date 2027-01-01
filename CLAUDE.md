@@ -6,7 +6,7 @@ LIVE NOW: build 308, deploy `6b37ba6fa9dbf5e3566af58b`, 1608 files identical; sn
 
 ## Begin here
 
-1. **docs/V35.0-NOW.md**, section 0: what is being made and everything still open, in its order.
+1. `python3 -I tools/rec.py --open`: everything he has asked that is not finished, out of the record of his own messages; then **docs/V35.0-NOW.md**, section 0: what is being made now, and in what order.
 2. A new session, or after a restart: docs/WORKFLOW.md, "WHEN THE MACHINE RESTARTS".
 3. Before a kind of work, its own file from the table below, and nothing else. His short rulings come back by themselves at the step that touches them (`.claude/hooks/`).
 
@@ -29,22 +29,19 @@ He is often on his phone and knows no game-making. A few short lines in plain wo
 11. **His money and his privacy.** One rented machine at the most, its cost said; no model made twice without his yes. The repository is public: no photograph of a real person, no key, ever. CircleCI is not used. His resume site is never touched.
 12. **What he says twice becomes a lock**, not another page. This file stays one page.
 
-## Where the rest is (docs/rules/, his rulings word for word)
+## Where the rest is
 
-| Work | Read |
-|---|---|
-| a line, a lesson, the sheet of words | words.md, docs/telling/ |
-| a film, a shot, an ending | films.md |
-| a place, a prop, a street | places.md, models.md |
-| light, shade, colour | light.md, docs/V35.0-STANDARD.md |
-| people, faces, how they move | people.md |
-| sound, music, voices | sound.md |
-| a game, a spirit | games.md |
-| phones, browsers, the HUD | phones-and-hud.md, docs/HUD-LAYOUT-PLAN.md |
-| the engine, a new word a chapter may ask | engine.md, architecture.md, docs/SEAMS.md |
-| checking, debugging, tests | checking.md, testing.md |
-| building, sending, machines, cost | docs/WORKFLOW.md, working.md, sending.md |
-| one chapter's own rulings and papers | chapters.md, state.md |
+What still holds, one short page a subject, stands in `.claude/rules/` and comes by itself when a file of its kind is opened; read it yourself before work done by commands alone. His rulings whole, word for word, stand in docs/rules/, for when a short line is not enough.
+
+| Work | The short page | The whole of it |
+|---|---|---|
+| a line, a lesson, the sheet of words | words.md | words.md, docs/telling/ |
+| a film, a shot, an ending | films.md | films.md |
+| a place, a prop, light, colour | places.md | places.md, models.md, light.md, docs/V35.0-STANDARD.md |
+| people, faces, how they move | people.md | people.md |
+| the engine, speed, phones, the HUD | engine.md | engine.md, architecture.md, phones-and-hud.md, docs/SEAMS.md, docs/HUD-LAYOUT-PLAN.md |
+| checking, machines, building, sending | checks-and-shipping.md | docs/WORKFLOW.md, checking.md, testing.md, working.md, sending.md |
+| sound, music, voices; a game, a spirit; one chapter's own papers | | sound.md; games.md; chapters.md, state.md |
 
 Every release, word for word: docs/HISTORY.md. What went wrong and why: docs/LEARNINGS.md.
 

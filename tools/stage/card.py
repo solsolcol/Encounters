@@ -29,7 +29,7 @@ for i, f, e, n, q, two, done_ in jobs:
     for g in glob.glob(d + '/out/*.glb'):
         k = os.path.basename(g)[:-4]; key = next((os.path.basename(p)[:-len('s.webp')] for p in glob.glob(d + '/assets/ph_*s.webp') if not os.path.basename(p).startswith('ph_tx')), None)
         if not key: say('NO LIGHT CAME', f); bad = 1; continue
-        r = subprocess.run(['node', 'tools/stage/pack.mjs', g, g[:-4] + '.json', d + '/assets/' + key + '.glb'], capture_output=True, text=True); say(r.stdout.strip()[-120:] or r.stderr[-300:])
+        r = subprocess.run(['node', 'tools/stage/pack.mjs', g, g[:-4] + '.json' if os.path.exists(g[:-4] + '.json') else d + '/out/paints.json', d + '/assets/' + key + '.glb'], capture_output=True, text=True); say(r.stdout.strip()[-120:] or r.stderr[-300:])
         if not KEEP: [shutil.copy(p, 'assets/') for p in glob.glob(d + '/assets/*') if finer(p)]; [shutil.copy(p, '/home/user/gm/out/') for p in glob.glob(d + '/out/*')]
     for g in glob.glob(d + '/lists/masters/up/*/parts/*_things.js'): k = os.path.relpath(g, d + '/lists'); shutil.copy(g, k); say('where its things stand:', k)
     if not glob.glob(d + '/out/*.glb'): say('NOTHING CAME of', f); bad = 1

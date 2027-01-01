@@ -136,7 +136,7 @@ class GLTFLoaderMO extends GLTFLoader {
       } finally { r.cbMs = Math.round(performance.now() - c0); loadEnd(r); }
     };
     try {
-      return super.parse(glbWhole(data) || data, path, g => { try { picsParsed(g); } catch {} listsParsed(g, r.key); done(onLoad, g); }, e => done(onError, e, true));
+      return super.parse(glbWhole(data) || data, path, g => { try { twinsMeet(g); picsParsed(g); } catch {} listsParsed(g, r.key); done(onLoad, g); }, e => done(onError, e, true));
     } catch (e) {
       /* v14.16: three's parse can throw SYNCHRONOUSLY (a GLB whose JSON
          chunk does not parse is not inside its try) and then calls neither
@@ -1465,7 +1465,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { readAside: true, picsAhead: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: true, progFirst: true, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, askStates: true, padLights: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
+const OPT = { readAside: true, picsAhead: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: true, progFirst: true, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, picTwins: true, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, askStates: true, padLights: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -1693,8 +1693,20 @@ function picsParsed(gltf) {
     if (!t || !t.isTexture || t.isRenderTargetTexture || !(t.image instanceof ImageBitmap) || !PICS.rec.has(t.image)) continue;
     let S = PICS.parsed.get(t.source); if (!S) PICS.parsed.set(t.source, S = new Set()); S.add(t); } });
 }
-/* (a model's picture from its place in the file: by the worker where that was proved, else, and where the worker fails, as a Blob the way every one went) */
+/* ONE PICTURE, HELD ONCE (1 Jan 2027, Chad's R404: faster, with not a point of the picture changed). A moving face brings its body's own sheets along in its own file, and a body its lighter level's: in ten chapters 86 to 213 MB of the chip's memory was the same picture a second time, decoded and sent again under the loading word (tools/gpu/twinpics.mjs). A picture that comes
+   again while the first one stands is not decoded again: it is the same ImageBitmap, and its texture is given the first one's Source, which is how three itself lets two textures be one on the chip (and only where everything else about them is the same: else each is sent as ever). The same: as long, of one kind, asked for the same way, and alike in 8,192 places; no two
+   different pictures of the game are (tools/twinkeys.mjs asks every build). Handed another picture, a twin parts from the other. Forgotten when a chapter is left. `?opt=picTwins:0`: each its own, as it was */
+const TWIN = { by: new Map(), src: new WeakMap(), met: 0, bytes: 0, one: 0 };
+function twinKey(data, at, n, type, opts) { const u = new Uint8Array(data, at, n), k = Math.max(1, Math.floor(n / 8192)); let h = 2166136261, q = 5381; for (let i = n - 1; i >= 0; i -= k) { h = Math.imul(h ^ u[i], 16777619); q = (Math.imul(q, 33) ^ u[i]) | 0; } return n + '|' + type + '|' + JSON.stringify(opts || 0) + '|' + (h >>> 0).toString(36) + (q >>> 0).toString(36); }
 function picOff(data, at, n, type, opts) {
+  if (!OPT.picTwins) return picOwn(data, at, n, type, opts); const k = twinKey(data, at, n, type, opts), was = TWIN.by.get(k), own = () => { const p = picOwn(data, at, n, type, opts); TWIN.by.set(k, p.catch(() => null)); return p; };
+  return was ? was.then(b => { if (b && b.width > 0) { TWIN.met++; TWIN.bytes += b.width * b.height * 4; return b; } return own(); }) : own();
+}
+function twinsMeet(gltf) { if (!OPT.picTwins || !gltf || !gltf.scene) return; gltf.scene.traverse(o => { for (const m of (o.material ? [].concat(o.material) : [])) if (m) for (const k in m) { const t = m[k]; if (!t || !t.isTexture || t.isRenderTargetTexture) continue; const b = t.source.data; if (typeof ImageBitmap === 'undefined' || !(b instanceof ImageBitmap)) continue;
+  const S = TWIN.src.get(b); if (!S) { TWIN.src.set(b, t.source); continue; } if (S === t.source) continue; if (PICS.freed.has(S) || !(b.width > 0)) continue; t.source = S; TWIN.one++;
+  Object.defineProperty(t, 'image', { configurable: true, get() { return this.source.data; }, set(v) { delete this.image; this.source = new THREE.Source(v); } }); } }); }
+/* (a model's picture from its place in the file: by the worker where that was proved, else, and where the worker fails, as a Blob the way every one went) */
+function picOwn(data, at, n, type, opts) {
   const page = () => window.createImageBitmap(new Blob([new Uint8Array(data, at, n)], { type }), opts);
   if (!OPT.picRoute) return page();
   return picrCheck().then(() => { if (!PICR.off) return page(); const keep = picsChapter(), u = data.slice(at, at + n);
@@ -1741,6 +1753,7 @@ function picsLive(src, texs) {
    dispose() makes, at once or a moment later, let the chip's copies go and decode nothing. Nothing of a chapter that
    is gone is drawn again: its world is out of the scene and its parses die with its build) */
 function picsLeave() {
+  TWIN.by.clear();      /* (ONE PICTURE, HELD ONCE: a new chapter's pictures are its own) */
   for (const src of PICS.freed) delete src.__picsRec;
   PICS.freed.clear();
 }
@@ -27582,6 +27595,7 @@ window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBo
                    return a ? { twins: a.twins.length, at: best.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(2)) } : null;
                  },
                  /* v26.18: what the picture check measured and chose (THE PICTURES A BROWSER DIMS) */
+                 picTwins: () => ({ again: TWIN.met, MB: Math.round(TWIN.bytes / 1048576), shared: TWIN.one }),
                  picRoute: () => picrCheck().then(() => ({ route: PICR.route, sim: PICR.sim, m: PICR.m, why: PICR.why, lut: !!PICR.lut })),
                  pics: () => ({ on: picsOn(), freed: PICS.freed.size, closed: PICS.closed, mb: +(PICS.bytes / 1048576).toFixed(1), redone: PICS.redone, hold: PICS.hold, waits: PICS.waits, copies: PICS.copies, asked: PICS.hits, where: PICS.hitWhere.slice() }),
                  picsProve: async (limit = 1e9) => {
