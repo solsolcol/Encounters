@@ -1,0 +1,19 @@
+/* pageprof.mjs <address of a build> <chapter> [way 0..7] · WHERE THE PAGE'S OWN WORK OF A FRAME GOES (1 Jan 2027, Chad's R402: "it is very laggy on phones"): the chapter in play on a phone's page, the processor SLOW= (4) times slower, SECS= (6) seconds of it taken down by the browser's own profiler: the share of each function (its own time, and with all it calls), a frame. A build with its names kept (ENC_PLAIN=1). */
+import { chromium } from 'playwright';
+const [url, ch, way = '0'] = process.argv.slice(2), SLOW = +(process.env.SLOW || 4), SECS = +(process.env.SECS || 6), TOP = +(process.env.TOP || 34);
+const b = await chromium.launch({ executablePath: process.env.CHROME_REAL || process.env.CHROMIUM_PATH, args: [...(process.env.GPU_ARGS || '').split(' ').filter(Boolean), '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36' });
+await c.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window); window.__n = 0; window.requestAnimationFrame = (f) => raf((t) => { window.__n++; f(t); }); });
+const p = await c.newPage(); p.setDefaultTimeout(180000); await p.goto(`${url}?ch=${ch}${process.env.Q || ''}`, { waitUntil: 'load' }); await p.waitForFunction(() => window.__enc && window.__enc.getState && document.getElementById('startBtn') && document.getElementById('startBtn').onclick);
+await p.evaluate(() => document.getElementById('startBtn').click());
+for (let i = 0; i < 900; i++) { const s = await p.evaluate(() => window.__enc.getState()); if (s === 'play') break; if (s === 'cine') await p.evaluate(() => { try { window.__enc.cine.skip(); } catch { } }); await p.waitForTimeout(200); }
+await p.waitForTimeout(4000); await p.evaluate((k) => { window.__enc.yaw.rotation.y += k * Math.PI / 4; }, +way); await p.waitForTimeout(500);
+const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: SLOW }); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 });
+const n0 = await p.evaluate(() => window.__n); await cdp.send('Profiler.start'); await p.waitForTimeout(SECS * 1000); const { profile: P } = await cdp.send('Profiler.stop'); const n = (await p.evaluate(() => window.__n)) - n0;
+const N = new Map(P.nodes.map(x => [x.id, x])), self = new Map(), dt = P.timeDeltas; P.samples.forEach((id, i) => self.set(id, (self.get(id) || 0) + dt[i])); const up = new Map(); for (const x of P.nodes) for (const k of x.children || []) up.set(k, x.id);
+const S = new Map(), A = new Map(), nm = (x) => `${x.callFrame.functionName || '(no name)'} ${(x.callFrame.url || '').split('/').pop().replace(/\.[0-9a-f]{6,}\./, '.')}:${x.callFrame.lineNumber + 1}:${x.callFrame.columnNumber}`;
+for (const [id, t] of self) { S.set(nm(N.get(id)), (S.get(nm(N.get(id))) || 0) + t); const seen = new Set(); for (let q = id; q != null; q = up.get(q)) { const k = nm(N.get(q)); if (!seen.has(k)) { seen.add(k); A.set(k, (A.get(k) || 0) + t); } } }
+const busy = [...S].filter(([k]) => !/^\((idle|program|root)\)/.test(k)).reduce((a, [, t]) => a + t, 0); console.log(`${ch} way ${way}: ${n} frames in ${SECS} s; the page's own work ${(busy / 1000 / n).toFixed(2)} ms a frame (processor ${SLOW} times slower), of which the browser's own ${((S.get([...S.keys()].find(k => k.startsWith('(program)'))) || 0) / 1000 / n).toFixed(2)} beside`);
+console.log('ITS OWN TIME'); for (const [k, t] of [...S].sort((a, b) => b[1] - a[1]).slice(0, TOP)) console.log(`  ${(t / 1000 / n).toFixed(2).padStart(6)} ms  ${k}`);
+console.log('WITH ALL IT CALLS'); for (const [k, t] of [...A].sort((a, b) => b[1] - a[1]).slice(0, TOP)) console.log(`  ${(t / 1000 / n).toFixed(2).padStart(6)} ms  ${k}`);
+await b.close(); process.exit(0);

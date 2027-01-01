@@ -73,7 +73,9 @@ if (label === 'desktop') {
   await act();
 }
 // and the choices still work afterwards
-await p.waitForTimeout(1500);
+/* (1 Jan 2027: on GitHub's machines, a frame a second, it ended here with "#choices .choice is not visible", on the live build as on the new one: the press after Escape fell while the window was still going away. The window is asked for again until it stands, as a player would; that it does open is asked above) */
+for (let i = 0; i < 6 && !(await p.$eval('#choices .choice', e => !!e.offsetParent && !document.querySelector('#decide').classList.contains('hide')).catch(() => false)); i++) { await quiet(1500); if (!(await open())) await act().catch(() => {}); }
+await p.waitForSelector('#choices .choice', { state: 'visible', timeout: 120000 });
 await (label==='phone' ? p.tap('#choices .choice') : p.click('#choices .choice'));
 // the choice now plays a cutscene first — skip it, we are testing the flow
 await p.waitForFunction(()=>window.__enc.getState()==='cine', null, {timeout:60000, polling:100});
