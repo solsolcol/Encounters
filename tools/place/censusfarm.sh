@@ -4,7 +4,7 @@
 c=$1; R=$(pwd); O=${FARM_OUT:-/tmp/census/$c}; mkdir -p "$O"; HIS=${HIS:-9d3607a9112f23a77d96352f8f81d75dd8232481}; W=${W257:-/tmp/w257}
 if [ ! -d $W/dist.his/assets ]; then
   git fetch -q --depth 1 origin $HIS && git worktree add -q --no-checkout $W $HIS 2>&1 | tail -1
-  (cd $W && git sparse-checkout set src assets tools masters/v33.0 masters/v34.0 2>&1 | tail -1; git checkout -q $HIS 2>&1 | tail -2; ln -sfn $R/node_modules node_modules; ENC_NOZIP=1 npm run build > /tmp/b257.log 2>&1; [ -d dist ] && mv dist dist.his || mv dist.refused dist.his)      # (the checks of that day's build read files of today's machine: it is his game all the same, 897 files)
+  (cd $W && git sparse-checkout set --cone src assets tools masters/v33.0 masters/v34.0 2>&1 | tail -1; git checkout -q $HIS 2>&1 | tail -2; ln -sfn $R/node_modules node_modules; ENC_NOZIP=1 npm run build > /tmp/b257.log 2>&1; [ -d dist ] && mv dist dist.his || mv dist.refused dist.his)      # (the checks of that day's build read files of today's machine: it is his game all the same, 897 files)
 fi
 [ -d $W/dist.his/assets ] || { echo 'HIS GAME WAS NOT MADE HERE:'; tail -n 12 /tmp/b257.log | cut -c1-240; exit 1; }
 ls $W/dist.his/assets | wc -l; a=$(grep "^$c " tools/place/census.txt | cut -d' ' -f2-); eval "set -- $a"
