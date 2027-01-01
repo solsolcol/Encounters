@@ -1,0 +1,152 @@
+{
+ "id": "01013512-MAIN",
+ "by": "MAIN",
+ "commit": "5fb31bd918c9a2b0de384442322c70f0b54f217a",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "round e4c3",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e4c3 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:arrive=0,1,2,3\" \"phase:baisri=0,1,2,3\" \"phase:tables=0,1,2,3\" \"phase:place=0,1,2,3\" \"phase:festival=0,1,2,3\" \"phase:seen=0,1,2,3\" \"phase:check=0,1,2,3\" \"phase:dawn=0,1,2,3\" \"phase:hall=0,1,2,3\" \"phase:knelt=0,1,2,3\" \"phase:told=0,1,2,3\" \"phase:breath=0,1,2,3\" \"phase:taught=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e3c3",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e3c3 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:browse=0,1,2,3\" \"phase:owner=0,1,2,3\" \"phase:gift=0,1,2,3\" \"phase:wear=0,1,2,3\" \"phase:join=0,1,2,3\" \"phase:chant=0,1,2,3\" \"phase:trance=0,1,2,3\" \"phase:arrive=0,1,2,3\" \"phase:wait=0,1,2,3\" \"phase:called=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e3c1",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e3c1 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:stall=0,1,2,3\" \"phase:shoes=0,1,2,3\" \"phase:wai=0,1,2,3\" \"phase:present=0,1,2,3\" \"phase:bless=0,1,2,3\" \"phase:go=0,1,2,3\" \"phase:wait=0,1,2,3\" \"phase:seat=0,1,2,3\" \"phase:yant=0,1,2,3\" \"phase:turn=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e3c4",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e3c4 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:yin=0,1,2,3\" \"phase:yinKeeper=0,1,2,3\" \"phase:yinHold=0,1,2,3\" \"phase:yinDone=0,1,2,3\" \"phase:han=0,1,2,3\" \"phase:hanHold=0,1,2,3\" \"phase:tray=0,1,2,3\" \"phase:trayHold=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e3c5",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e3c5 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:counter=0,1,2,3\" \"phase:care=0,1,2,3\" \"phase:sit=0,1,2,3\" \"phase:open1=0,1,2,3\" \"phase:open2=0,1,2,3\" \"phase:open3=0,1,2,3\" \"phase:after=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e4c1",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e4c1 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:arrive=0,1,2,3\" \"phase:called=0,1,2,3\" \"phase:consult=0,1,2,3\" \"phase:items=0,1,2,3\" \"phase:work=0,1,2,3\" \"phase:storm=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e2c1",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e2c1 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:fallin=0,1,2,3\" \"phase:punish=0,1,2,3\" \"phase:standby=0,1,2,3\" \"phase:free=0,1,2,3\" \"phase:lightsout=0,1,2,3\" \"phase:night=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e4c2",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e4c2 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:shop=0,1,2,3\" \"phase:night=0,1,2,3\" \"phase:visit=0,1,2,3\" \"phase:clearing=0,1,2,3\" \"phase:clearing:k,b,tA=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e3c2",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e3c2 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:book=0,1,2,3\" \"phase:place=0,1,2,3\" \"phase:chant=0,1,2,3\" \"phase:fight=0,1,2,3\" \"phase:peak=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e2c4",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e2c4 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:load=0,1,2,3\" \"phase:line=0,1,2,3\" \"phase:serial=0,1,2,3\" \"phase:moment=0,1,2,3\" \"phase:cease=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e5c4",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e5c4 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:in=0,1,2,3\" \"phase:fence=0,1,2,3\" \"phase:back=0,1,2,3\" \"phase:tree=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e5c3",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e5c3 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:room=0,1,2,3\" \"phase:knock=0,1,2,3\" \"phase:fifth=0,1,2,3\" \"phase:retreat=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e5c2",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e5c2 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:close=0,1,2,3\" \"phase:safe=0,1,2,3\" \"phase:tug=0,1,2,3\" \"phase:sit=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e5c1",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e5c1 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:room=0,1,2,3\" \"phase:breaking=0,1,2,3\" \"phase:night=0,1,2,3\" \"phase:night:u=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e4c5",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e4c5 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:walk=0,1,2,3\" \"phase:hunt=0,1,2,3\" \"phase:fight=0,1,2,3\" \"phase:table=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e4c4",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e4c4 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:history=0,1,2,3\" \"phase:sight=0,1,2,3\" \"phase:bless=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e2c5",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e2c5 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:talk=0,1,2,3\" \"phase:spot=0,1,2,3\" \"phase:clear:=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e2c3",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e2c3 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:gear=0,1,2,3\" \"phase:look:=0,1,2,3\" \"phase:pressure=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round e2c2",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs e2c2 \"$FARM_OUT\" \"phase:=0,1,2,3\" \"phase:ask:recruit4=0,1,2,3\" \"phase:encik=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round ch5",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs ch5 \"$FARM_OUT\" \"phase:=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round ch4",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs ch4 \"$FARM_OUT\" \"phase:=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round ch3",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs ch3 \"$FARM_OUT\" \"phase:=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round ch2",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs ch2 \"$FARM_OUT\" \"phase:=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "round ch1",
+   "run": "ENC_DIST=dist AS=1 timeout 1500 node tools/place/see.mjs ch1 \"$FARM_OUT\" \"phase:=0,1,2,3\" 2>&1 | grep -i \"rror\\|DONE\" | tail -3; ls \"$FARM_OUT\" | grep -c jpg",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ]
+}
