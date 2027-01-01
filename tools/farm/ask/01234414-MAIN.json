@@ -1,0 +1,15 @@
+{
+ "id": "01234414-MAIN",
+ "by": "MAIN",
+ "commit": "c6097f4651de4608710d9505e5f27b76dc2092f3",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "sky e4c1",
+   "run": "M=$(grep '^e4c1 ' tools/place/moments.txt | cut -d' ' -f2-); HOLE=1 AS=1 K=1 timeout 2000 node tools/place/see.mjs e4c1 $RUNNER_TEMP/h $M > $FARM_OUT/h.txt 2>&1; python3 tools/place/holes.py $FARM_OUT/h.txt | cut -c1-220 | tail -n 30",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
