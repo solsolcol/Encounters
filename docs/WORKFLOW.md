@@ -209,6 +209,10 @@ The tools that clean the light's sheets, in their order: `unsmear.py` (needs the
 
 ---
 
+**What a build that touches light, ground or things is asked before it goes out (added 1 Jan 2027, R386 to R397):** every view his films hold and a look round in every phase (`see.mjs <ch> <out> 'phase:<p>=0,1,2,3'`), each looked at only for faults, beside his own; `tools/place/patches.py` (black squares, lines); `tools/place/blacks.py <folders>` (shade too black or cut too hard, against real photographs); the wheels of whatever drives (`tools/axles.mjs --check`, in the build);
+every sign's letters carried (`tools/signfonts.py --check`, in the build); `tools/place/callcheck.mjs` for the video call; and WHERE IS EVERYTHING HE HAD: `tools/farm/farm.py ask 'census <ch>' 'bash tools/place/censusfarm.sh <ch>' ..`, read by `tools/place/censusread.py` (MIN=.05: only what ever filled a twentieth of his picture); a thing it names is looked for in both games before it is believed (moved a step, or a better one in its place).
+**A gate's result is its `GATE_EXIT n`, never the machine's "ok"**; gates.py takes chapter names only, and names a paper that never came.
+
 ## 8. Which service for what, all at once
 
 | Service | Best for | Notes |
