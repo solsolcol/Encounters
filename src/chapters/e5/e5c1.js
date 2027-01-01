@@ -3507,7 +3507,7 @@
     const herFlatG = new THREE.Group(); herFlatG.name = 'her flat'; world.add(herFlatG);
     const herThingsG = new THREE.Group(); herThingsG.name = 'her things'; world.add(herThingsG);
     const frontWallG = new THREE.Group(); frontWallG.name = 'her front wall'; world.add(frontWallG);
-    const streetG = new THREE.Group(); streetG.name = 'the shophouse row'; world.add(streetG);
+    const streetG = new THREE.Group(), STREETPOOLS = []; streetG.name = 'the shophouse row'; world.add(streetG);
     const hisG = new THREE.Group(); hisG.name = 'his flat'; world.add(hisG);
     const cityG = new THREE.Group(); cityG.name = 'his city'; world.add(cityG);
     /* EACH POCKET DRAWN ONLY WHILE THE LENS IS IN IT (the world's tick): a merged piece or an instanced city spans so far
@@ -3776,6 +3776,10 @@
           vquadZ(rr() < 0.25 ? mLitRoom : mDarkRoom, zE + f * 0.02, x0, x0 + 1.6, y0, y0 + 1.9, f);
           boxW(mMoulding, x0 + 0.8, y0 - 0.06, zE + f * 0.05, 1.8, 0.1, 0.1, 63); } }
       flush(streetG);
+      /* THE ROW AS SUCH A ROW REALLY IS (1 Jan 2027, Chad's R363, R391, R392: "buildings, floor, wall, environments, objects, props"): the shophouses, the five-foot way, the road and the terrace across it, modelled from photographs of ours (masters/up/e5c1/row/row.py): arched windows under fanlights with louvred shutters, moulded pilasters with tiles set in them, eaves of clay on their brackets, painted
+         signboards, roller shutters, the coffee shop half shut with its light on, the drain and its covers; its light followed once, at his hour. It stands where the old one stood, metre for metre; that stays behind it, undrawn. At her window at night it is as dim as a street is from a lit room */
+      if (ctx.props && ctx.props.place) ctx.props.place(streetG, 'ph_row', { light: ['ph_rowa', 'ph_rowb'], shade: 'ph_rows', env: 'ph_rowenv', film: 1.25, shine: 1, sun: [0, 1, 0], gain: 3, power: 0.0001, top: 2.2, lamp: 1, fog: false,
+        with: () => [...streetG.children.filter(o => o !== things.streetDoorPivot && !/^place:/.test(o.name)), ...STREETPOOLS.map(r => r.q)], then: (g, U) => { things.row = { g, U, top: U.top.value, k: 1 }; } });
     }
 
     /* ================================================================ HIS HOME (the plan's 5.4): a high-floor condominium
@@ -4843,11 +4847,10 @@
       /* the coffee shop's tube inside its half-shut shutter, and the light it spills under it onto the five-foot way */
       /* (v35.0: her living room is over the shop, and the top of this tube's glow, a card 1.6 m across, came up through her floor: from over her table a pale patch lay on the boards by the rattan chair, cut off along a dead straight line. Whoever looks from above her floor has the floor between: it is not drawn for him) */
       { const G0 = glow(-1.2, -0.45, 0.2, 1.6, 0xe8f4ff, 0.45, null, 'street'), e0 = new THREE.Vector3(); let o = G0.m.opacity; G0.q.onBeforeRender = (r, sc, cam, g, m) => { if (m.opacity > 0) o = m.opacity; m.opacity = cam.getWorldPosition(e0).y > -0.15 ? 0 : o; }; }
-      pool(0.0, GY + 0.004, 0.0, 4.4, 6.6, 0xd8e8ff, 0.12, { look: 'street' });
-      pool(STREET.shop + 0.9, GY + 0.006, 0.0, 1.8, 5.6, 0xd8e8ff, 0.1, { look: 'street' });
+      STREETPOOLS.push(pool(0.0, GY + 0.004, 0.0, 4.4, 6.6, 0xd8e8ff, 0.12, { look: 'street' }), pool(STREET.shop + 0.9, GY + 0.006, 0.0, 1.8, 5.6, 0xd8e8ff, 0.1, { look: 'street' }));
       /* the street lamps' sodium on the road and the five-foot way's edge */
-      for (const z of [-24, 9.5, 30]) { glow(STREET.kerb + 1.9, GY + 6.6, z, 1.8, 0xffa040, 0.9, null, 'street'); pool(STREET.kerb + 2.2, GY - 0.145, z, 9, 9, 0xff9030, 0.32, { look: 'street' }); }
-      for (const z of [-10, 15]) { glow(STREET.road[1] - 1.9, GY + 6.6, z, 1.8, 0xffa040, 0.9, null, 'street'); pool(STREET.road[1] - 2.2, GY - 0.145, z, 9, 9, 0xff9030, 0.32, { look: 'street' }); }
+      for (const z of [-24, 9.5, 30]) { glow(STREET.kerb + 1.9, GY + 6.6, z, 1.8, 0xffa040, 0.9, null, 'street'); STREETPOOLS.push(pool(STREET.kerb + 2.2, GY - 0.145, z, 9, 9, 0xff9030, 0.32, { look: 'street' })); }
+      for (const z of [-10, 15]) { glow(STREET.road[1] - 1.9, GY + 6.6, z, 1.8, 0xffa040, 0.9, null, 'street'); STREETPOOLS.push(pool(STREET.road[1] - 2.2, GY - 0.145, z, 9, 9, 0xff9030, 0.32, { look: 'street' })); }
       /* his altar's candle: a small warm point in his dark flat, and its light on the wall behind */
       things.altarGlow = glow(HIS.altar.x + 0.12, HIS.altar.top + 0.255, HIS.altar.z - 0.24, 0.32, 0xffb060, 0.85, hisG, 'altar');
       { const fm = new THREE.SpriteMaterial({ map: things.candle1Flame.material.map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(fm);
@@ -5096,6 +5099,7 @@
       const his = _camW.x > 100;
       hisSideG.visible = hisG.visible = cityG.visible = his; herSideG.visible = streetG.visible = herFlatG.visible = herThingsG.visible = frontWallG.visible = !his;
       if (his) carsTick(now);
+      if (things.row) { const R = things.row, k = lookNameW === 'BLUE' ? 1 : 0.3; if (R.k !== k) { R.k = k; R.U.top.value = R.top * k; for (const m of R.U.lit) m.color.copy(m.userData.full).multiplyScalar(Math.sqrt(k)); } }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       /* (the opening's sky: in the blue look, outside her flat and off his side of the city, round the lens: R58) */

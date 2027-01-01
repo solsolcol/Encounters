@@ -7,11 +7,13 @@ from mathutils.geometry import tessellate_polygon
 A = np.asarray
 def cr(a, b): return float(a[0] * b[1] - a[1] * b[0])
 def unit(v): v = A(v, float); return v / (np.linalg.norm(v) or 1)
+TRACE = bool(os.environ.get('TRACE'))
 class Set:
     def __init__(s, mats, dens=14.0, cut=26.0):
         s.M = mats; s.C = []; s.dens = dens; s.cut = cut; s.page = 0; s.lm = 1.0; s.things = []; s.lamps = []
     # ---- one chart: points (k,3), faces, paint coordinates (k,2) or None (laid by the metre), light coordinates in metres (k,2), normals or one normal
     def chart(s, m, P, F, L, N, UV=None):
+        if TRACE: f = sys._getframe(1); w = []; [w.append((f := f.f_back).f_lineno if k else f.f_lineno) for k in range(7) if f and f.f_back] ; s.src = getattr(s, 'src', {}); s.src[len(s.C)] = [n for n in w]
         P = A(P, float); L = A(L, float); N = A(N, float); N = np.repeat(N[None], len(P), 0) if N.ndim == 1 else N
         if UV is None:
             t = s.M[m].get('tile', (1, 1)); n = np.abs(N.mean(0)); k = int(np.argmax(n))
@@ -247,6 +249,23 @@ def wrong_way():
     for m in bpy.data.materials:
         if not m.use_nodes or 'Material Output' not in m.node_tree.nodes: continue
         T = m.node_tree; o = T.nodes['Material Output'].inputs[0]; a = o.links[0].from_socket if o.links else None; e = T.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (1, 0, .8, 1); e.inputs[1].default_value = 3; x = T.nodes.new('ShaderNodeMixShader'); g = T.nodes.new('ShaderNodeNewGeometry'); w = T.nodes.new('ShaderNodeLightPath'); u = T.nodes.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; T.links.new(g.outputs['Backfacing'], u.inputs[0]); T.links.new(w.outputs['Is Camera Ray'], u.inputs[1]); T.links.new(u.outputs[0], x.inputs[0]); (T.links.new(a, x.inputs[1]) if a else None); T.links.new(e.outputs[0], x.inputs[2]); T.links.new(x.outputs[0], o)
+def behind(S, cams, w=480, h=270, fov=72):
+    """WHICH PIECES ARE SEEN FROM BEHIND, by name: a ray a few points apart through each of the set's shots; the first thing met that turns its back is named (its paint, where it stands, the lines of the set that made it). wrong_way() shows where, this says what"""
+    from mathutils.bvhtree import BVHTree; from mathutils import Vector; import collections
+    V, F, own = [], [], []; n = 0
+    for i, c in enumerate(S.C):
+        d = S.M[c[0]]
+        if c[6] == 9 or d.get('two') or d.get('cut') or d.get('kind') in ('glass', 'pane'): continue
+        V += c[1].tolist(); F += [tuple(n + k for k in f) for f in c[2]]; own += [i] * len(c[2]); n += len(c[1])
+    T = BVHTree.FromPolygons(V, F); H = collections.Counter(); K = {}
+    for name, (eye, at) in cams.items():
+        e = np.array(eye, float); f = np.array(at, float) - e; f /= np.linalg.norm(f); r = np.cross(f, (0, 1, 0)); r /= np.linalg.norm(r); u = np.cross(r, f); t = math.tan(math.radians(fov / 2))
+        for y in range(h):
+            for x in range(w):
+                d = f + r * ((x + .5) / w * 2 - 1) * t * w / h + u * (1 - (y + .5) / h * 2) * t; d /= np.linalg.norm(d); p, nn, k, _ = T.ray_cast(Vector(e), Vector(d))
+                if k is not None and nn.dot(Vector(d)) > 1e-3: i = own[k]; key = (S.C[i][0], tuple(S.src.get(i, ())[1:5])); H[key] += 1; K.setdefault(key, (name, S.C[i][1].mean(0).round(2).tolist(), np.ptp(S.C[i][1], 0).round(2).tolist()))
+    for k, v in H.most_common(40): print('BEHIND', v, k[0], 'lines', k[1], *K[k])
+    print('BEHIND in all', sum(H.values()), 'of', w * h * len(cams))
 def fresh(): bpy.ops.wm.read_factory_settings(use_empty=True); return bpy.context.scene
 def stand(s, only_bake=False):
     """the models of others, standing in the Blender scene"""
@@ -362,11 +381,11 @@ def evened(s, R, box_, T, small=.09, reach=.45):
         if len(J) < 3: continue
         J = J[nor[J] @ nor[k] > .8]
         if len(J) < 3: continue
-        w = np.sqrt(np.minimum(ar[J], .2)) * np.exp(-(((ctr[J] - ctr[k]) ** 2).sum(1)) / (2 * .18 ** 2)) + 1e-9; o = np.argsort(lum[J]); c = np.cumsum(w[o]); med = lum[J][o][np.searchsorted(c, c[-1] * .5)]
+        w = np.sqrt(np.minimum(ar[J], .2)) * np.exp(-(((ctr[J] - ctr[k]) ** 2).sum(1)) / (2 * .18 ** 2)) + 1e-9; at = lambda I_, f: (lambda o, c: float(lum[J][I_][o][np.searchsorted(c, c[-1] * f)]))(np.argsort(lum[J][I_]), np.cumsum(w[I_][np.argsort(lum[J][I_])])); every = np.arange(len(J)); hi = at(every, .8); live = every[lum[J] > .25 * hi]; med = at(live, .5) if len(live) else 0      # (what lies buried in a wall is black and has no say: a window's head, rightly lit, had been darkened to the buried pieces behind it)
         if med <= 1e-5: continue
         r = lum[k] / med
-        if .55 <= r <= 1.7: continue
-        g = np.abs(np.log(np.maximum(lum[J], 1e-6) / med)) < .7; tone = (val[J][g] * w[g][:, None]).sum(0) / w[g].sum() if g.any() else val[J].mean(0); tone = tone / max(1e-6, float(tone @ W)); x0, y0, x1, y1 = box_(R[k][0]); aim = med * (.75 if r < .55 else 1.35); t = T[y0:y1, x0:x1]; l = t @ W; T[y0:y1, x0:x1] = (tone * aim * np.clip(l / max(1e-6, float(l.mean())), .6, 1.5)[..., None]).astype(np.float32); did += 1
+        if r >= .4 and lum[k] <= 3 * hi: continue      # (only what is black, or white, among its own kind: a face a little lighter than its neighbour is as it should be)
+        g = np.abs(np.log(np.maximum(lum[J], 1e-6) / med)) < .7; tone = (val[J][g] * w[g][:, None]).sum(0) / w[g].sum() if g.any() else val[J].mean(0); tone = tone / max(1e-6, float(tone @ W)); x0, y0, x1, y1 = box_(R[k][0]); aim = med * .85 if r < .4 else hi * 1.2; t = T[y0:y1, x0:x1]; l = t @ W; T[y0:y1, x0:x1] = (tone * aim * np.clip(l / max(1e-6, float(l.mean())), .6, 1.5)[..., None]).astype(np.float32); did += 1
     print('pieces evened with those round them:', did, 'of', n)
 def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
     """the baked light made one picture: its grain smoothed inside each face alone, the sun's part turned to how much of the sun is seen, the edges carried out a point"""
@@ -384,7 +403,7 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
         if not hit[y0:y1, x0:x1].any() and mean.get(C[0]): T[y0:y1, x0:x1] = np.median([m[0] for m in mean[C[0]]], 0); D[y0:y1, x0:x1] = 0; bare += 1
     print('faces no ray was sent from:', bare, 'of', len(R))
     raw = np.maximum(T - D, 0); T = clean(raw, full); D = clean(D, full)
-    if getattr(s, 'evened', 0): evened(s, R, box_, T)
+    if getattr(s, 'evened', 0): evened(s, R, box_, T, small=float(s.evened))
     # a plant on two crossed cards (`even`): a leaf lets the light through, a card does not, and one of the two came out black. Both take the light the two have together, a little of their own kept
     pair = [i for i, C in R if s.M[C[0]].get('even')]
     for a, b in zip(pair[::2], pair[1::2]):

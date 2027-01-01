@@ -42,7 +42,7 @@ def floor9():
     im.save(G + 'rowfloor.png')
 floor9(); PR = prints(); PL = TX + 'painted_plaster_wall_diff_1k.jpg'; PN = TX + 'painted_plaster_wall_nor_gl_1k.jpg'
 HUES = ['#c8d8c0', '#e8d6b4', '#d8c0b8', '#c4ccd8', '#e6e0c8', '#b9d2d6']
-M = dict({'w%d' % i: dict(tex=PL, nor=PN, bump=.35, tile=(2.2, 2.2), col=tint(h, PL), rough=.9, dirt=.55) for i, h in enumerate(HUES)}, mould=dict(tex=PL, tile=(1.4, 1.4), col=tint('#ece8dc', PL), rough=.85, dirt=.42), soff=dict(tex=PL, tile=(2.6, 2.6), col=tint('#cfcabb', PL), rough=.95, dirt=.35),
+M = dict({'w%d' % i: dict(tex=PL, nor=PN, bump=.35, tile=(2.2, 2.2), col=tint(h, PL), rough=.9, dirt=.55) for i, h in enumerate(HUES)}, fan=dict(col=(.74, .84, .92), unlit=True, glow=.16, lamp=.5), tdoor=dict(col=tuple(lin('#3c1a14')), rough=.45, dirt=.2), wd=dict(tex=PL, nor=PN, bump=.35, tile=(2.2, 2.2), col=tint('#d9dde0', PL), rough=.9, dirt=.45), mould=dict(tex=PL, tile=(1.4, 1.4), col=tint('#ece8dc', PL), rough=.85, dirt=.42), soff=dict(tex=PL, tile=(2.6, 2.6), col=tint('#cfcabb', PL), rough=.95, dirt=.35),
          tgreen=dict(col=tuple(lin('#2c5a4c')), rough=.5, dirt=.2), tred=dict(col=tuple(lin('#6a2a24')), rough=.5, dirt=.2), tblue=dict(col=tuple(lin('#3a5674')), rough=.5, dirt=.2), tbrown=dict(col=tuple(lin('#4a3226')), rough=.5, dirt=.2), tcream=dict(col=tuple(lin('#d9cfae')), rough=.5, dirt=.2),
          gap=dict(col=(.012, .012, .014), rough=.9, dirt=0), room=dict(col=(1, .58, .24), unlit=True, glow=.40, lamp=1.5), cab=dict(tex=G + 'rowprint.png', uv='cell', unlit=True, glow=.55, lamp=3.0), dim=dict(col=(.60, .68, .9), unlit=True, glow=.05, lamp=.1), pane=dict(col=(.012, .016, .024), rough=.06, kind='glass', dirt=0),
          gred=dict(col=(.95, .16, .08), unlit=True, glow=.34, lamp=.5), gblue=dict(col=(.10, .26, .80), unlit=True, glow=.30, lamp=.4), gyel=dict(col=(1, .66, .14), unlit=True, glow=.48, lamp=.8), gwhi=dict(col=(1, .86, .62), unlit=True, glow=.50, lamp=.9), nred=dict(col=(.10, .018, .014), rough=.08, kind='glass', dirt=0), nblue=dict(col=(.012, .030, .09), rough=.08, kind='glass', dirt=0), nyel=dict(col=(.13, .085, .022), rough=.08, kind='glass', dirt=0), nwhi=dict(col=(.10, .11, .12), rough=.08, kind='glass', dirt=0),
@@ -83,7 +83,7 @@ def arched(cx, y0, spring, w, rise, top, z, wall, m, m2, lit, lod, depth=.16):
     """an arched window: the wall cut round it, its reveal, its frame, a fanlight of coloured panes, its shutters; `top`: where the wall over it goes on square"""
     n = 6 if lod else 12; X = [cx - w / 2 + w * i / n for i in range(n + 1)]; R = (w * w / 4 + rise * rise) / (2 * rise); cy = spring + rise - R; Y = [cy + math.sqrt(max(0, R * R - (x - cx) ** 2)) for x in X]
     for i in range(n): q(wall, (X[i], Y[i], z), (X[i + 1], Y[i + 1], z), (X[i + 1], top, z), (X[i], top, z)); q('mould', (X[i], Y[i], z - depth), (X[i + 1], Y[i + 1], z - depth), (X[i + 1], Y[i + 1], z), (X[i], Y[i], z))
-    for s in (-1, 1): x = cx + s * w / 2; a, b = ((x, y0, z - depth), (x, y0, z)) if s < 0 else ((x, y0, z), (x, y0, z - depth)); q('mould', *( (b, a, (a[0], spring, a[2]), (b[0], spring, b[2])) if s < 0 else (b, a, (a[0], spring, a[2]), (b[0], spring, b[2])) ) if 0 else ((x, y0, z), (x, y0, z - depth), (x, spring, z - depth), (x, spring, z)) if s > 0 else ((x, y0, z - depth), (x, y0, z), (x, spring, z), (x, spring, z - depth)))
+    for s in (-1, 1): x = cx + s * w / 2; z0, z1 = (z, z - depth) if s < 0 else (z - depth, z); q('mould', (x, y0, z0), (x, y0, z1), (x, spring, z1), (x, spring, z0))      # (each side looks into the opening: seen from the street one of them was missing, and the sunset stood in its place)
     zz = z - depth + .02; box(m, cx - w / 2, cx + w / 2, spring - .035, spring + .035, zz - .02, zz + .03, 'fud')
     L = ('gred', 'gyel', 'gblue', 'gwhi') if lit else ('nred', 'nyel', 'nblue', 'nwhi'); k = 5; rg = random.Random(int(cx * 50 + z * 7))
     for i in range(k):
@@ -115,7 +115,7 @@ def brackets(x0, x1, y, z, lod, step=.42):
     """the row of little brackets under the eaves"""
     n = max(2, round((x1 - x0) / step)); P = [(0, -.25), (.05, -.245), (.085, -.20), (.10, -.14), (.17, -.11), (.27, -.10), (.33, -.06), (.34, 0)]
     for i in range(n):
-        c = x0 + (i + .5) * (x1 - x0) / n; mould('mould', c - .05, c + .05, [(z + a, y + b) for a, b in P] if not lod else [(z + .02, y - .22), (z + .16, y - .12), (z + .33, y)], 'lr'); (not lod) and [S.cyl('mould', (c - .054, y - .165, z + .055), (c + .054, y - .165, z + .055), .038, 8)]
+        c = x0 + (i + .5) * (x1 - x0) / n; mould('mould', c - .05, c + .05, [(z + a, y + b) for a, b in P] if not lod else [(z + .02, y - .22), (z + .16, y - .12), (z + .33, y)], 'lr'); (not lod) and [S.cyl('mould', (c + e * .049, y - .165, z + .050), (c + e * .055, y - .165, z + .050), .036, 8) for e in (-1, 1)]
 def eaves(x0, x1, z, k, lod):
     """the boarded underside of the roof's edge, the scalloped board hanging from it, the gutter, and the first rows of clay tiles"""
     q('plank', (x0, TOPY - .13, z), (x1, TOPY - .13, z), (x1, TOPY - .10, z + .78), (x0, TOPY - .10, z + .78), ); S.C[-1] = S.C[-1]; w = .125; n = round((x1 - x0) / w); w = (x1 - x0) / n
@@ -123,18 +123,19 @@ def eaves(x0, x1, z, k, lod):
         a, b, y, Z = x0 + i * w, x0 + (i + 1) * w, TOPY - .30, z + .80; m = ('tcream', k)[i % 2]; q(m, (a, y + .05, Z), (b, y + .05, Z), (b, TOPY - .02, Z), (a, TOPY - .02, Z)); g = [(a, y + .05), (a + w * .14, y + .018), (a + w * .36, y), (a + w * .64, y), (a + w * .86, y + .018), (b, y + .05)]; P = A([(x, yy, Z) for x, yy in g]); S.chart(m, P, [tuple(range(6))], P[:, [0, 1]], np.tile(A([0, 0, 1.0]), (6, 1))); (not lod) and S.cyl('gap', ((a + b) / 2, y + .085, Z + .001), ((a + b) / 2, y + .085, Z + .002), .017, 8)
     mould('pipe', x0, x1, [(z + .81 + .065 * (1 - math.cos(t)), TOPY - .02 - .065 * math.sin(t) + .0) for t in np.linspace(0, math.pi, 6)][::-1][::-1])
     e0, y0 = z + .86, TOPY + .02; sl = 2.72 / 7.3      # the slope the old roof had
+    if not lod: q('plank', (x0, y0 - .004, e0 - .36), (x1, y0 - .004, e0 - .36), (x1, y0 - .004, e0 - .002), (x0, y0 - .004, e0 - .002)); q('plank', (x1, TOPY - .25, z + .79), (x0, TOPY - .25, z + .79), (x0, TOPY - .02, z + .79), (x1, TOPY - .02, z + .79))      # (seen from the street: the tiles' lip from below, and the back of the cut board from under the eaves)
     if lod: q('roof', (x0, y0, e0), (x1, y0, e0), (x1, y0 + 8.1 * sl, e0 - 8.1), (x0, y0 + 8.1 * sl, e0 - 8.1)); return
     c = .235; m = round((x1 - x0) / c); c = (x1 - x0) / m; rows = 4; rl = .30
     for j in range(rows):
         for i in range(m):
             X = x0 + i * c; za, zb = e0 - j * rl, e0 - (j + 1) * rl - .03; ya, yb = y0 + j * rl * sl + .016 + (0 if j else 0), y0 + (j + 1) * rl * sl; T = [(0, 0), (c * .30, -.004), (c * .42, .030), (c * .60, .048), (c * .78, .030), (c * .90, -.002), (c, 0)]
-            for (u0, h0), (u1, h1) in zip(T, T[1:]): q('tile', (X + u0, ya + h0, za), (X + u1, ya + h1, za), (X + u1, yb + h1, zb), (X + u0, yb + h0, zb)); (h0 > .01 or h1 > .01) and q('gap' if j == 0 else 'tile', (X + u0, ya - .014, za), (X + u1, ya - .014, za), (X + u1, ya + h1, za), (X + u0, ya + h0, za))
+            for (u0, h0), (u1, h1) in zip(T, T[1:]): q('tile', (X + u0, ya + h0, za), (X + u1, ya + h1, za), (X + u1, yb + h1, zb), (X + u0, yb + h0, zb)); (j == 0 or h0 > .01 or h1 > .01) and q('gap' if j == 0 else 'tile', (X + u0, ya - .014, za), (X + u1, ya - .014, za), (X + u1, ya + h1, za), (X + u0, ya + h0, za))
     zf, yf = e0 - rows * rl, y0 + rows * rl * sl; q('roof', (x0, yf + .01, zf), (x1, yf + .01, zf), (x1, y0 + 8.1 * sl, e0 - 8.1), (x0, y0 + 8.1 * sl, e0 - 8.1))
 def crown(x0, x1, z, k, lod, wall='mould'):
     """from the windows' heads to the roof: a band, a frieze with its round vents, the brackets, the eaves"""
     q(wall, (x0, 3.02, z), (x1, 3.02, z), (x1, TOPY - .08, z), (x0, TOPY - .08, z)); mould('mould', x0, x1, [(z + .03, 3.02), (z + .07, 3.06), (z + .07, 3.12), (z + .035, 3.15), (z + .02, 3.15)]); n = max(2, round((x1 - x0) / 1.7))
     if not lod:
-        for i in range(n - 1): c = x0 + (i + 1) * (x1 - x0) / n; S.lathe('mould', (c, 3.30, z), 'z', [(.055, .0), (.055, .012), (.085, .030), (.10, .016), (.10, 0)], 16); S.cyl('gap', (c, 3.30, z + .001), (c, 3.30, z + .003), .056, 14)
+        for i in range(n - 1): c = x0 + (i + 1) * (x1 - x0) / n; S.lathe('mould', (c, 3.30, z), 'z', [(.10, 0), (.10, .016), (.085, .030), (.055, .012), (.055, .0)], 16); S.cyl('gap', (c, 3.30, z + .001), (c, 3.30, z + .003), .056, 14)
     mould('mould', x0, x1, [(z + .0, 3.44), (z + .05, 3.46), (z + .05, 3.52), (z + .0, 3.53)]); brackets(x0, x1, TOPY - .12, z, lod); eaves(x0, x1, z, k, lod)
 def beam(x0, x1, z, lod):
     """the heavy moulding over the walk"""
@@ -143,14 +144,15 @@ def pier(cx, m, lod, w=.5):
     """the post between two shops at the walk's edge: foot, a panel with its tiles, a head, and the two curled brackets that carry the beam"""
     z0, z1 = -.45, 0; box('mould', cx - w / 2 - .05, cx + w / 2 + .05, GY, GY + .42, z0 - .05, z1 + .05, 'fulrb'); tiled('rose1', cx - w / 2 + .03, cx + w / 2 - .03, GY + .07, GY + .36, z1 + .054, .22) if not lod else None; mould('mould', cx - w / 2 - .035, cx + w / 2 + .035, [(z1 + .05, GY + .42), (z1 + .05, GY + .47), (z1 + .012, GY + .52)], 'lr')
     box(m, cx - w / 2, cx + w / 2, GY + .5, SOF - .30, z0, z1, 'flrb', b=.012); (not lod) and (box('mould', cx - .15, cx + .15, GY + .78, SOF - .62, z1, z1 + .018, 'fudlr'), tiled('rose1', cx - .11, cx + .11, GY + .82, SOF - .66, z1 + .021, .22))
-    box('mould', cx - w / 2 - .03, cx + w / 2 + .03, SOF - .34, SOF - .28, z0 - .03, z1 + .03, 'fudlrb', b=.006); box('mould', cx - w / 2 - .06, cx + w / 2 + .06, SOF - .10, SOF, z0 - .06, z1 + .06, 'fdlrb', b=.008); box(m, cx - w / 2, cx + w / 2, SOF - .28, SOF - .10, z0, z1, 'flrb')
+    box('mould', cx - w / 2 - .03, cx + w / 2 + .03, SOF - .34, SOF - .28, z0 - .03, z1 + .03, 'fudlrb', b=.006); box('mould', cx - w / 2 - .06, cx + w / 2 + .06, SOF - .10, SOF, z0 - .06, z1 + .06, 'fudlrb', b=.008); box(m, cx - w / 2, cx + w / 2, SOF - .28, SOF - .10, z0, z1, 'flrb')
     for s in (-1, 1):      # the curled brackets
         P = [(w / 2 + .02, -.42), (w / 2 + .05, -.40), (w / 2 + .07, -.30), (w / 2 + .12, -.19), (w / 2 + .24, -.12), (w / 2 + .36, -.10), (w / 2 + .38, -.05), (w / 2 + .38, 0)]; zA, zB = -.33, -.06
-        for (a, b), (c, d) in zip(P, P[1:]): v = [(cx + s * a, SOF + b, zA), (cx + s * a, SOF + b, zB), (cx + s * c, SOF + d, zB), (cx + s * c, SOF + d, zA)]; q('mould', *(v if s > 0 else v[::-1]))
+        for (a, b), (c, d) in zip(P, P[1:]): v = [(cx + s * a, SOF + b, zA), (cx + s * a, SOF + b, zB), (cx + s * c, SOF + d, zB), (cx + s * c, SOF + d, zA)]; q('mould', *(v[::-1] if s > 0 else v))
         for zf, fr in ((zB, 1), (zA, 0)): V = A([(cx + s * a, SOF + b, zf) for a, b in P] + [(cx + s * (w / 2), SOF, zf), (cx + s * (w / 2), SOF - .42, zf)]); o = tuple(range(len(V))); o = o if (s > 0) == bool(fr) else o[::-1]; S.chart('mould', V, [o], V[:, [0, 1]], np.tile(A([0, 0, 1.0 if fr else -1.0]), (len(V), 1)))
 def lamp(x, z, drop=.46):
-    """an enamelled lamp on its rod over the walk"""
-    y = SOF - drop; S.cyl('iron', (x, SOF, z), (x, y + .06, z), .008, 6, caps=False); S.lathe('iron', (x, SOF - .03, z), 'y', [(.05, .03), (.045, .012), (.012, 0)], 12); S.lathe('enamel', (x, y, z), 'y', [(.17, -.055), (.168, -.045), (.12, .0), (.055, .045), (.03, .075), (.0, .085)], 20); S.lathe('enin', (x, y, z), 'y', [(.0, .060), (.05, .035), (.115, -.008), (.168, -.055)], 20); S.lathe('bulb', (x, y - .03, z), 'y', [(0, -.040), (.022, -.034), (.034, -.014), (.034, .006), (.020, .030), (0, .034)], 12)
+    """the walk's own light, as such a walk has it: a tube in its white batten under the ceiling (its light is cool, as his blue hour is there)"""
+    box('enin', x - .62, x + .62, SOF - .045, SOF + .005, z - .034, z + .034, 'fudlrb', b=.005); [box('enin', x + s * .605 - .016, x + s * .605 + .016, SOF - .088, SOF - .04, z - .018, z + .018, 'fudlrb', b=.003) for s in (-1, 1)]; box('tube', x - .588, x + .588, SOF - .082, SOF - .056, z - .013, z + .013, 'fdlrb')
+
 def rolling(x0, x1, y0, z, m, top=SOF - .25, half=False):
     """a shop's shutter of real slats in its two rails, its foot with its lock, its box"""
     p = .078; n = int((top - .30 - y0) / p); P = []
@@ -183,10 +185,10 @@ def unit(w, hue, s, kind, lod, lit=(), sign=None):
         (tiled('rose%d' % (s % 3), c - ww / 2 + .06, c + ww / 2 - .06, .27, y0 - .11, z + .008, .36), edged('edge%d' % (s % 3), c - ww / 2, c + ww / 2, .22, y0 - .085, z + .012, .05)) if not lod else None
     for i in range(n - 1): pilaster((C[i] + C[i + 1]) / 2, .20, top, .24, z, lod, tile='rose%d' % (s % 3) if not lod else None, out=.07)
     crown(x0, x1, z, tb, lod, wall); front(kind, x0 + .25, x1 - .25, hue, s, lod)
-    if sign: box('tbrown', x0 + .55, x1 - .55, -.30, .30, z + .17, z + .235, 'fudlr', b=.01); cell('board', sign, (x0 + .60, -.26, z + .238), (x1 - .60, -.26, z + .238), (x1 - .60, .26, z + .238), (x0 + .60, .26, z + .238))
+    if sign: box('tbrown', x0 + .55, x1 - .55, -.30, .30, z + .17, z + .235, 'fbudlr', b=.01); cell('board', sign, (x0 + .60, -.26, z + .238), (x1 - .60, -.26, z + .238), (x1 - .60, .26, z + .238), (x0 + .60, .26, z + .238))
 def party(cx, hue, lod):
     """where two houses meet: the tall pilaster, the rain pipe, the post below"""
-    pilaster(cx, .20, 3.02, .44, .004, lod, out=.12); pier(cx, 'w%d' % hue, lod); box('w%d' % hue, cx - .27, cx + .27, GY, SOF, SHOP - .06, SHOP + .11, 'flr', b=.01); S.cyl('pipe', (cx + .30, GY + .1, .07), (cx + .30, TOPY - .22, .07), .042, 8, caps=False); box('pipe', cx + .23, cx + .37, TOPY - .34, TOPY - .14, .02, .16, 'fulr'); [box('iron', cx + .25, cx + .35, y, y + .03, .0, .118, 'fudlr') for y in (-2.6, -.9, .9, 2.4)] if not lod else None
+    pilaster(cx, .20, 3.02, .44, .004, lod, out=.12); pier(cx, 'w%d' % hue, lod); box('w%d' % hue, cx - .185, cx + .185, GY, SOF, SHOP - .06, SHOP + .11, 'flr', b=.01); S.cyl('pipe', (cx + .30, GY + .1, .07), (cx + .30, TOPY - .22, .07), .042, 8, caps=False); box('pipe', cx + .23, cx + .37, TOPY - .34, TOPY - .14, .02, .16, 'fulr'); [box('iron', cx + .25, cx + .35, y, y + .03, .0, .118, 'fudlr') for y in (-2.6, -.9, .9, 2.4)] if not lod else None
 def hers():
     """her house: two tall windows upstairs (their frames and shutters are her own room's), the stair's small one, the coffee shop below and the street door beside it"""
     w = 7.6; x0, x1 = -3.8, 3.8; z = .006; wall = 'w0'; A_, B_, T_ = (-.05, 1.55), (-2.85, -1.25), (2.75, 3.40); ys, yh = .42, 2.95
@@ -197,23 +199,25 @@ def hers():
         lo, hi = (ys, yh) if o else (.9, 2.3); q(wall, (a, .20, z), (b, .20, z), (b, lo, z), (a, lo, z)); q(wall, (a, hi, z), (b, hi, z), (b, 3.02, z), (a, 3.02, z)); c = (a + b) / 2; d = .10
         for X0, X1 in ((a - d, a), (b, b + d)): box('mould', X0, X1, lo, hi, z, z + .035, 'flr'); box('mould', X0 + .03, X1 - .03, lo, hi, z + .035, z + .05, 'flr')
         mould('mould', a - d - .05, b + d + .05, [(z, hi), (z + .05, hi + .005), (z + .05, hi + .05), (z + .11, hi + .068), (z + .11, hi + .072)], 'lr') if 0 else box('mould', a - d, b + d, hi, min(hi + .07, 3.02), z, z + .05, 'fudlr'); mould('mould', a - d - .04, b + d + .04, [(z, lo - .085), (z + .05, lo - .07), (z + .10, lo - .035), (z + .10, lo), (z - .12, lo + .006)], 'lr')
-        if o: tiled('rose1', a + .02, b - .02, .225, lo - .10, z + .008, .16); [q('mould', (x, lo, z - .20 if s > 0 else z), (x, lo, z if s > 0 else z - .20), (x, hi, z if s > 0 else z - .20), (x, hi, z - .20 if s > 0 else z)) for x, s in ((a, 1), (b, -1))]; q('mould', (a, hi, z - .20), (b, hi, z - .20), (b, hi, z), (a, hi, z))
-        else: q('pane', (a, lo, z - .10), (b, lo, z - .10), (b, hi, z - .10), (a, hi, z - .10)); [box('tbrown', *e, z - .10, z - .06, 'fudlr') for e in ((a, a + .05, lo, hi), (b - .05, b, lo, hi), (a, b, lo, lo + .05), (a, b, hi - .05, hi), (a, b, 1.72, 1.76))]; [S.cyl('white', (a + .05 + i * (b - a - .1) / 5, lo, z - .04), (a + .05 + i * (b - a - .1) / 5, hi, z - .04), .007, 6, caps=False) for i in range(1, 5)]; [q('mould', (x, lo, z - .10 if s > 0 else z), (x, lo, z if s > 0 else z - .10), (x, hi, z if s > 0 else z - .10), (x, hi, z - .10 if s > 0 else z)) for x, s in ((a, 1), (b, -1))]
+        if o: tiled('rose1', a + .02, b - .02, .225, lo - .10, z + .008, .16); [q('mould', (x, lo, z - .20 if s > 0 else z), (x, lo, z if s > 0 else z - .20), (x, hi, z if s > 0 else z - .20), (x, hi, z - .20 if s > 0 else z)) for x, s in ((a, -1), (b, 1))]; q('mould', (a, hi, z - .20), (b, hi, z - .20), (b, hi, z), (a, hi, z))
+        else: q('pane', (a, lo, z - .10), (b, lo, z - .10), (b, hi, z - .10), (a, hi, z - .10)); [box('tbrown', *e, z - .10, z - .06, 'fudlr') for e in ((a, a + .05, lo, hi), (b - .05, b, lo, hi), (a, b, lo, lo + .05), (a, b, hi - .05, hi), (a, b, 1.72, 1.76))]; [S.cyl('white', (a + .05 + i * (b - a - .1) / 5, lo, z - .04), (a + .05 + i * (b - a - .1) / 5, hi, z - .04), .007, 6, caps=False) for i in range(1, 5)]; [q('mould', (x, lo, z - .10 if s > 0 else z), (x, lo, z if s > 0 else z - .10), (x, hi, z if s > 0 else z - .10), (x, hi, z - .10 if s > 0 else z)) for x, s in ((a, -1), (b, 1))]
     pilaster(-.65, .20, 3.02, .34, z, 0, tile='rose1', out=.08); [pilaster(c, .20, 3.02, .26, z, 0, out=.08) for c in (-3.25, 2.14)]; crown(x0, x1, z, 'tred', 0, wall)
     # the coffee shop's board: lacquer in a gilt frame, its letters raised, two lamps leaning over it
     a, b = -2.72 - .65 + .0, 2.72 - .65; box('lac', a, b, -.31, .31, z + .165, z + .225, 'fudlr'); Z = z + .225
     for X0, X1, Y0, Y1 in ((a, b, .255, .31), (a, b, -.31, -.255), (a, a + .055, -.255, .255), (b - .055, b, -.255, .255)): box('gold', X0, X1, Y0, Y1, Z, Z + .022, 'fudlr', b=.006)
-    S.text('gold', '咖 啡 店', F_ + 'NotoSansSC.ttf', .36, ((a + b) / 2 - 1.15, -.165, Z), depth=.022, width=1.75); S.text('gold', 'KOPI', F_ + 'Jost.ttf', .40, ((a + b) / 2 + 1.35, -.145, Z), depth=.022, width=1.15)
+    S.text('gold', '咖 啡 店', F_ + 'Kopi.ttf', .36, ((a + b) / 2 - 1.15, -.165, Z), depth=.022, width=1.75); S.text('gold', 'KOPI', F_ + 'Jost.ttf', .40, ((a + b) / 2 + 1.35, -.145, Z), depth=.022, width=1.15, fat=.003)
     for c in ((a + b) / 2 - 1.5, (a + b) / 2 + 1.5): S.tube('iron', [(c, .40, z), (c, .52, z + .22), (c, .58, z + .48), (c, .50, z + .58)], .011, 6); S.lathe('enamel', (c, .44, z + .60), 'y', [(.085, -.04), (.08, -.025), (.045, .03), (.02, .06), (0, .065)], 14); S.lathe('bulb', (c, .425, z + .60), 'y', [(0, -.030), (.022, -.022), (.026, 0), (.014, .022), (0, .026)], 10)
     # below: the shop's open front with its shutter half down, and the bay of the street door
     L0, L1 = -3.65, 2.35; rolling(L0 + .02, L1 - .02, GY + 1.55, SHOP + .02, 'slat', half=True); q(wall, (x0 + .25, SOF - .25, SHOP), (L1, SOF - .25, SHOP), (L1, SOF, SHOP), (x0 + .25, SOF, SHOP))
     d0, d1, dh = 2.52, 3.60, GY + 2.135; e0, e1 = L1, x1 - .25      # (the leaf itself is the chapter's own: it opens)
-    dw = 'w4'; q(dw, (e0, GY, SHOP), (d0, GY, SHOP), (d0, SOF, SHOP), (e0, SOF, SHOP)); 
-    (d1 < e1) and q(dw, (d1, GY, SHOP), (e1, GY, SHOP), (e1, SOF, SHOP), (d1, SOF, SHOP)); tr = dh + .52; q(dw, (d0, tr, SHOP), (d1, tr, SHOP), (d1, SOF, SHOP), (d0, SOF, SHOP))
-    for X0, X1, Y0, Y1 in ((d0 - .085, d0, GY, tr + .05), (d1, d1 + .085, GY, tr + .05), (d0, d1, dh, dh + .07), (d0, d1, tr - .02, tr + .05)): box('tred', X0, X1, Y0, Y1, SHOP - .05, SHOP + .035, 'fudlr', b=.004)
-    q('room', (d0, dh + .07, SHOP - .04), (d1, dh + .07, SHOP - .04), (d1, tr - .02, SHOP - .04), (d0, tr - .02, SHOP - .04)); [box('tred', d0 + i * (d1 - d0) / 6 - .010, d0 + i * (d1 - d0) / 6 + .010, dh + .07, tr - .02, SHOP - .035, SHOP - .01, 'flr') for i in range(1, 6)]; [box('tred', d0, d1, dh + .07 + .215, dh + .07 + .235, SHOP - .035, SHOP - .01, 'fud')]
-    cell('board', 'no', (d1 - .36, tr + .10, SHOP + .012), (d1 - .10, tr + .10, SHOP + .012), (d1 - .10, tr + .26, SHOP + .012), (d1 - .36, tr + .26, SHOP + .012)); box('steel', e0 + .02, e0 + .15, GY + 1.30, GY + 1.52, SHOP, SHOP + .07, 'fudlr', b=.006); box('gap', e0 + .035, e0 + .135, GY + 1.455, GY + 1.468, SHOP + .0705, SHOP + .0715, 'f'); box('white', e0 + .06, e0 + .11, GY + 1.62, GY + 1.72, SHOP, SHOP + .018, 'fudlr', b=.004); S.cyl('tred', (e0 + .085, GY + 1.67, SHOP + .018), (e0 + .085, GY + 1.67, SHOP + .026), .012, 10)
-    S.tube('pipe', [(e0 + .085, GY + 1.72, SHOP + .012), (e0 + .085, SOF - .06, SHOP + .012), (e1, SOF - .06, SHOP + .012)], .010, 6)
+    DOORZ = SHOP + .088      # (his own old wall there, a hand thick, stands behind it)
+    box('wd', e0 - .012, e0 + .004, GY, SOF, SHOP - .06, DOORZ, 'lrf')      # (its edge, beside the shutter's rail)
+    dw = 'wd'; q(dw, (e0, GY, DOORZ), (d0, GY, DOORZ), (d0, SOF, DOORZ), (e0, SOF, DOORZ)); 
+    (d1 < e1) and q(dw, (d1, GY, DOORZ), (e1, GY, DOORZ), (e1, SOF, DOORZ), (d1, SOF, DOORZ)); tr = dh + .52; q(dw, (d0, tr, DOORZ), (d1, tr, DOORZ), (d1, SOF, DOORZ), (d0, SOF, DOORZ))
+    for X0, X1, Y0, Y1 in ((d0 - .085, d0, GY, tr + .05), (d1, d1 + .085, GY, tr + .05), (d0, d1, dh, dh + .07), (d0, d1, tr - .02, tr + .05)): box('tdoor', X0, X1, Y0, Y1, DOORZ - .01, DOORZ + .075, 'fudlr', b=.004)
+    q('fan', (d0, dh + .07, DOORZ - .002), (d1, dh + .07, DOORZ - .002), (d1, tr - .02, DOORZ - .002), (d0, tr - .02, DOORZ - .002)); [box('tdoor', d0 + i * (d1 - d0) / 6 - .010, d0 + i * (d1 - d0) / 6 + .010, dh + .07, tr - .02, DOORZ + .003, DOORZ + .028, 'flr') for i in range(1, 6)]; [box('tdoor', d0, d1, dh + .07 + .215, dh + .07 + .235, DOORZ + .003, DOORZ + .028, 'fud')]
+    cell('board', 'no', (d1 - .36, tr + .10, DOORZ + .012), (d1 - .10, tr + .10, DOORZ + .012), (d1 - .10, tr + .26, DOORZ + .012), (d1 - .36, tr + .26, DOORZ + .012)); box('steel', e0 + .02, e0 + .15, GY + 1.30, GY + 1.52, DOORZ, DOORZ + .07, 'fudlr', b=.006); box('gap', e0 + .035, e0 + .135, GY + 1.455, GY + 1.468, DOORZ + .0705, DOORZ + .0715, 'f'); box('white', e0 + .06, e0 + .11, GY + 1.62, GY + 1.72, DOORZ, DOORZ + .018, 'fudlr', b=.004); S.cyl('tred', (e0 + .085, GY + 1.67, DOORZ + .018), (e0 + .085, GY + 1.67, DOORZ + .026), .012, 10)
+    S.tube('pipe', [(e0 + .085, GY + 1.72, DOORZ + .012), (e0 + .085, SOF - .06, DOORZ + .012), (e1, SOF - .06, DOORZ + .012)], .010, 6)
 def shop():
     """the coffee shop behind its half shut shutter: tiles to the shoulder, a counter, a cold cabinet, its board of drinks, marble tables"""
     L0, L1, Zb = -3.65, 2.35, SHOP - 5.15; y = GY; q('ftile', (L0, y, SHOP), (L1, y, SHOP), (L1, y, Zb), (L0, y, Zb)); q('soff', (L0, SOF - .02, Zb), (L1, SOF - .02, Zb), (L1, SOF - .02, SHOP), (L0, SOF - .02, SHOP))
@@ -267,7 +271,14 @@ def build():
         for i in range(5): n = len(S.C); S.lm = .18; unit(6.0, (3, 1, 4, 2, 5)[i], i + 3, 'shut', 1, lit=((1,), (), (0,), (), (2,))[i]); S.moved(n, turn=(0, 0 if s > 0 else 180, 0), at=(-3.5 + i * 6.0, 0, zE))
     S.lm = 1.0
     for i, c in enumerate(S.C): P = c[1]; m = P.mean(0); near = m[0] < 6.5 and -12.5 < m[2] < 9.6 and c[0] not in ('road',); S.C[i] = (*c[:6], 0 if near else 1, c[7])
-def outside(): pass
+def outside():
+    """(no light comes through the houses: their backs, her own rooms' walls, and the leaf of her street door, which are the chapter's own or are never seen)"""
+    S.page = 9; lo, hi = GY - .2, TOPY + 1.0; y0, y1 = -.16, 3.5
+    wall = lambda a, b, h=hi: (q('gap', a, b, (b[0], h, b[2]), (a[0], h, a[2])), q('gap', b, a, (a[0], h, a[2]), (b[0], h, b[2])))
+    for a, b in ((-42, -4.45), (3.15, 42)): wall((.55, lo, a), (.55, lo, b))
+    wall((-4.4, lo, -4.45), (-4.4, lo, 3.15)); [(wall((-4.4, lo, z), (1.10, lo, z), SOF), wall((-4.4, -.16, z), (2.94, -.16, z), TOPY - .1)) for z in (-4.45, 3.15)]; wall((.55, 3.5, -4.45), (.55, 3.5, 3.15)); wall((16.6, lo, -42), (16.6, lo, 42)); [q('gap', *v) for v in (((-4.4, y0, 3.15), (2.94, y0, 3.15), (2.94, y0, -4.45), (-4.4, y0, -4.45)), ((-4.4, y0, -4.45), (2.94, y0, -4.45), (2.94, y0, 3.15), (-4.4, y0, 3.15)), ((-4.4, y1, -4.45), (2.94, y1, -4.45), (2.94, y1, 3.15), (-4.4, y1, 3.15)), ((-4.4, y1, 3.15), (2.94, y1, 3.15), (2.94, y1, -4.45), (-4.4, y1, -4.45)))]
+    [q('gap', *v) for v in (((1.15, GY, -4.27), (1.15, GY, -3.14), (1.15, GY + 2.15, -3.14), (1.15, GY + 2.15, -4.27)), ((1.15, GY, -3.14), (1.15, GY, -4.27), (1.15, GY + 2.15, -4.27), (1.15, GY + 2.15, -3.14)))]
+S.evened = .2
 SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 1.0; SKYF = G + 'dusk.hdr'; PAGES = 2; TOP = 2.2; OUT, KEY = 'row', 'ph_row'; ENV = [(6.5, -1.6, -1.0)]; ENVX = .2; EXP = 2.0
 SIZES = {'rowprint.png': (2048, 2048), 'rowfloor.png': (256, 256), 'fiveft.png': (256, 256), **{k: (1024, 1024) for k in ('painted_plaster_wall_diff_1k.jpg', 'clay_roof_tiles_03_diff_1k.jpg', 'asphalt_02_diff_1k.jpg')}, **{k: (512, 512) for k in ('painted_plaster_wall_nor_gl_1k.jpg', 'clay_roof_tiles_03_nor_gl_1k.jpg', 'asphalt_02_nor_gl_1k.jpg', 'granite_wall_diff_1k.jpg', 'granite_wall_nor_gl_1k.jpg', 'worn_planks_diff_1k.jpg', 'plastered_wall_04_diff_1k.jpg')}}
 def L(px, py, pz, zx, zy, zz): return (px, py, pz), (px - zx, py - zy, pz - zz)
