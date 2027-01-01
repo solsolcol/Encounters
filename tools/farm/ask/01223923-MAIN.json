@@ -1,0 +1,15 @@
+{
+ "id": "01223923-MAIN",
+ "by": "MAIN",
+ "commit": "fe74414cf59f1bb9a88d1a47848aabbb07eef464",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "test sound 310b",
+   "run": "node runtests.mjs sound",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
