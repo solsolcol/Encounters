@@ -63,10 +63,10 @@
     const HIMT = { off: 9.9, cut: 33.4, v: 1.306, loop: 4.21053 };
     function wayBy(P) {      // a walk through these points, [x, z, how round the corner], by the metre
       const Q = [], add = (x, z) => { const l = Q[Q.length - 1]; if (!l || Math.hypot(x - l[0], z - l[1]) > 1e-4) Q.push([x, z]); };
-      P.forEach((p, i) => { if (!i || i === P.length - 1) { add(p[0], p[1]); return; } const a = P[i - 1], b = P[i + 1], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(p[0] - b[0], p[1] - b[1]), r = Math.min(p[2], la * 0.48, lb * 0.48), A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb]; for (let k = 0; k <= 12; k++) { const u = k / 12, v = 1 - u; add(v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]); } });
+      P.forEach((p, i) => { if (!i || i === P.length - 1) { add(p[0], p[1]); return; } const a = P[i - 1], b = P[i + 1], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(p[0] - b[0], p[1] - b[1]), r = Math.min(p[2], la * 0.48, lb * 0.48), A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb]; for (let k = 0; k <= 32; k++) { const u = k / 32, v = 1 - u; add(v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]); } });
       const L = [0]; for (let i = 1; i < Q.length; i++) L.push(L[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1])); const len = L[L.length - 1];
       const at = (d) => { d = Math.max(0, Math.min(len, d)); let i = 1; while (i < L.length - 1 && d > L[i]) i++; const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return [Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * u, Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * u]; };
-      return { len, at, ry: (d) => { const a = at(Math.max(0, Math.min(len - 0.3, d - 0.15))), b = at(Math.min(len, Math.max(0.3, d + 0.15))); return Math.atan2(b[0] - a[0], b[1] - a[1]); } };
+      return { len, at, ry: (d) => { const a = at(Math.max(0, Math.min(len - 0.6, d - 0.3))), b = at(Math.min(len, Math.max(0.6, d + 0.3))); return Math.atan2(b[0] - a[0], b[1] - a[1]); } };
     }
     const WAY_OUT = wayBy([[12.75, 18.75], [0.1, 18.75, 1.2], [0.1, 2.05, 2.2], [-9, 2.05]]), WAY_IN = wayBy([[9.2, 1.95], [0.05, 1.95, 0.7], [-0.45, 1.45, 0.3], [-0.45, 0.86]]);
     function himWay(t) {      // (the world's metres; `d`: how far he has walked; `go`: how much of a walk it is, 0 standing)
@@ -76,11 +76,11 @@
     }
     const _hv = new THREE.Vector3();
     function himFilm(t) {
-      const R = HIM3.r; if (!R || !R.acts || !R.acts.Sit_Up || !R.ready) return; const H = himWay(t), G = R.group, A = R.acts; G.visible = true; G.position.set(H.x, 0, H.z); G.rotation.y = H.ry;
+      const R = HIM3.r; if (!R || !R.acts || !R.acts.Sit_Up || !R.ready) return; const H = himWay(t), G = R.group, A = R.acts; G.visible = t < 9.6 || t > 10.7; G.position.set(H.x, 0, H.z); G.rotation.y = H.ry;      // (from his seat to the kerb nobody sees him: the lens is on the star)
       const lay = { Sit_Up: H.sit ? 1 : 0, Walk_Even: H.sit ? 0 : H.go, Rest: H.sit ? 0 : 1 - H.go };
       for (const n in A) { const a = A[n], w = lay[n] || 0; if (!w) { if (a.isRunning() || a.getEffectiveWeight() > 0) a.stop(); continue; } if (!a.isScheduled()) a.reset().play(); a.enabled = true; a.paused = true; a.setEffectiveWeight(w); a.time = n === 'Sit_Up' ? 0.8 + 0.65 * (1 - Math.cos(t * 0.9)) : n === 'Rest' ? 1.0 : (H.d / HIMT.v) % HIMT.loop; }
       R.cur = H.sit ? 'Sit_Up' : 'Walk_Even';
-      if (H.sit) { if (HIM3.sitY === undefined && R.hips) { R.mixer.update(0); G.updateMatrixWorld(true); R.hips.getWorldPosition(_hv); HIM3.sitY = mallBusG.userData.pan + 0.10 - _hv.y; } G.position.y = HIM3.sitY || 0; R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); R.lookAt.set(H.x - 2.0, G.position.y + 2.0, H.z - 3.4); } else { G.position.y = t < HIMT.cut && H.z > FM.z + 4.9 && H.z < FM.z + 17.1 ? 0 : t < HIMT.cut ? 0.02 : 0; R.look = 0; R.lookAt = null; }
+      if (H.sit) { if (HIM3.sitY === undefined && R.hips) { R.mixer.update(0); G.updateMatrixWorld(true); R.hips.getWorldPosition(_hv); HIM3.sitY = mallBusG.userData.pan + 0.10 - _hv.y; } G.position.y = HIM3.sitY || 0; R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); R.lookAt.set(H.x - 2.0, G.position.y + 2.0, H.z - 3.4); } else { const a = H.z - FM.z; G.position.y = t < HIMT.cut ? 0.02 * (1 - sm(cl01((a - 4.55) / 0.6)) + sm(cl01((a - 16.8) / 0.6))) : 0;      /* (up the kerb in two steps, not in one picture) */ R.look = 0; R.lookAt = null; }
     }
     function busRideX(t) {
       const R = RIDE, db = R.v0 * R.v0 / (2 * R.a), tb = R.stop - R.v0 / R.a;

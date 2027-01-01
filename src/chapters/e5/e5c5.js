@@ -455,7 +455,7 @@
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
-    reuse: {},
+    reuse: { p55zav: "Master Zavier himself: the body is this chapter's own; the opening of episode 3 chapter 3, shot again on 1 Jan 2027 at his word (R398), has him in its picture" },
     /* what it takes from episodes 4 and 5, declared all the same (v17.4: any reuse is declared); b_world.js and c_cast.js
        add theirs (WORLD_REUSE, CAST_REUSE) */
     reuseInEpisode: {},

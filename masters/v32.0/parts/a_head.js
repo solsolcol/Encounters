@@ -205,6 +205,7 @@
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
     reuse: {
+      p55zav: "Master Zavier himself, the finale's body: he is in this chapter's films (`reuseInEpisode`), and since 1 Jan 2027 in the opening of episode 3 chapter 3 as well, shot again at Chad's word (R398)",
       flashlight: "Ryan's torch, fallen on the path at his feet under the tree and still on: Chad's own flashlight of episode 2 chapter 3, the torch the player picked up there; a torch, not a place or a person, and the one real model of one the game has (his R57: a pool of light with nothing to cast it)" },
     /* what it takes from episodes 4 and 5, declared all the same (v17.4: any reuse is declared); b_world.js and c_cast.js
        add theirs (WORLD_REUSE, CAST_REUSE) */
