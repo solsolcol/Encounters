@@ -1,21 +1,23 @@
 {
  "_": "A film whose cameras Chad asked to have changed, in his own words (the one exception to R307, \"his cameras are his\"): his.mjs holds such a film against its new cameras (docs/lens/his/asked/<chapter>.json.gz), kept from the build he was shown, so that from then on it cannot move by accident either. A row is written only from a message of his that asks for that film's cameras; `cuts`: where the new film cuts.",
  "e3c3/intro": {
-  "by": "R398 to R400 and R428 to R433, 1 Jan 2027",
+  "by": "R398 to R400 and R428 to R434, 1 Jan 2027",
   "words": "For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done? The entire street, surroundings, buildings, bus, bus interior, and everything. But it should still have a proper cinematic and storytelling flow and purpose to the cutscene and camera movements. Do you get it? / Also the intro cutscene, it suddenly cuts from walking outside the building, to being inside the building. I think you can add one or two more lines of dialogues in the opening cutscene so you can lengthen it a bit more and that gives you more time to make it more seamless and show him walk the indoors a little more. Make sure the music is enough to cover all of the cutscene duration / Also when you show the whole golden mile building, i think you can zoom out abit more. / Why does the camera only follow his back the entire time? What happened to the cinematography? The angles and different types of shots and framing? Did you forget about that again? / Cinematography with storytelling, do you understand / The environment, streets, buildings, interior should be shown off more, with occassional shots of his face , and more wide shots of him walking around from different angles.",
   "cuts": [
    4.4,
    8.0,
    9.9,
-   15.6,
-   18.9,
-   21.8,
-   25.4,
-   37.6,
-   42.4,
-   47.7,
-   50.1,
-   54.4
+   17.4,
+   21.0,
+   24.0,
+   27.6,
+   33.6,
+   38.6,
+   44.4,
+   50.0,
+   55.0,
+   57.5,
+   61.8
   ]
  }
 }
