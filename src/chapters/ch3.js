@@ -875,8 +875,8 @@
     /* "Chapter 1's burner idiom exactly": so it is chapter 1's burner as that chapter has it now (1 Jan 2027, Chad's R396), by day (masters/up/ch1/deck, BURNER=1 DAY=1): the steel drum with its hatch and its holes, and a fire that is fire, as bright as its lamp is; the old drum, its ash and its mouth are laid aside under it */
     let BRAZFIRE = null;
     if (ctx.props && ctx.props.told.on && ctx.props.place) { const PR = ctx.props, pot = new THREE.Group(); pot.name = 'burner'; pot.rotation.y = -1.15; brazier.add(pot); let U1 = null;
-      PR.place(pot, 'ph_burnday', { sun: [16, 26, 12], gain: 0.95, power: 1.7, top: 1.0, nightTop: [8.0], light: ['ph_burndaya'], night: ['ph_burndayan'], shade: 'ph_burndays', env: 'ph_burndayenv', with: () => [{ traverse: (f) => [drum, ash, mouth].forEach(f) }], then: (g, U) => { U.hour({ amb: [1, 1, 1], sun: 0, night: 0.9, lamps: 1 }); U1 = U; U.full = U.nk.value; } });
-      if (PR.fire) BRAZFIRE = PR.fire(pot, { at: [0, 0.72, 0], h: 1.9, gain: 0.66, light: brazLight, full: 2.8, follow: (k) => { if (U1) U1.nk.value = U1.full * k; } }); }
+      PR.place(pot, 'ph_burnday', { sun: [16, 26, 12], gain: 0.95, power: 1.7, top: 1.0, nightTop: [8.0], light: ['ph_burndaya'], night: ['ph_burndayan'], shade: 'ph_burndays', env: 'ph_burndayenv', with: () => [{ traverse: (f) => [drum, ash, mouth].forEach(f) }], then: (g, U) => { U.hour({ amb: [2.5, 2.45, 2.35], sun: 0, night: 0.9, lamps: 1 }); U1 = U; U.full = U.nk.value; } });
+      if (PR.fire) BRAZFIRE = PR.fire(pot, { at: [0, 0.72, 0], h: 1.8, gain: 0.5, halo: 0.25, light: brazLight, full: 2.8, follow: (k) => { if (U1) U1.nk.value = U1.full * k; } }); }
 
     /* ================================================================== */
     /* THE PAPER TABLE, AND THE AUNTIE AT IT                              */

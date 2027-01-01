@@ -48,3 +48,6 @@ Chad: "The bridge is good, but the images of each chapter shown can pick better 
 - **The telephone** is found now: a dial screen open on *My mobile number*, eight digits that come on one by one and never stand still; and the case file's own next words over it (zv55s2). Its first digit
   never shows 3, 6, 8 or 9, so no frame of it can be a number that belongs to anyone here.
 - **His room** is lit as it was when he saw it: `WORLD.rlHold` holds build 170's real light off while the film runs.
+
+- **Chapter 1's pane taken again, 1 Jan 2027** (Chad's R396: "During the later flashbacks to this scene, make sure those flashbacks are also updated to this new look as well, for the burner and the offerings"): ending A at 5.25 s on a desktop's page (mlab: `E.decide()`, `E.pick(0)`, `E.cine.seek(5.25)`), cut so that she stands
+  as she stood. One pane by itself: season.py on a folder that holds only it, its three cells pasted into the sheet that is there (the twenty-four others: 0.7 of 255 on average from being written once more), its row of SEASON55 laid in.

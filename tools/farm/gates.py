@@ -2,9 +2,11 @@
 """gates.py ask [chapter ...] | gather <ask> <a parcel's folder> · A BUILD THAT CHANGES EVERY CHAPTER, ITS GATES ON TWENTY MACHINES AT ONCE (v35.0, 29 Dec 2026): tools/filmcheck/gate.sh makes, for every older chapter a build changes, the motion check on both frames, the inventory and his cameras, one after another:
 two hours for twenty-four chapters on the one machine that makes the build. Here each chapter's is a job of its own on the last pushed commit (every machine makes the same build, to the byte), a commit line `Gates: on the farm` tells the build's own machine to leave them, and `gather` lays their answers into the
 parcel (res/), where tools/ship.py and tools/netlifydeploy.py read them as ever: one that is missing or did not pass stops the build."""
-import glob, os, shutil, subprocess, sys
+import glob, os, re, shutil, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); ALL = 'ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c3 e5c4'.split()
 if sys.argv[1] == 'ask':
+    odd = [c for c in sys.argv[2:] if c not in ALL]
+    if odd: sys.exit('NO SUCH CHAPTER: ' + ' '.join(odd) + ' (only chapters are named here; it is always the last pushed commit)')      # (1 Jan 2027: a commit's number was taken for a chapter, and its gate said that it had passed)
     A = []
     for c in sys.argv[2:] or ALL: A += ['gate ' + c, "bash -c 'ONLY=%s AT=2 PAGES=2 LIMIT=900 ENC_DIST=dist bash tools/filmcheck/gate.sh x $FARM_OUT; echo GATE_EXIT $?'" % c]
     # (R385: the video call of episode 5 chapter 2, the phone's own picture read through all its films: he is in it at every moment)
@@ -17,4 +19,7 @@ if sys.argv[1] == 'gather':
             k = os.path.relpath(f, d)
             if os.path.isfile(f) and (k.startswith('passes/') or os.path.basename(k).split('-')[0] in ('filmcheck', 'inventory', 'his', 'call')) and not k.startswith('call/'): os.makedirs(os.path.dirname(os.path.join(to, k)), exist_ok=True); shutil.copy(f, os.path.join(to, k)); n += 1
     bad = [os.path.basename(f) for f in glob.glob(to + '/filmcheck-*.txt') if 'PASSED:' not in open(f).read() or 'NOT PASSED' in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/inventory-*.txt') if 'INVENTORY_EXIT 0' not in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/his-*.txt') if 'HIS_EXIT 0' not in open(f).read()] + [os.path.basename(f) for f in glob.glob(to + '/call-*.txt') if 'CALL_EXIT 0' not in open(f).read()]
+    w = subprocess.run([sys.executable, '-I', 'tools/farm/farm.py', 'words', sys.argv[2]], cwd=R, capture_output=True, text=True).stdout      # (a machine that fell over leaves nothing, and nothing was taken for no fault: 1 Jan 2027)
+    for c in ALL:
+        if re.search(r'^== gate %s: ' % c, w, re.M): bad += ['%s-%s.txt (never came)' % (k, c) for k in ('filmcheck', 'inventory', 'his') if not os.path.exists('%s/%s-%s.txt' % (to, k, c))]
     print(n, 'files laid;', 'every gate passed' if not bad else 'NOT PASSED: ' + ' '.join(sorted(bad)))

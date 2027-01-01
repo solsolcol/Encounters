@@ -446,7 +446,9 @@ def notes(M, out, sizes={}):
     from PIL import Image; AS = '/home/user/Encounters/assets/'; done = {}
     def pic(p, nor=False):
         if p not in done:
-            f = os.path.basename(p); n = 'ph_tx' + f.rsplit('.', 1)[0].replace('_diff', '').replace('_nor_gl', 'n').replace('_', '').lower(); im = Image.open(p); im = im.convert('RGBA' if im.mode == 'RGBA' else 'RGB').resize(sizes.get(f, (512, 512)), Image.LANCZOS); im.save(AS + n + '.webp', quality=86 if not nor else 90, method=4); done[p] = n
+            f = os.path.basename(p); n = 'ph_tx' + f.rsplit('.', 1)[0].replace('_diff', '').replace('_nor_gl', 'n').replace('_', '').lower(); im = Image.open(p); z = sizes.get(f, (512, 512)); q = AS + n + '.webp'; done[p] = n
+            if os.path.exists(q) and (lambda s: s[0] * s[1])(Image.open(q).size) > z[0] * z[1]: return n      # (one picture under one name is worn by many places: never laid over by a smaller one)
+            im.convert('RGBA' if im.mode == 'RGBA' else 'RGB').resize(z, Image.LANCZOS).save(q, quality=86 if not nor else 90, method=4)
         return done[p]
     T = {}
     for k, d in M.items():
