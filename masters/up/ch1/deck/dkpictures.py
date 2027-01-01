@@ -1,0 +1,55 @@
+"""dkpictures.py · the void deck's own pictures, drawn here: the Town Council's notices (no crest, nobody's name), the unit numbers, a chess board, gold paper, a newspaper, a carton, a bed of burning paper. Each is a name of its own (dk..): no other place writes one"""
+import json, math, random; import numpy as np; from PIL import Image, ImageDraw, ImageFont, ImageFilter; from scipy.ndimage import gaussian_filter, zoom
+G = '/home/user/gm/'; FT = G + 'fonts/'; EN = lambda s, f='Jost.ttf': ImageFont.truetype(FT + f, s); BO = lambda s: ImageFont.truetype(FT + 'Kanit-SemiBold.ttf', s); ZH = lambda s: (lambda f: (f.set_variation_by_axes([650]), f)[1])(ImageFont.truetype(FT + 'NotoSansSC.ttf', s)); rng = np.random.default_rng(464)
+def noise(h, w, k, seed=0): r = np.random.default_rng(seed); a = r.random((max(2, h // k + 2), max(2, w // k + 2))); return zoom(a, (h / a.shape[0], w / a.shape[1]), order=3)[:h, :w]
+def mid(d, x, y, t, f, c): w = d.textlength(t, font=f); d.text((x - w / 2, y), t, font=f, fill=c)
+def worn(im, k=.10, seed=1): a = np.asarray(im.convert('RGB')).astype(float); h, w = a.shape[:2]; n = noise(h, w, 40, seed) * .6 + noise(h, w, 7, seed + 1) * .4; a *= (1 - k + k * 1.6 * n)[..., None]; return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+def signs():
+    P = {}
+    def new(n, w, h, bg): im = Image.new('RGB', (w, h), bg); P[n] = im; return im, ImageDraw.Draw(im)
+    im, d = new('month', 336, 475, '#f5efe0'); d.rectangle((0, 0, 336, 120), fill='#9c1f1b'); mid(d, 168, 12, '农历七月', ZH(46), '#f4d58a'); mid(d, 168, 74, 'LUNAR SEVENTH MONTH', BO(23), '#fff4d6'); d.rounded_rectangle((118, 176, 218, 262), 8, fill='#5a5f60'); d.rectangle((110, 168, 226, 180), fill='#6f7576'); [d.ellipse((130 + i * 20, 236, 138 + i * 20, 244), fill='#e98a2c') for i in range(4)]
+    d.polygon([(132, 168), (150, 138), (160, 152), (172, 126), (184, 150), (194, 140), (206, 168)], fill='#e98a2c'); d.polygon([(150, 168), (166, 146), (176, 156), (190, 168)], fill='#f7d257'); mid(d, 168, 278, '请把冥纸放进焚化桶内焚烧', ZH(23), '#2a2522'); mid(d, 168, 316, 'Please burn joss paper only', EN(23), '#2a2522'); mid(d, 168, 342, 'in the bins provided.', EN(23), '#2a2522'); mid(d, 168, 380, 'Keep the void deck clean', EN(20), '#4a433d'); mid(d, 168, 402, 'after your prayers. Thank you.', EN(20), '#4a433d'); d.rectangle((0, 440, 336, 475), fill='#2f5f59'); mid(d, 168, 445, 'YOUR TOWN COUNCIL', BO(18), '#ffffff')
+    im, d = new('dengue', 300, 422, '#eaf3e4'); d.rectangle((0, 0, 300, 92), fill='#2f7a3c'); mid(d, 150, 18, 'STOP DENGUE', BO(40), '#ffffff'); [d.text((26, 118 + i * 50), t, font=EN(25), fill='#22382a') for i, t in enumerate(('Turn over your pails.', 'Empty your vases.', 'Clear your gutters.', 'Loosen hard soil.'))]; d.rectangle((0, 346, 300, 422), fill='#f0c93a'); mid(d, 150, 364, 'Once every week', BO(27), '#22382a')
+    im, d = new('movie', 300, 424, '#1f2a4a'); d.ellipse((60, 40, 240, 220), fill='#f1d98a'); d.polygon([(125, 90), (125, 170), (190, 130)], fill='#1f2a4a'); mid(d, 150, 236, 'MOVIE NIGHT', BO(38), '#f6efd8'); mid(d, 150, 292, 'Void deck, Block 464', EN(24), '#dfe4f4'); mid(d, 150, 322, 'Saturday, 7.30 pm', EN(24), '#dfe4f4'); mid(d, 150, 366, 'Bring your own chair', EN(22), '#f1d98a')
+    im, d = new('cat', 200, 286, '#fbfaf4'); mid(d, 100, 10, 'LOST CAT', BO(34), '#b3261c'); d.rectangle((30, 62, 170, 170), fill='#c9a06a'); d.ellipse((66, 84, 134, 152), fill='#e0913c'); d.polygon([(70, 100), (74, 70), (94, 90)], fill='#e0913c'); d.polygon([(130, 100), (126, 70), (106, 90)], fill='#e0913c'); [d.ellipse((x, 106, x + 9, 115), fill='#22211f') for x in (84, 107)]; mid(d, 100, 182, 'Orange, white paws.', EN(19), '#2a2826'); mid(d, 100, 206, 'Answers to Kopi.', EN(19), '#2a2826'); mid(d, 100, 244, 'Please call #03-118', EN(19), '#2a2826')
+    def no(d, cx, cy, r): d.ellipse((cx - r, cy - r, cx + r, cy + r), outline='#c0241c', width=int(r * .17)); k = r * .66; d.line((cx - k, cy - k, cx + k, cy + k), fill='#c0241c', width=int(r * .17))
+    im, d = new('noball', 300, 300, '#f4f4ef'); d.rectangle((3, 3, 296, 296), outline='#22201e', width=4); d.ellipse((110, 62, 190, 142), fill='#2a2826'); d.polygon([(150, 82), (168, 95), (161, 116), (139, 116), (132, 95)], fill='#f4f4ef'); no(d, 150, 102, 78); mid(d, 150, 196, 'NO BALL GAMES', BO(33), '#22201e'); mid(d, 150, 244, '不准玩球', ZH(28), '#22201e')
+    im, d = new('nosmoke', 240, 320, '#f4f4ef'); d.rectangle((3, 3, 236, 316), outline='#22201e', width=3); d.rectangle((62, 102, 156, 118), fill='#2a2826'); d.rectangle((160, 102, 178, 118), fill='#c0562c'); no(d, 120, 108, 76); mid(d, 120, 204, 'NO SMOKING', BO(33), '#c0241c'); mid(d, 120, 250, 'Void decks and', EN(21), '#22201e'); mid(d, 120, 274, 'common corridors', EN(21), '#22201e')
+    im, d = new('block', 180, 103, '#2f5f59'); mid(d, 90, 2, '464', BO(72), '#f2efe2')
+    for n, t in (('riser', 'RISER'), ('switch', 'SWITCH ROOM'), ('bin', 'BIN CENTRE')): im, d = new(n, 160, 64, '#f2f1ea'); d.rectangle((2, 2, 157, 61), outline='#3a3a38', width=2); mid(d, 80, 16, t, BO(24 if len(t) > 6 else 30), '#2a2826')
+    im, d = new('fire', 120, 180, '#b3261c'); d.polygon([(60, 20), (86, 62), (76, 92), (44, 92), (34, 62)], fill='#f6efe0'); mid(d, 60, 102, 'IN CASE OF FIRE', BO(13), '#fff'); mid(d, 60, 126, 'DO NOT USE', BO(18), '#fff'); mid(d, 60, 148, 'THE LIFT', BO(18), '#fff')
+    im, d = new('G', 48, 56, '#0b0b0b'); mid(d, 24, -4, 'G', BO(46), '#8a2018')
+    im, d = new('board', 256, 256, '#cfc4a2'); s, x0, y0 = 25, 28, 16; [d.line((x0, y0 + j * s, x0 + 8 * s, y0 + j * s), fill='#3a2c20', width=2) for j in range(10)]; [(d.line((x0 + i * s, y0, x0 + i * s, y0 + 4 * s), fill='#3a2c20', width=2), d.line((x0 + i * s, y0 + 5 * s, x0 + i * s, y0 + 9 * s), fill='#3a2c20', width=2)) for i in range(9)]; [d.line((x0 + i * s, y0 + 4 * s, x0 + i * s, y0 + 5 * s), fill='#3a2c20', width=2) for i in (0, 8)]; [d.line((x0 + a * s, y0 + b * s, x0 + c * s, y0 + e * s), fill='#3a2c20', width=2) for a, b, c, e in ((3, 0, 5, 2), (5, 0, 3, 2), (3, 7, 5, 9), (5, 7, 3, 9))]
+    for i in range(16): im, d = new('n%d' % i, 84, 36, '#d9dcdb'); mid(d, 42, 4, '#%02d-%d' % (2 + i % 10, 101 + 2 * ((i * 5) % 9)), BO(19), '#22211f')
+    S = Image.new('RGB', (1024, 1024), '#d8d6cc'); J = {}; free = [(0, 0, 1024, 1024)]
+    for n, im in sorted(P.items(), key=lambda a: -a[1].height):
+        w, h = im.width + 4, im.height + 4; k = min((i for i, r in enumerate(free) if r[2] >= w and r[3] >= h), key=lambda i: (free[i][3] - h, free[i][2] - w)); x, y, W, H = free.pop(k); free += [r for r in ((x + w, y, W - w, h), (x, y + h, W, H - h)) if r[2] > 8 and r[3] > 8]
+        S.paste(worn(im, .10, len(n) * 7 + im.width), (x, y)); J[n] = (x / 1024 + .0006, 1 - (y + im.height) / 1024 + .0006, (x + im.width) / 1024 - .0006, 1 - y / 1024 - .0006)
+    S.save(G + 'dksigns.png'); json.dump(J, open(G + 'dksigns.json', 'w'))
+def paper():
+    P = {}
+    for n, foil in (('kim', (214, 166, 62)), ('gin', (196, 198, 196))):
+        h, w = 236, 256; a = np.zeros((h, w, 3)) + (206, 176, 118); a *= (.86 + .28 * noise(h, w, 9, 3 + len(P)))[..., None]; a *= (1 - .10 * (rng.random((h, w)) < .03))[..., None]; y, x = np.mgrid[0:h, 0:w]; m = (abs(x - w / 2) < 62) & (abs(y - h / 2) < 58); f = np.array(foil) * (.72 + .5 * noise(h, w, 14, 9))[..., None]; a[m] = f[m]; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); mid(d, w / 2, h / 2 - 26, '福' if n == 'kim' else '寿', ZH(44), '#a3241c'); d.rectangle((w / 2 - 66, h / 2 - 62, w / 2 + 66, h / 2 + 62), outline='#b3382a', width=2); P[n] = im
+    for n, sd in (('news', 5), ('news2', 11)):
+        im = Image.new('RGB', (480, 360), '#cfc9ba'); d = ImageDraw.Draw(im); r = random.Random(sd); mid(d, 240, 8, 'THE MORNING PAPER' if sd == 5 else 'HOME', EN(34), '#2a2826'); d.line((14, 54, 466, 54), fill='#3a3836', width=2); d.rectangle((160, 66, 316, 176), fill='#8a8780'); [d.ellipse((x, 96, x + 26, 130), fill='#6a6761') for x in (186, 226, 266)]; d.text((18, 62), 'Rain expected' if sd == 5 else 'New lifts', font=EN(21), fill='#22211f'); d.text((18, 84), 'this weekend' if sd == 5 else 'by next year', font=EN(21), fill='#22211f')
+        for c in range(4):
+            x = 16 + c * 114
+            for j in range(40):
+                y = 60 + j * 7.2
+                if c in (1, 2) and y < 182 or c == 0 and y < 112: continue
+                d.line((x, y, x + 96 * (.94 + .06 * r.random()) if j % 9 != 8 else x + 50 * r.random(), y), fill='#77736b', width=2)
+        P[n] = worn(im.filter(ImageFilter.GaussianBlur(.5)), .16, sd)
+    S = Image.new('RGB', (1024, 1024), '#c9b68a'); J = {}; at = dict(kim=(0, 0), gin=(262, 0), news=(0, 244), news2=(486, 244))
+    for n, im in P.items(): x, y = at[n]; S.paste(im, (x, y)); J[n] = (x / 1024 + .001, 1 - (y + im.height) / 1024 + .001, (x + im.width) / 1024 - .001, 1 - y / 1024 - .001)
+    S.save(G + 'dkpaper.png'); json.dump(J, open(G + 'dkpaper.json', 'w'))
+def card():
+    h = w = 1024; a = np.zeros((h, w, 3)) + (158, 116, 72); a *= (.80 + .26 * noise(h, w, 90, 21) + .14 * noise(h, w, 9, 22))[..., None]; y, x = np.mgrid[0:h, 0:w]; a *= (1 - .035 * (np.sin(x * .9) > .55))[..., None]
+    for p, ax in ((.25, 0), (.75, 0), (.20, 1), (.80, 1)): t = (y if ax == 0 else x) / 1024 - p; a *= (1 - .42 * np.exp(-(t / .0035) ** 2))[..., None]; a *= (1 + .10 * np.exp(-((t - .008) / .004) ** 2))[..., None]
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); [d.polygon([(X, 690), (X + 34, 640), (X + 68, 690), (X + 46, 690), (X + 46, 748), (X + 22, 748), (X + 22, 690)], fill='#4a3320') for X in (640, 730)]; d.text((610, 760), 'THIS SIDE UP', font=BO(40), fill='#4a3320'); d.rectangle((120, 470, 560, 530), fill='#a98556'); a = np.asarray(im).astype(float)
+    r = np.hypot((x - 448) * 1.0, (y - 500) * .80); s = np.clip(1 - (r - 250 - 60 * noise(h, w, 50, 31)) / 190, 0, 1); a = a * (1 - .78 * s[..., None]) + np.array((24, 19, 16)) * .78 * s[..., None]
+    for k in range(60): cx, cy, q = rng.integers(0, 1024), rng.integers(0, 1024), rng.uniform(3, 15); b = np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * q * q)); a *= (1 - .6 * b)[..., None]      # (sparks have fallen on it)
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(G + 'dkcard.png')
+def ember():
+    n = 512; f = sum(abs(noise(n, n, k, 40 + k) - .5) * w for k, w in ((46, 1.0), (22, .7), (11, .5))); f = f / f.max(); y, x = np.mgrid[0:n, 0:n]; r = np.hypot(x - n / 2, y - n / 2) / (n / 2); hot = np.clip(1 - r * .72, 0, 1); c = np.clip(1 - f / .17, 0, 1) ** 1.4 * (.35 + .9 * hot) + np.clip(noise(n, n, 60, 77) * 1.5 - .62, 0, 1) * hot * .8; c = np.clip(c, 0, 1); flake = .035 + .05 * noise(n, n, 8, 51); a = np.stack([np.clip(flake + c ** .8 * 1.0, 0, 1), np.clip(flake * .9 + c ** 1.9 * .62, 0, 1), np.clip(flake * .85 + c ** 4 * .30, 0, 1)], 2); Image.fromarray((a * 255).astype(np.uint8)).save(G + 'dkember.png')
+def run(): signs(); paper(); card(); ember(); print('the deck\'s pictures are drawn')
+if __name__ == '__main__': run()

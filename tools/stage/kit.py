@@ -333,7 +333,9 @@ def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048)
                         if q.type == 'EMISSION': em.append((q.inputs[1], q.inputs[1].default_value)); q.inputs[1].default_value = 0
                         if q.type == 'BSDF_PRINCIPLED': em.append((q.inputs['Emission Strength'], q.inputs['Emission Strength'].default_value)); q.inputs['Emission Strength'].default_value = 0
             bpy.ops.object.bake(type='DIFFUSE', pass_filter=f, use_clear=True, margin=0); W.default_value = k; [setattr(i, 'default_value', v) for i, v in em]; a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); got[what] = a.reshape(size, size, 4)[..., :3].copy(); print('BAKE', name, what, n, 'samples %.0fs' % (time.time() - t), flush=True)
-        np.savez_compressed(out + name + ('.' + os.environ['SEED'] if os.environ.get('SEED') else '') + '.npz', all=got['all'].astype(np.float16), sun=got['sun'].astype(np.float16))
+        if getattr(s, 'evenly', None) and not os.environ.get('NIGHT'):      # (a dark place's own even light, soft in every corner: how much of the open each point has within a few metres: laid to its light as it is laid down)
+            sc.world.light_settings.distance = s.evenly[1]; cy.samples = 192; bpy.ops.object.bake(type='AO', use_clear=True, margin=0); a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); got['ao'] = a.reshape(size, size, 4)[..., :3].copy()
+        np.savez_compressed(out + name + ('.' + os.environ['SEED'] if os.environ.get('SEED') else '') + '.npz', **{k: v.astype(np.float16) for k, v in got.items()})
 def clean(a, full):
     """the grain taken out of worked-out light by a tool made for it (Open Image Denoise, its lightmap filter); full: where the sheet holds anything; what lies between is filled from the nearest face first"""
     import ctypes, glob; from scipy.ndimage import distance_transform_edt
@@ -391,7 +393,7 @@ def evened(s, R, box_, T, small=.09, reach=.45):
     print('pieces evened with those round them:', did, 'of', n)
 def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
     """the baked light made one picture: its grain smoothed inside each face alone, the sun's part turned to how much of the sun is seen, the edges carried out a point"""
-    from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi; full = np.zeros((n, n), bool)
+    from scipy.ndimage import gaussian_filter; from PIL import Image; z = np.load(out + name + '.npz'); T, D = z['all'].astype(np.float32), z['sun'].astype(np.float32); T = T + z['ao'].astype(np.float32) * A(s.evenly[0], np.float32) if 'ao' in z.files and getattr(s, 'evenly', None) else T; n = s.size; RGB = np.zeros((n, n, 3), np.float32); A1 = np.zeros((n, n), np.float32); d = unit(sun); c = A(col) * power / math.pi; full = np.zeros((n, n), bool)
     for i, C in enumerate(s.C):
         if C[6] in pgs and s.uv1[i] is not None: u = s.uv1[i] * n; x0, y0 = np.floor(u.min(0) + 1e-4).astype(int); x1, y1 = np.ceil(u.max(0) - 1e-4).astype(int); full[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)] = True
     from scipy.ndimage import distance_transform_edt; hit = T.sum(-1) > 0; mean = {}                    # (a point on a face's very edge that no ray was sent from takes the light of the point beside it ON THE SAME FACE, or a dark line runs along every joint; from another face it brought specks of sun into a roof)

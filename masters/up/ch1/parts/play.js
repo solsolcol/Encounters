@@ -5,15 +5,19 @@
     function updateFire(t) {
       // during a cutscene the timeline owns the fire, so a scene can kill it
       // or knock it over without this fighting it every frame
-      const fl = 0.75 + Math.sin(t * 11.3) * 0.14 + Math.sin(t * 27.7) * 0.09
-                 + Math.random() * 0.08;
+      const fl = FIRE ? 0.79 * FIRE.level(t) : 0.75 + Math.sin(t * 11.3) * 0.14 + Math.sin(t * 27.7) * 0.09
+                 + Math.random() * 0.08;      // (the fire as it is leaps at its own hours, about the same middle)
+      FIRE_T.t = t;
       if (getState() !== 'cine') {
         fireLight.intensity = 14 * fl;
         ash.material.color.setHSL(0.045, 1, 0.35 + fl * 0.16);
       }
       jossTips.forEach((tp, i) => {
+        if (DECKLIT) { tp.scale.setScalar(0.42); tp.material.color.setHSL(0.022, 1, 0.40 + Math.sin(t * 3 + i) * 0.12); } else      // (a real stick's tip: small, and red)
         tp.material.color.setHSL(0.04, 1, 0.42 + Math.sin(t * 3 + i) * 0.1);
       });
+      for (const U of [DECKLIT, BURNLIT]) if (U) U.nk.value = U.fireFull * fireLight.intensity / FULL;
+      for (const o of emberBed) o.visible = ash.visible;
     }
 
     /* Smoke and embers walk an array and re-upload a buffer, so the engine

@@ -357,7 +357,11 @@
   "ph_bizb",
   "ph_off",
   "ph_row",
-  "ph_dep"
+  "ph_dep",
+  "ph_deck",
+  "ph_burner",
+  "ph_burnday",
+  "ph_mem1"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",

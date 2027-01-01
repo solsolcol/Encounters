@@ -11,7 +11,8 @@ def planned(S, f, save):
     print('the plan that came with the light:', d, 'pieces lay elsewhere by this machine\'s own order')
 def run(g):
     NI = bool(os.environ.get('NIGHT')); what = sys.argv[1]; S, M, OUT, KEY, SUN, POW, COL = (g[k] for k in ('S', 'M', 'OUT', 'KEY', 'SUN', 'POW', 'COL')); [v.setdefault('dirt', 0 if v.get('unlit') or v.get('kind') in ('glass', 'pane') else .7 if k in ('asphalt', 'pave', 'tile', 'floor') else .30) for k, v in M.items()]      # (a camp is painted every year: Chad's R320, "i think you made the bmtc building look too old")
-    if not .5 <= g.get('TOP', 1.7) <= 8: raise SystemExit('TOP is the brightest the even light may be (1 to 5), and this place says %s: a name of its own (a roof?) stands in its place' % g['TOP'])      # (1 Jan 2027: the company block's TOP was its roof, 15.6 m, and its shade was drawn at a seventh of its light for two days)
+    if g.get('FILL'): S.evenly = g['FILL']      # ((red, green, blue), metres): the even light of a place in the dark, soft in its corners
+    if not (.005 if g.get('DIM') else .5) <= g.get('TOP', 1.7) <= (.5 if g.get('DIM') else 8): raise SystemExit('TOP is the brightest the even light may be (1 to 5), and this place says %s: a name of its own (a roof?) stands in its place' % g['TOP'])      # (1 Jan 2027: the company block's TOP was its roof, 15.6 m, and its shade was drawn at a seventh of its light for two days)
     fresh(); g['build'](); PG = [chr(97 + i) for i in range(g.get('PAGES', 1))]; SKY = g.get('SKYK', .8); print(len(S.C), 'charts'); n0 = len(S.C)
     if what in ('bake', 'out'): S.pack(int(os.environ.get('SIZE', 2048)), len(PG)); planned(S, G + 'bake/' + OUT + '-plan.npz', what == 'bake'); O = {k: S.mesh('st_' + k, lambda c, i=i: c[6] == i) for i, k in enumerate(PG)}; print('triangles', S.tris)
     if what != 'out':
@@ -31,7 +32,7 @@ def run(g):
         for i, k in enumerate(PG):
             RGB, V = sheet(S, G + 'bake/' + OUT + '-', k, (i,), SUN, POW, COL, top=g.get('TOP', 1.7)); lean(Image.open(G + 'bake/' + OUT + '-' + k + '.png'), k).save(AS + KEY + k + '.webp', quality=int(os.environ.get('Q', 88)), method=4); VS.append(V); S.lit = {**getattr(S, 'lit', {}), k: (RGB, V)}      # (kept: a borrowed thing is lit by its own spot)
             NF = G + 'bake/' + OUT + '-' + k + 'n.npz'
-            if os.path.exists(NF): sheet(S, G + 'bake/' + OUT + '-', k + 'n', (i,), SUN, POW, COL, top=g.get('NTOP', 1.0)); lean(Image.open(G + 'bake/' + OUT + '-' + k + 'n.png'), k + 'n').save(AS + KEY + k + 'n.webp', quality=88, method=4)
+            if os.path.exists(NF): sheet(S, G + 'bake/' + OUT + '-', k + 'n', (i,), SUN, POW, COL, top=(lambda t: t[i] if isinstance(t, (list, tuple)) else t)(g.get('NTOP', 1.0))); lean(Image.open(G + 'bake/' + OUT + '-' + k + 'n.png'), k + 'n').save(AS + KEY + k + 'n.webp', quality=88, method=4)
         sun_out(AS + KEY + 's.webp', VS) if POW > .001 else Image.new('RGB', (8, 8)).save(AS + KEY + 's.webp', lossless=True)      # (a room no sun comes into: nothing to keep of it, and a phone holds a 2048 sheet for nothing)
         os.makedirs(G + 'out', exist_ok=True); write(G + 'out/' + OUT + '.glb', list(O.values())); used = {c[0] for c in S.C}; notes({k: v for k, v in M.items() if k in used}, G + 'out/' + OUT + '.json', g.get('SIZES', {'tksigns.png': (1024, 1024)}))
         dark = [k for k in PG if np.percentile(np.asarray(Image.open(AS + KEY + k + '.webp').convert('L')), 99) < (24 if POW < .01 else 90)]

@@ -66,12 +66,12 @@
         bags(paradeRoot, Array.from({ length: 11 }, (_, i) => { const k = 'sdpdsdpsdpd'[i], o = i % 2; return [k, (o ? -5.5 : -6.6) + (i >> 1) * 2.2, 0, 10.5 + hash(i, 501) * 0.3, 0.05 - hash(i, 502) * 0.5 + (k === 'p' ? 3.1 : 0), k === 'p' ? 0.58 : 0.62, [null, NAVY, null, BLACK, null, RED, null, null, OLIVE, null, GREY][i]]; }), { sun: SUN_P, gain: 0.78, up: [0.62, 0.68, 0.78], low: [0.34, 0.33, 0.31], vis: 1 }); }
       /* THE SUN ON THEM: every post, rail, ledge, tree and man throws his shade, over the ground and up the block's own face */
       { const zf = 22 - BLK.d / 2, zt = zf - 0.3, mover = (c, f) => (c && c.ready ? c.rigs.filter(f || (() => true)).map(r => r.g) : []);
-        PR.sun(paradeRoot, { way: SUN_P, dark: PR.place ? 0.72 : 0.46, folk: true, skip: () => !!real.square, men: () => mover(paradeEncik), trees: [[1.2, -16.2, 7.2, 4.6], [17.5, -13.8, 8.0, 5.2], [27.0, -3.0, 8.5, 5.0]],
-          on: [{ at: [-23, 0, -15], u: [42, 0, 0], v: [0, 0, 28.3], px: 2048, soft: 0.05 }, { at: [-23, 0, zf], u: [46, 0, 0], v: [0, BLK.h, 0], px: 2048, edge: 0.002 }, { at: [-6.5, 0, zt], u: [9, 0, 0], v: [0, BLK.h + 3.2, 0], px: 1024, edge: 0.002 }] });
-        PR.sun(jettyRoot, { way: SUN_J, dark: PR.place ? 0.66 : 0.43, skip: () => !!real.gate, men: () => mover(jettyWalkers, r => r.g.position.x < 0.4), on: [{ at: [-3.5, 0, -10], u: [7, 0, 0], v: [0, 0, 30], px: 2048, edge: 0.004, soft: 0.03 }] }); }
+        PR.sun(paradeRoot, { way: SUN_P, dark: PR.place ? 0.44 : 0.46, folk: true, skip: () => !!real.square, men: () => mover(paradeEncik), trees: [[1.2, -16.2, 7.2, 4.6], [17.5, -13.8, 8.0, 5.2], [27.0, -3.0, 8.5, 5.0]],
+          on: [{ at: [-23, 0, -15], u: [42, 0, 0], v: [0, 0, 28.3], px: 2048, soft: 0.28 }, { at: [-23, 0, zf], u: [46, 0, 0], v: [0, BLK.h, 0], px: 2048, edge: 0.002 }, { at: [-6.5, 0, zt], u: [9, 0, 0], v: [0, BLK.h + 3.2, 0], px: 1024, edge: 0.002 }] });
+        PR.sun(jettyRoot, { way: SUN_J, dark: PR.place ? 0.44 : 0.43, skip: () => !!real.gate, men: () => mover(jettyWalkers, r => r.g.position.x < 0.4), on: [{ at: [-3.5, 0, -10], u: [7, 0, 0], v: [0, 0, 30], px: 2048, edge: 0.004, soft: 0.14 }] }); }
 
       /* and the square he stands on in play, at dusk: the camp's trees past the far block and down both sides, where the ground ran out to a bare line */
       /* the same square from the balcony, in the film's morning alone (in play it is dusk) */
-      PR.sun(world, { way: SUN_S, dark: 0.35, when: () => sunNow, fog: true, trees: [[8.5, 13.5, 8.0, 4.8], [4.0, 20.0, 8.6, 5.2]], on: [{ at: [8.4, -0.02, -21], u: [24.6, 0, 0], v: [0, 0, 42], px: 2048, soft: 0.05, edge: 0.004 }, ...(PR.place ? [] : [{ at: [33, 0, 23], u: [0, 0, -46], v: [0, 11, 0], px: 2048, edge: 0.002 }])] });
+      PR.sun(world, { way: SUN_S, dark: 0.35, when: () => sunNow, fog: true, trees: [[8.5, 13.5, 8.0, 4.8], [4.0, 20.0, 8.6, 5.2]], on: [{ at: [8.4, -0.02, -21], u: [24.6, 0, 0], v: [0, 0, 42], px: 2048, soft: 0.28, edge: 0.004 }, ...(PR.place ? [] : [{ at: [33, 0, 23], u: [0, 0, -46], v: [0, 11, 0], px: 2048, edge: 0.002 }])] });
       PR.far(world, { seed: 67, at: [8, 0], gain: 1, rows: [{ from: [64, -56], to: [70, 58], n: 18, h: [11, 16], deep: 9 }, { from: [-6, -52], to: [60, -58], n: 11, h: [10, 15], deep: 8 }, { from: [-4, 54], to: [60, 60], n: 11, h: [10, 15], deep: 8 }] });
     });

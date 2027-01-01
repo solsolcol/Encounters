@@ -786,6 +786,15 @@
   }));
   world.add(embers);
 
+  /* THE VOID DECK, THE BURNER AND WHAT IS LAID ROUND IT, AS THEY REALLY ARE (1 Jan 2027, Chad's R396: "improve the void deck and the overall environment better. The fire in the incense burner also needs to be improved, along with the offerings near the burner needs to be replaced with real models"). Modelled from photographs of our older blocks
+     (masters/up/ch1/deck): the tiles, the two-tone pillars, the beams, two lifts, the stone tables; a steel drum burnt in for years, its hatch, its holes; mandarins, huat kueh, ang ku kueh, tea, candles, gold paper, his own nine joss sticks now standing in tins of ash. Every wall and pillar is where his is; what stood for each is laid aside, never taken out, and is still what the player walks against.
+     The light of the fire was followed once over all of it, and goes up and down with the flames (fire.mjs), which are fire: whoever turns `fireLight` down, a scene or an ending, turns all of it down */
+  let FIRE = null, DECKLIT = null, BURNLIT = null; const emberBed = [], FIRE_T = { t: 0 }, FULL = 14;
+  if (ctx.props && ctx.props.told.on && ctx.props.place) { const PR = ctx.props, OLD = /^props:(stonetable|letterbox|batten|conduit|pipe):/, was = () => { const L = [deckFloor, deckCeil, deckBack]; for (const o of world.children) if (o.isMesh && (o.geometry === deckPillar || OLD.test(o.name))) L.push(o); offering.traverse(o => { if (o.isMesh && o !== drum && o !== ash && !jossTips.includes(o) && !/^place:|^props:/.test(o.name) && (o.parent !== offering || o === mat)) L.push(o); }); return L; };
+    const how = { sun: [0, 1, 0], gain: 0.95, power: 0, top: 1.0 }, lit = (U) => { U.hour({ amb: [0.38, 0.39, 0.42], sun: 0, night: 1.1, lamps: 1 }); U.fireFull = U.nk.value; }; PR.place(world, 'ph_deck', { ...how, nightTop: [0.38, 2.8], nightTint: [1.06, 0.94, 0.62], light: ['ph_decka', 'ph_deckb'], night: ['ph_deckan', 'ph_deckbn'], shade: 'ph_decks', env: 'ph_deckenv', with: was, then: (g, U) => { g.position.y = -0.008; g.updateMatrixWorld(true); lit(U); DECKLIT = U; grounded.position.y = 0.008; grounded.updateMatrixWorld(true); } });
+    const B = new THREE.Group(); B.name = 'burner'; B.position.y = -0.45; drum.add(B); PR.place(B, 'ph_burner', { ...how, nightTop: [8.0], still: false, light: ['ph_burnera'], night: ['ph_burneran'], shade: 'ph_burners', env: 'ph_burnerenv', with: () => [{ traverse: (f) => f(drum) }, ash], then: (g, U) => { lit(U); BURNLIT = U; g.traverse(o => { if (/^place:ember/.test(o.name)) emberBed.push(o); }); } });
+    if (PR.fire) { FIRE = PR.fire(drum, { at: [0, 0.27, 0], h: 1.9, gain: 0.66, light: fireLight, full: FULL, clock: () => FIRE_T.t, burst: () => Math.max(0, Math.min(1, ((embers.material.size || 0.075) - 0.075) / 0.38)) }); if (FIRE) embers.material.visible = false; } }
+
     /* ================================================================== */
     /* THE PROLOGUE SET (v6.4) — chapter 1's opening film lives here.       */
     /* Three memory POCKETS forty-four metres off the playable world, each   */
@@ -1235,7 +1244,7 @@
         for (let j = 0; j < 3; j++) { for (let i = 0; i < 6; i++) { const x = -8 + 16 / 6 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); A.push([x, y, -10.86]); if ((i * 5 + j * 3) % 7 === 2) U.push([x + 0.95, y - 0.98, -10.72]); } for (let i = 0; i < 4; i++) { const z = -6.5 + 2.5 * (i + 0.5), y = 2.9 + 7.6 / 3 * (j + 0.56); B.push([11.86, y, z, -Math.PI / 2]); if ((i * 3 + j * 5) % 7 === 1) V.push([11.72, y - 0.98, z + 0.9, -Math.PI / 2]); } }
         ctx.props.put(P3, [1.54, 1.26, 0.2], A, 'window', how); ctx.props.put(P3, [1.45, 1.26, 0.2], B, 'window', how); ctx.props.put(P3, [0.8, 0.66, 0.36], [...U, ...V], 'aircon', { fog: false }); });
       /* THE SUN ON IT (v35.0, Chad's R319: "too bare and flat"): the slide, the swings, the dome, the trees and the boy throw their shades, over the apron he walks along and the mat beyond it, from where his own light for this noon stands */
-      if (ctx.props && ctx.props.sun) sunP[2] = ctx.props.sun(P3, { way: STAGED ? [-6, 17, 8] : [5, 17, 8], dark: 0.44, tall: 1.4, men: () => [boy], skip: () => STAGED, trees: STAGED ? [] : [[4.3, 3.1, 5.2, 2.3], [-3.2, 3.5, 5.6, 2.5], [9.2, 3.6, 5.6, 2.6]], on: [{ at: [-8, 0.12, -0.55], u: [16, 0, 0], v: [0, 0, 2.45], px: 2048, edge: 0.004, soft: 0.045 }, { at: [-9, 0.03, -9.9], u: [18, 0, 0], v: [0, 0, 9.2], px: 2048, edge: 0.004, soft: 0.04 }] });
+      if (ctx.props && ctx.props.sun) sunP[2] = ctx.props.sun(P3, { way: STAGED ? [-6, 17, 8] : [5, 17, 8], dark: 0.44, tall: 1.4, men: () => [boy], skip: () => STAGED, trees: STAGED ? [] : [[4.3, 3.1, 5.2, 2.3], [-3.2, 3.5, 5.6, 2.5], [9.2, 3.6, 5.6, 2.6]], on: [{ at: [-8, 0.12, -0.55], u: [16, 0, 0], v: [0, 0, 2.45], px: 2048, edge: 0.004, soft: 0.16 }, { at: [-9, 0.03, -9.9], u: [18, 0, 0], v: [0, 0, 9.2], px: 2048, edge: 0.004, soft: 0.16 }] });
       memLight(P3, 0xfff2dc, 70.0, 80, 1.0, 5.0, 17.0, 8.0);    // the sun, high and behind the lens
       memLight(P3, 0x9fc4ff, 30.0, 60, 1.0, -6.0, 12.0, -6.0);  // the sky
       memLight(P3, 0xffe8c0, 5.0, 10, 1.4, -1.2, 1.4, 1.6);     // bounce off the apron onto him
@@ -1665,15 +1674,19 @@
     function updateFire(t) {
       // during a cutscene the timeline owns the fire, so a scene can kill it
       // or knock it over without this fighting it every frame
-      const fl = 0.75 + Math.sin(t * 11.3) * 0.14 + Math.sin(t * 27.7) * 0.09
-                 + Math.random() * 0.08;
+      const fl = FIRE ? 0.79 * FIRE.level(t) : 0.75 + Math.sin(t * 11.3) * 0.14 + Math.sin(t * 27.7) * 0.09
+                 + Math.random() * 0.08;      // (the fire as it is leaps at its own hours, about the same middle)
+      FIRE_T.t = t;
       if (getState() !== 'cine') {
         fireLight.intensity = 14 * fl;
         ash.material.color.setHSL(0.045, 1, 0.35 + fl * 0.16);
       }
       jossTips.forEach((tp, i) => {
+        if (DECKLIT) { tp.scale.setScalar(0.42); tp.material.color.setHSL(0.022, 1, 0.40 + Math.sin(t * 3 + i) * 0.12); } else      // (a real stick's tip: small, and red)
         tp.material.color.setHSL(0.04, 1, 0.42 + Math.sin(t * 3 + i) * 0.1);
       });
+      for (const U of [DECKLIT, BURNLIT]) if (U) U.nk.value = U.fireFull * fireLight.intensity / FULL;
+      for (const o of emberBed) o.visible = ash.visible;
     }
 
     /* Smoke and embers walk an array and re-upload a buffer, so the engine

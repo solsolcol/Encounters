@@ -135,7 +135,7 @@
           void far;
           /* THE SUN ON THE ROAD OUT (Chad's R316, R319): morning, high on the right: the trees' shade lies across the tarmac in patches, and the lamps', the gate's and the hedge's */
           road.material.color.set(0xb0a478); road.material.roughness = 0.95;      /* (31 Dec 2026: 0xb9bcc0 came out violet under this morning's sky; his road is a warm dark brown there: held to it by measure) */
-          if (ctx.props.sun) ctx.props.sun(ord, { way: ORD_SUN, dark: 0.44, fog: false, trees: [[8.5, 1.0, 7.5, 4.0]], skip: (o) => o === boom || o.parent === boom, on: [{ at: [-8, 0.01, -34], u: [16, 0, 0], v: [0, 0, 42], px: 2048, edge: 0.0, soft: 0.05, dark: 1 }, { at: [-8, 0.01, -76], u: [16, 0, 0], v: [0, 0, 42], px: 1024, edge: 0.0 }] });
+          if (ctx.props.sun) ctx.props.sun(ord, { way: ORD_SUN, dark: 0.36, fog: false, trees: [[8.5, 1.0, 7.5, 4.0]], skip: (o) => o === boom || o.parent === boom, on: [{ at: [-8, 0.01, -34], u: [16, 0, 0], v: [0, 0, 42], px: 2048, edge: 0.0, soft: 0.28, dark: 1 }, { at: [-8, 0.01, -76], u: [16, 0, 0], v: [0, 0, 42], px: 1024, edge: 0.0, soft: 0.28 }] });
         });
         root.userData.boom = boom;
       }

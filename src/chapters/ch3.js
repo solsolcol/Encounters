@@ -407,7 +407,7 @@
       lawn(-110, -LX, -12, 110); lawn(LX, 110, -12, 110); lawn(-LX, LX, LZ, 110);
       const edge = (w, d, x, z) => { const k = new THREE.Mesh(new THREE.BoxGeometry(w, 0.15, d), matKerb); k.position.set(x, 0.055, z); k.receiveShadow = true; world.add(k); }; edge(0.16, LZ + 12, -LX, (LZ - 12) / 2); edge(0.16, LZ + 12, LX, (LZ - 12) / 2); edge(LX * 2 + 0.16, 0.16, 0, LZ);
       /* THE SUN ON THE CAR PARK (Chad's R319, of episode 2's square: "too bare and flat"; it was as true of this one): every chair, pole, lantern and guy rope throws its shade on the tarmac, the tent its own, its cloth letting a little of the light through */
-      if (PR.sun) PR.sun(world, { way: [16, 26, 12], dark: 0.44, thin: (o, m) => (m === matCanvas ? 0.30 : o.isInstancedMesh ? 0.62 : 1), trees: [[15.0, 19.0, 7.4, 4.6], [-9.0, 24.5, 7.8, 5.0]], on: [{ at: [-22, 0, -7], u: [44, 0, 0], v: [0, 0, 35], px: 2048, edge: 0.03, soft: 0.05 }] });
+      if (PR.sun) PR.sun(world, { way: [16, 26, 12], dark: 0.38, thin: (o, m) => (m === matCanvas ? 0.30 : o.isInstancedMesh ? 0.62 : 1), trees: [[15.0, 19.0, 7.4, 4.6], [-9.0, 24.5, 7.8, 5.0]], on: [{ at: [-22, 0, -7], u: [44, 0, 0], v: [0, 0, 35], px: 2048, edge: 0.03, soft: 0.18 }] });
       PR.far(world, { seed: 61, gain: 1.0, at: [0, 6], blocks: [[-98, 8, face(-98, 8), { w: 84, h: 31 }], [-84, 92, face(-84, 92), { w: 84, h: 34, rear: true }], [100, 26, face(100, 26), { w: 84, h: 31, rear: true }], [70, 104, face(70, 104), { w: 84, h: 31 }], [-70, -84, 0.7, { w: 84, h: 34, rear: true }], [76, -92, -0.6, { w: 84, h: 36 }]],
         rows: [{ from: [-52, -14], to: [-46, 42], n: 9, h: [9, 13], deep: 8 }, { from: [48, -14], to: [46, 46], n: 9, h: [9, 13], deep: 8 }, { from: [-44, 56], to: [44, 60], n: 13, h: [9, 14], deep: 9 }] });
       PR.put(world, [0.24, 7.2, 0.24], [[-12.45, 3.69, 4.2, 0], [-12.45, 3.69, 26, 0], [12.45, 3.69, 12.4, Math.PI], [12.45, 3.69, 32.5, Math.PI]], 'lamppost', { arm: 1.5 });
@@ -872,6 +872,11 @@
     brazLight.position.set(BRAZ.x, 1.05, BRAZ.z);
     scene.add(brazLight);
     owned.push(brazLight);
+    /* "Chapter 1's burner idiom exactly": so it is chapter 1's burner as that chapter has it now (1 Jan 2027, Chad's R396), by day (masters/up/ch1/deck, BURNER=1 DAY=1): the steel drum with its hatch and its holes, and a fire that is fire, as bright as its lamp is; the old drum, its ash and its mouth are laid aside under it */
+    let BRAZFIRE = null;
+    if (ctx.props && ctx.props.told.on && ctx.props.place) { const PR = ctx.props, pot = new THREE.Group(); pot.name = 'burner'; pot.rotation.y = -1.15; brazier.add(pot); let U1 = null;
+      PR.place(pot, 'ph_burnday', { sun: [16, 26, 12], gain: 0.95, power: 1.7, top: 1.0, nightTop: [8.0], light: ['ph_burndaya'], night: ['ph_burndayan'], shade: 'ph_burndays', env: 'ph_burndayenv', with: () => [{ traverse: (f) => [drum, ash, mouth].forEach(f) }], then: (g, U) => { U.hour({ amb: [1, 1, 1], sun: 0, night: 0.9, lamps: 1 }); U1 = U; U.full = U.nk.value; } });
+      if (PR.fire) BRAZFIRE = PR.fire(pot, { at: [0, 0.72, 0], h: 1.9, gain: 0.66, light: brazLight, full: 2.8, follow: (k) => { if (U1) U1.nk.value = U1.full * k; } }); }
 
     /* ================================================================== */
     /* THE PAPER TABLE, AND THE AUNTIE AT IT                              */
@@ -2560,7 +2565,7 @@
       const fl = 0.86 + Math.sin(t * 7.3) * 0.09 + Math.sin(t * 19.1) * 0.05;
       if (getState() !== 'cine') {
         fireLight.intensity = 3.4 * fl;
-        brazLight.intensity = 2.8 * (0.82 + Math.sin(t * 5.1) * 0.14 + Math.random() * 0.05);
+        brazLight.intensity = 2.8 * (BRAZFIRE ? 0.84 * BRAZFIRE.level(t) : 0.82 + Math.sin(t * 5.1) * 0.14 + Math.random() * 0.05);
         mouth.material.color.setHSL(0.045, 1, 0.40 + fl * 0.13);
         for (const f of flames) f.scale.y = 0.86 + fl * 0.3;
       }

@@ -366,7 +366,7 @@
       const fl = 0.86 + Math.sin(t * 7.3) * 0.09 + Math.sin(t * 19.1) * 0.05;
       if (getState() !== 'cine') {
         fireLight.intensity = 3.4 * fl;
-        brazLight.intensity = 2.8 * (0.82 + Math.sin(t * 5.1) * 0.14 + Math.random() * 0.05);
+        brazLight.intensity = 2.8 * (BRAZFIRE ? 0.84 * BRAZFIRE.level(t) : 0.82 + Math.sin(t * 5.1) * 0.14 + Math.random() * 0.05);
         mouth.material.color.setHSL(0.045, 1, 0.40 + fl * 0.13);
         for (const f of flames) f.scale.y = 0.86 + fl * 0.3;
       }

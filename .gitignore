@@ -193,3 +193,7 @@ masters/v35.0/src/**
 !masters/v35.0/src/*/
 !masters/v35.0/src/jobs.json
 masters/v35.0/src/**/*.lock
+
+# (chapter 1's offerings as they came from Meshy: on the sources branch, tools/srcbackup.py)
+masters/up/ch1/deck/src/*.glb
+masters/up/ch1/deck/src/*.png

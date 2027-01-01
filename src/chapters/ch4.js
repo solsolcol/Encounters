@@ -1115,11 +1115,11 @@
       const scatter = new THREE.InstancedMesh(noteGeo, noteMat, xf.length);
       scatter.frustumCulled = false;
       xf.forEach((m, i) => scatter.setMatrixAt(i, m));
-      mem1.add(scatter);
+      mem1.add(scatter); scatter.userData.stays = 1;
       // the heap: chapter 1 puts it a step to the burner's side
       const heap = new THREE.Group();
       heap.position.set(0.95, 0, 1.25);
-      mem1.add(heap);
+      mem1.add(heap); heap.userData.stays = 1;
       const heapGeo = new THREE.BoxGeometry(0.30, 0.009, 0.18);
       const HEAP_R = 0.40;
       for (let i = 0; i < 24; i++) {
@@ -1133,6 +1133,13 @@
     const mem1Light = new THREE.PointLight(0xff7a26, 0, 7.5, 1.5);
     mem1Light.position.set(0.0, 1.1, 0.2);
     mem1.add(mem1Light);
+    /* THE SAME NIGHT AS CHAPTER 1 HAS IT NOW (1 Jan 2027, Chad's R396: "During the later flashbacks to this scene, make sure those flashbacks are also updated to this new look as well, for the burner and the offerings"): what stands within seven metres of the burner there (masters/up/ch1/deck, NEAR=1), the same drum, the same fire, where the drum of this memory stands; the notes on the floor and their heap are his.
+       All of it lives by the light the film turns up and down; what stood for it is laid aside, and drawn again if a file does not come */
+    if (ctx.props && ctx.props.told.on && ctx.props.place) { const PR = ctx.props, deck = new THREE.Group(), pot = new THREE.Group(), LIT = [], was = mem1.children.filter(o => !o.isLight && !o.userData.stays); deck.position.set(1.2, -0.008, 7.7); pot.position.set(0, 0, 0.2); mem1.add(deck, pot);
+      const how = { sun: [0, 1, 0], gain: 0.95, power: 0, top: 1.0, fog: false }, lit = (U) => { U.hour({ amb: [0.30, 0.31, 0.34], sun: 0, night: NIGHT1, lamps: 1 }); U.full = U.nk.value; U.nk.value = 0; LIT.push(U); }, NIGHT1 = 0.9;
+      PR.place(deck, 'ph_mem1', { ...how, nightTop: [0.38, 2.8], nightTint: [1.06, 0.94, 0.62], light: ['ph_mem1a', 'ph_mem1b'], night: ['ph_mem1an', 'ph_mem1bn'], shade: 'ph_mem1s', env: 'ph_mem1env', with: () => was, then: (g, U) => { lit(U); for (const o of mem1.children) if (o.userData.stays) { o.position.y += 0.008; o.updateMatrixWorld(true); } } });
+      PR.place(pot, 'ph_burner', { ...how, nightTop: [8.0], light: ['ph_burnera'], night: ['ph_burneran'], shade: 'ph_burners', env: 'ph_burnerenv', then: (g, U) => lit(U) });
+      if (PR.fire) PR.fire(pot, { at: [0, 0.72, 0], h: 1.9, gain: 0.66, light: mem1Light, full: 3.0, follow: (k) => { for (const U of LIT) U.nk.value = U.full * k; } }); }
 
     /* MEM2 · CHAPTER 2's bedroom, rebuilt to its own recipe: the bed with
        its dark frame, pale mattress, slate blanket and pillow; the wall a
