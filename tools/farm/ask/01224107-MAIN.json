@@ -1,0 +1,15 @@
+{
+ "id": "01224107-MAIN",
+ "by": "MAIN",
+ "commit": "fe74414cf59f1bb9a88d1a47848aabbb07eef464",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "holes2 e5c2",
+   "run": "HOLE=1 AS=1 ENC_DIST=$PWD/dist node tools/place/see.mjs e5c2 $RUNNER_TEMP/h opening=4.3,11.0,17.5,21.8 turn=5.3,19.3,25.1,30.8,38.9 call=1.2,3.8,7.5,14.0,21.2,29.6,35.7,40.3,44.9,49.6,53.4,59.2,67.3 teach=1.8,7.4,17.8,25.5,31.4,36.8,41.6,45.4,52.3,57.2 A=1.2,2.6,4.6,9.1,17.4,25.4,32.0,36.5,44.0 B=3.6,11.4,19.6,34.3,44.6 C=2.8,6.6,8.6,13.1,18.6,23.7,32.3,36.4,40.7,47.6 D=5.2,12.8,16.2,18.7,23.6,33.1,37.8,46.6,66.0 phase:=0,1,2,3 > $FARM_OUT/h.txt 2>&1; python3 tools/place/holes.py $FARM_OUT/h.txt",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
