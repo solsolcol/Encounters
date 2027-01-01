@@ -1,0 +1,15 @@
+{
+ "id": "01223937-MAIN",
+ "by": "MAIN",
+ "commit": "fe74414cf59f1bb9a88d1a47848aabbb07eef464",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "test hosted 310b",
+   "run": "node runtests.mjs hosted",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
