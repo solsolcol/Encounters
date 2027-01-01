@@ -1,0 +1,15 @@
+{
+ "id": "01221541-MAIN",
+ "by": "MAIN",
+ "commit": "f7a51220ced493d4ddc829cd6c300686b948cbf8",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "test restart 310",
+   "run": "node runtests.mjs restart",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
