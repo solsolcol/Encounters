@@ -1149,7 +1149,7 @@
     }
 
     /* (v35.0: the hour on the block across the square: 1 the film's morning, 0 the evening he falls in on, by the corridor lamps) */
-    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.27, 0.33, 0.49], sun: 0, night: 0.95, lamps: 1.0 }); };
+    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.036, 0.044, 0.066], sun: 0, night: 0.95, lamps: 1.0 }); };
     /* --------------------------------------------- THE PARADE SQUARE (v9.2)
        Chad: "instead of falling in at the yellow line at the balcony, i want
        everyone to fall in at the parade square with the carpark type ground.
@@ -1228,7 +1228,7 @@
       /* THE BLOCK AS IT REALLY IS (30 Dec 2026, Chad's R320: "i think you made the bmtc building look too old. I suggest you compare to some real photos"): five floors of open corridors, clean cream, yellow frames, red tiles (masters/up/e2c1/tekong/camp.py), in the old one's place, which stays solid behind it.
          Two lights: the film's morning, and the evening he falls in on, by its own corridor lamps */
       const old5 = world.children.slice(n5);
-      if (ctx.props && ctx.props.place) ctx.props.place(world, 'ph_tkcamp', { light: ['ph_tkcampa'], night: ['ph_tkcampan'], shade: 'ph_tkcamps', env: 'ph_tkcampenv', sun: SUN_S, gain: 0.95, power: 1.9, top: 2.2, nightTop: 0.78, with: () => old5, then: (g, U) => { campU = U; campHour(sunNow); } });
+      if (ctx.props && ctx.props.place) ctx.props.place(world, 'ph_tkcamp', { light: ['ph_tkcampa'], night: ['ph_tkcampan'], shade: 'ph_tkcamps', env: 'ph_tkcampenv', sun: SUN_S, gain: 1.0, power: 1.46, top: 1.7, nightTop: 0.78, with: () => old5, then: (g, U) => { campU = U; campHour(sunNow); } });
       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;
       world.add(gr);
@@ -2246,7 +2246,7 @@
       const real = { ferry: 0, gate: 0, square: 0 }, laid = (root, key, name, stays, how) => PR.place && PR.place(root, key, { sun: how.sun, shade: key + 's', fog: false, ...how, with: () => root.children.filter(o => { if (inRack.includes(o)) return true; if (o.isLight || /^dress:/.test(o.name) || stays.test(o.name)) return false; let men = false; o.traverse(q => { if (q.isSkinnedMesh || q !== o && stays.test(q.name)) men = true; });      /* (a group that holds the sea or the sky stays too) */ return !men && !(how.keep && how.keep(o)); }), then: () => { real[name] = 1; if (how.lamps) root.children.forEach(o => { if (o.isLight) o.intensity *= how.lamps; }); } });
       laid(ferryRoot, 'ph_tkferry', 'ferry', /^props:(sea|dome|afloat|duffel|satchel)\b/, { light: ['ph_tkferrya'], env: 'ph_tkferryenv', sun: [0.84, 0.34, 0.44], gain: 0.80, power: 1.8, top: 4.3, lamps: 0.5, keep: (o) => o.isMesh && [matHull, matHullLow].includes(o.material) });
       laid(jettyRoot, 'ph_tkgate', 'gate', /^props:(sea|dome|afloat|duffel|leaves|fartree|shade)\b|^trees/, { light: ['ph_tkgatea'], env: 'ph_tkgateenv', sun: SUN_J, gain: 0.76, power: 1.8, top: 5.6 });
-      laid(paradeRoot, 'ph_tksq', 'square', /^props:(dome|duffel|leaves|fartree|shade|pullup)\b|^trees/, { light: ['ph_tksqa', 'ph_tksqb'], env: 'ph_tksqenv', sun: SUN_P, gain: 0.95, power: 2.0, top: 2.2, keep: (o) => sqFlags.some(f => f.mesh === o) });
+      laid(paradeRoot, 'ph_tksq', 'square', /^props:(dome|duffel|leaves|fartree|shade|pullup)\b|^trees/, { light: ['ph_tksqa', 'ph_tksqb'], env: 'ph_tksqenv', sun: SUN_P, gain: 1.0, power: 1.46, top: 1.7, keep: (o) => sqFlags.some(f => f.mesh === o) });
       /* THEIR BAGS ARE BAGS (Chad's R323, R325: "better to replace them with real models"; "Get the free models first"): a sports holdall, a canvas duffel, a backpack, each by its maker (src/props/credits.json), where the ones drawn by code lay, lit as the place is lit */
       if (PR.dress && PR.stood) { const NAVY = 0x3a4a72, BLACK = 0x3a3b40, RED = 0xa03a34, OLIVE = 0x6f7450, GREY = 0xb9bcc0, B = { s: 'ph_bagsport', d: 'ph_bagduffel', p: 'ph_bagpack' };
         const bags = (root, L, light) => { const was = root.children.filter(o => /^props:(duffel|satchel)\b/.test(o.name)); const q = PR.dress(root, L.map(([k, x, y, z, turn, size, tint]) => [B[k], x, y, z, turn + (k === 'p' ? 0 : Math.PI / 2), k === 'p' ? { h: size, tint } : { d: size, tint }])); if (q) q.then(R => { const M = (R || []).flat().filter(Boolean); if (!M.length) return; for (const m of M) PR.stood(m, { ...light, fog: false }); PR.aside(was); }); };

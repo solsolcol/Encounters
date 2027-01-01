@@ -390,7 +390,7 @@
       // v14.5: the push-up pair, bodies along x from the feet at x 11.0, and the corporal over them
       out.push(new THREE.Box3(new THREE.Vector3(9.35, 0, PUSH[0].z - 0.45), new THREE.Vector3(11.5, 1.40, PUSH[PUSH.length - 1].z + 0.45)));
       out.push(new THREE.Box3(new THREE.Vector3(CORP.x - 0.40, 0, CORP.z - 0.40), new THREE.Vector3(CORP.x + 0.40, 1.8, CORP.z + 0.40)));
-      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-6.9, 0, -7.9), new THREE.Vector3(-5.3, 1.0, -7.2)), new THREE.Box3(new THREE.Vector3(5.6, 0, -7.9), new THREE.Vector3(7.5, 1.0, -7.1)), new THREE.Box3(new THREE.Vector3(-14.9, 0, -5.9), new THREE.Vector3(-13.9, 1.2, -3.4)));      // (v35.0, R316: the stores by the wall and the lorries)
+      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-6.9, 0, -7.9), new THREE.Vector3(-5.3, 1.0, -7.2)), new THREE.Box3(new THREE.Vector3(7.2, 0, -7.9), new THREE.Vector3(9.2, 1.0, -7.1)), new THREE.Box3(new THREE.Vector3(-14.9, 0, -5.9), new THREE.Vector3(-13.9, 1.2, -3.4)));      // (v35.0, R316: the stores by the wall and the lorries)
       return out;
     }
     function dispose() {

@@ -356,7 +356,8 @@
   "ph_biza",
   "ph_bizb",
   "ph_off",
-  "ph_row"
+  "ph_row",
+  "ph_dep"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",

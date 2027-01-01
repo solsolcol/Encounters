@@ -179,7 +179,7 @@
     }
 
     /* (v35.0: the hour on the block across the square: 1 the film's morning, 0 the evening he falls in on, by the corridor lamps) */
-    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.27, 0.33, 0.49], sun: 0, night: 0.95, lamps: 1.0 }); };
+    let sunNow = 0, campU = null; const campHour = (k) => { if (campU) campU.hour(k > 0.02 ? { amb: [k, k, k], sun: k, night: 0, lamps: 0.55 } : { amb: [0.036, 0.044, 0.066], sun: 0, night: 0.95, lamps: 1.0 }); };
     /* --------------------------------------------- THE PARADE SQUARE (v9.2)
        Chad: "instead of falling in at the yellow line at the balcony, i want
        everyone to fall in at the parade square with the carpark type ground.
@@ -258,7 +258,7 @@
       /* THE BLOCK AS IT REALLY IS (30 Dec 2026, Chad's R320: "i think you made the bmtc building look too old. I suggest you compare to some real photos"): five floors of open corridors, clean cream, yellow frames, red tiles (masters/up/e2c1/tekong/camp.py), in the old one's place, which stays solid behind it.
          Two lights: the film's morning, and the evening he falls in on, by its own corridor lamps */
       const old5 = world.children.slice(n5);
-      if (ctx.props && ctx.props.place) ctx.props.place(world, 'ph_tkcamp', { light: ['ph_tkcampa'], night: ['ph_tkcampan'], shade: 'ph_tkcamps', env: 'ph_tkcampenv', sun: SUN_S, gain: 0.95, power: 1.9, top: 2.2, nightTop: 0.78, with: () => old5, then: (g, U) => { campU = U; campHour(sunNow); } });
+      if (ctx.props && ctx.props.place) ctx.props.place(world, 'ph_tkcamp', { light: ['ph_tkcampa'], night: ['ph_tkcampan'], shade: 'ph_tkcamps', env: 'ph_tkcampenv', sun: SUN_S, gain: 1.0, power: 1.46, top: 1.7, nightTop: 0.78, with: () => old5, then: (g, U) => { campU = U; campHour(sunNow); } });
       const gr = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matGrass);
       gr.rotation.x = -Math.PI / 2; gr.position.set(56, -0.05, 0); gr.receiveShadow = true;
       world.add(gr);

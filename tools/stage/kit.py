@@ -307,7 +307,9 @@ def card():
     """a graphics card where there is one (the rented one: tools/gpu/pod.py); else the processor, as ever"""
     try:
         pr = bpy.context.preferences.addons['cycles'].preferences
-        for kind in ('OPTIX', 'CUDA'):
+        try: old = int(__import__('subprocess').check_output(['nvidia-smi', '--query-gpu=driver_version', '--format=csv,noheader'], text=True).split('.')[0]) < 570      # (1 Jan 2027: under driver 550 Blender 5.2's OptiX program would not build: nothing was lit, nothing was said, and a whole camp came home black)
+        except Exception: old = False
+        for kind in (('CUDA',) if old else ('OPTIX', 'CUDA')):
             pr.compute_device_type = kind; pr.refresh_devices(); on = [x for x in pr.devices if x.type == kind]
             if on: [setattr(x, 'use', x.type == kind) for x in pr.devices]; bpy.context.scene.cycles.device = 'GPU'; return kind
     except Exception as e: print('no card:', str(e)[:90])

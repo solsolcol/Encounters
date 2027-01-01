@@ -22,7 +22,7 @@ place('e2c5', (0, 0, 0), things=[
     ('extinguisher', 11.05, 0.92, 7.37, 180, 0.54), ('extinguisher', -1.02, 0.92, 7.37, 180, 0.54), ('palmpot', 11.45, 0, 6.82, 30, 1.75), ('elbox', 4.35, 0.55, 7.38, 90, 1.5),
     ('wooden_military_crate', 6.05, 0, 7.12, 0, 0.46), ('wooden_military_crate', 6.0, 0.46, 7.12, 3, 0.46), ('ammo_box', 5.72, 0.92, 7.1, 80, 0.19), ('ammo_box', 5.95, 0.92, 7.13, 96, 0.19), ('metal_jerrycan_green', 5.1, 0, 7.18, 175, 0.48), ('metal_jerrycan_green', 4.98, 0, 6.96, 188, 0.48),
     ('industrial_pastic_container', -0.45, 0, 7.06, 90, 0.42), ('industrial_pastic_container', -0.47, 0.42, 7.06, 87, 0.42), ('hand_truck', -1.75, 0, 7.02, 180, 1.35),
-    ('palmpot', 19.85, 0, 1.75, 0, 2.15), ('palmpot', 19.85, 0, 6.15, 140, 2.0), ('exterior_aircon_unit', 20.4, 2.95, -5.6, -90, 0.93), ('wheelbin', 19.75, 0, 9.5, -90, 1.12), ('carvan', 18.2, 0, -9.2, 90, 1.96)])
+    ('palmpot', 19.85, 0, 1.75, 0, 2.15), ('palmpot', 19.85, 0, 6.15, 140, 2.0), ('exterior_aircon_unit', 20.55, 3.82, -6.5, -90, 0.84), ('wheelbin', 19.75, 0, 9.5, -90, 1.12), ('carvan', 18.2, 0, -9.2, 90, 1.96)])
 
 # ---- episode 5, chapter 1: her living room: the long bare wall behind the sofa (z -2.9) with pictures on it, a rug before it
 place('e5c1', (0, 0, 0), things=[

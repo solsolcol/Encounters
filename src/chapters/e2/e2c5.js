@@ -225,7 +225,7 @@
     const world = new THREE.Group();
     scene.add(world);
 
-    const walls = [], solids = [];
+    const walls = [], solids = [], STAY9 = [];      // (STAY9: what goes on being drawn once the modelled camp stands: signs, papers, the flag, the fence)
     const box = (w, h, d, x, y, z, mat, parent = world) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
       m.position.set(x, y, z); m.castShadow = !LOW; m.receiveShadow = true;
@@ -369,12 +369,12 @@
            of this block, so this board was back-face culled and never once
            drawn (v14.1) */
         const nb = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.82), matBoard);
-        nb.position.set(1.35, 1.60, 0.52); nb.rotation.y = Math.PI; g.add(nb);
+        nb.position.set(1.35, 1.60, 0.52); nb.rotation.y = Math.PI; g.add(nb); STAY9.push(nb);
         const N9 = [box(1.5, 0.06, 0.34, 0.4, 0.44, -1.15, matWood, g), box(1.5, 0.44, 0.34, 0.4, 0.22, -1.15, matFrame, g)]; solids.push(N9[1]);
         if (ctx.props) ctx.props.put(g, [1.5, 0.47, 0.36], [[0.4, 0.235, -1.15]], 'bench', { with: N9, paint: { ply: matWood } });
         // the clearance form, face up on the counter
         const fm = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.42), matForm);
-        fm.rotation.x = -Math.PI / 2; fm.position.set(-0.55, 1.035, -0.10); g.add(fm);
+        fm.rotation.x = -Math.PI / 2; fm.position.set(-0.55, 1.035, -0.10); g.add(fm); STAY9.push(fm);
       }
       return g;
     }
@@ -430,7 +430,7 @@
     /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") A CAMP IN USE: the armskote's two green blocks are its crates, with ammunition boxes and jerrycans about; stores by the lorries; pipes, a condenser and a hose on the walls; past the fence the island's trees where the ground ran out to a bare line. Real, scanned things (Poly Haven, CC0). Nothing of his is moved or gone */
     if (ctx.props && ctx.props.told.on) { const PR = ctx.props, W2 = solids.slice(-2), Q = Math.PI / 2, N = -7.99;
       PR.dress(world, [['ph_old_military_crate', -6.0, 0, 6.4, 0.06, { w: 0.86, with: W2 }], ['ph_old_military_crate', -6.02, 0.36, 6.4, 3.09, { w: 0.84 }], ['ph_old_military_crate', -5.16, 0, 6.42, Math.PI + 0.04, { w: 0.80 }], ['ph_ammo_box', -5.34, 0.345, 6.40, 0.15, { h: 0.2 }], ['ph_ammo_box', -5.14, 0.345, 6.44, -0.1, { h: 0.2 }], ['ph_ammo_box', -4.95, 0.345, 6.40, 0.05, { h: 0.2 }],
-        ['ph_metal_jerrycan_green', -6.62, 0, -7.55, 0.1, { h: 0.46 }], ['ph_metal_jerrycan_green', -6.36, 0, -7.57, 0, { h: 0.46 }], ['ph_metal_jerrycan_green', -6.10, 0, -7.54, -0.12, { h: 0.46 }], ['ph_metal_jerrycan_green', -5.62, 0, -7.60, 1.4, { h: 0.46 }], ['ph_metal_tool_chest', -14.42, 0, -5.2, Q, { h: 0.9 }], ['ph_hand_truck', -14.36, 0, -3.9, 2.2, { h: 1.15 }], ['ph_old_military_crate', 6.2, 0, -7.50, 0.04, { w: 0.86 }], ['ph_old_military_crate', 6.24, 0.36, -7.52, -0.06, { w: 0.86 }], ['ph_plastic_crate_03', 7.02, 0, -7.55, 0.2, {}], ['ph_garden_hose_wall_mounted_01', 3.55, 0.95, N + 0.09, 0, { h: 0.5 }], ['ph_exterior_aircon_unit', -5.9, 2.05, N + 0.30, 0, { w: 0.86 }], ['ph_exterior_aircon_unit', 4.6, 4.70, N + 0.30, 0, { w: 0.86 }]]);
+        ['ph_metal_jerrycan_green', -6.62, 0, -7.83, 0.1, { h: 0.46 }], ['ph_metal_jerrycan_green', -6.36, 0, -7.84, 0, { h: 0.46 }], ['ph_metal_jerrycan_green', -6.10, 0, -7.82, -0.12, { h: 0.46 }], ['ph_metal_jerrycan_green', -5.62, 0, -7.84, 1.4, { h: 0.46 }], ['ph_metal_tool_chest', -14.42, 0, -5.2, Q, { h: 0.9 }], ['ph_hand_truck', -14.36, 0, -3.9, 2.2, { h: 1.15 }], ['ph_old_military_crate', 8.62, 0, -7.50, 0.04, { w: 0.86 }], ['ph_old_military_crate', 8.66, 0.36, -7.52, -0.06, { w: 0.86 }], ['ph_plastic_crate_03', 7.62, 0, -7.45, 0.2, {}], ['ph_garden_hose_wall_mounted_01', 3.55, 0.95, N + 0.09, 0, { h: 0.5 }], ['ph_exterior_aircon_unit', 5.95, 4.05, N + 0.49, 0, { w: 0.86 }], ['ph_exterior_aircon_unit', 7.05, 4.05, N + 0.49, 0, { w: 0.86 }]]);
       PR.put(world, [0.1, 7.0, 0.1], [[-14.0 + 3.0, 3.5, N + 0.16], [0.98, 3.5, N + 0.16], [5.35, 3.5, N + 0.16]], 'pipe', { paint: { pvc: 0xd9d3c0 } });
       /* THE SUN ON THE YARD (Chad's R319): late afternoon, low over the company line: its roof, its rails and whoever passed throw long shades over the tarmac */
       if (PR.sun) PR.sun(world, { way: [-20, 11, -14], dark: 0.42, on: [{ at: [-22, 0, -8], u: [44, 0, 0], v: [0, 0, 26], px: 2048, edge: 0.03, soft: 0.06 }] });
@@ -494,7 +494,7 @@
       const t = makeSign(THREE, cnv, text, w / h, bg, fg); signTex.push(t);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
         new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }));
-      m.position.set(x, y, z); m.rotation.y = ry; world.add(m);
+      m.position.set(x, y, z); m.rotation.y = ry; world.add(m); STAY9.push(m);
       return m;
     }
     // what each hatch IS, over it — the three counters the objective names
@@ -628,8 +628,8 @@
         const ft = fenceTex.clone(); ft.needsUpdate = true; ft.repeat.set(L / 2.4, 1); signTex.push(ft);
         const f = new THREE.Mesh(new THREE.PlaneGeometry(L, 2.4), fm.clone());
         f.material.map = ft;
-        f.position.set(GX + 1.0, 1.2, (z0 + z1) / 2); f.rotation.y = Math.PI / 2; world.add(f);
-        for (let z = z0; z <= z1 + 0.01; z += 3.0) box(0.07, 2.7, 0.07, GX + 1.0, 1.35, z, matFrame);
+        f.position.set(GX + 1.0, 1.2, (z0 + z1) / 2); f.rotation.y = Math.PI / 2; world.add(f); STAY9.push(f);
+        for (let z = z0; z <= z1 + 0.01; z += 3.0) STAY9.push(box(0.07, 2.7, 0.07, GX + 1.0, 1.35, z, matFrame));
         // the concertina: one helix along the top, a tube, never a torus per coil
         const pts = [];
         for (let i = 0; i <= L * 4; i++) {
@@ -637,7 +637,7 @@
           pts.push(new THREE.Vector3(GX + 1.0 + Math.cos(a) * 0.28, 2.72 + Math.sin(a) * 0.28, z0 + t));
         }
         const coil = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 3, 0.012, 3, false), matSteel);
-        world.add(coil);
+        world.add(coil); STAY9.push(coil);
       }
     }
 
@@ -657,6 +657,14 @@
       world.add(fm2);
       flags.push({ mesh: fm2, w: fw, base: geo.attributes.position.array.slice() });
     }
+
+    /* THE CAMP AS AN OLDER CAMP OF OURS REALLY IS (1 Jan 2027, Chad's R363, R391, R392: "it must be a total upgrade, even in buildings, floor, wall, environments, objects, props"; "Many chapters still look bad"): modelled from photographs of Guillemard Camp, the two-storey lines of Woodlands Camp and the Kranji stores
+       (masters/up/e2c5/depot/depot.py): the company line with its rooms set back behind open corridors, rails, washing and boots; the stores under their verandah, the rifles racked behind the armskote's bars, the shelves of the Q-store; the hall with its doors folded back on its floor and its stage; the blocks behind, the guardhouse; the apron with its drains,
+       bays and patches; its light followed once, at his hour. Each wall, hatch, post and door stands where it stood; what was drawn before stays behind it, undrawn, and nothing that moves, speaks or is read has changed */
+    if (ctx.props && ctx.props.place) { const stays = new Set([...STAY9, ...flags.map(f => f.mesh)]), mine = /^(place|dress|fill):|^props:(fartree|hosebox|extinguisher)\b/;
+      ctx.props.place(world, 'ph_dep', { light: ['ph_depa', 'ph_depb'], shade: 'ph_deps', env: 'ph_depenv', sun: [-20, 11, -14], warm: [1, 0.85, 0.62], gain: 1.16, power: 0.95, top: 1.7,
+        with: () => { const L = world.children.filter(o => o.isMesh && !stays.has(o) && !mine.test(o.name)); for (const g of [cArms, cStores, cOffice]) g.traverse(o => { if (o.isMesh && !stays.has(o)) L.push(o); }); return L; },
+        then: (g, U) => { U.amb.value.set(1.30, 1.22, 1.06); } }); }      // (the shade of the yard warmer and a little lighter, as he had it: worked out under a blue sky it read blue)
 
     /* BIRDS. Four mynahs' worth of dark specks turning over the camp — the
        cheapest thing in the chapter and the one that says the air is alive. */
@@ -1352,7 +1360,7 @@
       // v14.5: the push-up pair, bodies along x from the feet at x 11.0, and the corporal over them
       out.push(new THREE.Box3(new THREE.Vector3(9.35, 0, PUSH[0].z - 0.45), new THREE.Vector3(11.5, 1.40, PUSH[PUSH.length - 1].z + 0.45)));
       out.push(new THREE.Box3(new THREE.Vector3(CORP.x - 0.40, 0, CORP.z - 0.40), new THREE.Vector3(CORP.x + 0.40, 1.8, CORP.z + 0.40)));
-      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-6.9, 0, -7.9), new THREE.Vector3(-5.3, 1.0, -7.2)), new THREE.Box3(new THREE.Vector3(5.6, 0, -7.9), new THREE.Vector3(7.5, 1.0, -7.1)), new THREE.Box3(new THREE.Vector3(-14.9, 0, -5.9), new THREE.Vector3(-13.9, 1.2, -3.4)));      // (v35.0, R316: the stores by the wall and the lorries)
+      if (ctx.props && ctx.props.told.on) out.push(new THREE.Box3(new THREE.Vector3(-6.9, 0, -7.9), new THREE.Vector3(-5.3, 1.0, -7.2)), new THREE.Box3(new THREE.Vector3(7.2, 0, -7.9), new THREE.Vector3(9.2, 1.0, -7.1)), new THREE.Box3(new THREE.Vector3(-14.9, 0, -5.9), new THREE.Vector3(-13.9, 1.2, -3.4)));      // (v35.0, R316: the stores by the wall and the lorries)
       return out;
     }
     function dispose() {
