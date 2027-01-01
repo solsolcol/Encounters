@@ -4469,7 +4469,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     }
     const WAY = wayBy([[12.75, 18.75], [0.1, 18.75, 1.2], [0.1, 1.95 + HALLAT.z, 1.8], [0.05 + HALLAT.x, 1.95 + HALLAT.z, 0.7], [-0.45 + HALLAT.x, 1.45 + HALLAT.z, 0.3], [-0.45 + HALLAT.x, 0.86 + HALLAT.z]]);
     /* HIS WALK IN THREE PIECES, with a stand between the first two: off at the stop and along to the crossing; there he takes the telephone; over the road, in through the doors and down the hall; and, past the film's one cut to another place, round the corridor's corner to the shop's glass. `leg`: how far along the way he is at `t`, and how much of a walk it is: he sets off and stops over 0.7 s, or walks already (`run`) */
-    let HIM_KERB = 0, HIM_EDGE = 0, HIM_DOOR = 0, HIM_TURN = 0; for (let d = 0; d < WAY.len; d += 0.01) { const z = WAY.at(d)[1]; if (!HIM_KERB && z < 17.75) HIM_KERB = d; if (!HIM_EDGE && z < 5.4) HIM_EDGE = d; if (!HIM_DOOR && z < 1.5) HIM_DOOR = d; if (z < -12.0) { HIM_TURN = d; break; } }      // (where each picture of his walk finds him: at the kerb; at the far one, going up into the arcade; before the doors; before the corridor's corner)
+    let HIM_KERB = 0, HIM_EDGE = 0, HIM_DOOR = 0, HIM_TURN = 0; for (let d = 0; d < WAY.len; d += 0.01) { const z = WAY.at(d)[1]; if (!HIM_KERB && z < 17.5) HIM_KERB = d; if (!HIM_EDGE && z < 5.4) HIM_EDGE = d; if (!HIM_DOOR && z < 1.5) HIM_DOOR = d; if (z < -12.0) { HIM_TURN = d; break; } }      // (where each picture of his walk finds him: at the kerb; at the far one, going up into the arcade; before the doors; before the corridor's corner)
     function leg(t, t0, d0, d1, run) { const V = HIMT.v, E = 0.7, T = (d1 - d0) / V + (run ? E / 2 : E), u = t - t0; if (u <= 0) return [d0, run ? 1 : 0]; if (u >= T) return [d1, 0]; if (!run && u < E) return [d0 + V * u * u / (2 * E), u / E]; const r = T - u; return r < E ? [d1 - V * r * r / (2 * E), r / E] : [d0 + V * (run ? u : u - E / 2), 1]; }
     function himWay(t) {      // (the world's metres; `d`: how far he has walked; `go`: how much of a walk it is, 0 standing)
       if (t < HIMT.sit) return { sit: 1, x: FM.x + busRideX(t) + 0.64, z: FM.z + RIDE.z - 0.88, ry: -Math.PI / 2, d: 0, go: 0 };
@@ -4872,7 +4872,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
               MALLX.add(car); mallCars.push({ car, x0: c.x0, dir: c.dir, v: c.v, wait: c.wait, go: c.go, lo: BR.x0 + 4, hi: BR.x1 - 4 });
             });
           /* (v35.0, Chad's R332, R333: "Consider if your props all fit the singapore context": what drives by is what drives here: a taxi in our yellow at the crossing, the green double-decker, ordinary cars in the colours they are; each stands in the old one's place and goes where it goes) */
-          if (ctx.props && ctx.props.stood) { const K = { '-60': 'sedan', '-150': 'mpv', '-290': 'hatch', '-380': 'compact', '-575': 'sedan', 100: 'dd', 250: 'suv', 367: 'taxi', 590: 'van', 412: 'wagon', 610: 'taxi' }; mallCars.forEach((c) => { const k = K[c.x0] || 'sedan', f = 'ph_car' + k, q = ctx.props.dress(c.car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(R => { const L = (R || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { ctx.props.stood(m, { sun: FILM_MORN.key.slice(2), gain: 0.8, env: 'ph_gmcenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); } if (k === 'dd') c.car.userData.shade = { x: 6.5, z: 1.7, h: 4.4, box: [11.9, 4.3, 2.5] }; ctx.props.aside([c.car]); }); }); }
+          if (ctx.props && ctx.props.stood) { const K = { '-60': 'sedan', '-150': 'mpv', '-290': 'hatch', '-380': 'compact', '-575': 'sedan', 100: 'dd', 250: 'suv', 367: 'taxi', 590: 'van', 412: 'wagon', 610: 'taxi' }; mallCars.forEach((c) => { const k = K[c.x0] || 'sedan', f = 'ph_car' + k, q = ctx.props.dress(c.car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(R => { const L = (R || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { ctx.props.stood(m, { sun: FILM_MORN.key.slice(2), gain: 0.8, env: 'ph_gmcenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); } if (ctx.props.roll) ctx.props.roll(c.car, f, { only: (o) => o.name === 'dress:' + f });      /* (R387: what drives turns its wheels) */ if (k === 'dd') c.car.userData.shade = { x: 6.5, z: 1.7, h: 4.4, box: [11.9, 4.3, 2.5] }; ctx.props.aside([c.car]); }); }); }
         }).catch(e => { if (ctx.loadFail) ctx.loadFail('cars', e); else console.warn('e3c3: the film\'s cars did not load', e); });
 
         // ---- the people: two walking (on the film's clock), a woman on her suitcase by the coaches, an auntie at the stop
@@ -4920,7 +4920,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
           for (const e of [-1, 1]) { const g = new THREE.Group(); g.userData.side = e; fr.add(g); for (const [w, h, x, y] of [[0.045, 2.36, 0.0225, 1.19], [0.045, 2.36, 0.9775, 1.19], [0.91, 0.06, 0.5, 2.34], [0.91, 0.09, 0.5, 0.055]]) box(w, h, 0.035, e * x, y, 14.595, fm, g, false); plane(0.91, 2.21, gl, e * 0.5, 1.205, 14.60, 0, g); for (const y of [1.03, 1.09, 1.15]) plane(0.91, 0.012, fo, e * 0.5, y, 14.602, 0, g); slideLeaf.push(g); }
           ctx.props.stood(fr, { film: 1.25, sun: [0, 1, 0], gain: 1, power: 0.0001, env: 'ph_gmhallenv', up: [1.15, 1.12, 1.05], low: [0.62, 0.58, 0.52], vis: 0 }); }
         /* HIS BUS (R332): one of ours, on the old one's own plan (masters/up/e3c3/street/bus.py), with the light that falls in it; those who ride in it stay in their seats */
-        if (ctx.props && ctx.props.place) { const riders = (o) => { let sk = !!o.userData.stay; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; }; ctx.props.place(mallBusG, 'ph_sgbus', { light: ['ph_sgbusa'], shade: 'ph_sgbuss', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, power: POWER, top: 1.7 * LIFT, lamp: 1.0, still: false, with: () => mallBusG.children.filter(o => !riders(o)) }); }
+        if (ctx.props && ctx.props.place) { const riders = (o) => { let sk = !!o.userData.stay; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; }; ctx.props.place(mallBusG, 'ph_sgbus', { light: ['ph_sgbusa'], shade: 'ph_sgbuss', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, power: POWER, top: 1.7 * LIFT, lamp: 1.0, still: false, with: () => mallBusG.children.filter(o => !riders(o)), then: (g) => { if (ctx.props.roll) ctx.props.roll(mallBusG, 'ph_sgbus', { only: (o) => { for (let p = o; p; p = p.parent) if (p === g) return true; return false; } }); } }); }
         /* THE SUN ON BEACH ROAD (v35.0, Chad's R316, R319: "too bare and flat"): where his own light for this morning stands (FILM_MORN's key); every pole, rail, tree, sign, car and passer-by throws a shade, the bus the shade of a bus */
         if (ctx.props && ctx.props.sun) { mallBusG.userData.shade = { x: 6.5, z: 1.7, h: 3.3, box: [12.0, 2.95, 2.5] }; const of = (c) => { c.userData.shade = c.userData.shade || { x: 2.5, z: 1.2, h: 1.6 }; return c; };
           ctx.props.sun(MALLX, { way: FILM_MORN.key.slice(2), dark: street ? 0.46 : 0.40, fog: true, folk: true, men: () => [mallBusG, ...(HIM3.r && HIM3.r.ready ? [HIM3.r.group] : []), ...mallCars.filter(c => c.car.visible && Math.abs(c.car.position.x) < 42).map(c => of(c.car)), ...mallWalkers.map(w => w.r.group)], skip: (o) => !!street || o.position.z > 26 || mallCars.some(c => c.car === o),      // (the tall ones across the road would put all of it in their shade)
@@ -6884,17 +6884,19 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       // his eyes: he makes it go down ("Stop it.")
       { a: 10.4, f: 'seat', eyes: 1, k: [[10.4, [0, 0.18, 0.10, -1.10, 0.02, 1.18, 57], [0, 0.18, 0.10, -1.10, 0.05, 1.18, 47]], [12.6, [0, 0.17, 0.10, -1.04, -0.10, 1.18, 55], [0, 0.17, 0.10, -1.04, -0.06, 1.18, 46]]] },
       // "Not here... please." From before him; and behind him two people are looking
-      { a: 12.6, f: 'bus', k: [[12.6, [-0.26, 2.15, 15.27, 2.4, 1.76, 15.21, 61], [-0.26, 2.13, 15.30, 2.4, 1.78, 15.26, 47]], [15.8, [-0.06, 2.13, 15.26, 2.4, 1.78, 15.20, 58], [-0.06, 2.11, 15.29, 2.4, 1.80, 15.25, 45]]], on: [1.84, 0.5, 1.5] },
+      { a: 12.6, f: 'bus', k: [[12.6, [-0.44, 2.14, 15.30, 2.4, 1.77, 15.02, 61], [-0.34, 2.12, 15.32, 2.4, 1.78, 15.16, 47]], [15.8, [-0.28, 2.12, 15.30, 2.4, 1.79, 15.01, 58], [-0.16, 2.10, 15.31, 2.4, 1.80, 15.15, 45]]], on: [1.84, 0.5, 1.5] },
       // THE STREET. Low at the kerb, under the signs of the shops across the road: the bus comes in and lets go its air
       { a: 15.8, f: 'street', k: [[15.8, [2.2, 1.00, 19.75, 13.6, 2.5, 13.4, 64], [2.2, 1.00, 19.75, 11.6, 2.5, 13.4, 50]], [18.8, [2.8, 1.04, 19.70, 13.0, 2.7, 13.4, 62], [2.8, 1.04, 19.70, 11.2, 2.7, 13.4, 48]]] },
       // THE WHOLE OF IT (R400, R434): along its front from the far end, the shops, the round windows, the terraces, and up and away until all of it stands in the picture, the estate and the towers round it
-      { a: 18.8, f: 'street', k: [[18.8, [-41.0, 5.6, 18.2, -19.0, 7.4, 0.0, 68], [-38.0, 5.6, 19.0, -17.0, 7.2, 0.0, 52]], [21.8, [-8.0, 13.5, 28.0, -10.0, 14.5, -3.0, 71], [-6.0, 13.5, 30.0, -11.0, 15.0, -3.5, 56]], [26.2, [61.8, 35.0, 55.0, -11.8, 21.9, -6.5, 75], [48.6, 34.8, 62.8, -16.0, 24.9, -9.0, 60]]] },
+      { a: 18.8, f: 'street', run: [1.3, 0.7], k: [[18.8, [-41.0, 5.6, 18.2, -19.0, 7.4, 0.0, 68], [-38.0, 5.6, 19.0, -17.0, 7.2, 0.0, 52]], [21.8, [-8.0, 13.5, 28.0, -10.0, 14.5, -3.0, 71], [-6.0, 13.5, 30.0, -11.0, 15.0, -3.5, 56]], [26.2, [61.8, 35.0, 55.0, -11.8, 21.9, -6.5, 75], [48.6, 34.8, 62.8, -16.0, 24.9, -9.0, 60]]] },
       // him, small, along the pavement, and a telephone rings that he does not take; his bus goes off behind him as a curtain goes, and there is the building over him
       { a: 26.2, f: 'street', k: [[26.2, [7.4, 1.22, 25.6, 7.8, 2.7, 12.0, 60], [7.9, 1.22, 25.6, 7.9, 2.4, 12.0, 46]], [31.8, [1.0, 1.22, 25.3, 1.2, 3.6, 12.0, 62], [1.5, 1.22, 25.3, 1.5, 3.0, 12.0, 47]]] },
-      // "Boy ah, where are you?" He has stopped at the crossing. From far down Beach Road with a long lens, the footbridge and the great trees over it, the traffic coming between him and us: and slowly closer, as he looks for a way not to come
-      { a: 31.8, f: 'street', k: [[31.8, [-38.0, 1.50, 14.3, 0.2, 2.05, 16.5, 16.5], [-38.0, 1.50, 14.3, 0.2, 1.75, 16.0, 11.5]], [38.0, [-35.0, 1.50, 14.6, 0.15, 1.58, 17.2, 10.5], [-35.0, 1.50, 14.6, 0.15, 1.50, 16.8, 8.2]]], on: [1.3, 7.0, 1.5] },
-      // "...Got something here waiting for you." Over his shoulder, the building and its doors; nobody moves but the lens, in toward them
-      { a: 38.0, f: 'him', ry: PI, k: [[38.0, [-0.44, 1.78, -1.30, 0.55, 2.35, 14, 50], [-0.56, 1.80, -1.55, 1.0, 2.2, 14, 38]], [45.0, [-0.46, 1.80, -1.05, 0.18, 1.85, 14, 27], [-0.52, 1.82, -1.20, 0.5, 1.8, 14, 21]]] },
+      // "Boy ah, where are you? Everybody's here already!" He has stopped at the crossing. Down the road with a long lens, his bus going away, the traffic coming between him and us, and slowly closer
+      { a: 31.8, f: 'street', k: [[31.8, [30.0, 1.70, 11.2, 0.35, 1.95, 17.6, 17], [30.0, 1.70, 11.2, 0.9, 1.75, 17.2, 13.5]], [34.4, [29.0, 1.70, 11.3, 0.25, 1.72, 17.6, 13], [29.0, 1.70, 11.3, 0.7, 1.62, 17.3, 11.5]]], on: [1.3, 6.0, 1.5] },
+      // "Uncle... maybe I'll come after the chanting." From high by the footbridge: how small he is, and how alone with it, before the stripes
+      { a: 34.4, f: 'street', k: [[34.4, [17.5, 7.4, 11.4, 0.5, 0.7, 16.7, 27], [17.5, 7.4, 11.4, 0.0, 0.5, 15.8, 21]], [38.0, [16.5, 7.0, 11.7, 0.3, 0.9, 17.0, 23], [16.5, 7.0, 11.7, 0.0, 0.7, 16.1, 18.5]]] },
+      // "After? Buddha Day, how can come after! Come, come. Got something here waiting for you." From behind him, the building over him, and past his shoulder, slowly, all the way to its doors
+      { a: 38.0, f: 'street', k: [[38.0, [0.85, 2.05, 22.7, 0.15, 3.3, 0, 56], [1.25, 2.05, 23.0, 0.4, 3.0, 0, 45]], [45.0, [0.62, 1.86, 19.0, 0.05, 1.86, 0, 25], [0.66, 1.86, 19.0, 0.25, 1.80, 0, 19.5]]] },
       // his face, the second time: he looks at his hand, and it is quiet. "Okay, Uncle. I'm coming."
       { a: 45.0, f: 'him', ry: PI, k: [[45.0, [0.66, 1.60, 1.40, 0.02, 1.51, 0, 37], [0.72, 1.60, 1.46, -0.10, 1.51, 0, 28]], [49.6, [0.58, 1.60, 1.26, 0.02, 1.52, 0, 35], [0.64, 1.60, 1.32, -0.10, 1.52, 0, 27]]], on: [1.58, 0.4, 2.6] },
       // and he walks over the road toward it: from high by the footbridge, one man, the stripes, the cars that stand for him, the shops, the name over the doors
@@ -6908,11 +6910,12 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       // from behind the altar: the lotus lamps, the people before the Buddhas, and through the glass beyond, him: he has stopped
       { a: 70.8, f: 'street', k: [[70.8, [-7.25, 1.98, -22.1, -7.6, 1.34, -14.0, 55], [-7.25, 1.98, -22.1, -7.2, 1.36, -14.0, 42]], [74.6, [-7.35, 1.88, -21.7, -8.25, 1.34, -14.0, 52], [-7.35, 1.88, -21.7, -8.1, 1.36, -14.0, 40]]] },
       // his own eyes, through the glass: the hand again. The owner looks up, and is glad, and nods: come
-      { a: 74.6, f: 'him', ry: PI, eyes: 1, k: [[74.6, [0, 1.62, 0.08, 0.0, 1.16, 7.0, 62], [0, 1.62, 0.08, 0.0, 1.20, 7.0, 50]], [76.3, [0, 1.62, 0.08, -0.25, 1.05, 7.0, 60], [0, 1.62, 0.08, -0.25, 1.10, 7.0, 49]], [78.7, [-0.34, 1.61, 0.08, -5.5, 1.24, 3.95, 47], [-0.34, 1.61, 0.08, -5.3, 1.27, 4.1, 39]], [79.9, [-0.37, 1.61, 0.10, -5.6, 1.26, 3.85, 45], [-0.37, 1.61, 0.10, -5.4, 1.28, 4.0, 38]]] },
+      { a: 74.6, f: 'him', ry: PI, eyes: 1, run: [1, 0], k: [[74.6, [0, 1.62, 0.08, 0.0, 1.16, 7.0, 62], [0, 1.62, 0.08, 0.0, 1.20, 7.0, 50]], [76.3, [0, 1.62, 0.08, -0.25, 1.05, 7.0, 60], [0, 1.62, 0.08, -0.25, 1.10, 7.0, 49]], [78.7, [-0.34, 1.61, 0.08, -5.5, 1.24, 3.95, 47], [-0.34, 1.61, 0.08, -5.3, 1.27, 4.1, 39]], [79.9, [-0.37, 1.61, 0.10, -5.6, 1.26, 3.85, 45], [-0.37, 1.61, 0.10, -5.4, 1.28, 4.0, 38]]] },
       // "I only meant to stay for the chanting... but something else happened..." The room from the floor, among the people, slowly on to the altar, where it will happen (his own words' end, v21.7)
-      { a: 79.9, f: 'street', k: [[79.9, [-9.35, 0.72, -16.4, -7.9, 1.28, -21.6, 60], [-9.35, 0.74, -16.3, -7.9, 1.20, -21.6, 46]], [83.8, [-8.95, 0.92, -17.1, -7.94, 1.36, -21.6, 56], [-8.95, 0.92, -17.0, -7.94, 1.30, -21.6, 43]], [END, [-8.30, 1.22, -18.2, -7.95, 1.42, -21.69, 52], [-8.30, 1.22, -18.1, -7.95, 1.40, -21.69, 40]]] }
+      { a: 79.9, f: 'street', run: [1, 0], k: [[79.9, [-9.35, 0.72, -16.4, -7.9, 1.28, -21.6, 60], [-9.35, 0.74, -16.3, -7.9, 1.20, -21.6, 46]], [83.8, [-8.95, 0.92, -17.1, -7.94, 1.36, -21.6, 56], [-8.95, 0.92, -17.0, -7.94, 1.30, -21.6, 43]], [END, [-8.30, 1.22, -18.2, -7.95, 1.42, -21.69, 52], [-8.30, 1.22, -18.1, -7.95, 1.40, -21.69, 40]]] }
     ];
-    for (const S of SHOTS) S.at = journeyOf(keys(S.k), null, null);
+    /* every move is under way when the picture comes and still is when it goes: a lens that sets off and stops inside each shot is what made it clunky (R398). `run`: how fast at its two ends, by the speed of its first and its last piece; 0: it comes to rest */
+    for (const S of SHOTS) { const K = keys(S.k), n = K.length, way = (i, f) => K[i][1].map((v, d) => f * (K[i + 1][1][d] - v) / (K[i + 1][0] - K[i][0])), r = S.run || [1, 1]; S.at = journeyOf(K, way(0, r[0]), way(n - 2, r[1])); }
     const shotOf = (t) => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].a) i++; return SHOTS[i]; }, HEAD = [0.19, 1.82, -0.46];      // (HEAD: where his head is, seated, from the place he is put on)
     const at = (t) => {                                // the lens at t, in the world's metres
       const S = shotOf(t), q = S.at(t), H = S.f === 'street' || S.f === 'bus' ? null : F.himAt(t); let p, l;
@@ -6935,10 +6938,10 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     step(END, () => { if (api.kit && api.kit.focus) api.kit.focus(null, { secs: 0 }); camera.rotation.z = 0; if (camera.fov !== FOV0) { camera.fov = FOV0; camera.updateProjectionMatrix(); } });      // (under the black)
 
     fade(0, 0, 1, 1); fade(0.3, 1.7, 1, 0);
-    sfx(0, 'e3film4', 0.8);                            // the score: one piece, made to these seconds (masters/up/e3c3/opening/score.py); R438: the shop's own music comes in after it where it always has
+    sfx(0, 'e3film4', 1);                            // the score: one piece, made to these seconds (masters/up/e3c3/opening/score.py); R438: the shop's own music comes in after it where it always has
     // the bus, and a small telephone somewhere at its back
     sfx(0.0, 'busride', 0.62); sfx(10.03, 'busride', 0.62); sfxFade(17.6, 19.0, 'busride');
-    sfx(1.3, 'busphone', 0.34);                        // 12.8 → 14.1
+    sfx(1.3, 'busphone', 0.52);                        // 12.8 → 14.1
     sfx(11.5, 'z3bus1');                               // 2.33 → 13.8: "Stop it." on his hand; "Not here... please." on his face
     sfx(14.7, 'busbell', 0.55);                        // his for the stop
     sfx(15.5, 'busbrake', 0.5); sfx(18.0, 'busdoor', 0.55);
@@ -6947,18 +6950,18 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     sfx(16.0, 'estatemorn', 0.9); sfx(36.04, 'estatemorn', 0.9); sfx(56.08, 'estatemorn', 0.9); sfxFade(60.6, 64.4, 'estatemorn');      // (left behind him)
     sfx(24.9, 'busdoorshut', 0.35); sfx(25.6, 'busaway', 0.5);
     sfx(26.9, 'phonebuzz', 0.55); sfx(28.5, 'phonebuzz', 0.55); sfx(30.1, 'phonebuzz', 0.5);
-    sfx(30.9, 'ow3ring1', 0.8);                        // 3.13 → 34.0
-    sfx(34.2, 'z3call1');                              // 3.77 → 38.0
-    sfx(38.2, 'ow3ring2', 0.8);                        // 6.97 → 45.2: on "here", its doors
+    sfx(30.9, 'ow3ring1');                        // 3.13 → 34.0
+    sfx(34.2, 'z3call1', 0.82);                            // 3.77 → 38.0
+    sfx(38.2, 'ow3ring2');                        // 6.97 → 45.2: on "here", its doors
     sfx(46.2, 'z3call2');                              // 3.29 → 49.5
-    sfx(33.2, 'buspass', 0.3); sfx(36.6, 'buspass', 0.26);      // (what goes by between him and us)
+    sfx(32.9, 'buspass', 0.24); sfx(35.4, 'buspass', 0.16);      // (what goes by between him and us)
     sfx(56.0, 'z3pro3');                               // 4.0 → 60.0
     sfx(57.9, 'gmslide', 0.24);                        // the doors, down the arcade
-    { const FEET = [[26.2, 0.14, 0.26], [31.8, 0.05, 0.05], [33.3]], FEET2 = [[49.9, 0.10, 0.26], [55.4]], FEET3 = [[55.4, 0.14, 0.26], [60.6]], FEET4 = [[60.6, 0.24, 0.46], [65.0]], FEET5 = [[65.0, 0.14, 0.32], [70.8, 0.24, 0.30], [73.0]];      // his feet, each step as his own walk puts it down (0.526 s apart)
-      for (const [L, o] of [[FEET, 0.382], [FEET2, 0.033], [FEET3, 0.111], [FEET4, 0.219], [FEET5, 0.064]]      /* (worked out from the way's metres and his own stride: a foot is heard as it comes down) */) for (let i = 0; i < L.length - 1; i++) { const [a, v0, v1] = L[i], b = L[i + 1][0]; for (let n = Math.ceil((a + 0.04 - o) / 0.526), t = o + n * 0.526; t < b - 0.04; t += 0.526) sfx(+t.toFixed(3), 'step', v0 + (v1 - v0) * (t - a) / (b - a)); } }
+    { const FEET = [[26.2, 0.14, 0.26], [31.8, 0.05, 0.05], [33.5]], FEET2 = [[49.9, 0.10, 0.26], [55.4]], FEET3 = [[55.4, 0.14, 0.26], [60.6]], FEET4 = [[60.6, 0.24, 0.46], [65.0]], FEET5 = [[65.0, 0.14, 0.32], [70.8, 0.24, 0.30], [73.0]];      // his feet, each step as his own walk puts it down (0.526 s apart)
+      for (const [L, o] of [[FEET, 0.382], [FEET2, 0.368], [FEET3, 0.111], [FEET4, 0.219], [FEET5, 0.064]]      /* (worked out from the way's metres and his own stride: a foot is heard as it comes down) */) for (let i = 0; i < L.length - 1; i++) { const [a, v0, v1] = L[i], b = L[i + 1][0]; for (let n = Math.ceil((a + 0.04 - o) / 0.526), t = o + n * 0.526; t < b - 0.04; t += 0.526) sfx(+t.toFixed(3), 'step', v0 + (v1 - v0) * (t - a) / (b - a)); } }
     step(CUT, () => { daylight(null); });
     sfx(65.3, 'z3pro4');                               // 6.84 → 72.1
-    sfx(68.6, 'chantglass', 0.5); sfxFade(79.4, 81.6, 'chantglass');      // through the shop's glass
+    sfx(68.6, 'chantglass', 0.8); sfxFade(79.4, 81.6, 'chantglass');      // through the shop's glass
     // the shop
     step(CUT, () => { const O = F.cast.owner; if (O.filmX === undefined) { O.filmX = O.group.position.x; O.group.position.x -= 0.06; } });      // (a hand's breadth off the cabinet behind him, which he stood 5 cm into)
     step(END - 0.15, () => { const O = F.cast.owner; if (O.filmX !== undefined) { O.group.position.x = O.filmX; O.filmX = undefined; } });
@@ -8336,7 +8339,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
   /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/street/inside.py with HALL=1; 1 Jan 2027, Chad's R399: "it suddenly cuts from walking outside the building, to being inside the building ... make it more seamless and show him walk the indoors a little more"): ten metres from the glass doors on Beach Road to the corridor, an eating shop and the coach tickets open on it, the lit posters
      of where the coaches go. It stands beside the corridor it opens into, and, for the opening film, once more behind the doors of the street's own building: the same hall, walked into there and out of here */
   function hallAsItWas(ctx, THREE, H) {
-    const P = ctx.props, KEY = 'ph_gmhall', GAIN = 1.0, TOP = 2.4, FILM = 1.25; if (!P || !P.place) return null;
+    const P = ctx.props, KEY = 'ph_gmhall', GAIN = 0.84, TOP = 2.4, FILM = 1.25;      /* (1 Jan 2027: at 1.0 the floor inside the doors stood at 248 of 255, a white sheet with no tile to be seen in it) */ if (!P || !P.place) return null;
     const THINGS = [["ph_monobloc", 6.49, 0.0, 11.95, 1.536, {"h": 0.82}, [0.844, 0.852, 0.83], [0.355, 0.358, 0.349]],
       ["ph_monobloc", 6.49, 0.0, 12.62, 1.606, {"h": 0.82}, [0.994, 1.029, 1.023], [0.417, 0.432, 0.43]],
       ["ph_monobloc", 6.49, 0.0, 13.28, 1.571, {"h": 0.82}, [1.203, 1.271, 1.282], [0.505, 0.534, 0.539]],

@@ -1,7 +1,7 @@
   /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/street/inside.py with HALL=1; 1 Jan 2027, Chad's R399: "it suddenly cuts from walking outside the building, to being inside the building ... make it more seamless and show him walk the indoors a little more"): ten metres from the glass doors on Beach Road to the corridor, an eating shop and the coach tickets open on it, the lit posters
      of where the coaches go. It stands beside the corridor it opens into, and, for the opening film, once more behind the doors of the street's own building: the same hall, walked into there and out of here */
   function hallAsItWas(ctx, THREE, H) {
-    const P = ctx.props, KEY = 'ph_gmhall', GAIN = 1.0, TOP = 2.4, FILM = 1.25; if (!P || !P.place) return null;
+    const P = ctx.props, KEY = 'ph_gmhall', GAIN = 0.84, TOP = 2.4, FILM = 1.25;      /* (1 Jan 2027: at 1.0 the floor inside the doors stood at 248 of 255, a white sheet with no tile to be seen in it) */ if (!P || !P.place) return null;
     const THINGS = [["ph_monobloc", 6.49, 0.0, 11.95, 1.536, {"h": 0.82}, [0.844, 0.852, 0.83], [0.355, 0.358, 0.349]],
       ["ph_monobloc", 6.49, 0.0, 12.62, 1.606, {"h": 0.82}, [0.994, 1.029, 1.023], [0.417, 0.432, 0.43]],
       ["ph_monobloc", 6.49, 0.0, 13.28, 1.571, {"h": 0.82}, [1.203, 1.271, 1.282], [0.505, 0.534, 0.539]],

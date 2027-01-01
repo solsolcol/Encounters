@@ -12,19 +12,19 @@ WHAT IS TRUE, from his own case file (docs/source/site-case-files.md, S1·07 and
 
 WHAT IT IS ABOUT: a man with a secret in his own hand. He could still have stayed away. Somebody kind asks him to come, and he cannot say why not.
 
-THE THREAD: his left hand. Still on his knee; then it dances, by itself; he holds it down; a fist all the way through the street; it is quiet by the time he is in the building's shade; outside the shop's glass it begins again, and he goes in.
+THE THREAD: his own right hand, seen with his own eyes, twice: on the bus, before the window, it comes up and turns by itself, slow and beautiful, and he makes it go down; and once more before the shop's glass, with the altar behind it. It is the gesture it took in the chapter before (the engine's own, his own hand): no finger is bent by anything made here (docs/rules/people.md). Between the two he tries not to come.
 
 before: (chapter 2, over the black) "I thought, as long as it only happened in temples, I could hide it. Then came Buddha Day."
 
-## 1 · The bus (0 to 17 s). Nobody tells anything; it happens
-Sunlight goes over the seats. A few people. Somewhere behind him somebody's phone plays a chant, small and thin: it is Buddha Day. He looks out of his window. On his knee a finger lifts; then the next; the hand rises and turns, slow and beautiful, like a dancer's. He feels it, and looks down. His other hand takes hold of it and presses it back into his lap. Behind him two people are looking. He rings the bell, a stop early or not: he wants to be out.
+## 1 · The bus (0 to 15.8 s). Nobody tells anything; it happens
+Down the bus from the back, the sun going over its seats, the shops of Beach Road going by: he is one head among them. Somewhere behind him somebody's phone plays a chant, small and thin: it is Buddha Day. His own eyes: out of his window; a finger stirs, and his hand comes up before it. His face: he sees it. His eyes again: it goes down, because he makes it. His face from before him, and behind him a woman is looking at him. He rings the bell.
 - NEW: Stop it. Not here... please.
   tells: that the hand is not doing what he wants; he speaks to it as to somebody else, and he is afraid of being seen, more than of the hand
   from: "as long as it only happened in temples, I could hide it": here it is on a bus, among strangers, in daylight; his file: "I could simply be sitting there", "I did not want to cause a scene"
   needed by: everything he does not dare to say on the telephone a minute later; and his "No... not here. Not in front of everyone..." in the shop, when he cannot stop it any more
 
-## 2 · The street (17 to 46 s). A telephone call
-The bus comes in low under the signs. The whole of the building, from one end to the other, and away until all of it stands in the picture: over it a telephone rings, and the shop's owner is glad to have found him. The bus draws off like a curtain and there he is, small under all that, the telephone at his ear, his left hand shut. He stops at the crossing. Cars go between him and us.
+## 2 · The street (15.8 to 55.4 s). A telephone call
+The bus comes in low under the signs. The whole of the building: along its front from the far end, and away until all of it stands in the picture. Him, small under all that, along the pavement; his telephone rings three times and he does not take it; the bus draws off like a curtain. At the crossing he has stopped, and takes it (a small earphone: no hand of his is bent round a telephone): from far down Beach Road, the traffic going between. Then over his shoulder, the doors, slowly nearer, while the owner says what is waiting for him. His face.
 - NEW: Boy ah, where are you? Everybody's here already!
   tells: that somebody is waiting for him, who likes him and talks to him as to a son; and that the place is full of people
   from: he has just got off the bus to be away from people's eyes; "everybody" is the very thing he was running from
@@ -41,13 +41,13 @@ The bus comes in low under the signs. The whole of the building, from one end to
   tells: that he cannot say no to a kind man, and cannot say why he wants to; he goes in knowing
   from: "Got something here waiting for you"; he has looked at his hand, and it is quiet
   needed by: every step after it: nobody took him there
-He puts the telephone away and walks over the road toward it, seen from high up, one small man and a very large building.
+And he walks over the road toward it, seen from high by the footbridge: one man, the stripes, the cars that stand for him, the name over the doors.
 
-## 3 · Inside (46 to 82 s). He remembers; his own last lines, word for word and in his own recording (R437)
-The arcade under its lanterns, shop after shop; the doors slide for him; the hall with its kitchen and its coach counter, people who do not look up; the corridor, and quiet.
+## 3 · Inside (55.4 to 87.5 s). He remembers; his own last lines, word for word and in his own recording (R437)
+Down the arcade under its lanterns: he comes in out of the sun, far off, and the doors slide for him. The hall from its far end, the kitchen, the street bright behind the glass, and him walking in from it. The corridor, the shop's red sign beside us, and quiet.
 - There was an amulet shop I often visited. The owner knew me well.
 - Every Buddha Day, he held a small chanting for his regular customers. That morning, I went to pay my respects.
-From behind the altar: the lamps, the people on their knees, and through the glass beyond them, him, standing still. The chanting comes through the glass. At his side a finger lifts. He shuts the hand. The owner looks up, sees him, is glad, and nods: come. He could still have gone. The bell of the door.
+From behind the altar: the lamps, somebody on their knees, and through the glass beyond, him, standing still. The chanting comes through the glass. His own eyes: the altar, the monk, and the hand again, in front of it all. He makes it go down; and there is the owner behind his counter, who has seen him, and nods: come. He could still have gone. The bell of the door.
 - I only meant to stay for the chanting... but something else happened...
 The shop's own music (R438: as it is now), and the card.
 

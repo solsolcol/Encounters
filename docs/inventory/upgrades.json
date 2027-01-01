@@ -1,6 +1,7 @@
 {
  "why": [
-  "2027-01-01T19:34 the list as it stands on 1 January 2027, build 309, before the speed work goes out"
+  "2027-01-01T19:34 the list as it stands on 1 January 2027, build 309, before the speed work goes out",
+  "2027-01-01T22:13 the Golden Mile's opening written again as a played scene (his R433 to R438): eighteen shots, a hall, two people who look at him on the bus, chairs; the passing cars' and his bus's wheels turn"
  ],
  "engine": {
   "ambient occlusion on every thing (29 and 31 Dec)": 1,
@@ -1032,14 +1033,15 @@
   },
   "e3c3": {
    "models": {
+    "p55zavn": 2,
     "ownerhf": 2,
     "ph_fruitbk": 2,
     "ph_noodles": 4,
     "ph_bluetray": 4,
     "ph_plchair": 2,
-    "ph_monobloc": 3,
-    "ph_luggage": 3,
-    "ph_palmpot": 5,
+    "ph_monobloc": 8,
+    "ph_luggage": 5,
+    "ph_palmpot": 8,
     "ph_wheelbin": 2,
     "ph_redlantern": 5,
     "ph_scooter": 5,
@@ -1057,10 +1059,12 @@
     "ph_gmcc": 1,
     "ph_gmcs": 1,
     "ph_sky1": 1,
-    "ph_sgbus": 1,
+    "ph_gmhallenv": 1,
+    "ph_sgbus": 2,
     "ph_sgbusa": 1,
     "ph_sgbuss": 1,
-    "ph_gmin": 1
+    "ph_gmin": 1,
+    "ph_gmhall": 1
    },
    "laid": {},
    "materials": {
@@ -1195,11 +1199,12 @@
     "ph_fruitbk": 1,
     "ph_noodles": 2,
     "ph_bluetray": 2,
-    "ph_luggage": 2,
-    "ph_palmpot": 3,
+    "ph_luggage": 4,
+    "ph_palmpot": 6,
     "ph_plchair": 1,
     "ph_wheelbin": 1,
-    "ph_monobloc": 2
+    "ph_monobloc": 5,
+    "ph_gmhall": 1
    },
    "laid": {},
    "materials": {
