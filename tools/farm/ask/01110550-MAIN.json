@@ -1,0 +1,26 @@
+{
+ "id": "01110550-MAIN",
+ "by": "MAIN",
+ "commit": "569abcd9cb3172656c8e350e6577df7e6ebf925e",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "side c4",
+   "run": "ENC_DISTLINK=1 npm run build > $FARM_OUT/build.txt 2>&1 && ENC_DIST=$PWD/dist SIDE=1 AS=1 node tools/place/see.mjs ch4 $FARM_OUT A=7.6,9.6,11.6 2>&1 | tee $FARM_OUT/log.txt | tail -3",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "side c3",
+   "run": "ENC_DISTLINK=1 npm run build > $FARM_OUT/build.txt 2>&1 && ENC_DIST=$PWD/dist SIDE=1 AS=1 node tools/place/see.mjs ch3 $FARM_OUT B=2.5,6,10 2>&1 | tee $FARM_OUT/log.txt | tail -3",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "side c1",
+   "run": "ENC_DISTLINK=1 npm run build > $FARM_OUT/build.txt 2>&1 && ENC_DIST=$PWD/dist SIDE=1 AS=1 node tools/place/see.mjs ch1 $FARM_OUT opening=46,51,57 B=1.5,2.5 2>&1 | tee $FARM_OUT/log.txt | tail -3",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ]
+}
