@@ -1,0 +1,15 @@
+{
+ "id": "01205028-MAIN",
+ "by": "MAIN",
+ "commit": "6ed62448a31915a4c03b9ff748c6e8582f9b176b",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "twin e4c4",
+   "run": "ENC_DIST=$PWD/dist PY=python3 bash tools/place/optsame.sh e4c4 picTwins $RUNNER_TEMP/tw opening=5,20 A=6 phase:=0,1; cp -r $RUNNER_TEMP/tw/all $FARM_OUT/p",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
