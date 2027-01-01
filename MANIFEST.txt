@@ -8,6 +8,14 @@ bee7aba92defbf97103a64049f9f7a62702bc3bee8851b617015082e2ca06c14  masters/up/ch1
 ce87eaa15c633d5b0b6d210ad5b205f29d6fddc89ee4ea5a8d2b33d34f4ea012  masters/up/ch1/deck/src/offerings.png
 772cc4205b8860cf76d9d80e52a14dbea5cf5366b89fab389638106f9afd14d8  masters/up/ch1/deck/src/oranges.glb
 0f964879496ec5f537a370a56b71ccd48af630a8189310e6ce3346b005b85da4  masters/up/ch1/deck/src/oranges.png
+5dad8d8f2cdedef30611d354e50f016a8c17468249b790a4fd91d84b155feb16  masters/up/e3c2/court/src/carving.png
+c70ca26441344181495dd6e1c6c13df224d3e5304221ec5995572d2a84d41b92  masters/up/e3c2/court/src/hedge.glb
+f5cc5e7ccf049d1a20c7f06641e2929dab139ed4bcb3d0b734706786281a0e17  masters/up/e3c2/court/src/hedge.png
+25b9967c27fdeff370240d418aca9129dc3bf83d189fe5d4a889abf081404ea0  masters/up/e3c2/court/src/hedgelf.png
+db0aa5dd9e804313a8b7142dabda569bc5957c6adc729ae3ac19296b5c73d4ae  masters/up/e3c2/court/src/jobs.json
+d23fded910ae946def47a970dfad5bf2cf6e43e54f506270b9c1069656c38d06  masters/up/e3c2/court/src/maidat.glb
+9487572dfd393d529d015663a4292eb82dbfea0041f66506240b10f3972605d9  masters/up/e3c2/court/src/maidat.png
+5d12e7fa26f2dec4e73aba8c2ffb371538c4122814847bc1dbdfe0bbdc2310aa  masters/up/e3c2/court/src/plants.png
 50dd30170bd1c5d8b47f4ef64e16cca19b412fd242946fd4545414c5b8f56f9d  masters/v24.19/src/original-bamboo.glb
 6904131ddbf44562ab61d4c59f143ccad24c3fbac6bdcf9dcf19e87c57c0cba9  masters/v24.19/src/original-buffalo.glb
 ac00cb2389ee4f3093bdfd64766bdc72fcf627eaf2969f1239f6623fd2bd0280  masters/v24.19/src/original-mango.glb
