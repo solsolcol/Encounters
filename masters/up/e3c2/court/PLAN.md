@@ -14,3 +14,8 @@ HIS RULINGS FOR A THAI TEMPLE (v16.3): white, yellow and gold, red only as an ac
 LEVEL AND COLOUR: as his (navy sky, warm pools at the lamps, the path brownish): held by measure at opening 46.7, B 18.9, 32.1, 43.9 beside /home/user/live257.
 
 HOW: a recipe like masters/up/ch1/deck/deck.py (a place in the dark: DIM, TOP about .05, FILL; the lamps its own light); free models first for the pots and clipped trees; lit on the card with tools/stage/card.py; laid with `ctx.props.place(outside, 'ph_court', ..)`, what stood for it laid aside, never taken out.
+
+## DONE (1 Jan 2027, build 308)
+
+Laid in the game at his own places, level and warmth: opening 45.5 s 80 (his 86), 49.5 s 94 (98), ending B 18.9 s 50 (55), 32.1 s 34 (35). His steps, path and lawn in his own colours (HIS in court.py: measured beside /home/user/live257); `tone` [6.9, 5.9, 4.5, 0.22]; TOP .13. The sheet had come home cut at .05 (a fifth of its red) and was given its colour back with tools/stage/uncut.py, the gate at .42 of its light: **a new bake takes TOP .13 and weaker lamps by the gate**. His own walls either side of the flight stand in the same light (`stood`), six round globes for the lathe's fourteen-sided ones.
+LEFT, his own and old: a thin pink line in the sky at the left edge of a wide screen at 47 s of the opening (in his game of 26 December too); the chedi's white a little blue.

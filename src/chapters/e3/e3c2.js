@@ -794,6 +794,8 @@
        and gables, a tiled roof, the porch, steps down to the courtyard, the
        slippers on the steps, two lamps, the trees beyond. */
     const outside = new THREE.Group(); world.add(outside);
+    /* (1 Jan 2027: what the modelled forecourt stands for, gathered as it is made: `cwNew` everything since the last mark, `cwStay` what was made since then stays as it is) */
+    const courtWas = []; let cw0 = 0, courtOn = false; const cwStay = () => { cw0 = outside.children.length; }, cwNew = () => { courtWas.push(...outside.children.slice(cw0).filter(o => o.isMesh)); cwStay(); }, courtTidy = () => { if (courtOn) ctx.props.aside(courtWas); };
     // the porch, paved in the courtyard's slabs (flat cream filled the frame in scene B)
     const matPorch = new THREE.MeshStandardMaterial({ map: tex(makeSlabs(THREE, cnv)), roughness: 0.85, color: 0xf2e6d2 });
     matPorch.map.repeat.set(5, 1.3);
@@ -806,7 +808,9 @@
     const matCreamOut = matCream.clone(); matCreamOut.color.setHex(0x8f8a92); owned.push({ dispose: () => matCreamOut.dispose() });
     for (let i = 0; i < 6; i++) { const top = -0.2 - i * 0.2; box(5.0, top + 1.4, 0.36, 0, (top - 1.4) / 2, HALL.z1 + 4.6 + i * 0.36, matCreamOut, outside);
       box(5.0, 0.03, 0.05, 0, top + 0.012, HALL.z1 + 4.6 + i * 0.36 + 0.155, matGold, outside, false); }   // v19.2: a gilt nosing, so the flight reads as steps, not cream stripes
+    cwNew();
     box(HALL.x1 - HALL.x0 + 3, 1.2, HALL.z1 - HALL.z0 + 4.3, 0, -0.8, (HALL.z0 + HALL.z1 + 4.4) / 2, matCreamOut, outside, false);   // the base
+    cwStay();
     box(HALL.x1 - HALL.x0 + 3.3, 0.08, 0.1, 0, -0.04, HALL.z1 + 4.47, matGold, outside, false);                                        // its gold lip
     // the facade's face: the door framed and crowned in gold OUTSIDE too, two
     // tall shuttered windows with their crowns, and a red-and-gold dado (the
@@ -833,6 +837,7 @@
           box(dw, 0.5, 0.04, s2 * (xi + dw / 2), 0.25, zf, matRedD, outside, false);
           box(dw, 0.05, 0.05, s2 * (xi + dw / 2), 0.52, zf + 0.005, matGold, outside, false);
         } } }
+    cwNew();
     const lampHaloM = new THREE.SpriteMaterial({ map: tex(makeGlow(THREE, cnv, '255,214,150')), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 });
     const lampPoolM = new THREE.MeshBasicMaterial({ map: tex(makeGlow(THREE, cnv, '255,190,120')), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.32 });
     const yard = new THREE.Mesh(new THREE.PlaneGeometry(70, 80), new THREE.MeshStandardMaterial({ map: tex(makeSlabs(THREE, cnv)), roughness: 0.9, color: 0x6c6878 }));
@@ -946,7 +951,9 @@
     // the porch: its own lower roof stepping forward, on four pillars and a lacquered beam
     const PZ = HALL.z1 + 4.0, porchRoof = { hw: 7.5, eave: 5.6, ridge: 8.2, z0: HALL.z1 + T + 0.95, z1: HALL.z1 + 4.9 };
     roofPair(porchRoof.z0, porchRoof.z1, porchRoof.hw, porchRoof.eave, porchRoof.ridge, tileSrc1);
+    cwStay();
     gableFront(porchRoof.z1, porchRoof.hw, porchRoof.eave, porchRoof.ridge, new THREE.MeshStandardMaterial({ map: tex(makeGableCarve(THREE, cnv, porchRoof.hw * 2, porchRoof.ridge - porchRoof.eave)), roughness: 0.5, metalness: 0.2 }));
+    courtWas.push(...outside.children.slice(cw0).filter(o => o.geometry && o.geometry.type === 'ShapeGeometry')); cwStay();      // (its painted gable alone: the boards, the naga and the horn round it stay)
     {
       const capPts = [[0.26, 0], [0.3, 0.06], [0.36, 0.16], [0.42, 0.26], [0.44, 0.3]].map(([a, b]) => new THREE.Vector2(a, b));
       const capG = new THREE.LatheGeometry(capPts, 4);           // square in plan, like the pillar
@@ -975,6 +982,7 @@
         const hl = new THREE.Sprite(lampHaloM); hl.scale.set(0.9, 0.9, 1); hl.position.set(lx, 4.42, lz); outside.add(hl);
       }
     }
+    cwNew();
     // the side walls' windows from OUTSIDE: gilt jambs, a sill and the pointed crown
     for (const sgn of [-1, 1]) {
       const xo = (sgn < 0 ? HALL.x0 : HALL.x1) + sgn * (T + 0.03);
@@ -1016,14 +1024,14 @@
        shear's slope 0.877 / 1.393 is within 3 % of this flight's 1.4 / 2.16,
        so at ×1.6 it lies along the wall's top as it was made to) */
     const ST = { top: HALL.z1 + 4.42, foot: HALL.z1 + 6.58, hw: 2.5, cw: 0.55, ped: 0.95, y0: -1.4, rise: 1.4 };
-    const nagas = [];
+    const nagas = [], cheeks = [];
     for (const sx of [-1, 1]) {
       const sh = new THREE.Shape();
       sh.moveTo(ST.top - 0.2, ST.y0); sh.lineTo(ST.foot + ST.ped, ST.y0); sh.lineTo(ST.foot + ST.ped, ST.y0 + 0.5);
       sh.lineTo(ST.foot, ST.y0 + 0.5); sh.lineTo(ST.top, ST.y0 + ST.rise + 0.5); sh.lineTo(ST.top - 0.2, ST.y0 + ST.rise + 0.5); sh.closePath();
       const cw = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: ST.cw, bevelEnabled: false }), matWhiteOut);
       const cx = sx * (ST.hw + ST.cw / 2);
-      cw.rotation.y = -Math.PI / 2; cw.position.set(cx + ST.cw / 2, 0, 0); cw.castShadow = !LOW; cw.receiveShadow = true; outside.add(cw);
+      cheeks.push(cw); cw.rotation.y = -Math.PI / 2; cw.position.set(cx + ST.cw / 2, 0, 0); cw.castShadow = !LOW; cw.receiveShadow = true; outside.add(cw);
       // a gold rule down its top edge
       const rl = box(Math.hypot(ST.foot - ST.top, ST.rise) + 0.02, 0.05, ST.cw + 0.04, cx, ST.y0 + 0.5 + ST.rise / 2 + 0.02, (ST.top + ST.foot) / 2, matGold, outside, false);
       rl.rotation.set(0, -Math.PI / 2, 0); rl.rotateZ(-Math.atan2(ST.rise, ST.foot - ST.top));
@@ -1042,6 +1050,7 @@
     const matGrassOut = (() => { const gt = ctx.makeGrass ? ctx.makeGrass() : null; if (gt) { tex(gt.map); if (gt.rough) tex(gt.rough); }
       return new THREE.MeshStandardMaterial(gt ? { map: gt.map, roughnessMap: gt.rough, color: 0x6f7a62, roughness: 1 } : { color: 0x46523e, roughness: 1 }); })();
     {
+      cwStay();
       const pathTex = tex(makeSlabs(THREE, cnv)); pathTex.repeat.set(2, 14);
       const L0 = ST.foot + ST.ped - 0.95, L1 = HALL.z1 + 25, PL = L1 - L0;
       const pm = new THREE.Mesh(new THREE.PlaneGeometry(2.4, PL), new THREE.MeshStandardMaterial({ map: pathTex, roughness: 0.85, color: 0xc2b9b0 }));
@@ -1055,7 +1064,7 @@
         box(0.1, 0.07, d, s * (x0 - 0.05), YD + 0.035, (z0 + z1) / 2, matCreamOut, outside, false);
         box(w, 0.07, 0.1, s * (x0 + w / 2), YD + 0.035, z0 - 0.05, matCreamOut, outside, false);
         // the clipped hedge along the path, its long side along it (2.2 m along its own z)
-        for (let z = z0 + 1.4; z < z1 - 1; z += (LOW ? 4.8 : 2.4)) thai('hedge', s * 2.1, YD, z, { s: 0.75, ry: 0, parent: outside, cast: false });
+        for (let z = z0 + 1.4; z < z1 - 1; z += (LOW ? 4.8 : 2.4)) courtWas.push(thai('hedge', s * 2.1, YD, z, { s: 0.75, ry: 0, parent: outside, cast: false, then: () => courtTidy() }));
         thai('lotusbowl', s * 3.7, YD, ST.foot + 0.7, { s: 1.0, ry: s * 1.3, parent: outside });
       }
       // lamps down the path (the two at the foot of the flight, moved off the path, and two more pairs)
@@ -1068,8 +1077,9 @@
         const glow = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), matBulb); glow.position.y = 3.3; lamp.add(glow);
         const halo = new THREE.Sprite(lampHaloM); halo.scale.set(1.2, 1.2, 1); halo.position.y = 3.3; lamp.add(halo);
         const pool = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), lampPoolM); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.012; lamp.add(pool);
-        lamp.traverse(o => { o.castShadow = false; });
+        lamp.traverse(o => { o.castShadow = false; }); courtWas.push(...lamp.children.filter(o => o.isMesh));
       }
+      cwNew();
     }
     /* THE BAI SEMA: the eight boundary stones round the hall, each a carved
        stone leaf on a small gilt-edged pedestal — what tells you this hall is
@@ -1087,6 +1097,7 @@
         const sm = new THREE.Mesh(leafGeo, matCreamOut); sm.position.set(x, YD + 0.47, z); sm.rotation.y = ry; sm.castShadow = !LOW; outside.add(sm);
       }
     }
+    cwNew();
     /* THE CHEDI on the skyline: chapter 1's white bell on its stepped
        terraces and gold rings, at four fifths, east of the hall */
     const CHEDI = { x: 15.5, z: -9.5 };
@@ -1144,6 +1155,7 @@
     // trees beyond the courtyard (the kit, v6.15), seen through the windows and in the film
     /* v19.2: the compound's low white wall with its gold coping, and a gate on
        the axis — the yard ran to the horizon like the edge of a level */
+    cwStay();
     { const wy = -1.4, wh = 1.3, zw = HALL.z1 + 25, xw = 16;
       for (const [w, d, x, z] of [[xw - 1.5, 0.3, -(xw + 1.5) / 2, zw], [xw - 1.5, 0.3, (xw + 1.5) / 2, zw],
                                   [0.3, zw - HALL.z1 - 4, -xw, (zw + HALL.z1 + 4) / 2], [0.3, zw - HALL.z1 - 4, xw, (zw + HALL.z1 + 4) / 2]]) {
@@ -1153,6 +1165,7 @@
       for (const sx of [-1, 1]) { box(0.6, 3.4, 0.6, sx * 1.8, wy + 1.7, zw, matWhite, outside, false); cyl(0.36, 0.48, 0.5, sx * 1.8, wy + 3.65, zw, matGold, 8, outside); }
       box(4.4, 0.3, 1.0, 0, wy + 3.55, zw, matRed, outside, false);
       box(4.6, 0.06, 1.1, 0, wy + 3.73, zw, matGold, outside, false); }
+    cwNew();
     const treeSpots = [];
     for (let i = 0; i < 18; i++) {
       const side = i % 2 ? 1 : -1, a = hash(i, 9);
@@ -1162,6 +1175,14 @@
     for (let i = treeSpots.length - 1; i >= 0; i--) if (Math.hypot(treeSpots[i].x - CHEDI.x, treeSpots[i].z - CHEDI.z) < 7.5) treeSpots.splice(i, 1);   // and clear of the chedi
     let treeStand = null;
     if (plantTrees) treeStand = plantTrees(outside, treeSpots.map(p => ({ x: p.x, y: -1.4, z: p.z, h: p.h })), { seed: 22, tint: 0x4c5270, lowKeep: 0.6 });   // (v19.2: darker — they stood olive in full light at dusk)
+    /* THE TEMPLE'S FRONT AND ITS FORECOURT BY NIGHT, AS THEY REALLY ARE (1 Jan 2027, Chad's R391 to R392: "I still dont see a big enough visual upgrade you promised"; "Many chapters still look bad"; R363). Modelled from photographs of Thai temples (masters/up/e3c2/court/court.py; Anandajoti Bhikkhu's, photodharma.net): the porch of
+       polished slabs on its moulded white base, the gilded doorway, its shutters and the carved gable, four stepped pillars with lotus heads, the flight, the granite path between clipped hedges and clipped trees in pots, six cast lamp posts, the boundary stones on their thrones, the low wall, the gate under its own small roof, the lane
+       and the monks' houses beyond it with a window lit. Every wall, step, lamp, pillar and pier stands where his stood; what stood for each is laid aside, never taken out, and comes back if the file never lands. His roofs, his two naga, the chedi, the trees, the bowls and the slippers are his own. The light of its lamps was followed once */
+    if (ctx.props && ctx.props.place) ctx.props.place(outside, 'ph_court', { light: ['ph_courta'], shade: 'ph_courts', env: 'ph_courtenv', sun: [0, 1, 0], power: 0, gain: 1, top: 0.13, tone: [6.9, 5.9, 4.5, 0.22], lamp: 1, with: () => courtWas, then: (g) => { courtOn = true; courtTidy(); yard.position.y = -1.43;
+      let gl = null; g.traverse(o => { if (o.name === 'place:globe') gl = o; });
+      if (gl) { gl.visible = false; const M9 = new THREE.Matrix4(), I = new THREE.InstancedMesh(new THREE.SphereGeometry(0.182, 40, 26), gl.material, 6); [[3.4, 11.4], [1.78, 15.5], [1.78, 20.5]].forEach(([x, z], i) => [-1, 1].forEach((s, j) => I.setMatrixAt(i * 2 + j, M9.makeTranslation(s * x, 1.9, z)))); I.name = 'place:globes'; I.computeBoundingSphere(); outside.add(I); }      // (round ones: a lens goes by them at a metre)
+      for (const c of cheeks) ctx.props.stood(c, { sun: [0, 1, 0], gain: 1, power: 0, env: 'ph_courtenv', up: [0.40, 0.30, 0.20], low: [0.16, 0.115, 0.075], vis: 0 });      // (his own walls either side of the flight, in the light of the same lamps)
+    } });      // (`tone`: his own warm level at the door, on the steps and down the path, by measure: R360)
 
     /* ------------------------------------------------------------ the zones */
     function mkZone(x, z) {

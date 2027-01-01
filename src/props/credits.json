@@ -361,7 +361,7 @@
   "ph_deck",
   "ph_burner",
   "ph_burnday",
-  "ph_mem1"
+  "ph_mem1", "ph_court"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",
