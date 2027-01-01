@@ -653,6 +653,38 @@
   {
    "what": "space empty now: 7 more such places",
    "his": "his R398 (1 Jan 2027: \"For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done? The entire street, surroundings, buildings, bus, bus interior, and everything. But it should still have a proper cinematic and storytelling flow\"): each of the seven was read (1 Jan 2027, the report asked for without its limit): cars of the same street, a few metres on by the film's new clock, as much of the same paint standing elsewhere"
+  },
+  {
+   "what": "sound gone from a film: opening: e3film3",
+   "his": "his R438 (\"Maybe even the music has to be redone to fit the storytelling well. Except for the end part where the store music kicks in. That stays the same.\"), 1 Jan 2027: the opening has a score of its own, e3film4; the piece it had is kept (masters/up/e3c3/opening/gone)"
+  },
+  {
+   "what": "line gone from a film: opening: z3pro6 \"[reflective] On my days off, I'd take the bus down to Beach Road.\"",
+   "his": "his R436 (\"I think his current cutscene voicelines is holding you back from proper storytelling\") and R437 (\"The only part of his voicelines in this intro cutscene that is important is the last few lines. The voicelines before it can be redone in a way that best suits proper cinematic storytelling in the 'until dawn' style.\"), 1 Jan 2027: the two lines before his last ones, which told of the place, are said no more; a played scene stands there; the takes are kept (masters/up/e3c3/opening/gone)"
+  },
+  {
+   "what": "line gone from a film: opening: z3pro0 \"[reflective] Back home, the closest thing to Thailan~83e3dee9\"",
+   "his": "his R436 (\"I think his current cutscene voicelines is holding you back from proper storytelling\") and R437 (\"The only part of his voicelines in this intro cutscene that is important is the last few lines. The voicelines before it can be redone in a way that best suits proper cinematic storytelling in the 'until dawn' style.\"), 1 Jan 2027: the two lines before his last ones, which told of the place, are said no more; a played scene stands there; the takes are kept (masters/up/e3c3/opening/gone)"
+  },
+  {
+   "what": "sound gone: e3film3 (e3film3)",
+   "his": "his R438 (\"Maybe even the music has to be redone to fit the storytelling well. Except for the end part where the store music kicks in. That stays the same.\"), 1 Jan 2027: the opening has a score of its own, e3film4; the piece it had is kept (masters/up/e3c3/opening/gone)"
+  },
+  {
+   "what": "sound gone: z3pro0 (z3pro0)",
+   "his": "his R436 (\"I think his current cutscene voicelines is holding you back from proper storytelling\") and R437 (\"The only part of his voicelines in this intro cutscene that is important is the last few lines. The voicelines before it can be redone in a way that best suits proper cinematic storytelling in the 'until dawn' style.\"), 1 Jan 2027: the two lines before his last ones, which told of the place, are said no more; a played scene stands there; the takes are kept (masters/up/e3c3/opening/gone)"
+  },
+  {
+   "what": "sound gone: z3pro6 (z3pro6)",
+   "his": "his R436 (\"I think his current cutscene voicelines is holding you back from proper storytelling\") and R437 (\"The only part of his voicelines in this intro cutscene that is important is the last few lines. The voicelines before it can be redone in a way that best suits proper cinematic storytelling in the 'until dawn' style.\"), 1 Jan 2027: the two lines before his last ones, which told of the place, are said no more; a played scene stands there; the takes are kept (masters/up/e3c3/opening/gone)"
+  },
+  {
+   "what": "spoken line gone: z3pro0 (jamesAdult): \"[reflective] Back home, the closest thing to Thailan~83e3dee9\"",
+   "his": "his R436 (\"I think his current cutscene voicelines is holding you back from proper storytelling\") and R437 (\"The only part of his voicelines in this intro cutscene that is important is the last few lines. The voicelines before it can be redone in a way that best suits proper cinematic storytelling in the 'until dawn' style.\"), 1 Jan 2027: the two lines before his last ones, which told of the place, are said no more; a played scene stands there; the takes are kept (masters/up/e3c3/opening/gone)"
+  },
+  {
+   "what": "spoken line gone: z3pro6 (jamesAdult): \"[reflective] On my days off, I'd take the bus down to Beach Road.\"",
+   "his": "his R436 (\"I think his current cutscene voicelines is holding you back from proper storytelling\") and R437 (\"The only part of his voicelines in this intro cutscene that is important is the last few lines. The voicelines before it can be redone in a way that best suits proper cinematic storytelling in the 'until dawn' style.\"), 1 Jan 2027: the two lines before his last ones, which told of the place, are said no more; a played scene stands there; the takes are kept (masters/up/e3c3/opening/gone)"
   }
  ],
  "ch2": [
