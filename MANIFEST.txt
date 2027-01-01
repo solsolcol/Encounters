@@ -5,6 +5,9 @@ bee7aba92defbf97103a64049f9f7a62702bc3bee8851b617015082e2ca06c14  masters/up/ch1
 01deec59267d650f0134ebac879ebb87df32f7d0bbcfbfe5da6a006fc5164494  masters/up/ch1/deck/src/jobs.json
 6a29ff4c2f98667e438daec58c7d2bff8a797bf32ba034b7ba3037ee3c81cc40  masters/up/ch1/deck/src/josstin.glb
 9a1704930ef98c45025046ac2c20c9f5ef599463a95fced11eab152af6bcf776  masters/up/ch1/deck/src/josstin.png
+ce87eaa15c633d5b0b6d210ad5b205f29d6fddc89ee4ea5a8d2b33d34f4ea012  masters/up/ch1/deck/src/offerings.png
+772cc4205b8860cf76d9d80e52a14dbea5cf5366b89fab389638106f9afd14d8  masters/up/ch1/deck/src/oranges.glb
+0f964879496ec5f537a370a56b71ccd48af630a8189310e6ce3346b005b85da4  masters/up/ch1/deck/src/oranges.png
 50dd30170bd1c5d8b47f4ef64e16cca19b412fd242946fd4545414c5b8f56f9d  masters/v24.19/src/original-bamboo.glb
 6904131ddbf44562ab61d4c59f143ccad24c3fbac6bdcf9dcf19e87c57c0cba9  masters/v24.19/src/original-buffalo.glb
 ac00cb2389ee4f3093bdfd64766bdc72fcf627eaf2969f1239f6623fd2bd0280  masters/v24.19/src/original-mango.glb
