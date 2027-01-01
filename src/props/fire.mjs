@@ -21,10 +21,10 @@ uniform sampler2D map; uniform float uFrame, uK, uGain, uRise, uFog; varying vec
 vec2 look(float f, vec2 u) { f = mod(floor(f + 0.001), ${DATA.n}.0); vec2 c = vec2(mod(f, ${DATA.cols}.0), floor(f / ${DATA.cols}.0)); u = clamp(u, vec2(0.006), vec2(0.994)); return texture2D(map, vec2((c.x + u.x) / ${DATA.cols}.0, (c.y + 1.0 - u.y) / ${DATA.n / DATA.cols}.0)).rg; }
 void main() {
   float far = exp(-uFog * uFog * vZ * vZ); vec3 c; float a;
-  if (vS.y > 1.5) { vec2 q = (vU - vec2(0.5, 0.42)) * vec2(1.0, 0.92); float g = max(0.0, 1.0 - dot(q, q) * 4.0); c = vec3(1.0, 0.27, 0.05) * g * g * g * 0.30 * uK; a = 0.0; }      // (the air round it, lit by it)
+  if (vS.y > 1.5) { vec2 q = (vU - vec2(0.5, 0.42)) * vec2(1.0, 0.92); float g = max(0.0, 1.0 - dot(q, q) * 4.0); g *= g; c = vec3(1.0, 0.25, 0.045) * g * g * g * 0.34 * min(uK, 1.15); a = 0.0; }      // (the air round it, lit by it)
   else {
     float f = uFrame + vS.x, w = fract(f), r = uRise * smoothstep(0.0, 0.5, vU.y); vec2 s = mix(look(f, vU - vec2(0.0, r * w)), look(f + 1.0, vU + vec2(0.0, r * (1.0 - w))), w);      // (between two pictures the flames go on rising)
-    float x = s.r * smoothstep(0.0, 0.25, uK) * mix(0.72, 1.0, min(uK, 1.0)); c = vec3(3.2 * pow(x, 1.25), 1.25 * pow(x, 2.3), 0.30 * pow(x, 4.4)) * uGain; float m = s.g * (1.0 - x) * 0.30 * min(uK, 1.0); a = min(1.0, x * 0.45 + m); c += (vec3(0.030, 0.027, 0.026) + vec3(0.34, 0.10, 0.02) * (1.0 - smoothstep(0.1, 0.8, vU.y))) * m;
+    float x = s.r * smoothstep(0.0, 0.25, uK) * mix(0.72, 1.0, min(uK, 1.0)) * mix(0.66, 1.0, smoothstep(0.0, 0.26, vU.y)); c = vec3(3.2 * pow(x, 1.25), 1.25 * pow(x, 2.3), 0.30 * pow(x, 4.4)) * uGain; float m = s.g * (1.0 - x) * 0.30 * min(uK, 1.0); a = min(1.0, x * 0.45 + m); c += (vec3(0.030, 0.027, 0.026) + vec3(0.34, 0.10, 0.02) * (1.0 - smoothstep(0.1, 0.8, vU.y))) * m;
   }
   gl_FragColor = vec4(c * far, a * far);
   #include <tonemapping_fragment>

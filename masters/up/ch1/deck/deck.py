@@ -24,7 +24,7 @@ def floor():
     for x0, x1, z0, z1 in ((a[0], N[0], a[2], a[3]), (N[1], a[1], a[2], a[3]), (N[0], N[1], a[2], N[2]), (N[0], N[1], N[3], a[3])): flat('floor', x0, x1, z0, z1, YF)
     p, S.page, o = S.page, 1, lm(2.4); flat('floor', N[0], N[1], N[2], N[3], YF); S.page = p; S.lm = o
 def pillar(x, z, near):
-    r = .30; o = lm(1.3 if near else .8); box('foot', x - r - .006, x + r + .006, YF, .11, z - r - .006, z + r + .006, 'fblru', b=.004); box('dado', x - r, x + r, .11, 1.20, z - r, z + r, 'fblr', b=.016); box('line', x - r - .001, x + r + .001, 1.20, 1.235, z - r - .001, z + r + .001, 'fblr', b=.016); box('pill', x - r, x + r, 1.235, HC, z - r, z + r, 'fblr', b=.016); S.lm = o
+    r = .30; o = lm(1.3 if near else .8); box('foot', x - r - .006, x + r + .006, YF, .11, z - r - .006, z + r + .006, 'fblru', b=.004); box('dado', x - r, x + r, .07, 1.235, z - r, z + r, 'fblr', b=.016); box('line', x - r - .004, x + r + .004, 1.196, 1.24, z - r - .004, z + r + .004, 'fblrud', b=.004); box('pill', x - r, x + r, 1.20, HC + .02, z - r, z + r, 'fblr', b=.016); S.lm = o
 def ceiling():
     x0, x1 = W0, W1; y_ = HC - .025; q('soffit', (x0, y_, V0), (x1, y_, V0), (x1, y_, V1), (x0, y_, V1));      # (a hand under the block's own foot, whose painted edge came through it in a thin line)
     w, h = .15, .34
@@ -164,12 +164,12 @@ def offerings():
 def build():
     if BURNER: drum(0, 0); underfire(0, 0); emberbed(0, 0); return
     floor(); [pillar(x, z, abs(x + 1) < 7 and z > -12) for x in PXW for z in PZW]; ceiling()
-    if NEAR: o = lm(.5); S.tube('cond', [(W0, 2.96, -9.55), (W1, 2.96, -9.55)], .013, 6); S.lm = o; cell('sign', 'nosmoke', (-1.90, 1.46, PZ[1] + .3022), (-1.60, 1.46, PZ[1] + .3022), (-1.60, 1.86, PZ[1] + .3022), (-1.90, 1.86, PZ[1] + .3022)); letterbank(5.6, -9.52, 6); offerings(); return
+    if NEAR: o = lm(.5); S.tube('cond', [(W0, 2.96, -9.55), (W1, 2.96, -9.55)], .013, 6); S.lm = o; cell('sign', 'nosmoke', (-1.90, 1.46, PZ[1] + .3022), (-1.60, 1.46, PZ[1] + .3022), (-1.60, 1.86, PZ[1] + .3022), (-1.90, 1.86, PZ[1] + .3022)); offerings(); return
     services(); backwall(); notices(); letterbank(-9.75, -9.52 - .55, 1); letterbank(5.6, -9.52, 6); [stonetable(x, z, i < 2) for i, (x, z) in enumerate(((-15.2, -5.2), (11.0, -5.6), (15.8, -13.4), (-10.6, -14.6)))]; offerings()
 def stands():
     """what the game itself stands here (its chairs, a carton, the heap of notes): only their shade is wanted"""
     def leg(x, z, t, *B): n0 = len(S.C); [box('dark', *b, 'fblrud') for b in B]; S.moved(n0, turn=(0, t, 0), at=(x, 0, z))
-    heap = (DX + .95, DZ + 1.05) if NEAR else (.15, -5.95); S.lathe('goldk', (heap[0], 0, heap[1]), 'y', [(.46, .0), (.40, .05), (.24, .12), (0, .17)], 12)
+    heap = (DX + .95, DZ + 1.05) if NEAR else (.15, -5.95); S.lathe('goldk', (heap[0], .035, heap[1]), 'y', [(.33, .0), (.28, .05), (.17, .10), (0, .13)], 12)      # (well inside the heap, and a hand over the floor: a soft shade, never a black patch beside it)
     if NEAR: return
     for x, z, t in ((-12.6, -4.6, 132), (13.4, -6.6, -46)): leg(x, z, t, *[(a - .02, a + .02, 0, .44, b - .02, b + .02) for a in (-.22, .22) for b in (-.22, .22)], (-.24, .24, .42, .45, -.24, .24), (-.22, .22, .45, .88, -.26, -.23))
     leg(-7.5, -1.55, 23, (-.20, .20, 0, .34, -.27, .27)); leg(9.3, -1.42, 0, (-.24, .24, 0, .05, -.10, .22), (-.20, -.17, 0, 1.1, -.06, -.02), (.17, .20, 0, 1.1, -.06, -.02))

@@ -16,7 +16,7 @@
         if (DECKLIT) { tp.scale.setScalar(0.42); tp.material.color.setHSL(0.022, 1, 0.40 + Math.sin(t * 3 + i) * 0.12); } else      // (a real stick's tip: small, and red)
         tp.material.color.setHSL(0.04, 1, 0.42 + Math.sin(t * 3 + i) * 0.1);
       });
-      for (const U of [DECKLIT, BURNLIT]) if (U) U.nk.value = U.fireFull * fireLight.intensity / FULL;
+      const burns = fireLight.intensity / FULL; for (const U of [DECKLIT, BURNLIT]) if (U) { U.nk.value = U.fireFull * burns; if (U.glint) U.glint.p.value.w = 1.0 * burns; } if (BURNLIT) for (const m of BURNLIT.lit) m.color.copy(m.userData.full).multiplyScalar(0.12 + 0.88 * Math.min(1.1, burns));      // (the holes in the drum go out with what burns in it)
       for (const o of emberBed) o.visible = ash.visible;
     }
 
