@@ -39,7 +39,8 @@
 #   sha256sum -c M.txt
 import hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v29.1', 'v30.0', 'v31.0', 'v32.0', 'v33.0', 'v34.0']
+GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v29.1', 'v30.0', 'v31.0', 'v32.0', 'v33.0', 'v34.0', 'v35.0', 'up/ch1/deck']
+# (v35.0 and up/ch1/deck, 1 Jan 2027: again made here and never named here, so their only copy stood on this machine for two days) the new mother and the recruit's body (Meshy's models, remeshes, rigs, two takes, thumbnails, her head and hair as worked); chapter 1's offerings (Meshy's four models from one picture made here). Not taken: the pictures sent for them (refs/, where Chad's own soldier is seen) and the library walk (cmu/, fetched again).
 # (v29.1, listed file by file 24 Dec 2026, three weeks after it was made: it had never been named here, so its only copy stood on this machine) the first master's Phra Ngan: four reference pictures made here, Meshy's model and remesh, its thumbnails, two icons. No photograph.
 # (v34.0, 24 Dec 2026) the expression engine's heads: how the shared face (ICT-FaceKit, MIT, fetched again by rig/ict/fetch.py, not kept here) lies on each head made here, and its movements on it: numbers, no picture.
 # (v33.0, 18 Dec 2026) episode 5 chapter 5's people and things, all made here: Cheryl, a made-up woman (her reference
@@ -66,7 +67,7 @@ GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 
 # man that the game does not use. The FIRST body (zavier) goes up since 21 Nov 2026, when Chad said it looked the best
 # (plan R8), and it is the game's body since his R10 the same day: it must not exist on one machine only. Its fourteen
 # files were scanned the same way first (no link, no key, no address).
-SKIP = {'v28.0': re.compile(r'zavier[23]')}
+SKIP = {'v28.0': re.compile(r'zavier[23]'), 'v35.0': re.compile(r'refs/(?!mum-)|cmu/')}
 # the size of a chunk: 600 MB by default, less (SRCBACKUP_CHUNK_MB) when the machine has less room free than a chunk and
 # its margin
 CHUNK = int(os.environ.get('SRCBACKUP_CHUNK_MB', '600')) * 1024 * 1024
