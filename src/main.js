@@ -17562,6 +17562,7 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'lw2look', 'lw2pull',
   'lw2what', 'yai2dance',
   /* v21.0 · episode 3 chapter 3: the shop's owner (Brendon), staff and an auntie; the medium (Roger), his assistant (Kopi Gao), two who came to him */
+  'ow3ring1', 'ow3ring2',      // v35.0, his R437: the owner on the telephone, in the opening
   'ow3hello', 'ow3call', 'ow3gift1', 'ow3gift2', 'ow3good', 'ow3eh', 'sm3hold',
   'sm3cannot', 'st3uncle', 'ow3let', 'ow3know', 'st3trance', 'cu3unclean', 'ow3medium',
   'as3sit', 'dv3wife', 'md3read1', 'md3drink', 'dv3father', 'md3read2', 'md3done', 'as3next',

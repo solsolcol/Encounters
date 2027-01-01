@@ -43,7 +43,7 @@
     const WATCH = [{ x: 2.42, z: -0.46, who: 0, turn: -0.22 }, { x: 3.24, z: 0.46, who: 2, turn: -0.5 }], watchers = [];
     for (const W of WATCH) for (const turn of [0, W.turn]) sitterStill(PASSENGERS[W.who], turn).then(st => {
       if (!alive || !st) return; const p = new THREE.Group(); p.userData.stay = 1; p.userData.turned = !!turn; p.visible = !turn; p.position.set(W.x, mallBusG.userData.pan - st.seatDy - 0.012, W.z); p.rotation.y = -Math.PI / 2;
-      for (const part of st.parts) { const m = new THREE.Mesh(part.geo, part.day); m.castShadow = false; m.receiveShadow = false; p.add(m); } mallBusG.add(p); watchers.push(p);
+      for (const part of st.parts) { const lit = (q) => { const c = q.clone(); if (c.map && c.emissive) { c.emissive.set(0xffffff); c.emissiveMap = c.map; c.emissiveIntensity = 0.26; } owned.push({ dispose: () => c.dispose() }); return c; }, m = new THREE.Mesh(part.geo, Array.isArray(part.day) ? part.day.map(lit) : lit(part.day)); m.castShadow = false; m.receiveShadow = false; p.add(m); } mallBusG.add(p); watchers.push(p);      // (the cabin's own light on their faces: they are there to be seen looking)
     });
     const riders = (look) => { for (const p of watchers) p.visible = p.userData.turned === !!look; };
     /* where it is at the film's time t: westbound in the kerb lane at 9 m/s, braking at 1.6 m/s² to stand at the stop
@@ -67,9 +67,9 @@
       const u = t - c.go; return c.wait + c.dir * (u < tb ? 0.5 * CAR_A * u * u : 0.5 * CAR_A * tb * tb + c.v * (u - tb));
     }
     /* WHERE HE IS in that film at its second t (1 Jan 2027, R398), from his seat in the bus to the shop's glass: one walk at the pace his own recorded walk was walked at (1.306 m/s), his stride where the ground behind him puts it, so a seek and a skip find him where he was. Off at the stop behind the bus's back, along the pavement to the zebra, over it, and straight on through the glass doors of the building's own hall (the street's model and the inside's stand one behind the other: HALLAT), left at its end, along the corridor to the glass. At `cut`, in the middle of that hall, with nothing round him but the hall, the picture goes over from the street's pocket to the place the chapter is played in: the same hall, the same light, the same step (his R399: no cut) */
-    let hourWas = -1; const slideLeaf = []; function hallDoors(t) { const k = sm(cl01((t - 62.1) / 1.1)); for (const g of slideLeaf) g.position.x = 8 + g.userData.side * 0.84 * k; }
+    let hourWas = -1; const slideLeaf = []; function hallDoors(t) { const k = sm(cl01((t - 57.9) / 1.1)); for (const g of slideLeaf) g.position.x = 8 + g.userData.side * 0.84 * k; }
     const HALLAT = { x: -8, y: 0.03, z: -15 };      // (where the inside stands behind the street's front, in the street's metres: the hall's middle, its x 8, on the crossing's line; its doors, its z 15, at the front's z 0)
-    const HIMT = { sit: 18.8, seen: 26.2, off: 22.6, over: 49.2, cut: 65.0, end: 87.2, v: 1.306, loop: 4.21053 };      // (end: the picture is black by then: from there on he is nobody's to see, whatever lays the film's tracks again after its last step)
+    const HIMT = { sit: 18.8, seen: 26.2, off: 22.6, over: 49.2, arcade: 55.4, hall: 60.6, cut: 65.0, end: 87.2, v: 1.306, loop: 4.21053 };      // (end: the picture is black by then: from there on he is nobody's to see, whatever lays the film's tracks again after its last step)
     function wayBy(P) {      // a walk through these points, [x, z, how round the corner], by the metre
       const Q = [], add = (x, z) => { const l = Q[Q.length - 1]; if (!l || Math.hypot(x - l[0], z - l[1]) > 1e-4) Q.push([x, z]); };
       P.forEach((p, i) => { if (!i || i === P.length - 1) { add(p[0], p[1]); return; } const a = P[i - 1], b = P[i + 1], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(p[0] - b[0], p[1] - b[1]), r = Math.min(p[2], la * 0.48, lb * 0.48), A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb]; for (let k = 0; k <= 32; k++) { const u = k / 32, v = 1 - u; add(v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]); } });
@@ -79,11 +79,11 @@
     }
     const WAY = wayBy([[12.75, 18.75], [0.1, 18.75, 1.2], [0.1, 1.95 + HALLAT.z, 1.8], [0.05 + HALLAT.x, 1.95 + HALLAT.z, 0.7], [-0.45 + HALLAT.x, 1.45 + HALLAT.z, 0.3], [-0.45 + HALLAT.x, 0.86 + HALLAT.z]]);
     /* HIS WALK IN THREE PIECES, with a stand between the first two: off at the stop and along to the crossing; there he takes the telephone; over the road, in through the doors and down the hall; and, past the film's one cut to another place, round the corridor's corner to the shop's glass. `leg`: how far along the way he is at `t`, and how much of a walk it is: he sets off and stops over 0.7 s, or walks already (`run`) */
-    let KERB = 0, TURN = 0; for (let d = 0; d < WAY.len; d += 0.01) { const z = WAY.at(d)[1]; if (!KERB && z < 17.75) KERB = d; if (z < -12.0) { TURN = d; break; } }
+    let HIM_KERB = 0, HIM_EDGE = 0, HIM_DOOR = 0, HIM_TURN = 0; for (let d = 0; d < WAY.len; d += 0.01) { const z = WAY.at(d)[1]; if (!HIM_KERB && z < 17.75) HIM_KERB = d; if (!HIM_EDGE && z < 5.4) HIM_EDGE = d; if (!HIM_DOOR && z < 1.5) HIM_DOOR = d; if (z < -12.0) { HIM_TURN = d; break; } }      // (where each picture of his walk finds him: at the kerb; at the far one, going up into the arcade; before the doors; before the corridor's corner)
     function leg(t, t0, d0, d1, run) { const V = HIMT.v, E = 0.7, T = (d1 - d0) / V + (run ? E / 2 : E), u = t - t0; if (u <= 0) return [d0, run ? 1 : 0]; if (u >= T) return [d1, 0]; if (!run && u < E) return [d0 + V * u * u / (2 * E), u / E]; const r = T - u; return r < E ? [d1 - V * r * r / (2 * E), r / E] : [d0 + V * (run ? u : u - E / 2), 1]; }
     function himWay(t) {      // (the world's metres; `d`: how far he has walked; `go`: how much of a walk it is, 0 standing)
       if (t < HIMT.sit) return { sit: 1, x: FM.x + busRideX(t) + 0.64, z: FM.z + RIDE.z - 0.88, ry: -Math.PI / 2, d: 0, go: 0 };
-      const ins = t >= HIMT.cut, [d, go] = ins ? leg(t, HIMT.cut, TURN, WAY.len, true) : t < HIMT.over ? leg(t, HIMT.off, 0, KERB) : leg(t, HIMT.over, KERB, WAY.len), p = WAY.at(d);
+      const ins = t >= HIMT.cut, [d, go] = ins ? leg(t, HIMT.cut, HIM_TURN, WAY.len, true) : t < HIMT.over ? leg(t, HIMT.off, 0, HIM_KERB) : t < HIMT.arcade ? leg(t, HIMT.over, HIM_KERB, WAY.len) : t < HIMT.hall ? leg(t, HIMT.arcade, HIM_EDGE, WAY.len, true) : leg(t, HIMT.hall, HIM_DOOR, WAY.len, true), p = WAY.at(d);
       return { x: p[0] + (ins ? -HALLAT.x : FM.x), z: p[1] + (ins ? -HALLAT.z : FM.z), ry: WAY.ry(d), d, go, sz: p[1] };
     }
     /* THE EARPHONE he takes the owner's call with (1 Jan 2027, R437): in his left ear, on his head's own bone; a bud and its stem, in the model's own unit (88 cm), seen only while he is on the telephone. His hands stay as he walks: no hand of his is bent round a telephone (docs/rules/people.md) */
@@ -464,7 +464,7 @@
              its lane — and pulls away when he is across, a car further back a beat later (carX). None passes his window
              while the bus stands (the far lane's first is behind it then), and none is ON the zebra when he is */
           const CARS_F = [[L2, 1, -60, 11], [L2, 1, -150, 9.5], [L2, 1, -290, 11], [L2, 1, -380, 11], [L2, 1, -575, 11],      /* (1 Jan 2027: as many as they were, each with a use: by his window; before the whole of the building; between him and us as he stands with the telephone, at 33.4, 34.5, 36.5 and 37.4 s; and four that stand for him as he goes over) */
-                          [L3, -1, 130, 9.5], [L3, -1, 250, 10.5], [L3, -1, 367, 11], [L3, -1, 590, 11],
+                          [L3, -1, 100, 9.5], [L3, -1, 250, 10.5], [L3, -1, 367, 11], [L3, -1, 590, 11],
                           [L4, -1, 412, 11], [L4, -1, 610, 11]];
           const queued = new Map();
           CARS_F.map(([z, dir, x0, v]) => ({ z, dir, x0, v, tl: (-dir * ZEB.line - x0) / (dir * v) }))
@@ -482,7 +482,7 @@
               MALLX.add(car); mallCars.push({ car, x0: c.x0, dir: c.dir, v: c.v, wait: c.wait, go: c.go, lo: BR.x0 + 4, hi: BR.x1 - 4 });
             });
           /* (v35.0, Chad's R332, R333: "Consider if your props all fit the singapore context": what drives by is what drives here: a taxi in our yellow at the crossing, the green double-decker, ordinary cars in the colours they are; each stands in the old one's place and goes where it goes) */
-          if (ctx.props && ctx.props.stood) { const K = { '-60': 'sedan', '-150': 'mpv', '-290': 'hatch', '-380': 'compact', '-575': 'sedan', 130: 'dd', 250: 'suv', 367: 'taxi', 590: 'van', 412: 'wagon', 610: 'taxi' }; mallCars.forEach((c) => { const k = K[c.x0] || 'sedan', f = 'ph_car' + k, q = ctx.props.dress(c.car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(R => { const L = (R || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { ctx.props.stood(m, { sun: FILM_MORN.key.slice(2), gain: 0.8, env: 'ph_gmcenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); } if (k === 'dd') c.car.userData.shade = { x: 6.5, z: 1.7, h: 4.4, box: [11.9, 4.3, 2.5] }; ctx.props.aside([c.car]); }); }); }
+          if (ctx.props && ctx.props.stood) { const K = { '-60': 'sedan', '-150': 'mpv', '-290': 'hatch', '-380': 'compact', '-575': 'sedan', 100: 'dd', 250: 'suv', 367: 'taxi', 590: 'van', 412: 'wagon', 610: 'taxi' }; mallCars.forEach((c) => { const k = K[c.x0] || 'sedan', f = 'ph_car' + k, q = ctx.props.dress(c.car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(R => { const L = (R || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { ctx.props.stood(m, { sun: FILM_MORN.key.slice(2), gain: 0.8, env: 'ph_gmcenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); } if (k === 'dd') c.car.userData.shade = { x: 6.5, z: 1.7, h: 4.4, box: [11.9, 4.3, 2.5] }; ctx.props.aside([c.car]); }); }); }
         }).catch(e => { if (ctx.loadFail) ctx.loadFail('cars', e); else console.warn('e3c3: the film\'s cars did not load', e); });
 
         // ---- the people: two walking (on the film's clock), a woman on her suitcase by the coaches, an auntie at the stop
