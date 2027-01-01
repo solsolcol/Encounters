@@ -1,0 +1,15 @@
+{
+ "id": "01224038-MAIN",
+ "by": "MAIN",
+ "commit": "fe74414cf59f1bb9a88d1a47848aabbb07eef464",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "holes2 e3c4",
+   "run": "HOLE=1 AS=1 ENC_DIST=$PWD/dist node tools/place/see.mjs e3c4 $RUNNER_TEMP/h opening=2.6,9.5,13.8,17.6,21.8,30.2,46.4 merit=4.8,10.3,13.0,18.1,24.4,28.6,33.2,39.0,47.9 runout=1.8,5.7,11.3,20.1 A=3.8,13.7,22.9,38.2,48.1,60.4 B=2.6,9.3,16.4,29.0,37.8,46.3,56.9 C=4.8,16.1,27.3,37.4 D=5.9,21.6,28.0,32.9,41.1,52.3 phase:=0,1,2,3 > $FARM_OUT/h.txt 2>&1; python3 tools/place/holes.py $FARM_OUT/h.txt",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
