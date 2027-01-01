@@ -15285,7 +15285,15 @@ function ownLamps(ch) {
    cues, and in play off kit.said. A stage that says nothing, or whose face files are not in the build: nothing is made, fetched or run. `?opt=faced:0`: everybody as they were */
 let FACED = null; const openHead = (key) => assetBytes(key).then(BUF => new Promise((res, rej) => new GLTFLoaderMO().parse(BUF, '', (g) => { rescueTextures(g, BUF); unifySkeletons(g.scene); res({ scene: g.scene, animations: g.animations }); }, rej)));
 function facedOf(st) { FACED = null; if (!st || !st.faced || !HOSTED || /[?&]opt=[^&]*faced:0/.test(location.search)) return; try { FACED = CHCTX.faces.plain(THREE, { faced: st.faced, has: (k) => !!ASSET_MAP[k], open: openHead, camera, cine: () => (state === 'cine' ? cine : null) }); if (FACED && !st.faceOf) st.faceOf = (P) => { const n = FACED && FACED.names.find(k => st.faced.people[k].person() === P); return n ? FACED.of(n) : null; }; } catch (err) { console.warn('faced', err); FACED = null; } }
-let stage = (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY], (LOOK24[CH_KEY] || {}).sky), HAND.on(!!LOOK24[CH_KEY]), NEAR24(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX)); PROPS.fill(FILL24[CH_KEY]);         // reassigned by rebuildStage(), below
+/* THE TITLE HAS NO WORLD BEHIND IT (1 Jan 2027, Chad's R401: "Also now the title screen feels unresponsive and laggy and stuttery, whats wrong with it?"). Measured on a real chip, the processor a phone's: chapter 1's whole world was built as the page opened (1.5 s in one piece, a third more than in his own build of 26 December),
+   and for ten seconds after it every model that landed was unpacked, lit and dressed behind the title, two dozen holds of up to a third of a second: nobody sees it there, and whoever presses Continue into another chapter never sees it at all. What the title waits for now is its own: the files still come down meanwhile (the page's own list, prefetchAhead), and a world is built where a wait belongs,
+   under the loading word, by the same road every other chapter's is (rebuildStage). `rest`: it is no chapter's world. Not for an address that names a chapter (?ch=), nor the build in one file. `?opt=titleOwn:0`: as it was */
+function titleStage() {
+  const world = new THREE.Group(), noteTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1), none = () => { }, no = () => false; world.name = 'the title'; noteTex.needsUpdate = true; scene.add(world);
+  return { rest: true, world, blockers: [], noteTex, fireLight: null, flying: 0, pile: { group: new THREE.Group(), pos: new THREE.Vector3(0, -1000, 0), radius: 0, dist: () => Infinity, inView: no, interact: no, hits: no, screen: () => null, glow: none },
+    ready: () => true, snap: () => ({}), restore: none, reset: none, updateNotes: none, updatePile: none, updateFire: none, updateSlow: none, dispose() { scene.remove(world); noteTex.dispose(); } };
+}
+let stage = !CH_ASKED && HOSTED && !/[?&]opt=[^&]*titleOwn:0/.test(location.search) ? titleStage() : (PEOPLE.clear(), LIGHT.clear(), (SKYC.set(!!LOOK24[CH_KEY], (LOOK24[CH_KEY] || {}).sky), HAND.on(!!LOOK24[CH_KEY]), NEAR24(!!LOOK24[CH_KEY]), PLACE.begin(CH_KEY)), PROPS.begin(), CH.build(CHCTX)); if (!stage.rest) PROPS.fill(FILL24[CH_KEY]);         // reassigned by rebuildStage(), below
 facedOf(stage);
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
@@ -24022,7 +24030,7 @@ function rebuildStage(next) {
    objects in place keeps every alias correct by construction.            */
 function setChapter(key) {
   if (!chapterExists(key)) return false;
-  if (key === CH_KEY) return true;                 // already there; not an error
+  if (key === CH_KEY) { if (stage.rest) rebuildStage(CH); return true; }                 // already there; not an error (from the title its world has still to be built: titleStage)
   revealAt = 0;                    // v14.15: a new world is covered until the curtain lifts
   const leaving = CH_KEY;          // v14.16: whose sounds can be let go (below)
   CH_KEY = key;
@@ -24959,7 +24967,7 @@ function aheadDrop() {
   ahead.pics.length = 0; ahead.wasted = n0 - renderer.info.programs.length; ahead.made.clear(); ahead.list.length = 0; ahead.i = 0; ahead.landed = -1; ahead.bodies = false; if (ahead.rt) { ahead.rt.dispose(); ahead.rt = null; }
 }
 function aheadRun() {
-  clearTimeout(ahead.timer); ahead.timer = 0; if (!OPT.askAhead || !stage || ahead.warm === stage || !(state === 'title' || state === 'chapter')) return;
+  clearTimeout(ahead.timer); ahead.timer = 0; if (!OPT.askAhead || !stage || stage.rest || ahead.warm === stage || !(state === 'title' || state === 'chapter')) return;
   if (ahead.stage !== stage) { aheadDrop(); ahead.stage = stage; try { padPlan(); } catch (err) { console.warn('lamps: plan', err); } }
   const landed = loadSeq - loadPending; if (landed !== ahead.landed && ahead.i >= ahead.list.length) { ahead.landed = landed; aheadLook(); if (OPT.picsAhead) aheadPics(); }
   let more = aheadStep(state === 'title' ? 12 : 30); if (!more && OPT.picsAhead) more = state === 'title' ? aheadSend(1, 2048 * 2048) > 0 : aheadSend(30) > 0;      // (one at a time while the title is looked at, none of the largest)
@@ -25408,6 +25416,7 @@ function resumeRun() {
   // land in the right chapter FIRST: setChapter rebuilds the world, and
   // anything placed before it would be placed in the outgoing one
   if (s.ch !== CH_KEY) setChapter(s.ch);
+  else if (stage.rest) rebuildStage(CH);      // (titleStage: the first world of this sitting)
   else if (stageDirty) freshStage();   // v22.2: no rebuild — so the world the last run left is put back first (v22.3: if it was played)
   enterWorld(() => {
     /* `done` means the chapter was sealed and there is nothing after it —
@@ -25470,6 +25479,7 @@ function newGame(wipe = true) {
   invClearAll();
   kitLedger.clear();      // v24.0: and a new game's ledger is empty (S43)
   if (wipe && CH_KEY !== BOOT_CH) setChapter(BOOT_CH);
+  else if (stage.rest) rebuildStage(CH);
   else if (stageDirty) freshStage();   // v22.2: and a new game in the chapter already standing starts from what a build leaves (v22.3: if it was played)
   ward.ep = episodeOf(CH_KEY); ward.charge = ward.enter = WARD_FULL;   // v14.7: a new game, a full amulet
   syncBars();
@@ -25485,10 +25495,11 @@ $('startBtn').onclick = () => {
      finger to the first change on a phone a quarter of this machine's speed, into episode 5 chapter 5. Dark first, with the loading word, then the change, as a chapter picked in the selector has gone since v15.3 */
   const s = loadCheckpoint();
   if (s && s.ch !== CH_KEY) { resumeAudio(); packLoad(s.ch); return goDark(() => { if (!resumeRun()) newGame(); }); }
+  if (stage.rest) { resumeAudio(); packLoad(CH_KEY); return goDark(() => { if (!resumeRun()) newGame(); }); }      // (and so is the first chapter, from a title that has no world behind it)
   if (!resumeRun()) newGame();
 };
 $('newGameBtn').onclick = () => showNewConfirm(true);
-$('newYes').onclick = () => { showNewConfirm(false); if (CH_KEY === BOOT_CH) return newGame(); resumeAudio(); packLoad(BOOT_CH); goDark(() => newGame()); };      // (and a new game from a title that stands in a later chapter, which has the first one to build)
+$('newYes').onclick = () => { showNewConfirm(false); if (CH_KEY === BOOT_CH && !stage.rest) return newGame(); resumeAudio(); packLoad(BOOT_CH); goDark(() => newGame()); };      // (and a new game from a title that stands in a later chapter, which has the first one to build)
 $('newNo').onclick = () => showNewConfirm(false);
 ui.title.classList.add('hears');     // (25 Dec 2026: and only now is the title's card shown: a button that can be seen can be pressed. shell.html, "THE TITLE COMES UP WHEN IT CAN HEAR")
 function showNewConfirm(on) { ui.newConfirm?.classList.toggle('hide', !on); }

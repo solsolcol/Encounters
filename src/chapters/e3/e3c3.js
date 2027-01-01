@@ -4447,7 +4447,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       const u = t - c.go; return c.wait + c.dir * (u < tb ? 0.5 * CAR_A * u * u : 0.5 * CAR_A * tb * tb + c.v * (u - tb));
     }
     /* WHERE HE IS in that film at its second t (1 Jan 2027, R398), from his seat in the bus to the shop's glass: one walk at the pace his own recorded walk was walked at (1.306 m/s), his stride where the ground behind him puts it, so a seek and a skip find him where he was. Off at the stop behind the bus's back, along the pavement to the zebra, over it, left along the shops under the canopy; and at `cut` on, at the same step, in the corridor inside, to the glass */
-    const HIMT = { off: 9.9, cut: 33.4, v: 1.306, loop: 4.21053 };
+    const HIMT = { off: 9.9, cut: 33.4, end: 53.2, v: 1.306, loop: 4.21053 };      // (end: the picture is black by then: from there on he is nobody's to see, whatever lays the film's tracks again after its last step)
     function wayBy(P) {      // a walk through these points, [x, z, how round the corner], by the metre
       const Q = [], add = (x, z) => { const l = Q[Q.length - 1]; if (!l || Math.hypot(x - l[0], z - l[1]) > 1e-4) Q.push([x, z]); };
       P.forEach((p, i) => { if (!i || i === P.length - 1) { add(p[0], p[1]); return; } const a = P[i - 1], b = P[i + 1], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(p[0] - b[0], p[1] - b[1]), r = Math.min(p[2], la * 0.48, lb * 0.48), A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb]; for (let k = 0; k <= 32; k++) { const u = k / 32, v = 1 - u; add(v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]); } });
@@ -4463,7 +4463,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     }
     const _hv = new THREE.Vector3();
     function himFilm(t) {
-      const R = HIM3.r; if (!R || !R.acts || !R.acts.Sit_Up || !R.ready) return; const H = himWay(t), G = R.group, A = R.acts; G.visible = t < 9.6 || t > 10.7; G.position.set(H.x, 0, H.z); G.rotation.y = H.ry;      // (from his seat to the kerb nobody sees him: the lens is on the star)
+      const R = HIM3.r; if (!R || !R.acts || !R.acts.Sit_Up || !R.ready) return; const H = himWay(t), G = R.group, A = R.acts; G.visible = (t < 9.6 || t > 10.7) && t < HIMT.end; G.position.set(H.x, 0, H.z); G.rotation.y = H.ry;      // (from his seat to the kerb nobody sees him: the lens is on the star)
       const lay = { Sit_Up: H.sit ? 1 : 0, Walk_Even: H.sit ? 0 : H.go, Rest: H.sit ? 0 : 1 - H.go };
       for (const n in A) { const a = A[n], w = lay[n] || 0; if (!w) { if (a.isRunning() || a.getEffectiveWeight() > 0) a.stop(); continue; } if (!a.isScheduled()) a.reset().play(); a.enabled = true; a.paused = true; a.setEffectiveWeight(w); a.time = n === 'Sit_Up' ? 0.8 + 0.65 * (1 - Math.cos(t * 0.9)) : n === 'Rest' ? 1.0 : (H.d / HIMT.v) % HIMT.loop; }
       R.cur = H.sit ? 'Sit_Up' : 'Walk_Even';

@@ -28,7 +28,7 @@ def run(g):
     if what == 'env':
         E = g['ENV'] if isinstance(g['ENV'], list) else [g['ENV']]; [round_look(G + 'out/' + OUT + '-env%d.png' % i, e, w=1024 if len(E) > 1 else 512, exposure=g.get('ENVX', -.7)) for i, e in enumerate(E)]; I = [Image.open(G + 'out/' + OUT + '-env%d.png' % i).convert('RGB') for i in range(len(E))]; im = Image.new('RGB', (I[0].width, I[0].height * len(I))); [im.paste(p, (0, i * p.height)) for i, p in enumerate(I)]; im.save(AS + KEY + 'env.webp', quality=84)      # (two rooms: one over the other)
     if what == 'bake' and g.get('LG'):      # (1 Jan 2027, his own shop: A PLACE OF SEVERAL LAMPS, LG = their names; a paint's `lg` says whose it is ('both': the corridor's, day and night): each followed by itself, so that the chapter turns each up and down; a page that stands only in one of them (`ONLYIN` = {'c': 'nite'}: shutters let down) is out of sight of the others
-        on = lambda d, l: d.get('lg') == l or d.get('lg') == 'both' and l in ('mall', 'nite')
+        on = lambda d, l: d.get('lg') == l or d.get('lg') == 'both' and l in ('mall', 'nite') or d.get('lg') == 'sign' and l == 'mall'
         for l in g['LG']:
             for m in bpy.data.materials:
                 d = M.get(m.name[4:], {}) if m.name.startswith('mat:') else {}
@@ -53,6 +53,6 @@ def run(g):
             if os.path.exists(NF): sheet(S, G + 'bake/' + OUT + '-', k + 'n', (i,), SUN, POW, COL, top=(lambda t: t[i] if isinstance(t, (list, tuple)) else t)(g.get('NTOP', 1.0))); lean(Image.open(G + 'bake/' + OUT + '-' + k + 'n.png'), k + 'n').save(AS + KEY + k + 'n.webp', quality=88, method=4)
         sun_out(AS + KEY + 's.webp', VS) if POW > .001 else Image.new('RGB', (8, 8)).save(AS + KEY + 's.webp', lossless=True)      # (a room no sun comes into: nothing to keep of it, and a phone holds a 2048 sheet for nothing)
         os.makedirs(G + 'out', exist_ok=True); write(G + 'out/' + OUT + '.glb', list(O.values())); used = {c[0] for c in S.C}; notes({k: v for k, v in M.items() if k in used}, G + 'out/' + OUT + '.json', g.get('SIZES', {'tksigns.png': (1024, 1024)}))
-        dark = [k for k in PG if np.percentile(np.asarray(Image.open(AS + KEY + k + '.webp').convert('L')), 99) < (24 if POW < .01 else 90)]
+        dark = [k for k in PG if k not in g.get('ONLYIN', {}) and np.percentile(np.asarray(Image.open(AS + KEY + k + '.webp').convert('L')), 99) < (24 if POW < .01 else 90)]
         if dark: raise SystemExit('THE LIGHT CAME BACK TOO DARK on sheet %s: under an open sky its brightest point stands at 120 of 255 or over' % ' '.join(dark))      # (1 Jan 2027: a card that lit nothing; and R395: the square and the camp saved in another form than they are read in, their shade at a tenth of its light for two days)
         print('light', [os.path.getsize(AS + KEY + k + '.webp') // 1024 for k in PG + ['s']], 'KB')

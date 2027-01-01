@@ -1,7 +1,7 @@
 # livesnap.py <a local build> <out>: the LIVE site laid beside it, only what differs fetched (by the hashed names its own page asks for)
 import sys,os,re,subprocess,base64,json,hashlib
 from concurrent.futures import ThreadPoolExecutor
-L,O=sys.argv[1:3]; U='https://masterz-encounters-game.netlify.app/'
+L,O=sys.argv[1:3]; U=os.environ.get('SITE','https://masterz-encounters-game.netlify.app/')      # (SITE=https://<deploy>--masterz-encounters-game.netlify.app/ : an older build, from its own address)
 def get(p):
     r=subprocess.run(['curl','-sSf','-m','90','--compressed',U+p],capture_output=True); return r.stdout if r.returncode==0 else None
 ix=get('index.html') or get(''); assert ix and len(ix)>1000; s=ix.decode('utf-8','replace')

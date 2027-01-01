@@ -177,10 +177,11 @@
       }
     }
     // and a kerb along the far side, because a car park has an edge
-    const kerb = new THREE.Mesh(new THREE.BoxGeometry(46, 0.13, 0.30), matKerb);
+    // (1 Jan 2027, Chad's R402: "Why is there this row of kerb here? It is unnecessary": once its bays ran on past it, it lay across the middle of the car park and out over the grass. Laid only where the estate round it is not)
+    if (!(ctx.props && ctx.props.told.on && ctx.makeGrass)) { const kerb = new THREE.Mesh(new THREE.BoxGeometry(46, 0.13, 0.30), matKerb);
     kerb.position.set(0, 0.065, 16.5);
     kerb.receiveShadow = true;
-    world.add(kerb);
+    world.add(kerb); }
     /* v35.0 (Chad's R316, 29 Dec 2026: "The graphic improvements are still not significant enough") AN ESTATE, NOT A PLAIN. The tarmac ran a hundred metres every way to a line of sky, its thirty-four trees standing in it. The car park has its edge now: a kerb, grass that the trees stand in, street lamps along it, and past the trees the blocks of the estate, near and far in the morning's haze. Beyond where he can walk, clear of the way out to her mark (x 2.3, z 23.5) and of every shot's subject */
     if (ctx.props && ctx.props.told.on && ctx.makeGrass) { const PR = ctx.props, H = Math.PI / 2, gT = ctx.makeGrass(), LX = 11.8, LZ = 36.4, face = (x, z) => Math.atan2(-x, 10 - z);
       const matVerge = new THREE.MeshStandardMaterial({ map: gT.map, roughnessMap: gT.rough, color: new THREE.Color(1.55, 1.62, 1.05), roughness: 1 }), rep = gT.map.repeat.x || 40;
@@ -198,7 +199,7 @@
         const mL = paint(cv(512, 16, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 1, w, h - 2); }), 'lotLine'), mA = paint(cv(96, 256, (g, w, h) => { g.fillStyle = '#fff'; g.beginPath(); for (const [x, y] of [[48, 6], [84, 92], [59, 92], [59, 250], [37, 250], [37, 92], [12, 92]]) g.lineTo(x, y); g.fill(); }), 'lotArrow');
         for (const s of [-1, 1]) { for (let i = 0; i <= 11; i++) flat(4.8, 0.10, mL, s * 9.24, 9.0 + i * 2.4); for (let i = 0; i < 11; i++) { if (i % 2) continue; const n = String((s < 0 ? 101 : 141) + i); flat(0.92, 0.40, paint(cv(128, 56, (g, w, h) => { g.fillStyle = '#fff'; g.font = 'bold 50px Arial, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, w / 2, h / 2 + 2); }), 'lotNo'), s * 7.05, 10.2 + i * 2.4, s * -H); } }
         flat(0.62, 1.9, mA, -3.4, 18.0, 0); flat(0.62, 1.9, mA, 4.9, 31.0, Math.PI);
-        PR.dress(world, [['ph_carsedan', -9.5, 0, 12.6, H + 0.02, {}], ['ph_carhatch', -9.4, 0, 22.2, -H + 0.015, {}], ['ph_carmpv', 9.45, 0, 15.05, -H - 0.02, {}], ['ph_carcompact', 9.5, 0, 19.75, H, {}], ['ph_carwagon', 9.4, 0, 31.8, -H, {}], ['ph_carsuv', -9.45, 0, 31.75, H - 0.02, {}]]); }
+        PR.dress(world, [['ph_carhatch', -9.4, 0, 22.2, -H + 0.015, {}], ['ph_carwagon', 9.4, 0, 31.8, -H, {}]]); }      /* (1 Jan 2027, Chad's R402: "i think there are too many cars in this chapter ... Remove some of the cars": two of my six are left) */
       /* and the tent has what a seventh-month tent has: lanterns down both slopes, a table of offerings, the crew's crates and stools at its edge */
       const paper = (c, e) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.78, emissive: e, emissiveIntensity: 1 }); m.name = 'paperLamp'; return m; }, hang = (x, k) => Array.from({ length: 12 }, (_, i) => [x, 3.12, -8.1 + i * 1.47]).filter((_, i) => i % 2 === k); PR.put(world, [0.34, 0.66, 0.34], [...hang(-3, 0), ...hang(3, 1)], 'lantern', { paint: { lamp: paper(0xc22a1c, 0x3a0703) } }); PR.put(world, [0.34, 0.66, 0.34], [...hang(-3, 1), ...hang(3, 0)], 'lantern', { paint: { lamp: paper(0xe0a631, 0x4a2c04) } });
       PR.put(world, [2.3, 0.74, 0.72], [[-5.35, 0.37, -3.7, H]], 'table', { paint: { top: 0x9c2018 } });

@@ -465,5 +465,6 @@ def notes(M, out, sizes={}):
         elif d.get('kind') == 'glass': e.update(shine=1, f0=.06, lod=0.5, env=1.5, pow=300)
         elif d.get('metal', 0) > .3: e.update(shine=1, f0=.30, lod=3, env=1.2, pow=30)
         elif d.get('rough', 1) < .5 and not d.get('unlit'): e.update(shine=1, f0=.04, lod=3 if d['rough'] > .3 else 1.5, env=1, pow=24 if d['rough'] > .3 else 90)
+        e.update({q_: d[w_] for q_, w_ in (('f0', 'f0'), ('lod', 'lod'), ('env', 'envk'), ('pow', 'powk')) if w_ in d})      # (a metal or a glass that says for itself how it gives the room back)
         T[k] = e
     json.dump(T, open(out, 'w')); print('sheets', len(done), sum(os.path.getsize(AS + n + '.webp') for n in done.values()) // 1024, 'KB')

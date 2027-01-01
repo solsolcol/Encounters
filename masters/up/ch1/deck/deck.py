@@ -70,7 +70,7 @@ def backwall():
     for xc in (-19.2, 5.7, 15.7):      # (air blocks high in the wall)
         w, h, y0 = 1.9, .56, 2.02; F('dark', xc - w / 2, xc + w / 2, y0, y0 + h, Z0 + .003); [box('wall', xc - w / 2 + i * w / 12 - .018, xc - w / 2 + i * w / 12 + .018, y0, y0 + h, Z0, Z0 + .03, 'flr') for i in range(13)]; [box('wall', xc - w / 2, xc + w / 2, y0 + j * h / 4 - .016, y0 + j * h / 4 + .016, Z0, Z0 + .029, 'fud') for j in range(5)]
     z = Z0 + .02; box('brushed', -5.0, -2.9, 1.02, 2.12, Z0, z + .03, 'fudlr', b=.004); F('white', -4.95, -2.95, 1.07, 2.07, z + .031); [cell('sign', n, (x, y, z + .033), (x + w, y, z + .033), (x + w, y + h, z + .033), (x, y + h, z + .033)) for n, x, y, w, h in (('month', -4.88, 1.30, .48, .68), ('dengue', -4.30, 1.36, .44, .62), ('movie', -3.78, 1.24, .46, .65), ('cat', -3.26, 1.44, .28, .40))]
-def notices():
+def notices():      # (not laid any more: Chad's R403, 1 Jan 2027: "there should not be any signs or anything pasted on the pillars of the hdb. These dont exist in real life")
     def on(x, zf, n, w, h, y): cell('sign', n, (x - w / 2, y, zf), (x + w / 2, y, zf), (x + w / 2, y + h, zf), (x - w / 2, y + h, zf))
     zf = PZ[0] + .3022; on(-1.75, zf, 'month', .42, .594, 1.34); on(3.25, zf, 'noball', .44, .44, 1.52); on(-6.75, zf, 'block', .42, .24, 2.10); on(8.25, zf, 'nosmoke', .30, .40, 1.46); on(-1.75, PZ[1] + .3022, 'nosmoke', .30, .40, 1.46); on(-11.75, zf, 'noball', .44, .44, 1.52)
 # ================================================================ THE BURNER
@@ -164,8 +164,8 @@ def offerings():
 def build():
     if BURNER: drum(0, 0); underfire(0, 0); emberbed(0, 0); return
     floor(); [pillar(x, z, abs(x + 1) < 7 and z > -12) for x in PXW for z in PZW]; ceiling()
-    if NEAR: o = lm(.5); S.tube('cond', [(W0, 2.96, -9.55), (W1, 2.96, -9.55)], .013, 6); S.lm = o; cell('sign', 'nosmoke', (-1.90, 1.46, PZ[1] + .3022), (-1.60, 1.46, PZ[1] + .3022), (-1.60, 1.86, PZ[1] + .3022), (-1.90, 1.86, PZ[1] + .3022)); offerings(); return
-    services(); backwall(); notices(); letterbank(-9.75, -9.52 - .55, 1); letterbank(5.6, -9.52, 6); [stonetable(x, z, i < 2) for i, (x, z) in enumerate(((-15.2, -5.2), (11.0, -5.6), (15.8, -13.4), (-10.6, -14.6)))]; offerings()
+    if NEAR: o = lm(.5); S.tube('cond', [(W0, 2.96, -9.55), (W1, 2.96, -9.55)], .013, 6); S.lm = o; offerings(); return
+    services(); backwall(); letterbank(-9.75, -9.52 - .55, 1); letterbank(5.6, -9.52, 6); [stonetable(x, z, i < 2) for i, (x, z) in enumerate(((-15.2, -5.2), (11.0, -5.6), (15.8, -13.4), (-10.6, -14.6)))]; offerings()
 def stands():
     """what the game itself stands here (its chairs, a carton, the heap of notes): only their shade is wanted"""
     def leg(x, z, t, *B): n0 = len(S.C); [box('dark', *b, 'fblrud') for b in B]; S.moved(n0, turn=(0, t, 0), at=(x, 0, z))

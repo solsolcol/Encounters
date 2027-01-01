@@ -1,0 +1,310 @@
+diff --git a/masters/up/e4c1/parts/world_films.js b/masters/up/e4c1/parts/world_films.js
+index d8de68d5..5ffc9c16 100644
+--- a/masters/up/e4c1/parts/world_films.js
++++ b/masters/up/e4c1/parts/world_films.js
+@@ -80,6 +80,39 @@
+       mats.push(m); return m;
+     }
+ 
++    /* HIS SHOP AS SUCH A SHOP REALLY IS, AND THE MALL ROUND IT (1 Jan 2027, Chad's R391 and R392: "I still dont see a big enough visual upgrade you promised"; "Many chapters still look bad"; R363). Modelled from photographs of the amulet and Buddhist shops of Fu Lu Shou Complex (masters/up/e4c2/shop/shop.py): polished tiles, lit
++       cases behind sliding glass, the glass counter of red compartments on its white fluted front, the gilt altar with its garlands, his cloths, frames and prints, the corridor between its stone piers under its long light, and the clock shop, the provision shop, the goldsmith, the tailor and the prayer goods behind their fronts. Every wall, shelf,
++       tier, frame, stool, sign and shutter stands where his stood; what stood for each is laid aside, never taken out, and comes back if the file never lands. His amulets, his laptop, book and phone, the carton, the flowers and everybody in it stay his.
++       Its light was followed once for each of its lamps apart (the cases, the ceiling, the mall by day, the corridor at night): `hour()` turns each as the chapter's own numbers stand on that frame: the cases' and the ceiling's switch, how far the shutter is up, day or night, and how strong the chapter's own sky burns (its seven hours, each with
++       its level here, so that a change of hour eases as his does) */
++    let ownHour = null;
++    function ownShop(S0, o) {
++      const P = ctx.props; if (!P || !P.place) return;
++      const K = o.key, X = o.levels, sky9 = (() => { let r = S0; while (r.parent) r = r.parent; let h = null; r.traverse(q => { if (q.isHemisphereLight && !h) h = q; }); return h; }), curtain = [];
++      /* the shutter itself: slats, each with its belly and its shade, one over another from the bar up; those that have gone up into the housing are not drawn */
++      const PITCH = 0.0745, slats = (face) => { const Q = [[0, 0], [0.005, 0.004], [0.018, 0.0095], [0.037, 0.0125], [0.056, 0.0095], [0.069, 0.004], [0.0745, 0]], p = [], n = [], uv = [], ix = [], W2 = 2.19;
++        Q.forEach(([y, z], i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(Q.length - 1, i + 1)], dy = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dy, dz); for (const s of [-1, 1]) { p.push(s * W2, y, z * (face > 0 ? 1 : -0.72)); n.push(0, -dz / l * (face > 0 ? 1 : 0.72), face * dy / l); uv.push(s * 5, y / PITCH); } });
++        for (let i = 0; i < Q.length - 1; i++) { const a = i * 2; face > 0 ? ix.push(a, a + 1, a + 3, a, a + 3, a + 2) : ix.push(a, a + 3, a + 1, a, a + 2, a + 3); }
++        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
++      const shade = (() => { const [c, x] = cnv(16); c.height = 128; const gr = x.createLinearGradient(0, 128, 0, 0); for (const [k, v] of [[0, 92], [0.05, 120], [0.14, 176], [0.42, 196], [0.66, 214], [0.84, 196], [0.95, 138], [1, 88]]) gr.addColorStop(k, `rgb(${v - 4},${v},${v + 3})`); x.fillStyle = gr; x.fillRect(0, 0, 16, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
++      P.place(S0, K, { light: [K + 'a', K + 'b', K + 'c'], mix: [K + 'am', K + 'bm', K + 'cm'], shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: X.top, film: X.film, who: 0.62, shine: X.shine, lamp: 1,
++        boxes: [[[SHOP.x0, -0.01, SHOP.z0], [SHOP.x1, SHOP.H, SHOP.z1 - 0.01], [0, 1.45, 0.4]], [[COR.x0, -0.01, COR.z0 - 0.01], [COR.x1, COR.H, COR.z1 + 0.02], [0, 1.55, 5.6]]], with: () => o.old, then: (g, U) => {
++        const shut = []; g.traverse(q => { if (q.isMesh && /^place:nshut/.test(q.name)) shut.push(q); }); const hemi = sky9();
++        for (const f of [1, -1]) { const m = new THREE.MeshStandardMaterial({ map: shade, roughness: 0.5, metalness: 0.1 }); const I = new THREE.InstancedMesh(slats(f), m, 39); I.name = 'place:slats'; I.frustumCulled = false; I.position.z = SHOP.z1; S0.add(I); const V = P.stood(I, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }); curtain.push([I, V, f]); mats.push(m); }
++        const barU = shop.bar ? P.stood(shop.bar, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }) : null; if (shop.curtain) P.aside(shop.curtain);
++        let was = ''; const mm = new THREE.Matrix4(), at = (T, h) => { let i = 0; while (i < T.length - 1 && T[i + 1][0] <= h) i++; const a = T[i], b = T[Math.min(i + 1, T.length - 1)], k = b === a ? 0 : Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0]))); return a.slice(1).map((v, j) => v + (b[1 + j] - v) * k); };
++        const hour = () => { const s = o.state(), h = hemi ? hemi.intensity : 1, sig = [s.led, s.ceil, s.night ? 1 : 0, s.u, h].map(v => (+v).toFixed(3)).join(); if (sig === was) return; was = sig;
++          const [e, r, gg, b, ml, nt, ld, cu] = at(X.hours, h), tone = [r * e, gg * e, b * e], c = (k, t) => [tone[0] * k * (t ? t[0] : 1), tone[1] * k * (t ? t[1] : 1), tone[2] * k * (t ? t[2] : 1)], N = [0.72, 0.86, 1.18], up = Math.pow(Math.max(0, Math.min(1, s.u)), 1.25), led = (0.02 + 0.98 * s.led) * ld, cl = 0.01 + 0.99 * s.ceil, day = s.night ? 0 : 1;
++          const mIn = c((day ? ml * X.w[2] : nt * X.w[2]) * up, day ? null : N), L = c(led * X.w[0]), C = c(cl * X.w[1]), B = X.pageB, out = c((0.5 * led * X.w[0] + 0.5 * cl * X.w[1]) * B * (0.15 + 0.85 * up)), md = c(day * ml * X.w[2] * B), nn = c((s.night ? nt : 0) * X.w[3] * B, N);
++          const avg = (led * X.w[0] * 0.45 + cl * X.w[1] * 0.35 + (day ? ml * X.w[2] : 0) * up * 0.2), zero = [0, 0, 0];
++          U.lamps({ pages: [[L, C, mIn], [out, md, nn], [zero, zero, c((s.night ? nt : 0) * X.w[3] * X.pageC, N)]], back: [c(avg), c(day * ml * X.w[2] * 0.8 + (s.night ? nt * 0.12 : 0) + 0.06 * led * up, s.night ? N : null)],
++            lit: { led: c(Math.max(0.03, s.led * ld)), ceil: c(Math.max(0.05, s.ceil)), mall: c(day ? ml : 0.015), both: c(day ? ml : 0.55 * nt), sign: c(day ? ml : 0.20), nite: zero } });
++          for (const q of shut) q.visible = !!s.night;
++          const hC = Math.max(0.02, 2.8 * (1 - s.u)), n = Math.min(39, Math.ceil(hC / PITCH)); for (const [I, V, f] of curtain) { I.count = n; for (let i = 0; i < n; i++) I.setMatrixAt(i, mm.makeTranslation(0, 2.8 - hC + 0.05 + i * PITCH, 0)); I.instanceMatrix.needsUpdate = true; I.visible = s.u < 0.995;
++            const q = f > 0 ? c(day ? 0.52 * ml : 0.5 * cu, day ? null : N) : c(cu + 0.30 * cl); V.up.value.set(q[0], q[1], q[2]); V.low.value.set(q[0] * 0.8, q[1] * 0.8, q[2] * 0.8); }
++          if (barU) { const q = c(0.10 + 0.2 * cl + (day ? 0.25 * ml : 0.02)); barU.up.value.set(...q); barU.low.value.set(q[0] * 0.6, q[1] * 0.6, q[2] * 0.6); } };
++        ownHour = hour; U.levels = X; U.again = () => { was = ''; hour(); }; hour(); } });
++    }
+     /* ---------------------------------------------------- WORLD S · HIS SHOP AT DAWN (O1–O4, K2–K3) */
+     function buildShop() {
+       const S0 = worldS;
+@@ -458,7 +491,7 @@
+ 
+       /* the congratulations stand by the door: a tripod, a round of flowers, two red ribbons — 开张大吉, GRAND OPENING */
+       const flowerStand = (px, pz, pry, words, seed, cols = [0xd8202a, 0xf2c030, 0xf27aa0, 0xf6f0e0, 0xe8642a]) => {
+-        const g = new THREE.Group(); g.position.set(px, 0, pz); g.rotation.y = pry; S0.add(g);
++        const g = new THREE.Group(); g.position.set(px, 0, pz); g.rotation.y = pry; S0.add(g); g.userData.flowers9 = 1;
+         const mLeg = M({ color: 0xc8a050, roughness: 0.4, metalness: 0.6 });
+         for (const a of [0, 2.1, 4.2]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.45, 6), mLeg); l.position.set(Math.cos(a) * 0.14, 0.7, Math.sin(a) * 0.14 - 0.05); l.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); g.add(l); }
+         const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 28), M({ color: 0x2e5a2e, roughness: 0.8 })); disc.rotation.x = Math.PI / 2; disc.position.set(0, 1.5, 0); g.add(disc);
+@@ -667,6 +700,10 @@
+       const KIND_H = { e4somdej: 0.052, e4khunpaen: 0.056, e4rian: 0.05, e4jatukham: 0.064, e4pidta: 0.03, e4kring: 0.04, e4meedmor: 0.17, e4bucha: 0.3, e4takrutsm: 1.0 };
+       for (const [k, list] of stock) { const key = k.split('|')[0]; manyOf(key, list, S0, KIND_H[key] || 0.06); }
+       shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);
++      /* (1 Jan 2027) what the modelled shop stands for: all that was built here but his amulets and their price cards, what lies on his counter, the carton, the flowers, the cleaner's bucket, the shutter's own moving parts */
++      { const keep9 = new Set([shop.ledger, shop.pen, shop.phone && shop.phone.g, shop.curtain, shop.bar, shop.spill, shop.lapOld]), on9 = (q) => q.position.y > 1.0455 && q.position.y < 1.4 && Math.abs(q.position.x) <= 1.5 && q.position.z > -1.9 && q.position.z < -1.2, small9 = (q) => { const g = q.geometry.parameters || {}; return q.geometry.type === 'PlaneGeometry' && g.width < 0.05 && g.height < 0.05; };
++        const stay9 = (q) => keep9.has(q) || on9(q) || (q.material && q.material.visible === false) || (q.isInstancedMesh ? !((q.geometry.parameters || {}).radius < 0.01) : q.isMesh && small9(q)) || (q.isGroup && (q.position.x === 1.35 && q.position.z === 0.9 || q.userData.flowers9)) || (q.isMesh && q.position.x < -4.1 && q.position.x > -4.21 && q.position.z > 7.6 && q.position.z < 7.8);
++        ownShop(S0, { key: 'ph_own1', old: S0.children.filter(q => !stay9(q)), state: () => ({ led: shop.ledK, ceil: shop.ledK, night: false, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1, 1, 1, 1], pageB: 1, pageC: 1, hours: [[0.22, 1, 1, 1, 1, 1, 1, 1, 0.1], [0.92, 1, 1, 1, 1, 1, 1, 1, 0.2], [1.10, 1.15, 1, 1, 1, 1, 1, 1, 0.2]] } }); }
+     }
+ 
+     /* ---------------------------------------------------- WORLD T · THE TAXI HOME (K1)
+@@ -1651,6 +1688,7 @@
+       const kl = Math.min(1, Math.max(0, (now - shop.l0) / Math.max(0.001, shop.l1 - shop.l0)));
+       if (shop.l1 > 0) shop.ledK = kl < 1 ? shop.ledFrom + (shop.ledTo - shop.ledFrom) * kl : shop.ledTo;
+       for (const m of shop.leds) if (m) m.color.setRGB(0.12 + 0.88 * shop.ledK, 0.12 + 0.88 * shop.ledK, 0.13 + 0.87 * shop.ledK);
++      if (ownHour) ownHour();      // (1 Jan 2027: the modelled shop's lamps follow these same numbers)
+       /* (v24.22) his laptop: the sales page drawn only when what it shows changes (the caret blinks while he types), lit
+          only while awake — the screen is always mapped and only its colour lights it (v15.1) */
+       if (shop.lap) {
+diff --git a/masters/v25.0/assemble.py b/masters/v25.0/assemble.py
+index 2e8573b7..fd6e61d3 100644
+--- a/masters/v25.0/assemble.py
++++ b/masters/v25.0/assemble.py
+@@ -28,8 +28,17 @@ OUT = os.path.join(ROOT, 'src/chapters/e4/e4c2.js')
+ PARTS = ['a_head.js', 'a_twins.js', 'b_build1.js', 'b_build2.js', 'b_build3.js', 'b_build4.js', 'c_tail.js']
+ E4C1_SHA1 = '6478290170e949336994e9544c45c8e63ce167ee'      # chapter 1 as of v25.5 (eight lines changed in place since v24.39 — the shop's three, the yard's and the street's cars — none added or removed: the line numbers hold)
+ 
++OWN_CALL = r"""      /* (1 Jan 2027) what the modelled shop stands for: all that was built here but his amulets and their price cards, what lies on his counter, the carton, the flowers, the cleaner's bucket, the shutter's own moving parts */
++      { const keep9 = new Set([shop.ledger, shop.pen, shop.phone && shop.phone.g, shop.curtain, shop.bar, shop.spill, shop.lapOld, props.stand]), on9 = (q) => q.position.y > 1.0455 && q.position.y < 1.4 && Math.abs(q.position.x) <= 1.5 && q.position.z > -1.9 && q.position.z < -1.2, small9 = (q) => { const g = q.geometry.parameters || {}; return q.geometry.type === 'PlaneGeometry' && g.width < 0.05 && g.height < 0.05; };
++        const stay9 = (q) => keep9.has(q) || on9(q) || (q.material && q.material.visible === false) || (q.isInstancedMesh ? !((q.geometry.parameters || {}).radius < 0.01) : q.isMesh && small9(q)) || (q.isGroup && q.position.x === 1.35 && q.position.z === 0.9) || (q.isMesh && q.position.x < -4.1 && q.position.x > -4.21 && q.position.z > 7.6 && q.position.z < 7.8);
++        ownShop(S0, { key: 'ph_own', old: S0.children.filter(q => !stay9(q)), state: () => ({ led: shop.ledK, ceil: props.ceilK, night: !!props.night, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1, 1, 1, 1], pageB: 1, pageC: 1, hours: [[0.52, 1, 1, 1, 1, 1, 0.3, 3, 0.05], [0.66, 1.7, 1, 1, 1, 1, 0.1, 1, 0.05], [0.76, 1.8, 1, 1, 1, 1, 0.1, 1, 0.05], [0.86, 1, 1, 1, 1, 1, 0.1, 1, 0.1], [1.02, 1.15, 1, 1, 1, 1, 1, 1, 0.2], [1.06, 1.15, 1, 1, 1, 1, 1, 1, 0.2], [1.10, 1.15, 1, 1, 1, 1, 1, 1, 0.2]] } }); }
++"""
+ # (old, new): each `old` must occur exactly once in the assembled text
+ EDITS = [
++    # (1 Jan 2027, R391, R392) HIS SHOP AS SUCH A SHOP REALLY IS: the code both chapters share (masters/up/e4c2/shop/glue.js), and its call where the shop has been built
++    ("    /* ---------------------------------------------------- WORLD S \u00b7 HIS SHOP AT DAWN (O1\u2013O4, K2\u2013K3) */\n", open(os.path.join(ROOT, 'masters/up/e4c2/shop/glue.js'), encoding='utf-8').read() + "    /* ---------------------------------------------------- WORLD S \u00b7 HIS SHOP AT DAWN (O1\u2013O4, K2\u2013K3) */\n"),
++    ("      shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);\n", "      shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);\n" + OWN_CALL),
++    ("      if (props.ceil) props.ceil.color.setRGB(0.1 + 0.9 * props.ceilK, 0.1 + 0.9 * props.ceilK, 0.11 + 0.89 * props.ceilK);\n", "      if (props.ceil) props.ceil.color.setRGB(0.1 + 0.9 * props.ceilK, 0.1 + 0.9 * props.ceilK, 0.11 + 0.89 * props.ceilK);\n      if (ownHour) ownHour();      // (1 Jan 2027: the modelled shop's lamps follow these same numbers)\n"),
+     # (25 Dec 2026, the older chapters' wait) THE MALL'S SHEET: its cells' edges laid for all of them at once, not the whole sheet copied four times a cell: the same points to the last
+     (r"""S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {};""", r"""S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {}, E = [];"""),
+     (r"""      x.drawImage(c, X, Y, w, 1, X, Y - G, w, G); x.drawImage(c, X, Y + h - 1, w, 1, X, Y + h, w, G);
+diff --git a/src/chapters/e4/e4c1.js b/src/chapters/e4/e4c1.js
+index f5c8af6d..f325b7f3 100644
+--- a/src/chapters/e4/e4c1.js
++++ b/src/chapters/e4/e4c1.js
+@@ -3010,6 +3010,39 @@
+       mats.push(m); return m;
+     }
+ 
++    /* HIS SHOP AS SUCH A SHOP REALLY IS, AND THE MALL ROUND IT (1 Jan 2027, Chad's R391 and R392: "I still dont see a big enough visual upgrade you promised"; "Many chapters still look bad"; R363). Modelled from photographs of the amulet and Buddhist shops of Fu Lu Shou Complex (masters/up/e4c2/shop/shop.py): polished tiles, lit
++       cases behind sliding glass, the glass counter of red compartments on its white fluted front, the gilt altar with its garlands, his cloths, frames and prints, the corridor between its stone piers under its long light, and the clock shop, the provision shop, the goldsmith, the tailor and the prayer goods behind their fronts. Every wall, shelf,
++       tier, frame, stool, sign and shutter stands where his stood; what stood for each is laid aside, never taken out, and comes back if the file never lands. His amulets, his laptop, book and phone, the carton, the flowers and everybody in it stay his.
++       Its light was followed once for each of its lamps apart (the cases, the ceiling, the mall by day, the corridor at night): `hour()` turns each as the chapter's own numbers stand on that frame: the cases' and the ceiling's switch, how far the shutter is up, day or night, and how strong the chapter's own sky burns (its seven hours, each with
++       its level here, so that a change of hour eases as his does) */
++    let ownHour = null;
++    function ownShop(S0, o) {
++      const P = ctx.props; if (!P || !P.place) return;
++      const K = o.key, X = o.levels, sky9 = (() => { let r = S0; while (r.parent) r = r.parent; let h = null; r.traverse(q => { if (q.isHemisphereLight && !h) h = q; }); return h; }), curtain = [];
++      /* the shutter itself: slats, each with its belly and its shade, one over another from the bar up; those that have gone up into the housing are not drawn */
++      const PITCH = 0.0745, slats = (face) => { const Q = [[0, 0], [0.005, 0.004], [0.018, 0.0095], [0.037, 0.0125], [0.056, 0.0095], [0.069, 0.004], [0.0745, 0]], p = [], n = [], uv = [], ix = [], W2 = 2.19;
++        Q.forEach(([y, z], i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(Q.length - 1, i + 1)], dy = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dy, dz); for (const s of [-1, 1]) { p.push(s * W2, y, z * (face > 0 ? 1 : -0.72)); n.push(0, -dz / l * (face > 0 ? 1 : 0.72), face * dy / l); uv.push(s * 5, y / PITCH); } });
++        for (let i = 0; i < Q.length - 1; i++) { const a = i * 2; face > 0 ? ix.push(a, a + 1, a + 3, a, a + 3, a + 2) : ix.push(a, a + 3, a + 1, a, a + 2, a + 3); }
++        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
++      const shade = (() => { const [c, x] = cnv(16); c.height = 128; const gr = x.createLinearGradient(0, 128, 0, 0); for (const [k, v] of [[0, 92], [0.05, 120], [0.14, 176], [0.42, 196], [0.66, 214], [0.84, 196], [0.95, 138], [1, 88]]) gr.addColorStop(k, `rgb(${v - 4},${v},${v + 3})`); x.fillStyle = gr; x.fillRect(0, 0, 16, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
++      P.place(S0, K, { light: [K + 'a', K + 'b', K + 'c'], mix: [K + 'am', K + 'bm', K + 'cm'], shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: X.top, film: X.film, who: 0.62, shine: X.shine, lamp: 1,
++        boxes: [[[SHOP.x0, -0.01, SHOP.z0], [SHOP.x1, SHOP.H, SHOP.z1 - 0.01], [0, 1.45, 0.4]], [[COR.x0, -0.01, COR.z0 - 0.01], [COR.x1, COR.H, COR.z1 + 0.02], [0, 1.55, 5.6]]], with: () => o.old, then: (g, U) => {
++        const shut = []; g.traverse(q => { if (q.isMesh && /^place:nshut/.test(q.name)) shut.push(q); }); const hemi = sky9();
++        for (const f of [1, -1]) { const m = new THREE.MeshStandardMaterial({ map: shade, roughness: 0.5, metalness: 0.1 }); const I = new THREE.InstancedMesh(slats(f), m, 39); I.name = 'place:slats'; I.frustumCulled = false; I.position.z = SHOP.z1; S0.add(I); const V = P.stood(I, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }); curtain.push([I, V, f]); mats.push(m); }
++        const barU = shop.bar ? P.stood(shop.bar, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }) : null; if (shop.curtain) P.aside(shop.curtain);
++        let was = ''; const mm = new THREE.Matrix4(), at = (T, h) => { let i = 0; while (i < T.length - 1 && T[i + 1][0] <= h) i++; const a = T[i], b = T[Math.min(i + 1, T.length - 1)], k = b === a ? 0 : Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0]))); return a.slice(1).map((v, j) => v + (b[1 + j] - v) * k); };
++        const hour = () => { const s = o.state(), h = hemi ? hemi.intensity : 1, sig = [s.led, s.ceil, s.night ? 1 : 0, s.u, h].map(v => (+v).toFixed(3)).join(); if (sig === was) return; was = sig;
++          const [e, r, gg, b, ml, nt, ld, cu] = at(X.hours, h), tone = [r * e, gg * e, b * e], c = (k, t) => [tone[0] * k * (t ? t[0] : 1), tone[1] * k * (t ? t[1] : 1), tone[2] * k * (t ? t[2] : 1)], N = [0.72, 0.86, 1.18], up = Math.pow(Math.max(0, Math.min(1, s.u)), 1.25), led = (0.02 + 0.98 * s.led) * ld, cl = 0.01 + 0.99 * s.ceil, day = s.night ? 0 : 1;
++          const mIn = c((day ? ml * X.w[2] : nt * X.w[2]) * up, day ? null : N), L = c(led * X.w[0]), C = c(cl * X.w[1]), B = X.pageB, out = c((0.5 * led * X.w[0] + 0.5 * cl * X.w[1]) * B * (0.15 + 0.85 * up)), md = c(day * ml * X.w[2] * B), nn = c((s.night ? nt : 0) * X.w[3] * B, N);
++          const avg = (led * X.w[0] * 0.45 + cl * X.w[1] * 0.35 + (day ? ml * X.w[2] : 0) * up * 0.2), zero = [0, 0, 0];
++          U.lamps({ pages: [[L, C, mIn], [out, md, nn], [zero, zero, c((s.night ? nt : 0) * X.w[3] * X.pageC, N)]], back: [c(avg), c(day * ml * X.w[2] * 0.8 + (s.night ? nt * 0.12 : 0) + 0.06 * led * up, s.night ? N : null)],
++            lit: { led: c(Math.max(0.03, s.led * ld)), ceil: c(Math.max(0.05, s.ceil)), mall: c(day ? ml : 0.015), both: c(day ? ml : 0.55 * nt), sign: c(day ? ml : 0.20), nite: zero } });
++          for (const q of shut) q.visible = !!s.night;
++          const hC = Math.max(0.02, 2.8 * (1 - s.u)), n = Math.min(39, Math.ceil(hC / PITCH)); for (const [I, V, f] of curtain) { I.count = n; for (let i = 0; i < n; i++) I.setMatrixAt(i, mm.makeTranslation(0, 2.8 - hC + 0.05 + i * PITCH, 0)); I.instanceMatrix.needsUpdate = true; I.visible = s.u < 0.995;
++            const q = f > 0 ? c(day ? 0.52 * ml : 0.5 * cu, day ? null : N) : c(cu + 0.30 * cl); V.up.value.set(q[0], q[1], q[2]); V.low.value.set(q[0] * 0.8, q[1] * 0.8, q[2] * 0.8); }
++          if (barU) { const q = c(0.10 + 0.2 * cl + (day ? 0.25 * ml : 0.02)); barU.up.value.set(...q); barU.low.value.set(q[0] * 0.6, q[1] * 0.6, q[2] * 0.6); } };
++        ownHour = hour; U.levels = X; U.again = () => { was = ''; hour(); }; hour(); } });
++    }
+     /* ---------------------------------------------------- WORLD S · HIS SHOP AT DAWN (O1–O4, K2–K3) */
+     function buildShop() {
+       const S0 = worldS;
+@@ -3388,7 +3421,7 @@
+ 
+       /* the congratulations stand by the door: a tripod, a round of flowers, two red ribbons — 开张大吉, GRAND OPENING */
+       const flowerStand = (px, pz, pry, words, seed, cols = [0xd8202a, 0xf2c030, 0xf27aa0, 0xf6f0e0, 0xe8642a]) => {
+-        const g = new THREE.Group(); g.position.set(px, 0, pz); g.rotation.y = pry; S0.add(g);
++        const g = new THREE.Group(); g.position.set(px, 0, pz); g.rotation.y = pry; S0.add(g); g.userData.flowers9 = 1;
+         const mLeg = M({ color: 0xc8a050, roughness: 0.4, metalness: 0.6 });
+         for (const a of [0, 2.1, 4.2]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.45, 6), mLeg); l.position.set(Math.cos(a) * 0.14, 0.7, Math.sin(a) * 0.14 - 0.05); l.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); g.add(l); }
+         const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 28), M({ color: 0x2e5a2e, roughness: 0.8 })); disc.rotation.x = Math.PI / 2; disc.position.set(0, 1.5, 0); g.add(disc);
+@@ -3597,6 +3630,10 @@
+       const KIND_H = { e4somdej: 0.052, e4khunpaen: 0.056, e4rian: 0.05, e4jatukham: 0.064, e4pidta: 0.03, e4kring: 0.04, e4meedmor: 0.17, e4bucha: 0.3, e4takrutsm: 1.0 };
+       for (const [k, list] of stock) { const key = k.split('|')[0]; manyOf(key, list, S0, KIND_H[key] || 0.06); }
+       shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);
++      /* (1 Jan 2027) what the modelled shop stands for: all that was built here but his amulets and their price cards, what lies on his counter, the carton, the flowers, the cleaner's bucket, the shutter's own moving parts */
++      { const keep9 = new Set([shop.ledger, shop.pen, shop.phone && shop.phone.g, shop.curtain, shop.bar, shop.spill, shop.lapOld]), on9 = (q) => q.position.y > 1.0455 && q.position.y < 1.4 && Math.abs(q.position.x) <= 1.5 && q.position.z > -1.9 && q.position.z < -1.2, small9 = (q) => { const g = q.geometry.parameters || {}; return q.geometry.type === 'PlaneGeometry' && g.width < 0.05 && g.height < 0.05; };
++        const stay9 = (q) => keep9.has(q) || on9(q) || (q.material && q.material.visible === false) || (q.isInstancedMesh ? !((q.geometry.parameters || {}).radius < 0.01) : q.isMesh && small9(q)) || (q.isGroup && (q.position.x === 1.35 && q.position.z === 0.9 || q.userData.flowers9)) || (q.isMesh && q.position.x < -4.1 && q.position.x > -4.21 && q.position.z > 7.6 && q.position.z < 7.8);
++        ownShop(S0, { key: 'ph_own1', old: S0.children.filter(q => !stay9(q)), state: () => ({ led: shop.ledK, ceil: shop.ledK, night: false, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1, 1, 1, 1], pageB: 1, pageC: 1, hours: [[0.22, 1, 1, 1, 1, 1, 1, 1, 0.1], [0.92, 1, 1, 1, 1, 1, 1, 1, 0.2], [1.10, 1.15, 1, 1, 1, 1, 1, 1, 0.2]] } }); }
+     }
+ 
+     /* ---------------------------------------------------- WORLD T · THE TAXI HOME (K1)
+@@ -4581,6 +4618,7 @@
+       const kl = Math.min(1, Math.max(0, (now - shop.l0) / Math.max(0.001, shop.l1 - shop.l0)));
+       if (shop.l1 > 0) shop.ledK = kl < 1 ? shop.ledFrom + (shop.ledTo - shop.ledFrom) * kl : shop.ledTo;
+       for (const m of shop.leds) if (m) m.color.setRGB(0.12 + 0.88 * shop.ledK, 0.12 + 0.88 * shop.ledK, 0.13 + 0.87 * shop.ledK);
++      if (ownHour) ownHour();      // (1 Jan 2027: the modelled shop's lamps follow these same numbers)
+       /* (v24.22) his laptop: the sales page drawn only when what it shows changes (the caret blinks while he types), lit
+          only while awake — the screen is always mapped and only its colour lights it (v15.1) */
+       if (shop.lap) {
+diff --git a/src/chapters/e4/e4c2.js b/src/chapters/e4/e4c2.js
+index ebe360e0..8a1d681f 100644
+--- a/src/chapters/e4/e4c2.js
++++ b/src/chapters/e4/e4c2.js
+@@ -714,6 +714,39 @@
+     const MAT = { x: 0, z: 0.18, w: 1.24, d: 2.1 };                            // the woven mat under both
+     const KNEEL = { y: 0.88, span: 1.15, lo: -0.85, hi: 0.5 };                 // his eye kneeling (sat back on his heels, his head no higher than it need be), how far he may look about
+     const faceLC = () => Math.atan2(-(LC.x - CL.x), -(LC.z - CL.z));         // his view from the mat, onto Lersi Chin and the altar
++    /* HIS SHOP AS SUCH A SHOP REALLY IS, AND THE MALL ROUND IT (1 Jan 2027, Chad's R391 and R392: "I still dont see a big enough visual upgrade you promised"; "Many chapters still look bad"; R363). Modelled from photographs of the amulet and Buddhist shops of Fu Lu Shou Complex (masters/up/e4c2/shop/shop.py): polished tiles, lit
++       cases behind sliding glass, the glass counter of red compartments on its white fluted front, the gilt altar with its garlands, his cloths, frames and prints, the corridor between its stone piers under its long light, and the clock shop, the provision shop, the goldsmith, the tailor and the prayer goods behind their fronts. Every wall, shelf,
++       tier, frame, stool, sign and shutter stands where his stood; what stood for each is laid aside, never taken out, and comes back if the file never lands. His amulets, his laptop, book and phone, the carton, the flowers and everybody in it stay his.
++       Its light was followed once for each of its lamps apart (the cases, the ceiling, the mall by day, the corridor at night): `hour()` turns each as the chapter's own numbers stand on that frame: the cases' and the ceiling's switch, how far the shutter is up, day or night, and how strong the chapter's own sky burns (its seven hours, each with
++       its level here, so that a change of hour eases as his does) */
++    let ownHour = null;
++    function ownShop(S0, o) {
++      const P = ctx.props; if (!P || !P.place) return;
++      const K = o.key, X = o.levels, sky9 = (() => { let r = S0; while (r.parent) r = r.parent; let h = null; r.traverse(q => { if (q.isHemisphereLight && !h) h = q; }); return h; }), curtain = [];
++      /* the shutter itself: slats, each with its belly and its shade, one over another from the bar up; those that have gone up into the housing are not drawn */
++      const PITCH = 0.0745, slats = (face) => { const Q = [[0, 0], [0.005, 0.004], [0.018, 0.0095], [0.037, 0.0125], [0.056, 0.0095], [0.069, 0.004], [0.0745, 0]], p = [], n = [], uv = [], ix = [], W2 = 2.19;
++        Q.forEach(([y, z], i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(Q.length - 1, i + 1)], dy = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dy, dz); for (const s of [-1, 1]) { p.push(s * W2, y, z * (face > 0 ? 1 : -0.72)); n.push(0, -dz / l * (face > 0 ? 1 : 0.72), face * dy / l); uv.push(s * 5, y / PITCH); } });
++        for (let i = 0; i < Q.length - 1; i++) { const a = i * 2; face > 0 ? ix.push(a, a + 1, a + 3, a, a + 3, a + 2) : ix.push(a, a + 3, a + 1, a, a + 2, a + 3); }
++        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
++      const shade = (() => { const [c, x] = cnv(16); c.height = 128; const gr = x.createLinearGradient(0, 128, 0, 0); for (const [k, v] of [[0, 92], [0.05, 120], [0.14, 176], [0.42, 196], [0.66, 214], [0.84, 196], [0.95, 138], [1, 88]]) gr.addColorStop(k, `rgb(${v - 4},${v},${v + 3})`); x.fillStyle = gr; x.fillRect(0, 0, 16, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
++      P.place(S0, K, { light: [K + 'a', K + 'b', K + 'c'], mix: [K + 'am', K + 'bm', K + 'cm'], shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: X.top, film: X.film, who: 0.62, shine: X.shine, lamp: 1,
++        boxes: [[[SHOP.x0, -0.01, SHOP.z0], [SHOP.x1, SHOP.H, SHOP.z1 - 0.01], [0, 1.45, 0.4]], [[COR.x0, -0.01, COR.z0 - 0.01], [COR.x1, COR.H, COR.z1 + 0.02], [0, 1.55, 5.6]]], with: () => o.old, then: (g, U) => {
++        const shut = []; g.traverse(q => { if (q.isMesh && /^place:nshut/.test(q.name)) shut.push(q); }); const hemi = sky9();
++        for (const f of [1, -1]) { const m = new THREE.MeshStandardMaterial({ map: shade, roughness: 0.5, metalness: 0.1 }); const I = new THREE.InstancedMesh(slats(f), m, 39); I.name = 'place:slats'; I.frustumCulled = false; I.position.z = SHOP.z1; S0.add(I); const V = P.stood(I, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }); curtain.push([I, V, f]); mats.push(m); }
++        const barU = shop.bar ? P.stood(shop.bar, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }) : null; if (shop.curtain) P.aside(shop.curtain);
++        let was = ''; const mm = new THREE.Matrix4(), at = (T, h) => { let i = 0; while (i < T.length - 1 && T[i + 1][0] <= h) i++; const a = T[i], b = T[Math.min(i + 1, T.length - 1)], k = b === a ? 0 : Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0]))); return a.slice(1).map((v, j) => v + (b[1 + j] - v) * k); };
++        const hour = () => { const s = o.state(), h = hemi ? hemi.intensity : 1, sig = [s.led, s.ceil, s.night ? 1 : 0, s.u, h].map(v => (+v).toFixed(3)).join(); if (sig === was) return; was = sig;
++          const [e, r, gg, b, ml, nt, ld, cu] = at(X.hours, h), tone = [r * e, gg * e, b * e], c = (k, t) => [tone[0] * k * (t ? t[0] : 1), tone[1] * k * (t ? t[1] : 1), tone[2] * k * (t ? t[2] : 1)], N = [0.72, 0.86, 1.18], up = Math.pow(Math.max(0, Math.min(1, s.u)), 1.25), led = (0.02 + 0.98 * s.led) * ld, cl = 0.01 + 0.99 * s.ceil, day = s.night ? 0 : 1;
++          const mIn = c((day ? ml * X.w[2] : nt * X.w[2]) * up, day ? null : N), L = c(led * X.w[0]), C = c(cl * X.w[1]), B = X.pageB, out = c((0.5 * led * X.w[0] + 0.5 * cl * X.w[1]) * B * (0.15 + 0.85 * up)), md = c(day * ml * X.w[2] * B), nn = c((s.night ? nt : 0) * X.w[3] * B, N);
++          const avg = (led * X.w[0] * 0.45 + cl * X.w[1] * 0.35 + (day ? ml * X.w[2] : 0) * up * 0.2), zero = [0, 0, 0];
++          U.lamps({ pages: [[L, C, mIn], [out, md, nn], [zero, zero, c((s.night ? nt : 0) * X.w[3] * X.pageC, N)]], back: [c(avg), c(day * ml * X.w[2] * 0.8 + (s.night ? nt * 0.12 : 0) + 0.06 * led * up, s.night ? N : null)],
++            lit: { led: c(Math.max(0.03, s.led * ld)), ceil: c(Math.max(0.05, s.ceil)), mall: c(day ? ml : 0.015), both: c(day ? ml : 0.55 * nt), sign: c(day ? ml : 0.20), nite: zero } });
++          for (const q of shut) q.visible = !!s.night;
++          const hC = Math.max(0.02, 2.8 * (1 - s.u)), n = Math.min(39, Math.ceil(hC / PITCH)); for (const [I, V, f] of curtain) { I.count = n; for (let i = 0; i < n; i++) I.setMatrixAt(i, mm.makeTranslation(0, 2.8 - hC + 0.05 + i * PITCH, 0)); I.instanceMatrix.needsUpdate = true; I.visible = s.u < 0.995;
++            const q = f > 0 ? c(day ? 0.52 * ml : 0.5 * cu, day ? null : N) : c(cu + 0.30 * cl); V.up.value.set(q[0], q[1], q[2]); V.low.value.set(q[0] * 0.8, q[1] * 0.8, q[2] * 0.8); }
++          if (barU) { const q = c(0.10 + 0.2 * cl + (day ? 0.25 * ml : 0.02)); barU.up.value.set(...q); barU.low.value.set(q[0] * 0.6, q[1] * 0.6, q[2] * 0.6); } };
++        ownHour = hour; U.levels = X; U.again = () => { was = ''; hour(); }; hour(); } });
++    }
+     /* ---------------------------------------------------- WORLD S · HIS SHOP AT DAWN (O1–O4, K2–K3) */
+     function buildShop() {
+       const S0 = worldS;
+@@ -1337,6 +1370,10 @@
+       const KIND_H = { e4somdej: 0.052, e4khunpaen: 0.056, e4rian: 0.05, e4jatukham: 0.064, e4pidta: 0.03, e4kring: 0.04, e4meedmor: 0.17, e4bucha: 0.3, e4takrutsm: 1.0 };
+       for (const [k, list] of stock) { const key = k.split('|')[0]; manyOf(key, list, S0, KIND_H[key] || 0.06); }
+       shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);
++      /* (1 Jan 2027) what the modelled shop stands for: all that was built here but his amulets and their price cards, what lies on his counter, the carton, the flowers, the cleaner's bucket, the shutter's own moving parts */
++      { const keep9 = new Set([shop.ledger, shop.pen, shop.phone && shop.phone.g, shop.curtain, shop.bar, shop.spill, shop.lapOld, props.stand]), on9 = (q) => q.position.y > 1.0455 && q.position.y < 1.4 && Math.abs(q.position.x) <= 1.5 && q.position.z > -1.9 && q.position.z < -1.2, small9 = (q) => { const g = q.geometry.parameters || {}; return q.geometry.type === 'PlaneGeometry' && g.width < 0.05 && g.height < 0.05; };
++        const stay9 = (q) => keep9.has(q) || on9(q) || (q.material && q.material.visible === false) || (q.isInstancedMesh ? !((q.geometry.parameters || {}).radius < 0.01) : q.isMesh && small9(q)) || (q.isGroup && q.position.x === 1.35 && q.position.z === 0.9) || (q.isMesh && q.position.x < -4.1 && q.position.x > -4.21 && q.position.z > 7.6 && q.position.z < 7.8);
++        ownShop(S0, { key: 'ph_own', old: S0.children.filter(q => !stay9(q)), state: () => ({ led: shop.ledK, ceil: props.ceilK, night: !!props.night, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1, 1, 1, 1], pageB: 1, pageC: 1, hours: [[0.52, 1, 1, 1, 1, 1, 0.3, 3, 0.05], [0.66, 1.7, 1, 1, 1, 1, 0.1, 1, 0.05], [0.76, 1.8, 1, 1, 1, 1, 0.1, 1, 0.05], [0.86, 1, 1, 1, 1, 1, 0.1, 1, 0.1], [1.02, 1.15, 1, 1, 1, 1, 1, 1, 0.2], [1.06, 1.15, 1, 1, 1, 1, 1, 1, 0.2], [1.10, 1.15, 1, 1, 1, 1, 1, 1, 0.2]] } }); }
+     }
+ 
+ 
+@@ -1778,6 +1815,7 @@
+       const kc = Math.min(1, Math.max(0, (now - props.c0) / Math.max(0.001, props.c1 - props.c0)));
+       if (props.c1 > 0) props.ceilK = kc < 1 ? props.ceilFrom + (props.ceilTo - props.ceilFrom) * kc : props.ceilTo;
+       if (props.ceil) props.ceil.color.setRGB(0.1 + 0.9 * props.ceilK, 0.1 + 0.9 * props.ceilK, 0.11 + 0.89 * props.ceilK);
++      if (ownHour) ownHour();      // (1 Jan 2027: the modelled shop's lamps follow these same numbers)
+       /* the ceiling's own glow (its painted light, 0x4a4844 by day) goes with its lights */
+       if (props.ceilS) props.ceilS.emissive.setRGB(0.29 * props.ceilK, 0.282 * props.ceilK, 0.267 * props.ceilK);
+       /* the moving parts, eased on the wall clock (a drawer is pulled, a flap lifts, a door swings) */
+diff --git a/src/props/baked.mjs b/src/props/baked.mjs
+index 8022ca22..00a34755 100644
+--- a/src/props/baked.mjs
++++ b/src/props/baked.mjs
+@@ -27,6 +27,9 @@ uniform sampler2D uNit; uniform vec3 uAmb; uniform float uNk; uniform vec3 uNitK
+ #ifdef B_TONE
+ uniform vec4 uTone;
+ #endif
++#ifdef B_MIX
++uniform mat3 uMw; uniform vec3 uMb[2];
++#endif
+ #ifdef B_NOR
+ uniform sampler2D uNor; uniform float uBump;
+ #endif
+@@ -65,7 +68,12 @@ const F1 = `vec3 outgoingLight;
+     vec3 nm = texture2D( uNor, vMapUv ).xyz * 2.0 - 1.0; nm.xy *= uBump; nm.y = -nm.y; N = normalize( T * ( nm.x * k ) + B * ( nm.y * k ) + N * nm.z );
+   #endif
+   #ifdef USE_LIGHTMAP
+-    vec3 ind = lightMapTexel.rgb * uTop; float vis = dot( texture2D( uSun, vLightMapUv ).rgb, uSel );
++    vec3 ind = lightMapTexel.rgb * uTop;
++  #ifdef B_MIX
++    vec3 mx = texture2D( uSun, vLightMapUv ).rgb; ind *= uMw * ( mx * mx ); float vis = 0.0;
++  #else
++    float vis = dot( texture2D( uSun, vLightMapUv ).rgb, uSel );
++  #endif
+   #ifdef B_NIGHT
+     ind = ind * uAmb + texture2D( uNit, vLightMapUv ).rgb * ( uNk * uNitK );
+   #endif
+@@ -96,6 +104,9 @@ const F1 = `vec3 outgoingLight;
+       vec3 iv = 1.0 / ( Q + vec3( 1e-5 ) ), fa = max( ( b1 - lp ) * iv, ( b0 - lp ) * iv ); vec2 eu = bEq( normalize( lp + Q * max( 0.0, min( fa.x, min( fa.y, fa.z ) ) ) - be ) );
+       back += w * textureLod( uEnv, vec2( eu.x, clamp( eu.y, 0.012, 0.988 ) * 0.5 + rw ), uGl.y + float( B_BOX > 1 ) * 2.1 + abs( d ) * 16.0 ).rgb; wt += w; }
+     back *= uBk / wt;
++  #ifdef B_MIX
++    back *= rw > 0.0 ? uMb[1] : uMb[0];
++  #endif
+   #else
+     vec3 back = textureLod( uEnv, bEq( R ), uGl.y ).rgb;
+   #endif
+@@ -116,23 +127,24 @@ const F1 = `vec3 outgoingLight;
+   #endif
+   }`;
+ export function bakedOf(THREE, { pic, load, has, keep, live, told, aside, dice, gl }) {
+-  const pics = new Map(), white = () => { const t = keep(new THREE.DataTexture(new Uint8Array([128, 140, 150, 255]), 1, 1)); t.needsUpdate = true; return t; }; let WH = null; const plainPic = () => WH || (WH = white());
++  const _c = new THREE.Color(); const pics = new Map(), white = () => { const t = keep(new THREE.DataTexture(new Uint8Array([128, 140, 150, 255]), 1, 1)); t.needsUpdate = true; return t; }; let WH = null; const plainPic = () => WH || (WH = white());
+   const tex = (k, how = {}) => { const id = k + (how.data ? '#' : ''); if (!pics.has(id)) pics.set(id, !has(k) ? Promise.resolve(null) : pic(k).then(dice((t) => { if (!live() || !t) return null; t = t.clone(); keep(t); t.flipY = false; t.wrapS = t.wrapT = how.edge ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.colorSpace = how.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; if (how.flat) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } else t.anisotropy = how.an || 4; t.needsUpdate = true; return t; }))); return pics.get(id); };
+   /* the one paint. e: what the file says of it; L: its light's picture, or null for a thing lit by its spot */
+   function paintOf(e, L, U, name, page = 0) {
+     const m = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...(e.col || [1, 1, 1])) })); m.name = 'place:' + name; m.userData.fromFile = 1; m.userData.placeOff = 1; if (e.vc) m.vertexColors = true;      /* (many plain paints in one drawing, each point with its own colour: tools/stage/pack.mjs MERGE) */ if (U.fog === false) m.fog = false;
+     if (U.film && e.unlit) { m.onBeforeCompile = (s) => { s.uniforms.uFilm = U.film; s.fragmentShader = filmed(s.fragmentShader); }; m.customProgramCacheKey = () => 'baked-film'; } const lum = (U.film && e.lamp) || e.glow || 1;
+-    if (e.unlit) { m.userData.full = m.color.clone().multiplyScalar(lum); m.userData.night = e.night ? 1 : 0; U.lit.push(m); m.color.multiplyScalar(lum * U.lamp); if (e.tex) { m.visible = false; tex(e.tex, { an: 8 }).then(t => { if (t) { m.map = t; m.visible = true; m.needsUpdate = true; } }); } return m; }
++    if (e.unlit) { m.userData.full = m.color.clone().multiplyScalar(lum); m.userData.night = e.night ? 1 : 0; if (e.lg) m.userData.lg = e.lg; U.lit.push(m); m.color.multiplyScalar(lum * U.lamp); if (e.tex) { m.visible = false; tex(e.tex, { an: 8 }).then(t => { if (t) { m.map = t; m.visible = true; m.needsUpdate = true; } }); } return m; }
+     const u = { uSd: U.sd, uSc: U.sc, uTop: U.top, uEnv: U.env, uGl: { value: new THREE.Vector4(e.f0 == null ? 0.04 : e.f0, e.lod == null ? 3 : e.lod, e.env == null ? 1 : e.env, e.pow || 40) }, uUp: U.up, uLow: U.low, uVis: U.vis, uNor: { value: plainPic() }, uBump: { value: e.bump == null ? 1 : e.bump } };
+     if (e.glow) m.color.multiplyScalar(1 + e.glow);
+     if (L && U.nit) { m.userData.nit = 1; u.uNit = { value: U.nit[Math.min(page, U.nit.length - 1)] }; u.uAmb = U.amb; u.uNk = U.nk; u.uNitK = { value: new THREE.Vector3(...U.nitT).multiplyScalar(U.nitK ? U.nitK[Math.min(page, U.nitK.length - 1)] : 1) }; } if (L) { m.lightMap = L; m.lightMap.channel = 1; u.uSun = U.sun; u.uSel = { value: new THREE.Vector3(+(page % 3 === 0), +(page % 3 === 1), +(page % 3 === 2)) }; }
+-    m.defines = {}; if (U.who && WHO.plWt && L) { m.defines.B_WHO = 1; u.uWho = { value: U.who }; u.plWt = WHO.plWt; u.plWm = WHO.plWm; u.plWk = WHO.plWk; u.plWv = WHO.plWv; u.plWn = WHO.plWn; } if (m.userData.nit) m.defines.B_NIGHT = 1; if (U.fire && L) { m.defines.B_FIRE = 1; u.uFp = U.fire.p; u.uFc = U.fire.c; } if (e.nor) m.defines.B_NOR = 1; if (e.shine) m.defines.B_SHINE = 1; if (U.glint && e.shine && !e.pane && L) { m.defines.B_GLINT = 1; u.uGp = U.glint.p; u.uGc = U.glint.c; u.uGs = U.glint.s; } if (U.tone && L) { m.defines.B_TONE = 1; u.uTone = U.tone; } if (U.dark) { m.defines.B_DARK = 1; u.uDk = U.dark.k; u.uDr = U.dark.r; u.uDc = U.dark.c; } if (e.two) { m.side = THREE.DoubleSide; m.defines.B_TWO = 1; } if (e.cut) { m.alphaTest = 0.34; } if (U.box) { m.defines.B_BOX = e.lod < 2 && !e.pane ? 9 : 1; u.uBk = { value: U.box.k }; u.uB0 = U.box.b0; u.uB1 = U.box.b1; u.uBe = U.box.eye; u.uBo = U.box.at; } if (e.pane) { m.transparent = true; m.opacity = e.pane; m.depthWrite = false; m.defines.B_PANE = 1; }
++    m.defines = {}; if (U.who && WHO.plWt && L) { m.defines.B_WHO = 1; u.uWho = { value: U.who }; u.plWt = WHO.plWt; u.plWm = WHO.plWm; u.plWk = WHO.plWk; u.plWv = WHO.plWv; u.plWn = WHO.plWn; } if (m.userData.nit) m.defines.B_NIGHT = 1; if (U.fire && L) { m.defines.B_FIRE = 1; u.uFp = U.fire.p; u.uFc = U.fire.c; } if (e.nor) m.defines.B_NOR = 1; if (e.shine) m.defines.B_SHINE = 1; if (U.glint && e.shine && !e.pane && L) { m.defines.B_GLINT = 1; u.uGp = U.glint.p; u.uGc = U.glint.c; u.uGs = U.glint.s; } if (U.tone && L) { m.defines.B_TONE = 1; u.uTone = U.tone; } if (U.mix && L) { m.defines.B_MIX = 1; u.uSun = { value: U.mix.pic[Math.min(page, U.mix.pic.length - 1)] }; u.uMw = U.mix.w[Math.min(page, U.mix.w.length - 1)]; u.uMb = U.mix.back; } if (U.dark) { m.defines.B_DARK = 1; u.uDk = U.dark.k; u.uDr = U.dark.r; u.uDc = U.dark.c; } if (e.two) { m.side = THREE.DoubleSide; m.defines.B_TWO = 1; } if (e.cut) { m.alphaTest = 0.34; } if (U.box) { m.defines.B_BOX = e.lod < 2 && !e.pane ? 9 : 1; u.uBk = { value: U.box.k }; u.uB0 = U.box.b0; u.uB1 = U.box.b1; u.uBe = U.box.eye; u.uBo = U.box.at; } if (e.pane) { m.transparent = true; m.opacity = e.pane; m.depthWrite = false; m.defines.B_PANE = 1; }
+     if (e.map) m.map = e.map; else if (e.tex) { const t0 = plainPic(); m.map = t0; tex(e.tex, { an: e.an || 4 }).then(t => { if (t) m.map = t; }); } if (e.nor) tex(e.nor, { data: 1 }).then(t => { if (t) u.uNor.value = t; });
+     m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', V0).replace('#include <project_vertex>', V1); s.fragmentShader = s.fragmentShader.replace('#include <common>', F0).replace('vec3 outgoingLight = reflectedLight.indirectDiffuse;', F1); if (U.film) { s.uniforms.uFilm = U.film; s.fragmentShader = filmed(s.fragmentShader); } }; m.customProgramCacheKey = () => 'baked2' + (U.film ? 'f' : '') + Object.entries(m.defines).join(); return m; }
+   const light = (how) => { const d = new THREE.Vector3(...(how.sun || [0, 1, 0])).normalize(), g = how.gain || 1, w = how.warm || [1, 0.93, 0.82], U = { sd: { value: d }, sc: { value: new THREE.Vector3(...w).multiplyScalar((how.power || 1.46) * g) }, top: { value: (how.top || 1.7) * g }, env: { value: plainPic() }, up: { value: new THREE.Vector3(0.5, 0.55, 0.62).multiplyScalar(g) }, low: { value: new THREE.Vector3(0.3, 0.28, 0.26).multiplyScalar(g) }, vis: { value: 1 }, lamp: how.lamp || 1, fog: how.fog, who: how.who || 0, box: how.boxes ? { b0: { value: how.boxes.map(b => new THREE.Vector3(...b[0])) }, b1: { value: how.boxes.map(b => new THREE.Vector3(...b[1])) }, eye: { value: how.boxes.map(b => new THREE.Vector3(...b[2])) }, at: { value: new THREE.Vector3() }, k: how.shine || 1 } : null, film: how.film ? { value: how.film } : null, /* tone: [r, g, b, mirrors]: a place lit by one kind of lamp, its worked-out light laid to the level and the warmth he had there (1 Jan 2027, R360): three numbers it is multiplied by, and how much of them what a polished thing gives back takes (a third) */ tone: how.tone ? { value: new THREE.Vector4(how.tone[0], how.tone[1], how.tone[2], how.tone[3] == null ? 0.33 : how.tone[3]) } : null, fire: how.fire ? { of: how.fire, p: { value: new THREE.Vector4(0, -99, 0, 1) }, c: { value: new THREE.Vector4(0, 0, 0, 2) } } : null, lit: [], amb: { value: new THREE.Vector3(1, 1, 1) }, nk: { value: 0 }, nitK: Array.isArray(how.nightTop) ? how.nightTop : null, /* glint: { at, col, wide, tall, from }: a fire seen in the floor, as strong as U.glint.p.value.w; dark: { at, from, to, col }: the place goes out into the dark, at so many metres (both in the world's metres) */ nitT: how.nightTint || [1, 1, 1], glint: how.glint ? { p: { value: new THREE.Vector4(...how.glint.at, 0) }, c: { value: new THREE.Vector3(...(how.glint.col || [1, 0.34, 0.06])) }, s: { value: new THREE.Vector3(how.glint.wide || 0.13, how.glint.tall || 0.5, how.glint.from || 0.9) } } : null, dark: how.dark ? { k: { value: new THREE.Vector4(...how.dark.at, how.dark.from) }, r: { value: how.dark.to }, c: { value: (() => { const c = new THREE.Color(how.dark.col || 0x000000); return new THREE.Vector3(c.r, c.g, c.b); })() } } : null };      /* (a night whose sheets were kept at levels of their own, one a page: a deck in the dark and what lies at the fire's foot) */ { const s0 = U.sc.value.clone(); U.hour = ({ amb = [1, 1, 1], sun = 1, night = 0, lamps = 1 } = {}) => { U.amb.value.set(...amb); U.sc.value.copy(s0).multiplyScalar(sun); U.nk.value = night * (Array.isArray(how.nightTop) ? 1 : how.nightTop || 1); for (const m of U.lit) { m.color.copy(m.userData.full).multiplyScalar(lamps); if (m.userData.night) m.visible = night > 0; } }; } if (how.env) tex(how.env, { an: 1 }).then(t => { if (t) U.env.value = t; }); return U; };
+   /* the whole place */
+-  function place(host, key, how = {}) { if (!has(key)) return null; const U = light(how), P = [].concat(how.light || []); if (!told.lights) Object.defineProperty(told, 'lights', { value: new Map(), enumerable: false }); told.lights.set(key, U);      /* (tools/place/see.mjs TUNE=: a place's light turned while it is looked at) */ const NP = [].concat(how.night || []);
+-    return Promise.all([load(key), tex(how.shade, { flat: 1, edge: 1, data: 1 }), ...P.map(k => tex(k, { flat: 1, edge: 1 })), ...NP.map(k => tex(k, { flat: 1, edge: 1 }))]).then(dice(([g, sn, ...LL]) => { if (!live() || !g || !sn || LL.some(l => !l)) return null; const L = LL.slice(0, P.length); U.nit = NP.length ? LL.slice(P.length) : null; U.sun = { value: sn }; const made = new Map(), out = [], fv = new THREE.Vector3(), burns = U.fire && (() => { const F = U.fire, l = F.of(); let on = l && l.visible && l.intensity > 0; for (let q = l && l.parent; on && q; q = q.parent) on = q.visible; if (!on) { F.c.value.set(0, 0, 0, 2); return; } l.getWorldPosition(fv); F.p.value.set(fv.x, fv.y, fv.z, l.distance || 0); F.c.value.set(l.color.r * l.intensity, l.color.g * l.intensity, l.color.b * l.intensity, l.decay == null ? 2 : l.decay); }); g.updateMatrixWorld(true);
++  function place(host, key, how = {}) { if (!has(key)) return null; const U = light(how), P = [].concat(how.light || []); if (!told.lights) Object.defineProperty(told, 'lights', { value: new Map(), enumerable: false }); told.lights.set(key, U);      /* (tools/place/see.mjs TUNE=: a place's light turned while it is looked at) */ const NP = [].concat(how.night || []), XP = [].concat(how.mix || []);      /* mix: THE PARTS OF SEVERAL LAMPS (1 Jan 2027, his own shop: its cases, its ceiling, the mall by day, the corridor at night): a picture a page beside its light, each colour one lamp's part of it; U.lamps({ pages: [[[r, g, b] of the first, the second, the third], .. a page], back: [the shop's mirrors, the corridor's], lit: { led: 1, .. } }) turns each up and down */
++    if (XP.length) { U.mix = { pic: [], w: XP.map(() => ({ value: new THREE.Matrix3() })), back: { value: [new THREE.Vector3(1, 1, 1), new THREE.Vector3(1, 1, 1)] } }; U.lamps = ({ pages, back, lit }) => { pages.forEach((p, i) => { const e = U.mix.w[i].value.elements; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) e[c * 3 + r] = p[c][r]; }); if (back) back.forEach((b, i) => U.mix.back.value[i].set(...b)); if (lit) for (const m of U.lit) { const k = lit[m.userData.lg]; if (k != null) Array.isArray(k) ? m.color.copy(m.userData.full).multiply(_c.setRGB(...k)) : m.color.copy(m.userData.full).multiplyScalar(k); } }; }
++    return Promise.all([load(key), tex(how.shade, { flat: 1, edge: 1, data: 1 }), ...P.map(k => tex(k, { flat: 1, edge: 1 })), ...NP.map(k => tex(k, { flat: 1, edge: 1 })), ...XP.map(k => tex(k, { flat: 1, edge: 1, data: 1 }))]).then(dice(([g, sn, ...LL]) => { if (!live() || !g || !sn || LL.some(l => !l)) return null; const L = LL.slice(0, P.length); U.nit = NP.length ? LL.slice(P.length, P.length + NP.length) : null; if (U.mix) U.mix.pic = LL.slice(P.length + NP.length); U.sun = { value: sn }; const made = new Map(), out = [], fv = new THREE.Vector3(), burns = U.fire && (() => { const F = U.fire, l = F.of(); let on = l && l.visible && l.intensity > 0; for (let q = l && l.parent; on && q; q = q.parent) on = q.visible; if (!on) { F.c.value.set(0, 0, 0, 2); return; } l.getWorldPosition(fv); F.p.value.set(fv.x, fv.y, fv.z, l.distance || 0); F.c.value.set(l.color.r * l.intensity, l.color.g * l.intensity, l.color.b * l.intensity, l.decay == null ? 2 : l.decay); }); g.updateMatrixWorld(true);
+       g.traverse(q => { if (!q.isMesh) return; let o = q, pg = -1; while (o && pg < 0) { const a = /_([a-h])$/.exec(o.name || '') || /_([a-h])(?:_\d+)?$/.exec(o.name || ''); if (a) pg = a[1].charCodeAt(0) - 97; o = o.parent; } if (pg < 0) pg = 0; const n = (q.material.name || '').replace('mat:', ''), id = pg + n; if (!made.has(id)) made.set(id, paintOf(q.material.userData || {}, L[Math.min(pg, L.length - 1)], U, n, pg)); q.material = made.get(id); q.castShadow = q.receiveShadow = false; if (how.still !== false) q.matrixAutoUpdate = false; if (/lane/.test(n)) { q.material.polygonOffset = true; q.material.polygonOffsetFactor = -2; q.material.polygonOffsetUnits = -4; } q.name = 'place:' + n; if (burns) q.onBeforeRender = burns; out.push(q); told.tris += (q.geometry.index ? q.geometry.index.count : q.geometry.attributes.position.count) / 3; told.drawn++; });
+       const was = how.with ? how.with() : null;      /* (asked before the new one stands among them) */ g.name = 'place:' + key; host.add(g); g.updateWorldMatrix(true, true); if (U.box) U.box.at.value.setFromMatrixPosition(g.matrixWorld); told.files++; if (was) { const W = []; for (const o of was) if (o) o.traverse(q => { if (q.isMesh || q.isSprite || q.isPoints || q.isLine) W.push(q); }); aside(W); } if (how.then) how.then(g, U); return g; })).catch(e => { console.warn('props: ' + key, e); return null; }); }
+   /* somebody else's model, lit by its spot */
+diff --git a/src/props/credits.json b/src/props/credits.json
+index 261a4dc9..a8e54755 100644
+--- a/src/props/credits.json
++++ b/src/props/credits.json
+@@ -361,7 +361,7 @@
+   "ph_deck",
+   "ph_burner",
+   "ph_burnday",
+-  "ph_mem1", "ph_court"
++  "ph_mem1", "ph_court", "ph_own", "ph_own1"
+  ],
+  "polyhaven": [
+   "ph_alarm_clock_01",

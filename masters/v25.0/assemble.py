@@ -28,17 +28,8 @@ OUT = os.path.join(ROOT, 'src/chapters/e4/e4c2.js')
 PARTS = ['a_head.js', 'a_twins.js', 'b_build1.js', 'b_build2.js', 'b_build3.js', 'b_build4.js', 'c_tail.js']
 E4C1_SHA1 = '6478290170e949336994e9544c45c8e63ce167ee'      # chapter 1 as of v25.5 (eight lines changed in place since v24.39 — the shop's three, the yard's and the street's cars — none added or removed: the line numbers hold)
 
-OWN_CALL = r"""      /* (1 Jan 2027) what the modelled shop stands for: all that was built here but his amulets and their price cards, what lies on his counter, the carton, the flowers, the cleaner's bucket, the shutter's own moving parts */
-      { const keep9 = new Set([shop.ledger, shop.pen, shop.phone && shop.phone.g, shop.curtain, shop.bar, shop.spill, shop.lapOld, props.stand]), on9 = (q) => q.position.y > 1.0455 && q.position.y < 1.4 && Math.abs(q.position.x) <= 1.5 && q.position.z > -1.9 && q.position.z < -1.2, small9 = (q) => { const g = q.geometry.parameters || {}; return q.geometry.type === 'PlaneGeometry' && g.width < 0.05 && g.height < 0.05; };
-        const stay9 = (q) => keep9.has(q) || on9(q) || (q.material && q.material.visible === false) || (q.isInstancedMesh ? !((q.geometry.parameters || {}).radius < 0.01) : q.isMesh && small9(q)) || (q.isGroup && q.position.x === 1.35 && q.position.z === 0.9) || (q.isMesh && q.position.x < -4.1 && q.position.x > -4.21 && q.position.z > 7.6 && q.position.z < 7.8);
-        ownShop(S0, { key: 'ph_own', old: S0.children.filter(q => !stay9(q)), state: () => ({ led: shop.ledK, ceil: props.ceilK, night: !!props.night, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1, 1, 1, 1], pageB: 1, pageC: 1, hours: [[0.52, 1, 1, 1, 1, 1, 1], [0.66, 1, 1, 1, 1, 1, 1], [0.76, 1, 1, 1, 1, 1, 1], [0.86, 1, 1, 1, 1, 1, 1], [1.02, 1, 1, 1, 1, 1, 1], [1.06, 1, 1, 1, 1, 1, 1], [1.10, 1, 1, 1, 1, 1, 1]] } }); }
-"""
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
-    # (1 Jan 2027, R391, R392) HIS SHOP AS SUCH A SHOP REALLY IS: the code both chapters share (masters/up/e4c2/shop/glue.js), and its call where the shop has been built
-    ("    /* ---------------------------------------------------- WORLD S \u00b7 HIS SHOP AT DAWN (O1\u2013O4, K2\u2013K3) */\n", open(os.path.join(ROOT, 'masters/up/e4c2/shop/glue.js'), encoding='utf-8').read() + "    /* ---------------------------------------------------- WORLD S \u00b7 HIS SHOP AT DAWN (O1\u2013O4, K2\u2013K3) */\n"),
-    ("      shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);\n", "      shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);\n" + OWN_CALL),
-    ("      if (props.ceil) props.ceil.color.setRGB(0.1 + 0.9 * props.ceilK, 0.1 + 0.9 * props.ceilK, 0.11 + 0.89 * props.ceilK);\n", "      if (props.ceil) props.ceil.color.setRGB(0.1 + 0.9 * props.ceilK, 0.1 + 0.9 * props.ceilK, 0.11 + 0.89 * props.ceilK);\n      if (ownHour) ownHour();      // (1 Jan 2027: the modelled shop's lamps follow these same numbers)\n"),
     # (25 Dec 2026, the older chapters' wait) THE MALL'S SHEET: its cells' edges laid for all of them at once, not the whole sheet copied four times a cell: the same points to the last
     (r"""S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {};""", r"""S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {}, E = [];"""),
     (r"""      x.drawImage(c, X, Y, w, 1, X, Y - G, w, G); x.drawImage(c, X, Y + h - 1, w, 1, X, Y + h, w, G);
