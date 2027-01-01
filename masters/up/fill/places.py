@@ -85,3 +85,8 @@ for _c in ('e5c1', 'e5c4'):
 # ---- the collector's house (e4c5): its living and dining room, one room round a corner, ceiling 2.7
 _L = {'trough': .16, 'paint': {'wall': 0xe8e4da}}; _y = 2.63
 place('e4c5', (-9, 0, -3), put=[([7.2, 0.14, 0.36], [[-8.7, _y, -5.32, 0]], 'lbox', _L), ([3.18, 0.14, 0.36], [[-5.28, _y, -3.55, -1.5708]], 'lbox', _L), ([3.76, 0.14, 0.36], [[-6.98, _y, -1.78, 3.1416]], 'lbox', {**_L, 'ends': [0, 1]}), ([6.38, 0.14, 0.36], [[-12.12, _y, -1.95, 1.5708]], 'lbox', _L), ([3.8, 0.14, 0.36], [[-10.4, _y, 1.42, 3.1416]], 'lbox', _L), ([2.84, 0.14, 0.36], [[-8.68, _y, -0.18, -1.5708]], 'lbox', _L)])
+
+# ---- (1 Jan 2027, Chad's R390: "so many screenshots just showing plain colour all over") THE WALLS ONE STANDS BEFORE, found by measure (every place turned right round in, tools/place/plain.py): the café's wall past the clock: what an old coffee shop keeps in frames; his room's wall by the door: a picture and the switches
+place('e5c2', (0, 0, 0), things=[('hanging_picture_frame_02', 2.488, 1.42, 1.86, -90, 0.56), ('hanging_picture_frame_03', 2.488, 1.52, 1.24, -90, 0.42), ('fancy_picture_frame_01', 2.488, 1.50, 2.46, -90, 0.40)])
+place('e3c5', (1.5, 0, 2.4), things=[('hanging_picture_frame_03', 1.588, 1.40, 1.50, -90, 0.46)], put=[([0.146, 0.086, 0.02], [[1.588, 1.22, 1.98, -1.5708]], 'plate', {'n': 2})])
+place('e4c5', (-7.6, 0, -5.0), things=[('fancy_picture_frame_01', -7.86, 1.50, -5.486, 0, 0.42)])

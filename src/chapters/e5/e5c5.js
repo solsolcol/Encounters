@@ -7012,7 +7012,7 @@
     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
     /* (M7) the model at the group's own origin and the group placed, so the opening drives it in off the road (taxiAt) */
-    if (have('w55taxi')) place('streetTaxi', 'w55taxi', 0, 0, 0, Math.PI, { parent: taxiG, h: 1.762, done: (m) => taxiDress(m, taxiG) });
+    if (have('w55taxi')) place('streetTaxi', 'w55taxi', 0, 0, 0, Math.PI, { parent: taxiG, h: 1.762, done: (m) => { taxiDress(m, taxiG); if (ctx.props) ctx.props.roll(m, 'w55taxi'); } });
     /* (R85, 22 Dec 2026, its first wide pictures: under the porch's lamps it stood on nothing) the dark under it, deepest between its wheels */
     { const [sc, sx] = wCanvas(256, 128); sx.shadowColor = 'rgba(0,0,0,1)'; sx.shadowOffsetX = 600; for (const [bl, x0, y0, w, h, a] of [[26, 30, 26, 196, 76, 0.75], [12, 38, 30, 180, 68, 0.7]]) { sx.shadowBlur = bl; sx.globalAlpha = a; sx.fillStyle = '#000'; sx.fillRect(x0 - 600, y0, w, h); }
       const g = new THREE.PlaneGeometry(5.4, 2.5); owned.push(g); const q = new THREE.Mesh(g, B({ map: tex(done(THREE, sc, false)), transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); q.rotation.x = -Math.PI / 2; q.position.y = 0.012; q.renderOrder = 3; q.name = 'the dark under the taxi'; taxiG.add(q); }      // (25 Dec 2026: drawn after the wet road's picture and its streaks, which are laid on in light: under them it had darkened nothing they lit)
@@ -7315,7 +7315,7 @@
         pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
-        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, near: true, done: (m) => carDress(R, m) });      // (near: the bus's and the tuk-tuks' own bodies always, with their lighter lists: their far files' paint is torn along its seams, which a passing one showed)
+        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, near: true, done: (m) => { carDress(R, m); if (ctx.props) ctx.props.roll(m, R.key); } });      // (near: the bus's and the tuk-tuks' own bodies always, with their lighter lists: their far files' paint is torn along its seams, which a passing one showed)
         if (R.rider) lifeRider(g, R.rider); if (R.cab) lifeCab(g);
       } carShade(); }
     /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM

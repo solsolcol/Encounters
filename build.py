@@ -1510,6 +1510,9 @@ for _f in [*sorted((d / 'assets').glob('place_*.bin')), *sorted((d / 'assets').g
     ASSETS[_f.stem] = (f'assets/{_f.name}', True, False); HOSTED_ONLY.add(_f.stem)
 # (Chad, R326: "Make sure they are credited properly": a model that is neither made here, nor Poly Haven's, nor named with its maker on the credits page, stops the build)
 _cr = json.loads((d / 'src/props/credits.json').read_text(encoding='utf-8')); _known = set(_cr['own']) | set(_cr['polyhaven']) | {f for m in _cr['models'] for f in m['files']}; _bare = sorted(f.stem for f in (d / 'assets').glob('ph_*.glb') if f.stem not in _known)
+# (1 Jan 2027, his R387 and R389: "Do you know the wheels dont move when the car is moving", "whats all these squares for") EVERY VEHICLE THE GAME DRIVES IS MEASURED SO THAT ITS WHEELS CAN TURN (tools/axles.mjs, src/props/wheels.json), AND EVERY THAI AND CHINESE LETTER OF EVERY SIGN IS CARRIED BY THE GAME ITSELF (tools/signfonts.py, src/signs/letters.mjs): a new one that is not stops the build
+for _c9 in (['node', 'tools/axles.mjs', '--check'], [sys.executable, 'tools/signfonts.py', '--check']):
+    _r9 = _sp.run(_c9, cwd=d, capture_output=True, text=True); assert _r9.returncode == 0, 'BUILD REFUSED: ' + (_r9.stdout + _r9.stderr).strip()[-400:]
 assert not _bare, f'BUILD REFUSED: these models stand in no credit (src/props/credits.json): {", ".join(_bare)}'
 assert all(m.get('title') and m.get('by') and m.get('url', '').startswith('https://') and m.get('licence') for m in _cr['models']), 'BUILD REFUSED: a credit lacks its title, maker, link or licence (src/props/credits.json)'
 ASSETS['opuspack'] = ('assets/opuspack.bin', True, False)
