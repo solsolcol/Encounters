@@ -9,7 +9,7 @@ vec3 plCurve( vec3 c, float k, float s ) { c = LINEAR_SRGB_TO_LINEAR_REC2020 * (
   c = mat3( 1.1271005818144368, -0.1413297634984383, -0.14132976349843826, -0.11060664309660323, 1.157823702216272, -0.11060664309660294, -0.016493938717834573, -0.016493938717834257, 1.2519364065950405 ) * c; return clamp( LINEAR_REC2020_TO_LINEAR_SRGB * pow( max( c, 0.0 ), vec3( 2.2 ) ), 0.0, 1.0 ); }
 vec3 plHis( vec3 m, vec3 o, float h, float b ) { if ( h <= 0.0 ) return m;
   vec3 w = vec3( 0.2126, 0.7152, 0.0722 ), a = ACESFilmicToneMapping( max( o, vec3( 0.0 ) ) ); if ( h > 1.5 ) return clamp( a, 0.0, 1.0 );      /* (a test's: my reckoning of his picture, alone, to be laid beside his: JS='window.__his9 = 1') */
-  float la = max( dot( a, w ), 1e-5 ), lm = max( dot( m, w ), 1e-5 ), q = lm / la, lo = b < 0.0 ? 0.84 : b < 0.9 ? 0.74 : 0.62, hi = b < 0.0 ? 1.3 : 1.5;
+  float la = max( dot( a, w ), 1e-5 ), lm = max( dot( m, w ), 1e-5 ), q = lm / la, lo = b < 0.0 ? 0.84 : b < 0.9 ? 0.74 : 0.62, hi = mix( 1.1, b < 0.0 ? 1.3 : 1.5, smoothstep( 0.003, 0.03, la ) );      /* (1 Jan 2027: where his is all but black mine is too: half over nothing parted a night lawn in two, a line across it where its two pieces met) */
   float r = q < lo ? lo * pow( q / lo, 0.3 ) : q > hi ? hi * pow( q / hi, mix( 0.36, 0.22, smoothstep( 0.01, 0.12, la ) ) ) : q, lx = min( la * r, 1.0 );
   a *= lx / la; m *= lx / lm; float t = max( a.r, max( a.g, a.b ) ); if ( t > 1.0 ) a = mix( vec3( lx ), a, ( 1.0 - lx ) / max( t - lx, 1e-4 ) ); return clamp( mix( m, a, h * smoothstep( 0.0004, 0.004, la ) ), 0.0, 1.0 ); }
 `;

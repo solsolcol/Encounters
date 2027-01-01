@@ -146,7 +146,7 @@
       const P3h = (s, d, up = 0) => { const p = roadPos(s, d); return [p[0], hillAt(s, d) + up, p[1]]; };
       const night = (m, k) => { m.color.multiplyScalar(k); return m; };
       /* (v35.0: a reader of its first wide picture: "a smooth green dome lit from nowhere": it has half the sky's light it had, and the last lamp's, falling off up the slope from where that lamp stands) */
-      const mSlope = lampLit(night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62), { k: 1.0, night: 0.5 });
+      const mSlope = lampLit(night(M({ map: wPic(wGrass54(54201, 150), 4.0, 4.0), roughness: 1 }), 0.62), { k: 1.0, night: 0.94 });
       const mConc = night(M({ map: wPic(wConcrete(54202), 1.4, 1.4), roughness: 0.94 }), 0.4);
       const mConcDark = night(M({ map: wPic(wConcrete(54203), 1.4, 1.4), roughness: 0.96 }), 0.26);
       const mTread = night(M({ map: wPic(wTread54(54212), 1, 1), roughness: 0.95 }), 0.5);

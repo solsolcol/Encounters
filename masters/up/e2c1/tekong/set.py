@@ -5,7 +5,7 @@ def run(g):
     fresh(); g['build'](); PG = [chr(97 + i) for i in range(g.get('PAGES', 1))]; SKY = g.get('SKYK', .8); print(len(S.C), 'charts'); n0 = len(S.C)
     if what in ('bake', 'out'): S.pack(int(os.environ.get('SIZE', 2048)), len(PG)); O = {k: S.mesh('st_' + k, lambda c, i=i: c[6] == i) for i, k in enumerate(PG)}; print('triangles', S.tris)
     if what != 'out':
-        g['outside'](); S.uv1 = (S.uv1 if what == 'bake' else [None] * n0) + [None] * (len(S.C) - n0); (S.mesh('all', (lambda c: c[6] == 9) if what == 'bake' else (lambda c: True)) if what != 'bake' or any(c[6] == 9 for c in S.C) else None); stand(S, what == 'bake'); day(SUN, 0 if NI else POW, sky=G + 'sky2.hdr', k=0 if NI else SKY, col=COL)
+        g['outside'](); S.uv1 = (S.uv1 if what == 'bake' else [None] * n0) + [None] * (len(S.C) - n0); (S.mesh('all', (lambda c: c[6] == 9) if what == 'bake' else (lambda c: True)) if what != 'bake' or any(c[6] == 9 for c in S.C) else None); stand(S, what == 'bake'); day(SUN, 0 if NI else POW, sky=g.get('SKYF', G + 'sky2.hdr'), k=0 if NI else SKY, col=COL)
         for m in list(bpy.data.materials):                                                        # glass lets the light through
             if m.name.startswith('mat:') and M.get(m.name[4:], {}).get('kind') == 'pane': T = m.node_tree; t = T.nodes.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (.93, .96, .96, 1); gl = T.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .02; mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .05; T.links.new(t.outputs[0], mx.inputs[1]); T.links.new(gl.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], T.nodes['Material Output'].inputs[0])
     if what == 'look':
