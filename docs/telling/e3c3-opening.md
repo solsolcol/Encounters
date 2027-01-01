@@ -16,22 +16,31 @@ before: "I thought, as long as it only happened in temples, I could hide it. The
 - Every Buddha Day, he held a small chanting for his regular customers. That morning, I went to pay my respects.
 - I only meant to stay for the chanting... but something else happened...
 
-## The shots (1 Jan 2027, his R428 and R429: "Why does the camera only follow his back the entire time?"; "Cinematography with storytelling, do you understand")
+## HIS CRITERIA, in his own words: every shot is held against these before anything else
 
-What the film does to us: an ordinary day off, and a young man with a secret who thinks he is safe here. We know he is not. So it begins open and bright and far; it comes close where he tells us the secret; then the building takes him in, and we see him through things: doors, pillars, glass. His walk goes on across every cut; nothing goes black between.
+1. "the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward": smooth, on both. (R398)
+2. "better shows off all the work we've done ... The entire street, surroundings, buildings, bus, bus interior, and everything." (R398)
+3. "a proper cinematic and storytelling flow and purpose to the cutscene and camera movements." (R398) "The angles and different types of shots and framing" (R428). "Cinematography with storytelling" (R429)
+4. "it suddenly cuts from walking outside the building, to being inside the building ... make it more seamless and show him walk the indoors a little more." (R399) "Why did he enter the thai mart?" (R424): by the building's own doors. "Why is the sky box visible inside the mall" (R425)
+5. "one or two more lines", and they "talk about himself" (R399, R414); "how the story should naturally progress ... how the lines should connect" (R415)
+6. "the music is enough to cover all of the cutscene duration" (R399)
+7. "when you show the whole golden mile building, i think you can zoom out abit more." (R400)
+And what he refused: his back the whole way (R428); his face again and again (R430).
 
-| seconds | what is said | what we see | why |
-|---|---|---|---|
-| 0 to 5.2 | On my days off, I'd take the bus down to Beach Road. | him, from the front, in his seat by the window, the morning on his face; slowly nearer | we meet his face first: the whole story is his |
-| 5.2 to 9.8 | (the bus slows) | close, from the side: he turns his head to the window and looks out and up | we want to see what he sees |
-| 9.8 to 15.3 | Back home, the closest thing to Thailand was Golden Mile Complex. | the whole building, from far back, his bus small at its foot | what he sees, and how big this place is to him (R400: from further back) |
-| 15.3 to 19.8 | By then, whenever I heard chanting in a temple, my hands would move on their own. | close on his hand as he walks along the pavement, the street soft behind it | the line is about this hand |
-| 19.8 to 25.0 | I couldn't explain it, and it scared me. | his face, coming toward us over the crossing, from far off with a long lens | from the hand to what it does to him; the road and the day go soft round him: he is alone with it |
-| 25.0 to 30.4 | There was an amulet shop I often visited. The owner knew me well. | from high up by the footbridge: the stripes, the row of shops, him small on his way to it | a road he has walked many times; we let him go a little |
-| 30.4 to 37.4 | I never told him about my hands. I didn't think I had to. It was only a shop. | from inside, through the glass doors: he comes out of the sun, they slide open, he walks in until his face fills the picture | the place is waiting for him; he tells himself he is safe, and we see him do it |
-| 37.4 to 41.6 | (nothing said; his steps, the murmur) | beside him down the hall, shop after shop going by behind him | everything is as ordinary as he hopes |
-| 41.6 to 46.0 | Every Buddha Day, he held a small chanting for his regular customers. | from the far end of the corridor: the amulet shop's light and sign near us, him small, coming round the corner toward it | the chanting is here, before he is |
-| 46.0 to 50.6 | That morning, I went to pay my respects. | from inside the shop, past the Buddha images on the shelf, through the glass: he comes along it and stops, looking in | the glass is all there is between him and it |
-| 50.6 to 54.3 | (the bell) | over his shoulder: the regulars on the floor, the altar beyond | we go in with him |
-| 54.3 to 58.6 | I only meant to stay for the chanting... | the altar, slowly nearer | what he came for |
-| 58.6 to 62.2 | but something else happened... | his hand by his side, close; it stirs; the picture goes | the secret, and the chapter begins |
+## The shots
+
+The place tells it, with him in it. Few shots, each long enough to be looked at, each one even move, each for what is being said. He is never the whole of a picture: he is near once (his hand), else somewhere in the street, the bus, the hall, going on with his day while he tells us what he carries.
+
+| seconds | what is said | what we see | why | his list |
+|---|---|---|---|---|
+| 0 to 6.0 | On my days off, I'd take the bus down to Beach Road. | inside the bus, the length of it: seats, rails, the morning coming in, Beach Road going by in every window; him at a window halfway down; we drift up the aisle | an ordinary day off, and how he got here | bus interior |
+| 6.0 to 9.8 | (the bell, the brakes) | outside, low at the kerb: his bus comes in along Beach Road to its stop, the building rising behind it | he is there | bus, street |
+| 9.8 to 15.6 | Back home, the closest thing to Thailand was Golden Mile Complex. | up and back until all of it stands in the picture, his bus small at its foot, the estate, the towers | how big this place is to him | the whole building, further back; surroundings |
+| 15.6 to 18.9 | By then, whenever I heard chanting in a temple, | the shopfronts at street level, lanterns, Thai signs, luggage, people; through them, across the road, him walking by | Thailand in a row of shops; it is this that wakes the thing he carries | street |
+| 18.9 to 21.8 | my hands would move on their own. | his hand, as he walks | the line is this hand: the one near picture | (the story) |
+| 21.8 to 25.4 | I couldn't explain it, and it scared me. | from across the road, traffic going by between us and him, him waiting at the crossing among it | nobody in all this knows | street, cars |
+| 25.4 to 37.6 | There was an amulet shop I often visited. The owner knew me well. / I never told him about my hands. I didn't think I had to. It was only a shop. | ONE SHOT: from high by the footbridge down over the crossing, in under the arcade beside him, through the sliding doors with him, and there we stop and let him go on down the hall without us | a way he knows by heart; he goes in as if it were nothing, and we are left at the door: "It was only a shop" | buildings, arcade, no cut going in, more of his walk inside |
+| 37.6 to 43.0 | (his steps, the murmur) | the hall and the corridor from its far end, low: shop after shop, lights in the floor, him coming small round the corner | as ordinary as he hopes | the inside |
+| 43.0 to 50.6 | Every Buddha Day, he held a small chanting for his regular customers. That morning, I went to pay my respects. | from inside the shop, past the Buddhas on the shelf and the people sitting, through the glass: he comes along it and stops | the chanting is here before he is; the glass is all there is between | the shop |
+| 50.6 to 54.4 | (the bell) | over his shoulder: the owner looks up, and nods | he knows him, and does not know this | the owner |
+| 54.4 to 62.2 | I only meant to stay for the chanting... but something else happened... | the room from the floor, among the people, slowly on to the altar | where it will happen (his own words' end, v21.7) | the shop |
