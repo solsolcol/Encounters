@@ -1696,15 +1696,18 @@ function picsParsed(gltf) {
 /* ONE PICTURE, HELD ONCE (1 Jan 2027, Chad's R404: faster, with not a point of the picture changed). A moving face brings its body's own sheets along in its own file, and a body its lighter level's: in ten chapters 86 to 213 MB of the chip's memory was the same picture a second time, decoded and sent again under the loading word (tools/gpu/twinpics.mjs). A picture that comes
    again while the first one stands is not decoded again: it is the same ImageBitmap, and its texture is given the first one's Source, which is how three itself lets two textures be one on the chip (and only where everything else about them is the same: else each is sent as ever). The same: as long, of one kind, asked for the same way, and alike in 8,192 places; no two
    different pictures of the game are (tools/twinkeys.mjs asks every build). Handed another picture, a twin parts from the other. Forgotten when a chapter is left. `?opt=picTwins:0`: each its own, as it was */
-const TWIN = { by: new Map(), src: new WeakMap(), met: 0, bytes: 0, one: 0 };
+const TWIN = { by: new Map(), first: new WeakMap(), hold: new WeakMap(), users: new WeakMap(), met: 0, bytes: 0, one: 0 }, twinsOn = () => OPT.picTwins && typeof WeakRef === 'function' && typeof ImageBitmap === 'function';
 function twinKey(data, at, n, type, opts) { const u = new Uint8Array(data, at, n), k = Math.max(1, Math.floor(n / 8192)); let h = 2166136261, q = 5381; for (let i = n - 1; i >= 0; i -= k) { h = Math.imul(h ^ u[i], 16777619); q = (Math.imul(q, 33) ^ u[i]) | 0; } return n + '|' + type + '|' + JSON.stringify(opts || 0) + '|' + (h >>> 0).toString(36) + (q >>> 0).toString(36); }
+/* (one more user of a picture: whoever closes it lets go of his own part; the last one closes it. Held from the moment it is handed out until its model has been read: picsFree lets such a picture be) */
+function twinTake(b) { if (!TWIN.users.has(b)) { TWIN.users.set(b, 1); b.close = function () { const n = (TWIN.users.get(this) || 1) - 1; TWIN.users.set(this, n); if (n <= 0) ImageBitmap.prototype.close.call(this); }; } TWIN.users.set(b, TWIN.users.get(b) + 1); TWIN.hold.set(b, (TWIN.hold.get(b) || 0) + 1); TWIN.met++; TWIN.bytes += b.width * b.height * 4; return b; }
 function picOff(data, at, n, type, opts) {
-  if (!OPT.picTwins) return picOwn(data, at, n, type, opts); const k = twinKey(data, at, n, type, opts), was = TWIN.by.get(k), own = () => { const p = picOwn(data, at, n, type, opts); TWIN.by.set(k, p.catch(() => null)); return p; };
-  return was ? was.then(b => { if (b && b.width > 0) { TWIN.met++; TWIN.bytes += b.width * b.height * 4; return b; } return own(); }) : own();
+  if (!twinsOn()) return picOwn(data, at, n, type, opts); const k = twinKey(data, at, n, type, opts), was = TWIN.by.get(k);
+  const own = () => { const p = picOwn(data, at, n, type, opts), e = { p, ref: null }; TWIN.by.set(k, e); p.then(b => { e.ref = new WeakRef(b); e.p = null; }, () => { if (TWIN.by.get(k) === e) TWIN.by.delete(k); }); return p; };      /* (known by a weak hand: a picture nobody draws any more goes as it always went) */
+  if (!was) return own(); const again = (b) => (b && b.width > 0 ? twinTake(b) : own()); return was.p ? was.p.then(again, own) : Promise.resolve(was.ref && was.ref.deref()).then(again);
 }
-function twinsMeet(gltf) { if (!OPT.picTwins || !gltf || !gltf.scene) return; gltf.scene.traverse(o => { for (const m of (o.material ? [].concat(o.material) : [])) if (m) for (const k in m) { const t = m[k]; if (!t || !t.isTexture || t.isRenderTargetTexture) continue; const b = t.source.data; if (typeof ImageBitmap === 'undefined' || !(b instanceof ImageBitmap)) continue;
-  const S = TWIN.src.get(b); if (!S) { TWIN.src.set(b, t.source); continue; } if (S === t.source) continue; if (PICS.freed.has(S) || !(b.width > 0)) continue; t.source = S; TWIN.one++;
-  Object.defineProperty(t, 'image', { configurable: true, get() { return this.source.data; }, set(v) { delete this.image; this.source = new THREE.Source(v); } }); } }); }
+const twinApart = (t) => { if (!Object.prototype.hasOwnProperty.call(t, 'image')) Object.defineProperty(t, 'image', { configurable: true, get() { return this.source.data; }, set(v) { delete this.image; this.source = new THREE.Source(v); } }); };
+function twinsMeet(gltf) { if (!twinsOn() || !gltf || !gltf.scene) return; const met = new Set(), seen = new Set(); gltf.scene.traverse(o => { for (const m of (o.material ? [].concat(o.material) : [])) if (m) for (const k in m) { const t = m[k]; if (!t || !t.isTexture || t.isRenderTargetTexture || seen.has(t)) continue; seen.add(t); const b = t.source.data; if (!(b instanceof ImageBitmap)) continue;
+  const f = TWIN.first.get(b), F = f && f.deref(); if (!F) { TWIN.first.set(b, new WeakRef(t)); continue; } const S = F.source; if (S === t.source || S.data !== b || PICS.freed.has(S)) continue; t.source = S; TWIN.one++; twinApart(t); twinApart(F); met.add(b); } }); for (const b of met) { const n = (TWIN.hold.get(b) || 1) - 1; if (n > 0) TWIN.hold.set(b, n); else TWIN.hold.delete(b); } }
 /* (a model's picture from its place in the file: by the worker where that was proved, else, and where the worker fails, as a Blob the way every one went) */
 function picOwn(data, at, n, type, opts) {
   const page = () => window.createImageBitmap(new Blob([new Uint8Array(data, at, n)], { type }), opts);
@@ -1865,7 +1868,7 @@ function picsFree() {
   let n = 0;
   for (const [src, texs] of inScene) {
     const img = src.data, mine = PICS.parsed.get(src);
-    if (!mine || inVm.has(src) || PICS.freed.has(src) || !(img instanceof ImageBitmap) || !(img.width > 0) || !PICS.rec.has(img)) continue;
+    if (!mine || inVm.has(src) || PICS.freed.has(src) || !(img instanceof ImageBitmap) || !(img.width > 0) || !PICS.rec.has(img) || TWIN.hold.has(img)) continue;
     /* (every texture of it: the parse's, the scene's, and any that joined it before, each on the chip at its version) */
     const all = new Set([...mine, ...texs, ...(src.__picsTex || [])]);
     let ok = true;
@@ -1877,7 +1880,7 @@ function picsFree() {
     picsLive(src, all);
     for (const t of all) { if (!t.__picsW) Object.defineProperty(t, '__picsW', { configurable: true, writable: true, value: img.width }); if (!t.__picsH) Object.defineProperty(t, '__picsH', { configurable: true, writable: true, value: img.height }); }
     PICS.bytes += img.width * img.height * 4; PICS.closed++;
-    try { img.close(); } catch {}
+    try { ImageBitmap.prototype.close.call(img); } catch {}      /* (every texture of it is on the chip: closed for all of them) */
     PICS.freed.add(src); n++;
   }
   return n;

@@ -15,7 +15,7 @@ for f in sorted(glob.glob(os.path.join(D,'**','*-1.jpg'),recursive=True)):
 if not R: print('NO PAIRS in',D); sys.exit(2)
 R.sort(reverse=True); print(len(R),'moments; worst patch, mean, worst hundredth, lighter(+)/darker(-)')
 for r in R[:max(N,12)]: print('%6.1f %6.2f %6.1f %+6.2f  %s at %d,%d'%(*r[:5],*r[7]))
-print('all of them: worst patch %.1f at the middle of the list, mean %.2f'%(R[len(R)//2][0],sum(r[1] for r in R)/len(R)))
+print('all of them: the worst moment %.1f, the middle one %.1f, mean %.2f'%(R[0][0],R[len(R)//2][0],sum(r[1] for r in R)/len(R)))
 if out:
     T=[]
     for r in R[:N]:
