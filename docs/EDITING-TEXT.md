@@ -11,7 +11,10 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (30 Dec 2026): Master Z's Encounters — GAME TEXT v199 (edit here)**, id
+**THE CURRENT SHEET (1 Jan 2027): Master Z's Encounters — GAME TEXT v200 (edit here)**, id
+`1-qAnglqtrdGJ3x6IpRnwA4BeghtHU7zF38rnxhO00Y8`
+(<https://docs.google.com/spreadsheets/d/1-qAnglqtrdGJ3x6IpRnwA4BeghtHU7zF38rnxhO00Y8/edit>; v199 with build 310's voice lines, the Golden Mile's opening as a played scene (R437): VOICE LINES 5 added
+(`voice.z3bus1`, `voice.ow3ring1`, `voice.z3call1`, `voice.ow3ring2`, `voice.z3call2`), 2 gone (`voice.z3pro6`, `voice.z3pro0`); nothing changed; v199 held no edit of his). The one before it, v199, id
 `1U1Q7f5qpOllPZVLRlVrofpX0qcaAfTRP5iq_b0nxTjo`
 (<https://docs.google.com/spreadsheets/d/1U1Q7f5qpOllPZVLRlVrofpX0qcaAfTRP5iq_b0nxTjo/edit>; v197 with builds 252 and 253's three credit rows, UI TEXT 3 added (`credits.cmu`, `credits.cmuWho`, `credits.cmuLink`: the recorded people Zavier and Cheryl walk by); nothing changed or gone; v197 held no edit of his). The one before it, v197, id
 `1egwxLaGP91EblakqzxzekFfW2kCvctxW6rl26IIkQxI`

@@ -68,7 +68,7 @@ def shell():
     q('black', (X0 + .1, Y0, W - .1), (X0 + .1, Y0, -W + .1), (X1 - .1, Y0, -W + .1), (X1 - .1, Y0, W - .1))
     for c in AX:
         for s in (-1, 1):
-            e = (A([1., 0, 0]), A([0, 1., 0]) * s, A([0, 0, 1.]) * s); S.lathe('rubber', (c, AY, s * (W - .30)), e, [(.30, .26), (.44, .27), (.485, .22), (.485, .0)], 26); S.lathe('rim', (c, AY, s * (W - .30)), e, [(0, .20), (.09, .20), (.10, .15), (.24, .10), (.27, .24), (.30, .26)], 26)
+            e = (A([1., 0, 0]), A([0, 1., 0]) * s, A([0, 0, 1.]) * s); S.lathe('rubber', (c, AY, s * (W - .30)), e, [(.485, .0), (.485, .22), (.44, .27), (.30, .26)], 26); S.lathe('rim', (c, AY, s * (W - .30)), e, [(.30, .26), (.27, .24), (.24, .10), (.10, .15), (.09, .20), (0, .20)], 26)      # (1 Jan 2027: both were turned inside out: from the pavement the bus stood on ten bolts floating in a black arch, no tyre and no rim)
             for i in range(10): t = i * math.pi / 5; S.cyl('steel', (c + .165 * math.cos(t), AY + .165 * math.sin(t), s * (W - .17)), (c + .165 * math.cos(t), AY + .165 * math.sin(t), s * (W - .145)), .014, 6)
             q('black', *((lambda Q: Q if s > 0 else Q[::-1])([(c - AR, Y0, s * (W - .52)), (c + AR, Y0, s * (W - .52)), (c + AR, AY + AR, s * (W - .52)), (c - AR, AY + AR, s * (W - .52))])))
             for a, b2 in zip(np.linspace(0, math.pi, 12), np.linspace(0, math.pi, 12)[1:]): p = lambda t: (c + AR * math.cos(t), AY + AR * math.sin(t)); (xa, ya), (xb, yb) = p(a), p(b2); Q = [(xa, ya, s * W), (xb, yb, s * W), (xb, yb, s * (W - .5)), (xa, ya, s * (W - .5))]; q('black', *(Q if s < 0 else Q[::-1]))

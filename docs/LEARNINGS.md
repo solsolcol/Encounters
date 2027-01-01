@@ -10398,3 +10398,13 @@ Reading had missed it too: the reader's first print of that file was cut at 1,70
 - **WHERE IS EVERYTHING HE HAD?** is a question a machine can answer whole: tools/place/census.js through `tools/farm/farm.py ask 'census <ch>' 'bash tools/place/censusfarm.sh <ch>'`, read by tools/place/censusread.py: his own game of 26 December built beside today's, every thing in it looked for in today's at 1,142 moments. 1,041,282 looked for, nothing of his gone; what stands nowhere is what a modelled place took the place of.
 - **A FIRE, A SMOKE, A CLOTH IS WORKED OUT, NOT DRAWN**: Blender's own gas solver (the whole Blender, not the module, and on a machine with many cores) gave in half an hour what no painted flame gives; sixty-four pictures of it weigh 257 KB. Its lamp takes its flicker from how bright each picture is, so the floor and the flames are one.
 - **A HOLLOW BOX SHOWS THROUGH ITS JOINTS**: bevelled pieces set on end to end leave a slit where both edges turn in; the band that covers a joint overlaps both.
+
+## A thing one sees through is missing, and no count says so (v35.0, 1 Jan 2027)
+
+Three faults of the Golden Mile's street had been live since December and were found in one look at one film recorded as a player gets it, each in front of a check that had said "ok":
+
+- **The bus stood on ten bolts floating in a black arch.** Its tyres and rims were turned shapes written from the inside out (`Set.lathe`: the outside is on the profile's RIGHT as the axis grows), and a face is not drawn from behind. Every count (triangles, paints, names) was right. `tools/stage/insideout.mjs` asks every piece of every modelled place which way it looks; the temple's porch had twenty-one gold rosettes nobody had ever seen.
+- **Ten cars and the bus slid along on wheels that stood still**, the very thing of Chad's R387, after "every vehicle turns its wheels" had been said and a check written: the check's list of files that have no wheels held `ph_`, the beginning of every free model's name. A list of exceptions is written name by name; one that takes a whole family hides the family's next member.
+- **The taxi had four white drums for wheels and its plates on their heads**: looked at from far off when it came in, never from as near as the lens goes.
+
+What holds: before a film goes out it is recorded whole and looked at second by second, at full size where a thing passes near the lens; and each fault found is asked of everything of its kind.

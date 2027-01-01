@@ -178,7 +178,7 @@ LAYHALL = '''  /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/
     const P = ctx.props, KEY = '%s', GAIN = %s, TOP = %s, FILM = 1.25; if (!P || !P.place) return null;
     const THINGS = %s;
     const B = [[6.1, -0.05, 4.95], [9.9, 3.6, 15.05], [8, 1.5, 10]];
-    return P.place(H.mallG, KEY, { who: 0.62, film: FILM, shine: 16, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [B, B], light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, then: () => {
+    return P.place(H.mallG, KEY, { who: 0.62, film: FILM, shine: 5 /* (16, the corridor's, gave the whole bright street back in this floor: a white sheet from the doors to the lens, 1 Jan 2027) */, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [B, B], light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, then: () => {
       for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
     } });
   }

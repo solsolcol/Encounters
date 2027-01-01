@@ -6887,8 +6887,8 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       { a: 12.6, f: 'bus', k: [[12.6, [-0.44, 2.14, 15.30, 2.4, 1.77, 15.02, 61], [-0.34, 2.12, 15.32, 2.4, 1.78, 15.16, 47]], [15.8, [-0.28, 2.12, 15.30, 2.4, 1.79, 15.01, 58], [-0.16, 2.10, 15.31, 2.4, 1.80, 15.15, 45]]], on: [1.84, 0.5, 1.5] },
       // THE STREET. Low at the kerb, under the signs of the shops across the road: the bus comes in and lets go its air
       { a: 15.8, f: 'street', k: [[15.8, [2.2, 1.00, 19.75, 13.6, 2.5, 13.4, 64], [2.2, 1.00, 19.75, 11.6, 2.5, 13.4, 50]], [18.8, [2.8, 1.04, 19.70, 13.0, 2.7, 13.4, 62], [2.8, 1.04, 19.70, 11.2, 2.7, 13.4, 48]]] },
-      // THE WHOLE OF IT (R400, R434): along its front from the far end, the shops, the round windows, the terraces, and up and away until all of it stands in the picture, the estate and the towers round it
-      { a: 18.8, f: 'street', run: [1.3, 0.7], k: [[18.8, [-41.0, 5.6, 18.2, -19.0, 7.4, 0.0, 68], [-38.0, 5.6, 19.0, -17.0, 7.2, 0.0, 52]], [21.8, [-8.0, 13.5, 28.0, -10.0, 14.5, -3.0, 71], [-6.0, 13.5, 30.0, -11.0, 15.0, -3.5, 56]], [26.2, [61.8, 35.0, 55.0, -11.8, 21.9, -6.5, 75], [48.6, 34.8, 62.8, -16.0, 24.9, -9.0, 60]]] },
+      // THE WHOLE OF IT (R400, R434): up from the roof of his bus and away from it in one breath, the shops, the round windows, the terraces, until all of it stands in the picture from end to end, the estate and the towers round it. (1 Jan 2027: it went along the front first and then turned a hundred degrees, the picture running by its own width in a second: the "clunky, abrupt" of his R398. Now it looks one way the whole time)
+      { a: 18.8, f: 'street', run: [0.6, 0.6], k: [[18.8, [11.0, 5.0, 19.6, -14.0, 9.5, 0.0, 64], [11.0, 5.0, 19.6, -14.0, 8.5, 0.0, 48]], [22.0, [33.0, 15.0, 34.0, -12.5, 15.5, -3.0, 71], [32.0, 14.0, 34.0, -13.5, 15.0, -3.0, 54]], [26.2, [72.0, 39.0, 64.0, -8.2, 22.0, -6.5, 80], [70.0, 36.0, 47.0, 3.0, 27.5, -9.0, 62]]] },
       // him, small, along the pavement, and a telephone rings that he does not take; his bus goes off behind him as a curtain goes, and there is the building over him
       { a: 26.2, f: 'street', k: [[26.2, [7.4, 1.22, 25.6, 7.8, 2.7, 12.0, 60], [7.9, 1.22, 25.6, 7.9, 2.4, 12.0, 46]], [31.8, [1.0, 1.22, 25.3, 1.2, 3.6, 12.0, 62], [1.5, 1.22, 25.3, 1.5, 3.0, 12.0, 47]]] },
       // "Boy ah, where are you? Everybody's here already!" He has stopped at the crossing. Down the road with a long lens, his bus going away, the traffic coming between him and us, and slowly closer
@@ -8339,7 +8339,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
   /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/street/inside.py with HALL=1; 1 Jan 2027, Chad's R399: "it suddenly cuts from walking outside the building, to being inside the building ... make it more seamless and show him walk the indoors a little more"): ten metres from the glass doors on Beach Road to the corridor, an eating shop and the coach tickets open on it, the lit posters
      of where the coaches go. It stands beside the corridor it opens into, and, for the opening film, once more behind the doors of the street's own building: the same hall, walked into there and out of here */
   function hallAsItWas(ctx, THREE, H) {
-    const P = ctx.props, KEY = 'ph_gmhall', GAIN = 0.84, TOP = 2.4, FILM = 1.25;      /* (1 Jan 2027: at 1.0 the floor inside the doors stood at 248 of 255, a white sheet with no tile to be seen in it) */ if (!P || !P.place) return null;
+    const P = ctx.props, KEY = 'ph_gmhall', GAIN = 1.0, TOP = 2.4, FILM = 1.25; if (!P || !P.place) return null;
     const THINGS = [["ph_monobloc", 6.49, 0.0, 11.95, 1.536, {"h": 0.82}, [0.844, 0.852, 0.83], [0.355, 0.358, 0.349]],
       ["ph_monobloc", 6.49, 0.0, 12.62, 1.606, {"h": 0.82}, [0.994, 1.029, 1.023], [0.417, 0.432, 0.43]],
       ["ph_monobloc", 6.49, 0.0, 13.28, 1.571, {"h": 0.82}, [1.203, 1.271, 1.282], [0.505, 0.534, 0.539]],
@@ -8349,7 +8349,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       ["ph_palmpot", 9.51, 0.0, 14.15, 2.1, {"h": 1.3}, [1.667, 1.809, 1.89], [0.7, 0.76, 0.794]],
       ["ph_palmpot", 9.51, 0.0, 5.55, 1.0, {"h": 1.2}, [0.506, 0.469, 0.425], [0.213, 0.197, 0.178]]];
     const B = [[6.1, -0.05, 4.95], [9.9, 3.6, 15.05], [8, 1.5, 10]];
-    return P.place(H.mallG, KEY, { who: 0.62, film: FILM, shine: 16, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [B, B], light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, then: () => {
+    return P.place(H.mallG, KEY, { who: 0.62, film: FILM, shine: 5 /* (16, the corridor's, gave the whole bright street back in this floor: a white sheet from the doors to the lens, 1 Jan 2027) */, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [B, B], light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, then: () => {
       for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
     } });
   }

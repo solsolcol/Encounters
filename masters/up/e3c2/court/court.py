@@ -73,7 +73,7 @@ def pillars():
     for x in (-6.6, -3.2, 3.2, 6.6): box('red', x - .2, x + .2, 5.11, 5.47, ZF, 5.80, 'dlr')
     S.lm = .5; under('lacq', -6.9, 6.9, ZF, 6.2, 5.49); S.lm = .9
     for x in (-5.5, -4.0, -1.8, 0, 1.8, 4.0, 5.5):
-        for zz in (3.3, 4.3, 5.3): S.lathe('gold', (x, 5.488, zz), 'y', [(.17, 0), (.15, -.012), (.05, -.018), (.0, -.03)], 8, smooth=False)
+        for zz in (3.3, 4.3, 5.3): S.lathe('gold', (x, 5.488, zz), 'y', [(.0, -.03), (.05, -.018), (.15, -.012), (.17, 0)], 8, smooth=False)
     for s in (-1, 1):      # the two lanterns over the threshold
         x, zz = s * 1.9, 4.2; S.cyl('iron', (x, 5.48, zz), (x, 4.66, zz), .007, 5); S.lathe('gold', (x, 4.58, zz), 'y', [(.17, 0), (.165, .03), (.07, .07), (.02, .10), (0, .11)], 8, smooth=False); S.lathe('lant', (x, 4.28, zz), 'y', [(.095, 0), (.125, .15), (.13, .30)], 8, smooth=False); S.lathe('gold', (x, 4.22, zz), 'y', [(0, -.07), (.03, -.03), (.115, .03), (.115, .06)], 8, smooth=False)
         for k in range(8): a = math.radians(22.5 + 45 * k); S.cyl('gold', (x + math.cos(a) * .098, 4.28, zz + math.sin(a) * .098), (x + math.cos(a) * .134, 4.58, zz + math.sin(a) * .134), .006, 4, caps=False)
