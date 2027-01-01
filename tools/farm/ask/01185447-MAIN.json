@@ -1,0 +1,15 @@
+{
+ "id": "01185447-MAIN",
+ "by": "MAIN",
+ "commit": "b674d73098aeba036d98acf67197ae460673009d",
+ "rank": 2,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "truth e3c2",
+   "run": "mkdir -p $FARM_OUT/t; for k in e3c2 e3c3; do TRUTH=$FARM_OUT/t timeout 1500 node tools/net/net.mjs check $k --tree --all --allow none --words 3 2>&1 | grep '^TRUTH\\|not where\\|times, up' | head -12; done",
+   "mins": 55,
+   "want": "build browser"
+  }
+ ]
+}
