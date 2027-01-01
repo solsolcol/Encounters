@@ -47,6 +47,7 @@ every command, number, tool and trap. This is its law:**
    web, GitHub (WORKFLOW.md section 8). Never a video made by a model in the game (R192 to R194).
 7. **WHAT IS NEEDED IS MINE TO FIND OUT** (R199): a guard, a faster tool, a look back over old work, a craft's numbers from
    people who do it. What was already studied is read first (WORKFLOW.md section 11).
+2b. **THE LOCK (R411, R412, 1 Jan 2027: "this is the 10000th time i told you to be efficient with your time and you still dont remember it, why?")**: measured, 63 of every 100 hours had gone into standing in front of pictures, checks, builds and other machines. So it is no longer only written: `.claude/hooks/nowait.py` refuses every slow shell step that is not run behind (`run_in_background: true`), and `python3 tools/hours.py 24` says each day how much was waited: over 20 in a hundred is mended that day. The lock is never loosened.
 8. **A QUESTION FROM HIM IS ANSWERED AT ONCE, on one phone screen, while the work goes on**; every message of his is on record,
    word for word, before any work on it (`tools/rec.py`).
 

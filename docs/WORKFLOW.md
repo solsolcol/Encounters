@@ -19,6 +19,8 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 
 ---
 
+**THE LOCK ON WAITING (R411, R412, 1 Jan 2027).** `.claude/settings.json` asks `.claude/hooks/nowait.py` before every shell step: one that would take over a minute, sleeps, stands in a loop, builds, photographs, tests or sends is refused unless it runs behind (`run_in_background: true`). Its end is told by itself; the next piece of BUILDING begins in the same step. His words (tools/rec.py) are still recorded first, in the foreground. `python3 tools/hours.py [hours]` reads from the session's own record where the hours went.
+
 ## 2. The first ten minutes of a session
 
 1. `git status`, `git log -5`, the plan's last rows (docs/V33.0-E5C5-PLAN.md section 0), `cat tools/live.json` (what is live), docs/V34.0-MERGE-AUDIT.md's last rows, the task list.

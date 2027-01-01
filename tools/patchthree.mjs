@@ -49,6 +49,10 @@ const file = process.argv[2] || path.join(path.dirname(createRequire(import.meta
 const T = '\t';
 /* each: what it is; three's own words; ours; and, where the words alone do not say which place it is, what must stand just before them */
 const PATCHES = [
+  /* v35.0 (1 Jan 2027, MAIN; Chad's R410: "How sure are you there are no more missed name clashes or such similar issues"). three keeps one program under one key and never looks whether the words are the same: two DIFFERENT paints that answer one key are drawn with the first one's program, and nothing says so. A check may look (tools/place/paintkeys.mjs sets globalThis.encPaint before the page's first line); in the game nobody has set it and this asks one question as a program is made, never in a frame */
+  { what: 'a check may see every paint that asks for a program',
+    orig: '\t\t\tprogramsMap.set( cacheKey, program );\n\n\t\t}\n\n\t\treturn program;\n',
+    ours: '\t\t\tprogramsMap.set( cacheKey, program );\n\n\t\t}\n\n\t\tif ( globalThis.encPaint !== undefined ) globalThis.encPaint( program, parameters, cacheKey );      // encounters v35.0 (tools/patchthree.mjs)\n\n\t\treturn program;\n' },
   /* v35.0 (29 Dec 2026, MAIN; R316). A program is made for a paint AND for how many lamps burn. A paint no lamp touches (a sky, a card of light, a far block at night, a sun's shade) was made again for every number of them: chapter 1, whose prologue has four lightings, made 196 programs before play, 57 of them such copies; a third of a phone's wait. It is the same program: the counts are not in its text */
   { what: 'a paint no lamp touches is one program, however many lamps burn',
     orig: '\t\t_activeChannels.clear();\n\n\t\treturn parameters;\n',
