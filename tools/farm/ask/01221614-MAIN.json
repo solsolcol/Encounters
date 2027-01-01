@@ -1,0 +1,15 @@
+{
+ "id": "01221614-MAIN",
+ "by": "MAIN",
+ "commit": "f7a51220ced493d4ddc829cd6c300686b948cbf8",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "test ways 310",
+   "run": "node runtests.mjs ways",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
