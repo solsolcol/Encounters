@@ -2,8 +2,9 @@
    MEASURED with Arm's own offline compiler, for a phone's chip (Mali-G715). A paint of his game of 26 December fetched and put away numbers some 42 times at every point; the same paint with the light layer on it 640 to 757 times: a chip keeps what it works with in its hands, 64 numbers at most, and the layer carried so many at once (each lamp a whole record of
    the surface with it, every part its own list of settings) that the rest was written to memory at every point and read back. A chip that draws 1.3 million points sixty times a second cannot do that. What costs, in its own words: a number kept over (1 a time), a place in a list of settings beyond the first thirty-two (1 each).
    So, FOR THINGS (walls, floors, furniture, cars, leaves: nearly all of every picture): the same sums written once more, in an order that lets go of each number as soon as it is used; numbers of half the width for colours and ways (a place in the world keeps the whole); each lamp's own numbers worked out once a frame on the page (pack9, index.mjs) and not at every point; and
-   nothing for cases no chapter has: every place of the twenty-four has the film's light (plVq.w 1), so the older light's branch is for people alone. What is left out, each under what an eye or the picture's own 256 steps can tell: the two-sided hue of the film's own light (his hue stands over it, ninety-six parts in a hundred, plHk), the gloss's second bounce, and, in the last
-   hand's breadth of a place's edge only, the order in which two shares are mixed.
+   nothing for cases no chapter has: every place of the twenty-four has the film's light (plVq.w 1), so the older light's branch is for people alone. THE SUMS ARE THE SAME TO THE LAST (his R404 and R405: "without affecting the visuals and image quality ... not even in the slightest"; "The quality of the upgraded lighting and shadows needs to be kept and remain identical"): the library's second
+   bounce of a gleam is worked out for metal alone, where it is a light one could see (for everything else it is a hundred-thousandth part of white). WATCH THE HALF-WIDTH NUMBERS: they end at 65,504 and have nothing between 0 and 0.00006: what is divided by, squared or near a lamp stays whole (highp), and a gleam is held under 4,000, far over what the next line lets through anyway. No machine here keeps
+   numbers so short: a fault of that kind would be seen on a phone alone
    Held to the old one picture by picture: tools/place/leansame.mjs. `?opt=lean:0`: everything the old way. Glass, clear coats, cloth with a sheen and the like go the old way as they are */
 export const PLEAN = `
 #if ( defined( STANDARD ) || defined( LAMBERT ) ) && ! defined( PLGLASS ) && ! defined( USE_CLEARCOAT ) && ! defined( USE_SHEEN ) && ! defined( USE_IRIDESCENCE ) && ! defined( USE_ANISOTROPY ) && ! defined( USE_TRANSMISSION ) && ! defined( USE_DISPERSION ) && ! defined( USE_LIGHTMAP ) && ! defined( USE_LIGHT_PROBES_GRID ) && NUM_POINT_LIGHT_SHADOWS == 0 && NUM_SPOT_LIGHT_SHADOWS == 0 && NUM_SPOT_LIGHT_MAPS == 0 && NUM_RECT_AREA_LIGHTS == 0
@@ -13,7 +14,7 @@ export const PLEAN = `
 #else
 #define PLMET 0.0
 #endif
-uniform mediump vec4 plPf[ 16 ]; uniform mediump vec4 plSg[ 8 ]; uniform highp vec4 plU[ 11 ]; mediump vec3 plH9 = vec3( 1.0 );
+uniform mediump vec4 plPf[ 16 ]; uniform mediump vec4 plSg[ 8 ]; uniform highp vec4 plU[ 13 ]; mediump float plQw = 1.0; mediump vec3 plH9 = vec3( 1.0 );
 /* (THE PLACE'S OWN SETTINGS, FOUR TO A LOOK: each is fetched from memory at every point, one by one or four at once at the same cost: pack9 lays them so) */
 #define uLo plU[ 0 ].xyz
 #define uSy plU[ 0 ].w
@@ -40,67 +41,76 @@ uniform mediump vec4 plPf[ 16 ]; uniform mediump vec4 plSg[ 8 ]; uniform highp v
 #define uGlow plU[ 9 ].w
 #define uGone plU[ 10 ].xyz
 #define uBase plU[ 10 ].w
-uniform mediump vec4 plDg;
+#define uTwo plU[ 12 ].x
+#define uLee plU[ 12 ].y
+#define uGi plU[ 12 ].z
+#define uOver plU[ 12 ].w
+uniform mediump vec4 plDg; uniform mediump float plSn;
 mediump float lLum( mediump vec3 c ) { return dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); }
 mediump float lLobe( mediump vec3 d, mediump vec3 n ) { mediump float l = length( d ), r = min( 0.985, l ), p = 1.0 + 2.0 * r, a = ( 1.0 - r ) / ( 1.0 + r ); return a + ( 1.0 - a ) * ( p + 1.0 ) * pow( max( 0.5 + 0.5 * dot( d, n ) / max( l, 0.001 ), 0.0 ), p ); }
 /* a gleam: the library's own (GGX, one bounce), in four numbers instead of a record */
-vec3 lGleam( mediump vec3 l, mediump vec3 v, mediump vec3 n, mediump float ro, mediump vec3 f0 ) { float a = ro * ro, a2 = a * a; vec3 h = normalize( vec3( l ) + v ); float nh = max( dot( vec3( n ), h ), 0.0 ), q = nh * nh * ( a2 - 1.0 ) + 1.0; mediump float nl = max( dot( n, l ), 0.0 ), nv = max( dot( n, v ), 0.0 ), vh = max( dot( vec3( v ), h ), 0.0 ); return ( f0 + ( 1.0 - f0 ) * exp2( ( - 5.55473 * vh - 6.98316 ) * vh ) ) * ( 0.5 * a2 / ( 3.14159265 * q * q * max( nl * sqrt( a2 + ( 1.0 - a2 ) * nv * nv ) + nv * sqrt( a2 + ( 1.0 - a2 ) * nl * nl ), 1e-6 ) ) ); }
+vec3 lGleam( mediump vec3 l, mediump vec3 v, mediump vec3 n, mediump float ro, mediump vec3 f0, mediump float f9 ) { float a = ro * ro, a2 = a * a; vec3 h = normalize( vec3( l ) + v ); float nh = max( dot( vec3( n ), h ), 0.0 ), q = nh * nh * ( a2 - 1.0 ) + 1.0; mediump float nl = max( dot( n, l ), 0.0 ), nv = max( dot( n, v ), 0.0 ), vh = max( dot( vec3( v ), h ), 0.0 ); mediump float fr = exp2( ( - 5.55473 * vh - 6.98316 ) * vh ); return ( f0 * ( 1.0 - fr ) + f9 * fr ) * ( 0.5 * a2 / ( 3.14159265 * q * q * max( nl * sqrt( a2 + ( 1.0 - a2 ) * nv * nv ) + nv * sqrt( a2 + ( 1.0 - a2 ) * nl * nl ), 1e-6 ) ) ); }
 mediump float lFall( highp float d, highp float dist, mediump float decay ) { highp float t = 1.0 / max( pow( d, decay ), 0.01 ); if ( dist > 0.0 ) { dist = d / dist; dist *= dist; dist = saturate( 1.0 - dist * dist ); t *= dist * dist; } return t; }
 /* the place at this point: how far inside it (plFw, plGw), how shut in (plAO), whether the sun or the key lamp sees it (plKy), its own sheet of the film's light (plFc, plFsh) */
 void lRead( highp vec3 p, mediump vec3 n ) {
   highp vec3 u = ( p - uLo ) * uIn; mediump vec3 e = min( u, 1.0 - u ); mediump float w = smoothstep( 0.0, uEdge.x, e.x ) * smoothstep( 0.0, uEdge.y, e.z ) * step( 0.0, e.y ), ao = 1.0, k = 1.0; if ( w <= 0.0 ) return;
-  plGw = w; if ( uFilm > 0.0 ) plFw = uFilm * w;
+  bool gi = uGi > 0.0;
 #ifdef PLFINE
-  bool sh = uSheetOn > 0.0 && vPlRc.z > vPlRc.x && vPlUv.x > vPlRc.x && vPlUv.y > vPlRc.y && vPlUv.x < vPlRc.z && vPlUv.y < vPlRc.w;
-  if ( ! sh || w < 0.995 )
+  bool sh = uSheetOn > 0.0 && vPlRc.z > vPlRc.x && vPlUv.x > vPlRc.x && vPlUv.y > vPlRc.y && vPlUv.x < vPlRc.z && vPlUv.y < vPlRc.w; if ( sh && w > 0.995 ) w = 1.0;
 #endif
-  { mediump vec2 b = texture( plT, u + n * uFar * uIn ).rg; ao = mix( 1.0, clamp( 1.0 - 0.5 * ( 1.0 - min( 1.0, texture( plT, u + n * uNear * uIn ).r * uNearK + 0.03 ) ) - 0.44 * ( 1.0 - min( 1.0, b.r * uFarK + 0.02 ) ), 0.0, 1.0 ), uAo * w ); k = smoothstep( 0.02, 0.98, b.g ); }
+  if ( gi ) { plGw = w; plWb = uGi * w; plQw = 1.0 + ( uOver - 1.0 ) * plWb; } if ( uFilm > 0.0 ) { plFw = uFilm * w; plQw = mix( plQw, 1.0, plFw ); plWb *= 1.0 - plFw; }
+#ifdef PLFINE
+  if ( ! sh || w < 1.0 )
+#endif
+  { mediump vec4 b = texture( plT, u + n * uFar * uIn ); ao = clamp( 1.0 - 0.5 * ( 1.0 - min( 1.0, texture( plT, u + n * uNear * uIn ).r * uNearK + 0.03 ) ) - 0.44 * ( 1.0 - min( 1.0, b.r * uFarK + 0.02 ) ), 0.0, 1.0 ); k = smoothstep( 0.02, 0.98, b.g );
+    if ( w < 1.0 || ! gi ) { mediump vec4 S = plU[ 11 ]; plOp = smoothstep( 0.02, 0.4, b.b ); plSk = mix( mix( 1.0, clamp( ( b.b + 0.1 ) * S.x, 0.42, 1.35 ), S.w * w * ( 0.65 + 0.35 * n.y ) ), 1.0, plGw ); if ( ! gi ) ao = mix( 1.0, ao * mix( 1.0, clamp( b.a * S.y, 0.0, 1.15 ), 0.6 ), S.z * w ); } if ( gi ) ao = mix( 1.0, ao, uAo * w ); }
 #ifdef PLFINE
   if ( sh ) { mediump vec4 fl = texture2D( plFm, vPlUv ); plFc = fl.r * fl.r * vec3( fl.g, max( 0.0, 1.0 - fl.g - fl.b ), fl.b ) * uSheet; k = fl.a; plFw = uSheetOn * w; plFsh = 1.0; ao = mix( ao, mix( 0.55, 1.0, smoothstep( 0.04, 0.36, fl.r ) ), smoothstep( 0.6, 0.99, w ) ); }
 #endif
-  plAO = ao; k = mix( 1.0, k, uKey * w ); if ( n.y > 0.8 && abs( p.y - uSy ) < 0.07 ) { highp vec4 B = uSb; highp vec2 sb = min( p.xz - B.xy, B.zw - p.xz ); k = mix( k, 1.0, smoothstep( 0.0, 1.2, min( sb.x, sb.y ) ) ); } plKy = k; }
+  plAO = ao; k = mix( 1.0, k, uKey * w ); if ( n.y > 0.8 && abs( p.y - uSy ) < 0.07 ) { highp vec4 B = uSb; highp vec2 sb = min( p.xz - B.xy, B.zw - p.xz ); k = mix( k, 1.0, smoothstep( 0.0, 1.2, min( sb.x, sb.y ) ) ); } plKy = k; plQw *= mix( 1.0, uQl, plFw ); }
 #endif
 `;
 export const LREAD = '\n#ifdef PLEAN\nhighp vec3 plP = ( vec4( - vViewPosition, 0.0 ) * viewMatrix ).xyz + cameraPosition; mediump vec3 plN = inverseTransformDirection( nonPerturbedNormal, viewMatrix ), plNo = vec3( 0.0 );\n#if ! defined( PLLEAF ) && ! defined( USE_ALPHATEST )\n{ vec3 g9 = cross( dFdx( vViewPosition ), dFdy( vViewPosition ) ); float l9 = length( g9 ); if ( l9 > 1e-14 ) { mediump vec3 w9 = inverseTransformDirection( g9 / l9, viewMatrix ); mediump float k9 = smoothstep( 0.80, 0.55, dot( w9, plN ) ); if ( k9 > 0.0 ) { w9 = normalize( mix( plN, w9, k9 ) ); plNo = w9 - plN; plN = w9; } } }\n#endif\nlRead( plP, plN ); plWs = plWho( plP, plN ); plPa = diffuseColor.rgb;\n#else\n';
 /* one lamp: how strong here (t), from where (l), how much of it is mine: F: its light on what is dull, its gleam, what the sheet has of it, how much of that still burns (pack9) */
-const lamp = (col) => `mediump float nl = saturate( dot( gn, l ) ); if ( uGone.x > 0.0 ) { mediump float s = F.z * ( 0.35 + 0.65 * nl ) * t; sa += s; sb += s * max( F.w, 0.0 ); }
-    mediump vec3 c = ${col} * ( t * nl ); hu += c; if ( F.x > 0.0 || gs || plFw < 0.995 ) { c *= mix( 1.0, d * d / ( d * d + 0.28 ), plGw ) * ( F.w < 0.0 ? 1.0 : plHim( l ) ); di += c * mix( 1.0, F.x, plFw );
+const gleam = `gl += min( c * lGleam( l, gv, gn, ro, f0, f9 ), 4000.0 ); if ( material.metalness > 0.0 ) { mediump vec2 fb = texture2D( dfgLUT, vec2( ro, nl ) ).rg; mediump float em = ( 1.0 - fab.x - fab.y ) * ( 1.0 - fb.x - fb.y ); mediump vec3 fg = f0 + ( 1.0 - f0 ) * 0.047619; gl += min( c * ( f0 * fab.x + f9 * fab.y ) * ( f0 * fb.x + f9 * fb.y ) * fg / ( 1.0 - em * fg ) * em, 1000.0 ); }`;
+const lamp = (col, pe) => `mediump float nl = saturate( dot( gn, l ) ); if ( uGone.x > 0.0 ) { mediump vec3 p = ${pe} * ( ( 0.35 + 0.65 * nl ) * t ); sa += p * step( 0.0, F.z ); sb += p * max( F.z, 0.0 ); }
+    mediump vec3 c = ${col} * ( t * nl ); hu += c; mediump float dk = 1.0 - plFw * F.x; if ( gs || F.w > 0.5 ) { c *= mix( 1.0, d * d / ( d * d + 0.28 ), plGw ) * plQw * mix( 1.0, F.y, plGw ) * ( F.z < 0.0 && plFw > 0.0 ? 1.0 : plHim( l ) ); di += c * dk;
 #ifdef STANDARD
-      if ( gs ) gl += c * mix( 1.0, F.y, plFw ) * lGleam( l, gv, gn, ro, f0 );
+      ${gleam}
 #endif
     }`;
 export const LLIGHT = `
 #ifdef PLEAN
-{ mediump vec3 gn = normal, gv = isOrthographic ? vec3( 0.0, 0.0, 1.0 ) : normalize( vViewPosition ), hu = vec3( 0.0 ), di = vec3( 0.0 ), gl = vec3( 0.0 ); mediump float sa = 0.0, sb = 0.0;
+{ mediump vec3 gn = normal, gv = isOrthographic ? vec3( 0.0, 0.0, 1.0 ) : normalize( vViewPosition ), hu = vec3( 0.0 ), di = vec3( 0.0 ), gl = vec3( 0.0 ), sa = vec3( 0.0 ), sb = vec3( 0.0 );
 #ifdef STANDARD
-  mediump vec3 f0 = material.specularColorBlended, gs9 = vec3( 0.0 ); mediump float ro = material.roughness, ge = 0.0; bool gs = plFw < 0.995 || ro < 0.62 || material.metalness > 0.2 || lLum( diffuseColor.rgb ) < 0.05;
+  mediump vec3 f0 = material.specularColorBlended, gs9 = vec3( 0.0 ); mediump float ro = material.roughness, ge = 0.0, f9 = material.specularF90; mediump vec2 fab = texture2D( dfgLUT, vec2( ro, saturate( dot( gn, gv ) ) ) ).rg; bool gs = plFw < 0.995 || ro < 0.62 || lLum( diffuseColor.rgb ) < 0.05;      // (which of the lamps the sheet already has are gone through for their gleam alone; a sun, and a lamp it has not, leave theirs on everything)
 #else
   const bool gs = false;
 #endif
 #ifdef STANDARD
   /* WHAT IS POLISHED gives back the designed lamps, as far as their light gets there (told further down by what the place has here, against what they would give with nothing in the way: ge). First of all, while the chip's hands are empty */
   if ( gfF.w > 0.0 && ( plN.y > 0.9 || ro < 0.45 ) ) { mediump float wet = smoothstep( 0.9, 0.98, plN.y ) * gfK.w, rw = mix( ro, min( ro, 0.24 ), clamp( wet, 0.0, 1.0 ) );
-    for ( int i = 0; i < 4; i ++ ) { if ( float( i ) >= gfF.w ) break; highp vec4 A = gfA[ i ], B = gfB[ i ]; highp float tt = dot( B.xyz, B.xyz ); highp vec3 q = A.xyz - plP; if ( A.w >= 0.0 && tt > 1e-6 ) q += B.xyz * clamp( - dot( q, B.xyz ) / tt, 0.0, 1.0 ); highp float d2 = dot( q, q ); mediump vec3 l = q / sqrt( max( d2, 1e-4 ) ); mediump float nl = max( dot( plN, l ), 0.0 ); mediump vec3 e = gfC[ i ].rgb * ( ( A.w < 0.0 ? smoothstep( - A.w, mix( - A.w, 1.0, 0.55 ), - dot( l, B.xyz ) ) : 1.0 ) / max( d2, 0.1 ) ); ge += lLum( e ) * nl; if ( nl > 0.0 ) { l = normalize( ( viewMatrix * vec4( l, 0.0 ) ).xyz ); gs9 += e * max( dot( gn, l ), 0.0 ) * lGleam( l, gv, gn, rw, f0 ); } }
+    for ( int i = 0; i < 4; i ++ ) { if ( float( i ) >= gfF.w ) break; highp vec4 A = gfA[ i ], B = gfB[ i ]; highp float tt = dot( B.xyz, B.xyz ); highp vec3 q = A.xyz - plP; if ( A.w >= 0.0 && tt > 1e-6 ) q += B.xyz * clamp( - dot( q, B.xyz ) / tt, 0.0, 1.0 ); highp float d2 = dot( q, q ); mediump vec3 l = q / sqrt( max( d2, 1e-4 ) ); mediump float nl = max( dot( plN, l ), 0.0 ); mediump vec3 e = gfC[ i ].rgb * ( ( A.w < 0.0 ? smoothstep( - A.w, mix( - A.w, 1.0, 0.55 ), - dot( l, B.xyz ) ) : 1.0 ) / max( d2, 0.1 ) ); ge += lLum( e ) * nl; if ( nl > 0.0 ) { l = normalize( ( viewMatrix * vec4( l, 0.0 ) ).xyz ); gs9 += min( e * max( dot( gn, l ), 0.0 ) * lGleam( l, gv, gn, rw, f0, f9 ), 4000.0 ); } }
     gs9 *= 1.0 + 1.6 * wet; }
 #endif
 #if NUM_POINT_LIGHTS > 0
   for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { mediump vec4 F = plPf[ i ]; if ( F.y < 0.0 ) continue; highp vec3 q = pointLights[ i ].position + vViewPosition; highp float d = length( q ); mediump vec3 l = q / max( d, 1e-4 ); mediump float t = lFall( d, pointLights[ i ].distance, pointLights[ i ].decay );
-    ${lamp('pointLights[ i ].color')} }
+    ${lamp('pointLights[ i ].color', 'plPe[ i ].rgb')} }
 #endif
 #if NUM_SPOT_LIGHTS > 0
   for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) { mediump vec4 F = plSg[ i ]; if ( F.y < 0.0 ) continue; highp vec3 q = spotLights[ i ].position + vViewPosition; highp float d = length( q ); mediump vec3 l = q / max( d, 1e-4 ); mediump float t = lFall( d, spotLights[ i ].distance, spotLights[ i ].decay ) * smoothstep( spotLights[ i ].coneCos, spotLights[ i ].penumbraCos, dot( vec3( l ), spotLights[ i ].direction ) ); if ( t <= 0.0 ) continue;
-    ${lamp('spotLights[ i ].color')} }
+    ${lamp('spotLights[ i ].color', 'plSe[ i ].rgb')} }
 #endif
 #if NUM_DIR_LIGHTS > 0
   #pragma unroll_loop_start
   for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) {
-  { mediump vec3 l = directionalLights[ i ].direction; mediump float nl = saturate( dot( gn, l ) ); mediump vec3 c = directionalLights[ i ].color * nl; hu += c; mediump float k = plDg[ i ], s = k < 0.0 ? plKy : 1.0; if ( uFilm > 0.0 ) s = mix( s, plKy * abs( k ), plFw ); c *= s * plHim( l );
+  { mediump vec3 l = directionalLights[ i ].direction; mediump float nl = saturate( dot( gn, l ) ); mediump vec3 c = directionalLights[ i ].color * nl; hu += c; mediump float k = plDg[ i ], a = abs( k ), s = plQw * ( k < 0.0 ? plKy : 1.0 ); if ( a > 50.0 ) { a -= 100.0; s *= mix( 1.0, mix( uLee, 1.0, plOp ), plWb ); } s *= mix( 1.0, a, plGw ); if ( uFilm > 0.0 ) s *= mix( 1.0, plSn * ( k < 0.0 ? 1.0 : plKy ), plFw ); c *= s * plHim( l );
 #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )
     if ( receiveShadow ) c *= getShadow( directionalShadowMap[ i ], directionalLightShadows[ i ].shadowMapSize, directionalLightShadows[ i ].shadowIntensity, directionalLightShadows[ i ].shadowBias, directionalLightShadows[ i ].shadowRadius, vDirectionalShadowCoord[ i ] );
 #endif
     di += c;
 #ifdef STANDARD
-    if ( gs ) gl += c * lGleam( l, gv, gn, ro, f0 );
+    ${gleam}
 #endif
   }
   }
@@ -128,20 +138,20 @@ export const LLIGHT = `
 #endif
     } else
 #endif
-    { mediump vec3 c = texture( plG0, g ).rgb; fl = c * c * uVol * lLobe( texture( plG1, g ).xyz * 2.0 - 1.0, plNw ); }
-    if ( uGone.x > 0.0 ) fl *= clamp( ( sb + uGone.y ) / ( sa + uGone.x ) * uGone.z, 0.0, 8.0 );
-    fl *= mix( 1.0, plWs, 0.72 ); mediump float fm = lLum( fl ), hl = lLum( hh ); if ( hl > 0.001 ) fl = mix( fl, hh * ( fm / hl ), uHue );
+    { mediump vec4 A = texture( plG0, g ), B = texture( plG1, g ); mediump vec3 d = B.xyz * 2.0 - 1.0; fl = A.rgb * A.rgb; if ( uTwo > 0.5 ) { mediump vec3 s = fl * vec3( A.a * A.a * 4.0, 1.0, B.a * B.a * 4.0 ); s *= lLum( fl ) / max( lLum( s ), 0.0001 ); fl = mix( s, fl, smoothstep( -0.45, 0.55, dot( d, plNw ) / max( length( d ), 0.001 ) ) ); } fl *= uVol * lLobe( d, plNw ); }
+    if ( uGone.x > 0.0 ) fl *= clamp( ( sb + plEv.rgb * plEv.w ) / ( sa + plEv.w ) / plOg, 0.0, 8.0 );
+    fl *= mix( 1.0, plWs, 0.72 ); mediump float fm = lLum( fl ), hl = lLum( hh ); if ( hl > 0.0001 ) { highp float r = fm / hl; fl = mix( fl, hh * r, uHue ); }
 #if defined( PLSKIN ) || defined( USE_NORMALMAP ) || defined( USE_BUMPMAP )
     if ( rlB[ 0 ].w > 0.0 && dot( plNw, plN ) < 0.9998 ) { mediump float k = gfRelief( plNw, plN, plP, fm ); fl *= k; fm *= k; }
 #endif
     hl = uTop; if ( fm > hl ) fl *= ( hl + ( fm - hl ) / ( 1.0 + ( fm - hl ) / ( hl * 1.6 ) ) ) / fm; fm = max( fl.r, max( fl.g, fl.b ) ); hl *= 0.72; if ( fm > hl ) fl *= ( hl + ( fm - hl ) / ( 1.0 + ( fm - hl ) / ( hl * 0.8 ) ) ) / fm;
-    hu = ( ev + 1.5 * hu ) * ( uQl * ( plFsh > 0.0 ? 0.3 * plAO : 0.62 * mix( 1.0, plAO, 0.7 ) ) ); ir = mix( ir, sqrt( fl * fl + hu * hu ), plFw );
+    hu = ( ev + 1.5 * hu ) * ( uQl * ( plFsh > 0.0 ? 0.3 * plAO : 0.62 * mix( 1.0, plAO, 0.7 ) ) ); { highp vec3 x = fl, y = hu; ir = mix( ir, sqrt( x * x + y * y ), plFw ); }
     totalEmissiveRadiance *= mix( 1.0, uGlow, plFw * smoothstep( 0.5, 1.1, lLum( totalEmissiveRadiance ) ) ); }
   ir *= oc; di *= 1.0 - 0.42 * vOc;
-  mediump vec3 pb = clamp( diffuseColor.rgb, 0.0, 1.0 ) * 0.9; pb = mix( max( vec3( plAO ), ( ( plAO * ( 2.0404 * pb - 0.3324 ) + ( 0.6417 - 4.7951 * pb ) ) * plAO + ( 2.7552 * pb + 0.6903 ) ) * plAO ), vec3( 1.0 ), plFw * plFsh );
+  mediump vec3 pb = clamp( diffuseColor.rgb, 0.0, 1.0 ) * 0.9; pb = mix( max( vec3( plAO ), ( ( plAO * ( 2.0404 * pb - 0.3324 ) + ( 0.6417 - 4.7951 * pb ) ) * plAO + ( 2.7552 * pb + 0.6903 ) ) * plAO ) * plSk, vec3( 1.0 ), plFw * plFsh );
 #ifdef STANDARD
   gl = gl * ( 1.0 - 0.75 * vOc ) + gs9 * ( ge > 0.0001 ? clamp( lLum( ir ) / ge * 1.3 - 0.12, 0.0, 1.0 ) : 0.0 );
-  mediump vec2 fab = texture2D( dfgLUT, vec2( ro, saturate( dot( gn, gv ) ) ) ).rg; mediump vec3 ss = f0 * fab.x + material.specularF90 * fab.y, ra = vec3( 0.0 );
+  mediump vec3 ss = f0 * fab.x + f9 * fab.y, ra = vec3( 0.0 );
 #if defined( USE_ENVMAP )
   RADIANCE9
   ra *= 1.0 - 0.8 * vOc;
@@ -149,7 +159,7 @@ export const LLIGHT = `
   ra *= ss;
   /* (the even light of his own room, where the film's has not taken its place) */ mediump vec3 dc = material.diffuseContribution; hu = vec3( 0.0 );
 #if defined( USE_ENVMAP ) && defined( ENVMAP_TYPE_CUBE_UV )
-  if ( plFw < 1.0 ) { ib *= oc * mix( 1.0, uBase, plGw ) * mix( 1.0, plWs, 0.5 ) * ( 1.0 - plFw ) * RECIPROCAL_PI; mediump float es = 1.0 - fab.x - fab.y; mediump vec3 fa = f0 + ( 1.0 - f0 ) * 0.047619; fa = ss * fa / ( 1.0 - es * fa ) * es; ra += fa * ib; hu = dc * ( 1.0 - ss - fa ) * ib; }
+  if ( plFw < 1.0 ) { ib *= oc * mix( 1.0, uBase, plGw ) * mix( 1.0, plWs, 0.5 ) * ( 1.0 - plFw ) * RECIPROCAL_PI; mediump float es = 1.0 - fab.x - fab.y; mediump vec3 sd = material.specularColor * fab.x + f9 * fab.y, sm = material.diffuseColor * fab.x + f9 * fab.y, a = material.specularColor * 0.952381 + 0.047619, b = material.diffuseColor * 0.952381 + 0.047619; a = sd * a / ( 1.0 - es * a ) * es; b = sm * b / ( 1.0 - es * b ) * es; ra += mix( a, b, material.metalness ) * ib; hu = dc * ( 1.0 - sd - a ) * ib; }
 #endif
   hu += ir * dc * RECIPROCAL_PI; di *= dc * RECIPROCAL_PI;
 #else

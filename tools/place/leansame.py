@@ -6,7 +6,11 @@ D=sys.argv[1]; out=sys.argv[sys.argv.index('--sheet')+1] if '--sheet' in sys.arg
 for f in sorted(glob.glob(os.path.join(D,'**','*-1.jpg'),recursive=True)):
     g=f[:-6]+'-2.jpg'
     if not os.path.exists(g): continue
-    a=cv2.imread(f).astype(np.float32); b=cv2.imread(g).astype(np.float32); d=np.abs(a-b).mean(2); s=(a-b).mean(2); p=np.abs(cv2.blur(s,(24,24))); y,x=np.unravel_index(p.argmax(),p.shape); R.append((float(p.max()),float(d.mean()),float(np.percentile(d,99)),float(s.mean()),os.path.basename(f)[:-6],f,g,(x,y)))
+    a=cv2.imread(f).astype(np.float32); b=cv2.imread(g).astype(np.float32); h=f[:-6]+'-3.jpg'
+    if os.path.exists(h):      # (the lean one drawn once more, a picture later: what moved between the first and the third is motion, not paint)
+        c=cv2.imread(h).astype(np.float32); m=np.abs(a-c).max(2); still=cv2.dilate(cv2.GaussianBlur(m,(0,0),1.5),np.ones((9,9)))<1.6; a=(a+c)/2; w=still.astype(np.float32); s=(a-b).mean(2)*w; d=np.abs(a-b).mean(2)*w
+    else: d=np.abs(a-b).mean(2); s=(a-b).mean(2)
+    p=np.abs(cv2.blur(s,(24,24))); y,x=np.unravel_index(p.argmax(),p.shape); R.append((float(p.max()),float(d.mean()),float(np.percentile(d,99)),float(s.mean()),os.path.basename(f)[:-6],f,g,(x,y)))
 if not R: print('NO PAIRS in',D); sys.exit(2)
 R.sort(reverse=True); print(len(R),'moments; worst patch, mean, worst hundredth, lighter(+)/darker(-)')
 for r in R[:max(N,12)]: print('%6.1f %6.2f %6.1f %+6.2f  %s at %d,%d'%(*r[:5],*r[7]))
