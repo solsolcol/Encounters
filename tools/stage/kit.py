@@ -281,7 +281,7 @@ def stand(s, only_bake=False):
         for i, (d, m) in enumerate(L):
             if t['only'] and not __import__('re').search(t['only'], ' '.join([d.name] + [q.name for q in d.materials if q])): continue
             o = bpy.data.objects.new('thing', d); o.matrix_world = W @ m; bpy.context.scene.collection.objects.link(o)
-def day(sun, power=4.0, sky=None, turn=0.0, k=1.0, col=(1, .93, .82), soft=0.8):
+def day(sun, power=4.0, sky=None, turn=0.0, k=1.0, col=(1, .93, .82), soft=2.6):
     if sky and sky.endswith('sky2.hdr') and not turn: turn = math.atan2(.56, -.828) - math.atan2(-sun[2], sun[0])      # (its own sun is taken out of it: with two suns no wall had a shade side. The glow round where it was stands where the set's sun is)
     sc = bpy.context.scene; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; T = w.node_tree; B = T.nodes['Background']; B.inputs[1].default_value = k
     if sky: e = T.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(sky, check_existing=True); mp = T.nodes.new('ShaderNodeMapping'); tc = T.nodes.new('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value = (0, 0, turn); T.links.new(tc.outputs['Generated'], mp.inputs[0]); T.links.new(mp.outputs[0], e.inputs[0]); T.links.new(e.outputs[0], B.inputs[0])
