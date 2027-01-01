@@ -1154,7 +1154,7 @@
       plane(4.2, 0.6, lbM, 0, SHOP.H + 0.36, 0.15, 0, mallG).userData.stay = 1;
       // two columns clad in small tiles
       for (const s of [-1, 1]) box(0.6, MALL.H, 0.6, s * 7.0, MALL.H / 2, 3.2, new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.6 }), mallG);
-      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] });
+      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] }); hallAsItWas(ctx, THREE, { mallG });
       /* (v21.2: the HAPPY VESAK DAY banner that hung across the corridor is gone — Buddha Day is an uposatha day) */
     }
 

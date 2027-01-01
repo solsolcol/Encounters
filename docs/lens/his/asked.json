@@ -1,10 +1,10 @@
 {
  "_": "A film whose cameras Chad asked to have changed, in his own words (the one exception to R307, \"his cameras are his\"): his.mjs holds such a film against its new cameras (docs/lens/his/asked/<chapter>.json.gz), kept from the build he was shown, so that from then on it cannot move by accident either. A row is written only from a message of his that asks for that film's cameras; `cuts`: where the new film cuts.",
  "e3c3/intro": {
-  "by": "R398, 1 Jan 2027",
-  "words": "For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done? The entire street, surroundings, buildings, bus, bus interior, and everything. But it should still have a proper cinematic and storytelling flow and purpose to the cutscene and camera movements. Do you get it?",
+  "by": "R398, R399 and R400, 1 Jan 2027",
+  "words": "For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done? The entire street, surroundings, buildings, bus, bus interior, and everything. But it should still have a proper cinematic and storytelling flow and purpose to the cutscene and camera movements. Do you get it? / Also the intro cutscene, it suddenly cuts from walking outside the building, to being inside the building. I think you can add one or two more lines of dialogues in the opening cutscene so you can lengthen it a bit more and that gives you more time to make it more seamless and show him walk the indoors a little more. Make sure the music is enough to cover all of the cutscene duration / Also when you show the whole golden mile building, i think you can zoom out abit more.",
   "cuts": [
-   33.4
+   38.4
   ]
  }
 }

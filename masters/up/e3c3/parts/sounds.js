@@ -1,5 +1,5 @@
   const SECS = {
-    z3pro0: 4.24, z3pro3: 4.0, z3pro4: 6.84, z3pro5: 4.8, z3pro6: 3.69, ow3hello: 5.96, z3look1: 6.27,
+    z3pro0: 4.24, z3pro3: 4.0, z3pro4: 6.84, z3pro5: 4.8, z3pro6: 3.69, z3pro8: 4.16, z3pro9: 7.04, ow3hello: 5.96, z3look1: 6.27,
     z3look2: 4.65, z3look3: 5.93, z3look4: 3.71, ow3call: 2.43, ow3gift1: 9.69, ow3gift2: 3.47,
     ow3masters: 7.37, z3masters: 5.69,                                     // v21.11: the masters' gallery's introduction
     z3lersi: 8.41, z3shelf: 7.45,                                          // v22.5: the lersi masks; the shelves of images

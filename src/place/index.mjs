@@ -182,7 +182,7 @@ const TONE = `
 #undef TONE_MAPPING
 #include <tonemapping_fragment>
 `;      /* (the engine's own line stays where it was, with nothing left for it to do: whoever lays a skin's own colour after the tone finds its place whichever of the two came first. Until 31 Dec 2026 it was taken out: where the light of the place reached Grandmaster Pho's moving face before its own paint was laid on it, the program could not be made, and the picture in the phone stayed black) */
-let LEANS = !/[?&]opt=[^&]*lean:0/.test(globalThis.location ? location.search : ''); const LAMPS9 = (c, folk) => { const old = folk ? FLESHED(LAMPSOF(c)) : LAMPSOF(c), L = LEANS && folk && LEAN(c); return L ? LEAN_IF + L[0] + '\n#else\n' + old.slice(0, old.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )')) + '\n#endif\n' + L[1] : old; };
+/* (the lean lamps keep the old name `directLight` standing, unused: a chapter's own lamp on its people is written in it, e4c4's famLit: without it four people of that chapter had no paint at all, found by the twenty-four comparisons, 1 Jan 2027) */ let LEANS = !/[?&]opt=[^&]*lean:0/.test(globalThis.location ? location.search : ''); const LAMPS9 = (c, folk) => { const old = folk ? FLESHED(LAMPSOF(c)) : LAMPSOF(c), L = LEANS && folk && LEAN(c); return L ? LEAN_IF + '\nIncidentLight directLight;\n' + L[0] + '\n#else\n' + old.slice(0, old.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )')) + '\n#endif\n' + L[1] : old; };
 const KIND = /#include <lights_(?:physical|lambert|phong|toon)_fragment>/;
 let VER = 0;
 export function placeLib(THREE, { scene, camera, bytes, has, beside, off = false, film = null, filmT = null, grade = null, turn = () => 0, sight = () => 0, phase = () => null }) {

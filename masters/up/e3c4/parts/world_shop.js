@@ -1233,7 +1233,7 @@
         /* (v21.2: the HAPPY VESAK DAY banner that hung across the corridor is gone — Buddha Day is an uposatha day) */
       }
 
-      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] });
+      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] }); hallAsItWas(ctx, THREE, { mallG });
       return { shopG, mallG, SHOP, MALL, DOOR, LCNT, RCNT, ALTAR, OWN, STAFF, LPT, MSTR, CLOCK,
                lpCase, lpTilt, lpAmulet, lpHalo, lpMats, lpGlowTick, clockTo, flames, doorLeaves,
                trayGroup, displayShelf };   // (CP8: the tray shop dresses its own cabinet and counter with Chad's trays and shelves)

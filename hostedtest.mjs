@@ -44,6 +44,7 @@ const out = {};
 // the network really carried separate, fingerprinted files — and all of them
 const want = ['/assets/ch1.', '/assets/game.', '/assets/hands.', '/assets/ghost.',
               '/assets/hdb.', '/assets/logo.', '/assets/music.', '/assets/voice.'];
+for (let i = 0; i < 120 && !want.every(w => hits.some(h => h.url.startsWith(w) && h.ok)); i++) await p.waitForTimeout(500);      // (v35.0: the title has no world behind it; the first chapter's files come down quietly after it stands)
 out.splitFilesFetched = want.every(w => hits.some(h => h.url.startsWith(w) && h.ok));
 out.nothingFailed = hits.every(h => h.ok);
 // the preload hints must HAND OVER their bytes, not race the engine's own

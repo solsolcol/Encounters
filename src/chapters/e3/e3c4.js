@@ -3354,7 +3354,7 @@
         /* (v21.2: the HAPPY VESAK DAY banner that hung across the corridor is gone — Buddha Day is an uposatha day) */
       }
 
-      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] });
+      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] }); hallAsItWas(ctx, THREE, { mallG });
       return { shopG, mallG, SHOP, MALL, DOOR, LCNT, RCNT, ALTAR, OWN, STAFF, LPT, MSTR, CLOCK,
                lpCase, lpTilt, lpAmulet, lpHalo, lpMats, lpGlowTick, clockTo, flames, doorLeaves,
                trayGroup, displayShelf };   // (CP8: the tray shop dresses its own cabinet and counter with Chad's trays and shelves)
@@ -8536,6 +8536,9 @@
       for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
     } });
   }
+  /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/street/inside.py with HALL=1) */
+  function hallAsItWas() { return null; }
+
   /* ============================================================ WORLD Y's SURFACES
      Drawn on canvases (CSP-safe, nothing downloaded): the Yin shop is old, stained and red; the corridor outside it
      an old mall's dead top floor. The words on its signs are world art, not the sheet's (the jetty sign's precedent,

@@ -24,6 +24,7 @@
   "films_open.js",
   "play_life.js",
   "inside_things.js",
+  "hall_things.js",
   "world_paint.js",
   "world_paint_temple.js",
   "world_paint_shop.js",
@@ -68,6 +69,7 @@
   "endings_scenes.js": "  /* ============================================================ THE ENDINGS (C",
   "films_intro.js": "  function introFilm(c, s, api) {",
   "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c4 = Object.assign(DATA, {",
-  "inside_things.js": "  /* THE GOLDEN MILE'S INSIDE AS IT WAS (made by"
+  "inside_things.js": "  /* THE GOLDEN MILE'S INSIDE AS IT WAS (made by",
+  "hall_things.js": "  /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by"
  }
 }

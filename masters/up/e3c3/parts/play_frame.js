@@ -582,7 +582,7 @@
         // the opening film (CP9; v21.2: one pocket, Golden Mile Complex): its light, the bus, the man in the corridor
         FM, FILM_MORN, OWN,
         pockets(on) {
-          filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 520 : 0);      // (v35.0: over Beach Road the town is seen to its edge; 520: from as far back as the lens goes the sky's far side is 470 m off: at 420 it was cut, a round hole in the sky behind the roof, R398)
+          if (!on) hourWas = -1; filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 520 : 0);      // (v35.0: over Beach Road the town is seen to its edge; 520: from as far back as the lens goes the sky's far side is 470 m off: at 420 it was cut, a round hole in the sky behind the roof, R398)
           if (on) streetTidy();                                           // (v35.0: what lands late of the drawn street goes behind the modelled one)
           for (const w of mallWalkers) w.r.group.visible = !!on;          // v21.15: their clocks stop with the pocket
           for (const r of mallSitters) r.group.visible = !!on;
@@ -593,7 +593,13 @@
           for (const c of mallCars) { const x = carX(c, t); c.car.position.x = x; c.car.visible = x > c.lo && x < c.hi; }
           for (const w of mallWalkers) { w.r.group.position.x = w.x0 + w.v * t; w.r.group.position.z = w.z; }
         },
-        HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
+        /* (k 0: the road's morning; 1: the chapter's own light indoors: on him as he comes in off the road, by the film's clock) */
+        hourIn(k) {
+          k = Math.round(cl01(k) * 160) / 160; if (k === hourWas || !ctx.kit || !ctx.kit.daylight) return; hourWas = k; if (k >= 1) { ctx.kit.daylight(null, 0); return; } if (k <= 0) { ctx.kit.daylight(FILM_MORN, 0); return; }
+          const A = FILM_MORN, B = DATA.daylight, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k).getHex(), n = (x, y) => x + (y - x) * k, mixed = { ...A, bg: c(A.bg, B.bg), fog: [c(A.fog[0], B.fog[0]), n(A.fog[1], B.fog[1])] };
+          for (const q of ['hemi', 'key', 'fill', 'vmHemi', 'vmKey']) mixed[q] = A[q].map((v, i) => (i === 0 || (i === 1 && /emi$/.test(q)) ? c(v, B[q][i]) : n(v, B[q][i]))); ctx.kit.daylight(mixed, 0);
+        },
+        hallDoors, HALLAT, HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
         /* v21.19: the bus he rides in on, by the film's clock (busRideX); its glass a passenger's window while he is
            in it (to 8.2), and a bus's tinted glass from the street after */
         busAt: busRideX,

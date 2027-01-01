@@ -281,7 +281,7 @@
   /* the measured length of every line said OUTSIDE a cutscene
      (masters/v21.0: the installed files, ffprobe; v21.8's re-said and new lines, masters/v21.8) */
   const SECS = {
-    z3pro0: 4.24, z3pro3: 4.0, z3pro4: 6.84, z3pro5: 4.8, z3pro6: 3.69, ow3hello: 5.96, z3look1: 6.27,
+    z3pro0: 4.24, z3pro3: 4.0, z3pro4: 6.84, z3pro5: 4.8, z3pro6: 3.69, z3pro8: 4.16, z3pro9: 7.04, ow3hello: 5.96, z3look1: 6.27,
     z3look2: 4.65, z3look3: 5.93, z3look4: 3.71, ow3call: 2.43, ow3gift1: 9.69, ow3gift2: 3.47,
     ow3masters: 7.37, z3masters: 5.69,                                     // v21.11: the masters' gallery's introduction
     z3lersi: 8.41, z3shelf: 7.45,                                          // v22.5: the lersi masks; the shelves of images
@@ -1643,7 +1643,7 @@
       plane(4.2, 0.6, lbM, 0, SHOP.H + 0.36, 0.15, 0, mallG).userData.stay = 1;
       // two columns clad in small tiles
       for (const s of [-1, 1]) box(0.6, MALL.H, 0.6, s * 7.0, MALL.H / 2, 3.2, new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.6 }), mallG);
-      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] });
+      insideAsItWas(ctx, THREE, { mallG, shopG, shell: shellAt.length === 4 ? [...shopG.children.slice(shellAt[0], shellAt[1]), ...shopG.children.slice(shellAt[2], shellAt[3])] : [] }); hallAsItWas(ctx, THREE, { mallG });
       /* (v21.2: the HAPPY VESAK DAY banner that hung across the corridor is gone — Buddha Day is an uposatha day) */
     }
 
@@ -4446,8 +4446,10 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       if (t < c.go) return c.wait;
       const u = t - c.go; return c.wait + c.dir * (u < tb ? 0.5 * CAR_A * u * u : 0.5 * CAR_A * tb * tb + c.v * (u - tb));
     }
-    /* WHERE HE IS in that film at its second t (1 Jan 2027, R398), from his seat in the bus to the shop's glass: one walk at the pace his own recorded walk was walked at (1.306 m/s), his stride where the ground behind him puts it, so a seek and a skip find him where he was. Off at the stop behind the bus's back, along the pavement to the zebra, over it, left along the shops under the canopy; and at `cut` on, at the same step, in the corridor inside, to the glass */
-    const HIMT = { off: 9.9, cut: 33.4, end: 53.2, v: 1.306, loop: 4.21053 };      // (end: the picture is black by then: from there on he is nobody's to see, whatever lays the film's tracks again after its last step)
+    /* WHERE HE IS in that film at its second t (1 Jan 2027, R398), from his seat in the bus to the shop's glass: one walk at the pace his own recorded walk was walked at (1.306 m/s), his stride where the ground behind him puts it, so a seek and a skip find him where he was. Off at the stop behind the bus's back, along the pavement to the zebra, over it, and straight on through the glass doors of the building's own hall (the street's model and the inside's stand one behind the other: HALLAT), left at its end, along the corridor to the glass. At `cut`, in the middle of that hall, with nothing round him but the hall, the picture goes over from the street's pocket to the place the chapter is played in: the same hall, the same light, the same step (his R399: no cut) */
+    let hourWas = -1; const slideLeaf = []; function hallDoors(t) { const k = sm(cl01((t - 32.1) / 1.1)); for (const g of slideLeaf) g.position.x = 8 + g.userData.side * 0.84 * k; }
+    const HALLAT = { x: -8, y: 0.03, z: -15 };      // (where the inside stands behind the street's front, in the street's metres: the hall's middle, its x 8, on the crossing's line; its doors, its z 15, at the front's z 0)
+    const HIMT = { off: 9.9, cut: 38.4, end: 62.0, v: 1.306, loop: 4.21053 };      // (end: the picture is black by then: from there on he is nobody's to see, whatever lays the film's tracks again after its last step)
     function wayBy(P) {      // a walk through these points, [x, z, how round the corner], by the metre
       const Q = [], add = (x, z) => { const l = Q[Q.length - 1]; if (!l || Math.hypot(x - l[0], z - l[1]) > 1e-4) Q.push([x, z]); };
       P.forEach((p, i) => { if (!i || i === P.length - 1) { add(p[0], p[1]); return; } const a = P[i - 1], b = P[i + 1], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(p[0] - b[0], p[1] - b[1]), r = Math.min(p[2], la * 0.48, lb * 0.48), A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb]; for (let k = 0; k <= 32; k++) { const u = k / 32, v = 1 - u; add(v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]); } });
@@ -4455,11 +4457,11 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       const at = (d) => { d = Math.max(0, Math.min(len, d)); let i = 1; while (i < L.length - 1 && d > L[i]) i++; const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return [Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * u, Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * u]; };
       return { len, at, ry: (d) => { const a = at(Math.max(0, Math.min(len - 0.6, d - 0.3))), b = at(Math.min(len, Math.max(0.6, d + 0.3))); return Math.atan2(b[0] - a[0], b[1] - a[1]); } };
     }
-    const WAY_OUT = wayBy([[12.75, 18.75], [0.1, 18.75, 1.2], [0.1, 2.05, 2.2], [-9, 2.05]]), WAY_IN = wayBy([[9.2, 1.95], [0.05, 1.95, 0.7], [-0.45, 1.45, 0.3], [-0.45, 0.86]]);
+    const WAY = wayBy([[12.75, 18.75], [0.1, 18.75, 1.2], [0.1, 1.95 + HALLAT.z, 1.8], [0.05 + HALLAT.x, 1.95 + HALLAT.z, 0.7], [-0.45 + HALLAT.x, 1.45 + HALLAT.z, 0.3], [-0.45 + HALLAT.x, 0.86 + HALLAT.z]]);
     function himWay(t) {      // (the world's metres; `d`: how far he has walked; `go`: how much of a walk it is, 0 standing)
       const V = HIMT.v; if (t < HIMT.off) return { sit: 1, x: FM.x + busRideX(t) + 0.64, z: FM.z + RIDE.z - 0.88, ry: -Math.PI / 2, d: 0, go: 0 };
-      if (t < HIMT.cut) { const d = V * (t - HIMT.off), p = WAY_OUT.at(d); return { x: FM.x + p[0], z: FM.z + p[1], ry: WAY_OUT.ry(d), d, go: 1 }; }
-      const E = 0.7, D = WAY_IN.len / V + E / 2, u = Math.min(D, t - HIMT.cut), d = u > D - E ? WAY_IN.len - V * (D - u) * (D - u) / (2 * E) : V * u, p = WAY_IN.at(d); return { x: p[0], z: p[1], ry: WAY_IN.ry(d), d: V * (HIMT.cut - HIMT.off) + d, go: u > D - E ? (D - u) / E : 1 };
+      const E = 0.7, D = WAY.len / V + E / 2, u = Math.min(D, t - HIMT.off), d = u > D - E ? WAY.len - V * (D - u) * (D - u) / (2 * E) : V * u, p = WAY.at(d), ins = t >= HIMT.cut;
+      return { x: p[0] + (ins ? -HALLAT.x : FM.x), z: p[1] + (ins ? -HALLAT.z : FM.z), ry: WAY.ry(d), d, go: u > D - E ? (D - u) / E : 1, sz: p[1] };
     }
     const _hv = new THREE.Vector3();
     function himFilm(t) {
@@ -4467,7 +4469,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       const lay = { Sit_Up: H.sit ? 1 : 0, Walk_Even: H.sit ? 0 : H.go, Rest: H.sit ? 0 : 1 - H.go };
       for (const n in A) { const a = A[n], w = lay[n] || 0; if (!w) { if (a.isRunning() || a.getEffectiveWeight() > 0) a.stop(); continue; } if (!a.isScheduled()) a.reset().play(); a.enabled = true; a.paused = true; a.setEffectiveWeight(w); a.time = n === 'Sit_Up' ? 0.8 + 0.65 * (1 - Math.cos(t * 0.9)) : n === 'Rest' ? 1.0 : (H.d / HIMT.v) % HIMT.loop; }
       R.cur = H.sit ? 'Sit_Up' : 'Walk_Even';
-      if (H.sit) { if (HIM3.sitY === undefined && R.hips) { R.mixer.update(0); G.updateMatrixWorld(true); R.hips.getWorldPosition(_hv); HIM3.sitY = mallBusG.userData.pan + 0.10 - _hv.y; } G.position.y = HIM3.sitY || 0; R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); R.lookAt.set(H.x - 2.0, G.position.y + 2.0, H.z - 3.4); } else { const a = H.z - FM.z; G.position.y = t < HIMT.cut ? 0.02 * (1 - sm(cl01((a - 4.55) / 0.6)) + sm(cl01((a - 16.8) / 0.6))) : 0;      /* (up the kerb in two steps, not in one picture) */ R.look = 0; R.lookAt = null; }
+      if (H.sit) { if (HIM3.sitY === undefined && R.hips) { R.mixer.update(0); G.updateMatrixWorld(true); R.hips.getWorldPosition(_hv); HIM3.sitY = mallBusG.userData.pan + 0.10 - _hv.y; } G.position.y = HIM3.sitY || 0; R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); R.lookAt.set(H.x - 2.0, G.position.y + 2.0, H.z - 3.4); } else { const a = H.sz; G.position.y = t < HIMT.cut ? 0.02 * (1 - sm(cl01((a - 4.55) / 0.6)) + sm(cl01((a - 16.8) / 0.6))) + 0.01 * sm(cl01((0.3 - a) / 0.6)) : 0;      /* (up the kerb in two steps, not in one picture) */ R.look = 0; R.lookAt = null; }
     }
     function busRideX(t) {
       const R = RIDE, db = R.v0 * R.v0 / (2 * R.a), tb = R.stop - R.v0 / R.a;
@@ -4894,6 +4896,11 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
           for (const T of STREET_THINGS) { const q = ctx.props.dress(MALLX, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) { m.userData.stay = 1; ctx.props.stood(m, { sun: SUNWAY, gain: GAIN, power: POWER, env: 'ph_gmcenv', up: T[6].map(v => v * GAIN * LIFT), low: T[7].map(v => v * GAIN * LIFT), vis: T[8] }); } }); }
           { const by = new Map(); for (const [f, x, z, t] of STREET_PARKED) { const k = f + Math.floor(x / 70); if (!by.has(k)) by.set(k, []); by.get(k).push([f, x, 0.03, z, t, { soft: false }]); } for (const L of by.values()) { const q = ctx.props.dress(MALLX, L); if (q) q.then(R => { for (const m of new Set((R || []).flat(3))) if (m && m.isObject3D) { m.userData.stay = 1; ctx.props.stood(m, { sun: SUNWAY, gain: GAIN, power: POWER, env: 'ph_gmcenv', up: PARKED_LIGHT[0].map(v => v * GAIN * LIFT), low: PARKED_LIGHT[1].map(v => v * GAIN * LIFT), vis: PARKED_LIGHT[2] }); } }); } }      // (the estate across the road: a block of each car at a time, so that what is out of the picture is not drawn)
         } });
+        /* THE INSIDE, BEHIND THE STREET'S FRONT (1 Jan 2027, his R399: "it suddenly cuts from walking outside the building, to being inside the building"): the corridor and its entrance hall stood once more where the crossing leads, so that he walks in off the road with the lens behind him; the doors slide as he comes up to them. Only the film's: the chapter is played in the one at the world's middle */
+        if (street) { const HALLX = new THREE.Group(); HALLX.name = 'place:hallx'; HALLX.position.set(HALLAT.x, HALLAT.y, HALLAT.z); HALLX.userData.stay = 1; MALLX.add(HALLX); insideAsItWas(ctx, THREE, { mallG: HALLX, shell: [] }); hallAsItWas(ctx, THREE, { mallG: HALLX });
+          const fr = new THREE.Group(), fm = fStd({ color: 0x8f959a, roughness: 0.36, metalness: 0.5 }), gl = fBasic({ color: 0xe4eeee, transparent: true, opacity: 0.07, depthWrite: false }), fo = fBasic({ color: 0xe8eeee, transparent: true, opacity: 0.45, depthWrite: false }); HALLX.add(fr); fr.userData.stay = 1;
+          for (const e of [-1, 1]) { const g = new THREE.Group(); g.userData.side = e; fr.add(g); for (const [w, h, x, y] of [[0.045, 2.36, 0.0225, 1.19], [0.045, 2.36, 0.9775, 1.19], [0.91, 0.06, 0.5, 2.34], [0.91, 0.09, 0.5, 0.055]]) box(w, h, 0.035, e * x, y, 14.595, fm, g, false); plane(0.91, 2.21, gl, e * 0.5, 1.205, 14.60, 0, g); for (const y of [1.03, 1.09, 1.15]) plane(0.91, 0.012, fo, e * 0.5, y, 14.602, 0, g); slideLeaf.push(g); }
+          ctx.props.stood(fr, { film: 1.25, sun: [0, 1, 0], gain: 1, power: 0.0001, env: 'ph_gmhallenv', up: [1.15, 1.12, 1.05], low: [0.62, 0.58, 0.52], vis: 0 }); }
         /* HIS BUS (R332): one of ours, on the old one's own plan (masters/up/e3c3/street/bus.py), with the light that falls in it; those who ride in it stay in their seats */
         if (ctx.props && ctx.props.place) { const riders = (o) => { let sk = !!o.userData.stay; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; }; ctx.props.place(mallBusG, 'ph_sgbus', { light: ['ph_sgbusa'], shade: 'ph_sgbuss', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, power: POWER, top: 1.7 * LIFT, lamp: 1.0, still: false, with: () => mallBusG.children.filter(o => !riders(o)) }); }
         /* THE SUN ON BEACH ROAD (v35.0, Chad's R316, R319: "too bare and flat"): where his own light for this morning stands (FILM_MORN's key); every pole, rail, tree, sign, car and passer-by throws a shade, the bus the shade of a bus */
@@ -6714,7 +6721,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         // the opening film (CP9; v21.2: one pocket, Golden Mile Complex): its light, the bus, the man in the corridor
         FM, FILM_MORN, OWN,
         pockets(on) {
-          filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 520 : 0);      // (v35.0: over Beach Road the town is seen to its edge; 520: from as far back as the lens goes the sky's far side is 470 m off: at 420 it was cut, a round hole in the sky behind the roof, R398)
+          if (!on) hourWas = -1; filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 520 : 0);      // (v35.0: over Beach Road the town is seen to its edge; 520: from as far back as the lens goes the sky's far side is 470 m off: at 420 it was cut, a round hole in the sky behind the roof, R398)
           if (on) streetTidy();                                           // (v35.0: what lands late of the drawn street goes behind the modelled one)
           for (const w of mallWalkers) w.r.group.visible = !!on;          // v21.15: their clocks stop with the pocket
           for (const r of mallSitters) r.group.visible = !!on;
@@ -6725,7 +6732,13 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
           for (const c of mallCars) { const x = carX(c, t); c.car.position.x = x; c.car.visible = x > c.lo && x < c.hi; }
           for (const w of mallWalkers) { w.r.group.position.x = w.x0 + w.v * t; w.r.group.position.z = w.z; }
         },
-        HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
+        /* (k 0: the road's morning; 1: the chapter's own light indoors: on him as he comes in off the road, by the film's clock) */
+        hourIn(k) {
+          k = Math.round(cl01(k) * 160) / 160; if (k === hourWas || !ctx.kit || !ctx.kit.daylight) return; hourWas = k; if (k >= 1) { ctx.kit.daylight(null, 0); return; } if (k <= 0) { ctx.kit.daylight(FILM_MORN, 0); return; }
+          const A = FILM_MORN, B = DATA.daylight, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k).getHex(), n = (x, y) => x + (y - x) * k, mixed = { ...A, bg: c(A.bg, B.bg), fog: [c(A.fog[0], B.fog[0]), n(A.fog[1], B.fog[1])] };
+          for (const q of ['hemi', 'key', 'fill', 'vmHemi', 'vmKey']) mixed[q] = A[q].map((v, i) => (i === 0 || (i === 1 && /emi$/.test(q)) ? c(v, B[q][i]) : n(v, B[q][i]))); ctx.kit.daylight(mixed, 0);
+        },
+        hallDoors, HALLAT, HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
         /* v21.19: the bus he rides in on, by the film's clock (busRideX); its glass a passenger's window while he is
            in it (to 8.2), and a bus's tinted glass from the street after */
         busAt: busRideX,
@@ -6827,20 +6840,20 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
   }
   function intro(c, s, api) {
     const { step, tr, sfx, sfxFade, fade, faceFrom, rawK, stage, handsRoot, duck, yaw, pitch, camera } = api;
-    const F = stage.film, FM = F.FM, CUT = F.HIMT.cut, END = 53.4, FOV0 = api.CAM_FOV || camera.fov;
+    const F = stage.film, FM = F.FM, IM = F.HALLAT, CUT = F.HIMT.cut, END = 62.25, FOV0 = api.CAM_FOV || camera.fov;
     const daylight = (d) => { if (api.kit && api.kit.daylight) api.kit.daylight(d, 0); };
     /* an upright phone sees a third of a wide screen's width: its own keys, and a wide screen's beside them, and every screen between the two stands between them */
     const wide = cl01((camera.aspect - 0.6) / 1.0), keys = (L) => L.map(([t, a, b]) => [t, b ? a.map((v, i) => v + (b[i] - v) * wide) : a]);
 
     step(0, () => { handsRoot.visible = false; daylight(F.FILM_MORN); });
     tr(0, END, (k, t) => F.pockets(t < CUT), rawK);              // a track: a seek always answers the clock
-    tr(0, END, (k, t) => duck('mallamb', t < CUT - 1 ? 0 : t < CUT + 1 ? (t - CUT + 1) / 2 : t < 51.4 ? 1 : Math.max(0, 1 - (t - 51.4) / 1.6)), rawK);      // the mall's murmur: from the moment we are in it, and down with the picture
-    tr(0, CUT, (k, t) => { F.busRide(t); F.mallLife(t); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
+    tr(0, END, (k, t) => duck('mallamb', t < 31.6 ? 0 : t < 36.4 ? sm((t - 31.6) / 4.8) : t < 60.2 ? 1 : Math.max(0, 1 - (t - 60.2) / 1.6)), rawK);      // the building's murmur: it comes out to meet him as its doors slide, and goes down with the picture
+    tr(0, CUT, (k, t) => { F.busRide(t); F.mallLife(t); F.hallDoors(t); F.hourIn(t < 30 ? 0 : sm(cl01((t - 31.2) / 5.4))); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
     tr(0, END, (k, t) => F.him(t), rawK);
-    tr(CUT, 43.8, (k, t) => { if (t <= 43.8) F.passerTo(-7.0 + 1.3 * (t - CUT), 3.95, Math.PI / 2); }, rawK);      // a man coming the other way, on the far side
+    tr(CUT, 52.6, (k, t) => { if (t <= 52.6) F.passerTo(-7.0 + 1.3 * (t - 42.25), 3.95, Math.PI / 2); }, rawK);      // a man coming the other way, on the far side
 
-    /* THE LENS, in the street's own metres (x along the road, z from the building's front to the road): where it is, what it looks at, how wide it sees. While the bus runs, its keys run with the bus (they are written as if it stood at its stop), and what it looks at goes over from the cabin to the building as he turns his head */
-    const OUT = journeyOf(keys([
+    /* THE LENS, in the street's own metres (x along the road, z from the building's front to the road), the whole way: where it is, what it looks at, how wide it sees. ONE JOURNEY (his R398 to R400: nothing clunky, no cut; the whole of the building from further back): with him on the bus, out by its window, up to the star and the name, along the front and away over the road until all of it stands in the picture; down to him as he crosses; in through the doors behind him, down the hall, round its corner and along to the shop. While the bus runs, its keys run with the bus (they are written as if it stood at its stop), and what it looks at goes over from the cabin to the building as he turns his head */
+    const LENS = journeyOf(keys([
       [0.0, [18.30, 2.36, 15.74, 9.0, 1.86, 15.52, 70], [18.30, 2.36, 15.74, 9.0, 1.92, 15.50, 58]],
       [3.0, [16.95, 2.31, 15.74, 8.5, 1.92, 15.25, 70], [17.00, 2.30, 15.74, 8.3, 1.95, 15.20, 57]],
       [5.0, [15.85, 2.20, 15.68, 11.4, 2.02, 14.15, 70], [16.05, 2.20, 15.70, 11.0, 2.02, 14.20, 56]],
@@ -6849,41 +6862,42 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       [8.7, [14.97, 1.96, 14.80, 12.6, 4.3, 4.0, 70], [15.00, 1.96, 14.82, 11.6, 4.0, 4.2, 57]],      // (out by the middle of the window behind him: its posts stand at 14.30 and 15.62, its bar at 2.33)
       [9.6, [14.80, 2.12, 14.05, 13.7, 6.5, 0.0, 71], [14.82, 2.10, 14.07, 12.5, 5.6, 0.0, 59]],
       [11.0, [13.9, 3.8, 12.1, 11.2, 7.9, 0.0, 72], [13.6, 3.5, 12.5, 10.6, 7.0, 0.0, 61]],
-      [12.7, [11.0, 6.9, 10.6, 0.5, 9.9, 0.0, 72], [10.4, 6.4, 11.2, -3.5, 9.4, 0.0, 62]],
-      [14.5, [4.8, 11.4, 9.9, -17.5, 12.2, 4.3, 72], [3.6, 11.0, 10.8, -20.0, 13.5, 0.0, 62]],
-      [16.6, [-4.5, 20.0, 14.5, -27.5, 26.0, -6.0, 72], [-5.5, 19.5, 16.0, -30.0, 25.0, -6.0, 62]],
-      [19.2, [-11.0, 32.0, 31.5, -25.0, 30.5, -9.0, 72], [-6.5, 30.5, 39.5, -26.0, 29.0, -9.0, 62]],
-      [22.6, [-5.5, 39.0, 54.5, -9.5, 26.5, -10.0, 72], [4.0, 36.5, 66.5, -16.0, 27.5, -10.0, 62]],
-      [25.6, [0.5, 27.5, 46.0, -2.2, 10.5, 0.0, 71], [8.5, 27.0, 54.0, -4.0, 11.0, 0.0, 61]],
-      [28.4, [2.9, 10.4, 25.0, 0.1, 2.3, 6.2, 69], [5.6, 10.6, 27.0, -0.5, 2.4, 6.0, 57]],
-      [30.5, [3.3, 4.1, 11.9, -0.55, 1.55, 3.4, 67], [3.4, 3.9, 12.1, -0.6, 1.55, 3.4, 54]],
-      [32.0, [2.60, 2.35, 5.60, -2.10, 1.46, 2.05, 66], [2.6, 2.2, 6.0, -2.0, 1.46, 2.25, 53]],
-      [CUT, [0.55, 1.76, 2.92, -7.2, 1.44, 1.98, 66], [0.65, 1.76, 2.94, -7.2, 1.44, 1.94, 52]]
-    ]), [-0.42, -0.02, 0, -0.2, 0.01, -0.06, 0, 0], [-1.31, -0.10, -0.30, -1.31, 0, 0, 0]);
-    const H0 = F.himAt(CUT + 0.0001), h1 = F.himAt(CUT - 0.0001), dx = H0.x - (h1.x - FM.x), dz = H0.z - (h1.z - FM.z), last = OUT(CUT);      // (the corridor's first picture stands to him exactly as the street's last one did: the cut is on his step)
-    const IN = journeyOf([
-      [CUT, [last[0] + dx, last[1], last[2] + dz, last[3] + dx, last[4], last[5] + dz, last[6]]],
-      ...keys([
-        [36.6, [7.75, 1.71, 2.50, -0.4, 1.42, 1.62, 65], [7.90, 1.71, 2.50, -0.6, 1.42, 1.55, 52]],
-        [39.0, [4.55, 1.70, 2.68, -1.3, 1.42, 0.60, 65], [4.75, 1.70, 2.68, -1.5, 1.42, 0.45, 52]],
-        [40.7, [2.05, 1.70, 3.00, -1.45, 1.42, -0.15, 67], [2.30, 1.70, 3.02, -0.5, 1.42, -1.4, 55]],
-        [42.1, [0.46, 1.68, 2.56, -1.55, 1.42, -5.2, 68], [0.62, 1.68, 2.46, -0.05, 1.42, -5.0, 56]],
-        [43.6, [0.27, 1.65, 0.28, 1.35, 1.44, -4.8, 69], [0.30, 1.65, 0.26, 1.20, 1.44, -4.7, 56]],
-        [45.4, [0.20, 1.62, -0.90, 3.10, 1.48, -2.75, 66], [0.14, 1.62, -0.95, 2.75, 1.46, -3.0, 49]],
-        [47.7, [0.25, 1.60, -1.30, 3.20, 1.47, -2.75, 61], [0.18, 1.60, -1.35, 2.75, 1.46, -3.1, 45]],
-        [50.2, [0.04, 1.56, -2.05, 0.12, 1.37, -6.6, 66], [0.04, 1.56, -2.05, 0.10, 1.38, -6.6, 50]],
-        [END, [0.03, 1.50, -2.95, 0.05, 1.34, -6.69, 62], [0.03, 1.50, -2.95, 0.05, 1.35, -6.69, 46]]])
-    ], [-1.31, -0.02, 0, -1.31, 0, 0, 0], null);
-    const at = (t) => {                                // the lens at t, in the world's metres
-      const q = t < CUT ? OUT(t) : IN(t), ox = t < CUT ? FM.x : 0, oz = t < CUT ? FM.z : 0, b = t < 7 ? F.busAt(Math.max(0, t)) - 13.0 : 0;
-      const p = [q[0] + ox + b, q[1], q[2] + oz], l = [q[3] + ox + b * (1 - sm(cl01((t - 2.6) / 3.0))), q[4], q[5] + oz];
+      [12.7, [11.4, 7.3, 10.8, 1.5, 10.1, 0.0, 72], [10.8, 6.8, 11.4, -2.5, 9.6, 0.0, 62]],
+      [14.5, [8.6, 13.0, 13.0, -12.5, 14.2, -1.0, 73], [7.6, 12.6, 13.8, -15.5, 14.6, -2.0, 62]],
+      [16.8, [13.5, 21.5, 22.5, -17.5, 20.5, -8.0, 74], [11.5, 21.0, 25.0, -20.0, 20.5, -6.0, 61]],
+      [19.6, [33.0, 30.8, 39.5, -16.0, 23.5, -10.0, 74], [27.0, 30.0, 45.0, -18.5, 24.0, -9.0, 60]],
+      [22.6, [58.0, 33.6, 50.5, -16.5, 22.8, -6.5, 75], [47.0, 34.0, 61.0, -16.0, 24.6, -9.0, 60]],
+      [25.4, [46.0, 28.2, 42.5, -7.5, 14.8, -3.5, 73], [37.5, 28.0, 50.0, -9.0, 15.5, -3.0, 60]],
+      [28.4, [13.4, 12.6, 25.6, 0.1, 2.8, 5.4, 70], [13.4, 12.6, 27.4, -0.1, 2.9, 5.4, 58]],
+      [30.5, [2.10, 4.55, 11.9, 0.10, 1.62, 1.4, 67], [2.3, 4.4, 12.4, 0.05, 1.62, 1.4, 54]],
+      [32.0, [0.72, 2.62, 6.55, 0.10, 1.52, -1.4, 66], [0.78, 2.50, 6.75, 0.08, 1.52, -1.4, 53]],
+      [33.8, [0.46, 1.98, 3.10, 0.06, 1.47, -4.8, 65], [0.50, 1.92, 3.15, 0.04, 1.47, -4.8, 52]],
+      [35.6, [0.42, 1.76, 0.42, 0.02, 1.45, -9.0, 65], [0.46, 1.74, 0.44, 0.00, 1.45, -9.0, 52]],
+      [38.4, [0.40, 1.70, -3.44, 0.00, 1.44, -14.2, 65], [0.44, 1.70, -3.42, -0.02, 1.44, -14.2, 52]],
+      [40.6, [0.40, 1.70, -6.45, -0.02, 1.44, -14.4, 65], [0.43, 1.70, -6.42, -0.04, 1.44, -14.4, 52]],
+      [42.2, [0.44, 1.71, -8.75, -0.16, 1.44, -13.7, 65], [0.46, 1.71, -8.72, -0.18, 1.44, -13.7, 53]],
+      [43.2, [0.46, 1.72, -10.20, -0.70, 1.43, -13.7, 65], [0.48, 1.72, -10.18, -0.74, 1.43, -13.7, 53]],
+      [44.2, [0.36, 1.73, -11.50, -2.55, 1.43, -13.9, 65], [0.39, 1.73, -11.50, -2.62, 1.43, -13.9, 52]],
+      [45.3, [-0.12, 1.74, -12.40, -5.90, 1.44, -13.9, 65], [-0.04, 1.74, -12.40, -5.95, 1.44, -13.9, 52]],
+      [47.85, [-3.45, 1.73, -12.32, -9.3, 1.45, -14.40, 65], [-3.25, 1.73, -12.32, -9.5, 1.45, -14.55, 52]],
+      [49.55, [-5.95, 1.73, -12.00, -9.45, 1.45, -15.15, 67], [-5.70, 1.73, -11.98, -8.5, 1.45, -16.4, 55]],
+      [50.95, [-7.54, 1.71, -12.44, -9.55, 1.45, -20.2, 68], [-7.38, 1.71, -12.54, -8.05, 1.45, -20.0, 56]],
+      [52.45, [-7.73, 1.68, -14.72, -6.65, 1.47, -19.8, 69], [-7.70, 1.68, -14.74, -6.80, 1.47, -19.7, 56]],
+      [54.25, [-7.80, 1.65, -15.90, -4.90, 1.51, -17.75, 66], [-7.86, 1.65, -15.95, -5.25, 1.49, -18.0, 49]],
+      [56.55, [-7.75, 1.63, -16.30, -4.80, 1.50, -17.75, 61], [-7.82, 1.63, -16.35, -5.25, 1.49, -18.1, 45]],
+      [59.05, [-7.96, 1.59, -17.05, -7.88, 1.40, -21.6, 66], [-7.96, 1.59, -17.05, -7.90, 1.41, -21.6, 50]],
+      [END, [-7.97, 1.53, -17.95, -7.95, 1.37, -21.69, 62], [-7.97, 1.53, -17.95, -7.95, 1.38, -21.69, 46]]
+    ]), [-0.42, -0.02, 0, -0.2, 0.01, -0.06, 0, 0], null);
+    const at = (t) => {                                // the lens at t, in the world's metres: the street's pocket, and from `CUT` on, in the middle of the hall, the same hall at the world's middle
+      const q = LENS(t), o = t < CUT ? FM : { x: -IM.x, y: 0, z: -IM.z }, oy = t < CUT ? 0 : -IM.y, b = t < 7 ? F.busAt(Math.max(0, t)) - 13.0 : 0;
+      const p = [q[0] + o.x + b, q[1] + oy, q[2] + o.z], l = [q[3] + o.x + b * (1 - sm(cl01((t - 2.6) / 3.0))), q[4] + oy, q[5] + o.z];
       return { p, yaw: faceFrom(p[0], p[2], l[0], l[2]), pitch: Math.atan2(l[1] - p[1], Math.hypot(l[0] - p[0], l[2] - p[2])), fov: q[6] };
     };
     const turn = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
     tr(0, END, (k, t) => {
       t = Math.min(END, t); const A = at(t), on = 1 - sm(cl01((t - 7.6) / 1.4)), hand = 0.55 + 0.45 * sm(cl01((t - 30) / 4));      // the bus shakes it while it is aboard; a hand holds it, more so behind him on foot
-      const e = 0.06, lo = Math.max(t < CUT ? 0 : CUT, t - e), hi = Math.min(t < CUT ? CUT - 1e-4 : END, t + e), rate = hi > lo ? turn(at(hi).yaw, at(lo).yaw) / (hi - lo) : 0;
-      yaw.position.set(A.p[0], A.p[1] + on * (0.004 * Math.sin(t * 37) + 0.0025 * Math.sin(t * 23.1)) + (t > 29 && t < 42 ? 0.010 * sm(cl01((t - 29) / 2)) * (1 - sm(cl01((t - 40.5) / 1.5))) * Math.sin(t * 2 * Math.PI / 0.526) : 0), A.p[2]);
+      const e = 0.06, lo = Math.max(0, t - e), hi = Math.min(END, t + e), rate = hi > lo ? turn(at(hi).yaw, at(lo).yaw) / (hi - lo) : 0;
+      yaw.position.set(A.p[0], A.p[1] + on * (0.004 * Math.sin(t * 37) + 0.0025 * Math.sin(t * 23.1)) + (t > 29 && t < 50.9 ? 0.010 * sm(cl01((t - 29) / 2)) * (1 - sm(cl01((t - 49.35) / 1.5))) * Math.sin(t * 2 * Math.PI / 0.526) : 0), A.p[2]);
       yaw.rotation.y = A.yaw + hand * (0.0036 * Math.sin(t * 0.83) + 0.0021 * Math.sin(t * 1.97 + 1.3));
       pitch.rotation.x = A.pitch + hand * (0.0030 * Math.sin(t * 1.07 + 0.4) + 0.0016 * Math.sin(t * 2.31));
       camera.rotation.z = Math.max(-0.04, Math.min(0.04, rate * 0.075)) * sm(cl01((t - 9) / 2)) * (1 - sm(cl01((t - 30) / 3)));      // and in the air it leans into its turn, two degrees at most
@@ -6901,27 +6915,30 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
     sfx(7.25, 'busdoor', 0.6);
     sfx(9.0, 'cardtap', 0.35);                         // his card on the reader, stepping down: behind us now
     // the street: its bed is a loop of 20.04 s, and its second time begins where the first one ends
-    sfx(8.3, 'estatemorn', 0.9); sfx(28.34, 'estatemorn', 0.9); sfxFade(CUT - 0.5, CUT + 1.2, 'estatemorn');
+    sfx(8.3, 'estatemorn', 0.9); sfx(28.34, 'estatemorn', 0.9); sfxFade(33.2, 37.2, 'estatemorn');      // (left behind him as the doors slide to)
     sfx(10.1, 'z3pro0');                               // 4.24 → 14.34: on its name
     sfx(12.3, 'busdoorshut', 0.4); sfx(13.0, 'busaway', 0.55);
+    sfx(17.5, 'z3pro8');                               // over the whole of it, from across the road (v35.0, his R399: a line or two more)
     sfx(25.3, 'z3pro3');                               // 4.0 → 29.3: as it comes down to him
-    for (let t = 28.9; t < 41.6; t += 0.526) { const on = +t.toFixed(2); sfx(on, 'step', on < 30 ? 0.3 : on < 31.5 ? 0.45 : 0.62); }      // his feet, as the lens is near enough to hear them
+    sfx(32.0, 'gmslide', 0.3);                         // the doors
+    sfx(34.2, 'z3pro9');                               // as he walks in
+    for (let t = 28.9; t < 50.4; t += 0.526) { const on = +t.toFixed(2); sfx(on, 'step', on < 30 ? 0.3 : on < 31.5 ? 0.45 : 0.62); }      // his feet, as the lens is near enough to hear them
     step(CUT, () => { daylight(null); });
-    sfx(34.3, 'z3pro4');                               // 6.84 → 41.14
+    sfx(43.1, 'z3pro4');                               // 6.84 → 49.94
     // the shop
-    sfx(43.35, 'shopbell', 0.8);
-    step(43.82, () => { F.passerOut(); });
-    step(53.2, () => { F.passerFree(); });             // (under the black)
+    sfx(52.2, 'shopbell', 0.8);
+    step(52.62, () => { F.passerOut(); });
+    step(62.05, () => { F.passerFree(); });             // (under the black)
     step(CUT, () => { const O = F.cast.owner; if (O.filmX === undefined) { O.filmX = O.group.position.x; O.group.position.x -= 0.06; } });      // (a hand's breadth off the cabinet behind him, which he stood 5 cm into)
-    step(53.25, () => { const O = F.cast.owner; if (O.filmX !== undefined) { O.group.position.x = O.filmX; O.filmX = undefined; } });
-    step(44.0, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
-    step(45.0, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
+    step(62.1, () => { const O = F.cast.owner; if (O.filmX !== undefined) { O.group.position.x = O.filmX; O.filmX = undefined; } });
+    step(52.85, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
+    step(53.85, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
     /* (v21.7: the last line is Chad's own words. Its first half is said on the owner; in its pause, 2.42 to 3.5 s into the take, the lens goes on to the altar at the back, where it will happen, and arrives on "...something else happened...") */
-    sfx(45.6, 'z3pro5');                              // 4.80 → 50.4
-    fade(51.5, 53.0, 0, 1);
-    sfxFade(51.3, 53.1, 'e3film3');
-    tr(53.1, END, () => {}, rawK);                    // the film's length (its last steps run inside it)
-    step(53.3, () => { handsRoot.visible = true; F.himOff(); });
+    sfx(54.45, 'z3pro5');                             // 4.80 → 59.25
+    fade(60.35, 61.85, 0, 1);
+    sfxFade(60.15, 61.95, 'e3film3');
+    tr(61.95, END, () => {}, rawK);                    // the film's length (its last steps run inside it)
+    step(62.15, () => { handsRoot.visible = true; F.himOff(); });
     c.keepFade = true;
     c.endFade = 1;
   }
@@ -8282,6 +8299,9 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
     } });
   }
+  /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/street/inside.py with HALL=1) */
+  function hallAsItWas() { return null; }
+
   /* ================================================== THE DRAWN SURFACES
      Every sheet is drawn here, on a canvas (CSP-safe, no download). The words
      on the signs are world art, not the sheet's (the jetty sign's precedent,

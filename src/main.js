@@ -17392,6 +17392,7 @@ const ADULT_TAKES = new Set([
   /* v21.0 · episode 3 chapter 3 */
   'z3pro0', 'z3pro3', 'z3pro4', 'z3pro5', 'z3look1', 'z3look2', 'z3look3', 'z3look4',   // z3pro0, z3pro5: v21.7
   'z3pro6',                                                                                 // v21.19: the bus in (v21.20: z3pro7, the crossing, went)
+  'z3pro8', 'z3pro9',                                                                       // v35.0, his R399: over the whole building; as he walks in
   'z3masters',                                                                            // v21.11: his answer as the gallery of the masters opens
   'z3lersi', 'z3shelf',                                                                   // v22.5: at the lersi masks, hung above the Buddhas; at the shelf of images
   'z3what',                                                                               // v21.12: his surprised answer to the medium, before the roar
@@ -22602,6 +22603,7 @@ const STING_SAMPLE = {
   lw2look: ['lw2look', 1], lw2pull: ['lw2pull', 1], lw2what: ['lw2what', 1], yai2dance: ['yai2dance', 1],
   /* v21.0 · EPISODE 3 · CHAPTER 3 · THE DANCE ON BUDDHA DAY — his lines, the shop, the medium's shrine */
   z3pro0: ['z3pro0', 1], z3pro3: ['z3pro3', 1], z3pro4: ['z3pro4', 1], z3pro5: ['z3pro5', 1], ow3hello: ['ow3hello', 1],   // z3pro0, z3pro5: v21.7
+  z3pro8: ['z3pro8', 1], z3pro9: ['z3pro9', 1], gmslide: ['gmslide', 1],      /* v35.0, his R399: the opening's two new lines, and the building's sliding doors */
   z3pro6: ['z3pro6', 1],                                                                        // v21.19: the bus in (v21.20: z3pro7, the crossing, went)
   busride: ['busride', 1], busbell: ['busbell', 1], busbrake: ['busbrake', 1], busdoor: ['busdoor', 1], cardtap: ['cardtap', 1],   // v21.19: his ride in
   busaway: ['busaway', 1], busdoorshut: ['busdoorshut', 1],                                          // (v21.17's, played by the lorong's world; the film cues them too)
@@ -24596,7 +24598,8 @@ function prefetchAhead(key) {
      it did not ask for; the next chapter then loads behind its own curtain */
   const saver = !!(navigator.connection && navigator.connection.saveData);
   if (!HOSTED || !key || saver) return;
-  for (const k of chapterFiles(key)) if (!prefetchQ.includes(k)) prefetchQ.push(k);
+  const page = stage.rest ? new Set([...document.querySelectorAll('link[rel="preload"]')].map(l => l.href)) : null;      /* (what the page's own list is bringing already is not asked for twice) */
+  for (const k of chapterFiles(key)) if (!prefetchQ.includes(k) && !(page && page.has(new URL(ASSET_MAP[k], document.baseURI).href))) prefetchQ.push(k);
   prefetchPump();
 }
 function prefetchPump() {
@@ -24621,7 +24624,7 @@ function prefetchPump() {
   };
   const own = () => fetch(ASSET_MAP[k], { priority: 'low' }).then(drain), go = () => (readAside(ASSET_MAP[k], { priority: 'low' }, true) || own())
     .catch(() => null)
-    .then(() => { prefetchBusy = false; setTimeout(prefetchPump, 400); });
+    .then(() => { prefetchBusy = false; setTimeout(prefetchPump, stage.rest ? 20 : 400); });      /* (on the title nothing else is waiting for the line) */
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 300);
 }
 function curtainItems() {
@@ -25552,7 +25555,7 @@ paintTitle();
 { const s = loadCheckpoint(); if (s) { invLoad(s.inv); wardLoad(s.ward); ledgerLoad(s.ledger, true); torchAvailSync(); weaponAvailSync(); syncBars(); } }   // v24.0 (CP13): and the ledger (the v14.14 law: a selector start had none)
 /* v14.15: at the title, the chapter Continue would open starts downloading
    (DOWNLOAD AHEAD); a new player's chapter 1 is preloaded by the page */
-{ const s = loadCheckpoint(); if (s && s.ch && s.ch !== CH_KEY) setTimeout(() => prefetchAhead(s.ch), 1500); }
+{ const s = loadCheckpoint(), k = s && s.ch ? s.ch : CH_KEY; if (k !== CH_KEY || stage.rest) setTimeout(() => prefetchAhead(k), 900); }      /* (v35.0: the title has no world behind it, so the first chapter's own files come down here as well, for a new player and for a save in chapter 1: build 309 left them for after Start) */
 
 /* ------------------------------------------------------ the title backdrop
    Pure decoration, so every step is written to fail quietly: no source until

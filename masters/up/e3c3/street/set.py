@@ -14,7 +14,7 @@ M = dict(
     road=tx('asphalt_04', (4.2, 4.2), (.30, .305, .315), .93, bump=.7), brick=tx('red_brick_pavers', (2.0, 2.0), (1.15, .92, .82), .85), pave=tx('concrete_pavement', (3.0, 3.0), (.88, .90, .94), .9), floor=tx('terrazzo_tiles', (2.4, 2.4), (.86, .88, .90), .35, bump=.4), kerb=dict(tex=G + 'paint.png', tile=(3, 3), col=(.56, .55, .52), rough=.95),
     ky=dict(tex=G + 'paint.png', tile=(3, 3), col=(.72, .43, .03), rough=.85), kb=dict(tex=G + 'paint.png', tile=(3, 3), col=(.035, .035, .037), rough=.85), soil=dict(col=(.075, .055, .035), rough=1), lawn=dict(tex=G + 'grass.png', tile=(3, 3), rough=1),
     signs=dict(tex=G + 'signs.png', unlit=True, glow=.95, uv='cell'), boards=dict(tex=G + 'signs.png', rough=.6, uv='cell'), rooms=dict(tex=G + 'rooms.png', unlit=True, glow=.92, uv='cell'), shutter=tx('painted_metal_shutter', (1.6, 1.6), (1.0, 1.0, .98), .5, bump=1), rubber=dict(col=(.03, .03, .03), rough=.9),
-    beige=dict(tex=G + 'paint.png', tile=(9, 9), col=(.66, .47, .20), rough=.8), brown=dict(tex=G + 'paint.png', tile=(9, 9), col=(.235, .165, .12), rough=.8), brick2=dict(tex=G + 'paint.png', tile=(9, 9), col=(.40, .115, .075), rough=.8), pink=dict(tex=G + 'paint.png', tile=(9, 9), col=(.74, .55, .47), rough=.8),
+    halllight=dict(col=(1, .975, .93), unlit=True, glow=1, lamp=1.9), beige=dict(tex=G + 'paint.png', tile=(9, 9), col=(.66, .47, .20), rough=.8), brown=dict(tex=G + 'paint.png', tile=(9, 9), col=(.235, .165, .12), rough=.8), brick2=dict(tex=G + 'paint.png', tile=(9, 9), col=(.40, .115, .075), rough=.8), pink=dict(tex=G + 'paint.png', tile=(9, 9), col=(.74, .55, .47), rough=.8),
     lane=dict(tex=G + 'worn.png', tile=(3, 3), col=(.78, .78, .76), rough=.8, cut=True), laney=dict(tex=G + 'worn.png', tile=(3, 3), col=(.80, .50, .03), rough=.8, cut=True), awning=dict(col=(.74, .42, .04), rough=.8), red=dict(col=(.42, .03, .025), rough=.45))
 for k, v in dict(signs=0, rooms=0, tube=0, boards=.25, star=.55, gold=.2, floor=.45, road=.55, lane=.35, laney=.35, soffit=.8, red=.5, awning=.6, lawn=.5, soil=.4).items(): M[k]['dirt'] = v
 S = Set(M, dens=16.0, cut=24.0); q, box = S.q, S.box
@@ -85,11 +85,17 @@ def shop(xc, kind, name, z=0.0, shut=0.0, w=3.86):
     box('steel', xc - w / 2, xc + w / 2, y1 - .02, y1 + .08, zz - .05, z + .09, 'fd'); box('white', xc - w / 2, xc + w / 2, y1 + .05, YA, zz - .05, z + .02, 'f'); box('frame', xc - 2.06, xc + 2.06, y1 + .19, y1 + 1.05, z + .02, z + .24, 'udlr', b=.0); sign('signs', name, xc - 2.06, xc + 2.06, y1 + .19, y1 + 1.05, z + .245)
     if shut > 0: h = y1 * shut; q('shutter', (xc - w / 2, y1 - h, z + .0), (xc + w / 2, y1 - h, z + .0), (xc + w / 2, y1, z + .0), (xc - w / 2, y1, z + .0)); box('steel', xc - w / 2, xc + w / 2, y1 - h - .07, y1 - h, z - .02, z + .03, 'fd')
     return xc
+def entrance(xc=0.0):
+    """THE WAY IN (1 Jan 2027, Chad's R399: he goes in from the street with no cut): where the crossing leads, between the eating shop and the coach tickets, the mouth of the hall (inside.py HALL=1 is the hall itself, the game stands it behind this); the building's name over it"""
+    w = 3.86; p = (PB - w) / 2; y1 = 3.15; z = 0.0
+    for sx in (-1, 1): box('white', xc + sx * (w / 2 + p / 2) - p / 2, xc + sx * (w / 2 + p / 2) + p / 2, 0, YA, z - .05, z + .22, 'flr', b=.02); box('steel', *sorted((xc + sx * (w / 2 - .09), xc + sx * (w / 2 + .02))), 0, y1, z - .05, z + .12, 'flr', b=.008)
+    box('steel', xc - w / 2, xc + w / 2, y1 - .02, y1 + .09, z - .05, z + .12, 'fd', b=.006); box('white', xc - w / 2, xc + w / 2, y1 + .05, YA, z - .05, z + .02, 'f'); box('frame', xc - 2.10, xc + 2.10, y1 + .17, y1 + 1.07, z + .02, z + .30, 'fudlr', b=.02); [box('gold', xc - 2.06, xc + 2.06, y, y + .018, z + .30, z + .306, 'fud', b=0) for y in (y1 + .225, y1 + .997)]
+    S.text('gold', 'GOLDEN MILE COMPLEX', F + 'Jost.ttf', .34, (xc - .28, y1 + .47, z + .30), width=3.10, depth=.035, space=1.1); S.text('gold', '黄金坊', F + 'NotoSansSC.ttf', .32, (xc + 1.66, y1 + .47, z + .30), width=.66, depth=.035); pg = S.page; S.page = 9; q('halllight', (xc - 1.8, .1, z - .5), (xc + 1.8, .1, z - .5), (xc + 1.8, 3.0, z - .5), (xc - 1.8, 3.0, z - .5)); S.page = pg
 def arcade():
     S.page = 1; q('soffit', (X0, YA, PF + .0), (X0, YA, -.1), (X1, YA, -.1), (X1, YA, PF + .0)); q('soffit', (7.4, YA, PF + .55), (7.4, YA, PF), (X1, YA, PF), (X1, YA, PF + .55))
     q('floor', (X0, .03, -.02), (X0, .03, 3.42), (X1, .03, 3.42), (X1, .03, -.02)); box('kerb', X0, X1, -.02, .03, 3.42, 3.56, 'fu')
     C7 = [('travel', 'tickets'), ('money', 'money'), ('kitchen', 'kitchen'), ('grocery', 'mart'), ('travel', 'travel'), ('grocery', 'snacks'), ('massage', 'massage')]
-    for i, (k, n) in enumerate(C7): shop((i - 3) * PB, k, n)
+    for i, (k, n) in enumerate(C7): shop((i - 3) * PB, k, n) if i != 3 else entrance()
     W = [('clothes', 'clothes', 0), ('phones', 'phones', 0), ('travel', 'tours', 0), ('money', 'remit', 0), ('massage', 'hair', .55), ('grocery', 'amulets', 1), ('clothes', 'gold', 1), ('travel', 'karaoke', 1), ('phones', 'super', 0), ('kitchen', 'kitchen', .4)]
     for i, (k, n, s) in enumerate(W): shop(-(i + 4) * PB, k, n, shut=s)
     a = 3.5 * PB; b = a + 7.6                                                                   # the car park's mouth, as in his third and sixth photographs, then the changer's corner
@@ -319,7 +325,7 @@ TREES = [(-24, 19.5, 7), (-4, 20.4, 9), (52, 20.2, 7), (-40, 4.0, 9), (-10, 4.0,
 O = '/home/user/obja/glb/'
 def goods():
     T = S.thing; r = math.radians
-    T(O + '3020e2e3.glb', -1.15, .03, 1.02, ry=r(0), w=1.9, name='fruit'); T(O + '3d9d8983.glb', 1.62, .03, .62, ry=r(8), w=.95, name='noodles'); T(O + '3d9d8983.glb', 1.60, .29, .60, ry=r(-6), w=.95, name='noodles')
+    T(O + '3020e2e3.glb', 9.30, .03, 1.02, ry=r(0), w=1.9, name='fruit'); T(O + '3d9d8983.glb', 6.98, .03, .66, ry=r(8), w=.95, name='noodles'); T(O + '3d9d8983.glb', 6.96, .29, .64, ry=r(-6), w=.95, name='noodles')
     T(O + '7e4d5f92.glb', 7.75, .03, .70, ry=r(4), w=.62, name='tray'); T(O + '7e4d5f92.glb', 7.75, .24, .70, ry=r(-5), w=.62, name='tray'); T(O + '3f63a5ab.glb', -12.2, .03, 1.0, ry=r(200), h=.82, name='chair'); T(O + '06d0836f.glb', -11.2, .03, .95, ry=r(170), h=.82, name='monobloc'); T(O + '9b266e1d.glb', -14.9, .03, .95, ry=r(25), h=1.05, name='luggage')
     T(O + 'fc568005.glb', 11.55, .03, .75, h=1.35, name='plant'); T(O + 'fc568005.glb', 15.55, .03, .75, ry=2.1, h=1.2, name='plant'); T(O + 'fba6b5a8.glb', -17.7, .025, 3.98, ry=r(180), h=1.1, name='bins'); None
     for i in range(5): T(O + '20bcc5d2.glb', -20.6 + i * 1.02, 3.62, 2.3, h=.5, name='lantern', bake=False)
