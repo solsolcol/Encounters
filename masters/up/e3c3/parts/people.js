@@ -57,7 +57,7 @@
     }
     const rigs = [];
     const kopiRigs = [];            // v21.14: the kopitiam's three, across the road from the shrine
-    const mallCars = [], mallWalkers = [], mallSitters = [];   // v21.15: the film's street — its traffic, its two walking, its two sitting
+    const HIM3 = { r: null, d1: 0 }; const mallCars = [], mallWalkers = [], mallSitters = [];   // v21.15: the film's street — its traffic, its two walking, its two sitting
     function mkRig(key, opts) {
       const parent = opts.parent || shopG;
       const group = new THREE.Group();

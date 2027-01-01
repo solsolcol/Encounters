@@ -261,7 +261,7 @@
       R();
       seatList.push({ x: rows[r] + 0.12, y: P.win.y0 - 0.06, z: [-0.88, -0.44, 0.44, 0.88][c] });   // (the seat back's foot: its pan)
     }
-    g.userData.seats = seatList;
+    g.userData.seats = seatList; g.userData.pan = P.win.y0 - 0.06;
     g.userData.glass = glass;                        // (v21.19: the film's bus clears it while he rides inside)
     /* the front: the split windscreen with its wipers, the destination display, headlamps, indicators, the bumper,
        the grille and the plate */

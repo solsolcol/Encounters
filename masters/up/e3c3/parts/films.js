@@ -1,218 +1,155 @@
   /* ============================================================ THE FILM
      Context only (Chad: "The opening film should not already have him
      trancing. It should only set the stage and context for what is about to
-     happen"). v21.19 · THE BUS IN (Chad: "the intro cutscene can start with
-     the player dropping off the bus at the bus stop and then walks over to
-     golden mile complex, and the camera starts panning and Zooming out to
-     show the entire building exterior etc. this must be done well on both
-     desktop and phone framing ... you can also add more new voicelines and
-     readjust the overall timing and duration to fit these changes well"):
-       1 · 0–8.2     ON THE BUS: his window seat, Golden Mile Tower and then
-                     the mall sliding into the window as it brakes to the
-                     stop; the bell, the brakes, the doors ("On my days off,
-                     I'd take the bus down to Beach Road." — v21.19)
-       2 · 8.6–15.2  OFF AT THE STOP: the doors shut in front of him, the bus
-                     pulls away and its side slides past like a curtain, and
-                     across the road is the mall with its name over the
-                     podium ("Back home, the closest thing to Thailand was
-                     Golden Mile Complex." — v21.7)
-       3 · 15.5–18.2 OVER THE ZEBRA: a look at the cars waiting for him and
-                     his first steps onto it; a dip, and he is across (v21.20,
-                     Chad: "there is no need to have the voiceline saying
-                     coaches leaving for hat yai, take that out, and speed up
-                     the intro cutscene after accounting for the taken out
-                     voiceline duration" — the walk over was that line's)
-       4 · 18.2–28.0 THE REVEAL: the lens leaves his eyes and rises and draws
-                     back over Beach Road until the whole building stands in
-                     the frame — its distance SOLVED from the building's
-                     corners for the screen it plays on (the roar's fitD law);
-                     a screen too narrow for its 94 m frames its whole height
-                     and PANS along it instead ("There was an amulet shop I
-                     often visited. The owner knew me well.")
-       5 · 28.0–37.3 its corridor, World A's own: he walks it to the shop's
-                     glass ("Every Buddha Day, he held a small chanting...")
-       6 · 37.3–46.3 inside, on the bell: the owner looks up and nods ("I only
-                     meant to stay for the chanting..." — v21.7, Chad's words),
-                     and in the line's pause the lens finds the altar at the
-                     back ("...but something else happened..."). Black, and
-                     the card.
-     (v21.19: 53.5 s, was 32.4 — the corridor and the shop are v21.7's shots
-     21.1 s later, every beat the same distance from its line. v21.20: 46.3 s —
-     from the reveal on, every beat is v21.19's 7.2 s earlier.)
-     The pocket is drawn only while its shots run, its light swapped in by a
-     STEP (a passed track re-applies every frame); a skip runs every step in
-     order and lands on the shop's own light. A track that moves the lens
-     stops writing past its own shot (a passed track is applied every frame
-     with the raw film time: v21.0's passer, frozen for all of play). */
-  function intro(c, s, api) {
-    const { step, tr, sfx, sfxFade, fade, yawTo, pitchTo, faceFrom, rawK, smoothK, stage, handsRoot, duck, yaw, pitch, camera } = api;
-    const F = stage.film;
-    const daylight = (d) => { if (api.kit && api.kit.daylight) api.kit.daylight(d, 0); };
-    const M = (x, y, z) => ({ x: F.FM.x + x, y, z: F.FM.z + z });
-    const mix = (p, q, k) => ({ x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k, z: p.z + (q.z - p.z) * k });
-    const put = (p, q) => {                            // the lens at p, looking at q (world)
-      yaw.position.set(p.x, p.y, p.z);
-      yaw.rotation.y = faceFrom(p.x, p.z, q.x, q.z);
-      pitch.rotation.x = Math.atan2(q.y - p.y, Math.hypot(q.x - p.x, q.z - p.z));
+     happen"). SHOT AGAIN AT HIS WORD, 1 Jan 2027 (R398: "the cutscene camera
+     movements on both mobile and desktop is pretty clunky, abrupt, awkward.
+     Can you improve it or revamp it, so that it better shows off all the work
+     we've done? The entire street, surroundings, buildings, bus, bus interior,
+     and everything. But it should still have a proper cinematic and
+     storytelling flow and purpose"). It went to black five times in 46
+     seconds, each move set off and stopped by itself, and nobody was ever
+     seen whose journey it was. The words, the sounds and the story are his,
+     as they were; the lens is new: ONE JOURNEY, one line through every second
+     of it (journeyOf: place, speed and the change of speed all run on), and
+     one cut, on the same step of the same man:
+       0–9        ON THE BUS, down its aisle from the back row, past the rails
+                  and the riders to his shoulder; he looks out of his window,
+                  and there it comes ("On my days off, I'd take the bus down
+                  to Beach Road.")
+       9–16.5     HIS EYES GET THERE BEFORE HE DOES: as the bus stops the lens
+                  goes where he looks, out through the glass beside him, over
+                  the road, along the star, the name and the round windows,
+                  and up ("Back home, the closest thing to Thailand was Golden
+                  Mile Complex.")
+       16.5–24    HOW BIG IT IS: past the office bands and the golden columns
+                  it swings back over Beach Road until all of it stands there,
+                  his bus going, the cars waiting, and him, small, on the zebra
+       24–33.4    AND HE WALKS IN: it comes down to him, and is behind him when
+                  he is under the canopy among the shops ("There was an amulet
+                  shop I often visited. The owner knew me well.")
+       33.4–43.4  the same walk, the same step: the corridor inside, behind him
+                  to the shop's glass ("Every Buddha Day, he held a small
+                  chanting...")
+       43.4–53.4  and past him through the glass, as it left the bus: the
+                  owner looks up and nods; and in the line's pause it goes on
+                  to where the story waits, the altar ("I only meant to stay
+                  for the chanting... but something else happened...")
+     Everything in it is a function of the film's clock (his walk, the bus, the
+     cars, the lens), so a seek, a skip and a slow phone find the same picture.
+     The older film's own notes: git, and docs/V21.0-E3C3-PLAN.md. */
+  /* a line drawn through every key, [second, [numbers]]: a cubic whose slope and bend both run on from key to key; `s0`, `s1`: how fast it goes at its two ends (none said: it stands) */
+  function journeyOf(K, s0, s1) {
+    const n = K.length, D = K[0][1].length, T = K.map(k => k[0]), h = T.slice(1).map((t, i) => t - T[i]), M = [];
+    for (let d = 0; d < D; d++) {
+      const y = K.map(k => k[1][d]), a = new Array(n).fill(0), b = new Array(n).fill(0), c = new Array(n).fill(0), r = new Array(n).fill(0), e0 = s0 ? s0[d] : 0, e1 = s1 ? s1[d] : 0;
+      b[0] = 2 * h[0]; c[0] = h[0]; r[0] = 6 * ((y[1] - y[0]) / h[0] - e0);
+      for (let i = 1; i < n - 1; i++) { a[i] = h[i - 1]; b[i] = 2 * (h[i - 1] + h[i]); c[i] = h[i]; r[i] = 6 * ((y[i + 1] - y[i]) / h[i] - (y[i] - y[i - 1]) / h[i - 1]); }
+      a[n - 1] = h[n - 2]; b[n - 1] = 2 * h[n - 2]; r[n - 1] = 6 * (e1 - (y[n - 1] - y[n - 2]) / h[n - 2]);
+      for (let i = 1; i < n; i++) { const w = a[i] / b[i - 1]; b[i] -= w * c[i - 1]; r[i] -= w * r[i - 1]; }
+      const m = new Array(n); m[n - 1] = r[n - 1] / b[n - 1]; for (let i = n - 2; i >= 0; i--) m[i] = (r[i] - c[i] * m[i + 1]) / b[i];
+      M.push(m);
+    }
+    return (t) => {
+      t = Math.max(T[0], Math.min(T[n - 1], t)); let i = 1; while (i < n - 1 && t > T[i]) i++;
+      const g = h[i - 1], u = (T[i] - t) / g, v = 1 - u, out = new Array(D);
+      for (let d = 0; d < D; d++) out[d] = u * K[i - 1][1][d] + v * K[i][1][d] + ((u * u * u - u) * M[d][i - 1] + (v * v * v - v) * M[d][i]) * g * g / 6;
+      return out;
     };
-    const CUT1 = 8.2, CUT2 = 15.2, CUT3 = 18.2, OUT = 28.0;   // the outside shots' ends; the corridor from OUT, the shop from 37.3
+  }
+  function intro(c, s, api) {
+    const { step, tr, sfx, sfxFade, fade, faceFrom, rawK, stage, handsRoot, duck, yaw, pitch, camera } = api;
+    const F = stage.film, FM = F.FM, CUT = F.HIMT.cut, END = 53.4, FOV0 = api.CAM_FOV || camera.fov;
+    const daylight = (d) => { if (api.kit && api.kit.daylight) api.kit.daylight(d, 0); };
+    /* an upright phone sees a third of a wide screen's width: its own keys, and a wide screen's beside them, and every screen between the two stands between them */
+    const wide = cl01((camera.aspect - 0.6) / 1.0), keys = (L) => L.map(([t, a, b]) => [t, b ? a.map((v, i) => v + (b[i] - v) * wide) : a]);
 
     step(0, () => { handsRoot.visible = false; daylight(F.FILM_MORN); });
-    tr(0, 46.3, (k, t) => F.pockets(t < OUT), rawK);              // a track: a seek always answers the clock
-    /* the chapter's own bed is the mall's murmur: none of it in the street, the corridor's from the moment we are in
-       it, and down with the picture at the end */
-    tr(0, 46.3, (k, t) => duck('mallamb', t < OUT ? 0 : t < OUT + 1 ? t - OUT : t < 44.5 ? 1 : Math.max(0, 1 - (t - 44.5) / 1.6)), rawK);
-    tr(0, OUT, (k, t) => { F.busRide(t); F.mallLife(t); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
-    fade(0, 0, 1, 1);
-    sfx(0.2, 'e3film3', 0.8);
+    tr(0, END, (k, t) => F.pockets(t < CUT), rawK);              // a track: a seek always answers the clock
+    tr(0, END, (k, t) => duck('mallamb', t < CUT - 1 ? 0 : t < CUT + 1 ? (t - CUT + 1) / 2 : t < 51.4 ? 1 : Math.max(0, 1 - (t - 51.4) / 1.6)), rawK);      // the mall's murmur: from the moment we are in it, and down with the picture
+    tr(0, CUT, (k, t) => { F.busRide(t); F.mallLife(t); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
+    tr(0, END, (k, t) => F.him(t), rawK);
+    tr(CUT, 43.8, (k, t) => { if (t <= 43.8) F.passerTo(-1.6 + 1.3 * (t - CUT), 3.95, Math.PI / 2); }, rawK);      // a man coming the other way, on the far side
 
-    /* 1 · ON THE BUS (0 – 8.2): his seat on the right (the bus's −z: across the road), the aisle one, a row behind its
-       middle door; the lens rides with the bus. He looks down the bus first — the seat backs ahead and the heads over
-       them, the rails, the windows running forward — and as it brakes his eyes go to the window and up the mall's
-       terraces, a pillar and the window's top still in the frame. (v21.19: from the window seat, 0.4 m off the glass,
-       a phone saw nothing but the street, and the first photographs read as standing in the road) */
-    const SEAT = { x: 0.66, y: 1.98, z: -0.40 };
-    tr(0, CUT1, (k, t) => {
-      if (t > CUT1) return;
-      const bx = F.busAt(t), vib = 0.004 * Math.sin(t * 37) + 0.0025 * Math.sin(t * 23.1);
-      yaw.position.set(F.FM.x + bx + SEAT.x, SEAT.y + vib, F.FM.z + 15.68 + SEAT.z);
-      yaw.rotation.y = 1.0 - 0.58 * sm(cl01((t - 2.6) / 4.0));
-      pitch.rotation.x = 0.08 + 0.21 * sm(cl01((t - 3.4) / 3.6));
+    /* THE LENS, in the street's own metres (x along the road, z from the building's front to the road): where it is, what it looks at, how wide it sees. While the bus runs, its keys run with the bus (they are written as if it stood at its stop), and what it looks at goes over from the cabin to the building as he turns his head */
+    const OUT = journeyOf(keys([
+      [0.0, [18.30, 2.36, 15.74, 9.0, 1.86, 15.52, 70], [18.30, 2.36, 15.74, 9.0, 1.92, 15.50, 58]],
+      [3.0, [16.95, 2.31, 15.74, 8.5, 1.92, 15.25, 70], [17.00, 2.30, 15.74, 8.3, 1.95, 15.20, 57]],
+      [5.0, [15.85, 2.20, 15.68, 11.4, 2.02, 14.15, 70], [16.05, 2.20, 15.70, 11.0, 2.02, 14.20, 56]],
+      [6.5, [15.35, 2.08, 15.55, 12.70, 2.10, 13.85, 69], [15.50, 2.08, 15.57, 12.3, 2.10, 13.70, 54]],
+      [7.7, [15.12, 2.02, 15.26, 11.9, 2.75, 10.60, 70], [15.20, 2.02, 15.28, 11.0, 2.60, 10.60, 55]],
+      [8.7, [14.97, 1.96, 14.80, 12.6, 4.3, 4.0, 70], [15.00, 1.96, 14.82, 11.6, 4.0, 4.2, 57]],      // (out by the middle of the window behind him: its posts stand at 14.30 and 15.62, its bar at 2.33)
+      [9.6, [14.80, 2.12, 14.05, 13.7, 6.5, 0.0, 71], [14.82, 2.10, 14.07, 12.5, 5.6, 0.0, 59]],
+      [11.0, [13.9, 3.8, 12.1, 11.2, 7.9, 0.0, 72], [13.6, 3.5, 12.5, 10.6, 7.0, 0.0, 61]],
+      [12.7, [11.0, 6.9, 10.6, 0.5, 9.9, 0.0, 72], [10.4, 6.4, 11.2, -3.5, 9.4, 0.0, 62]],
+      [14.5, [4.8, 11.4, 9.9, -17.5, 12.2, 4.3, 72], [3.6, 11.0, 10.8, -20.0, 13.5, 0.0, 62]],
+      [16.6, [-4.5, 20.0, 14.5, -27.5, 26.0, -6.0, 72], [-5.5, 19.5, 16.0, -30.0, 25.0, -6.0, 62]],
+      [19.2, [-11.0, 32.0, 31.5, -25.0, 30.5, -9.0, 72], [-7.0, 30.5, 38.0, -26.0, 29.0, -9.0, 62]],
+      [22.6, [-5.5, 39.0, 55.5, -9.5, 26.5, -10.0, 72], [4.0, 37.0, 70.0, -16.0, 27.5, -10.0, 62]],
+      [25.6, [0.5, 27.5, 46.0, -2.2, 10.5, 0.0, 71], [8.5, 27.0, 54.0, -4.0, 11.0, 0.0, 61]],
+      [28.4, [2.9, 10.4, 25.0, 0.1, 2.3, 6.2, 69], [5.6, 10.6, 27.0, -0.5, 2.4, 6.0, 57]],
+      [30.5, [3.3, 4.1, 11.9, -0.55, 1.55, 3.4, 67], [3.4, 3.9, 12.1, -0.6, 1.55, 3.4, 54]],
+      [32.0, [2.60, 2.35, 5.60, -2.10, 1.46, 2.05, 66], [2.6, 2.2, 6.0, -2.0, 1.46, 2.25, 53]],
+      [CUT, [0.55, 1.76, 2.92, -7.2, 1.44, 1.98, 66], [0.65, 1.76, 2.94, -7.2, 1.44, 1.94, 52]]
+    ]), [-0.42, -0.02, 0, -0.2, 0.01, -0.06, 0, 0], [-1.31, -0.10, -0.30, -1.31, 0, 0, 0]);
+    const H0 = F.himAt(CUT + 0.0001), h1 = F.himAt(CUT - 0.0001), dx = H0.x - (h1.x - FM.x), dz = H0.z - (h1.z - FM.z), last = OUT(CUT);      // (the corridor's first picture stands to him exactly as the street's last one did: the cut is on his step)
+    const IN = journeyOf([
+      [CUT, [last[0] + dx, last[1], last[2] + dz, last[3] + dx, last[4], last[5] + dz, last[6]]],
+      ...keys([
+        [36.6, [7.75, 1.71, 2.50, -0.4, 1.42, 1.62, 65], [7.90, 1.71, 2.50, -0.6, 1.42, 1.55, 52]],
+        [39.0, [4.55, 1.70, 2.68, -1.3, 1.42, 0.60, 65], [4.75, 1.70, 2.68, -1.5, 1.42, 0.45, 52]],
+        [40.7, [2.05, 1.70, 3.00, -1.45, 1.42, -0.15, 67], [2.30, 1.70, 3.02, -0.5, 1.42, -1.4, 55]],
+        [42.1, [0.46, 1.68, 2.56, -1.55, 1.42, -5.2, 68], [0.62, 1.68, 2.46, -0.05, 1.42, -5.0, 56]],
+        [43.8, [0.27, 1.65, 0.28, 1.25, 1.44, -4.9, 69], [0.30, 1.65, 0.26, 1.10, 1.44, -4.8, 56]],
+        [45.8, [0.20, 1.62, -0.90, 3.10, 1.48, -2.75, 66], [0.14, 1.62, -0.95, 2.75, 1.46, -3.0, 49]],
+        [47.5, [0.25, 1.60, -1.30, 3.20, 1.47, -2.75, 62], [0.18, 1.60, -1.35, 2.75, 1.46, -3.1, 46]],
+        [50.0, [0.04, 1.56, -2.05, 0.12, 1.37, -6.6, 66], [0.04, 1.56, -2.05, 0.10, 1.38, -6.6, 50]],
+        [END, [0.03, 1.50, -2.95, 0.05, 1.34, -6.69, 62], [0.03, 1.50, -2.95, 0.05, 1.35, -6.69, 46]]])
+    ], [-1.31, -0.02, 0, -1.31, 0, 0, 0], null);
+    const at = (t) => {                                // the lens at t, in the world's metres
+      const q = t < CUT ? OUT(t) : IN(t), ox = t < CUT ? FM.x : 0, oz = t < CUT ? FM.z : 0, b = t < 7 ? F.busAt(Math.max(0, t)) - 13.0 : 0;
+      const p = [q[0] + ox + b, q[1], q[2] + oz], l = [q[3] + ox + b * (1 - sm(cl01((t - 2.6) / 3.0))), q[4], q[5] + oz];
+      return { p, yaw: faceFrom(p[0], p[2], l[0], l[2]), pitch: Math.atan2(l[1] - p[1], Math.hypot(l[0] - p[0], l[2] - p[2])), fov: q[6] };
+    };
+    const turn = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+    tr(0, END, (k, t) => {
+      t = Math.min(END, t); const A = at(t), on = 1 - sm(cl01((t - 7.6) / 1.4)), hand = 0.55 + 0.45 * sm(cl01((t - 30) / 4));      // the bus shakes it while it is aboard; a hand holds it, more so behind him on foot
+      const e = 0.06, lo = Math.max(t < CUT ? 0 : CUT, t - e), hi = Math.min(t < CUT ? CUT - 1e-4 : END, t + e), rate = hi > lo ? turn(at(hi).yaw, at(lo).yaw) / (hi - lo) : 0;
+      yaw.position.set(A.p[0], A.p[1] + on * (0.004 * Math.sin(t * 37) + 0.0025 * Math.sin(t * 23.1)) + (t > 29 && t < 42 ? 0.010 * sm(cl01((t - 29) / 2)) * (1 - sm(cl01((t - 40.5) / 1.5))) * Math.sin(t * 2 * Math.PI / 0.526) : 0), A.p[2]);
+      yaw.rotation.y = A.yaw + hand * (0.0036 * Math.sin(t * 0.83) + 0.0021 * Math.sin(t * 1.97 + 1.3));
+      pitch.rotation.x = A.pitch + hand * (0.0030 * Math.sin(t * 1.07 + 0.4) + 0.0016 * Math.sin(t * 2.31));
+      camera.rotation.z = Math.max(-0.04, Math.min(0.04, rate * 0.075)) * sm(cl01((t - 9) / 2)) * (1 - sm(cl01((t - 30) / 3)));      // and in the air it leans into its turn, two degrees at most
+      if (Math.abs(camera.fov - A.fov) > 1e-3) { camera.fov = A.fov; camera.updateProjectionMatrix(); }
     }, rawK);
-    fade(0.3, 1.7, 1, 0);
-    sfx(0.0, 'busride', 0.7); sfxFade(7.6, 8.3, 'busride');
-    sfx(1.0, 'z3pro6');                                // 3.69 → 4.69
-    sfx(3.5, 'busbell', 0.5);                          // someone's for the stop
+    step(END, () => { camera.rotation.z = 0; if (camera.fov !== FOV0) { camera.fov = FOV0; camera.updateProjectionMatrix(); } });      // (under the black)
+
+    fade(0, 0, 1, 1); fade(0.3, 1.7, 1, 0);
+    sfx(0.2, 'e3film3', 0.8);
+    // the bus
+    sfx(0.0, 'busride', 0.7); sfxFade(7.6, 9.2, 'busride');
+    sfx(1.2, 'z3pro6');                                // 3.69 → 4.89
+    sfx(3.5, 'busbell', 0.5);                          // his for the stop
     sfx(3.9, 'busbrake', 0.55);                        // its squeal, then the air at the stop
     sfx(7.25, 'busdoor', 0.6);
-    fade(7.75, CUT1, 0, 1);
-    sfx(8.25, 'cardtap', 0.45);                        // his card on the reader, stepping down (in the dark)
-
-    /* 2 · OFF AT THE STOP (8.6 – 15.2): a few steps back from the kerb past the shelter's end, 2.7 m off the bus's side
-       — its doors shut, it pulls away and its rear slides out of the frame like a curtain, and there across the road is
-       the mall; his eyes go up to its name. (v21.19: the first cut stood him at its door, 0.9 m off its glass, and the
-       whole picture was the inside of a bus window; at x 17.2 a desktop's frame caught the shelter roof's end, 1.4 m to
-       his left, as a dark wedge over the name — 3.0 m clear of it now, outside even a desktop's 49°) */
-    const P2 = M(18.8, 1.66, 19.6), BUSR = M(16.6, 1.6, 16.9), NAME = M(14.0, 11.6, -0.1);
-    tr(CUT1, CUT2, (k, t) => { if (t <= CUT2) put(P2, mix(BUSR, NAME, sm(cl01((t - 11.9) / 2.9)))); }, rawK);
-    fade(8.6, 9.2, 1, 0);
-    sfx(8.45, 'estatemorn', 0.9);                      // the street (its 20.0 s outlast it: down with the picture at OUT)
-    /* (v21.20: and only once — the second cue, at 28.45, picked up the first's end for a street that ran to 35.2,
-       and now it would start in the corridor) */
-    sfx(9.3, 'busdoorshut', 0.55);
-    sfx(10.0, 'busaway', 0.7);
-    sfx(12.6, 'z3pro0');                               // 4.24 → 16.84
-    fade(14.85, CUT2, 0, 1);
-
-    /* 3 · OVER THE ZEBRA (15.2 – 18.2): at its kerb, a look right at the cars waiting for him (the far lanes run
-       west: they come from his right), and his first steps onto it; a dip, and he is across. (v21.20: the walk over
-       was the Hat Yai line's, 7.8 s of zebra under it, and without the line it is a look, two steps and the cut. The
-       walk starts only when the look is back, so his heading never jumps, and on the look's own pitch — v21.19's
-       snapped 3° there) */
-    const K0 = M(0.1, 1.62, 17.9), K1 = M(0.1, 1.62, 5.4), REST3 = M(0.1, 1.9, 2.0);
-    tr(CUT2, 16.6, (k, t) => {
-      if (t > 16.6) return;
-      const kr = sm(cl01((t - 15.55) / 0.5)) - sm(cl01((t - 16.1) / 0.5));
-      put(K0, mix(REST3, M(9.0, 1.1, 13.0), kr));
-    }, rawK);
-    fade(15.5, 16.0, 1, 0);
-    /* (2.6 m of it, so its footfalls end under the dip, the last in the dark; its track owns his feet and his
-       heading until the reveal's, pushed later, takes the lens) */
-    walkRoute(api, [K0, M(0.1, 1.62, 15.3)], 16.6, 1.6);
-    pitchTo(16.6, 17.4, Math.atan2(REST3.y - K0.y, K0.z - REST3.z), -0.03, smoothK);
-    fade(17.85, CUT3, 0, 1);
-
-    /* 4 · THE REVEAL (18.2 – 28.0): from the kerb, on the shops under the canopy, the lens leaves his eyes, rises and
-       draws back over Beach Road until the WHOLE building stands in the frame. Where it stops is SOLVED, not chosen
-       (the roar film's fitD): the building's corners — the podium's foot and its name's line, the top terraces and the
-       houses on the roof — and the distance back along a line from the north-east at which every one of them is inside
-       THIS screen's frame (the letterbox's 22 % off its height, a margin each way). A screen too narrow for 94 m at
-       any distance the sky allows (a phone: a third of a desktop's width) frames the whole HEIGHT and pans along its
-       length instead — "panning and zooming out" both ways */
-    const VT = Math.tan(camera.fov * Math.PI / 360), HX = VT * camera.aspect * 0.86, HY = VT * 0.78 * 0.9;
-    const unit = (x, y, z) => { const l = Math.hypot(x, y, z) || 1; return { x: x / l, y: y / l, z: z / l }; };
-    const fitD = (T, f, pts) => {
-      const h = Math.hypot(f.x, f.z) || 1, r = { x: -f.z / h, z: f.x / h };
-      const v = { x: -r.z * f.y, y: r.z * f.x - r.x * f.z, z: r.x * f.y };
-      let D = 0;
-      for (const p of pts) {
-        const qx = p.x - T.x, qy = p.y - T.y, qz = p.z - T.z;
-        const x = qx * r.x + qz * r.z, y = qx * v.x + qy * v.y + qz * v.z, z = qx * f.x + qy * f.y + qz * f.z;
-        D = Math.max(D, Math.abs(x) / HX - z, Math.abs(y) / HY - z);
-      }
-      return D;
-    };
-    const G = F.GM, T = M((G.x0 + G.x1) / 2, 27, -10);
-    const corners = [[G.x0, 0, 4.0], [G.x1, 0, 4.0], [G.x0, 9.9, 0.3], [G.x1, 9.9, 0.3], [G.x0, 54.4, -20.6], [G.x1, 54.4, -20.6],
-                     [-46, 56.4, -28.9], [14, 56.4, -28.9]].map(([x, y, z]) => M(x, y, z));
-    const dirAt = (a, e) => unit(-Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e));   // a: from straight on, toward the west
-    let f = dirAt(0.32, 0.2), D = fitD(T, f, corners) * 1.03, pan = null;
-    if (D > 78) {
-      f = dirAt(0.08, 0.24);
-      D = fitD(T, f, corners.map(p => ({ x: T.x, y: p.y, z: p.z }))) * 1.06;
-      pan = { a: M(16, 27, -10), b: M(-50, 27, -10) };
-    }
-    const CR = { x: T.x - f.x * D, y: T.y - f.y * D, z: T.z - f.z * D }, S1 = M(0.6, 2.4, 0.2);
-    tr(CUT3, OUT, (k, t) => {
-      if (t > OUT) return;
-      const u = sm(cl01((t - 19.0) / 6.0)), uy = sm(cl01((t - 19.0) / 4.6));
-      const p = { x: K1.x + (CR.x - K1.x) * u, y: K1.y + (CR.y - K1.y) * uy, z: K1.z + (CR.z - K1.z) * u };
-      let q = mix(S1, pan ? pan.a : T, sm(cl01((t - 19.2) / 5.2)));
-      if (pan) q = mix(q, pan.b, sm(cl01((t - 24.2) / 3.6)));
-      else { const d = 3.0 * sm(cl01((t - 24.2) / 3.6)); p.x -= d; q = { x: q.x - d, y: q.y, z: q.z }; }   // and a slow drift along it
-      put(p, q);
-    }, rawK);
-    fade(18.3, 18.8, 1, 0);                            // (v21.20: out of the dip, on the far kerb — it came straight off the walk)
-    sfx(23.2, 'z3pro3');                               // 4.0 → 27.2
-    fade(27.4, OUT, 0, 1);
-    sfxFade(27.4, OUT, 'estatemorn');
-
-    /* 5 · THE CORRIDOR (28.0 – 37.3): World A's own, walked from its east end to the shop's glass, a man coming the
-       other way on the far side (his walk on the film's clock, so a seek finds him where the shot wants him) */
-    step(OUT, () => { daylight(null); });
-    /* (a track is applied on every frame after its start with the RAW film
-       time, so past the shot's end (37.3 now) this one kept holding him and walking him on — he
-       was frozen out of sight for the whole of play) */
-    tr(OUT, 37.3, (k, t) => { if (t <= 37.3) F.passerTo(-1.6 + 1.3 * (t - OUT), 3.95, Math.PI / 2); }, rawK);
-    /* (the walk's own track from the cut itself: a passed track holds its last value, so a walk starting later would
-       leave the lens at the mall's end for those frames — out at x 300 with its pocket already put away) */
-    /* (it ends in the doorway's middle, close to the glass: at (0.62, 1.12) it stood on the door's right mullion's
-       line and the held picture was cut in half by the bar 1.1 m off — VF-2/GF-8. From here both mullions are ~34°
-       off the middle, outside a phone's frame. And it comes in STRAIGHT, through the middle of the right leaf: the
-       last stretch used to run on the line of the door's MIDDLE bar (x 0), so for the walk's last second that bar
-       stood in the centre of a phone's frame, half a metre off (the v21.1 photographs). Square on, the two bars
-       slide out to either side as he comes in. 1.77 m/s keeps the hold where it was, 36.1 → 36.9) */
-    const W = walkRoute(api, [{ x: 12.4, z: 2.05 }, { x: 1.2, z: 2.05 }, { x: 0.31, z: 1.55 }, { x: 0.31, z: 0.45 }], OUT, 1.77);
-    pitchTo(OUT, OUT + 0.4, 0.03, 0.03, rawK);
-    const inLook = faceFrom(0.31, 0.45, 0.05, -6.69);   // through the glass, onto the altar at the back
-    yawTo(W.end - 0.3, W.end + 0.5, W.head, inLook, smoothK);
-    pitchTo(W.end - 0.5, W.end + 0.4, 0.03, -0.05, smoothK);
-    fade(OUT + 0.1, OUT + 0.9, 1, 0);
-    sfx(30.0, 'z3pro4');                              // 6.84 → 36.84
-    fade(36.9, 37.3, 0, 1);
-
-    // 6 · INSIDE (37.3 – 46.3): the bell over the door, two steps in, the owner looking up from his counter
-    step(37.3, () => { F.passerFree(); });
-    sfx(37.25, 'shopbell', 0.8);
-    const IN0 = { x: 0.1, y: 1.62, z: -0.25 }, IN1 = { x: -0.18, y: 1.62, z: -0.95 };
-    const toOwn = faceFrom(IN1.x, IN1.z, F.OWN.x, F.OWN.z), toAlt = faceFrom(IN1.x, IN1.z, 0.05, -6.69);
-    tr(37.3, 39.0, (k) => { yaw.position.set(IN0.x + (IN1.x - IN0.x) * k, IN0.y + 0.012 * Math.sin(k * Math.PI * 2), IN0.z + (IN1.z - IN0.z) * k); }, smoothK);
-    sfx(37.65, 'step', 0.7); sfx(38.25, 'step', 0.7);
-    yawTo(37.3, 39.0, toOwn + 0.2, toOwn, smoothK);
-    pitchTo(37.3, 39.0, -0.02, -0.06, smoothK);
-    fade(37.35, 38.0, 1, 0);
-    step(37.8, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
-    step(38.6, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
-    /* v21.7: the film's last line, Chad's own words. Its first half is said on the owner; in its pause (the take's
-       1.08 s between "chanting..." at 41.42 and "but" at 42.50) the lens turns to the altar at the back, where it will
-       happen, and arrives on "...something else happened..."; a beat on the altar in silence, then the black */
-    sfx(39.0, 'z3pro5');                              // 4.80 → 43.80
-    yawTo(41.4, 43.6, toOwn, toAlt, smoothK);
-    pitchTo(41.4, 43.6, -0.06, 0.02, smoothK);
-    fade(44.5, 46.1, 0, 1);
-    sfxFade(44.3, 46.1, 'e3film3');
-    tr(46.1, 46.3, () => {}, rawK);                   // the film's length (its last steps run inside it)
-    step(46.2, () => { handsRoot.visible = true; });
+    sfx(9.0, 'cardtap', 0.35);                         // his card on the reader, stepping down: behind us now
+    // the street: its bed is a loop of 20.04 s, and its second time begins where the first one ends
+    sfx(8.3, 'estatemorn', 0.9); sfx(28.34, 'estatemorn', 0.9); sfxFade(CUT - 0.5, CUT + 1.2, 'estatemorn');
+    sfx(10.1, 'z3pro0');                               // 4.24 → 14.34: on its name
+    sfx(12.3, 'busdoorshut', 0.4); sfx(13.0, 'busaway', 0.55);
+    sfx(25.3, 'z3pro3');                               // 4.0 → 29.3: as it comes down to him
+    for (let t = 28.9; t < 41.6; t += 0.526) { const on = +t.toFixed(2); sfx(on, 'step', on < 30 ? 0.3 : on < 31.5 ? 0.45 : 0.62); }      // his feet, as the lens is near enough to hear them
+    step(CUT, () => { daylight(null); });
+    sfx(34.3, 'z3pro4');                               // 6.84 → 41.14
+    // the shop
+    sfx(43.35, 'shopbell', 0.8);
+    step(43.9, () => { F.passerFree(); });
+    step(44.2, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
+    step(45.0, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
+    /* (v21.7: the last line is Chad's own words. Its first half is said on the owner; in its pause, 2.42 to 3.5 s into the take, the lens goes on to the altar at the back, where it will happen, and arrives on "...something else happened...") */
+    sfx(45.6, 'z3pro5');                              // 4.80 → 50.4
+    fade(51.5, 53.0, 0, 1);
+    sfxFade(51.3, 53.1, 'e3film3');
+    tr(53.1, END, () => {}, rawK);                    // the film's length (its last steps run inside it)
+    step(53.3, () => { handsRoot.visible = true; F.himOff(); });
     c.keepFade = true;
     c.endFade = 1;
   }

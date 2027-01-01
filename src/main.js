@@ -23,7 +23,7 @@ import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EV
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 import { mumOf } from './people/mum.mjs';      // v35.0: MA, MADE NEW, for chapters 2 and 5 (R356)
-import { himselfOf, skinOf as HIMSKIN, BODY as HIMBODY, SELF as HIMSELF_ } from './people/himself.mjs';      // v35.0: MASTER ZAVIER IN THE PICTURE of a film shot out of his own eyes (R291)
+import { himselfOf, skinOf as HIMSKIN, BODY as HIMBODY, SELF as HIMSELF_, clipNamed as HIMCLIP } from './people/himself.mjs';      // v35.0: MASTER ZAVIER IN THE PICTURE of a film shot out of his own eyes (R291)
 import MODEL_CREDITS from './props/credits.json';
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
    ship at full detail (every triangle of the scan, "ALL amulets must always
@@ -2500,6 +2500,7 @@ function plantTrees(parent, spots, opts = {}) {
         mat.fog = opts.fog !== false;
         if (tint) mat.color = mat.color ? mat.color.clone().multiply(tint) : tint.clone();
         if (opts.roughness !== undefined) mat.roughness = opts.roughness;
+        if (opts.leafGives !== undefined && part.leaf && mat.specularColor) { mat.ior = 1.5; mat.specularColor.setScalar(opts.leafGives / 0.04); }      // (v35.0, `leafGives`: how much of the sky a leaf gives back, 0.04 a real one's. His first tree's file came from another kind of paint and says 0.18: seen from its shaded side under a strong sky its crown was blue-grey. Never given: as it was)
         if (part.leaf) { mat.side = THREE.DoubleSide; if (!(mat.alphaTest > 0)) mat.alphaTest = 0.45; mat.transparent = false; mat.depthWrite = true; }
         // a crown is nothing but grazing angles; without this the far leaves crawl
         /* v15: set once — the map is the kit's, SHARED by every stand, and
@@ -15167,7 +15168,7 @@ const PROPS = ownDice(propsLib)(THREE, { scene, low: LOW, gl: renderer, whole: (
 placeNow = () => PLACE.told.at;
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
-  lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K), himself: Object.assign((T, K) => himselfOf(T, FACES, K), { body: HIMBODY, self: HIMSELF_, skin: HIMSKIN }), mum: mumOf({ GLTFLoader: GLTFLoaderMO, bytes: (k) => assetBytes(k), has: (k) => !!ASSET_MAP[k], rescue: (g, B) => rescueTextures(g, B), camera, low: LOW }) },      // v35.0 (seams 112, 121; himself: the hundred-and-twenty-second)
+  lib: { people: (T, K) => PEOPLE.people(T, K), light: (T, K) => LIGHT.light(T, K), himself: Object.assign((T, K) => himselfOf(T, FACES, K), { body: HIMBODY, self: HIMSELF_, skin: HIMSKIN, clip: HIMCLIP }), mum: mumOf({ GLTFLoader: GLTFLoaderMO, bytes: (k) => assetBytes(k), has: (k) => !!ASSET_MAP[k], rescue: (g, B) => rescueTextures(g, B), camera, low: LOW }) },      // v35.0 (seams 112, 121; himself: the hundred-and-twenty-second)
   THREE, GLTFLoader: GLTFLoaderMO, cloneSkinned, scene, camera, yaw, pitch, LOW,   // v8.7: `pitch` so a chapter may level the lens as well as turn it
   kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
   plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed

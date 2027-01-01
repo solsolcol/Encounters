@@ -582,7 +582,7 @@
         // the opening film (CP9; v21.2: one pocket, Golden Mile Complex): its light, the bus, the man in the corridor
         FM, FILM_MORN, OWN,
         pockets(on) {
-          filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 420 : 0);      // (v35.0: over Beach Road the town is seen to its edge)
+          filmG.visible = !!on; if (ctx.kit && ctx.kit.far) ctx.kit.far(on ? 520 : 0);      // (v35.0: over Beach Road the town is seen to its edge; 520: from as far back as the lens goes the sky's far side is 470 m off: at 420 it was cut, a round hole in the sky behind the roof, R398)
           if (on) streetTidy();                                           // (v35.0: what lands late of the drawn street goes behind the modelled one)
           for (const w of mallWalkers) w.r.group.visible = !!on;          // v21.15: their clocks stop with the pocket
           for (const r of mallSitters) r.group.visible = !!on;
@@ -593,12 +593,15 @@
           for (const c of mallCars) { const x = carX(c, t); c.car.position.x = x; c.car.visible = x > c.lo && x < c.hi; }
           for (const w of mallWalkers) { w.r.group.position.x = w.x0 + w.v * t; w.r.group.position.z = w.z; }
         },
+        HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
         /* v21.19: the bus he rides in on, by the film's clock (busRideX); its glass a passenger's window while he is
            in it (to 8.2), and a bus's tinted glass from the street after */
         busAt: busRideX,
         busRide(t) {
           const x = busRideX(t); mallBusG.visible = x > -150; mallBusG.position.set(x, 0, RIDE.z); mallBusG.rotation.y = 0;
-          const g = mallBusG.userData.glass; if (g) g.opacity = t < 8.2 ? 0.3 : 0.62;
+          const g = mallBusG.userData.glass; if (g) g.opacity = t < 9.9 ? 0.3 : 0.62;
+          if (!busPanes.length) mallBusG.traverse(q => { const m = q.material; if (m && /^place:(inn|out)$/.test(m.name) && !busPanes.some(p => p[0] === m)) busPanes.push([m, m.opacity]); });
+          for (const [m, o] of busPanes) m.opacity = o * (t > 7.2 && t < 9.9 ? 1 - 0.96 * cl01((t - 7.2) / 1.8) : 1);      // (R398: its glass clears as the lens comes up to it, so that nothing jumps when the lens is through)
         },
         GM,
         passerTo(x, z, ry) { passerHeld = true; passer.group.position.set(x, 0, z); passer.group.rotation.y = ry; },

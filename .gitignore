@@ -197,3 +197,5 @@ masters/v35.0/src/**/*.lock
 # (chapter 1's offerings as they came from Meshy: on the sources branch, tools/srcbackup.py)
 masters/up/ch1/deck/src/*.glb
 masters/up/ch1/deck/src/*.png
+masters/up/e3c2/court/src/*.glb
+masters/up/e3c2/court/src/*.png

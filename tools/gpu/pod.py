@@ -16,10 +16,14 @@ def me(): return ask('query { myself { clientBalance currentSpendPerHr pods { id
 def st(): return json.load(open(ST)) if os.path.exists(ST) else None
 def door(way, data=None, t=95, tries=5, **q):
     s = st() or sys.exit('no machine is on'); u = f"https://{s['id']}-8888.proxy.runpod.net{way}" + ('?' + urllib.parse.urlencode(q) if q else '')
-    for k in range(tries):
+    k, t0 = -1, time.time()
+    while True:
+        k += 1
         try: return urllib.request.urlopen(urllib.request.Request(u, data, {'x-key': s['key'], 'user-agent': 'Mozilla/5.0 encounters', 'content-type': 'application/octet-stream'}), timeout=t).read()
         except Exception as e:
-            if getattr(e, 'code', 0) == 404: sys.exit('the rented card is off (pod.py bal says what is left)')
+            if getattr(e, 'code', 0) == 404:      # (nobody at the door: off, or still setting itself up. 1 Jan 2027: a card three minutes old was called off, and the work sent to it ran into nothing)
+                if time.time() - t0 < 480 and any(p['id'] == s['id'] and p['desiredStatus'] == 'RUNNING' for p in me()['pods']): time.sleep(8); k = -1; continue
+                sys.exit('the rented card is off (pod.py bal says what is left)')
             if getattr(e, 'code', 0) in (403,) or k == tries - 1: raise
             time.sleep(2 + 2 * k)
 def main():

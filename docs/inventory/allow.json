@@ -617,6 +617,22 @@
   {
    "what": "space empty now: 0.6 x 1.4 x 0.6 m round 2.5, 1.1, 2.3, painted #8d7a66",
    "his": "his R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\") and R323 (\"better to replace them with real models that are better\"), 29 Dec 2026: nobody is gone: the woman eating at the corridor's kitchen, and the man with her, sit at the modelled kitchen's own table before it, a metre and a half from where the old table stood (parts/world_shop.js `dine`); without the modelled corridor they sit where they sat"
+  },
+  {
+   "what": "table gone: SEAT",
+   "his": "his R398 (1 Jan 2027: \"For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done?\"): the opening is shot again on one path; this was a table of the old camera's own places (where the lens sat, stood and stepped), nothing of the place, the words, the sounds or the people"
+  },
+  {
+   "what": "table gone: CR",
+   "his": "his R398 (1 Jan 2027: \"For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done?\"): the opening is shot again on one path; this was a table of the old camera's own places (where the lens sat, stood and stepped), nothing of the place, the words, the sounds or the people"
+  },
+  {
+   "what": "table gone: IN0",
+   "his": "his R398 (1 Jan 2027: \"For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done?\"): the opening is shot again on one path; this was a table of the old camera's own places (where the lens sat, stood and stepped), nothing of the place, the words, the sounds or the people"
+  },
+  {
+   "what": "table gone: IN1",
+   "his": "his R398 (1 Jan 2027: \"For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done?\"): the opening is shot again on one path; this was a table of the old camera's own places (where the lens sat, stood and stepped), nothing of the place, the words, the sounds or the people"
   }
  ],
  "ch2": [

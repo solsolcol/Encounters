@@ -1,0 +1,10 @@
+{
+ "_": "A film whose cameras Chad asked to have changed, in his own words (the one exception to R307, \"his cameras are his\"): his.mjs holds such a film against its new cameras (docs/lens/his/asked/<chapter>.json.gz), kept from the build he was shown, so that from then on it cannot move by accident either. A row is written only from a message of his that asks for that film's cameras; `cuts`: where the new film cuts.",
+ "e3c3/intro": {
+  "by": "R398, 1 Jan 2027",
+  "words": "For the golden mile chapter intro cutscene, the cutscene camera movements on both mobile and desktop is pretty clunky, abrupt, awkward. Can you improve it or revamp it, so that it better shows off all the work we've done? The entire street, surroundings, buildings, bus, bus interior, and everything. But it should still have a proper cinematic and storytelling flow and purpose to the cutscene and camera movements. Do you get it?",
+  "cuts": [
+   33.4
+  ]
+ }
+}

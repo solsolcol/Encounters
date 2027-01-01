@@ -37,18 +37,19 @@
     /* v21.19 · the bus he comes in on: the day bus, his row (the right-hand side, its −z, a row behind the middle door)
        kept empty of the passengers the builder seats. He rides INSIDE it, so its glass is drawn from both sides (from
        within, a one-sided pane is no pane at all — the first photographs read as standing in the road) */
-    const mallBusG = makeBus(MALLX, true, s => Math.abs(s.x - 0.64) < 0.4 && s.z < 0);
+    const mallBusG = makeBus(MALLX, true, s => Math.abs(s.x - 0.64) < 0.4 && s.z < 0);      // (his: R398 sits him in it)
     { const gm = mallBusG.userData.glass; if (gm) { gm.side = THREE.DoubleSide; gm.needsUpdate = true; } }
     /* where it is at the film's time t: westbound in the kerb lane at 9 m/s, braking at 1.6 m/s² to stand at the stop
        with its front door at the pole (x 13: the door 5.2 m ahead of its middle) at 7.0, its doors open; at 10.0 it
        pulls away at 1.4 m/s² to 11 m/s. A function of t — a seek and a skip find it where it was */
-    const RIDE = { at: 13.0, z: 15.68, v0: 9.0, a: 1.6, stop: 7.0, go: 10.0, ag: 1.4, vmax: 11.0 };
+    const busPanes = [];
+    const RIDE = { at: 13.0, z: 15.68, v0: 9.0, a: 1.6, stop: 7.0, go: 13.0, ag: 1.4, vmax: 11.0 };      // (1 Jan 2027: it stands three seconds longer, and goes while the lens is up over the road, where it is seen going)
     /* the zebra's HOLD: from when he comes to its kerb to when he is across; a waiting car's middle stands `line`
        from the zebra's middle (its stripes reach 1.7 m, then a 1.5 m gap, then half a car), the next `gap` behind.
        (v21.20: across = the cut that puts him on the far kerb, 18.2, and the cars go a beat after it, as the lens
        starts to rise — 25.6 when he walked all of it. Every car that waits has stopped before it goes: the last to
        stop, second in its lane's queue, stops at 18.74; a car that would stop after 18.9 drives on) */
-    const ZEB = { line: 5.35, gap: 6.25, h0: 12.0, h1: 18.9 }, CAR_A = 3.0;
+    const ZEB = { line: 5.35, gap: 6.25, h0: 17.0, h1: 29.0 }, CAR_A = 3.0;      // (1 Jan 2027: he walks all of it now, 20 to 29.5)
     function carX(c, t) {
       if (c.wait === null) return c.x0 + c.dir * c.v * t;
       const db = c.v * c.v / (2 * CAR_A), tb = c.v / CAR_A;
@@ -57,6 +58,29 @@
       if (t < t1 + tb) { const u = t - t1; return c.wait - c.dir * db + c.dir * (c.v * u - 0.5 * CAR_A * u * u); }
       if (t < c.go) return c.wait;
       const u = t - c.go; return c.wait + c.dir * (u < tb ? 0.5 * CAR_A * u * u : 0.5 * CAR_A * tb * tb + c.v * (u - tb));
+    }
+    /* WHERE HE IS in that film at its second t (1 Jan 2027, R398), from his seat in the bus to the shop's glass: one walk at the pace his own recorded walk was walked at (1.306 m/s), his stride where the ground behind him puts it, so a seek and a skip find him where he was. Off at the stop behind the bus's back, along the pavement to the zebra, over it, left along the shops under the canopy; and at `cut` on, at the same step, in the corridor inside, to the glass */
+    const HIMT = { off: 9.9, cut: 33.4, v: 1.306, loop: 4.21053 };
+    function wayBy(P) {      // a walk through these points, [x, z, how round the corner], by the metre
+      const Q = [], add = (x, z) => { const l = Q[Q.length - 1]; if (!l || Math.hypot(x - l[0], z - l[1]) > 1e-4) Q.push([x, z]); };
+      P.forEach((p, i) => { if (!i || i === P.length - 1) { add(p[0], p[1]); return; } const a = P[i - 1], b = P[i + 1], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(p[0] - b[0], p[1] - b[1]), r = Math.min(p[2], la * 0.48, lb * 0.48), A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb]; for (let k = 0; k <= 12; k++) { const u = k / 12, v = 1 - u; add(v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]); } });
+      const L = [0]; for (let i = 1; i < Q.length; i++) L.push(L[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1])); const len = L[L.length - 1];
+      const at = (d) => { d = Math.max(0, Math.min(len, d)); let i = 1; while (i < L.length - 1 && d > L[i]) i++; const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return [Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * u, Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * u]; };
+      return { len, at, ry: (d) => { const a = at(Math.max(0, Math.min(len - 0.3, d - 0.15))), b = at(Math.min(len, Math.max(0.3, d + 0.15))); return Math.atan2(b[0] - a[0], b[1] - a[1]); } };
+    }
+    const WAY_OUT = wayBy([[12.75, 18.75], [0.1, 18.75, 1.2], [0.1, 2.05, 2.2], [-9, 2.05]]), WAY_IN = wayBy([[9.2, 1.95], [0.05, 1.95, 0.7], [-0.45, 1.45, 0.3], [-0.45, 0.86]]);
+    function himWay(t) {      // (the world's metres; `d`: how far he has walked; `go`: how much of a walk it is, 0 standing)
+      const V = HIMT.v; if (t < HIMT.off) return { sit: 1, x: FM.x + busRideX(t) + 0.64, z: FM.z + RIDE.z - 0.88, ry: -Math.PI / 2, d: 0, go: 0 };
+      if (t < HIMT.cut) { const d = V * (t - HIMT.off), p = WAY_OUT.at(d); return { x: FM.x + p[0], z: FM.z + p[1], ry: WAY_OUT.ry(d), d, go: 1 }; }
+      const E = 0.7, D = WAY_IN.len / V + E / 2, u = Math.min(D, t - HIMT.cut), d = u > D - E ? WAY_IN.len - V * (D - u) * (D - u) / (2 * E) : V * u, p = WAY_IN.at(d); return { x: p[0], z: p[1], ry: WAY_IN.ry(d), d: V * (HIMT.cut - HIMT.off) + d, go: u > D - E ? (D - u) / E : 1 };
+    }
+    const _hv = new THREE.Vector3();
+    function himFilm(t) {
+      const R = HIM3.r; if (!R || !R.acts || !R.acts.Sit_Up || !R.ready) return; const H = himWay(t), G = R.group, A = R.acts; G.visible = true; G.position.set(H.x, 0, H.z); G.rotation.y = H.ry;
+      const lay = { Sit_Up: H.sit ? 1 : 0, Walk_Even: H.sit ? 0 : H.go, Rest: H.sit ? 0 : 1 - H.go };
+      for (const n in A) { const a = A[n], w = lay[n] || 0; if (!w) { if (a.isRunning() || a.getEffectiveWeight() > 0) a.stop(); continue; } if (!a.isScheduled()) a.reset().play(); a.enabled = true; a.paused = true; a.setEffectiveWeight(w); a.time = n === 'Sit_Up' ? 0.8 + 0.65 * (1 - Math.cos(t * 0.9)) : n === 'Rest' ? 1.0 : (H.d / HIMT.v) % HIMT.loop; }
+      R.cur = H.sit ? 'Sit_Up' : 'Walk_Even';
+      if (H.sit) { if (HIM3.sitY === undefined && R.hips) { R.mixer.update(0); G.updateMatrixWorld(true); R.hips.getWorldPosition(_hv); HIM3.sitY = mallBusG.userData.pan + 0.10 - _hv.y; } G.position.y = HIM3.sitY || 0; R.look = 1; R.lookAt = R.lookAt || new THREE.Vector3(); R.lookAt.set(H.x - 2.0, G.position.y + 2.0, H.z - 3.4); } else { G.position.y = t < HIMT.cut && H.z > FM.z + 4.9 && H.z < FM.z + 17.1 ? 0 : t < HIMT.cut ? 0.02 : 0; R.look = 0; R.lookAt = null; }
     }
     function busRideX(t) {
       const R = RIDE, db = R.v0 * R.v0 / (2 * R.a), tb = R.stop - R.v0 / R.a;
@@ -224,11 +248,11 @@
 
       // a tour coach in the bay at the kerb (the coaches to Hat Yai leave from here); the rain trees along the kerbs, kept out of his way
       const coachA = makeCoach(MALLX, -18, 6.4);
-      if (plantTrees) treeStands.push(plantTrees(MALLX, [[-24, 19.5], [-4, 20.4], [52, 20.2], [-40, 4.0], [-10, 4.0], [44, 3.8]].map(([x, z], i) => ({ x, y: 0, z, h: 7 + (i % 2) * 2, ...GREEN(i) })), { seed: 33, tint: DAYT, lowKeep: 0.7 }));
+      if (plantTrees) treeStands.push(plantTrees(MALLX, [[-24, 19.5], [-4, 20.4], [52, 20.2], [-40, 4.0], [-10, 4.0], [44, 3.8]].map(([x, z], i) => ({ x, y: 0, z, h: 7 + (i % 2) * 2, ...GREEN(i) })), { seed: 33, tint: DAYT, leafGives: 0.04, lowKeep: 0.7 }));
       /* (v35.0, R321: the street has its green: along the far pavement and the lawns behind it, and round the towers' feet) */
-      if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [[-70, 27], [-54, 31], [-36, 28], [-17, 33], [4, 29], [22, 34], [40, 28], [58, 32], [-76, -14], [-88, -24], [-73, -30], [-100, -12], [-116, -26], [-84, -40]].map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 4) * 1.3, ...GREEN(i) })), { seed: 219, tint: DAYT, lowKeep: 0.55 }));
+      if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [[-70, 27], [-54, 31], [-36, 28], [-17, 33], [4, 29], [22, 34], [40, 28], [58, 32], [-76, -14], [-88, -24], [-73, -30], [-100, -12], [-116, -26], [-84, -40]].map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 4) * 1.3, ...GREEN(i) })), { seed: 219, tint: DAYT, leafGives: 0.04, lowKeep: 0.55 }));
       /* the estate's trees across the road (masters/up/e3c3/street/set.py TREES: their shade lies there already); a phone's frame never reaches them */
-      if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [...Array.from({ length: 11 }, (_, i) => [-196 + i * 13, 26, 9.2 + (i * 7 % 4) * 0.8]), ...[30, 45, 60, 76].map(x => [x, 26, 9.6]), ...[-187.5, -162.5, -137.5, -112.5, -87.5, 41.5, 66.5].flatMap(c => [[c, 31.7, 7.6], [c, 44.3, 7.6]])].map(([x, z, h], i) => ({ x, y: 0, z, h, ...GREEN(i) })), { seed: 331, tint: DAYT, lowKeep: 0 }));
+      if (plantTrees && DAYT !== 0x8a9a7a) treeStands.push(plantTrees(MALLX, [...Array.from({ length: 11 }, (_, i) => [-196 + i * 13, 26, 9.2 + (i * 7 % 4) * 0.8]), ...[30, 45, 60, 76].map(x => [x, 26, 9.6]), ...[-187.5, -162.5, -137.5, -112.5, -87.5, 41.5, 66.5].flatMap(c => [[c, 31.7, 7.6], [c, 44.3, 7.6]])].map(([x, z, h], i) => ({ x, y: 0, z, h, ...GREEN(i) })), { seed: 331, tint: DAYT, leafGives: 0.04, lowKeep: 0 }));
       /* (and past them the town goes on: blocks and trees where the ground ran out against the sky, seen from the reveal's height on a wide screen) */
       if (ctx.props && ctx.props.far && ctx.props.place && ctx.kit && ctx.kit.far) {
         const gr = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), new THREE.MeshBasicMaterial({ color: 0x8b9a63, fog: false })); gr.rotation.x = -Math.PI / 2; gr.position.set(0, -0.45, 0); gr.userData.stay = 1; gr.name = 'far:ground'; MALLX.add(gr);
@@ -301,14 +325,14 @@
           }
           const I = instAt(new THREE.IcosahedronGeometry(0.42, 1), fStd({ color: 0xffffff, roughness: 0.85 }), sh);
           const GR = [0x4a7838, 0x5e8a3e, 0x3c6a34, 0x6a8e44].map(c => new THREE.Color(c));
-          sh.forEach((_, k) => I.setColorAt(k, GR[(R() * GR.length) | 0])); I.instanceColor.needsUpdate = true; I.userData.stay = 1; if (ctx.props) { const q = ctx.props.clumps(I, { fog: false, tint: 0xd6f5b0, high: 1.35, seed: 17 }); if (q) q.then(L => { for (const o of L || []) o.userData.stay = 1; }); } }
+          sh.forEach((_, k) => I.setColorAt(k, GR[(R() * GR.length) | 0])); I.instanceColor.needsUpdate = true; I.userData.stay = 1; if (ctx.props) { const q = ctx.props.clumps(I, { fog: false, tint: 0xd6f5b0, high: 1.35, above: true, seed: 17 }); if (q) q.then(L => { for (const o of L || []) o.userData.stay = 1; }); } }
 
         // ---- the zebra's beacons: amber globes on black-and-white poles, both kerbs and the refuge
         { const g = new THREE.Group(); MALLX.add(g);
           const poleM = fStd({ map: tex(makeBeaconPole(THREE, cnv)), roughness: 0.6 }), globeM = fBasic({ color: 0xffb02a });
           for (const [x, z, y0] of [[-ZX - 0.45, 4.6, 0], [ZX + 0.45, 4.6, 0], [-ZX - 0.45, 17.4, 0], [ZX + 0.45, 17.4, 0], [-ZX - 1.15, MEDZ, 0.16], [ZX + 1.15, MEDZ, 0.16]]) {
             cyl(0.05, 0.055, 2.7, x, y0 + 1.35, z, poleM, 10, g);
-            const gl = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), globeM); gl.position.set(x, y0 + 2.86, z); g.add(gl);
+            const gl = new THREE.Mesh(new THREE.SphereGeometry(0.17, 36, 24), globeM); gl.position.set(x, y0 + 2.86, z); g.add(gl);
           }
           merged(g); }
 
@@ -441,12 +465,13 @@
               MALLX.add(car); mallCars.push({ car, x0: c.x0, dir: c.dir, v: c.v, wait: c.wait, go: c.go, lo: BR.x0 + 4, hi: BR.x1 - 4 });
             });
           /* (v35.0, Chad's R332, R333: "Consider if your props all fit the singapore context": what drives by is what drives here: a taxi in our yellow at the crossing, the green double-decker, ordinary cars in the colours they are; each stands in the old one's place and goes where it goes) */
-          if (ctx.props && ctx.props.stood) { const K = { '-60': 'sedan', '-140': 'mpv', '-170': 'hatch', '-260': 'dd', '-380': 'compact', 120: 'taxi', 160: 'sedan', 190: 'suv', 330: 'van', 215: 'wagon', 400: 'taxi' }; mallCars.forEach((c) => { const k = K[c.x0] || 'sedan', f = 'ph_car' + k, q = ctx.props.dress(c.car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(R => { const L = (R || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { ctx.props.stood(m, { sun: FILM_MORN.key.slice(2), gain: 0.8, env: 'ph_gmcenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); } if (k === 'dd') c.car.userData.shade = { x: 6.5, z: 1.7, h: 4.4, box: [11.9, 4.3, 2.5] }; ctx.props.aside([c.car]); }); }); }
+          if (ctx.props && ctx.props.stood) { const K = { '-60': 'sedan', '-140': 'mpv', '-170': 'hatch', '-260': 'compact', '-380': 'sedan', 120: 'taxi', 160: 'dd', 190: 'suv', 330: 'van', 215: 'wagon', 400: 'taxi' }; mallCars.forEach((c) => { const k = K[c.x0] || 'sedan', f = 'ph_car' + k, q = ctx.props.dress(c.car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(R => { const L = (R || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { ctx.props.stood(m, { sun: FILM_MORN.key.slice(2), gain: 0.8, env: 'ph_gmcenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); } if (k === 'dd') c.car.userData.shade = { x: 6.5, z: 1.7, h: 4.4, box: [11.9, 4.3, 2.5] }; ctx.props.aside([c.car]); }); }); }
         }).catch(e => { if (ctx.loadFail) ctx.loadFail('cars', e); else console.warn('e3c3: the film\'s cars did not load', e); });
 
         // ---- the people: two walking (on the film's clock), a woman on her suitcase by the coaches, an auntie at the stop
         const noCast = (r) => r.model.traverse(o => { if (o.isMesh) o.castShadow = false; });
         /* (their take runs at the rate their glide asks of it — the stride the take is drawn with — so no foot skates) */
+        if (ctx.lib && ctx.lib.himself && ctx.lib.himself.clip) HIM3.r = mkRig('p55zav', { parent: world, x: 0, z: 0, ry: 0, height: 1.765, idle: 'Walk_Even', then: (r) => { r.group.name = 'himself'; r.group.visible = false; r.look = 0; r.acts.Sit_Up = r.mixer.clipAction(ctx.lib.himself.clip(THREE, 'Sit_Up')); r.model.traverse(o => { if (!o.isMesh) return; o.castShadow = false; for (const m of [].concat(o.material)) { m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0; } }); } });      // (MASTER ZAVIER in his own opening: R398. Cloth, skin and hair that give back no shine: R288)
         mallWalkers.push({ r: mkRig('botak', { parent: MALLX, x: 1.5, z: 4.15, ry: Math.PI / 2, height: 1.72, idle: 'Walking', rate: 1.25 / (WALK_NAT * 1.72), then: noCast }), x0: 1.5, z: 4.15, v: 1.25 });
         mallWalkers.push({ r: mkRig('staffman', { parent: MALLX, x: 21, z: 21.4, ry: -Math.PI / 2, height: 1.73, idle: 'Walking', rate: 1.3 / (WALK_NAT * 1.73), then: noCast }), x0: 21, z: 21.4, v: -1.3 });
         const SEATS_F = [{ key: 'sitwoman', x: -26.0, z: 4.0, ry: 0, o: { height: 1.2, idle: WIFE_SIT }, seat: 'case' },
@@ -486,7 +511,7 @@
         if (ctx.props && ctx.props.place) { const riders = (o) => { let sk = !!o.userData.stay; o.traverse(q => { if (q.isSkinnedMesh) sk = true; }); return sk; }; ctx.props.place(mallBusG, 'ph_sgbus', { light: ['ph_sgbusa'], shade: 'ph_sgbuss', env: 'ph_gmcenv', sun: SUNWAY, gain: GAIN, power: POWER, top: 1.7 * LIFT, lamp: 1.0, still: false, with: () => mallBusG.children.filter(o => !riders(o)) }); }
         /* THE SUN ON BEACH ROAD (v35.0, Chad's R316, R319: "too bare and flat"): where his own light for this morning stands (FILM_MORN's key); every pole, rail, tree, sign, car and passer-by throws a shade, the bus the shade of a bus */
         if (ctx.props && ctx.props.sun) { mallBusG.userData.shade = { x: 6.5, z: 1.7, h: 3.3, box: [12.0, 2.95, 2.5] }; const of = (c) => { c.userData.shade = c.userData.shade || { x: 2.5, z: 1.2, h: 1.6 }; return c; };
-          ctx.props.sun(MALLX, { way: FILM_MORN.key.slice(2), dark: street ? 0.46 : 0.40, fog: true, folk: true, men: () => [mallBusG, ...mallCars.filter(c => c.car.visible && Math.abs(c.car.position.x) < 42).map(c => of(c.car)), ...mallWalkers.map(w => w.r.group)], skip: (o) => !!street || o.position.z > 26 || mallCars.some(c => c.car === o),      // (the tall ones across the road would put all of it in their shade)
+          ctx.props.sun(MALLX, { way: FILM_MORN.key.slice(2), dark: street ? 0.46 : 0.40, fog: true, folk: true, men: () => [mallBusG, ...(HIM3.r && HIM3.r.ready ? [HIM3.r.group] : []), ...mallCars.filter(c => c.car.visible && Math.abs(c.car.position.x) < 42).map(c => of(c.car)), ...mallWalkers.map(w => w.r.group)], skip: (o) => !!street || o.position.z > 26 || mallCars.some(c => c.car === o),      // (the tall ones across the road would put all of it in their shade)
             on: [{ at: [-36, 0.012, -3], u: [36, 0, 0], v: [0, 0, 28], px: 2048, edge: 0.0, soft: 0.26 }, { at: [0, 0.012, -3], u: [36, 0, 0], v: [0, 0, 28], px: 2048, edge: 0.0, soft: 0.26 }, { at: [-34, 3.8, 0.012], u: [64, 0, 0], v: [0, 5.2, 0], px: 2048, edge: 0.0, dark: 0.9 }] }); }
 
         // ---- THE NEIGHBOURS. West of the mall, along its side of the road: a podium under the office slab that
@@ -555,11 +580,11 @@
           box(6.4, 0.42, 0.3, 35.6, 0.21, -0.3, fStd({ color: 0xc9c2b2, roughness: 0.9 }), MALLX, false); }
         if (plantTrees) treeStands.push(plantTrees(MALLX, [[70, -30], [84, -34], [104, -36], [60, -70], [92, -66], [106, -92], [52, -84], [124, -60],
                                                            [-104, 3.6], [-138, 3.8], [-170, 3.6], [-60, 19.6], [-92, 20.2], [-126, 19.8], [-162, 20.4]]
-          .map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 3) * 1.6, ...GREEN(i + 1) })), { seed: 151, tint: DAYT, lowKeep: 0.6 }));
+          .map(([x, z], i) => ({ x, y: 0, z, h: 6.5 + (i % 3) * 1.6, ...GREEN(i + 1) })), { seed: 151, tint: DAYT, leafGives: 0.04, lowKeep: 0.6 }));
         /* v21.16: the garden's trees, their own stand — SMALL (4.4–5.6 m: a crown runs to its own height across, and the
            gap is 9 m between two walls), down its middle; none on a phone, whose frame never reaches the gap */
         if (plantTrees) treeStands.push(plantTrees(MALLX, [[34.6, -5.0], [36.2, -11.5], [34.8, -18], [36.4, -31], [35.0, -38], [36.2, -45]]
-          .map(([x, z], i) => ({ x, y: 0, z, h: 4.4 + (i % 3) * 0.6 })), { seed: 152, tint: DAYT, lowKeep: 0 }));
+          .map(([x, z], i) => ({ x, y: 0, z, h: 4.4 + (i % 3) * 0.6 })), { seed: 152, tint: DAYT, leafGives: 0.04, lowKeep: 0 }));
       }
     }
 
