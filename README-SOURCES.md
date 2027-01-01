@@ -1,8 +1,8 @@
 # The 3D sources generated for Master Z's Encounters
 
 Originals, remeshes and rigs made for the game by Meshy, Hunyuan3D, Tripo and the rigging, at their own paths
-in the game's repository (masters/<version>/src, which the game's branch ignores): 173 of 176
-chunks, 3595 files. Made by tools/srcbackup.py on the game's branch. Only what was generated for
+in the game's repository (masters/<version>/src, which the game's branch ignores): 174 of 176
+chunks, 3600 files. Made by tools/srcbackup.py on the game's branch. Only what was generated for
 the game is here: none of Chad's own models, no bought model, no photograph.
 
 ## Restoring
@@ -72,3 +72,4 @@ file against the manifest (sha256sum's format, one line a whole file):
 - masters/v33.0/src/people/remeshed-f55rubbish-8000.glb (2 pieces)
 - masters/v33.0/src/people/remeshed-f55stand-14000.glb (2 pieces)
 - masters/v33.0/src/people/remeshed-f55tuktuk-20000.glb (2 pieces)
+- masters/v35.0/src/people/remeshed-e1mum-40000.glb (2 pieces)
