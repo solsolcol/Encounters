@@ -714,6 +714,39 @@
     const MAT = { x: 0, z: 0.18, w: 1.24, d: 2.1 };                            // the woven mat under both
     const KNEEL = { y: 0.88, span: 1.15, lo: -0.85, hi: 0.5 };                 // his eye kneeling (sat back on his heels, his head no higher than it need be), how far he may look about
     const faceLC = () => Math.atan2(-(LC.x - CL.x), -(LC.z - CL.z));         // his view from the mat, onto Lersi Chin and the altar
+    /* HIS SHOP AS SUCH A SHOP REALLY IS, AND THE MALL ROUND IT (1 Jan 2027, Chad's R391 and R392: "I still dont see a big enough visual upgrade you promised"; "Many chapters still look bad"; R363). Modelled from photographs of the amulet and Buddhist shops of Fu Lu Shou Complex (masters/up/e4c2/shop/shop.py): polished tiles, lit
+       cases behind sliding glass, the glass counter of red compartments on its white fluted front, the gilt altar with its garlands, his cloths, frames and prints, the corridor between its stone piers under its long light, and the clock shop, the provision shop, the goldsmith, the tailor and the prayer goods behind their fronts. Every wall, shelf,
+       tier, frame, stool, sign and shutter stands where his stood; what stood for each is laid aside, never taken out, and comes back if the file never lands. His amulets, his laptop, book and phone, the carton, the flowers and everybody in it stay his.
+       Its light was followed once for each of its lamps apart (the cases, the ceiling, the mall by day, the corridor at night): `hour()` turns each as the chapter's own numbers stand on that frame: the cases' and the ceiling's switch, how far the shutter is up, day or night, and how strong the chapter's own sky burns (its seven hours, each with
+       its level here, so that a change of hour eases as his does) */
+    let ownHour = null;
+    function ownShop(S0, o) {
+      const P = ctx.props; if (!P || !P.place) return;
+      const K = o.key, X = o.levels, sky9 = (() => { let r = S0; while (r.parent) r = r.parent; let h = null; r.traverse(q => { if (q.isHemisphereLight && !h) h = q; }); return h; }), curtain = [];
+      /* the shutter itself: slats, each with its belly and its shade, one over another from the bar up; those that have gone up into the housing are not drawn */
+      const PITCH = 0.0745, slats = (face) => { const Q = [[0, 0], [0.005, 0.004], [0.018, 0.0095], [0.037, 0.0125], [0.056, 0.0095], [0.069, 0.004], [0.0745, 0]], p = [], n = [], uv = [], ix = [], W2 = 2.19;
+        Q.forEach(([y, z], i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(Q.length - 1, i + 1)], dy = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dy, dz); for (const s of [-1, 1]) { p.push(s * W2, y, z * (face > 0 ? 1 : -0.72)); n.push(0, -dz / l * (face > 0 ? 1 : 0.72), face * dy / l); uv.push(s * 5, y / PITCH); } });
+        for (let i = 0; i < Q.length - 1; i++) { const a = i * 2; face > 0 ? ix.push(a, a + 1, a + 3, a, a + 3, a + 2) : ix.push(a, a + 3, a + 1, a, a + 2, a + 3); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
+      const shade = (() => { const [c, x] = cnv(16); c.height = 128; const gr = x.createLinearGradient(0, 128, 0, 0); for (const [k, v] of [[0, 92], [0.05, 120], [0.14, 176], [0.42, 196], [0.66, 214], [0.84, 196], [0.95, 138], [1, 88]]) gr.addColorStop(k, `rgb(${v - 4},${v},${v + 3})`); x.fillStyle = gr; x.fillRect(0, 0, 16, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
+      P.place(S0, K, { light: [K + 'a', K + 'b', K + 'c'], mix: [K + 'am', K + 'bm', K + 'cm'], shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: X.top, film: X.film, who: 0.62, shine: X.shine, lamp: 1,
+        boxes: [[[SHOP.x0, -0.01, SHOP.z0], [SHOP.x1, SHOP.H, SHOP.z1 - 0.01], [0, 1.45, 0.4]], [[COR.x0, -0.01, COR.z0 - 0.01], [COR.x1, COR.H, COR.z1 + 0.02], [0, 1.55, 5.6]]], with: () => o.old, then: (g, U) => {
+        const shut = []; g.traverse(q => { if (q.isMesh && /^place:nshut/.test(q.name)) shut.push(q); }); const hemi = sky9();
+        for (const f of [1, -1]) { const m = new THREE.MeshStandardMaterial({ map: shade, roughness: 0.5, metalness: 0.1 }); const I = new THREE.InstancedMesh(slats(f), m, 39); I.name = 'place:slats'; I.frustumCulled = false; I.position.z = SHOP.z1; S0.add(I); const V = P.stood(I, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }); curtain.push([I, V, f]); mats.push(m); }
+        const barU = shop.bar ? P.stood(shop.bar, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }) : null; if (shop.curtain) P.aside(shop.curtain);
+        let was = ''; const mm = new THREE.Matrix4(), at = (T, h) => { let i = 0; while (i < T.length - 1 && T[i + 1][0] <= h) i++; const a = T[i], b = T[Math.min(i + 1, T.length - 1)], k = b === a ? 0 : Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0]))); return a.slice(1).map((v, j) => v + (b[1 + j] - v) * k); };
+        const hour = () => { const s = o.state(), h = hemi ? hemi.intensity : 1, sig = [s.led, s.ceil, s.night ? 1 : 0, s.u, h].map(v => (+v).toFixed(3)).join(); if (sig === was) return; was = sig;
+          const [e, r, gg, b, ml, nt] = at(X.hours, h), tone = [r * e, gg * e, b * e], c = (k, t) => [tone[0] * k * (t ? t[0] : 1), tone[1] * k * (t ? t[1] : 1), tone[2] * k * (t ? t[2] : 1)], N = [0.72, 0.86, 1.18], up = Math.pow(Math.max(0, Math.min(1, s.u)), 1.25), led = 0.02 + 0.98 * s.led, cl = 0.01 + 0.99 * s.ceil, day = s.night ? 0 : 1;
+          const mIn = c((day ? ml * X.w[2] : nt * X.w[2] * 0.10) * up, day ? null : N), L = c(led * X.w[0]), C = c(cl * X.w[1]), B = X.pageB, out = c((0.5 * led * X.w[0] + 0.5 * cl * X.w[1]) * B * (0.15 + 0.85 * up)), md = c(day * ml * X.w[2] * B), nn = c((s.night ? nt : 0) * X.w[3] * B, N);
+          const avg = (led * X.w[0] * 0.45 + cl * X.w[1] * 0.35 + (day ? ml * X.w[2] : 0) * up * 0.2), zero = [0, 0, 0];
+          U.lamps({ pages: [[L, C, mIn], [out, md, nn], [zero, zero, c((s.night ? nt : 0) * X.w[3] * X.pageC, N)]], back: [c(avg), c(day * ml * X.w[2] * 0.8 + (s.night ? nt * 0.12 : 0) + 0.06 * led * up, s.night ? N : null)],
+            lit: { led: c(Math.max(0.03, s.led)), ceil: c(Math.max(0.05, s.ceil)), mall: c(day ? ml : 0.015), both: c(day ? ml : 0.55 * nt), sign: c(day ? ml : 0.20), nite: zero } });
+          for (const q of shut) q.visible = !!s.night;
+          const hC = Math.max(0.02, 2.8 * (1 - s.u)), n = Math.min(39, Math.ceil(hC / PITCH)); for (const [I, V, f] of curtain) { I.count = n; for (let i = 0; i < n; i++) I.setMatrixAt(i, mm.makeTranslation(0, 2.8 - hC + 0.05 + i * PITCH, 0)); I.instanceMatrix.needsUpdate = true; I.visible = s.u < 0.995;
+            const q = f > 0 ? c(day ? 0.52 * ml : 0.055 * nt, day ? null : N) : c(0.05 + 0.16 * led + 0.30 * cl); V.up.value.set(q[0], q[1], q[2]); V.low.value.set(q[0] * 0.8, q[1] * 0.8, q[2] * 0.8); }
+          if (barU) { const q = c(0.10 + 0.2 * cl + (day ? 0.25 * ml : 0.02)); barU.up.value.set(...q); barU.low.value.set(q[0] * 0.6, q[1] * 0.6, q[2] * 0.6); } };
+        ownHour = hour; hour(); } });
+    }
     /* ---------------------------------------------------- WORLD S · HIS SHOP AT DAWN (O1–O4, K2–K3) */
     function buildShop() {
       const S0 = worldS;
@@ -1337,6 +1370,10 @@
       const KIND_H = { e4somdej: 0.052, e4khunpaen: 0.056, e4rian: 0.05, e4jatukham: 0.064, e4pidta: 0.03, e4kring: 0.04, e4meedmor: 0.17, e4bucha: 0.3, e4takrutsm: 1.0 };
       for (const [k, list] of stock) { const key = k.split('|')[0]; manyOf(key, list, S0, KIND_H[key] || 0.06); }
       shop.stockCount = [...stock.values()].reduce((a, l) => a + l.length, 0);
+      /* (1 Jan 2027) what the modelled shop stands for: all that was built here but his amulets and their price cards, what lies on his counter, the carton, the flowers, the cleaner's bucket, the shutter's own moving parts */
+      { const keep9 = new Set([shop.ledger, shop.pen, shop.phone && shop.phone.g, shop.curtain, shop.bar, shop.spill, shop.lapOld, props.stand]), on9 = (q) => q.position.y > 1.0455 && q.position.y < 1.4 && Math.abs(q.position.x) <= 1.5 && q.position.z > -1.9 && q.position.z < -1.2, small9 = (q) => { const g = q.geometry.parameters || {}; return q.geometry.type === 'PlaneGeometry' && g.width < 0.05 && g.height < 0.05; };
+        const stay9 = (q) => keep9.has(q) || on9(q) || (q.material && q.material.visible === false) || (q.isInstancedMesh ? !((q.geometry.parameters || {}).radius < 0.01) : q.isMesh && small9(q)) || (q.isGroup && q.position.x === 1.35 && q.position.z === 0.9) || (q.isMesh && q.position.x < -4.1 && q.position.x > -4.21 && q.position.z > 7.6 && q.position.z < 7.8);
+        ownShop(S0, { key: 'ph_own', old: S0.children.filter(q => !stay9(q)), state: () => ({ led: shop.ledK, ceil: props.ceilK, night: !!props.night, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1, 1, 1, 1], pageB: 1, pageC: 1, hours: [[0.52, 1, 1, 1, 1, 1, 1], [0.66, 1, 1, 1, 1, 1, 1], [0.76, 1, 1, 1, 1, 1, 1], [0.86, 1, 1, 1, 1, 1, 1], [1.02, 1, 1, 1, 1, 1, 1], [1.06, 1, 1, 1, 1, 1, 1], [1.10, 1, 1, 1, 1, 1, 1]] } }); }
     }
 
 
@@ -1778,6 +1815,7 @@
       const kc = Math.min(1, Math.max(0, (now - props.c0) / Math.max(0.001, props.c1 - props.c0)));
       if (props.c1 > 0) props.ceilK = kc < 1 ? props.ceilFrom + (props.ceilTo - props.ceilFrom) * kc : props.ceilTo;
       if (props.ceil) props.ceil.color.setRGB(0.1 + 0.9 * props.ceilK, 0.1 + 0.9 * props.ceilK, 0.11 + 0.89 * props.ceilK);
+      if (ownHour) ownHour();      // (1 Jan 2027: the modelled shop's lamps follow these same numbers)
       /* the ceiling's own glow (its painted light, 0x4a4844 by day) goes with its lights */
       if (props.ceilS) props.ceilS.emissive.setRGB(0.29 * props.ceilK, 0.282 * props.ceilK, 0.267 * props.ceilK);
       /* the moving parts, eased on the wall clock (a drawer is pulled, a flap lifts, a door swings) */

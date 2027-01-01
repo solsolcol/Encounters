@@ -424,7 +424,7 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
         else: vis = np.clip(g[..., 1] / max(1e-4, c[1] * cos), 0, 1) if cos > .03 else np.zeros(g.shape[:2])
         if i in OLD: ind = ind * (1 - (1 - OLD[i])[..., None] * A([.92, 1.0, 1.10], np.float32)); vis = vis * OLD[i]
         p = 2; Y0, Y1, X0, X1 = y0 - p, y1 + p, x0 - p, x1 + p; ys, xs = np.clip(np.arange(Y0, Y1), y0, y1 - 1) - y0, np.clip(np.arange(X0, X1), x0, x1 - 1) - x0; a, b = max(0, Y0), max(0, X0); RGB[a:Y1, b:X1] = ind[ys][:, xs][a - Y0:, b - X0:][:n - a, :n - b]; A1[a:Y1, b:X1] = vis[ys][:, xs][a - Y0:, b - X0:][:n - a, :n - b]
-    v = np.clip(RGB / top, 0, 1); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055); Image.fromarray((np.clip(v[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(out + name + '.png'); np.save(out + name + '-sun.npy', A1.astype(np.float16)); return RGB, A1      # (the sun's part goes in a picture of its own, a page a colour: as the fourth number of this one a browser darkens the other three by it)
+    top = max(top.values()) if isinstance(top, dict) else top; v = np.clip(RGB / top, 0, 1); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055); Image.fromarray((np.clip(v[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB').save(out + name + '.png'); np.save(out + name + '-sun.npy', A1.astype(np.float16)); return RGB, A1      # (the sun's part goes in a picture of its own, a page a colour: as the fourth number of this one a browser darkens the other three by it)
 def sun_out(path, V):
     """how much of the sun each point sees, a page a colour, kept exact (a browser must not smear one page into another) in thirty-two steps: half the bytes, no step to be seen"""
     from PIL import Image; V = list(V) + [V[0] * 0] * (3 - len(V)); Image.fromarray((np.round(np.clip(np.dstack(V[:3])[::-1], 0, 1) * 32) / 32 * 255 + .5).astype(np.uint8), 'RGB').save(path, lossless=True, quality=80, method=4)
@@ -460,6 +460,7 @@ def notes(M, out, sizes={}):
         elif d.get('glow'): e['glow'] = d['glow']
         if d.get('cut'): e['cut'] = 1
         if d.get('night'): e['night'] = 1
+        if d.get('lg'): e['lg'] = d['lg']      # (whose lamp it is, in a place of several: LG)
         if d.get('kind') == 'pane': e.update(pane=d.get('alpha', .4), shine=1, f0=.05, lod=0.5, env=d.get('env', 1.5), pow=300)
         elif d.get('kind') == 'glass': e.update(shine=1, f0=.06, lod=0.5, env=1.5, pow=300)
         elif d.get('metal', 0) > .3: e.update(shine=1, f0=.30, lod=3, env=1.2, pow=30)

@@ -1,0 +1,13 @@
+# His own amulet shop, and the mall round it (episode 4, chapters 1 and 2)
+
+Chad's R391 ("I still dont see a big enough visual upgrade you promised"), R392 ("Many chapters still look bad"), R363 (a total upgrade of buildings, floors, walls, objects). Counted from his own cameras (docs/lens/his): 560 of the 566 seconds of chapter 2's films and all its play look at this shop, and the first 36 seconds and four endings of chapter 1.
+
+WHAT IT WAS: boxes of plain paint, a blotched floor, flat panels drawn in code for the shops across.
+WHAT IT IS: `shop.py` (54,000 triangles), from photographs of Singapore's amulet and Buddhist shops (kept on the working machine, /home/user/ref/amulet, never committed): Siam Arts and Wan Fu Buddhist Gallery in Fu Lu Shou Complex, a shop of stones with lit oak shelves, a tray of amulets in red compartments, the mall's hall with its round lamps and polished floor (The Smart Local; Hype & Stuff; Fu Lu Shou Complex's own entrance).
+STAYS HIS: his numbers (every wall, shelf, tier, frame, stool, sign, shutter where his stood), his colours, his printed things (drawn again three times finer by the chapter's own code: prints.mjs), his amulets, laptop, book, phone, till, bag, fridge, carton, flowers, and everybody.
+FOUR LAMPS, each followed apart (`LG` in the recipe, `mix` in src/props/baked.mjs): the cases, the ceiling, the mall by day, the corridor at night. glue.js turns them by the chapter's own numbers on every frame, and holds a level and a tint for each of his hours.
+TWO SHOPS: chapter 1's has the glass down to half the counter (`FIRST=1`, files ph_own1*), chapter 2's a cupboard with the little fridge in its back (ph_own*).
+
+The five open units' rooms: GPT Image (ElevenLabs flow WiKNlriGLEezZoa3bAIs, 5 x 268 credits). Each asked for as: "Photorealistic photograph, exact one-point perspective, camera dead centre at eye level 1.55 m, looking straight into a small .. shop in a Singapore neighbourhood shopping centre, about 2016. The open shopfront fills the whole picture edge to edge with no frame and no sign .. 4.3 m wide and 2.8 m high; the room is 5.5 m deep .. Natural wear, sharp everywhere, even white light, no people, no readable words, no real brand names." The three across the corridor are laid on their rooms from where they were taken, their counters given bodies (`standing`); the two beside his own, seen only at a slant, are built from pieces of theirs (`nextdoor`).
+
+TO DO AGAIN: `node masters/up/e4c2/shop/prints.mjs /home/user/gm/ownshop` (his prints), the rooms in /home/user/gm/rooms2, then `python3 tools/stage/card.py "masters/up/e4c2/shop/shop.py N=900" "masters/up/e4c2/shop/shop.py N=900 FIRST=1"`; chapter 2 by masters/v25.0/assemble.py, chapter 1 in place (chapterparts.py take e4c1).

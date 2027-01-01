@@ -12,11 +12,12 @@ def planned(S, f, save):
 def run(g):
     NI = bool(os.environ.get('NIGHT')); what = sys.argv[1]; S, M, OUT, KEY, SUN, POW, COL = (g[k] for k in ('S', 'M', 'OUT', 'KEY', 'SUN', 'POW', 'COL')); [v.setdefault('dirt', 0 if v.get('unlit') or v.get('kind') in ('glass', 'pane') else .7 if k in ('asphalt', 'pave', 'tile', 'floor') else .30) for k, v in M.items()]      # (a camp is painted every year: Chad's R320, "i think you made the bmtc building look too old")
     if g.get('FILL'): S.evenly = g['FILL']      # ((red, green, blue), metres): the even light of a place in the dark, soft in its corners
-    if not (.005 if g.get('DIM') else .5) <= g.get('TOP', 1.7) <= (.5 if g.get('DIM') else 8): raise SystemExit('TOP is the brightest the even light may be (1 to 5), and this place says %s: a name of its own (a roof?) stands in its place' % g['TOP'])      # (1 Jan 2027: the company block's TOP was its roof, 15.6 m, and its shade was drawn at a seventh of its light for two days)
+    for t_ in (g['TOP'].values() if isinstance(g.get('TOP'), dict) else [g.get('TOP', 1.7)]):
+      if not (.005 if g.get('DIM') else .5) <= t_ <= (.5 if g.get('DIM') else 8): raise SystemExit('TOP is the brightest the even light may be (1 to 5), and this place says %s: a name of its own (a roof?) stands in its place' % g['TOP'])      # (1 Jan 2027: the company block's TOP was its roof, 15.6 m, and its shade was drawn at a seventh of its light for two days)
     fresh(); g['build'](); PG = [chr(97 + i) for i in range(g.get('PAGES', 1))]; SKY = g.get('SKYK', .8); print(len(S.C), 'charts'); n0 = len(S.C)
     if what in ('bake', 'out'): S.pack(int(os.environ.get('SIZE', 2048)), len(PG)); planned(S, G + 'bake/' + OUT + '-plan.npz', what == 'bake'); O = {k: S.mesh('st_' + k, lambda c, i=i: c[6] == i) for i, k in enumerate(PG)}; print('triangles', S.tris)
     if what != 'out':
-        g['outside'](); S.uv1 = (S.uv1 if what == 'bake' else [None] * n0) + [None] * (len(S.C) - n0); (S.mesh('all', (lambda c: c[6] == 9) if what == 'bake' else (lambda c: True)) if what != 'bake' or any(c[6] == 9 for c in S.C) else None); stand(S, what == 'bake'); day(SUN, 0 if NI else POW, sky=g.get('SKYF', G + 'sky2.hdr'), k=0 if NI else SKY, col=COL, soft=float(os.environ.get('SOFT') or g.get('SOFT', 2.6)))      # (1 Jan 2027, Chad's R395, "very dark and hard edge black shadows": the sun through Singapore's haze is a wide one: a shade's edge widens with how far off what throws it stands)
+        g['outside'](); S.uv1 = (S.uv1 if what == 'bake' else [None] * n0) + [None] * (len(S.C) - n0); (S.mesh('all', (lambda c: c[6] == 9) if what == 'bake' else (lambda c: chr(97 + c[6]) not in g.get('ONLYIN', {}))) if what != 'bake' or any(c[6] == 9 for c in S.C) else None); stand(S, what == 'bake'); day(SUN, 0 if NI else POW, sky=g.get('SKYF', G + 'sky2.hdr'), k=0 if NI else SKY, col=COL, soft=float(os.environ.get('SOFT') or g.get('SOFT', 2.6)))      # (1 Jan 2027, Chad's R395, "very dark and hard edge black shadows": the sun through Singapore's haze is a wide one: a shade's edge widens with how far off what throws it stands)
         for m in list(bpy.data.materials):                                                        # glass lets the light through
             if m.name.startswith('mat:') and M.get(m.name[4:], {}).get('kind') == 'pane': T = m.node_tree; t = T.nodes.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = (.93, .96, .96, 1); gl = T.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .02; mx = T.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .05; T.links.new(t.outputs[0], mx.inputs[1]); T.links.new(gl.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], T.nodes['Material Output'].inputs[0])
     if what == 'behind': behind(S, {a: g['C'][a] for a in sys.argv[2:] or g['C']})      # (TRACE=1 ... behind [shots]: which pieces turn their back to his shots, by the lines that made them)
@@ -26,10 +27,27 @@ def run(g):
     if what == 'twin': [twin(a, int(os.environ.get('N', 24)), float(os.environ.get('EXP', 0))) for a in sys.argv[2:]]
     if what == 'env':
         E = g['ENV'] if isinstance(g['ENV'], list) else [g['ENV']]; [round_look(G + 'out/' + OUT + '-env%d.png' % i, e, w=1024 if len(E) > 1 else 512, exposure=g.get('ENVX', -.7)) for i, e in enumerate(E)]; I = [Image.open(G + 'out/' + OUT + '-env%d.png' % i).convert('RGB') for i in range(len(E))]; im = Image.new('RGB', (I[0].width, I[0].height * len(I))); [im.paste(p, (0, i * p.height)) for i, p in enumerate(I)]; im.save(AS + KEY + 'env.webp', quality=84)      # (two rooms: one over the other)
-    if what == 'bake': bake(S, G + 'bake/' + OUT + '-', {(k + 'n' if NI else k): v for k, v in O.items()}, spp=int(os.environ.get('N', 48)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=POW, size=S.size)
+    if what == 'bake' and g.get('LG'):      # (1 Jan 2027, his own shop: A PLACE OF SEVERAL LAMPS, LG = their names; a paint's `lg` says whose it is ('both': the corridor's, day and night): each followed by itself, so that the chapter turns each up and down; a page that stands only in one of them (`ONLYIN` = {'c': 'nite'}: shutters let down) is out of sight of the others
+        on = lambda d, l: d.get('lg') == l or d.get('lg') == 'both' and l in ('mall', 'nite')
+        for l in g['LG']:
+            for m in bpy.data.materials:
+                d = M.get(m.name[4:], {}) if m.name.startswith('mat:') else {}
+                if d.get('lg'): [setattr(n.inputs[1], 'default_value', d.get('lamp', d.get('glow', 1)) if on(d, l) else 0) for n in m.node_tree.nodes if n.type == 'EMISSION']
+            only = g.get('ONLYIN', {}); [setattr(o, 'hide_render', only.get(k, l) != l) for k, o in O.items()]; print('LAMP', l, flush=True)
+            bake(S, G + 'bake/' + OUT + '-', {k + '.' + l: o for k, o in O.items() if only.get(k, l) == l}, spp=int(os.environ.get('N', 48)), sun_spp=1, sun=SUN, power=POW, size=S.size)
+    elif what == 'bake': bake(S, G + 'bake/' + OUT + '-', {(k + 'n' if NI else k): v for k, v in O.items()}, spp=int(os.environ.get('N', 48)), sun_spp=int(os.environ.get('NS', 32)), sun=SUN, power=POW, size=S.size)
     if what == 'out':
         VS = []; lean = lambda im, k: im.resize((g['LEAN'][k],) * 2, Image.BOX) if k in g.get('LEAN', {}) else im      # (LEAN: {'an': 1024}: a page of soft light needs no 2048 points a side, and a phone holds each at twenty megabytes)
-        for i, k in enumerate(PG):
+        for i, k in enumerate(PG if g.get('LG') else []):      # (all the lamps together as the page's light, and beside it each one's part of it, its square root, three colours: which lamps share a page's three is `SHARE` = {'a': (('led',), ('ceil',), ('mall',)), ..})
+            T3 = []
+            for L3 in g['SHARE'][k]:
+                t = 0
+                for l in L3:
+                    if os.path.exists(G + 'bake/' + OUT + '-' + k + '.' + l + '.npz'): t = t + sheet(S, G + 'bake/' + OUT + '-', k + '.' + l, (i,), SUN, POW, COL, top=g.get('TOP', 1.7))[0] * g.get('WEIGH', {}).get(l, 1.0)
+                T3.append(t if not np.isscalar(t) else np.zeros((S.size, S.size, 3), np.float32))
+            A_ = sum(T3); Y = [t @ A([.2126, .7152, .0722], np.float32) for t in T3]; sm = np.maximum(sum(Y), 1e-6); v = np.clip(A_ / (g['TOP'][k] if isinstance(g['TOP'], dict) else g['TOP']), 0, 1); print('PAGE', k, 'over its top: %.2f of 100' % (100 * float((v.max(-1) >= .999).sum()) / max(1, float((A_.sum(-1) > 0).sum()))), 'parts', [round(float((y[sm > 1e-5] / sm[sm > 1e-5]).mean()), 3) for y in Y]); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055)
+            sh = np.sqrt(np.clip(np.stack([y / sm for y in Y], -1), 0, 1)); pic_ = lambda a: Image.fromarray((np.clip(a[::-1], 0, 1) * 255 + .5).astype(np.uint8), 'RGB'); lean(pic_(v), k).save(AS + KEY + k + '.webp', quality=int(os.environ.get('Q', 90)), method=4); lean(pic_(sh), k + 'm').save(AS + KEY + k + 'm.webp', quality=92, method=4); VS.append(A_[..., 0] * 0); S.lit = {**getattr(S, 'lit', {}), k: (A_, A_[..., 0] * 0)}
+        for i, k in enumerate(PG if not g.get('LG') else []):
             RGB, V = sheet(S, G + 'bake/' + OUT + '-', k, (i,), SUN, POW, COL, top=g.get('TOP', 1.7)); lean(Image.open(G + 'bake/' + OUT + '-' + k + '.png'), k).save(AS + KEY + k + '.webp', quality=int(os.environ.get('Q', 88)), method=4); VS.append(V); S.lit = {**getattr(S, 'lit', {}), k: (RGB, V)}      # (kept: a borrowed thing is lit by its own spot)
             NF = G + 'bake/' + OUT + '-' + k + 'n.npz'
             if os.path.exists(NF): sheet(S, G + 'bake/' + OUT + '-', k + 'n', (i,), SUN, POW, COL, top=(lambda t: t[i] if isinstance(t, (list, tuple)) else t)(g.get('NTOP', 1.0))); lean(Image.open(G + 'bake/' + OUT + '-' + k + 'n.png'), k + 'n').save(AS + KEY + k + 'n.webp', quality=88, method=4)

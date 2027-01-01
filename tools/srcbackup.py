@@ -39,7 +39,7 @@
 #   sha256sum -c M.txt
 import hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v29.1', 'v30.0', 'v31.0', 'v32.0', 'v33.0', 'v34.0', 'v35.0', 'up/ch1/deck', 'up/e3c2/court']
+GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v29.1', 'v30.0', 'v31.0', 'v32.0', 'v33.0', 'v34.0', 'v35.0', 'up/ch1/deck', 'up/e3c2/court', 'up/e4c2/shop']
 # (v35.0 and up/ch1/deck, 1 Jan 2027: again made here and never named here, so their only copy stood on this machine for two days) the new mother and the recruit's body (Meshy's models, remeshes, rigs, two takes, thumbnails, her head and hair as worked); chapter 1's offerings (Meshy's four models from one picture made here). Not taken: the pictures sent for them (refs/, where Chad's own soldier is seen) and the library walk (cmu/, fetched again).
 # (v29.1, listed file by file 24 Dec 2026, three weeks after it was made: it had never been named here, so its only copy stood on this machine) the first master's Phra Ngan: four reference pictures made here, Meshy's model and remesh, its thumbnails, two icons. No photograph.
 # (v34.0, 24 Dec 2026) the expression engine's heads: how the shared face (ICT-FaceKit, MIT, fetched again by rig/ict/fetch.py, not kept here) lies on each head made here, and its movements on it: numbers, no picture.
