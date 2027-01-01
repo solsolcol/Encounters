@@ -1,0 +1,15 @@
+{
+ "id": "01221556-MAIN",
+ "by": "MAIN",
+ "commit": "f7a51220ced493d4ddc829cd6c300686b948cbf8",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "test resume 310",
+   "run": "node runtests.mjs resume",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
