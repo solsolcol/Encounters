@@ -124,7 +124,7 @@
     step(END, () => { camera.rotation.z = 0; if (camera.fov !== FOV0) { camera.fov = FOV0; camera.updateProjectionMatrix(); } });      // (under the black)
 
     fade(0, 0, 1, 1); fade(0.3, 1.7, 1, 0);
-    sfx(0.2, 'e3film3', 0.8);
+    sfx(0.2, 'e3film3', 0.74);
     // the bus
     sfx(0.0, 'busride', 0.7); sfxFade(7.6, 9.2, 'busride');
     sfx(1.2, 'z3pro6');                                // 3.69 → 4.89
@@ -136,13 +136,13 @@
     sfx(8.3, 'estatemorn', 0.9); sfx(28.34, 'estatemorn', 0.9); sfxFade(33.2, 37.2, 'estatemorn');      // (left behind him as the doors slide to)
     sfx(10.1, 'z3pro0');                               // 4.24 → 14.34: on its name
     sfx(12.3, 'busdoorshut', 0.4); sfx(13.0, 'busaway', 0.55);
-    sfx(17.5, 'z3pro8');                               // over the whole of it, from across the road (v35.0, his R399: a line or two more)
+    sfx(15.9, 'z3pro8');                               // 8.40 → 24.3: over the whole of it: what he carries with him (v35.0, his R399, R414: a line or two more, and about him)
     sfx(25.3, 'z3pro3');                               // 4.0 → 29.3: as it comes down to him
     sfx(32.0, 'gmslide', 0.3);                         // the doors
-    sfx(34.2, 'z3pro9');                               // as he walks in
+    sfx(30.9, 'z3pro9');                               // 6.30 → 37.2: what he never told him; its last words as he steps in
     for (let t = 28.9; t < 50.4; t += 0.526) { const on = +t.toFixed(2); sfx(on, 'step', on < 30 ? 0.3 : on < 31.5 ? 0.45 : 0.62); }      // his feet, as the lens is near enough to hear them
     step(CUT, () => { daylight(null); });
-    sfx(43.1, 'z3pro4');                               // 6.84 → 49.94
+    sfx(42.0, 'z3pro4');                               // 6.84 → 48.84
     // the shop
     sfx(52.2, 'shopbell', 0.8);
     step(52.62, () => { F.passerOut(); });

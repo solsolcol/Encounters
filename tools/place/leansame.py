@@ -3,8 +3,9 @@
    worst hundredth, and in the worst patch of 24 points a side (a patch tells a fault; a single point is an edge). `--sheet`: the worst n moments, old, lean, and the difference eight times as strong."""
 import sys,glob,os,cv2,numpy as np
 D=sys.argv[1]; out=sys.argv[sys.argv.index('--sheet')+1] if '--sheet' in sys.argv else None; N=int(sys.argv[sys.argv.index('--worst')+1]) if '--worst' in sys.argv else 6; R=[]
+AG='-4.jpg' if '--order' in sys.argv else '-2.jpg'      # (--order: against the same paints drawn in the order they had before, K=4)
 for f in sorted(glob.glob(os.path.join(D,'**','*-1.jpg'),recursive=True)):
-    g=f[:-6]+'-2.jpg'
+    g=f[:-6]+AG
     if not os.path.exists(g): continue
     a=cv2.imread(f).astype(np.float32); b=cv2.imread(g).astype(np.float32); h=f[:-6]+'-3.jpg'
     if os.path.exists(h):      # (the lean one drawn once more, a picture later: what moved between the first and the third is motion, not paint)

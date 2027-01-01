@@ -22,6 +22,28 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "mcp__ElevenLabs__creative_generate_speech|mcp__ElevenLabs__creative_generate_in_flow|mcp__Higgsfield__generate_audio",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/telling.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/atthestep.py\"",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }

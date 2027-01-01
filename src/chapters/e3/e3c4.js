@@ -8516,29 +8516,43 @@
      old one stood; the old ones stay behind them, laid aside, and are drawn again only if the file never lands. H: { mallG, shopG, shell: the old room's floor, ceiling, walls, lamps and frame }; what others modelled: [file, x, y, z, turn, size, light from above, from below] */
   function insideAsItWas(ctx, THREE, H) {
     const P = ctx.props, KEY = 'ph_gmin', GAIN = 1.0, TOP = 2.4, FILM = 1.25; if (!P || !P.place) return null;
-    const THINGS = [["ph_fruitbk", -8.95, 0.0, 4.42, 3.142, {"w": 1.5}, [0.402, 0.381, 0.341], [0.169, 0.16, 0.143]],
-      ["ph_noodles", -6.85, 0.0, 4.5, 3.002, {"w": 0.85}, [0.336, 0.308, 0.265], [0.141, 0.129, 0.111]],
+    const THINGS = [["ph_fruitbk", -8.95, 0.0, 4.42, 3.142, {"w": 1.5}, [0.401, 0.381, 0.341], [0.168, 0.16, 0.143]],
+      ["ph_noodles", -6.85, 0.0, 4.5, 3.002, {"w": 0.85}, [0.336, 0.308, 0.266], [0.141, 0.129, 0.112]],
       ["ph_noodles", -6.86, 0.24, 4.5, 3.281, {"w": 0.85}, [0.336, 0.308, 0.266], [0.141, 0.129, 0.112]],
-      ["ph_bluetray", -6.55, 0.0, 0.62, 0.07, {"w": 0.58}, [0.378, 0.348, 0.307], [0.159, 0.146, 0.129]],
-      ["ph_bluetray", -6.55, 0.2, 0.62, -0.105, {"w": 0.58}, [0.378, 0.348, 0.307], [0.159, 0.146, 0.129]],
-      ["ph_luggage", 9.45, 0.0, 0.62, 0.436, {"h": 1.02}, [0.314, 0.291, 0.265], [0.132, 0.122, 0.111]],
-      ["ph_luggage", -13.3, 0.0, 4.45, 3.491, {"h": 0.92}, [0.275, 0.265, 0.251], [0.116, 0.111, 0.105]],
-      ["ph_palmpot", 5.95, 0.0, 0.5, 0.0, {"h": 1.35}, [0.393, 0.374, 0.341], [0.165, 0.157, 0.143]],
-      ["ph_palmpot", -5.05, 0.0, 4.48, 2.1, {"h": 1.25}, [0.413, 0.368, 0.311], [0.173, 0.154, 0.131]],
-      ["ph_plchair", 12.95, 0.0, 0.72, 0.349, {"h": 0.82}, [0.311, 0.29, 0.265], [0.131, 0.122, 0.111]],
-      ["ph_wheelbin", 13.2, 0.0, 4.4, 1.571, {"h": 1.05}, [0.236, 0.217, 0.195], [0.099, 0.091, 0.082]],
-      ["ph_monobloc", -2.19, 0.0, 4.48, -1.571, {"h": 0.82}, [0.405, 0.354, 0.302], [0.17, 0.149, 0.127]],
-      ["ph_monobloc", -3.31, 0.0, 4.48, 1.571, {"h": 0.82}, [0.416, 0.367, 0.314], [0.175, 0.154, 0.132]],
-      ["ph_palmpot", -1.58, 0.0, 4.58, 0.7, {"h": 1.05}, [0.413, 0.357, 0.303], [0.173, 0.15, 0.127]]];
+      ["ph_bluetray", -6.55, 0.0, 0.62, 0.07, {"w": 0.58}, [0.376, 0.346, 0.305], [0.158, 0.145, 0.128]],
+      ["ph_bluetray", -6.55, 0.2, 0.62, -0.105, {"w": 0.58}, [0.376, 0.346, 0.305], [0.158, 0.145, 0.128]],
+      ["ph_luggage", 10.35, 0.0, 0.62, 0.436, {"h": 1.02}, [0.329, 0.301, 0.272], [0.138, 0.126, 0.114]],
+      ["ph_luggage", -13.3, 0.0, 4.45, 3.491, {"h": 0.92}, [0.273, 0.263, 0.248], [0.114, 0.11, 0.104]],
+      ["ph_palmpot", 5.95, 0.0, 0.5, 0.0, {"h": 1.35}, [0.404, 0.383, 0.347], [0.17, 0.161, 0.146]],
+      ["ph_palmpot", -5.05, 0.0, 4.48, 2.1, {"h": 1.25}, [0.409, 0.362, 0.306], [0.172, 0.152, 0.129]],
+      ["ph_plchair", 12.95, 0.0, 0.72, 0.349, {"h": 0.82}, [0.318, 0.294, 0.267], [0.133, 0.124, 0.112]],
+      ["ph_wheelbin", 13.2, 0.0, 4.4, 1.571, {"h": 1.05}, [0.237, 0.218, 0.194], [0.1, 0.091, 0.081]],
+      ["ph_monobloc", -2.19, 0.0, 4.48, -1.571, {"h": 0.82}, [0.395, 0.343, 0.292], [0.166, 0.144, 0.123]],
+      ["ph_monobloc", -3.31, 0.0, 4.48, 1.571, {"h": 0.82}, [0.409, 0.359, 0.306], [0.172, 0.151, 0.129]],
+      ["ph_palmpot", -1.58, 0.0, 4.58, 0.7, {"h": 1.05}, [0.402, 0.345, 0.292], [0.169, 0.145, 0.123]]];
     const stays = (o) => { if (o.userData.stay || !o.visible || (o.material && o.material.visible === false) || /^(place:|dress:|props:)/.test(o.name)) return true; let k = false; o.traverse(q => { if (q.isSkinnedMesh || q.userData.stay) k = true; }); return k; };
     const lit = { who: 0.62, film: FILM, shine: 16, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [[[-14.05, 0, -0.05], [14.05, 3.6, 5.05], [0, 1.5, 2.5]], [[-4.55, -0.05, -7.05], [4.55, 2.9, 0], [0, 1.45, -3.2]]] };
     return P.place(H.mallG, KEY, { ...lit, light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, with: () => [...H.shell, ...H.mallG.children.filter(o => !stays(o))], then: () => {
       for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
     } });
   }
-  /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/street/inside.py with HALL=1) */
-  function hallAsItWas() { return null; }
-
+  /* THE ENTRANCE HALL OF THE GOLDEN MILE (made by masters/up/e3c3/street/inside.py with HALL=1; 1 Jan 2027, Chad's R399: "it suddenly cuts from walking outside the building, to being inside the building ... make it more seamless and show him walk the indoors a little more"): ten metres from the glass doors on Beach Road to the corridor, an eating shop and the coach tickets open on it, the lit posters
+     of where the coaches go. It stands beside the corridor it opens into, and, for the opening film, once more behind the doors of the street's own building: the same hall, walked into there and out of here */
+  function hallAsItWas(ctx, THREE, H) {
+    const P = ctx.props, KEY = 'ph_gmhall', GAIN = 1.0, TOP = 2.4, FILM = 1.25; if (!P || !P.place) return null;
+    const THINGS = [["ph_monobloc", 6.49, 0.0, 11.95, 1.536, {"h": 0.82}, [0.844, 0.852, 0.83], [0.355, 0.358, 0.349]],
+      ["ph_monobloc", 6.49, 0.0, 12.62, 1.606, {"h": 0.82}, [0.994, 1.029, 1.023], [0.417, 0.432, 0.43]],
+      ["ph_monobloc", 6.49, 0.0, 13.28, 1.571, {"h": 0.82}, [1.203, 1.271, 1.282], [0.505, 0.534, 0.539]],
+      ["ph_luggage", 9.55, 0.0, 10.55, -1.222, {"h": 1.02}, [0.685, 0.662, 0.632], [0.288, 0.278, 0.266]],
+      ["ph_luggage", 9.57, 0.0, 11.0, -1.745, {"h": 0.84}, [0.694, 0.684, 0.661], [0.292, 0.287, 0.278]],
+      ["ph_palmpot", 6.49, 0.0, 14.15, 0.0, {"h": 1.35}, [1.814, 1.97, 2.063], [0.762, 0.827, 0.867]],
+      ["ph_palmpot", 9.51, 0.0, 14.15, 2.1, {"h": 1.3}, [1.667, 1.809, 1.89], [0.7, 0.76, 0.794]],
+      ["ph_palmpot", 9.51, 0.0, 5.55, 1.0, {"h": 1.2}, [0.506, 0.469, 0.425], [0.213, 0.197, 0.178]]];
+    const B = [[6.1, -0.05, 4.95], [9.9, 3.6, 15.05], [8, 1.5, 10]];
+    return P.place(H.mallG, KEY, { who: 0.62, film: FILM, shine: 16, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [B, B], light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, then: () => {
+      for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
+    } });
+  }
   /* ============================================================ WORLD Y's SURFACES
      Drawn on canvases (CSP-safe, nothing downloaded): the Yin shop is old, stained and red; the corridor outside it
      an old mall's dead top floor. The words on its signs are world art, not the sheet's (the jetty sign's precedent,

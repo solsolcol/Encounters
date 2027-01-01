@@ -1,0 +1,5 @@
+#!/bin/bash
+# feedput.sh <name> '<commands>' · one more piece of work on the card's standing list (feed.sh); with no arguments: what it is doing and how busy it has been
+P="timeout 40 python3 -I tools/gpu/pod.py"; cd "$(git rev-parse --show-toplevel)"
+if [ -z "$1" ]; then $P run feedsay "tail -n 1 /root/feed/meter.txt; awk '{g+=\$3; c+=\$5; n++} END {if (n) printf \"since it began: chip %d in 100, processors %d in 100, %d minutes\\n\", g/n, c/n, n/3}' /root/feed/meter.txt; ls /root/feed/*.sh /root/feed/run/*.sh 2>/dev/null | xargs -n1 basename 2>/dev/null | tr '\n' ' '; echo; tail -qn 2 /root/feed/done/*.log 2>/dev/null | tail -n 12 | cut -c1-200" > /dev/null; TAIL=20 $P wait feedsay 8; exit; fi
+T=$(mktemp); printf '. /root/env.sh; cd /root/enc; %s\n' "$2" > "$T"; $P put "$T" "/root/feed/$1.part" > /dev/null; $P run "fp$RANDOM" "mv /root/feed/$1.part /root/feed/$1.sh; pgrep -f '[f]eed.sh' > /dev/null || (setsid nohup bash /root/enc/tools/gpu/feed.sh > /root/feed/feed.log 2>&1 &)" > /dev/null; rm -f "$T"; echo "on the card's list: $1"
