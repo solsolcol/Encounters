@@ -10,6 +10,7 @@
      pic   one piece of a how-to-play picture (a class inside #evDemo) SHOWN BY TWO PICTURES: each picture's rules then
            style the other's piece too, with no error (v32.0: the walk back's picture named two pieces as the timed
            kind's `wait` picture names its own, and stray dots stood in both)
+     hide  a paint's stand-in word whose name hides in another's (the first put in place takes a piece of the second)
      py    one key twice in one dict literal in build.py (the later wins: an asset key)
      json  one key twice in one object of a src/*.json registry (JSON.parse keeps the later)
      ch    two chapter files registering one chapter key (the later replaces the whole chapter)
@@ -91,12 +92,8 @@ const htmlFile = given.find(f => f.endsWith('.html')) || (given.length ? null : 
 const pyFiles = given.length ? given.filter(f => f.endsWith('.py')) : ['build.py'];
 if (!given.length) {
   for (const f of ['src/main.js', 'src/vision.js', 'src/strings.js', 'src/voicelines.js', 'src/fontpick.js']) if (fs.existsSync(path.join(ROOT, f))) jsFiles.push(f);
-  (function rec(dir) {
-    for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-      const p = path.join(dir, e.name);
-      if (e.isDirectory()) rec(p); else if (e.name.endsWith('.js')) jsFiles.push(p);
-    }
-  })('src/chapters');
+  const rec = (dir) => { for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) rec(p); else if (/\.m?js$/.test(e.name)) jsFiles.push(p); } };
+  for (const e of fs.readdirSync(path.join(ROOT, 'src'), { withFileTypes: true })) { if (e.isDirectory()) rec('src/' + e.name); else if (e.name.endsWith('.mjs')) jsFiles.push('src/' + e.name); }      /* (1 Jan 2027: the modules of light, props, faces and people too; until then only the chapters' own files were read) */
 }
 
 const findings = [];
@@ -307,6 +304,13 @@ if (!given.length) {
       if (miss && !seenV.has(miss)) { seenV.add(miss); add(file, 'verb', miss, n.loc.start.line, 0, false, 'not a name the engine gives'); }
     });
   }
+}
+
+/* hide  (1 Jan 2027) a stand-in word of a paint (`WORD9`, put in place by .replace) WHOSE NAME HIDES IN ANOTHER'S: `RADIANCE9` was replaced first and took the end of `IRRADIANCE9` with it, "IR" stood in front of the sum, and every mirror-bright thing of the faster
+         paint did not exist at all: no error but the browser's own, in a mode only the proof turns on. Every two stand-ins of one file, held against each other */
+for (const file of jsFiles) {
+  const t = fs.readFileSync(path.join(ROOT, file), 'utf8'), words = [...new Set([...t.matchAll(/\.replace\(\s*'([A-Z][A-Z0-9_]*9)'/g)].map(m => m[1]))];
+  for (const a of words) for (const b of words) if (a !== b && b.includes(a)) { const at = t.slice(0, t.indexOf(`'${b}'`)).split('\n').length; findings.push({ file, kind: 'hide', name: a, a: at, b: at, same: false, note: `hides in ${b}` }); }
 }
 
 let bad = 0;

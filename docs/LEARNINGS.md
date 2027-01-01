@@ -10408,3 +10408,18 @@ Three faults of the Golden Mile's street had been live since December and were f
 - **The taxi had four white drums for wheels and its plates on their heads**: looked at from far off when it came in, never from as near as the lens goes.
 
 What holds: before a film goes out it is recorded whole and looked at second by second, at full size where a thing passes near the lens; and each fault found is asked of everything of its kind.
+
+## A number changed back says nothing (v35.0, 1 Jan 2027)
+
+An hour before build 310 was to go out, reading its whole patch, one line stood wrong: the evening corridor of episode 3 chapter 5 was to be lit at 1.0 where it had been set by eye, against his own, to 2.1. Nobody had touched it. The recipe that models the corridor also writes the line that lays it in the game, with a 1.0 of its own, and had been run again for another reason. No name was gone, no line, no file, no model; twenty-four chapters' gates were passing.
+
+- **A number set by eye stands in the recipe that writes the line**, never only in the line (masters/up/e3c3/street/inside.py, `LEVEL`).
+- **The merge gate reads the numbers too**: how bright each place stands, 22,098 of them; one that is not what it was stops the build unless its commit says so (`Levels, meant:`).
+- **And the pictures**: tools/place/twobuilds.py holds the new build's pictures against the live one's in every chapter, and says which are lighter, darker or otherwise.
+
+## A chip's own compiler can fall over one sentence (v35.0, 1 Jan 2027)
+
+The faster paint lost the graphics chip in nine chapters of twenty-four on a real card, and never on a machine without one. The page could not say which of its hundred and eighty paints it was: the driver works beside it, seconds behind. `tools/gpu/paintcrash.mjs` writes down every paint of a chapter and tries each alone, one page each, after a plain one that proves the test itself works there (its first two versions said that every paint failed: they were what failed). Then eight variants of one paint, a sentence different each, and the answer stood there in twenty seconds: half-width numbers handed to one of the library's functions. The same sum with whole numbers passes.
+
+- **A test that says everything is broken is asked first whether it works.**
+- **A paint is changed: every chapter's paints are tried alone on a real card before it is switched on.**

@@ -34,24 +34,36 @@ const WARM = 3;          // rebuilds before the baseline is taken (see below)
 const errs = [];
 
 const b = await chromium.launch(LAUNCH);
+/* (1 Jan 2027: THE TWENTY-FIVE WORLDS IN FIVE SITTINGS, not one. Built one after another with no curtain between them, every file of every chapter stays in the page: the game lets go of a chapter's files when its curtain lifts (assetsRelease), which no rebuild here ever does. With the places modelled whole that came to 220 MB a chapter and past
+   the four thousand a page may hold: it ended as `Target crashed` on the free machines and on the rented one, the build that was live as well as the new one. Each sitting is a page of its own; the slope is measured in one that has built nothing else) */
+const failedReq = [], SITTING = 5, sitting = async () => {
 const p = await b.newPage({ viewport: { width: 800, height: 520 } });
 p.on('pageerror', e => errs.push('pageerror: ' + e.message));
 /* 25 Dec 2026: a shader that does not compile throws nothing: it says so on the console, the thing it paints is simply not there, and of the twenty-five harnesses not one listened. This is the one that builds and DRAWS every chapter, on the card, on every build */
 p.on('console', m => { const t = m.text(); if (m.type() === 'error' && /Shader Error|WebGLProgram|VALIDATE_STATUS|could not compile/i.test(t)) errs.push('a shader that does not compile: ' + t.replace(/\s+/g, ' ').slice(0, 300)); });
 /* v27.0: a 'Failed to fetch' page error names no address: the requests that failed are kept beside it and listed
    when anything failed (an abort of a disposed chapter's download is listed too, but is no error by itself) */
-const failedReq = [];
 p.on('requestfailed', r => failedReq.push((r.failure() && r.failure().errorText || '?') + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '')));
 
 /* v5.31: the same navigation budget every other harness gives the page —
    Playwright's default 30 s is not enough for the boot preloads on a box that
    is running two browsers, and this harness failed twice on nothing else */
 p.setDefaultNavigationTimeout(180000); p.setDefaultTimeout(120000);
+/* (1 Jan 2027) WHICH PICTURES STAY. Every one that is given graphics memory is written down as it is made (its size, its kind, what was being built); what was made in an early cycle of the slope and still stands at its end is named, and with KEPT=<folder> each is saved as a picture one can look at */
+await p.addInitScript(() => { const P = WebGL2RenderingContext.prototype, live = new Map(), on = {}; window.__kept = { live, n: 0, gl: null }; const wrap = (k, f) => { const o = P[k]; P[k] = function (...a) { return f.call(this, o, a); }; };
+  wrap('createTexture', function (o, a) { const t = o.apply(this, a); window.__kept.gl = this; live.set(t, { n: window.__kept.n++, size: '', at: (new Error().stack || '').split('\n').slice(3, 12).map(l => l.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\/assets\//, '').slice(0, 60)).join(' < ') }); return t; });
+  wrap('deleteTexture', function (o, a) { live.delete(a[0]); return o.apply(this, a); });
+  wrap('bindTexture', function (o, a) { on[a[0]] = a[1]; return o.apply(this, a); });
+  const note = (target, w, h, kind) => { const t = on[target >= 34069 && target <= 34074 ? 34067 : target], q = t && live.get(t); if (q && !q.size) { q.size = w + 'x' + h; q.kind = kind; q.target = target; q.w = w; q.h = h; } };
+  wrap('texStorage2D', function (o, a) { note(a[0], a[3], a[4], a[2]); return o.apply(this, a); });
+  wrap('texStorage3D', function (o, a) { note(a[0], a[3], a[4], a[2]); return o.apply(this, a); });
+  wrap('texImage2D', function (o, a) { const s9 = a[a.length - 1]; a.length >= 9 ? note(a[0], a[3], a[4], a[2]) : note(a[0], s9 && (s9.width || s9.videoWidth) || 0, s9 && (s9.height || s9.videoHeight) || 0, a[2]); return o.apply(this, a); }); });
 await p.goto(PAGE, { waitUntil: 'load' });
 await p.waitForFunction(() => !!window.__enc && window.__enc.ready().hdb, null,
   { timeout: 120000 });
+return p; };
 
-const out = await p.evaluate(async ({ CYCLES, WARM }) => {
+const measure = async ({ CYCLES, WARM, FROM, TO, SLOPE }) => {
   const e = window.__enc;
   const log = {};
   const count = () => {
@@ -106,9 +118,10 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
      Two rebuilds per chapter is a few seconds, it needs no per-chapter code,
      and it means the next chapter cannot ship broken the same way.       */
   log.chapters = {};
-  const KEYS = Object.keys(window.__CHAPTERS__ || {})
+  const ALL = Object.keys(window.__CHAPTERS__ || {})
     .filter(k => (window.__CHAPTERS__[k].id || 0) < 90)
     .sort((a, b) => (window.__CHAPTERS__[a].id || 0) - (window.__CHAPTERS__[b].id || 0));
+  const KEYS = ALL.slice(FROM, TO);
   for (const k of KEYS) {
     try {
       e.rebuildStage(window.__CHAPTERS__[k]);
@@ -134,9 +147,10 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
       log.chapters[k] = 'threw: ' + (err && err.message);
     }
   }
-  log.everyChapterBuilds = KEYS.length > 0 && KEYS.every(k => log.chapters[k] === true);
+  log.everyChapterBuilds = KEYS.every(k => log.chapters[k] === true); log.total = ALL.length;
+  if (!SLOPE) return log;
   // back to the booted chapter, so everything below measures one world
-  try { e.rebuildStage(window.__CHAPTERS__[KEYS[0]]); await drawn(); } catch (err) {}
+  try { e.rebuildStage(window.__CHAPTERS__[ALL[0]]); await drawn(); } catch (err) {}
 
   log.before = count();
   for (let i = 0; i < WARM; i++) { await e.rebuildStage(); await drawn(); }
@@ -171,7 +185,7 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
      46 at the last, "2.88 a cycle". Whatever arrives late arrives ONCE; a leak grows in EVERY cycle. So the eight cycles are counted in two halves, each end settled as the first is, and it is a leak only where both halves grow */
   const settled = async () => { await landed(); let c = count(); for (let tries = 0; tries < 10; tries++) { await drawn(); const again = count(); if (again.geometries === c.geometries && again.textures === c.textures) break; c = again; } return c; };
   const HALF = CYCLES >> 1; let mid = null;
-  for (let i = 0; i < CYCLES; i++) { if (i === HALF) mid = await settled(); await e.rebuildStage(); await drawn(); }
+  const K9 = window.__kept, marks = [K9.n]; for (let i = 0; i < CYCLES; i++) { if (i === HALF) mid = await settled(); await e.rebuildStage(); await drawn(); marks.push(K9.n); }
   /* and the FINAL count is settled exactly as the baseline is, for exactly
      the same reason. The steady state of this world is fifteen geometries
      above what two frames after a rebuild have uploaded, so whichever end
@@ -190,6 +204,12 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
     if (again.geometries === after.geometries && again.textures === after.textures) break;
     after = again;
   }
+  /* what an early cycle made and the end still holds: made after the first count and before the last three rebuilds */
+  /* (1 Jan 2027) A LEAK LEAVES SOMETHING BEHIND IN EVERY CYCLE; a model that lands late leaves its pictures in one. On the live build as on the new one a potted plant and the block across the road came in at the fourth or the fifth cycle, twelve pictures at once, and read as "1.75 a cycle" in both halves. So what is kept is counted cycle by cycle, and it is a leak where more than half of the cycles left something */
+  { const gl = K9.gl, lo = marks[0], hi = marks[CYCLES - 3], kept = [...K9.live].filter(([t, q]) => q.n >= lo && q.n < hi); log.kept = kept.length; log.keptBy = marks.slice(1, CYCLES - 2).map((m, i) => kept.filter(([t, q]) => q.n >= marks[i] && q.n < m).length); log.keptList = kept.slice(0, 40).map(([t, q]) => ({ cycle: marks.findIndex(m => q.n < m), size: q.size, kind: q.kind, at: q.at, pic: null, t }));
+    for (const k of log.keptList) { const q = K9.live.get(k.t); try { if (q.target === 3553 && q.w && q.w <= 4096) { const fb = gl.createFramebuffer(), was = gl.getParameter(gl.FRAMEBUFFER_BINDING); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, k.t, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) { const d = new Uint8Array(q.w * q.h * 4); gl.readPixels(0, 0, q.w, q.h, gl.RGBA, gl.UNSIGNED_BYTE, d); const c = document.createElement('canvas'); c.width = q.w; c.height = q.h; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(d), q.w, q.h), 0, 0); const s2 = document.createElement('canvas'), z = Math.min(1, 256 / Math.max(q.w, q.h)); s2.width = Math.max(1, q.w * z); s2.height = Math.max(1, q.h * z); s2.getContext('2d').drawImage(c, 0, 0, s2.width, s2.height); k.pic = s2.toDataURL('image/png'); }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, was); gl.deleteFramebuffer(fb); } } catch (err) { k.pic = null; } delete k.t; } }
   // and the world really is back on the GPU, not an empty scene reading zero
   log.uploadedAgain = after.geometries > 10 && after.textures > 3;
 
@@ -204,7 +224,7 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
   log.geoPerCycle = Math.min(...log.geoHalves);
   log.texPerCycle = Math.min(...log.texHalves);
   log.geoFlat = log.geoPerCycle <= 0.5;
-  log.texFlat = log.texPerCycle <= 0.5;
+  log.texFlat = log.texPerCycle <= 0.5 || log.keptBy.filter(n => n > 0).length * 2 <= log.keptBy.length;
 
   // and the world still works after all that churn
   log.worldRebuilt = !!e.chapterWorld() && e.chapterWorld().children.length > 5;
@@ -212,7 +232,9 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
   log.blockersAlive = e.blockers.length > 0;
   log.stillPlayable = e.getState() !== 'error';
   return log;
-}, { CYCLES, WARM });
+};
+const built = {}; let total = 1; if (!process.env.SLOPEONLY) for (let at = 0; at < total; at += SITTING) { const p = await sitting(), q = await p.evaluate(measure, { CYCLES, WARM, FROM: at, TO: at + SITTING, SLOPE: false }); total = q.total || 0; Object.assign(built, q.chapters); await p.close(); if (!q.hasRebuild) break; }
+const last = await sitting(), out = await last.evaluate(measure, { CYCLES, WARM, FROM: 0, TO: 0, SLOPE: true }); out.chapters = built; if (out.keptList) { const fs = await import('node:fs'), K = process.env.KEPT; if (K) fs.mkdirSync(K, { recursive: true }); out.keptList.forEach((k, i) => { if (K && k.pic) fs.writeFileSync(`${K}/${i}-c${k.cycle}-${k.size}.png`, Buffer.from(k.pic.split(',')[1], 'base64')); delete k.pic; }); } out.everyChapterBuilds = !!process.env.SLOPEONLY || total > 0 && Object.keys(built).length === total && Object.values(built).every(v => v === true);
 
 console.log(JSON.stringify(out, null, 1));
 

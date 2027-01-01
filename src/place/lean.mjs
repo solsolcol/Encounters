@@ -71,8 +71,9 @@ void l9Read( highp vec3 p, mediump vec3 n ) {
 #endif
 `;
 export const LREAD = '\n#ifdef PLEAN\nhighp vec3 plP = ( vec4( - vViewPosition, 0.0 ) * viewMatrix ).xyz + cameraPosition; mediump vec3 plN = inverseTransformDirection( nonPerturbedNormal, viewMatrix ), plNo = vec3( 0.0 );\n#if ! defined( PLLEAF ) && ! defined( USE_ALPHATEST )\n{ vec3 g9 = cross( dFdx( vViewPosition ), dFdy( vViewPosition ) ); float l9 = length( g9 ); if ( l9 > 1e-14 ) { mediump vec3 w9 = inverseTransformDirection( g9 / l9, viewMatrix ); mediump float k9 = smoothstep( 0.80, 0.55, dot( w9, plN ) ); if ( k9 > 0.0 ) { w9 = normalize( mix( plN, w9, k9 ) ); plNo = w9 - plN; plN = w9; } } }\n#endif\nl9Read( plP, plN ); plWs = plWho( plP, plN ); plPa = diffuseColor.rgb;\n#else\n';
+/* (the second bounce of a gleam: for metal always; for the rest it is a hundred-thousandth part of the light, and where the light itself is a hundred times white, a hand's breadth from a lamp, that could be seen: the red pool round his red torch in the forest, 6 of 255. 1 Jan 2027) */
 /* one lamp: how strong here (t), from where (l), how much of it is mine: F: its light on what is dull, its gleam, what the sheet has of it, how much of that still burns (pack9) */
-const gleam = `gl += min( c * l9Gleam( l, gv, gn, ro, f0, f9 ), 4000.0 ); if ( material.metalness > 0.0 ) { mediump vec2 fb = texture2D( dfgLUT, vec2( ro, nl ) ).rg; mediump float em = ( 1.0 - fab.x - fab.y ) * ( 1.0 - fb.x - fb.y ); mediump vec3 fg = f0 + ( 1.0 - f0 ) * 0.047619; gl += min( c * ( f0 * fab.x + f9 * fab.y ) * ( f0 * fb.x + f9 * fb.y ) * fg / ( 1.0 - em * fg ) * em, 1000.0 ); }`;
+const gleam = `gl += min( c * l9Gleam( l, gv, gn, ro, f0, f9 ), 4000.0 ); if ( material.metalness > 0.0 || max( c.r, max( c.g, c.b ) ) > 4.0 ) { mediump vec2 fb = texture2D( dfgLUT, vec2( ro, nl ) ).rg; mediump float em = ( 1.0 - fab.x - fab.y ) * ( 1.0 - fb.x - fb.y ); mediump vec3 fg = f0 + ( 1.0 - f0 ) * 0.047619; gl += min( c * ( f0 * fab.x + f9 * fab.y ) * ( f0 * fb.x + f9 * fb.y ) * fg / ( 1.0 - em * fg ) * em, 1000.0 ); }`;
 const lamp = (col, pe) => `mediump float nl = saturate( dot( gn, l ) ); if ( L9GONE.x > 0.0 ) { mediump vec3 p = ${pe} * ( ( 0.35 + 0.65 * nl ) * t ); sa += p * step( 0.0, F.z ); sb += p * max( F.z, 0.0 ); }
     mediump vec3 c = ${col} * ( t * nl ); hu += c; mediump float dk = 1.0 - plFw * F.x; if ( gs || F.w > 0.5 ) { c *= mix( 1.0, d * d / ( d * d + 0.28 ), plGw ) * l9Q * mix( 1.0, F.y, plGw ) * ( F.z < 0.0 && plFw > 0.0 ? 1.0 : plHim( l ) ); di += c * dk;
 #ifdef STANDARD
@@ -125,7 +126,7 @@ export const LLIGHT = `
   #pragma unroll_loop_end
 #endif
 #if defined( USE_ENVMAP ) && defined( ENVMAP_TYPE_CUBE_UV )
-  ib = vec3( envMapIntensity * ( 3.515 + 1.565 * plNw.y ) );
+  ib = EVENLIGHT9;
 #endif
   /* (his own light, all of it: what stands over the film's hue, and what his picture is made of) */ mediump vec3 hh = hu + ev + ib; mediump float oc = 1.0 - 0.74 * vOc; mediump vec3 h9 = plPa * ( RECIPROCAL_PI * ( 1.0 - L9METAL ) ) * hh + totalEmissiveRadiance;
   /* THE FILM'S LIGHT HERE */
@@ -168,7 +169,7 @@ export const LLIGHT = `
 #ifdef USE_AOMAP
   { mediump float ao = ( texture2D( aoMap, vAoMapUv ).r - 1.0 ) * aoMapIntensity + 1.0; h9 += hu * ( ao - 1.0 ); hu *= ao;
 #if defined( USE_ENVMAP ) && defined( STANDARD )
-    ra *= computeSpecularOcclusion( saturate( dot( gn, gv ) ), ao, ro );
+    { highp float n9 = saturate( dot( vec3( gn ), vec3( gv ) ) ), a9 = ao, r9 = ro; ra *= computeSpecularOcclusion( n9, a9, r9 ); }      /* (handed over whole, never at half the width: NVIDIA's own compiler ends with a fault of its own on that one call, and the whole page's chip is gone with it: nine chapters of twenty-four, every model with a shade map of its own. 1 Jan 2027: tools/gpu/paintcrash.mjs tries every paint of a chapter alone) */
 #endif
   }
 #endif
@@ -187,6 +188,8 @@ export const LLIGHT = `
 #else
 `;
 /* (the mirror of a room, or the room's own even picture: shine.mjs; word for word, into \`ra\`) */
+/* (the even light of the engine's own small room: two numbers, for everything that is shown its own room instead. What brings an environment of its own, a row of images on an altar, was never shown one and keeps the library's reading of it: in the lean words it stood darker, 1 Jan 2027) */
+export const evenly = (shine) => shine ? 'vec3( envMapIntensity * ( 3.515 + 1.565 * plNw.y ) )' : 'getIBLIrradiance( vec3( gn ) )';
 export const radiance = (shine) => shine ? `{ shW = plP; mediump float q = plInRoom(), me = smoothstep( 0.15, 0.5, metalnessFactor ); if ( q < 0.999 || me > 0.0 ) ra = getIBLRadiance( gv, gn, ro );
 #ifdef PLMAPPED
   q *= 1.0 - 0.75 * metalnessFactor * step( 0.001, me );
