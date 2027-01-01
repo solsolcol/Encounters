@@ -1,0 +1,15 @@
+{
+ "id": "01172740-MAIN",
+ "by": "MAIN",
+ "commit": "f58d8c5bea7c747f0d02c2dbd8b4d3fa8e343ab0",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "tests census 309",
+   "run": "node runtests.mjs census ghost motion pile step sanity tick",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
