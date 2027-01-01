@@ -41,15 +41,16 @@
     const templeMat = templeMats(THREE);
     parseOnce('temple').then(gltf => {
       if (!alive) return;
-      const m = gltf.scene;
+      const m = gltf.scene, flat9 = [];
       m.traverse(o => {
         if (!o.isMesh) return;
         const k = (o.name || '').replace(/^temple_/, '').replace(/_\d+$/, '');
         o.material = templeMat[k] || templeMat.wall;
         /* (its white walls are flat, and some of their points look a little aside, as the file shares them between two planes: one great triangle over the door stood a shade darker than the wall it is part of, a wedge pointing up, 31 Dec 2026. Each plane looks its own way; the file is as it came) */
-        if (k === 'wall') { const g = o.geometry.toNonIndexed(), n = g.attributes.position.count, I = new Uint32Array(n); for (let i = 0; i < n; i++) I[i] = i; const N0 = g.attributes.normal.clone(), N = (g.computeVertexNormals(), g.attributes.normal), a9 = new THREE.Vector3(), b9 = new THREE.Vector3(), q9 = new THREE.Vector3(); for (let i = 0; i + 2 < n; i += 3) { a9.fromBufferAttribute(N, i); b9.set(0, 0, 0); for (let j = 0; j < 3; j++) b9.add(q9.fromBufferAttribute(N0, i + j)); if (a9.dot(b9) < 0) for (let j = 0; j < 3; j++) N.setXYZ(i + j, -a9.x, -a9.y, -a9.z); }      /* (and some of its triangles are wound the other way about: they look where the file says they look) */ g.setIndex(new THREE.BufferAttribute(I, 1)); owned.push(g); o.geometry = g; }
+        if (k === 'wall') { const g = o.geometry.toNonIndexed(), n = g.attributes.position.count, I = new Uint32Array(n); for (let i = 0; i < n; i++) I[i] = i; const N0 = g.attributes.normal.clone(), N = (g.computeVertexNormals(), g.attributes.normal), a9 = new THREE.Vector3(), b9 = new THREE.Vector3(), q9 = new THREE.Vector3(); for (let i = 0; i + 2 < n; i += 3) { a9.fromBufferAttribute(N, i); b9.set(0, 0, 0); for (let j = 0; j < 3; j++) b9.add(q9.fromBufferAttribute(N0, i + j)); if (a9.dot(b9) < 0) for (let j = 0; j < 3; j++) N.setXYZ(i + j, -a9.x, -a9.y, -a9.z); }      /* (and some of its triangles are wound the other way about: they look where the file says they look) */ g.setIndex(new THREE.BufferAttribute(I, 1)); owned.push(g); flat9.push([o, g]); }
         o.castShadow = !LOW; o.receiveShadow = true;
       });
+      for (const [o, g] of flat9) { if (!ctx.props) { o.geometry = g; continue; } const w = new THREE.Mesh(g, o.material); w.name = o.name + ' flat'; w.castShadow = o.castShadow; w.receiveShadow = o.receiveShadow; w.position.copy(o.position); w.quaternion.copy(o.quaternion); w.scale.copy(o.scale); o.parent.add(w); ctx.props.aside([o]); }      /* (1 Jan 2027: the wall as the file has it stays behind the mended one, as everything replaced does) */
       world.add(m);
       templeProxy.visible = false;
       redoShadows();                                     // the shadows are drawn on demand: a new caster asks

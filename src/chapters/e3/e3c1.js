@@ -711,15 +711,16 @@
     const templeMat = templeMats(THREE);
     parseOnce('temple').then(gltf => {
       if (!alive) return;
-      const m = gltf.scene;
+      const m = gltf.scene, flat9 = [];
       m.traverse(o => {
         if (!o.isMesh) return;
         const k = (o.name || '').replace(/^temple_/, '').replace(/_\d+$/, '');
         o.material = templeMat[k] || templeMat.wall;
         /* (its white walls are flat, and some of their points look a little aside, as the file shares them between two planes: one great triangle over the door stood a shade darker than the wall it is part of, a wedge pointing up, 31 Dec 2026. Each plane looks its own way; the file is as it came) */
-        if (k === 'wall') { const g = o.geometry.toNonIndexed(), n = g.attributes.position.count, I = new Uint32Array(n); for (let i = 0; i < n; i++) I[i] = i; const N0 = g.attributes.normal.clone(), N = (g.computeVertexNormals(), g.attributes.normal), a9 = new THREE.Vector3(), b9 = new THREE.Vector3(), q9 = new THREE.Vector3(); for (let i = 0; i + 2 < n; i += 3) { a9.fromBufferAttribute(N, i); b9.set(0, 0, 0); for (let j = 0; j < 3; j++) b9.add(q9.fromBufferAttribute(N0, i + j)); if (a9.dot(b9) < 0) for (let j = 0; j < 3; j++) N.setXYZ(i + j, -a9.x, -a9.y, -a9.z); }      /* (and some of its triangles are wound the other way about: they look where the file says they look) */ g.setIndex(new THREE.BufferAttribute(I, 1)); owned.push(g); o.geometry = g; }
+        if (k === 'wall') { const g = o.geometry.toNonIndexed(), n = g.attributes.position.count, I = new Uint32Array(n); for (let i = 0; i < n; i++) I[i] = i; const N0 = g.attributes.normal.clone(), N = (g.computeVertexNormals(), g.attributes.normal), a9 = new THREE.Vector3(), b9 = new THREE.Vector3(), q9 = new THREE.Vector3(); for (let i = 0; i + 2 < n; i += 3) { a9.fromBufferAttribute(N, i); b9.set(0, 0, 0); for (let j = 0; j < 3; j++) b9.add(q9.fromBufferAttribute(N0, i + j)); if (a9.dot(b9) < 0) for (let j = 0; j < 3; j++) N.setXYZ(i + j, -a9.x, -a9.y, -a9.z); }      /* (and some of its triangles are wound the other way about: they look where the file says they look) */ g.setIndex(new THREE.BufferAttribute(I, 1)); owned.push(g); flat9.push([o, g]); }
         o.castShadow = !LOW; o.receiveShadow = true;
       });
+      for (const [o, g] of flat9) { if (!ctx.props) { o.geometry = g; continue; } const w = new THREE.Mesh(g, o.material); w.name = o.name + ' flat'; w.castShadow = o.castShadow; w.receiveShadow = o.receiveShadow; w.position.copy(o.position); w.quaternion.copy(o.quaternion); w.scale.copy(o.scale); o.parent.add(w); ctx.props.aside([o]); }      /* (1 Jan 2027: the wall as the file has it stays behind the mended one, as everything replaced does) */
       world.add(m);
       templeProxy.visible = false;
       redoShadows();                                     // the shadows are drawn on demand: a new caster asks
@@ -4415,7 +4416,7 @@
             o.material = Array.isArray(o.material) ? nm : nm[0];
           });
           offM.add(g); offScr.visible = true; city2.visible = true; offOld.visible = false;
-          if (offM.userData.again) for (const o of [g, offScr, city2]) o.visible = false;      /* (the new one landed first) */
+          if (offM.userData.again) for (const o of [g, offScr, city2]) o.traverse(q => { if (q.isMesh) ctx.props.aside([q]); });      /* (the new one landed first) */
         }).catch(err => { console.warn('filmoffice failed to load', err); ctx.loadFail && ctx.loadFail('filmoffice', err); });
         root.userData.code = { cv: codeCv, tex: codeTex, t: 0, lines: [] };
         /* THE OFFICE MADE AGAIN, A REAL ONE (1 Jan 2027, Chad's R392: "the part about working in IT as software engineer, those laptop on table and computers"): masters/up/e3c1/office/office.py, on his own model's plan to the centimetre: benches, screens with their cables, keys, chairs, a tiled ceiling, windows over the night's towers, lit by his two screens, a lamp left on at the far
@@ -4474,7 +4475,7 @@
             o.material = (m && m.name === 'screen') ? basic({ map: chartTex }) : m.clone();
             if (o.material.isMeshStandardMaterial) o.material.fog = false;
           });
-          ware.add(g); lapOld.visible = false; if (ware.userData.again) g.visible = false;
+          ware.add(g); lapOld.visible = false; if (ware.userData.again) g.traverse(q => { if (q.isMesh) ctx.props.aside([q]); });
         }).catch(err => { console.warn('filmlaptop failed to load', err); ctx.loadFail && ctx.loadFail('filmlaptop', err); });
         /* THE CAMERAS, in a loose row along the front of the table, each
            turned its own way — what he sells, lens to the light. Stand-ins:
@@ -4510,7 +4511,7 @@
               }
               o.material = camMats.get(o.material);
             });
-            ware.add(g); if (ware.userData.again) g.visible = false;
+            ware.add(g); if (ware.userData.again) g.traverse(q => { if (q.isMesh) ctx.props.aside([q]); });
           }
           camOld.visible = false;
         }).catch(err => { console.warn('actioncam failed to load', err); ctx.loadFail && ctx.loadFail('actioncam', err); });

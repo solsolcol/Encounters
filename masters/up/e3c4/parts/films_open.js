@@ -61,7 +61,7 @@
     // inside the table, where nothing laid on it can be seen)
     const ODESK = 0.825;
     const offGlow = oPlane(1.5, 0.9, 0.66, ODESK + 0.002, 0.85, oBasic({ color: 0x3f7fd0, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false }), offScr, 0, -Math.PI / 2);
-    { const lampG = new THREE.Group(); lampG.name = 'offlamp'; lampG.position.set(1.95, ODESK, 0.12); offG.add(lampG);
+    { const lampG = new THREE.Group(); lampG.userData.off9 = 'lamp'; lampG.position.set(1.95, ODESK, 0.12); offG.add(lampG);
       const dark = oBasic({ color: 0x14141a });
       oBox(0.12, 0.018, 0.12, 0, 0.009, 0, dark, lampG);
       const arm = oBox(0.016, 0.36, 0.016, 0, 0.19, -0.02, dark, lampG); arm.rotation.x = 0.22;
@@ -76,7 +76,7 @@
     // the city at night through the windows, all the way round (e3c1's)
     { const cityTex = tex(makeOfficeCity(THREE, cnv)); cityTex.wrapS = THREE.RepeatWrapping; cityTex.repeat.set(5, 1);
       const city = new THREE.Mesh(new THREE.CylinderGeometry(19, 19, 9, 48, 1, true), oBasic({ map: cityTex, side: THREE.BackSide }));
-      city.position.set(3.7, 3.4, 2.1); city.name = 'offcity'; offG.add(city); }
+      city.position.set(3.7, 3.4, 2.1); city.userData.off9 = 'city'; offG.add(city); }
     // the stand-in: a dark room, his desk and two monitors where the model's stand (hidden the moment Chad's lands)
     const offOld = new THREE.Group(); offG.add(offOld);
     { const dk = oBasic({ color: 0x14161c, side: THREE.BackSide }); oBox(16, 3.2, 12, 1.3, 1.6, 0, dk, offOld);
@@ -94,12 +94,12 @@
         const out = ms.map(m => { if (!nm.has(m)) nm.set(m, nightMat(m)); return nm.get(m); });
         o.material = Array.isArray(o.material) ? out : out[0];
       });
-      offM.add(g); offOld.visible = false; if (offM.userData.again) g.visible = false;      /* (the new one landed first) */
+      offM.add(g); offOld.visible = false; if (offM.userData.again) g.traverse(q => { if (q.isMesh) ctx.props.aside([q]); });      /* (the new one landed first) */
     }).catch(err => { console.warn('filmoffice failed to load', err); ctx.loadFail && ctx.loadFail('filmoffice', err); });
     /* THE SAME OFFICE, MADE AGAIN (1 Jan 2027, Chad's R392): chapter 1's own new one (masters/up/e3c1/office/office.py, on his model's plan), with the pages he looks up here on its two screens; his model stays behind it, drawn only if this one never lands */
     if (ctx.props && ctx.props.place) ctx.props.place(offM, 'ph_off', { light: ['ph_offa', 'ph_offb'], shade: 'ph_offs', env: 'ph_offenv', film: 1.25, shine: 2, sun: [0, 1, 0], gain: 1.7, power: 0.0001, top: 2.4, lamp: 1, fog: false,
-      with: () => [...offM.children.filter(o => o !== offScr && !/^place:/.test(o.name)), offOld, offGlow, offG.getObjectByName('offcity')].filter(Boolean), then: () => { offM.userData.again = 1;
-      const LG = offG.getObjectByName('offlamp'); if (LG) ctx.props.dress(offG, [['ph_desklamp', 2.24, ODESK, -0.08, -2.1, { h: 0.46, with: LG.children.slice() }]]);      /* (his desk lamp, a real one: it had been four boxes and a sheet of light) */
+      with: () => [...offM.children.filter(o => o !== offScr && !/^place:/.test(o.name)), offOld, offGlow, offG.children.find(o => o.userData.off9 === 'city')].filter(Boolean), then: () => { offM.userData.again = 1;
+      const LG = offG.children.find(o => o.userData.off9 === 'lamp'); if (LG) ctx.props.dress(offG, [['ph_desklamp', 2.24, ODESK, -0.08, -2.1, { h: 0.46, with: LG.children.slice() }]]);      /* (his desk lamp, a real one: it had been four boxes and a sheet of light) */
        for (const m of [scrMatL, scrMatR]) m.color.setRGB(0.5, 0.5, 0.5); } });
     // O2's tray: one of Chad's display trays, lying on the owner's glass, slid across to the lens
     const oTray = new THREE.Group(); oTray.visible = false; H.shopG.add(oTray);

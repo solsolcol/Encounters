@@ -2923,7 +2923,7 @@
         o.material = (m && m.name === 'screen') ? basic({ map: chartTex }) : m.clone();
         if (o.material.isMeshStandardMaterial) o.material.fog = false;
       });
-      O.add(g); lapOld.visible = false; if (O.userData.again) g.visible = false;      /* (the new one landed first) */
+      O.add(g); lapOld.visible = false; if (O.userData.again) g.traverse(q => { if (q.isMesh) ctx.props.aside([q]); });      /* (the new one landed first) */
     }).catch(err => { console.warn('filmlaptop failed to load', err); ctx.loadFail && ctx.loadFail('filmlaptop', err); });
     /* THE CAMERAS: chapter 1's two rows along the front, and a third and a
        fourth further back and to the left of the laptop — set out as a seller
@@ -2962,7 +2962,7 @@
           }
           o.material = camMats.get(o.material);
         });
-        O.add(g); if (O.userData.again) g.visible = false;
+        O.add(g); if (O.userData.again) g.traverse(q => { if (q.isMesh) ctx.props.aside([q]); });
       }
       camOld.visible = false;
     }).catch(err => { console.warn('actioncam failed to load', err); ctx.loadFail && ctx.loadFail('actioncam', err); });
