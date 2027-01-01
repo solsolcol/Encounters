@@ -1,0 +1,15 @@
+{
+ "id": "01174647-MAIN",
+ "by": "MAIN",
+ "commit": "9c4a1929a193b9fcf08c496090fca838982c3f11",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "control resume 308",
+   "run": "node runtests.mjs resume menu restart",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ]
+}
