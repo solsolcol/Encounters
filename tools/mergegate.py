@@ -45,6 +45,41 @@ for p in chf:
         print(f'     {k}: lines {a.count(chr(10))} -> {b.count(chr(10))}'); continue
     fn = lambda s: rx(r'^\s*(?:async )?function ([A-Za-z0-9_$]+)\(', s); ct = lambda s: rx(r'^    (?:const|let|var) ([A-Za-z0-9_$]+) =', s); cmp(f'{k}: functions', fn(a), fn(b)); cmp(f'{k}: constants', ct(a), ct(b)); cmp(f'{k}: spoken lines asked for', rx(r"\b((?:zv|ch|ck|dr)55[a-z0-9]+)\b", a), rx(r"\b((?:zv|ch|ck|dr)55[a-z0-9]+)\b", b))
     cmp(f'{k}: sounds asked for', rx(r"'(u55[a-z0-9]+|z5[a-z0-9]+)'", a), rx(r"'(u55[a-z0-9]+|z5[a-z0-9]+)'", b)); cmp(f'{k}: assets asked for', rx(r"'([pw]5[0-9][a-z0-9]+)'", a), rx(r"'([pw]5[0-9][a-z0-9]+)'", b)); print(f'     {k}: lines {a.count(chr(10))} -> {b.count(chr(10))}')
+# HOW BRIGHT EACH PLACE STANDS (1 Jan 2027, R427: "accidentally replacing or removing things"): a recipe run again had put 1.0 over the 2.1 the evening corridor of e3c5 was set to by eye: no name was gone, no line, no file: nothing here said a word. Every number of a place's light, by the place's key and the number's own word, and every number of the light's own lists: one that is not what it was
+# stops the gate, unless a commit says it was meant: `Levels, meant: ph_gmev.GAIN, filmgain.e3c3 (why)`
+NUM = r'-?\d+(?:\.\d+)?(?:e-?\d+)?'; WORD = r'(?:GAIN|TOP|FILM|POWER|LIFT|LEVEL|gain|top|film|power|shine|who|lamp|lift|level|sheet|glow)'
+def levels(s):
+    s = re.sub(r'/\*.*?\*/', '', s, flags=re.S); d = {}
+    for m in re.finditer(r"(?:\bplace\(\s*[\w.$]+\s*,\s*|\bstood\(\s*[\w.$]+\s*,\s*\{|KEY\s*=\s*)(?:'(ph_\w+)')?", s):      # (each place laid, each thing stood in one, each recipe's own head: its words up to its end, by the key nearest)
+        k = m.group(1)
+        if not k: f = re.findall(r"'(ph_\w+?)(?:env|[as])?'", s[m.start():m.start() + 700]); k = f[0] if f else None
+        if not k: continue
+        i, dep, j = m.end(), 0, m.end()
+        while j < len(s) and j - i < 2600:      # (to the end of this call, or of this line for a recipe's head)
+            c = s[j]
+            if c in '([{': dep += 1
+            elif c in ')]}':
+                dep -= 1
+                if dep < 0: break
+            elif c == ';' and dep <= 0 and not m.group(0).startswith('place'): break
+            j += 1
+        for w, v in re.findall(r'\b(' + WORD + r')\s*[:=]\s*(' + NUM + r')\b', s[i:j]): d.setdefault(f'{k}.{w}', set()).add(float(v))
+    return d
+def leaves(o, path=''):
+    if isinstance(o, dict): return {k: v for q, x in o.items() for k, v in leaves(x, f'{path}.{q}' if path else str(q)).items()}
+    if isinstance(o, list): return {k: v for i, x in enumerate(o) for k, v in leaves(x, f'{path}.{i}').items()}
+    return {path: o} if isinstance(o, (int, float)) and not isinstance(o, bool) else {}
+meantL = {x.strip() for l in re.findall(r'(?mi)^levels, meant: *(.+)$', said) for x in re.sub(r'\(.*?\)', '', l).split(',') if x.strip()} | {x for x in opt('--levels').split(',') if x}; okL = lambda q: any(q == m or q.startswith(m + '.') for m in meantL); told = 0; seen = 0
+for p in chf:
+    if os.path.basename(p)[:-3] in ('chtest', 'e5c5'): continue
+    k = os.path.basename(p)[:-3]; x, y = levels(old(p)), levels(new(p)); seen += len(x)
+    for q in sorted(x):
+        if q in y and y[q] != x[q] and not okL(q): told += 1; print(f'STOP {k}: {q}: {sorted(x[q])} -> {sorted(y[q])}')
+        elif q not in y and not okL(q): told += 1; print(f'STOP {k}: {q}: {sorted(x[q])} -> nothing says it now')
+for p in [q for q in ls if re.match(r'src/place/\w+\.json$', q)]:
+    n9 = os.path.basename(p)[:-5]; x, y = (leaves(json.loads(t)) if t.strip() else {} for t in (old(p), new(p))); seen += len(x); L = [q for q in x if (q not in y or abs(y[q] - x[q]) > 1e-9) and not okL(f'{n9}.{q}')]
+    if L: told += len(L); G = {}; [G.setdefault('.'.join(q.split('.')[:2]), []).append(q) for q in L]; [print(f'STOP {n9}: {g}: {len(v)} numbers are not what they were, as {v[0]}: {x[v[0]]} -> {y.get(v[0], "gone")}') for g, v in list(G.items())[:12]]
+bad += 1 if told or not seen else 0; print(('STOP ' if told or not seen else 'ok   ') + f'how bright each place stands       {seen} numbers read, {told} not what they were and not said')
 have = subprocess.run(['git', '-C', R] + (['ls-tree', '-r', '--name-only', TO] if TO else ['ls-files']) + ['src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split('\n'); gone = [p for p in ls if p and (p not in have if TO else not os.path.exists(os.path.join(R, p)))]; cmp('source and asset files', [p for p in ls if p], [p for p in ls if p and p not in gone] + [p for p in have if p])
 ch = subprocess.run(['git', '-C', R, 'diff', '--name-only', ref] + ([TO] if TO else []) + ['--', 'src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split(); print('     changed since: ' + ', '.join(ch))
 if '--built' in A:                                                            # (the build itself against the list of what is live: tools/gpu/list.txt, names without their hashes)
