@@ -600,15 +600,15 @@
           const A = FILM_MORN, B = DATA.daylight, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k).getHex(), n = (x, y) => x + (y - x) * k, mixed = { ...A, bg: c(A.bg, B.bg), fog: [c(A.fog[0], B.fog[0]), n(A.fog[1], B.fog[1])] };
           for (const q of ['hemi', 'key', 'fill', 'vmHemi', 'vmKey']) { const w = /ey$|^fill$/.test(q) ? sun : k; mixed[q] = A[q].map((v, i) => (i === 0 || (i === 1 && /emi$/.test(q)) ? new THREE.Color(v).lerp(new THREE.Color(B[q][i]), w).getHex() : v + (B[q][i] - v) * w)); } ctx.kit.daylight(mixed, 0);
         },
-        hallDoors, HALLAT, HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
+        riders, hallDoors, HALLAT, HIMT, himAt: himWay, him: himFilm, himOff() { if (HIM3.r) HIM3.r.group.visible = false; },
         /* v21.19: the bus he rides in on, by the film's clock (busRideX); its glass a passenger's window while he is
            in it (to 8.2), and a bus's tinted glass from the street after */
         busAt: busRideX,
         busRide(t) {
           const x = busRideX(t); mallBusG.visible = x > -150; mallBusG.position.set(x, 0, RIDE.z); mallBusG.rotation.y = 0;
-          const g = mallBusG.userData.glass; if (g) g.opacity = t < 9.9 ? 0.3 : 0.62;
+          const g = mallBusG.userData.glass; if (g) g.opacity = t < 15.8 ? 0.3 : 0.62;
           if (!busPanes.length) mallBusG.traverse(q => { const m = q.material; if (m && /^place:(inn|out)$/.test(m.name) && !busPanes.some(p => p[0] === m)) busPanes.push([m, m.opacity]); });
-          for (const [m, o] of busPanes) m.opacity = o * (t > 7.2 && t < 9.9 ? 1 - 0.96 * cl01((t - 7.2) / 1.8) : 1);      // (R398: its glass clears as the lens comes up to it, so that nothing jumps when the lens is through)
+          for (const [m, o] of busPanes) m.opacity = o * (t >= 8.6 && t < 10.4 ? 0.04 : 1);      // (R398: its glass clears as the lens comes up to it, so that nothing jumps when the lens is through)
         },
         GM,
         passerTo(x, z, ry) { passerHeld = true; passer.group.position.set(x, 0, z); passer.group.rotation.y = ry; },

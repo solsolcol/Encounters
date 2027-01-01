@@ -17406,9 +17406,8 @@ const ADULT_TAKES = new Set([
   'z2slip1', 'z2slip2', 'z2peak', 'z2A1', 'z2B1', 'z2C1', 'z2D1', 'z2close', 'z2next',
   'z2A', 'z2B', 'z2C', 'z2D',
   /* v21.0 · episode 3 chapter 3 */
-  'z3pro0', 'z3pro3', 'z3pro4', 'z3pro5', 'z3look1', 'z3look2', 'z3look3', 'z3look4',   // z3pro0, z3pro5: v21.7
-  'z3pro6',                                                                                 // v21.19: the bus in (v21.20: z3pro7, the crossing, went)
-  'z3pro8', 'z3pro9',                                                                       // v35.0, his R399: over the whole building; as he walks in
+  'z3pro3', 'z3pro4', 'z3pro5', 'z3look1', 'z3look2', 'z3look3', 'z3look4',   // z3pro0, z3pro5: v21.7
+  'z3bus1', 'z3call1', 'z3call2',                                                           // v35.0, his R436, R437: the opening as a played scene: on the bus; on the telephone (z3pro0 and z3pro6, which told of the place, went at his word)
   'z3masters',                                                                            // v21.11: his answer as the gallery of the masters opens
   'z3lersi', 'z3shelf',                                                                   // v22.5: at the lersi masks, hung above the Buddhas; at the shelf of images
   'z3what',                                                                               // v21.12: his surprised answer to the medium, before the roar
@@ -22618,9 +22617,9 @@ const STING_SAMPLE = {
   z2close: ['z2close', 1], z2next: ['z2next', 1], z2A: ['z2A', 1], z2B: ['z2B', 1], z2C: ['z2C', 1], z2D: ['z2D', 1],
   lw2look: ['lw2look', 1], lw2pull: ['lw2pull', 1], lw2what: ['lw2what', 1], yai2dance: ['yai2dance', 1],
   /* v21.0 · EPISODE 3 · CHAPTER 3 · THE DANCE ON BUDDHA DAY — his lines, the shop, the medium's shrine */
-  z3pro0: ['z3pro0', 1], z3pro3: ['z3pro3', 1], z3pro4: ['z3pro4', 1], z3pro5: ['z3pro5', 1], ow3hello: ['ow3hello', 1],   // z3pro0, z3pro5: v21.7
-  z3pro8: ['z3pro8', 1], z3pro9: ['z3pro9', 1], gmslide: ['gmslide', 1],      /* v35.0, his R399: the opening's two new lines, and the building's sliding doors */
-  z3pro6: ['z3pro6', 1],                                                                        // v21.19: the bus in (v21.20: z3pro7, the crossing, went)
+  z3pro3: ['z3pro3', 1], z3pro4: ['z3pro4', 1], z3pro5: ['z3pro5', 1], ow3hello: ['ow3hello', 1],   // z3pro0, z3pro5: v21.7
+  z3bus1: ['z3bus1', 1], z3call1: ['z3call1', 1], z3call2: ['z3call2', 1], ow3ring1: ['ow3ring1', 1], ow3ring2: ['ow3ring2', 1],      /* v35.0, his R436, R437: the opening as a played scene */
+  busphone: ['busphone', 1], chantglass: ['chantglass', 1], phonebuzz: ['phonebuzz', 1], gmslide: ['gmslide', 1],      /* (a chant out of somebody's small telephone; the shop's chant through its glass; his own telephone; the building's sliding doors) */
   busride: ['busride', 1], busbell: ['busbell', 1], busbrake: ['busbrake', 1], busdoor: ['busdoor', 1], cardtap: ['cardtap', 1],   // v21.19: his ride in
   busaway: ['busaway', 1], busdoorshut: ['busdoorshut', 1],                                          // (v21.17's, played by the lorong's world; the film cues them too)
   z3look1: ['z3look1', 1], z3look2: ['z3look2', 1], z3look3: ['z3look3', 1], z3look4: ['z3look4', 1], ow3call: ['ow3call', 1],
@@ -22657,7 +22656,7 @@ const STING_SAMPLE = {
   hanulunge: ['hanulunge', 1], hanuhit: ['hanuhit', 1], hanucrash: ['hanucrash', 1], goldswell: ['goldswell', 1],
   mallamb: ['mallamb', 1], shopchant: ['shopchant', 1], dancemove: ['dancemove', 1], lorongamb: ['lorongamb', 1],
   estatemorn: ['estatemorn', 1], shrineamb: ['shrineamb', 1],
-  e3dance: ['e3dance', 1], e3film3: ['e3film3', 1], e3shrine: ['e3shrine', 1], e3close3: ['e3close3', 1],
+  e3dance: ['e3dance', 1], e3film4: ['e3film4', 1], e3shrine: ['e3shrine', 1], e3close3: ['e3close3', 1],
   pageturn: ['pageturn', 1], matkneel: ['matkneel', 1], handsrise: ['handsrise', 1],
   matkneel3: ['matkneel3', 1], candlelit3: ['candlelit3', 1], incenselit3: ['incenselit3', 1],   // v21.1: e3c3's copies of e3c1's and e3c2's
   handslip: ['handslip', 1], whispers: ['whispers', 1], chantswell: ['chantswell', 1], chantstop: ['chantstop', 1],
@@ -27598,7 +27597,7 @@ window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBo
                    return a ? { twins: a.twins.length, at: best.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(2)) } : null;
                  },
                  /* v26.18: what the picture check measured and chose (THE PICTURES A BROWSER DIMS) */
-                 hole: (w, h) => new THREE.WebGLRenderTarget(w, h), holePaint: (c) => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, fog: false, depthWrite: false, toneMapped: false }), holeRay: (p) => { const r = new THREE.Raycaster(p, new THREE.Vector3(0, 1, 0), 0.05, 14), L = r.intersectObjects(scene.children.filter(o => o.visible), true).filter(h => { const m = [].concat(h.object.material)[0]; return h.object.isMesh && m && m.visible && !(m.transparent && m.opacity < 0.5) && !(m.side === 1 && h.distance > 13); }); return L.length ? +L[0].distance.toFixed(2) : null; },      /* (the check that no sky is seen where one stands inside: tools/place/see.mjs HOLE=1) */
+                 hole: (w, h) => new THREE.WebGLRenderTarget(w, h), holePaint: (c) => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, fog: false, depthWrite: false, toneMapped: false }), holeRay: (p) => { const r = new THREE.Raycaster(p, new THREE.Vector3(0, 1, 0), 0.05, 14); r.camera = camera; const L = r.intersectObjects(scene.children.filter(o => o.visible), true).filter(h => { const m = [].concat(h.object.material)[0]; return h.object.isMesh && m && m.visible && !(m.transparent && m.opacity < 0.5) && !(m.side === 1 && h.distance > 13); }); return L.length ? +L[0].distance.toFixed(2) : null; },      /* (the check that no sky is seen where one stands inside: tools/place/see.mjs HOLE=1) */
                  picTwins: () => ({ again: TWIN.met, MB: Math.round(TWIN.bytes / 1048576), shared: TWIN.one }),
                  picRoute: () => picrCheck().then(() => ({ route: PICR.route, sim: PICR.sim, m: PICR.m, why: PICR.why, lut: !!PICR.lut })),
                  pics: () => ({ on: picsOn(), freed: PICS.freed.size, closed: PICS.closed, mb: +(PICS.bytes / 1048576).toFixed(1), redone: PICS.redone, hold: PICS.hold, waits: PICS.waits, copies: PICS.copies, asked: PICS.hits, where: PICS.hitWhere.slice() }),

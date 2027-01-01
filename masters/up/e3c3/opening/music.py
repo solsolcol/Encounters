@@ -3,13 +3,14 @@
 import subprocess, numpy as np, sys
 R='/home/user/Encounters/'; SR=48000
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',R+'masters/v21.0/raw/e3film3_b.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).copy()
-A,B,X=19.25,29.35,1.2
-# the finest place: the two beds laid on one another where they agree best, within 60 ms
-a0,b0,n=int(A*SR),int(B*SR),int(X*SR); m=x.mean(1); best=max(range(-2880,2881,8),key=lambda d: float(np.corrcoef(m[b0:b0+n:4],m[a0+d:a0+d+n:4])[0,1])); a0+=best
-c=float(np.corrcoef(m[b0:b0+n],m[a0:a0+n])[0,1]); t=np.linspace(0,1,n)[:,None]
-head=x[int(.01*SR):b0]; mid=(x[b0:b0+n]*np.cos(t*np.pi/2)+x[a0:a0+n]*np.sin(t*np.pi/2))/np.sqrt(np.clip(1+c*np.sin(t*np.pi),0.2,2)); tail=x[a0+n:int(53.3*SR)]
-y=np.concatenate([head,mid,tail]); f=int(2.5*SR); y[-f:]*=np.linspace(1,0,f)[:,None]; y*=10**(-3/20)/np.abs(y).max()
-print('the join: %d ms moved, alike %.2f; %.2f s in all'%(best/48,c,len(y)/SR)); w='/tmp/e3film3_long.wav'
+X=1.2; n=int(X*SR); t=np.linspace(0,1,n)[:,None]; m=x.mean(1); y=x[int(.01*SR):0]; at=int(.01*SR)
+# twice (the film is 69.75 s since his R434): from 29.35 back to 19.25, and from 42.14 back to 31.60 (0.944 alike, 0.02 dB apart)
+for A,B in ((19.25,29.35),(31.60,42.14)):
+    # the finest place: the two beds laid on one another where they agree best, within 60 ms
+    a0,b0=int(A*SR),int(B*SR); best=max(range(-2880,2881,8),key=lambda d: float(np.corrcoef(m[b0:b0+n:4],m[a0+d:a0+d+n:4])[0,1])); a0+=best; c=float(np.corrcoef(m[b0:b0+n],m[a0:a0+n])[0,1])
+    mid=(x[b0:b0+n]*np.cos(t*np.pi/2)+x[a0:a0+n]*np.sin(t*np.pi/2))/np.sqrt(np.clip(1+c*np.sin(t*np.pi),0.2,2)); y=np.concatenate([y,x[at:b0],mid]); at=a0+n; print('the join: %d ms moved, alike %.2f'%(best/48,c))
+y=np.concatenate([y,x[at:int(53.3*SR)]]); f=int(2.5*SR); y[-f:]*=np.linspace(1,0,f)[:,None]; y*=10**(-3/20)/np.abs(y).max()
+print('%.2f s in all'%(len(y)/SR)); w='/tmp/e3film3_long.wav'
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',w],input=y.astype(np.float32).tobytes(),check=True)
 def pk(p): r=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','2','-ar','48000','-f','f32le','-'],capture_output=True).stdout,np.float32); return 20*np.log10(np.abs(r).max()),len(r)/2/48000
 for out,args in ((R+'assets/audio/e3film3.mp3',['-c:a','libmp3lame','-b:a','128k','-ar','44100']),(R+'assets/audio-opus/e3film3.ogg',['-c:a','libopus','-b:a','96k','-ar','48000'])):

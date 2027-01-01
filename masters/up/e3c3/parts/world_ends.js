@@ -41,8 +41,8 @@
       for (let i = 0; i < a.count; i++) for (let k = 0; k < a.itemSize; k++) out[i * a.itemSize + k] = a[GET[k]](i);
       return new THREE.BufferAttribute(out, a.itemSize);
     };
-    function sitterStill(spec) {
-      if (stills.has(spec.key)) return stills.get(spec.key);
+    function sitterStill(spec, turn = 0) {      // (`turn`, 1 Jan 2027: which way the head looks, radians to his left: the two on the bus who look at him, R437)
+      const key = spec.key + (turn ? ':' + turn : ''); if (stills.has(key)) return stills.get(key);
       const p = parseOnce(spec.key).then((gltf) => {
         if (!alive) return null;
         const g = cloneSkinned(gltf.scene), holder = new THREE.Group(); holder.add(g);
@@ -64,6 +64,7 @@
         if (isFinite(lo) && hi > lo) g.scale.multiplyScalar(spec.height / ((hi - lo) / (crown ? 1 : 0.935)));
         pose(spec.idle, spec.at ?? 0);
         holder.updateMatrixWorld(true);
+        if (turn) { let hd = null; g.traverse(o => { if (!hd && o.isBone && /Head(_\d+)?$/.test(o.name)) hd = o; }); if (hd) { const pq = hd.parent.getWorldQuaternion(new THREE.Quaternion()), rq = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn); hd.quaternion.premultiply(pq.clone().invert().multiply(rq).multiply(pq)); holder.updateMatrixWorld(true); } }
         const hp = hips ? hips.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3();
         const parts = []; let seat = Infinity;
         g.traverse(o => {
@@ -98,7 +99,7 @@
         if (mixer) { mixer.stopAllAction(); mixer.uncacheRoot(g); }
         return parts.length ? { parts, seatDy: isFinite(seat) ? seat : -0.1 } : null;
       }).catch(err => { console.warn('e3c3: passenger ' + spec.key + ' failed', err); return null; });
-      stills.set(spec.key, p);
+      stills.set(key, p);
       return p;
     }
     /* each seat a builder lists gets one, dealt round the three from `deal` (a phone seats about half of them); the

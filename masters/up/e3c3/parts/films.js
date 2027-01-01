@@ -58,50 +58,58 @@
   }
   function intro(c, s, api) {
     const { step, tr, sfx, sfxFade, fade, faceFrom, rawK, stage, handsRoot, duck, yaw, pitch, camera } = api;
-    const F = stage.film, FM = F.FM, IM = F.HALLAT, CUT = F.HIMT.cut, END = 62.25, FOV0 = api.CAM_FOV || camera.fov;
+    const F = stage.film, FM = F.FM, IM = F.HALLAT, CUT = F.HIMT.cut, END = 87.5, FOV0 = api.CAM_FOV || camera.fov;
     const daylight = (d) => { if (api.kit && api.kit.daylight) api.kit.daylight(d, 0); };
     /* an upright phone sees a third of a wide screen's width: its own keys, and a wide screen's beside them, and every screen between the two stands between them */
     const wide = cl01((camera.aspect - 0.6) / 1.0), keys = (L) => L.map(([t, a, b]) => [t, b ? a.map((v, i) => v + (b[i] - v) * wide) : a]);
 
     step(0, () => { handsRoot.visible = false; daylight(F.FILM_MORN); });
     tr(0, END, (k, t) => F.pockets(t < CUT), rawK);              // a track: a seek always answers the clock
-    tr(0, END, (k, t) => duck('mallamb', t < 31.9 ? 0 : t < 36.0 ? sm((t - 31.9) / 4.1) : t < 60.2 ? 1 : Math.max(0, 1 - (t - 60.2) / 1.6)), rawK);      // the building's murmur: it comes out to meet him as its doors slide, and goes down with the picture
-    tr(0, CUT, (k, t) => { F.busRide(t); F.mallLife(t); F.hallDoors(t); F.hourIn(t < 30 ? 0 : sm(cl01((t - 33.4) / 3.4)), t < 30 ? 0 : sm(cl01((t - 33.35) / 0.9))); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
-    tr(0, END, (k, t) => F.him(t), rawK);
-    tr(CUT, 52.6, (k, t) => { if (t <= 52.6) F.passerTo(-7.0 + 1.3 * (t - 42.25), 3.95, Math.PI / 2); }, rawK);      // a man coming the other way, on the far side
+    tr(0, END, (k, t) => duck('mallamb', t < 60.6 ? 0 : t < 63.0 ? 0.35 * sm((t - 60.6) / 2.4) : t < 64.6 ? 0.35 + 0.65 * sm((t - 63.0) / 1.6) : t < 85.4 ? 1 : Math.max(0, 1 - (t - 85.4) / 1.6)), rawK);      // the building's murmur: it comes out to meet him as its doors slide, and goes down with the picture
+    tr(0, CUT, (k, t) => { F.busRide(t); F.mallLife(t); F.hallDoors(t); F.hourIn(0, t < 60 ? 0 : sm(cl01((t - 62.3) / 0.9))); F.riders(t >= 12.6); }, rawK);  // his bus, the cars both ways and the two walking, on the film's clock
+    tr(0, END, (k, t) => F.him(t, !!shotOf(t).eyes), rawK);
+    tr(CUT, 74.0, (k, t) => { if (t <= 74.0) F.passerTo(-7.0 + 1.3 * (t - 70.0), 3.95, Math.PI / 2); }, rawK);
 
     /* THE SHOTS (1 Jan 2027, his R428 to R433: "The environment, streets, buildings, interior should be shown off more, with occassional shots of his face , and more wide shots of him walking around from different angles"; "Cinematography with storytelling"). What each is for, beside the line it stands under, and his own list they are held against: docs/telling/e3c3-opening.md. His walk goes on across every cut, and nothing goes black between.
        `f`: whose metres the lens is given in: 'bus' (x from the bus's middle, z the street's), 'seat' (from his head in it: to his left, up, before him), 'him' (from where he stands, turned as `ry` says for the whole of the shot), 'street' (x along the road, z from the building's front; from `CUT` on the same metres in the hall and the corridor).
        `k`: [second, a phone's (where it is, what it looks at, how wide), a wide screen's], one even move; `on`: what is sharp: how high on him, how deep, how soft the rest */
     const PI = Math.PI, SHOTS = [
-      // "On my days off, I'd take the bus down to ..." The bus, the length of it, the morning in every window, him by one of them
-      { a: 0.0, f: 'bus', k: [[0.0, [-3.5, 2.24, 15.96, 2.6, 1.62, 14.95, 60], [-3.5, 2.20, 15.96, 2.6, 1.66, 14.95, 46]], [4.4, [-2.5, 2.08, 15.96, 2.4, 1.62, 14.85, 58], [-2.6, 2.06, 15.96, 2.4, 1.66, 14.85, 45]]] },
-      // "... Beach Road." Low by the kerb: his bus comes in to its stop, the building over it
-      { a: 4.4, f: 'street', k: [[4.4, [2.2, 1.00, 19.75, 14.4, 5.9, 8.6, 66], [1.6, 1.00, 19.9, 13.6, 4.9, 8.8, 50]], [8.0, [2.8, 1.22, 19.45, 13.8, 5.3, 9.0, 66], [2.3, 1.20, 19.6, 13.0, 4.5, 9.0, 50]]] },
-      // his face, once, at the window: he looks up at it
-      { a: 8.0, f: 'seat', k: [[8.0, [-1.34, 0.07, 0.58, 0.03, -0.02, 0.0, 38], [-1.42, 0.06, 0.56, 0.12, -0.02, 0.05, 30]], [9.9, [-1.24, 0.06, 0.50, 0.03, -0.01, 0.0, 37], [-1.32, 0.05, 0.48, 0.12, -0.01, 0.05, 30]]], on: [1.84, 0.35, 2.4] },
-      // "Back home, the closest thing to Thailand was Golden Mile Complex." Up and back until all of it stands in the picture (R400), the estate and the towers round it
-      { a: 9.9, f: 'street', k: [[9.9, [31.0, 15.5, 31.0, -9.0, 15.5, -3.5, 72], [27.0, 16.5, 35.0, -13.0, 17.0, -5.0, 57]], [15.6, [61.8, 35.0, 55.0, -11.8, 21.9, -6.5, 75], [48.6, 34.8, 62.8, -16.0, 24.9, -9.0, 60]]] },
-      // "By then, whenever I heard chanting in a temple," Him walking along the pavement; his bus goes off behind him as a curtain goes, and there is the building over him
-      { a: 15.6, f: 'street', k: [[15.6, [6.4, 1.22, 25.6, 6.6, 2.9, 12.0, 62], [6.4, 1.22, 25.6, 6.2, 2.5, 12.0, 47]], [18.9, [4.2, 1.22, 25.3, 4.0, 3.5, 12.0, 62], [4.2, 1.22, 25.3, 3.8, 2.9, 12.0, 47]]] },
-      // "my hands would move on their own." His hand
-      { a: 18.9, f: 'him', ry: -PI / 2, k: [[18.9, [-0.74, 0.97, 0.95, -0.27, 0.80, 0.04, 36], [-0.82, 0.95, 1.00, -0.20, 0.82, 0.04, 29]], [21.8, [-0.64, 0.92, 0.77, -0.27, 0.79, 0.04, 33], [-0.72, 0.91, 0.84, -0.20, 0.81, 0.04, 27]]], on: [0.82, 0.22, 3.0] },
-      // "I couldn't explain it, and it scared me." From far down the road, with a long lens: him among the traffic, and nobody in it knows
-      { a: 21.8, f: 'street', k: [[21.8, [-38.0, 1.50, 13.0, 0.2, 1.75, 13.6, 16.5], [-38.0, 1.50, 13.0, 0.2, 1.65, 13.4, 11.5]], [25.4, [-36.5, 1.50, 13.0, 0.2, 1.72, 12.4, 16], [-36.5, 1.50, 13.0, 0.2, 1.62, 12.4, 11.2]]], on: [1.3, 6.0, 1.8] },
-      // "There was an amulet shop I often visited. The owner knew me well. / I never told him about my hands. I didn't think I had to. It was only a shop." ONE SHOT (R399: no jump from outside to inside): from high over the crossing, down to him and along under the arcade, in through the doors after him, and there we stop and let him go on down the hall
-      { a: 25.4, f: 'street', k: [
-        [25.4, [13.4, 12.6, 25.4, 0.4, 0.9, 8.8, 50], [13.8, 12.6, 26.6, -0.4, 1.0, 8.4, 42]], [28.2, [9.0, 8.0, 18.8, 0.2, 1.3, 6.4, 53], [9.4, 7.8, 19.6, -0.2, 1.4, 6.0, 43]], [30.4, [4.4, 3.9, 12.2, 0.1, 1.6, 3.4, 57], [4.8, 3.7, 12.8, 0.1, 1.6, 3.2, 45]],
-        [32.2, [2.35, 2.05, 7.2, -0.1, 1.55, 0.4, 60], [2.5, 2.0, 7.4, 0.0, 1.55, 0.4, 47]], [33.9, [1.20, 1.70, 3.7, -0.1, 1.50, -3.4, 61], [1.25, 1.68, 3.8, 0.0, 1.50, -3.4, 48]], [35.4, [0.46, 1.60, 1.1, -0.02, 1.46, -6.4, 61], [0.48, 1.60, 1.15, 0.0, 1.48, -6.4, 48]], [37.6, [0.44, 1.57, -0.9, 0.02, 1.44, -9.4, 60], [0.46, 1.57, -0.85, 0.02, 1.47, -9.4, 47]]] },
-      // (his steps) The corridor from its far end, the amulet shop beside us, its sign and its light: him coming round the corner, small, toward it
-      { a: 37.6, f: 'street', k: [[37.6, [-15.2, 1.42, -11.85, -6.0, 2.02, -13.75, 51], [-15.0, 1.42, -11.85, -5.0, 1.90, -13.5, 39]], [42.4, [-14.3, 1.46, -11.95, -5.6, 1.94, -13.75, 49], [-14.1, 1.46, -11.95, -4.8, 1.84, -13.5, 37]]] },
-      // "Every Buddha Day, he held a small chanting for his regular customers. That morning," From behind the altar: the Buddhas, the monk and the people before them, and through the glass beyond, him coming along it. The chanting is here before he is
-      { a: 42.4, f: 'street', k: [[42.4, [-7.25, 1.98, -22.1, -7.6, 1.34, -14.0, 55], [-7.25, 1.98, -22.1, -7.2, 1.36, -14.0, 42]], [47.7, [-7.35, 1.88, -21.7, -8.15, 1.34, -14.0, 52], [-7.35, 1.88, -21.7, -8.0, 1.36, -14.0, 40]]] },
-      // "I went to pay my respects." His face, the second time, the glass between us and him: he looks at what we have just seen
-      { a: 47.7, f: 'him', ry: PI, k: [[47.7, [-0.64, 1.60, 1.34, 0.0, 1.50, 0, 38], [-0.68, 1.59, 1.42, 0.12, 1.50, 0, 28]], [50.1, [-0.57, 1.60, 1.22, 0.0, 1.51, 0, 37], [-0.61, 1.59, 1.30, 0.12, 1.51, 0, 27]]], on: [1.58, 0.4, 2.6] },
-      // (the bell) Over his shoulder: the owner looks up, knows him, and nods
-      { a: 50.1, f: 'street', k: [[50.1, [-9.00, 1.71, -13.14, -5.4, 1.46, -17.4, 51], [-9.08, 1.70, -13.10, -5.7, 1.44, -17.2, 40]], [54.4, [-8.94, 1.69, -13.34, -5.0, 1.49, -17.7, 47], [-9.00, 1.69, -13.30, -5.4, 1.47, -17.5, 37]]] },
+      // THE BUS. Nobody tells anything. Down the bus from the back, the sun going over its seats, the shops of Beach Road going by; he is one head among them. Somewhere behind him somebody's phone plays a chant
+      { a: 0, f: 'bus', k: [[0, [4.75, 2.24, 15.86, -0.4, 1.52, 15.16, 62], [4.75, 2.20, 15.90, -0.6, 1.56, 15.20, 50]], [4.8, [3.35, 2.12, 15.80, -1.0, 1.58, 15.10, 58], [3.35, 2.10, 15.84, -1.2, 1.60, 15.14, 47]]] },
+      // his own eyes: out of his window; and his hand comes up before it, by itself, slow and beautiful
+      { a: 4.8, f: 'seat', eyes: 1, k: [[4.8, [0, 0.06, 0.12, -0.92, -0.02, 1.42, 62], [0, 0.06, 0.12, -0.92, 0.0, 1.42, 52]], [8.6, [0, 0.06, 0.12, -0.70, -0.20, 1.42, 58], [0, 0.06, 0.12, -0.70, -0.16, 1.42, 49]]] },
+      // his face: he sees it
+      { a: 8.6, f: 'seat', k: [[8.6, [-1.34, 0.07, 0.58, 0.03, -0.02, 0.0, 38], [-1.42, 0.06, 0.56, 0.12, -0.02, 0.05, 30]], [10.4, [-1.24, 0.06, 0.50, 0.03, -0.01, 0.0, 36], [-1.32, 0.05, 0.48, 0.12, -0.01, 0.05, 29]]], on: [1.84, 0.35, 2.4] },
+      // his eyes: he makes it go down ("Stop it.")
+      { a: 10.4, f: 'seat', eyes: 1, k: [[10.4, [0, 0.06, 0.12, -0.60, -0.26, 1.40, 56], [0, 0.06, 0.12, -0.60, -0.22, 1.40, 47]], [12.6, [0, 0.05, 0.14, -0.50, -0.46, 1.34, 54], [0, 0.05, 0.14, -0.50, -0.40, 1.34, 46]]] },
+      // "Not here... please." From before him; and behind him two people are looking
+      { a: 12.6, f: 'bus', k: [[12.6, [-1.50, 2.02, 15.33, 1.5, 1.72, 15.14, 54], [-1.50, 2.00, 15.36, 1.5, 1.74, 15.18, 42]], [15.8, [-1.26, 1.99, 15.32, 1.5, 1.74, 15.12, 51], [-1.26, 1.98, 15.35, 1.5, 1.75, 15.16, 40]]], on: [1.84, 0.5, 1.5] },
+      // THE STREET. Low at the kerb, under the signs of the shops across the road: the bus comes in and lets go its air
+      { a: 15.8, f: 'street', k: [[15.8, [2.2, 1.00, 19.75, 13.6, 2.5, 13.4, 64], [2.2, 1.00, 19.75, 11.6, 2.5, 13.4, 50]], [18.8, [2.8, 1.04, 19.70, 13.0, 2.7, 13.4, 62], [2.8, 1.04, 19.70, 11.2, 2.7, 13.4, 48]]] },
+      // THE WHOLE OF IT (R400, R434): along its front from the far end, the shops, the round windows, the terraces, and up and away until all of it stands in the picture, the estate and the towers round it
+      { a: 18.8, f: 'street', k: [[18.8, [-41.0, 5.6, 18.2, -19.0, 7.4, 0.0, 68], [-38.0, 5.6, 19.0, -17.0, 7.2, 0.0, 52]], [21.8, [-8.0, 13.5, 28.0, -10.0, 14.5, -3.0, 71], [-6.0, 13.5, 30.0, -11.0, 15.0, -3.5, 56]], [26.2, [61.8, 35.0, 55.0, -11.8, 21.9, -6.5, 75], [48.6, 34.8, 62.8, -16.0, 24.9, -9.0, 60]]] },
+      // him, small, along the pavement, and a telephone rings that he does not take; his bus goes off behind him as a curtain goes, and there is the building over him
+      { a: 26.2, f: 'street', k: [[26.2, [8.9, 1.22, 25.6, 9.3, 2.7, 12.0, 60], [8.9, 1.22, 25.6, 8.9, 2.4, 12.0, 46]], [31.8, [2.5, 1.22, 25.3, 2.7, 3.6, 12.0, 62], [2.5, 1.22, 25.3, 2.5, 3.0, 12.0, 47]]] },
+      // "Boy ah, where are you?" He has stopped. Over the road from him with a long lens, the traffic going between: he looks for a way not to come
+      { a: 31.8, f: 'street', k: [[31.8, [0.9, 1.52, 2.5, 0.25, 1.40, 17.6, 13.5], [0.9, 1.52, 2.5, 0.55, 1.36, 17.6, 9.6]], [38.0, [0.5, 1.52, 2.5, 0.15, 1.42, 17.6, 12], [0.5, 1.52, 2.5, 0.45, 1.38, 17.6, 8.6]]], on: [1.45, 2.4, 1.8] },
+      // "...Got something here waiting for you." Over his shoulder, the building and its doors; nobody moves but the lens, in toward them
+      { a: 38.0, f: 'him', ry: PI, k: [[38.0, [-0.62, 1.86, -1.75, 0.45, 2.35, 14, 50], [-0.66, 1.86, -1.80, 1.0, 2.2, 14, 38]], [45.0, [-0.50, 1.84, -1.30, 0.18, 1.85, 14, 27], [-0.54, 1.84, -1.34, 0.5, 1.8, 14, 21]]] },
+      // his face, the second time: he looks at his hand, and it is quiet. "Okay, Uncle. I'm coming."
+      { a: 45.0, f: 'him', ry: PI, k: [[45.0, [0.66, 1.60, 1.40, 0.02, 1.51, 0, 37], [0.72, 1.60, 1.46, -0.10, 1.51, 0, 28]], [49.6, [0.58, 1.60, 1.26, 0.02, 1.52, 0, 35], [0.64, 1.60, 1.32, -0.10, 1.52, 0, 27]]], on: [1.58, 0.4, 2.6] },
+      // and he walks over the road toward it: from high by the footbridge, one man, the stripes, the cars that stand for him, the shops, the name over the doors
+      { a: 49.6, f: 'street', k: [[49.6, [14.2, 13.4, 27.4, 1.2, 0.6, 12.4, 52], [14.8, 13.4, 28.4, 0.2, 0.8, 11.6, 43]], [55.4, [8.2, 7.4, 18.4, 0.2, 1.8, 5.0, 56], [8.6, 7.2, 19.2, 0.0, 1.9, 4.6, 45]]] },
+      // INSIDE. "There was an amulet shop I often visited. The owner knew me well." Down the length of the arcade, under the lanterns, past shop after shop: he comes in out of the sun, far off, and the doors slide open for him
+      { a: 55.4, f: 'street', k: [[55.4, [-25.6, 1.72, 2.05, -4.0, 2.10, 1.9, 52], [-25.6, 1.72, 2.05, -4.0, 1.95, 1.9, 40]], [60.6, [-17.2, 1.64, 2.10, 0.0, 1.85, 1.6, 46], [-17.2, 1.64, 2.10, 0.0, 1.75, 1.6, 35]]] },
+      // the hall from its far end: the kitchen, the coach counter, people who do not look up, the street bright behind the glass, and he walks in from it
+      { a: 60.6, f: 'street', k: [[60.6, [1.30, 1.26, -14.3, -0.25, 1.62, 0.0, 53], [1.30, 1.26, -14.3, -0.1, 1.55, 0.0, 39]], [65.0, [1.18, 1.30, -14.0, -0.15, 1.50, -4.0, 51], [1.18, 1.30, -14.0, 0.0, 1.45, -4.0, 38]]] },
+      // "Every Buddha Day, he held a small chanting..." The corridor from its far end, the amulet shop beside us, its sign and its light: him coming round the corner, small, toward it; and the sound of it
+      { a: 65.0, f: 'street', k: [[65.0, [-15.4, 1.42, -11.85, -6.0, 2.02, -13.75, 51], [-15.2, 1.42, -11.85, -5.0, 1.90, -13.5, 39]], [70.8, [-14.3, 1.46, -11.95, -5.6, 1.94, -13.75, 49], [-14.1, 1.46, -11.95, -4.8, 1.84, -13.5, 37]]] },
+      // from behind the altar: the lotus lamps, the people before the Buddhas, and through the glass beyond, him: he has stopped
+      { a: 70.8, f: 'street', k: [[70.8, [-7.25, 1.98, -22.1, -7.6, 1.34, -14.0, 55], [-7.25, 1.98, -22.1, -7.2, 1.36, -14.0, 42]], [74.6, [-7.35, 1.88, -21.7, -8.25, 1.34, -14.0, 52], [-7.35, 1.88, -21.7, -8.1, 1.36, -14.0, 40]]] },
+      // his own eyes, through the glass: the hand again. The owner looks up, and is glad, and nods: come
+      { a: 74.6, f: 'him', ry: PI, eyes: 1, k: [[74.6, [0, 1.62, 0.08, 0.0, 1.16, 7.0, 62], [0, 1.62, 0.08, 0.0, 1.20, 7.0, 50]], [76.6, [0, 1.62, 0.08, -0.25, 1.05, 7.0, 60], [0, 1.62, 0.08, -0.25, 1.10, 7.0, 49]], [78.6, [0, 1.62, 0.08, -4.9, 1.20, 5.2, 50], [0, 1.62, 0.08, -4.5, 1.24, 5.2, 41]], [79.9, [0, 1.62, 0.10, -5.0, 1.22, 5.1, 48], [0, 1.62, 0.10, -4.6, 1.25, 5.1, 40]]] },
       // "I only meant to stay for the chanting... but something else happened..." The room from the floor, among the people, slowly on to the altar, where it will happen (his own words' end, v21.7)
-      { a: 54.4, f: 'street', k: [[54.4, [-9.35, 0.72, -16.4, -7.9, 1.28, -21.6, 60], [-9.35, 0.74, -16.3, -7.9, 1.20, -21.6, 46]], [58.4, [-8.95, 0.92, -17.1, -7.94, 1.36, -21.6, 56], [-8.95, 0.92, -17.0, -7.94, 1.30, -21.6, 43]], [END, [-8.30, 1.22, -18.2, -7.95, 1.42, -21.69, 52], [-8.30, 1.22, -18.1, -7.95, 1.40, -21.69, 40]]] }
+      { a: 79.9, f: 'street', k: [[79.9, [-9.35, 0.72, -16.4, -7.9, 1.28, -21.6, 60], [-9.35, 0.74, -16.3, -7.9, 1.20, -21.6, 46]], [83.8, [-8.95, 0.92, -17.1, -7.94, 1.36, -21.6, 56], [-8.95, 0.92, -17.0, -7.94, 1.30, -21.6, 43]], [END, [-8.30, 1.22, -18.2, -7.95, 1.42, -21.69, 52], [-8.30, 1.22, -18.1, -7.95, 1.40, -21.69, 40]]] }
     ];
     for (const S of SHOTS) S.at = journeyOf(keys(S.k), null, null);
     const shotOf = (t) => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].a) i++; return SHOTS[i]; }, HEAD = [0.19, 1.82, -0.46];      // (HEAD: where his head is, seated, from the place he is put on)
@@ -113,49 +121,57 @@
     };
     const sharp = (t, A) => { const S = A.S; const K = api.kit; if (!K || !K.focus) return; if (!S.on) { K.focus(null, { secs: 0 }); return; } const H = F.himAt(t), d = Math.hypot(H.x - A.p[0], S.on[0] - A.p[1], H.z - A.p[2]); K.focus({ dist: d, range: S.on[1], blur: S.on[2], edge: true }, { secs: 0 }); };
     tr(0, END, (k, t) => {
-      t = Math.min(END, t); const A = at(t), bus = A.S.f === 'bus' || A.S.f === 'seat' ? 1 : 0, foot = A.S.f === 'him' && t < 46 ? 1 : 0, far = A.fov < 20, hand = far ? 0.25 : bus ? 0.5 : t < 15.6 ? 0.35 : 0.9;      // the bus shakes it while it is aboard; then somebody holds it
+      t = Math.min(END, t); const A = at(t), bus = A.S.f === 'bus' || A.S.f === 'seat' ? 1 : 0, foot = A.S.f === 'him' && t < 55 ? 1 : 0, far = A.fov < 20, hand = far ? 0.25 : bus ? 0.5 : t < 26.2 ? 0.3 : 0.9;      // the bus shakes it while it is aboard; then somebody holds it
       yaw.position.set(A.p[0], A.p[1] + bus * (0.0022 * Math.sin(t * 37) + 0.0014 * Math.sin(t * 23.1)) + foot * 0.006 * Math.sin(t * 2 * PI / 0.526), A.p[2]);
       yaw.rotation.y = A.yaw + hand * (0.0036 * Math.sin(t * 0.83) + 0.0021 * Math.sin(t * 1.97 + 1.3));
       pitch.rotation.x = A.pitch + hand * (0.0030 * Math.sin(t * 1.07 + 0.4) + 0.0016 * Math.sin(t * 2.31));
       if (Math.abs(camera.fov - A.fov) > 1e-3) { camera.fov = A.fov; camera.updateProjectionMatrix(); } sharp(t, A);
     }, rawK);
+    /* HIS HAND (the thread of the whole film: docs/telling/e3c3-opening.md). Where the picture is his own eyes it is his own right hand, and what it does is the gesture it took in the chapter before (the twenty-fourth seam): no finger of it is moved by anything made for here. It stirs; it rises and turns; he makes it go down. And once more before the shop's glass */
+    const stir = (t, a, b, top) => { const u = cl01((t - a) / (b - a)); return u <= 0 ? 0 : top * (0.16 * sm(cl01(u / 0.24)) + 0.84 * sm(cl01((u - 0.26) / 0.74))); };
+    const handAt = (t) => (t < 40 ? [stir(t, 5.1, 8.6, 0.92) * (1 - sm(cl01((t - 11.3) / 1.2))), sm(cl01((t - 11.9) / 0.9))] : [stir(t, 75.0, 76.7, 0.78) * (1 - sm(cl01((t - 76.9) / 0.9))), sm(cl01((t - 77.3) / 0.8))]);
+    tr(0, END, (k, t) => { const on = !!shotOf(t).eyes; if (t >= END - 0.1) return; handsRoot.visible = on; api.armR.visible = on; if (!on) return; const [g, down] = handAt(t), shake = t > 10.4 && t < 12.6 ? 0.004 * Math.sin(t * 41) * (1 - down) : 0; api.handsPose(g, 1.2 + t * 0.9, { from: 'rest', relax: 0.8 }); api.armR.position.y += -0.20 * down + shake - 0.05 * (1 - sm(cl01(g * 4))); }, rawK);
     step(END, () => { if (api.kit && api.kit.focus) api.kit.focus(null, { secs: 0 }); camera.rotation.z = 0; if (camera.fov !== FOV0) { camera.fov = FOV0; camera.updateProjectionMatrix(); } });      // (under the black)
 
     fade(0, 0, 1, 1); fade(0.3, 1.7, 1, 0);
-    sfx(0.2, 'e3film3', 0.74);
-    // the bus
-    sfx(0.0, 'busride', 0.7); sfxFade(7.6, 9.2, 'busride');
-    sfx(1.2, 'z3pro6');                                // 3.69 → 4.89
-    sfx(3.5, 'busbell', 0.5);                          // his for the stop
-    sfx(3.9, 'busbrake', 0.55);                        // its squeal, then the air at the stop
-    sfx(7.25, 'busdoor', 0.6);
-    sfx(9.0, 'cardtap', 0.35);                         // his card on the reader, stepping down: behind us now
-    // the street: its bed is a loop of 20.04 s, and its second time begins where the first one ends
-    sfx(8.3, 'estatemorn', 0.9); sfx(28.34, 'estatemorn', 0.9); sfxFade(33.2, 37.2, 'estatemorn');      // (left behind him as the doors slide to)
-    sfx(10.1, 'z3pro0');                               // 4.24 → 14.34: on its name
-    sfx(12.3, 'busdoorshut', 0.4); sfx(13.0, 'busaway', 0.55);
-    sfx(15.9, 'z3pro8');                               // 8.40 → 24.3: over the whole of it: what he carries with him (v35.0, his R399, R414: a line or two more, and about him)
-    sfx(25.3, 'z3pro3');                               // 4.0 → 29.3: as it comes down to him
-    sfx(32.0, 'gmslide', 0.36);                        // the doors
-    sfx(30.9, 'z3pro9');                               // 6.30 → 37.2: what he never told him; its last words as he steps in
-    { const FEET = [[15.6, 0.16, 0.30], [18.9, 0.50, 0.50], [21.8, 0.10, 0.12], [25.4, 0.10, 0.55], [37.6, 0.14, 0.34], [42.4, 0.24, 0.30], [46.9]], V = 1.306, B = [15.6, 21.8, 4.0];      // (HIMT's own numbers, world_films.js: written out, for what reads a film's sounds without playing it) his feet, each where his own walk puts it down, as near as the lens of each shot is
-      for (let i = 0; i < FEET.length - 1; i++) { const [a, v0, v1] = FEET[i], b = FEET[i + 1][0], o = 9.964 + (a >= B[0] && a < B[1] ? B[2] / V : a >= 37.6 ? -4.4 / V : 0); for (let n = Math.ceil((a + 0.04 - o) / 0.526), t = o + n * 0.526; t < b - 0.04; t += 0.526) sfx(+t.toFixed(2), 'step', +(v0 + (v1 - v0) * (t - a) / (b - a)).toFixed(3)); } }
+    sfx(0, 'e3film4', 0.8);                            // the score: one piece, made to these seconds (masters/up/e3c3/opening/score.py); R438: the shop's own music comes in after it where it always has
+    // the bus, and a small telephone somewhere at its back
+    sfx(0.0, 'busride', 0.62); sfx(10.03, 'busride', 0.62); sfxFade(17.6, 19.0, 'busride');
+    sfx(1.3, 'busphone', 0.34);                        // 12.8 → 14.1
+    sfx(11.5, 'z3bus1');                               // 2.33 → 13.8: "Stop it." on his hand; "Not here... please." on his face
+    sfx(14.7, 'busbell', 0.55);                        // his for the stop
+    sfx(15.5, 'busbrake', 0.5); sfx(18.0, 'busdoor', 0.55);
+    sfx(19.1, 'cardtap', 0.3);                         // his card on the reader, stepping down: behind us now
+    // the street: its bed is a loop of 20.04 s, and its next time begins where the last one ends
+    sfx(16.0, 'estatemorn', 0.9); sfx(36.04, 'estatemorn', 0.9); sfx(56.08, 'estatemorn', 0.9); sfxFade(61.8, 65.4, 'estatemorn');      // (left behind him)
+    sfx(24.9, 'busdoorshut', 0.35); sfx(25.6, 'busaway', 0.5);
+    sfx(26.9, 'phonebuzz', 0.55); sfx(28.5, 'phonebuzz', 0.55); sfx(30.1, 'phonebuzz', 0.5);
+    sfx(30.9, 'ow3ring1', 0.8);                        // 3.13 → 34.0
+    sfx(34.2, 'z3call1');                              // 3.77 → 38.0
+    sfx(38.2, 'ow3ring2', 0.8);                        // 6.97 → 45.2: on "here", its doors
+    sfx(46.2, 'z3call2');                              // 3.29 → 49.5
+    sfx(33.2, 'buspass', 0.3); sfx(36.6, 'buspass', 0.26);      // (what goes by between him and us)
+    sfx(56.0, 'z3pro3');                               // 4.0 → 60.0
+    sfx(62.1, 'gmslide', 0.34);                        // the doors
+    { const FEET = [[26.2, 0.14, 0.26], [31.8, 0.05, 0.05], [33.3]], FEET2 = [[49.9, 0.10, 0.26], [55.4, 0.14, 0.18], [60.6, 0.24, 0.46], [65.0, 0.14, 0.32], [70.8, 0.24, 0.30], [73.4]];      // his feet, each step as his own walk puts it down (0.526 s apart)
+      for (const [L, o] of [[FEET, 22.664], [FEET2, 49.264]]) for (let i = 0; i < L.length - 1; i++) { const [a, v0, v1] = L[i], b = L[i + 1][0]; for (let n = Math.ceil((a + 0.04 - o) / 0.526), t = o + n * 0.526; t < b - 0.04; t += 0.526) sfx(+t.toFixed(3), 'step', v0 + (v1 - v0) * (t - a) / (b - a)); } }
     step(CUT, () => { daylight(null); });
-    sfx(42.5, 'z3pro4');                               // 6.84 → 49.34: the shop first, and on "I went to pay my respects" his face
+    sfx(65.3, 'z3pro4');                               // 6.84 → 72.1
+    sfx(68.6, 'chantglass', 0.5); sfxFade(79.4, 81.6, 'chantglass');      // through the shop's glass
     // the shop
-    sfx(50.9, 'shopbell', 0.8);
-    step(52.62, () => { F.passerOut(); });
-    step(62.05, () => { F.passerFree(); });             // (under the black)
     step(CUT, () => { const O = F.cast.owner; if (O.filmX === undefined) { O.filmX = O.group.position.x; O.group.position.x -= 0.06; } });      // (a hand's breadth off the cabinet behind him, which he stood 5 cm into)
-    step(62.1, () => { const O = F.cast.owner; if (O.filmX !== undefined) { O.group.position.x = O.filmX; O.filmX = undefined; } });
-    step(51.5, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
-    step(52.5, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
-    /* (v21.7: the last line is Chad's own words. Its first half is said on the owner; in its pause, 2.42 to 3.5 s into the take, the lens goes on to the altar at the back, where it will happen, and arrives on "...something else happened...") */
-    sfx(54.45, 'z3pro5');                             // 4.80 → 59.25
-    fade(60.35, 61.85, 0, 1);
-    sfxFade(60.15, 61.95, 'e3film3');
-    tr(61.95, END, () => {}, rawK);                    // the film's length (its last steps run inside it)
-    step(62.15, () => { handsRoot.visible = true; F.himOff(); });
+    step(END - 0.15, () => { const O = F.cast.owner; if (O.filmX !== undefined) { O.group.position.x = O.filmX; O.filmX = undefined; } });
+    step(77.6, () => { const O = F.cast.owner; O.look = 1; O.lookAt = null; });
+    step(78.4, () => { F.cast.owner.nod = 1.6; });    // he knows him: a nod, no word (his hello is play's first line)
+    sfx(79.7, 'shopbell', 0.8);
+    step(74.0, () => { F.passerOut(); });
+    step(END - 0.2, () => { F.passerFree(); });         // (under the black)
+    /* (v21.7: the last line is Chad's own words: its first half in the room, in its pause the lens goes on to the altar at the back, where it will happen, and arrives on "...something else happened...") */
+    sfx(80.7, 'z3pro5');                               // 4.80 → 85.5
+    fade(85.6, 87.1, 0, 1);
+    sfxFade(85.4, 87.2, 'e3film4');
+    tr(87.2, END, () => {}, rawK);                     // the film's length (its last steps run inside it)
+    step(END - 0.1, () => { handsRoot.visible = true; F.himOff(); });
     c.keepFade = true;
     c.endFade = 1;
   }
