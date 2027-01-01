@@ -1657,7 +1657,7 @@
         const L = shop.lap, on = !!shop.lapOn, wk = shop.lapWed == null ? 1 : shop.lapWed, typing = on && wk > 0 && wk < 1;
         const sig = on ? [Math.round(wk * 40), Math.round((shop.lapBar == null ? 1 : shop.lapBar) * 20), typing ? Math.floor(now * 2.4) % 2 : 1].join(',') : 'off';
         if (sig !== L.sig) { L.sig = sig; if (on) { drawSalesApp(L.x, { wed: wk, bar: shop.lapBar, blink: !typing || Math.floor(now * 2.4) % 2 === 0, stock: shop.stockCount }); L.t.needsUpdate = true; }
-          L.m.color.setRGB(on ? 1 : 0.02, on ? 1 : 0.024, on ? 1 : 0.03); }
+          L.m.color.setRGB(on ? 0.56 : 0.02, on ? 0.56 : 0.024, on ? 0.56 : 0.03); }      /* (1 Jan 2027, R392: at its full white the page's words and figures burnt away) */
       }
       if (shop.phone) {
         const on = shop.phoneOn ? now - shop.phoneOn : -1, P = shop.phone;

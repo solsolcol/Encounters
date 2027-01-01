@@ -1,0 +1,24 @@
+e4c3 phase:=0,1,2,3 phase:arrive=0,1,2,3 phase:baisri=0,1,2,3 phase:tables=0,1,2,3 phase:place=0,1,2,3 phase:festival=0,1,2,3 phase:seen=0,1,2,3 phase:check=0,1,2,3 phase:dawn=0,1,2,3 phase:hall=0,1,2,3 phase:knelt=0,1,2,3 phase:told=0,1,2,3 phase:breath=0,1,2,3 phase:taught=0,1,2,3
+e3c3 phase:=0,1,2,3 phase:browse=0,1,2,3 phase:owner=0,1,2,3 phase:gift=0,1,2,3 phase:wear=0,1,2,3 phase:join=0,1,2,3 phase:chant=0,1,2,3 phase:trance=0,1,2,3 phase:arrive=0,1,2,3 phase:wait=0,1,2,3 phase:called=0,1,2,3
+e3c1 phase:=0,1,2,3 phase:stall=0,1,2,3 phase:shoes=0,1,2,3 phase:wai=0,1,2,3 phase:present=0,1,2,3 phase:bless=0,1,2,3 phase:go=0,1,2,3 phase:wait=0,1,2,3 phase:seat=0,1,2,3 phase:yant=0,1,2,3 phase:turn=0,1,2,3
+e3c4 phase:=0,1,2,3 phase:yin=0,1,2,3 phase:yinKeeper=0,1,2,3 phase:yinHold=0,1,2,3 phase:yinDone=0,1,2,3 phase:han=0,1,2,3 phase:hanHold=0,1,2,3 phase:tray=0,1,2,3 phase:trayHold=0,1,2,3
+e3c5 phase:=0,1,2,3 phase:counter=0,1,2,3 phase:care=0,1,2,3 phase:sit=0,1,2,3 phase:open1=0,1,2,3 phase:open2=0,1,2,3 phase:open3=0,1,2,3 phase:after=0,1,2,3
+e4c1 phase:=0,1,2,3 phase:arrive=0,1,2,3 phase:called=0,1,2,3 phase:consult=0,1,2,3 phase:items=0,1,2,3 phase:work=0,1,2,3 phase:storm=0,1,2,3
+e2c1 phase:=0,1,2,3 phase:fallin=0,1,2,3 phase:punish=0,1,2,3 phase:standby=0,1,2,3 phase:free=0,1,2,3 phase:lightsout=0,1,2,3 phase:night=0,1,2,3
+e4c2 phase:=0,1,2,3 phase:shop=0,1,2,3 phase:night=0,1,2,3 phase:visit=0,1,2,3 phase:clearing=0,1,2,3 phase:clearing:k,b,tA=0,1,2,3
+e3c2 phase:=0,1,2,3 phase:book=0,1,2,3 phase:place=0,1,2,3 phase:chant=0,1,2,3 phase:fight=0,1,2,3 phase:peak=0,1,2,3
+e2c4 phase:=0,1,2,3 phase:load=0,1,2,3 phase:line=0,1,2,3 phase:serial=0,1,2,3 phase:moment=0,1,2,3 phase:cease=0,1,2,3
+e5c4 phase:=0,1,2,3 phase:in=0,1,2,3 phase:fence=0,1,2,3 phase:back=0,1,2,3 phase:tree=0,1,2,3
+e5c3 phase:=0,1,2,3 phase:room=0,1,2,3 phase:knock=0,1,2,3 phase:fifth=0,1,2,3 phase:retreat=0,1,2,3
+e5c2 phase:=0,1,2,3 phase:close=0,1,2,3 phase:safe=0,1,2,3 phase:tug=0,1,2,3 phase:sit=0,1,2,3
+e5c1 phase:=0,1,2,3 phase:room=0,1,2,3 phase:breaking=0,1,2,3 phase:night=0,1,2,3 phase:night:u=0,1,2,3
+e4c5 phase:=0,1,2,3 phase:walk=0,1,2,3 phase:hunt=0,1,2,3 phase:fight=0,1,2,3 phase:table=0,1,2,3
+e4c4 phase:=0,1,2,3 phase:history=0,1,2,3 phase:sight=0,1,2,3 phase:bless=0,1,2,3
+e2c5 phase:=0,1,2,3 phase:talk=0,1,2,3 phase:spot=0,1,2,3 phase:clear:=0,1,2,3
+e2c3 phase:=0,1,2,3 phase:gear=0,1,2,3 phase:look:=0,1,2,3 phase:pressure=0,1,2,3
+e2c2 phase:=0,1,2,3 phase:ask:recruit4=0,1,2,3 phase:encik=0,1,2,3
+ch5 phase:=0,1,2,3
+ch4 phase:=0,1,2,3
+ch3 phase:=0,1,2,3
+ch2 phase:=0,1,2,3
+ch1 phase:=0,1,2,3

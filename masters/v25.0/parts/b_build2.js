@@ -474,7 +474,7 @@
                     /* (v25.0 CP9) its screen named: compose, thread, list or post (without it, always the list) */
                     else drawForum(L.x, Object.assign({ words: DATA.words, mode: shop.lapMode }, o));
                     L.t.needsUpdate = true; }
-          L.m.color.setRGB(on ? 1 : 0.02, on ? 1 : 0.024, on ? 1 : 0.03); }
+          L.m.color.setRGB(on ? 0.56 : 0.02, on ? 0.56 : 0.024, on ? 0.56 : 0.03); }      /* (1 Jan 2027, R392: at its full white the page's words burnt away) */
       }
       if (shop.phone) {
         const P = shop.phone, on = shop.phoneOn ? now - shop.phoneOn : -1;
