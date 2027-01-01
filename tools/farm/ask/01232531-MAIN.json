@@ -1,0 +1,15 @@
+{
+ "id": "01232531-MAIN",
+ "by": "MAIN",
+ "commit": "fbd31ad697f7ae034a12c9711cdf87cc84ddfb98",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "test step new",
+   "run": "node runtests.mjs step 2>&1 | tail -n 40",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ]
+}
