@@ -1,0 +1,15 @@
+{
+ "id": "01053129-MAIN",
+ "by": "MAIN",
+ "commit": "cd24abb12cb4011d934660625cb8db79c3ab1b79",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "round e5c1",
+   "run": "ENC_DIST=dist AS=1 timeout 1700 node tools/place/see.mjs e5c1 \"$FARM_OUT\" opening=1,4,8,12,16,20,24,30,36,42 \"phase:=0,1,2,3\" A=3,9,15,21 B=3,9,15,21 C=3,9,15,21 D=3,9,15,21",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
