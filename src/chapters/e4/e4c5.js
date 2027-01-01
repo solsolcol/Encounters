@@ -1297,10 +1297,12 @@
     const mGlass = M({ color: 0xb4c2d2, map: reflTex, roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.30, depthWrite: false });
     const mGlassDay = M({ color: 0xdce8f2, map: reflTex, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.22, depthWrite: false });
     /* the lift: brushed steel, its floor a grey rubber, its ceiling a lit panel (painted light) */
-    const mSteel = (() => { const [c, x] = canvas(256, 256), r = rng(28509);
-      x.fillStyle = '#9da2a6'; x.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '40,44,48'},${0.04 + r() * 0.06})`; x.fillRect(0, r() * 256, 256, 1); }
-      return M({ map: pic(c, 0.6, 0.6), roughness: 0.4, metalness: 0.15 }); })();
+    /* (31 Dec 2026, Chad's R390, these doors ringed, "some glitchy texture": they stood a step before him in broad dark bars, a pencil's width each, across the whole door. Brushed steel is hair lines, up and down as a lift's doors have them, each a hand long and no two alike, half a millimetre apart; the colour he gave it stays) */
+    const mSteel = (() => { const [c, x] = canvas(1024, 256), r = rng(28509);
+      x.fillStyle = '#9da2a6'; x.fillRect(0, 0, 1024, 256);
+      for (let i = 0; i < 46; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '40,44,48'},${0.012 + r() * 0.02})`; const a = r() * 1024, w = 14 + r() * 80; x.fillRect(a, 0, w, 256); x.fillRect(a - 1024, 0, w, 256); }
+      for (let i = 0; i < 5600; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '40,44,48'},${0.02 + r() * 0.05})`; const a = Math.floor(r() * 1024), b = r() * 256, h = 14 + r() * 120; x.fillRect(a, b, 1, h); x.fillRect(a, b - 256, 1, h); }
+      return M({ map: pic(c, 0.6, 0.6), roughness: 0.34, metalness: 0.15 }); })();
     const mRubber = M({ map: pic(tiles(128, 8, [70, 72, 74], '#3c3e40', 28510, 0.05), 0.4, 0.4), roughness: 0.9 });
     const mLit = B({ color: 0xf6f3ea });
     /* the receiving room: pale grey vinyl planks, white walls, a white ceiling */
@@ -1453,6 +1455,10 @@
       /* (behind it, its court: a strip of its paving and its far wall in shade, so the bars stand against a place) */
       floor(mPave, W.x0 - 2.4, -6.6, W.x0 - 0.2, -5.35, -0.002);
       wallZ(M({ color: 0x9a9284, roughness: 0.95 }), W.x0 - 2.4, 0.1, -6.7, -5.25, [], 0, 2.6, false);
+      /* (31 Dec 2026, Chad's R390: "so many screenshots just showing plain colour all over") WHAT A LANDING HAS BESIDE ITS LIFT: the riser's steel doors, painted as the wall, their plate in red; a fire hose's cabinet further on; the extinguisher on its hook. Flat to the wall, out of everybody's way (0 to 9 cm) */
+      if (ctx.props && ctx.props.told.on) { const PR = ctx.props, gapM = M({ color: 0x1b1917, roughness: 0.95 }), P9 = { paint: mFace, gap: gapM }, w9 = { bg: '#a3201a', fg: '#ffffff', px: 256, thick: 0.004 };
+        PR.put(world, [0.98, 2.12, 0.06], [[W.x0 + 0.028, 1.06, 0.26, Math.PI / 2], [W.x0 + 0.028, 1.06, -3.35, Math.PI / 2]], 'riser', { paint: P9 }); PR.words(world, [0.24, 0.066], [[W.x0 + 0.036, 1.66, 0.04, Math.PI / 2]], { ...w9, lines: [['DRY RISER', 0.5]] }); PR.words(world, [0.30, 0.066], [[W.x0 + 0.036, 1.66, -3.57, Math.PI / 2]], { ...w9, bg: '#e9e4d8', fg: '#2a2a2c', lines: [['ELECTRICAL', 0.46]] });
+        PR.words(world, [0.11, 0.11], [[W.x0 + 0.006, 1.72, -0.52, Math.PI / 2]], { bg: '#a3201a', fg: '#ffffff', px: 128, thick: 0.006, lines: [['FIRE', 0.24], ['EXTINGUISHER', 0.12]] }); PR.dress(world, [['ph_extinguisher', W.x0 + 0.11, 0.92, -0.52, Math.PI / 2, { h: 0.50 }]]); }
       wallX(mCourtWall, -6.65, 0.1, W.x0 - 2.4, W.x0 - 0.2, [], 0, 2.6, false); wallX(mCourtWall, -5.3, 0.1, W.x0 - 2.4, W.x0 - 0.2, [], 0, 2.6, false);
       /* THE INNER SIDE of run 2 (z -14.0): the corner's wall, the neighbours' court wall, his gate between its posts, his
          court's low front wall, and the end wall */
@@ -1984,7 +1990,7 @@
       bar(mSteel, [Lf.x0 + 0.1, 0.92, Lf.z1 - 0.06], [Lf.x1 - 0.1, 0.92, Lf.z1 - 0.06], 0.02, 8);
       /* the doors: two steel leaves in the end wall's opening, each LIFT.door wide; liftDoors(k) slides them apart */
       for (const [g, s] of [[liftDoorL, -1], [liftDoorR, 1]]) {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(LIFT.door - 0.004, 2.1, 0.04), mSteel); m.position.set(s * LIFT.door / 2, 1.05, 0); g.add(m);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(LIFT.door - 0.004, 2.1, 0.04), mSteel); m.position.set(s * LIFT.door / 2, 1.05, 0); g.add(m); if (s < 0) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.03, 2.1, 0.006), mRubber); e.position.set(0.004, 1.05, 0.024); g.add(e); }      /* (the rubber edge the two leaves close on: a crack of light stood between them) */
         g.position.set(0, 0, WALK.z1 + 0.06); world.add(g); owned.push(m.geometry); }
       stand('w5liftpanel', Lf.x1 - 0.03, 0.55, Lf.z0 + 0.35, -Math.PI / 2);
     }
@@ -2215,12 +2221,14 @@
        the other (RECORD.md 1: the cloth's two slits are each covered by the other's cloth), their rails 5 cm under the
        ceiling; and one gathered beside the terrace doors, pushed to the side */
     /* (a drawn curtain is lit from the room: its back glows a little in the lamps' warmth, seen from the court at dusk) */
-    const lamplit = (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.emissive) { mt.emissive.set(0x2a2824); if (mt.map) mt.emissiveMap = mt.map; } });
-    for (const Wn of [WIN_A, WIN_B]) { const xm = (Wn.x0 + Wn.x1) / 2;
+    const lamplit = (m) => m.traverse(q => { if (q.isMesh) for (const mt of [].concat(q.material)) if (mt && mt.emissive) { mt.emissive.set(0x2a2824); if (mt.map) mt.emissiveMap = mt.map; } }), lampold = (m) => { lamplit(m); m.visible = !PR9; };
+    /* (31 Dec 2026, Chad's R390, one of these ringed: near, their folds were smooth round pillars, as of wood) THEY HANG AS CLOTH NOW, in sewn pleats from rings, of a cream weave (src/props/home.mjs `drape`), each where the old one hung, as wide and as long; the old ones are drawn only if there is no such cloth */
+    const PR9 = ctx.props && ctx.props.told.on ? ctx.props : null, cloth9 = PR9 ? PR9.picture('ph_linen', { repeat: [5, 5], both: true, rough: 0.96, wait: 0xb79f82, tint: 0xe3c7a4 }) : null, hung9 = (w, x, y, z, ry, seed) => { if (PR9) PR9.put(world, [w, 2.38, 0.13], [[x, y + 1.19, z, ry]], 'drape', { seed, folds: Math.round(w / 0.115), paint: { drape: cloth9, rod: 0x4a3a2c } }); };
+    for (const Wn of [WIN_A, WIN_B]) { const xm = (Wn.x0 + Wn.x1) / 2; hung9(1.02, xm - 0.04, HOUSE.ceil - 2.41, LIVING.z0 + 0.10, 0, 3 + Math.round(xm)); hung9(0.99, xm + 0.04, HOUSE.ceil - 2.45, LIVING.z0 + 0.32, 0, 9 + Math.round(xm));
       /* (clipscan: 10 cm apart in z the two cloths crossed; each is 0.195 deep, so 0.22 apart) */
-      place('w5curtain', xm - 0.04, HOUSE.ceil - 2.40 - 0.05 + 0.04, LIVING.z0 + 0.10, 0, { sx: 0.72, done: lamplit });
-      place('w5curtain', xm + 0.04, HOUSE.ceil - 2.40 - 0.05, LIVING.z0 + 0.32, 0, { sx: 0.70, done: lamplit }); }
-    place('w5curtain', LIVING.x0 + 0.2, HOUSE.ceil - 2.40 - 0.05, TERRACE.z1 + 0.42, Math.PI / 2, { sx: 0.55 });
+      place('w5curtain', xm - 0.04, HOUSE.ceil - 2.40 - 0.05 + 0.04, LIVING.z0 + 0.10, 0, { sx: 0.72, done: lampold });
+      place('w5curtain', xm + 0.04, HOUSE.ceil - 2.40 - 0.05, LIVING.z0 + 0.32, 0, { sx: 0.70, done: lampold }); }
+    place('w5curtain', LIVING.x0 + 0.2, HOUSE.ceil - 2.40 - 0.05, TERRACE.z1 + 0.42, Math.PI / 2, { sx: 0.55, done: (m) => { m.visible = !PR9; } }); hung9(0.62, LIVING.x0 + 0.2, HOUSE.ceil - 2.45, TERRACE.z1 + 0.42, Math.PI / 2, 21);
     /* --- the living room: the sofa facing the television across the low table, the old armchair at the table's north
        end (where his nose is once behind the truth: 4.3), the television's console on the east wall, the wall clock and a
        framed picture on the north wall (R42, 23 Nov, Chad: "Remove the 2 standing lamps from inside the living room as it

@@ -302,6 +302,7 @@
          so the one thing in the chapter the player most needs to be able to
          hit would have been the one thing assist could not help him hit. */
       g.traverse(o => { if (o.isMesh) cyc.meshes.push(o); });
+      if (ctx.props) ctx.props.roll(g, 'ghostcyclist');      /* (Chad's R387: what rides turns its wheels; hung on the mesh that is shot at, which stays the one in the list) */
       cycAlpha(cyc.a);
     }).catch(() => { cyc.ready = true; });
     /* the primitive fallback under it (v4.7's rule: a failed download costs

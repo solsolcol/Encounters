@@ -260,8 +260,17 @@
             o.material = Array.isArray(o.material) ? nm : nm[0];
           });
           offM.add(g); offScr.visible = true; city2.visible = true; offOld.visible = false;
+          if (offM.userData.again) for (const o of [g, offScr, city2]) o.visible = false;      /* (the new one landed first) */
         }).catch(err => { console.warn('filmoffice failed to load', err); ctx.loadFail && ctx.loadFail('filmoffice', err); });
         root.userData.code = { cv: codeCv, tex: codeTex, t: 0, lines: [] };
+        /* THE OFFICE MADE AGAIN, A REAL ONE (1 Jan 2027, Chad's R392: "the part about working in IT as software engineer, those laptop on table and computers"): masters/up/e3c1/office/office.py, on his own model's plan to the centimetre: benches, screens with their cables, keys, chairs, a tiled ceiling, windows over the night's towers, lit by his two screens, a lamp left on at the far
+           end and the town. His model stays behind it, drawn only if this one never lands. What stands on his screens is a page of a real editor and the night's jobs (src/props/screens.mjs), by the film's clock */
+        if (ctx.props && ctx.props.place) {
+          const page = (w, hh) => { const c = document.createElement('canvas'); c.width = w; c.height = hh; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; madeTex.push(t); return { c, t }; };
+          const pages = [page(1024, 576), page(1024, 576)], two = new THREE.Group(); two.visible = false; two.userData.stay = 1; offM.add(two);
+          [[0.318, 1.122, 1.192, 2.737], [1.015, 1.122, 1.242, -2.843]].forEach(([mx, my, mz, ry], i) => { const sc = fplane(0.655, 0.3684, 0, 0, 0, basic({ map: pages[i].t }), two); sc.position.set(mx + Math.sin(ry) * 0.0122, my, mz + Math.cos(ry) * 0.0122); sc.rotation.set(0, ry, 0); });
+          ctx.props.place(offM, 'ph_off', { light: ['ph_offa', 'ph_offb'], shade: 'ph_offs', env: 'ph_offenv', film: 1.25, shine: 2, sun: [0, 1, 0], gain: 1.7, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => [...offM.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), offOld, city2], then: () => { two.visible = true; root.userData.code.pages = pages; offM.userData.again = 1; } });
+        }
       }
 
       /* ---- 3 · THE CAMERA BUSINESS (v19.0) ----
@@ -310,7 +319,7 @@
             o.material = (m && m.name === 'screen') ? basic({ map: chartTex }) : m.clone();
             if (o.material.isMeshStandardMaterial) o.material.fog = false;
           });
-          ware.add(g); lapOld.visible = false;
+          ware.add(g); lapOld.visible = false; if (ware.userData.again) g.visible = false;
         }).catch(err => { console.warn('filmlaptop failed to load', err); ctx.loadFail && ctx.loadFail('filmlaptop', err); });
         /* THE CAMERAS, in a loose row along the front of the table, each
            turned its own way — what he sells, lens to the light. Stand-ins:
@@ -346,10 +355,17 @@
               }
               o.material = camMats.get(o.material);
             });
-            ware.add(g);
+            ware.add(g); if (ware.userData.again) g.visible = false;
           }
           camOld.visible = false;
         }).catch(err => { console.warn('actioncam failed to load', err); ctx.loadFail && ctx.loadFail('actioncam', err); });
+        /* HIS BUSINESS MADE AGAIN, A REAL PLACE (1 Jan 2027, Chad's R392: "Many chapters still look bad, like the part about the car amera business"): masters/up/e3c1/biz/biz.py: the same nine cameras in the same rows (Chad's own model, its light worked out point by point), a solid oak table, his laptop, their boxes, parcels, labels, a notebook of orders, a lamp on its arm; behind, in the
+           dark, planks of stock and a window over the town. What was here stays behind it, drawn only if this one never lands. The laptop shows his shop's own page (src/props/screens.mjs), its line climbing as before */
+        if (ctx.props && ctx.props.place) {
+          const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; madeTex.push(t);
+          const G9 = {"at": [0.36296, 0.9027, -0.2361], "n": [-0.40833, -1e-05, 0.91283], "w": 0.34414, "h": 0.21808}, pg = fplane(0.311, 0.1944, 0, 0, 0, basic({ map: t, color: 0xa2a2a2 }), ware); pg.position.set(G9.at[0] + G9.n[0] * 0.0009, G9.at[1] + 0.003, G9.at[2] + G9.n[2] * 0.0009); pg.rotation.set(0, Math.atan2(G9.n[0], G9.n[2]), 0); pg.visible = false; pg.userData.stay = 1;
+          ctx.props.place(ware, 'ph_biza', { light: ['ph_bizaa', 'ph_bizab'], shade: 'ph_bizas', env: 'ph_bizaenv', film: 1.25, shine: 4, sun: [0, 1, 0], gain: 1.12, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => ware.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), then: () => { pg.visible = true; root.userData.chart.page = { c, t }; ware.userData.again = 1; } });
+        }
       }
 
       /* ---- 4 · THE DESK AT NIGHT, AND THE AMULET ---- */
@@ -542,6 +558,7 @@
       if (Math.abs(cx - 700) < 30 && t - codeAt > 0.09) {
         codeAt = t;
         const C = film.root.userData.code, [cv, x] = C.cv;
+        if (C.pages) { if (ctx.props.screens.code(C.pages[0].c, C.at || 0)) C.pages[0].t.needsUpdate = true; if (ctx.props.screens.log(C.pages[1].c, C.at || 0)) C.pages[1].t.needsUpdate = true; } else {
         C.t++;
         if (!C.lines.length || C.t % 2 === 0) {
           const ind = Math.floor(hash(C.t, 2) * 4) * 12;
@@ -558,11 +575,12 @@
           if (l.len2 > 20) { x.fillStyle = '#c9d1d9'; x.fillRect(24 + l.ind + l.len, y, l.len2, 5); }
         });
         x.fillStyle = '#e6edf3'; if ((C.t >> 2) % 2) x.fillRect(20 + (C.lines[C.lines.length - 1].ind), 8 + (C.lines.length) * 9.4, 6, 7);
-        C.tex.needsUpdate = true;
+        C.tex.needsUpdate = true; }
       }
       if (Math.abs(cx - 1000) < 30) {
         const H = film.root.userData.chart, [cv, x] = H.cv;
         H.k = H.at !== undefined ? H.at : Math.min(1, H.k + 0.004);   // v19.0: the film's own clock drives it (a frame count crawled on a slow box)
+        if (H.page && ctx.props.screens.orders(H.page.c, H.k)) H.page.t.needsUpdate = true;
         x.fillStyle = '#f5f7fa'; x.fillRect(0, 0, 256, 256);
         x.fillStyle = '#1f2a3a'; x.font = 'bold 20px sans-serif'; x.fillText('DRIVORA · ORDERS', 14, 30);
         x.strokeStyle = '#d0d6de'; x.lineWidth = 1;

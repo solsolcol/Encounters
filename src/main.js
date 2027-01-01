@@ -17,7 +17,8 @@ import { loadBar } from './loadbar.mjs';          // v35.0 (R372): the loading n
 import { placeLib } from './place/index.mjs';    // v35.0: THE PLACE'S OWN SHADE, IN EVERY CHAPTER (the hundred-and-twenty-seventh seam)
 import { ownDice } from './place/dice.mjs';    // v35.0: what is added to a chapter draws nothing from the chapter's own dice
 import { handLib } from './place/hand.mjs';    // v35.0: REAL SKIN ON HIS OWN HAND, and the light of the place on it (the hundred-and-twenty-ninth seam's)
-import { propsLib } from './props/index.mjs';    // v35.0: A THING OF THE CHAPTER'S DRAWN BY A BETTER ONE (the hundred-and-twenty-eighth seam)
+import { propsLib } from './props/index.mjs'; import WHEELED from './props/wheels.json'; import { signLetters } from './signs/index.mjs'; signLetters();      // (R389: every sign's letters, before any world is built)
+//    // v35.0: A THING OF THE CHAPTER'S DRAWN BY A BETTER ONE (the hundred-and-twenty-eighth seam)
 import { filmLife, lookFrom } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { streakOf } from './films/streak.mjs';    // v35.0: MOTION BLUR ON WHOEVER IS THROWN (the hundred-and-twenty-fifth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
@@ -102,7 +103,7 @@ const glbWholePlugin = (parser) => ({ name: 'MZ_whole', _markDefs() {
    its own triangles and nothing else, in every chapter. Which list the picture draws is the chapter's to say (its draw range); which one the soft focus's depth draws is picked in focusLists. A file without them is not touched */
 /* WHAT STAYS IN HIS OWN LIGHT WHEREVER IT LIES (31 Dec 2026, Chad's R386 and his v14.14, "every amulet .. keeps full detail"): the light of a place is read from the air in cells of half a metre, soft from all round, and in it the figure carved in a Somdej three fingers high was a pale smear, a white cup on a white table a brown one. Small things a scene is about are lit by his own lamps, as he had them */
 const HISLIGHT = new Set(['e4somdej', 'e4khunpaen', 'e4rian', 'e4pidta', 'e4jatukham', 'e4kring', 'e4takrut', 'e4takruthd', 'e4takrutsm', 'e4rahu', 'hanuamulet', 'hanuamuletlod', 'lersiamulet', 'lersiamuletlod', 'yinamulet', 'yinamuletlod', 'w3hsomdej', 'w52amulet', 'w52kopi']);
-function listsParsed(g, key) { const his = HISLIGHT.has(key); if (g && g.scene) g.scene.traverse(o => { const q = o.isMesh && o.geometry; if (o.material) for (const m of [].concat(o.material)) { m.userData.fromFile = 1; if (his) m.userData.placeOff = 1; }      /* (v35.0, seam 127: a model's own paint is its own: src/place leaves its surface alone) */ if (q && q.index && q.userData.own > 0 && q.userData.own <= q.index.count) q.setDrawRange(0, q.userData.own); }); }
+function listsParsed(g, key) { const his = HISLIGHT.has(key), wh = WHEELED[key]; if (g && g.scene) g.scene.traverse(o => { const q = o.isMesh && o.geometry; if (o.material) for (const m of [].concat(o.material)) { m.userData.fromFile = 1; if (his) m.userData.placeOff = 1; } if (wh && q) q.userData.wheeled = key;      /* (v35.0, seam 127: a model's own paint is its own: src/place leaves its surface alone) */ if (q && q.index && q.userData.own > 0 && q.userData.own <= q.index.count) q.setDrawRange(0, q.userData.own); }); }
 class GLTFLoaderMO extends GLTFLoader {
   constructor(m) { super(m); this.setMeshoptDecoder(MeshoptSmart); if (HOSTED) this.register(glbWholePlugin); }
   /* v14.15: every parse is TRACKED (see THE LOAD TRACKER below): the world

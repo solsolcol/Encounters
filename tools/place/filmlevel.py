@@ -205,6 +205,11 @@ if __name__ == '__main__':
     if sys.argv[1] == 'judge': judge(*sys.argv[2:10]); sys.exit()
     if sys.argv[1] == 'merge':
         N = json.load(open(sys.argv[2])); G = json.load(open(GF)); want = sys.argv[3:]
+        # (31 Dec 2026: the colour of every point is his own picture's since then (src/place/index.mjs, plHis), and what this measure says of a colour is mostly the sky's: only how much light is taken from it)
+        def white(q): q[1] = q[2] = q[3] = 1; [z.__setitem__(slice(2, 5), [1, 1, 1]) for z in (q[7] if len(q) > 7 and q[7] else [])]
+        for P in N.values():
+            for F in P.values():
+                for v in F.values(): [white(q) for q in ([v['a'], *v['s']] if isinstance(v, dict) else [v])]
         for c, P in N.items():
             if want and c not in want: continue
             for p, F in P.items():

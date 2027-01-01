@@ -125,6 +125,65 @@ class Set:
         n = len(s.C); s.C += [tuple(c) for c in s.C[since:upto]]; s.moved(n, **k)
     # ---- another's model stood in the set (it throws its shade in the bake; the game draws its own file there)
     def thing(s, file, x, y, z, ry=0.0, h=None, w=None, d=None, k=None, name=None, only=None, bake=True): s.things.append(dict(file=file, at=[x, y, z], ry=ry, h=h, w=w, d=d, k=k, name=name, only=only, bake=bake))
+    # ---- another's model made the set's own (31 Dec 2026, Chad's R392, "those laptop on table and computers"): its faces laid out on the light's sheet with everything else, so that it is lit, shaded and mirrored point by point and not by one number: for what the lens goes close to
+    def model(s, key, file, at=(0, 0, 0), turn=(0, 0, 0), h=None, w=None, d=None, k=None, tris=None, lm=1.0, only=None, skip=None, angle=66, px=1024, col=None, over=None, nor=False, fix=None):
+        """`at`: where its foot's middle stands; `tris`: thinned to so many; `only`, `skip`: which of its paints, by name; `over`: {a paint's name (or a part of it): {rough, metal, col, unlit ..}}; `nor`: its relief too; `fix`: a hand on its picture (an array, 0..1) before it is kept. Its paints are `key:<name>`"""
+        import re; from PIL import Image; H = Set.__dict__.get('_held') or {}; Set._held = H; ck = (file, tris, only, skip, angle)
+        if ck not in H:
+            old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=file); new = [o for o in bpy.data.objects if o not in old]; M = [o for o in new if o.type == 'MESH']; bpy.context.view_layer.update(); R = []; n0 = sum(len(o.data.polygons) for o in M)
+            for o in M:
+                me = o.data.copy(); me.transform(o.matrix_world); q = bpy.data.objects.new('m', me); bpy.context.scene.collection.objects.link(q); bpy.ops.object.select_all(action='DESELECT'); q.select_set(True); bpy.context.view_layer.objects.active = q
+                if tris and n0 > tris: x = q.modifiers.new('d', 'DECIMATE'); x.ratio = tris / n0; x.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d')
+                me = q.data
+                if not len(me.polygons): bpy.data.objects.remove(q); continue
+                u0 = me.uv_layers.active.name if me.uv_layers.active else None; me.uv_layers.new(name='lm9'); me.uv_layers.active = me.uv_layers['lm9']; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(angle), island_margin=0, area_weight=0, correct_aspect=False, scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
+                me.calc_loop_triangles(); nl = len(me.loops); vi = np.empty(nl, int); me.loops.foreach_get('vertex_index', vi); V = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3).astype(float); N = np.empty(nl * 3, np.float32); me.corner_normals.foreach_get('vector', N); N = N.reshape(-1, 3)
+                get = lambda nm: (lambda a: (me.uv_layers[nm].data.foreach_get('uv', a), a.reshape(-1, 2).astype(float))[1])(np.empty(nl * 2, np.float32)); L = get('lm9'); U = get(u0) if u0 else L * 0; T = A([t.loops[:] for t in me.loop_triangles], int); mi = A([t.material_index for t in me.loop_triangles], int)
+                par = np.arange(nl); 
+                def find(i):
+                    while par[i] != i: par[i] = par[par[i]]; i = par[i]
+                    return i
+                J = {}
+                for i in range(nl):
+                    kk = (int(vi[i]), round(L[i, 0] * 1e5), round(L[i, 1] * 1e5)); j = J.setdefault(kk, i)
+                    if j != i: par[find(i)] = find(j)
+                for a, b, c in T: ra = find(a); par[find(b)] = ra; par[find(c)] = ra
+                G = {}
+                for ti, t in enumerate(T): G.setdefault((find(t[0]), int(mi[ti])), []).append(t)
+                for (r, m), tt in G.items():
+                    tt = A(tt, int); lo, ix = np.unique(tt.ravel(), return_inverse=True); f = ix.reshape(-1, 3); p = V[vi[lo]]; l = L[lo]; ar = np.linalg.norm(np.cross(p[f[:, 1]] - p[f[:, 0]], p[f[:, 2]] - p[f[:, 0]]), axis=1).sum(); e1, e2 = l[f[:, 1]] - l[f[:, 0]], l[f[:, 2]] - l[f[:, 0]]; au = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]).sum()
+                    if ar < 1e-9: continue
+                    ns = {}; keep = []; mp = np.empty(len(lo), int)                                     # (corners that are one point, one turn, one place on both sheets are one)
+                    for i in range(len(lo)):
+                        g = (*np.round(p[i] * 2e4).astype(int), *np.round(N[lo[i]] * 40).astype(int), *np.round(U[lo[i]] * 4e3).astype(int), *np.round(l[i] * 1e5).astype(int)); j = ns.setdefault(g, len(keep))
+                        if j == len(keep): keep.append(i)
+                        mp[i] = j
+                    keep = A(keep, int); P = p[keep]; R.append((me.materials[m] if m < len(me.materials) else None, np.stack([P[:, 0], P[:, 2], -P[:, 1]], 1), [tuple(int(mp[x]) for x in y) for y in f], U[lo][keep], l[keep] * math.sqrt(ar / max(au, 1e-12)), (lambda n: np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1))(N[lo][keep].astype(float))))
+                bpy.data.objects.remove(q)
+            [bpy.data.objects.remove(o) for o in new]; H[ck] = [c for c in R if not (only and not (c[0] and re.search(only, c[0].name))) and not (skip and c[0] and re.search(skip, c[0].name))]; print('model', key, 'islands', len(H[ck]), 'triangles', sum(len(c[2]) for c in H[ck]), sorted({c[0].name for c in H[ck] if c[0]}), flush=True)
+        C = H[ck]; allp = np.concatenate([c[1] for c in C]); lo, hi = allp.min(0), allp.max(0); sz = hi - lo; k = k or (h / sz[1] if h else w / sz[0] if w else d / sz[2] if d else 1.0); c0 = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); n1 = len(s.C); lm0 = s.lm; s.lm = lm0 * lm
+        for m, P, F, U, L, N in C:
+            nm = key + ':' + re.sub(r'[^A-Za-z0-9]+', '', m.name if m else 'x').lower()
+            if nm not in s.M:
+                e = dict(dirt=0, **({} if not m or m.use_backface_culling else {'two': 1})); B = next((x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None) if m and m.use_nodes else None
+                def tx(name):
+                    q = B.inputs[name].links; q = q[0].from_node if q else None; g = 0
+                    while q is not None and q.type != 'TEX_IMAGE' and g < 6: l = [x for i in q.inputs for x in i.links]; q = l[0].from_node if l else None; g += 1
+                    return q.image if q is not None and q.type == 'TEX_IMAGE' else None
+                if B:
+                    im = tx('Base Color'); e['col'] = tuple(B.inputs['Base Color'].default_value[:3]) if not im else (1, 1, 1); fi = tx('Roughness'); arr = None
+                    if fi: arr = np.empty(fi.size[0] * fi.size[1] * 4, np.float32); fi.pixels.foreach_get(arr); arr = arr.reshape(-1, 4); e['rough'] = float(np.median(arr[:, 1])); e['metal'] = float(arr[:, 2].mean())
+                    else: e['rough'] = float(B.inputs['Roughness'].default_value); e['metal'] = float(B.inputs['Metallic'].default_value)
+                    def save(im, tag):
+                        f = '/home/user/gm/mdl_' + re.sub(r'\W', '', nm) + tag + '.png'; a = np.empty(im.size[0] * im.size[1] * 4, np.float32); im.pixels.foreach_get(a); a = np.clip(a.reshape(im.size[1], im.size[0], 4)[::-1], 0, 1); a = fix(a) if fix and not tag else a; Image.fromarray((a[..., :3] * 255 + .5).astype(np.uint8)).resize((min(px, im.size[0]),) * 2 if im.size[0] == im.size[1] else (min(px, im.size[0]), int(min(px, im.size[0]) * im.size[1] / im.size[0])), Image.LANCZOS).save(f); s.sizes = {**getattr(s, 'sizes', {}), os.path.basename(f): (min(px, im.size[0]), int(min(px, im.size[0]) * im.size[1] / im.size[0]))}; return f
+                    if im: e['tex'] = save(im, '')
+                    if nor and tx('Normal'): e['nor'] = save(tx('Normal'), 'n'); e['bump'] = 1
+                if col: e['col'] = col
+                for g, v in (over or {}).items():
+                    if re.search(g, m.name if m else 'x'): e.update(v)
+                s.M[nm] = e
+            s.C.append((nm, (P - c0) * k, F, U, (L - L.min(0)) * k, N, s.page, s.lm))
+        s.lm = lm0; s.moved(n1, turn=turn, at=at); return n1
     # ---- laid out: every chart its place on the light's sheet
     def pack(s, size=2048, pages=1, pad=2):
         s.size = size; s.uv1 = [None] * len(s.C); s.fill = []
@@ -354,7 +413,7 @@ def notes(M, out, sizes={}):
         if d.get('tex'): e['tex'] = pic(d['tex'])
         if d.get('nor'): e['nor'] = pic(d['nor'], True); e['bump'] = round(d.get('bump', 1) * .9, 2)
         if d.get('two'): e['two'] = 1      # (seen from both its sides: a hedge's card, cloth on a line)
-        if d.get('unlit'): e['unlit'] = 1; e['glow'] = d.get('glow', 1); e['lamp'] = round(float(d.get('lamp', d.get('glow', 1))), 3)      # (lamp: as bright as it really is, for a place that has the film's own curve)
+        if d.get('unlit'): e['unlit'] = 1; e['glow'] = d.get('glow', 1); e['lamp'] = round(float(d.get('seen', d.get('lamp', d.get('glow', 1)))), 3)      # (lamp: as bright as it really is, for a place that has the film's own curve; `seen`: as bright as it is drawn, where what stands for much more light than it is, the night beyond a window)
         elif d.get('glow'): e['glow'] = d['glow']
         if d.get('cut'): e['cut'] = 1
         if d.get('night'): e['night'] = 1

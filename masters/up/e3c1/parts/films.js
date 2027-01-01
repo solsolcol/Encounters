@@ -31,6 +31,7 @@
     camTo(9.4, 19.4, at(P.off, 4.8, 1.55, 3.9), at(P.off, 1.95, 1.22, 1.15), smoothK);
     yawTo(9.4, 19.4, faceFrom(P.off.x + 4.8, P.off.z + 3.9, HD.x, HD.z - 0.4), faceFrom(P.off.x + 1.95, P.off.z + 1.15, HD.x - 0.05, HD.z - 0.25), smoothK);
     pitchTo(9.4, 19.4, -0.10, -0.16, smoothK);
+    tr(9.4, 19.4, k => { F.root.userData.code.at = k * 10; });      /* (what stands on his screens goes by the film's clock) */
     sfx(9.7, 'officehum', 0.55);
     sfx(10.3, 'keytype', 0.55);
     sfx(11.0, 'z1pro2');                              // 4.91 s → 15.91

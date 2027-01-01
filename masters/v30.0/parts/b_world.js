@@ -2288,7 +2288,7 @@
         const p = new THREE.Points(gl, mat); p.frustumCulled = false; g.add(p); };
       lamps(-R.half + 0.06, R.lamp, mCarHead); lamps(R.half - 0.05, R.lamp + 0.1, mCarTail);
       const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mCarBeam); owned.push(beam.geometry); beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
-      stand(R.key, 0, 0, 0, 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
+      stand(R.key, 0, 0, 0, 0, { parent: g, done: (m) => { m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }); if (ctx.props) ctx.props.roll(m, R.key); } });      /* (Chad's R387: what drives turns its wheels) */
       TRAF.list.push(Object.assign({ g }, R, { W: R.way === 'loop' ? TRAF_LOOP : TRAF_SIMS[R.way], C: R.way === 'loop' ? TRAF_LOOP_CLOCK : TRAF_SIMS_CLOCK[R.way] }));
     }
     /* THE TRAFFIC AT TIME t (null: none): each car where its way's clock puts it, its nose along the way, on the road */

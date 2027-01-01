@@ -260,6 +260,76 @@
    "files": [
     "ph_sandbag"
    ]
+  },
+  {
+   "title": "Desk lamp",
+   "by": "KaramellGlass",
+   "url": "https://sketchfab.com/3d-models/none-7377ec591df04445a1aae370017aaa13",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_biza",
+    "ph_bizb"
+   ]
+  },
+  {
+   "title": "Paper Coffee Cup",
+   "by": "Crazy_8",
+   "url": "https://sketchfab.com/3d-models/none-e77b65a844324452a385bf4c1275515f",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_biza",
+    "ph_bizb",
+    "ph_off"
+   ]
+  },
+  {
+   "title": "Office chair",
+   "by": "AK STUDIO",
+   "url": "https://sketchfab.com/3d-models/none-af2f07d06f6349158c1d24d87f5ceb95",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_off"
+   ]
+  },
+  {
+   "title": "Laptop, notebook",
+   "by": "Mikhail Antonov",
+   "url": "https://sketchfab.com/3d-models/none-975bf43d39fd4440aafa511aa85c4693",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_biza",
+    "ph_bizb"
+   ]
+  },
+  {
+   "title": "USB cable",
+   "by": "ABSTRACT_DUCK",
+   "url": "https://sketchfab.com/3d-models/none-e2d9a8d59e7245f99ffa14e5f9784c3e",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_biza",
+    "ph_bizb"
+   ]
+  },
+  {
+   "title": "Cardboard transport shipping box",
+   "by": "3dhdscan",
+   "url": "https://sketchfab.com/3d-models/none-7ec06f3b181c47149d31b521b87ed799",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_biza",
+    "ph_bizb"
+   ]
+  },
+  {
+   "title": "Tape Dispenser",
+   "by": "sleepingburrito",
+   "url": "https://sketchfab.com/3d-models/none-855679aa50ee4de385f5817654442b0f",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_biza",
+    "ph_bizb"
+   ]
   }
  ],
  "own": [
@@ -280,7 +350,10 @@
   "ph_tksq",
   "ph_tkcamp",
   "ph_gmin",
-  "ph_gmev"
+  "ph_gmev",
+  "ph_biza",
+  "ph_bizb",
+  "ph_off"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",

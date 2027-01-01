@@ -1417,6 +1417,8 @@
           const m = cs.clone(true);
           m.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; bronzeLift(o, 2); carSharp(o); } });
           car.o.add(m); car.ready = true;
+          /* (Chad's R387) here the road is moved and not the cars: what each has covered is the taxi's way and its own place before it */
+          if (ctx.props) ctx.props.roll(m, key, { way: () => (oncoming ? 1 : -1) * (car.o.position.z - (taxi.d || 0)) });
         }).catch(err => { console.warn(key + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(key, err); });
       }
     }

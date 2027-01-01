@@ -74,7 +74,7 @@
       if (!alive) return;
       const g = gltf.scene;
       g.traverse(o => { if (!o.isMesh || !o.material) return; o.material.fog = false; o.material.needsUpdate = true; if (o.material.map) o.material.map.anisotropy = 4; o.castShadow = false; o.receiveShadow = false; });
-      truck.add(g); truckReady = true;
+      truck.add(g); truckReady = true; if (ctx.props) ctx.props.roll(g, 'kamaz');      /* (Chad's R387: what drives turns its wheels) */
     }).catch(err => { console.warn('kamaz failed', err); ctx.loadFail && ctx.loadFail('kamaz', err); truckReady = true; });
     const tailPivot = new THREE.Group(); tailPivot.position.set(0, TB.floor, TB.len / 2); truck.add(tailPivot);   // the model's rear is open; the name the film and restore() know, now empty
     /* THE RIDERS: seven on the benches, dozing on the rig's own sitting take

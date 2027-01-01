@@ -640,7 +640,7 @@
               mt.envMapIntensity = (mt.userData && mt.userData.meanMetal != null ? mt.userData.meanMetal : mt.metalness) > 0.3 ? 2 : 1;
             /* (v24.28) its own maps now: filtered at a slant as the yard's cars are (v24.26) */
             carSharp(o); });
-          pk.add(m); yard.pickupModel = m;
+          pk.add(m); yard.pickupModel = m; if (ctx.props) ctx.props.roll(m, 'e4pickup');      /* (31 Dec 2026, Chad's R387, this pickup ringed: "Do you know the wheels dont move when the car is moving") */
           /* THE SKY IN THE GLASS ROOF (v35.0, R240). Chad's truck has a roof of dark glass from the sun visors to the back seats; its file gives it as a black shell with a thin clear pane 3 cm under it, so in every shot of Pong at the wheel (the opening, endings A, B and C) nearly half of a phone's picture was a pure
              black hole over a golden evening. His file is not touched: a pane of our own is laid 4 mm under that clear one, on its own curve (read off the file, point by point), and shows what such a glass shows from inside: the yard's own sky where the eye looks through it, the same photograph and the
              same tint as the dome's, taken down as tinted glass takes it, a little of the cab's light on it where it is seen aslant, and the black band baked round its edge, breaking into dots. Shown from inside alone (cabSync); no light is added */

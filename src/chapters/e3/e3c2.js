@@ -2884,8 +2884,9 @@
     for (const sx of [-0.78, 0.78]) for (const sz of [-0.36, 0.36]) fbox(0.06, BIZ.top - 0.05, 0.06, sx, (BIZ.top - 0.05) / 2, sz, lit({ color: 0x24201c, roughness: 0.6 }), O);
     // the orders chart, drawn on the film's own clock (chartAt), on the laptop's screen
     const [chCv, chX] = cnv(256), chartTex = new THREE.CanvasTexture(chCv); chartTex.colorSpace = THREE.SRGBColorSpace; h.tex(chartTex);
-    let chartK = -1;
+    let chartK = -1, page9 = null;
     const chartAt = (k) => {
+      if (page9 && ctx.props.screens.orders(page9.c, k, { more: true })) page9.t.needsUpdate = true;
       k = Math.round(Math.min(1, Math.max(0, k)) * 96) / 96; if (k === chartK) return; chartK = k;
       const x = chX;
       x.fillStyle = '#f5f7fa'; x.fillRect(0, 0, 256, 256);
@@ -2922,7 +2923,7 @@
         o.material = (m && m.name === 'screen') ? basic({ map: chartTex }) : m.clone();
         if (o.material.isMeshStandardMaterial) o.material.fog = false;
       });
-      O.add(g); lapOld.visible = false;
+      O.add(g); lapOld.visible = false; if (O.userData.again) g.visible = false;      /* (the new one landed first) */
     }).catch(err => { console.warn('filmlaptop failed to load', err); ctx.loadFail && ctx.loadFail('filmlaptop', err); });
     /* THE CAMERAS: chapter 1's two rows along the front, and a third and a
        fourth further back and to the left of the laptop — set out as a seller
@@ -2961,10 +2962,17 @@
           }
           o.material = camMats.get(o.material);
         });
-        O.add(g);
+        O.add(g); if (O.userData.again) g.visible = false;
       }
       camOld.visible = false;
     }).catch(err => { console.warn('actioncam failed to load', err); ctx.loadFail && ctx.loadFail('actioncam', err); });
+    /* HIS BUSINESS MADE AGAIN, A REAL PLACE, AND GROWN (1 Jan 2027, Chad's R392: "Many chapters still look bad, like the part about the car amera business"): masters/up/e3c1/biz/biz.py with BIG=1: chapter 1's own place, the twenty cameras where they stand here (Chad's model, its light worked out point by point), more of the stock and more parcels waiting. What was here stays behind it, drawn
+       only if this one never lands. The laptop shows his shop's own page (src/props/screens.mjs) */
+    if (ctx.props && ctx.props.place) {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; h.tex(t);
+      const G9 = {"at": [0.36296, 0.9027, -0.2361], "n": [-0.40833, -1e-05, 0.91283], "w": 0.34414, "h": 0.21808}, pg = new THREE.Mesh(new THREE.PlaneGeometry(0.311, 0.1944), basic({ map: t, color: 0xa2a2a2 })); pg.position.set(G9.at[0] + G9.n[0] * 0.0009, G9.at[1] + 0.003, G9.at[2] + G9.n[2] * 0.0009); pg.rotation.y = Math.atan2(G9.n[0], G9.n[2]); pg.visible = false; pg.userData.stay = 1; O.add(pg);
+      ctx.props.place(O, 'ph_bizb', { light: ['ph_bizba', 'ph_bizbb'], shade: 'ph_bizbs', env: 'ph_bizbenv', film: 1.25, shine: 4, sun: [0, 1, 0], gain: 1.12, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => O.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), then: () => { O.userData.again = 1; pg.visible = true; page9 = { c, t }; ctx.props.screens.orders(c, Math.max(0, chartK), { more: true }); t.needsUpdate = true; } });
+    }
 
     /* 3 · MA'S FLAT, AT NIGHT (v19.5 — Chad: "put the player back in the
        mother's house from back in episode 1, it needs to look exactly the same
