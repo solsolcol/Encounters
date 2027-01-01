@@ -1,0 +1,15 @@
+{
+ "id": "01214528-MAIN",
+ "by": "MAIN",
+ "commit": "956cca82e489fd842df599414c871f4276e6e4d4",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "holes e3c1",
+   "run": "HOLE=1 ENC_DIST=$PWD/dist node tools/place/see.mjs e3c1 $RUNNER_TEMP/h opening=4.7,14.4,22.5,30.8,38.0,46.3,52.8,59.6 A=4.4,15.8,22.2,25.6,30.5,38.1,47.9 B=4.0,14.7,20.8,24.2,29.1,36.7,46.5 C=4.6,16.8,23.4,26.8,31.7,39.3,49.1 D=6.1,22.2,30.2,33.6,38.5,46.1,55.9 play=1 > $FARM_OUT/h.txt 2>&1; python3 tools/place/holes.py $FARM_OUT/h.txt",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
