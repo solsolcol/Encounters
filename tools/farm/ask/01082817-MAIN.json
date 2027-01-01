@@ -1,0 +1,15 @@
+{
+ "id": "01082817-MAIN",
+ "by": "MAIN",
+ "commit": "14a47306f61834ebd76619fcbaefd33dc5e78a4b",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "census ch3",
+   "run": "bash tools/place/censusfarm.sh ch3",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ]
+}
