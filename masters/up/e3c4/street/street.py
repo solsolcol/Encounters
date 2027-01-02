@@ -5,6 +5,14 @@ The houses' parts are those of the row that opens episode 5 (masters/up/e5c1/row
    python street.py look|bake|out|env|behind [camera ..]"""
 import os, sys, json, math, random
 D9 = os.path.dirname(os.path.abspath(__file__)); ROW = '/home/user/Encounters/masters/up/e5c1/row/row.py'; __file__ = ROW; src_ = open(ROW, encoding='utf-8').read(); exec(compile(src_[:src_.index('def hers():')], 'row.py', 'exec'), globals()); __file__ = D9 + '/street.py'
+# WHAT A PHONE CAN SEE (2 Jan 2027: the whole street was 219,000 triangles, a third of it in houses 35 to 75 metres from anywhere he stands, where a moulding of three centimetres is thinner than a point of the screen). FAR9: how far off a house is: 0 where he walks, 1 down to some 25 metres, 2 beyond: no cut edges from 1 on, and at 2 no face thinner than a hand seen on its edge, a moulding by its outline
+FAR9 = 0; box0, mould0 = box, mould
+def box(m, x0, x1, y0, y1, z0, z1, f='fbudlr', b=0.0, mats=None):
+    if FAR9 == 2: w, h, d = abs(x1 - x0), abs(y1 - y0), abs(z1 - z0); f = ''.join(k for k in f if (k in 'fb' and min(w, h) > .018) or (k in 'ud' and d > .12) or (k in 'lr' and d > .12 and h > .3)); f = f.replace('b', '') if 'f' in f else f
+    if f: box0(m, x0, x1, y0, y1, z0, z1, f, 0.0 if FAR9 else b, mats)
+def mould(m, x0, x1, prof, ends=''):
+    if FAR9 and len(prof) > 3: k = max(range(1, len(prof) - 1), key=lambda i: prof[i][0] * 1000 + prof[i][1]); L = [prof[0], (prof[k][0], prof[0][1] + .35 * (prof[k][1] - prof[0][1])), prof[k], prof[-1]] if FAR9 == 1 else [prof[0], prof[k], prof[-1]]; prof = L; ends = '' if FAR9 == 2 else ends
+    mould0(m, x0, x1, prof, ends)
 H = json.load(open(D9 + '/houses.json')); G = '/home/user/gm/'; T1 = '/home/user/tx/'; HEX = lambda v: '#%06x' % v
 SIGNS = [('新华茶室', 'SIN WAH KOPITIAM', '#a8160e', '#ffd860', '#ffe9b0'), ('万兴百货 24小时', 'BAN HIN MINIMART · OPEN 24 HOURS', '#f4f6f8', '#c41a10', '#1a3a8a'), ('合兴五金', 'HUP HING HARDWARE', '#141414', '#e0b04a', '#e0b04a'), ('顺利药行', 'SOON LEE MEDICAL HALL', '#1e5a3a', '#f4f0e0', '#f4f0e0'), ('金星理发室', 'KIM SENG BARBER', '#f2f2ee', '#1a3a8a', '#c41a10'), ('协和布行', 'HIAP HOE TEXTILES', '#141414', '#e0b04a', '#e0b04a'),
          ('福记鸡饭', 'HOCK KEE CHICKEN RICE', '#b8241a', '#ffe070', '#ffffff'), ('东方照相馆', 'TONG FONG PHOTO STUDIO', '#f4f2ea', '#b01c14', '#202020'), ('和平金庄', 'WO PENG GOLDSMITH', '#8a1410', '#f0c860', '#f0c860'), ('南洋印务', 'NAN YANG PRINTING PRESS', '#1e4a6a', '#f4f0e0', '#f4f0e0'), ('永安当', 'WING ON PAWNSHOP', '#141414', '#e0b04a', '#e0b04a'), ('大同电器', 'TAI TONG ELECTRICAL', '#f2f2ee', '#1a4a9a', '#1a4a9a'),
@@ -54,7 +62,7 @@ def turned(x0, x1, y0, y1, z, lod):
     for i in range(n):
         c = x0 + (i + .5) * (x1 - x0) / n
         if lod: box('balu', c - .025, c + .025, y0, y1 - .05, z - .02, z + .015, 'flr'); continue
-        S.lathe('balu', (c, y0, z - .01), 'y', [(.034, 0), (.034, h * .08), (.020, h * .12), (.036, h * .30), (.030, h * .44), (.018, h * .62), (.020, h * .86), (.034, h * .92), (.034, h)], 7)
+        S.lathe('balu', (c, y0, z - .01), 'y', [(.034, 0), (.021, h * .12), (.036, h * .32), (.018, h * .62), (.034, h * .92), (.034, h)], 6)
 def square(c, y0, y1, w, z, wall, lv, lod, how, lit=False, depth=.17):
     """a square window of the early kind: its reveal, a sill and a little cornice; `how`: shut, open (its shutters against the wall, balusters and the dark room behind), glass, grille, curtain"""
     a, b = c - w / 2, c + w / 2; zz = z - depth; q('mould', (a, y0, zz), (a, y0, z), (a, y1, z), (a, y1, zz)); q('mould', (b, y0, z), (b, y0, zz), (b, y1, zz), (b, y1, z)); q('mould', (a, y1, z), (b, y1, z), (b, y1, zz), (a, y1, zz)); q('mould', (a, y0, zz), (b, y0, zz), (b, y0, z), (a, y0, z)); hw = w / 2
@@ -102,7 +110,7 @@ def roof9(x0, x1, z, k, lod, wall, T):
         for i in range(n):
             a, b, y, Z = x0 + i * w, x0 + (i + 1) * w, T - .30, z + .80; m = ('tcream', k)[i % 2]; q(m, (a, y + .05, Z), (b, y + .05, Z), (b, T - .02, Z), (a, T - .02, Z)); g = [(a, y + .05), (a + w * .14, y + .018), (a + w * .36, y), (a + w * .64, y), (a + w * .86, y + .018), (b, y + .05)]; P = A([(x, yy, Z) for x, yy in g]); S.chart(m, P, [tuple(range(len(P)))], P[:, [0, 1]], (0, 0, 1))
     else: q(k, (x0, T - .27, z + .80), (x1, T - .27, z + .80), (x1, T - .02, z + .80), (x0, T - .02, z + .80))
-    mould('pipe', x0, x1, [(z + .81 + .065 * (1 - math.cos(t)), T - .02 - .065 * math.sin(t)) for t in np.linspace(0, math.pi, 6)]); e0, y0 = z + .86, T + .02; zr, rise = -4.42, 1.85; zb = -9.0; sl = rise / (e0 - zr); yr = y0 + rise; c = .235; m_ = round((x1 - x0) / c); c = (x1 - x0) / m_; rows = 3 if not lod else 0; rl = .30
+    mould('pipe', x0, x1, [(z + .81 + .065 * (1 - math.cos(t)), T - .02 - .065 * math.sin(t)) for t in np.linspace(0, math.pi, 6)]); e0, y0 = z + .86, T + .02; zr, rise = -4.42, 1.85; zb = -9.0; sl = rise / (e0 - zr); yr = y0 + rise; c = .235; m_ = round((x1 - x0) / c); c = (x1 - x0) / m_; rows = 2 if not lod else 0; rl = .30
     for j in range(rows):
         for i in range(m_):
             X = x0 + i * c; za, zz = e0 - j * rl, e0 - (j + 1) * rl - .03; ya, yb = y0 + j * rl * sl + .016, y0 + (j + 1) * rl * sl; Q = [(0, 0), (c * .30, -.004), (c * .42, .030), (c * .60, .048), (c * .78, .030), (c * .90, -.002), (c, 0)]
@@ -151,25 +159,29 @@ def house(h, lod):
         if s is not None: a, b = x0 + .42, x1 - .42; hh = min(.29, (b - a) * 148 / 1020 / 2); box('tbrown', a - .04, b + .04, -.02 - hh - .04, -.02 + hh + .04, z + .17, z + .235, 'fbudlr', b=.008); c2('cht', 's%d' % s, (a, -.02 - hh, z + .238), (b, -.02 - hh, z + .238), (b, -.02 + hh, z + .238), (a, -.02 + hh, z + .238))
         if s in (10, 3) and h['kind'] == '':      # its hanging board, over the walk's edge
             X = x0 + .34; box('iron', X - .02, X + .02, 1.98, 2.02, z, z + .86, 'udlr'); box('tbrown', X - .05, X + .05, .30, 2.0, z + .12, z + .78, 'fbudlr', b=.008); n = 'b%d' % (s == 3); [c2('cht', n, *(((X + e * .053, .33, z + (.75 if e > 0 else .15)), (X + e * .053, .33, z + (.15 if e > 0 else .75)), (X + e * .053, 1.97, z + (.15 if e > 0 else .75)), (X + e * .053, 1.97, z + (.75 if e > 0 else .15))))) for e in (-1, 1)]
+    # (his own side of the street is never seen over his head but far down the road and aslant: its upper floors one step plainer)
+    global FAR9; was9 = FAR9; FAR9 = max(FAR9, 0 if h['far'] else 1); lod = max(lod, FAR9)
     for f in range(h['nUp']): storey(h, w, f, lod, lv, wall, rg, tt)
     if h['style'] == 'deco': parapet(x0, x1, z, wall, lod, T, rg.randrange(3))
     else: roof9(x0, x1, z, lv, lod, wall, T)
-    o = S.lm; S.lm = o * .22; [q(wall, *(((x, -.3, z - .02), (x, -.3, -8.9), (x, T - .88, -8.9), (x, T - .88, z - .02)) if s > 0 else ((x, -.3, -8.9), (x, -.3, z - .02), (x, T - .88, z - .02), (x, T - .88, -8.9)))) for x, s in ((x1, 1), (x0, -1))]; S.lm = o
+    FAR9 = was9; o = S.lm; S.lm = o * .22; [q(wall, *(((x, -.3, z - .02), (x, -.3, -8.9), (x, T - .88, -8.9), (x, T - .88, z - .02)) if s > 0 else ((x, -.3, -8.9), (x, -.3, z - .02), (x, T - .88, z - .02), (x, T - .88, -8.9)))) for x, s in ((x1, 1), (x0, -1))]; S.lm = o
 def post(hue, lod, T, k, y0=True):
     """where two houses meet: the tall pilaster up the taller one's height, the rain pipe, the post at the walk's edge"""
     for f in range(k): n0 = len(S.C); pilaster(0, .20, 3.02, .40, .004, lod or f > 0, out=.12); S.moved(n0, at=(0, FL * f, 0))
-    pier(0, 'mould', lod, w=.42); box(hue, -.185, .185, GY, SOF, SHOP - .06, SHOP + .11, 'flr', b=.01); S.cyl('pipe', (.30, GY + .1, .07), (.30, T - .22, .07), .042, 8, caps=False); (not lod) and [box('steel', .24, .36, y - .015, y + .015, .0, .12, 'fudlr') for y in (GY + .9, GY + 2.3, .9, 2.4)]
+    pier(0, 'mould', lod, w=.42); box(hue, -.262, .262, GY, SOF, SHOP - .06, SHOP + .11, 'flr', b=.01); S.cyl('pipe', (.30, GY + .1, .07), (.30, T - .22, .07), .042, 8, caps=False); (not lod) and [box('steel', .24, .36, y - .015, y + .015, .0, .12, 'fudlr') for y in (GY + .9, GY + 2.3, .9, 2.4)]
 NEAR9 = lambda h: abs((h['x0'] + h['x1']) / 2) < (15 if h['far'] else 17) or (not h['far'] and -32 < h['x0'] < 0)
 def setrow(far): global GY, SHOP; (GY, SHOP) = (-4.05, -1.98) if far else (-3.70, -2.18); return 4.20 if far else 3.70
+HOWFAR = lambda c: max(0., -22 - c, c - 1.5)
 def build():
+    global FAR9
     for far in (True, False):
         up = setrow(far); R = [h for h in H if bool(h['far']) == far]; zf, turn = (16.0, 180) if far else (2.2, 0)
         for h in R:
-            c = (h['x0'] + h['x1']) / 2; d = abs(c); lod = 0 if NEAR9(h) else 1; S.lm = (1.0 if d < 9 else .62 if d < 17 else .34 if d < 34 else .2) * (1.0 if not lod else .8); S.page = 0 if d < 20 else 1; n0 = len(S.C); house(h, lod); S.moved(n0, turn=(0, turn, 0), at=(c, up, zf))
+            c = (h['x0'] + h['x1']) / 2; d = abs(c); lod = 0 if NEAR9(h) else 1; FAR9 = 0 if not lod and HOWFAR(c) < 9 else 1 if HOWFAR(c) < 27 else 2; lod = FAR9; S.lm = (1.0 if d < 9 else .62 if d < 17 else .34 if d < 34 else .2) * (1.0 if not lod else .8); S.page = 0 if d < 20 else 1; n0 = len(S.C); house(h, lod); S.moved(n0, turn=(0, turn, 0), at=(c, up, zf))
         E = sorted({round(v, 3) for h in R for v in (h['x0'], h['x1'])})
         for e in E:
-            N = [h for h in R if abs(h['x0'] - e) < .01 or abs(h['x1'] - e) < .01]; t = max(N, key=lambda h: h['nUp']); d = abs(e); lod = 0 if any(NEAR9(h) for h in N) and d < 22 else 1; S.lm = 1.1 if not lod else .3; S.page = 0 if d < 20 else 1; n0 = len(S.C); post('h%06x' % t['wall'], lod, 3.9 + FL * (min(h['nUp'] for h in N) - 1), min(h['nUp'] for h in N)); S.moved(n0, turn=(0, turn, 0), at=(e, up, zf))
-    ground()
+            N = [h for h in R if abs(h['x0'] - e) < .01 or abs(h['x1'] - e) < .01]; t = max(N, key=lambda h: h['nUp']); d = abs(e); lod = 0 if any(NEAR9(h) for h in N) and d < 22 else 1; FAR9 = 0 if not lod and HOWFAR(e) < 9 else 1 if HOWFAR(e) < 27 else 2; lod = FAR9; S.lm = 1.1 if not lod else .3; S.page = 0 if d < 20 else 1; n0 = len(S.C); post('h%06x' % t['wall'], lod, 3.9 + FL * (min(h['nUp'] for h in N) - 1), min(h['nUp'] for h in N)); S.moved(n0, turn=(0, turn, 0), at=(e, up, zf))
+    FAR9 = 0; ground()
 def ground():
     """the two ways' floors and ceilings, the kerbs, the drain, the road and its paint, the planted strip"""
     B = [(-74, -40, .16, 1), (-40, -20, .34, 1), (-20, 20, .62, 0), (20, 40, .3, 1), (40, 74, .16, 1)]; fz = lambda m, a, b, z0, z1, y: q(m, (a, y, z1), (b, y, z1), (b, y, z0), (a, y, z0)); cz = lambda m, a, b, z0, z1, y: q(m, (a, y, z0), (b, y, z0), (b, y, z1), (a, y, z1))

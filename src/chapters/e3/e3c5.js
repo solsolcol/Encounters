@@ -619,7 +619,7 @@
        glows), the screens and the ceiling lamp, set as one, so the picture and its light change together. The glows ease
        on wall time over the same seconds as the light (the frame, `lookFrame`). */
     /* (the modelled room, hisRoom: how the sky in the window lies on it at each of these, its strength and its colour, read beside his own pictures of them; how strong the desk's lamp and the ceiling's are against it) */
-    const ROOMK = { desk: 1, ceil: 1 }, ROOMSKY = { NIGHT: [0.30, 0.31, 0.36], DEEP: [0.20, 0.24, 0.38], DUSK: [0.62, 0.48, 0.44], DUSKLIT: [0.62, 0.48, 0.44], DAWN: [0.66, 0.62, 0.68], MORNING: [1.5, 1.45, 1.3], AFTERNOON: [1.5, 1.35, 1.1], DRAINED: [0.95, 0.97, 1.0], HARSH: [0.25, 0.27, 0.32], RED: [0.9, 0.22, 0.14], AMBER: [0.9, 0.62, 0.3], BLUE: [0.3, 0.46, 0.9], SURFACE: [0.2, 0.42, 0.5] };
+    /* (worked out from his own pictures of 26 December, moment by moment: tools/place/hourfit.js) */ const ROOMK = { desk: 0.24, ceil: 1 }, ROOMSKY = { NIGHT: [0.96, 1.0, 1.24], DEEP: [0.92, 0.94, 1.38], DUSK: [0.95, 0.92, 1.12], DUSKLIT: [0.98, 1.0, 1.24], DAWN: [1.25, 1.22, 1.5], MORNING: [1.6, 1.6, 1.85], AFTERNOON: [1.1, 1.1, 1.3], DRAINED: [1.15, 1.18, 1.35], HARSH: [0.9, 0.94, 1.15], RED: [0.9, 0.40, 0.42], AMBER: [0.95, 0.70, 0.42], BLUE: [0.42, 0.60, 1.15], SURFACE: [0.34, 0.66, 0.8] };
     const LOOKS = {
       NIGHT:     { win: 'night', lamp: 1,    screens: 1,    ceil: 0 },
       DEEP:      { win: 'late',  lamp: 0,    screens: 0,    ceil: 0 },
@@ -1077,7 +1077,7 @@
       const K = 'ph_hisrm', all = (c) => ['a', 'b'].map(q => K + q + c);
       P.place(worldR, K, { light: all(''), mix: all('m'), shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[ROOM.x0, -0.01, ROOM.z0], [ROOM.x1, ROOM.H, ROOM.z1], [0.35, 1.25, 0.25]]], with: () => was, then: (g, U) => {
         roomLive.ceilGlow.length = 0;
-        roomLive.real = (k) => { const S = k.sky || ROOMSKY.NIGHT, d = [1, 0.78, 0.5].map(v => v * k.lamp * ROOMK.desk), c = [1, 0.97, 0.9].map(v => v * k.ceil * ROOMK.ceil), pg = [d, S, c], lum = (S[0] + S[1] + S[2]) / 3 * 0.25 + k.lamp * 0.10 + k.ceil * 0.35;
+        roomLive.real = (k) => { const S = k.sky || ROOMSKY.NIGHT, d = [1, 0.79, 0.62].map(v => v * k.lamp * ROOMK.desk), c = [1, 0.97, 0.9].map(v => v * k.ceil * ROOMK.ceil), pg = [d, S, c], lum = (S[0] + S[1] + S[2]) / 3 * 0.25 + k.lamp * 0.10 + k.ceil * 0.35;
           U.lamps({ pages: [pg, pg], back: [[lum + S[0] * 0.1, lum + S[1] * 0.1, lum + S[2] * 0.1]], lit: { desk: Math.max(0.02, k.lamp), ceil: Math.max(0.02, k.ceil) } }); };
         roomLive.real(roomLive.lookK); roomLive.realU = U; } });
     }

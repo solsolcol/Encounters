@@ -7419,9 +7419,9 @@
        never lands. The desk's top drawer, the lamp's bulb and its glow, the clocks, the mug, his phone, the talisman, the curtains and the door stay his. Its light was followed once for each of its lamps apart; his lamp turns it (roomLive.lampK, the ending's own clock) */
     function hisRoom(was) {
       const P = ctx.props; if (!P || !P.place || !(P.has && P.has('ph_hisr4'))) return;
-      const K = 'ph_hisr4', all = (c) => ['a', 'b'].map(q => K + q + c), SKY = [0.20, 0.24, 0.38];
+      const K = 'ph_hisr4', all = (c) => ['a', 'b'].map(q => K + q + c), SKY = [2.2, 2.3, 2.85], DESK = [0.155, 0.122, 0.096];      // (worked out from his own pictures of this film, moment by moment: tools/place/hourfit.js; the lamp a little stronger than they ask, the sky as much less)
       P.place(eRoom, K, { light: all(''), mix: all('m'), shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[-1.6, -0.01, -1.8], [1.6, 2.7, 1.8], [0.35, 1.25, 0.25]]], with: () => was, then: (g, U) => {
-        let on = -1; roomLive.real = (k) => { if (k === on) return; on = k; const pg = [[k, 0.78 * k, 0.5 * k], SKY, [0, 0, 0]], lum = (SKY[0] + SKY[1] + SKY[2]) / 3 * 0.25 + k * 0.10;
+        let on = -1; roomLive.real = (k) => { if (k === on) return; on = k; const pg = [DESK.map(v => v * k), SKY, [0, 0, 0]], lum = (SKY[0] + SKY[1] + SKY[2]) / 3 * 0.25 + k * 0.10;
           U.lamps({ pages: [pg, pg], back: [[lum + SKY[0] * 0.1, lum + SKY[1] * 0.1, lum + SKY[2] * 0.1]], lit: { desk: Math.max(0.02, k), ceil: 0.02 } }); };
         roomLive.real(roomLive.lampK == null ? 1 : roomLive.lampK); roomLive.realU = U; } });
     }
