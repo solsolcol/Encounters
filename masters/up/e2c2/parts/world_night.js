@@ -332,6 +332,17 @@
     const nbLight = new THREE.PointLight(0x9fb2d8, 0, 4.2, 1.8); nbLight.position.set(HIS.x + 0.55, 2.3, 1.5); pocket.add(nbLight);
     const balcLight = new THREE.PointLight(0xffb060, 0, 14, 1.5); balcLight.position.set(BALC.x1 - 0.4, 2.6, 0); pocket.add(balcLight);
     const doorLight = blockLight;                        // the light under the door IS the block's tube
+    /* THE BUNK AND ITS WASHROOM, AS SUCH A BUNK REALLY IS (2 Jan 2027, Chad's R319, R344, R346, R391, R392, R454): masters/up/e2c1/bunk/bunk.py, on these very numbers and in these paints: ground stone poured in bays, gloss paint to the shoulder with its line, deep painted beams, conduit with its boxes, black window frames set into the wall's thickness, a
+       pressed steel door frame; the washroom tiled to the slab, louvres under it, screens with their edges in metal, a steel trough and its mirror. What his were is laid aside, never taken out; the beds, lockers, tables, lamps' fittings, fans, boards, doors and taps stay his. Its light was followed once for each lamp apart (the battens', the washroom's tube, what comes from
+       outside, the balcony's lamp), and the chapter's own numbers turn them on every frame */
+    const BUNK9 = { out: [0.020, 0.028, 0.050], cold: 0.05, balc: 1, block: 1 };
+    { const P9 = ctx.props, K9 = 'ph_bunk'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), his = new Set([pWall, pCeil, pFloor, pTile, pTileFloor, pFrame]), c = (k) => [k, k, k];
+      const inside = (o) => { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); pocket.worldToLocal(v9); return v9.x > -R.x - 0.3 && v9.x < R.x + 0.3 && v9.z > -R.z - 0.3 && v9.z < BLOCK.z1 + 0.3 && v9.y > -0.1 && v9.y < R.h + 0.2; };
+      P9.place(pocket, K9, { light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, fire: () => showerLight, boxes: [[[-R.x, -0.01, -R.z], [R.x, R.h, R.z], [0, 1.5, 0]], [[BLOCK.x0, -0.01, BLOCK.z0 + R.wall], [BLOCK.x1, R.h, BLOCK.z1], [-3.2, 1.5, 5.6]]],
+        with: () => { const L = []; pocket.updateMatrixWorld(true); pocket.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || /^(place|dress|fill):/.test(o.name)) return; const m = o.material, jamb = m && m.color && m.color.getHex() === 0x7f8a84; if ((his.has(m) || jamb || /^props:(dado|post|conduit|plate|trunk)\b/.test(o.name)) && inside(o)) L.push(o); }); return L; },
+        then: (g, U) => { pocket.traverse(o => { if (o.isMesh && o.material === pGlass && Math.abs(o.position.x + R.x) < 0.05) o.position.x = -R.x - 0.082; });
+          let was = ''; U.follow = () => { const F = BUNK9, n = nightLight.intensity * F.cold, o = F.out.map((v, i) => v + n * [0.5, 0.58, 0.77][i]), b = balcLight.intensity / 5 * F.balc, k = blockLight.intensity / (LOW ? 12 : 8) * F.block, sig = [n, b, k].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
+            U.lamps({ pages: [[c(0), o, c(Math.max(b, 0.5 * k))], [c(k), c(0), o]], back: [o.map((v, i) => 0.4 * v + [0.05, 0.03, 0.02][i] * b + 0.015), c(0.85 * k + 0.01)], lit: {} }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
     let showerOn = false, blockFlicker = 0;
     function setShowerFx(on) { showerOn = !!on; water.visible = streak.visible = puddle.visible = showerOn; showerLight.intensity = showerOn ? 2.4 : 0; }
 
