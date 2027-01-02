@@ -235,7 +235,7 @@
     scene.add(world);
 
     /* ---------------------------------------------------------- the shell */
-    const walls = [], solids = [], wallFans = [];
+    const walls = [], solids = [], wallFans = [], hallWas = [];      // (hallWas: the pieces of his hall that stand in groups of their own: ph_cook, below)
     const box = (w, h, d, x, y, z, mat, parent = world) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
       m.position.set(x, y, z); m.castShadow = !LOW; m.receiveShadow = true;
@@ -274,7 +274,7 @@
         const blades = new THREE.Group(); blades.position.z = 0.19; f.add(blades);
         for (let i = 0; i < 3; i++) { const b = box(0.06, 0.2, 0.01, 0, 0.11, 0, matWhite, blades); const w = new THREE.Group(); w.rotation.z = i * Math.PI * 2 / 3; w.add(b); blades.add(w); }
         blades.userData.moves = true;
-        wallFans.push(blades);
+        wallFans.push(blades); hallWas.push(...f.children.filter(q => q !== blades));
       }
     }
     const roofTop = box(H.x * 2 + 1.2, 0.2, H.z * 2 + 0.4, 0, H.h + 0.2, 0, matRoof);
@@ -462,7 +462,7 @@
     ROW_Z.forEach((z, ri) => {
       const cx = (TBL.x0 + TBL.x1) / 2, len = TBL.x1 - TBL.x0;
       const top = box(len, 0.04, TBL.w, cx, TBL.top - 0.02, z, matPink);
-      const frame = new THREE.Group(); world.add(frame);
+      const frame = new THREE.Group(); world.add(frame); hallWas.push(frame);
       for (const x of [TBL.x0 + 0.35, cx, TBL.x1 - 0.35]) {
         box(0.05, TBL.top - 0.04, 0.05, x, (TBL.top - 0.04) / 2, z - 0.25, matFrame, frame);
         box(0.05, TBL.top - 0.04, 0.05, x, (TBL.top - 0.04) / 2, z + 0.25, matFrame, frame);
@@ -481,6 +481,12 @@
         if (ours || hash(ri * 7 + x, 11) < 0.45) mkTray(x + (ours ? 0 : (hash(x, ri) - 0.5) * 0.3), z - s * 0.22, s > 0 ? Math.PI : 0, ours || hash(x, ri + 5) < 0.6);
       }
     });
+
+    /* THE COOKHOUSE, AS SUCH A HALL REALLY IS (2 Jan 2027, Chad's R391, R392 "Many chapters still look bad", R346 "Many of them lack proper textures and details and geometry", R454). Modelled whole from photographs of the army's own halls at BMTC (masters/up/e2c2/cook/cook.py) on these very numbers: his floor, walls, pillars, tables and benches, his counter, racks,
+       rail and lamps, each where it stands here, of real tiles, laminate and steel, its daylight followed once. What is his and is read or moves stays as it is and hangs where it hung: the menu, the signs, the board, the clock, the fans' blades, the warmers, the food, the trays, every man. His hall stays behind it, undrawn, and is drawn if the new one never lands */
+    { const P9 = ctx.props, K9 = 'ph_cook'; if (P9 && P9.place && P9.has && P9.has(K9)) P9.place(world, K9, { light: [K9 + 'a', K9 + 'b'], shade: K9 + 's', env: K9 + 'env', sun: [14, 20, 8], warm: [1, 0.94, 0.84], gain: 1, power: 1.5, top: 3.2, film: 1.25, lamp: 1, fog: false, who: 0.68,
+        with: () => { const b = new THREE.Box3(), c = new THREE.Vector3(), L = [...hallWas], keep = /^(place|dress|fill):|^props:(sheet|plate|trunk|fan|far)/;
+          for (const o of world.children) { if (!o.isMesh || o.isSkinnedMesh || keep.test(o.name) || (o.geometry.type === 'PlaneGeometry' && o !== floor && o !== ceil)) continue; o.updateWorldMatrix(true, false); b.setFromObject(o).getCenter(c); if (Math.abs(c.x) < 10.3 && Math.abs(c.z) < 10 && c.y < 4.9) L.push(o); } return L; } }); }
 
     /* -------------------------------------------------- the seated section
        Six on `Sit_and_Doze_Off` (the take with no fold — v8.0's law), three

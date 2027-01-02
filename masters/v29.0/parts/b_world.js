@@ -1007,7 +1007,7 @@
       }
       flush(hisG);
       if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { light: ['ph_e5flata', 'ph_e5flatb'], night: ['ph_e5flatan', 'ph_e5flatbn'], nightTop: 2.0, shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
-        with: () => [hisWas, ...(things.sunPatches || []).map(r => r.q)], then: (g, U) => { things.flat = { U, k: '' }; } });
+        with: () => [hisWas]      /* (his sun's long gold patches on the floor at dawn stay: laid aside with the rest, the morning of his endings had gone grey; found beside his own, 2 Jan 2027, R360) */, then: (g, U) => { things.flat = { U, k: '' }; } });
     }
     /* how much of the sky's light and of the sun his rooms have at each of his hours: 11:52 pm and three in the morning by a high moon through the glass (sheets of their own, with the frames' shadows in them) and a little of the city's glow, ten past seven by the low sun (read off his own pictures, docs/V35.0-STANDARD.md) */
     const FLATHOUR = { HOME: { amb: [0.115, 0.125, 0.15], sun: 0, night: 1.2 }, NIGHT: { amb: [0.07, 0.076, 0.096], sun: 0, night: 1.35 }, DAWN: { amb: [1.5, 1.46, 1.42], sun: 1.15, night: 0 } };

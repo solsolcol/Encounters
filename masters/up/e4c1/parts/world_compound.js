@@ -696,11 +696,11 @@
         for (const o of shell.children.slice()) if (!keep(o)) wasR.add(o);
         C.add(was); shell.add(wasR);
         if (ctx.props && ctx.props.place) { const how = { hours: true, sun: [-30, 9, 14], warm: YARDLIT.warm, gain: 1, power: YARDLIT.power, top: 1.9, who: 0.6, film: YARDLIT.film };
-          ctx.props.place(C, 'ph_yard', { ...how, light: ['ph_yarda', 'ph_yardb'], shade: 'ph_yards', env: 'ph_yardenv', with: () => [was], then: (g, U) => { yardU.push(U); yardHour(true); U.follow = () => yardHour(); } });
+          ctx.props.place(C, 'ph_yard', { ...how, paints: { earth: [1, 0.66, 0.47], track: [1, 0.66, 0.47] },      /* (HIS RED EARTH, 2 Jan 2027, R360: under a blue sky the modelled ground had gone mauve: brought to his own, 77 44 34 near the lens after the rain, by measure on his pictures) */ light: ['ph_yarda', 'ph_yardb'], shade: 'ph_yards', env: 'ph_yardenv', with: () => [was], then: (g, U) => { yardU.push(U); yardHour(true); U.follow = () => yardHour(); } });
           ctx.props.place(shell, 'ph_yroom', { ...how, light: ['ph_yrooma'], shade: 'ph_yrooms', env: 'ph_yroomenv', with: () => [wasR], then: (g, U) => { yardU.push(U); yardHour(true); } }); } }
     }
     /* the modelled yard's hour: how much of each colour of the sky's light and of the sun stands now against the arrival (YARD0, the hour it was lit at), read off the chapter's own two lamps */
-    const yardU = [], YARDLIT = { warm: [1, 0.74, 0.46], power: 1.46, film: 1.25, sun: 0.9 }, YARDHOURS = [[0.95, 0.50, [0.95, 0.90, 0.85]], [0.82, 0.68, [0.95, 0.92, 0.88]], [0.58, 1.32, [0.62, 0.68, 0.76]], [0.86, 1.22, [1.5, 1.6, 1.7]], [1.0, 0.53, [0.95, 0.90, 0.85]]];      // (how strong his sky burns, how blue it is: the level of each colour)
+    const yardU = [], YARDLIT = { warm: [1, 0.74, 0.46], power: 1.46, film: 1.25, sun: 0.9 }, YARDHOURS = [[0.95, 0.50, [0.95, 0.90, 0.85]], [0.82, 0.68, [0.95, 0.92, 0.88]], [0.58, 1.32, [0.62, 0.68, 0.76]], [0.86, 1.22, [0.80, 0.92, 0.88]], [1.0, 0.53, [0.95, 0.90, 0.85]]];      // (how strong his sky burns, how blue it is: the level of each colour)
     let yardWas = '', yardSky = null, yardKey = null;
     function yardHour(force) {
       if (!yardU.length) return;

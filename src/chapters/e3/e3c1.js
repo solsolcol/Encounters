@@ -4528,7 +4528,7 @@
         if (ctx.props && ctx.props.place) {
           const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; madeTex.push(t);
           const G9 = {"at": [0.36296, 0.9027, -0.2361], "n": [-0.40833, -1e-05, 0.91283], "w": 0.34414, "h": 0.21808}, pg = fplane(0.311, 0.1944, 0, 0, 0, basic({ map: t, color: 0xa2a2a2 }), ware); pg.position.set(G9.at[0] + G9.n[0] * 0.0009, G9.at[1] + 0.003, G9.at[2] + G9.n[2] * 0.0009); pg.rotation.set(0, Math.atan2(G9.n[0], G9.n[2]), 0); pg.visible = false; pg.userData.stay = 1;
-          ctx.props.place(ware, 'ph_biza', { light: ['ph_bizaa', 'ph_bizab'], shade: 'ph_bizas', env: 'ph_bizaenv', film: 1.25, shine: 4, sun: [0, 1, 0], gain: 1.12, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => ware.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), then: () => { pg.visible = true; root.userData.chart.page = { c, t }; ware.userData.again = 1; } });
+          ctx.props.place(ware, 'ph_biza', { light: ['ph_bizaa', 'ph_bizab'], paints: { oak: [1.12, 0.86, 0.55] }      /* (his table is orange oak: brought to his own pictures of it, R360) */, shade: 'ph_bizas', env: 'ph_bizaenv', film: 1.25, shine: 4, sun: [0, 1, 0], gain: 1.12, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => ware.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), then: () => { pg.visible = true; root.userData.chart.page = { c, t }; ware.userData.again = 1; } });
         }
       }
 

@@ -2992,7 +2992,7 @@
     if (ctx.props && ctx.props.place) {
       const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; h.tex(t);
       const G9 = {"at": [0.36296, 0.9027, -0.2361], "n": [-0.40833, -1e-05, 0.91283], "w": 0.34414, "h": 0.21808}, pg = new THREE.Mesh(new THREE.PlaneGeometry(0.311, 0.1944), basic({ map: t, color: 0xa2a2a2 })); pg.position.set(G9.at[0] + G9.n[0] * 0.0009, G9.at[1] + 0.003, G9.at[2] + G9.n[2] * 0.0009); pg.rotation.y = Math.atan2(G9.n[0], G9.n[2]); pg.visible = false; pg.userData.stay = 1; O.add(pg);
-      ctx.props.place(O, 'ph_bizb', { light: ['ph_bizba', 'ph_bizbb'], shade: 'ph_bizbs', env: 'ph_bizbenv', film: 1.25, shine: 4, sun: [0, 1, 0], gain: 1.12, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => O.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), then: () => { O.userData.again = 1; pg.visible = true; page9 = { c, t }; ctx.props.screens.orders(c, Math.max(0, chartK), { more: true }); t.needsUpdate = true; } });
+      ctx.props.place(O, 'ph_bizb', { light: ['ph_bizba', 'ph_bizbb'], paints: { oak: [1.12, 0.86, 0.55] }      /* (his table is orange oak, as in chapter 1: R360) */, shade: 'ph_bizbs', env: 'ph_bizbenv', film: 1.25, shine: 4, sun: [0, 1, 0], gain: 1.12, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => O.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), then: () => { O.userData.again = 1; pg.visible = true; page9 = { c, t }; ctx.props.screens.orders(c, Math.max(0, chartK), { more: true }); t.needsUpdate = true; } });
     }
 
     /* 3 · MA'S FLAT, AT NIGHT (v19.5 — Chad: "put the player back in the

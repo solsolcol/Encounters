@@ -2,6 +2,9 @@
 "base": {
 "ajtile": 0.22,
 "ceil60": 0.9,
+"ckcream": 0.15,
+"ckfloor": 0.2,
+"ckgreen": 0.14,
 "gtile": 0.17,
 "metal": 0.4,
 "mosaic": 0.3,
@@ -21,6 +24,18 @@
 "brownfloortiles": [
 7,
 7
+],
+"ckcream": [
+8,
+8
+],
+"ckfloor": [
+2,
+2
+],
+"ckgreen": [
+8,
+8
 ],
 "concretepavement": [
 6,

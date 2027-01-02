@@ -11,8 +11,8 @@ X0, X1, Z0, Z1, H9 = -2.7, 2.7, -2.6, 2.0, 2.90; R9 = random.Random(31); WT = .1
 ENT = (-1.05, -.15, 2.05); CUR = (1.7, 2.45, 2.1); WL = (-.55, .95); WR = (-.35, 1.15); WY0, WY1 = .95, 2.15; PT = .34; PX, PZ1 = 1.5, -1.4; TT = .38
 M.update(mint=P('#71a095', .86, 2.7, dirt=.55), dado=P('#507e71', .55, 2.1, dirt=.8), dline=flat('#3a6257', .5, dirt=.5), skirt9=P('#45564d', .7, 1.6, dirt=.9), reveal9=P('#659488', .8, 1.8, dirt=.5), tile9=dict(tex=G + 'ajtile.png', tile=(.4, .4), col=(.92, .90, .86), rough=.34, envk=.45, dirt=.75, lift=1.2),
     fibre=P('#ddd5bf', .92, 2.4, dirt=.5), fibre2=P('#d5ccb3', .92, 1.9, dirt=.6), fibre3=P('#e1dac7', .92, 2.1, dirt=.45), batten=P('#b6aa89', .7, 1.4, dirt=.5), glossg=dict(P('#2f4d3e', .34, 1.1, dirt=.35)), iron9=flat('#33503f', .42, dirt=.3), alu9=dict(col=(.62, .64, .65), rough=.35, metal=.7), cement9=P('#8d918a', .85, 1.4, dirt=.6), vent9=P('#a6c4b5', .85, 1.2, dirt=.8), ventd=flat('#1f2623', .95),
-    teaka=scan('oak_veneer_01', '#6a4527', 1.3, .42, .8, True, dirt=.35), teakb=scan('oak_veneer_01', '#5c3a20', 1.25, .45, .8, True, dirt=.4), teakc=scan('oak_veneer_01', '#744d2d', 1.35, .40, .8, True, dirt=.35), teakd=scan('oak_veneer_01', '#3d2615', 1.1, .5, .7, True, dirt=.4), gap9=flat('#140d08', .95), brass9=dict(col=tuple(lin('#b0873c').tolist()), rough=.32, metal=.85), nail9=flat('#5b503f', .6, metal=.3),
-    tubel=dict(col=(.90, 1.0, .95), unlit=True, glow=1, lamp=120.0), flamel=dict(col=(1.0, .56, .22), unlit=True, glow=1, lamp=0.0, nlamp=1500.0), flames=dict(col=(1.0, .56, .22), unlit=True, glow=1, lamp=0.0, nlamp=700.0), stormw=dict(col=(.62, .74, 1.0), unlit=True, glow=1, lamp=.9, nlamp=.04))
+    teaka=scan('oak_veneer_01', '#6a4527', 1.3, .42, .8, True, dirt=.35), teakb=scan('oak_veneer_01', '#5c3a20', 1.25, .45, .8, True, dirt=.4), teakc=scan('oak_veneer_01', '#744d2d', 1.35, .40, .8, True, dirt=.35), teakd=scan('oak_veneer_01', '#3d2615', 1.1, .5, .7, True, dirt=.4), tabd=scan('oak_veneer_01', '#33190a', 1.1, .34, .5, True, dirt=.2), tabb=scan('oak_veneer_01', '#3d1f0d', 1.25, .34, .5, True, dirt=.2), gap9=flat('#140d08', .95), brass9=dict(col=tuple(lin('#b0873c').tolist()), rough=.32, metal=.85), nail9=flat('#5b503f', .6, metal=.3),
+    tubel=dict(col=(.90, 1.0, .95), unlit=True, glow=1, lamp=120.0), flamel=dict(col=(1.0, .56, .22), unlit=True, glow=1, lamp=0.0, nlamp=165.0), flames=dict(col=(1.0, .56, .22), unlit=True, glow=1, lamp=0.0, nlamp=700.0), stormw=dict(col=(.62, .74, 1.0), unlit=True, glow=1, lamp=.9, nlamp=.04))
 def seg(holes, y0, y1): return [(a, max(b, y0), c, min(d, y1)) for a, b, c, d in holes if d > y0 + .001 and b < y1 - .001]
 def wall(L0, L1, holes, turn, at_):
     """a wall that looks to +z before it is turned: the cement skirting, the darker foot to a metre, the painted line, the distemper"""
@@ -89,13 +89,13 @@ def table():
     """the low table at its edge: a slab with a rounded lip, a shaped apron, turned-in feet"""
     o = lm(1.6); x0, x1, z0, z1 = -.55, .55, -1.4, -.95; y = TT; n = 3; w = (z1 - z0) / n
     for i in range(n):
-        a, b = z0 + i * w + (.0 if i == 0 else .0008), z0 + (i + 1) * w - (.0 if i == n - 1 else .0008); k = 1 / 1.1; u, v = R9.uniform(0, 5), R9.uniform(0, 5); q(('teakd', 'teakb', 'teakd')[i], (x0, y, b), (x1, y, b), (x1, y, a), (x0, y, a), uv=[((b + v) * k, (x0 + u) * k), ((b + v) * k, (x1 + u) * k), ((a + v) * k, (x1 + u) * k), ((a + v) * k, (x0 + u) * k)])
-    box('teakd', x0, x1, y - .034, y - .0004, z0, z1, 'fblrd', b=.010); box('teakd', x0 + .03, x1 - .03, y - .046, y - .034, z0 + .03, z1 - .03, 'fblr', b=0)
+        a, b = z0 + i * w + (.0 if i == 0 else .0008), z0 + (i + 1) * w - (.0 if i == n - 1 else .0008); k = 1 / 1.1; u, v = R9.uniform(0, 5), R9.uniform(0, 5); q(('tabd', 'tabb', 'tabd')[i], (x0, y, b), (x1, y, b), (x1, y, a), (x0, y, a), uv=[((b + v) * k, (x0 + u) * k), ((b + v) * k, (x1 + u) * k), ((a + v) * k, (x1 + u) * k), ((a + v) * k, (x0 + u) * k)])
+    box('tabd', x0, x1, y - .034, y - .0004, z0, z1, 'fblrd', b=.010); box('tabd', x0 + .03, x1 - .03, y - .046, y - .034, z0 + .03, z1 - .03, 'fblr', b=0)
     for z, f in ((z1 - .045, 'f'), (z0 + .045, 'b')):
-        box('teakb', x0 + .07, x1 - .07, y - .092, y - .046, *sorted((z, z - (.016 if f == 'f' else -.016))), f + 'd', b=0)
-    for X, f in ((x0 + .045, 'l'), (x1 - .045, 'r')): box('teakb', *sorted((X, X + (.016 if f == 'l' else -.016))), y - .092, y - .046, z0 + .07, z1 - .07, f + 'd', b=0)
+        box('tabb', x0 + .07, x1 - .07, y - .092, y - .046, *sorted((z, z - (.016 if f == 'f' else -.016))), f + 'd', b=0)
+    for X, f in ((x0 + .045, 'l'), (x1 - .045, 'r')): box('tabb', *sorted((X, X + (.016 if f == 'l' else -.016))), y - .092, y - .046, z0 + .07, z1 - .07, f + 'd', b=0)
     for sx in (-1, 1):
-        for sz in (-1, 1): X, Z = sx * .505, -1.175 + sz * .18; box('teakd', X - .027, X + .027, .05, y - .046, Z - .027, Z + .027, 'fblr', b=.006); box('teakd', X - .033, X + .033, 0, .05, Z - .033, Z + .033, 'fblru', b=.012)
+        for sz in (-1, 1): X, Z = sx * .505, -1.175 + sz * .18; box('tabd', X - .027, X + .027, .05, y - .046, Z - .027, Z + .027, 'fblr', b=.006); box('tabd', X - .033, X + .033, 0, .05, Z - .033, Z + .033, 'fblru', b=.012)
     S.lm = o
 def cabinet(s, zA, zB):
     """a teak cabinet a man and a bit high: a plinth, two panelled doors below, the glass above in its frame, a moulded head; what stands in it is his own"""
@@ -126,7 +126,7 @@ def build():
     vent(4, 180, ((ENT[0] + ENT[1]) / 2, 2.34, Z1)); vent(6, 90, (X0, 2.40, (WL[0] + WL[1]) / 2)); vent(6, -90, (X1, 2.40, (WR[0] + WR[1]) / 2))
 def outside():
     """his lamps, as light alone (the tube and the flames themselves are the chapter's own), and what of his throws a shade: the cushion, the pillow, the altar's shelf, the fridge, the stools, the pail, what stands in the cabinets; the storm's light at the windows and the door; the walls' outside"""
-    S.page = 9; o = lm(.1); box('tubel', -.59, .59, H9 - .077, H9 - .049, -.634, -.606, 'dfb'); [box('flamel', x - .008, x + .008, .645, .672, -1.308, -1.292, 'udfblr') for x in (-.42, .42)]; [box('flames', x - .006, x + .006, 2.120, 2.140, Z0 + .244, Z0 + .256, 'udfblr') for x in (-.38, .38)]
+    S.page = 9; o = lm(.1); box('tubel', -.59, .59, H9 - .077, H9 - .049, -.634, -.606, 'dfb'); [box('flamel', x - .030, x + .030, .92, .98, -1.24, -1.18, 'udfblr') for x in (-.42, .42)]; [box('flames', x - .006, x + .006, 2.120, 2.140, Z0 + .244, Z0 + .256, 'udfblr') for x in (-.38, .38)]
     box('batten', -.63, .63, H9 - .045, H9 - .004, -.6575, -.5825, 'udfblr')
     for xw, s, Z in ((X0, -1, WL), (X1, 1, WR)): x = xw + s * .30; p = [(x, WY0, Z[0]), (x, WY0, Z[1]), (x, WY1, Z[1]), (x, WY1, Z[0])]; q('stormw', *(p if s > 0 else p[::-1]))
     q('stormw', (ENT[1], 0, Z1 + .45), (ENT[0], 0, Z1 + .45), (ENT[0], ENT[2], Z1 + .45), (ENT[1], ENT[2], Z1 + .45)); z = Z0

@@ -50,7 +50,7 @@ PLAIN = {
     'wall': lambda: (lambda o: out('wall', *lean(o, 1.6), .6 * (1 + noise(SIZE, 18, 43) * .07 + noise(SIZE, 1.2, 44) * .05), .6))(noise(SIZE, 2.2, 40) * .050 + noise(SIZE, 5.5, 41) * .11 + noise(SIZE, 30, 42) * .30),
     'wood': lambda: (lambda o, c: out('wood', *lean(o * .020 - c * .03, 1.5), .4 * (1 + o * .05 + smudge(SIZE, 51) * .24 + c * .8), .4))(streaks(SIZE, 50, 46, 1.3), scratches(SIZE, 30, 52)) }
 # our own pictures: (tiles a picture, the joint's width in tiles, roughness) or a finish of PLAIN's
-OURS = {'gtile': (4, .012, .17), 'stile': (2, .006, .14), 'ceil60': (2, .018, .9), 'mosaic': (12, .05, .30), 'ajtile': (2, .010, .22), 'ostile': (2, .006, .16), 'rowfloor': (4, .020, .42), 'offceil': (2, .020, .9), 'osterr': (2, .006, .20)}
+OURS = {'gtile': (4, .012, .17), 'stile': (2, .006, .14), 'ceil60': (2, .018, .9), 'mosaic': (12, .05, .30), 'ajtile': (2, .010, .22), 'ostile': (2, .006, .16), 'rowfloor': (4, .020, .42), 'offceil': (2, .020, .9), 'osterr': (2, .006, .20), 'ckfloor': (2, .006, .20), 'ckgreen': (8, .014, .14), 'ckcream': (8, .014, .15)}
 def cells():
     """the tiled real ones: how many a picture each way, for the tiles' own lean and shade: from the relief's own joints, evenly spaced and beginning at its edge"""
     R = {}
