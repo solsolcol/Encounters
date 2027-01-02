@@ -1,5 +1,5 @@
 {
- "commit": "d7a22e9b3a6bf41d57461e6bca5c6e7835318189",
- "run": "node tools/gpu/phonecost.mjs ch3 ch1 ch5 e2c1 e4c1 e5c1 e5c4; for c in ch3 e2c1 e4c1; do K=1,2,3 SAME=1 node tools/place/see.mjs $c $RUNNER_TEMP/p opening=8,20,34 A=8 phase:=0,1,2,3 > $FARM_OUT/see-$c.txt 2>&1; done; pip3 install -q --break-system-packages opencv-python-headless numpy; python3 tools/place/leansame.py $RUNNER_TEMP/p --sheet $FARM_OUT/worst.jpg --worst 4",
- "at": "01 Jan 19:24:24"
+ "commit": "f2252d3168f27682eb7d93bcd939d3bf59b2698e",
+ "run": "node tools/gpu/phonecost.mjs e3c4 e3c3 e4c5 e5c1 e5c4 e4c1 e4c2 e3c5 e2c2 ch2 e4c4 e5c2 2>&1 | tee $FARM_OUT/cost.txt",
+ "at": "02 Jan 03:14:43"
 }
