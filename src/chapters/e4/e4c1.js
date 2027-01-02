@@ -1329,6 +1329,11 @@
           if (room.clothShifted) { j.rotation.y = 0.45; j.position.x = BW.x + 0.028; j.position.z = BW.z - 0.012; }
           bowlTray.visible = false; bowlBrass.visible = false; cloth.visible = false;
         }).catch(err => { console.warn('e4ghostjar failed to load', err); if (ctx.loadFail) ctx.loadFail('e4ghostjar', err); });
+        /* (v35.0, 2 Jan 2027, Chad's R367 "Why are there some object, models, props ... with no shadows?") EVERY THING ON THE LOW TABLE RESTS ON IT: a soft shade under each, as wide as its foot and a little over, gone within two fingers; it goes with whatever moves (the cup at the second flash) and is gone with whatever is taken away */
+        const shade9 = (box) => { const [c] = cnv(64), g = c.getContext('2d'), d = g.createImageData(64, 64); for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const u = Math.abs(x - 31.5) / 32, v = Math.abs(y - 31.5) / 32, e = box ? Math.hypot(Math.max(0, u - 0.62), Math.max(0, v - 0.62)) / 0.38 : Math.max(0, Math.hypot(u, v) - 0.55) / 0.45, k = Math.max(0, 1 - e); d.data[(y * 64 + x) * 4 + 3] = 255 * 0.58 * k * k * (3 - 2 * k); } g.putImageData(d, 0, 0); return new THREE.MeshBasicMaterial({ map: tex(done(THREE, c, false)), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); };
+        const round9 = shade9(false), box9 = shade9(true), under = (P, m, x, y, z, w, d, ry = 0) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); q.rotation.set(-Math.PI / 2, 0, ry); q.position.set(x, y, z); q.renderOrder = -1; q.userData.dyn = true; P.add(q); return q; };
+        under(R, round9, RMC.INC.x, T + 0.0012, RMC.INC.z, 0.135, 0.135); under(R, box9, 0.21, T + 0.001, -1.25, 0.325, 0.245, -0.12); under(R, box9, 0.15, T + 0.0012, -1.02, 0.078, 0.06, 0.3); under(R, round9, -0.06, T + 0.0012, -1.03, 0.175, 0.175); for (const sx2 of [-0.42, 0.42]) under(R, round9, sx2, T + 0.001, -1.3, 0.15, 0.15);
+        room.under9 = { round9, box9, under };
         /* the incense: a small brass cup of sand and three sticks; their tips glow */
         const IC = RMC.INC;
         lathe([[0, 0], [0.03, 0], [0.042, 0.04], [0.045, 0.05], [0.04, 0.052]], mBrassIn, IC.x, T + 0.002, IC.z, 18);
@@ -1356,6 +1361,7 @@
         const hd = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.004, 6, 12, Math.PI), mWhiteP); hd.position.set(0.04, 0.045, 0); hd.rotation.z = -Math.PI / 2; cupG.add(hd);
         const water = flat(0.07, 0.07, M({ color: 0x9ab0b8, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.8 }), cupG); water.rotation.x = -Math.PI / 2; water.position.y = 0.07;
         /* (v24.31) its foot's radius, the lathe's first ring: roomFrame lifts it by this times its tip */
+        under(cupG, round9, 0, 0.0012, 0, 0.125, 0.125);
         room.cup = cupG; room.cupFoot = 0.034;
         /* (v24.12) the wet ring it leaves where it stood — the storm film's close shot shows the cup moved by the ring beside it */
         const ring = new THREE.Mesh(new THREE.RingGeometry(0.029, 0.037, 24), M({ color: 0x1a110b, roughness: 0.25, transparent: true, opacity: 0.5,
@@ -1800,7 +1806,7 @@
     const LEVEL9 = [[0.26, 3.0], [0.52, 1.0], [0.78, 1.25], [1.0, 1.28]], level9 = (h) => { let i = 0; while (i < 2 && LEVEL9[i + 1][0] < h) i++; const [a, u] = LEVEL9[i], [b, v] = LEVEL9[i + 1]; return u + (v - u) * Math.max(0, Math.min(1, (h - a) / (b - a))); };      // (how bright his own picture of the room is in each of them: the power cut, the hush, the tube, the lightning; read beside his)
     function roomHour9() {
       const U = room.u9, n = room.now9; if (!U || !n) return; let h = room.hemi9; if (!h || !h.parent) { let r = worldR; while (r.parent) r = r.parent; h = null; r.traverse(q => { if (q.isHemisphereLight && !h) h = q; }); room.hemi9 = h; } if (!h) return;
-      const { tk, ck, dark, fl, t } = n, lv = h.intensity / 0.325 * level9(h.intensity), f = (tk < 0.99 && h.intensity > 0.6 && fl < 0.01 ? 0.35 + 0.65 * tk : 1), C = h.color, g = fl * 0.9, flick = 0.94 + 0.06 * Math.sin(t * 21) * Math.sin(t * 8.1);
+      /* (f: the tube's own flicker, in the tube's own light alone, which is green-white: the lightning's is blue, and with the tube dead the flash had been cut to a third) */ const { tk, ck, dark, t } = n, fl = kit && kit.flashNow ? kit.flashNow() : n.fl, lv = h.intensity / 0.325 * level9(h.intensity), C = h.color, f = (tk < 0.99 && h.intensity > 0.6 && C.g > C.b && fl < 0.01 ? 0.35 + 0.65 * tk : 1), g = fl * 0.9, flick = 0.94 + 0.06 * Math.sin(t * 21) * Math.sin(t * 8.1);
       const A9 = [C.r / 0.686 * lv * f + g * 0.66, C.g / 0.871 * lv * f + g * 0.78, C.b / 0.775 * lv * f + g], n9 = ck * (0.12 + 0.88 * dark) * flick, key = A9.map(v => v.toFixed(3)).join() + n9.toFixed(3);
       if (key !== room.key9) { room.key9 = key; U.hour({ amb: A9, sun: 0, night: n9 }); }
     }

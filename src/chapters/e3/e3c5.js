@@ -1074,6 +1074,7 @@
     /* HIS ROOM AS SUCH A BEDROOM OF OURS REALLY IS (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R392, R344, R346). Modelled whole from photographs (masters/up/e3c5/room/room.py), one model for chapter 4's end and for this chapter: its walls under the beam, the boards of its floor, the window's three casements behind their bars,
        the desk with its drawers, his laptop and his lamp, the bed half thrown back, the shelf with his nine books, the wardrobe, the air-conditioner and its trunking. Every wall, opening, pane, bed and desk stands where his stood; what stood for each is laid aside, never taken out, and comes back if the file never lands. What moves in his films stays his: the
        desk's top drawer, the chair, the cartons, the door, the curtain, the clocks, his board and its papers, the altar and the three. Its light was followed once for each of its three lamps apart: his desk lamp, the sky in the window, the lamp on the ceiling; each hour of his (LOOKS) turns them, and they ease as his do */
+    const CORK = { dusk: 1, night: 0.4 };      // (how bright the living room's lamp leaves the corridor in his film's two evenings)
     function hisRoom(was) {
       const P = ctx.props; if (!P || !P.place || !(P.has && P.has('ph_hisrm'))) return;
       const K = 'ph_hisrm', all = (c) => ['a', 'b'].map(q => K + q + c);
@@ -1082,6 +1083,11 @@
         roomLive.real = (k) => { const S = k.sky || ROOMSKY.NIGHT, d = [1, 0.79, 0.62].map(v => v * k.lamp * ROOMK.desk), c = [1, 0.97, 0.9].map((v, i) => v * k.ceil * ROOMK.ceil + S[i] * 0.07 * (roomLive.wallUp || 1)), pg = [d, S, c], lum = (S[0] + S[1] + S[2]) / 3 * 0.25 + k.lamp * 0.10 + k.ceil * 0.35;
           U.lamps({ pages: [pg, pg], back: [[lum + S[0] * 0.1, lum + S[1] * 0.1, lum + S[2] * 0.1]], lit: { desk: Math.max(0.02, k.lamp), ceil: Math.max(0.02, k.ceil) } }); };
         roomLive.real(roomLive.lookK); roomLive.realU = U; } });
+      /* THE CORRIDOR OUTSIDE HIS DOOR (2 Jan 2027, Chad's R440, with two shots of this film circled: "What's with the black missing things"): he comes in from there twice, and the wall beside the door and the outside of the door itself were as good as black in his own game and wholly black in mine. Both are there now as in such a flat: the painted wall with its skirting, the
+         lining, the switch, the floor's boards, and his door's own outside, flush wood with its two panels and its lever, which hangs on his leaf and turns with it; what lights them is the living room's lamp behind the lens, full at dusk, turned down at ten at night. His own corridor is laid aside, never taken out */
+      if (P.has('ph_hiscor')) P.place(worldR, 'ph_hiscor', { light: ['ph_hiscora'], shade: 'ph_hiscors', env: 'ph_hiscorenv', hours: true, sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[DOOR.x - 0.775, -0.01, ROOM.z1], [DOOR.x + 0.775, 2.575, ROOM.z1 + 4.2], [DOOR.x, 1.3, 3.4]]], with: () => [...roomLive.corridor.children], then: (g, U) => {
+        const hg = roomLive.door, y = hg.rotation.y, leaf = []; g.traverse(q => { if (q.isMesh && /^place:(cdoor|cdoorm|steel)$/.test(q.name)) leaf.push(q); }); hg.rotation.y = 0; hg.updateMatrixWorld(true); for (const q of leaf) { hg.attach(q); q.matrixAutoUpdate = false; } hg.rotation.y = y; hg.updateMatrixWorld(true);
+        roomLive.corHour = () => { const c = /^DUSK/.test(roomLive.lookName || '') ? CORK.dusk : CORK.night; if (c !== roomLive.corK) { roomLive.corK = c; U.hour({ amb: [c, c, c], sun: 0 }); } }; U.follow = roomLive.corHour; roomLive.corHour(); } });
     }
 
     /* THE ALTAR under the window (§4.1 1): a low cabinet in dark lacquer with two doors and their brass pulls, a carved

@@ -412,6 +412,9 @@ def sheet(s, out, name, pgs, sun, power, col, top=1.7, soft=.5):
         if not hit[y0:y1, x0:x1].any() and mean.get(C[0]): T[y0:y1, x0:x1] = np.median([m[0] for m in mean[C[0]]], 0); D[y0:y1, x0:x1] = 0; bare += 1
     print('faces no ray was sent from:', bare, 'of', len(R))
     raw = np.maximum(T - D, 0); T = clean(raw, full); D = clean(D, full)
+    # NOWHERE IS WHOLLY BLACK (2 Jan 2027, Chad's R440, "What's with the black missing things"; R395): four bounces of light leave the side of a desk's drawers, the back of a cabinet, the wall behind a clock at nothing at all, and in no room is that so: light goes round for ever. The deepest shade of a place keeps four hundredths of its middle light, in its colour; what is lit
+    # by more than that is as it was (the two are laid together as squares are)
+    if full.any() and not os.environ.get('NOFLOOR'): q9 = T[full]; l9 = q9 @ A([.2126, .7152, .0722], np.float32); w9 = l9 > 1e-5; f9 = .04 * np.median(l9[w9]) if w9.any() else 0; h9_ = q9[w9].mean(0) / max(1e-9, float(l9[w9].mean())) if w9.any() else A([1, 1, 1], np.float32); T[full] = np.sqrt(q9 ** 2 + (f9 * h9_) ** 2); print('the floor of its shade: %.4f' % f9)
     if getattr(s, 'evened', 0): evened(s, R, box_, T, small=float(s.evened))
     # a plant on two crossed cards (`even`): a leaf lets the light through, a card does not, and one of the two came out black. Both take the light the two have together, a little of their own kept
     pair = [i for i, C in R if s.M[C[0]].get('even')]

@@ -5,9 +5,11 @@ From photographs (kept on the working machine only): StackedHomes' tours of two 
 Three lamps, each followed by itself, so that his hours turn them (lookFrame): his desk lamp, the sky in the window, the lamp on the ceiling.
 Free models: the bed (Messy Bed, thethieme), the laundry basket (chanmagomed), the desk lamp (KaramellGlass), all CC BY; surfaces Poly Haven's (CC0)
 FOUR=1: chapter 4's own room, a month before: its window of two panes, its shelf two centimetres higher, no wardrobe, no second screen, no air-conditioner, none of chapter 5's cabinet, chair or cartons. Each of the two is lit by itself (ph_hisrm, ph_hisr4): nothing throws a shade in a room where it does not stand
-   [FOUR=1] python room.py look|bake|out|env|behind [camera ..]"""
+COR=1: THE FLAT'S CORRIDOR OUTSIDE HIS DOOR (2 Jan 2027, Chad's R440, "What's with the black missing things": his film comes in from there, and half the picture was black): a metre and a half wide, four metres long, two metres sixty high, as he had it: the same painted wall with its skirting, the door's lining, a switch, the boards of the floor; at its far end the living room,
+   whose lamp is what lights it. And the OUTSIDE OF HIS DOOR, its own piece (`cleaf`), hung on his leaf in the game: it turns with it. One lamp, one picture
+   [FOUR=1 | COR=1] python room.py look|bake|out|env|behind [camera ..]"""
 import sys, os, math, random; sys.path.insert(0, '/home/user/Encounters/tools/stage'); sys.path.insert(0, '/home/user/Encounters/masters/up/e2c1/tekong'); from kit import *; from PIL import Image, ImageDraw, ImageFont
-FOUR = os.environ.get('FOUR') == '1'; G = '/home/user/gm/'; TX = '/home/user/tx/'; T2 = G + 'tx/'; O = '/home/user/obja/glb/'; F_ = G + 'fonts/'
+FOUR = os.environ.get('FOUR') == '1'; COR = os.environ.get('COR') == '1'; G = '/home/user/gm/'; TX = '/home/user/tx/'; T2 = G + 'tx/'; O = '/home/user/obja/glb/'; F_ = G + 'fonts/'
 def lin(h): c = A([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); return np.where(c < .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
 def tint(h, tex): a = np.asarray(Image.open(tex).convert('RGB').resize((64, 64), Image.BOX)).astype(float) / 255; a = np.where(a < .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4).mean((0, 1)); return tuple((lin(h) / a).tolist())
 def scan(n, h, tile, rough=.8, bump=.7, one=False, **k): f = (T2 + n + '_diff_1k.jpg', T2 + n + '_nor_gl_1k.jpg') if one else (TX + n + '_diff.jpg', TX + n + '_nor_gl.jpg'); return dict(tex=f[0], nor=f[1], tile=(tile, tile), col=tint(h, f[0]), rough=rough, bump=bump, **k)
@@ -29,8 +31,9 @@ def prints():
 PR = prints(); BOOKH = [.17, .188, .206, .224, .17, .188, .206, .224, .17]; BOOKW = [.028, .036, .044] * 3
 M = dict(wall=IN('#bcc7cf'), ceil=IN('#e2e4e0', .9), beam=IN('#dfe1dd', .9), out=IN('#c9c7bf', .9), floor=scan('laminate_floor_02', '#5b3a2a', 1.5, .30, .45, True, dirt=.14), skirt=flat('#b4b2af', .45), wood=scan('oak_veneer_01', '#68422d', .9, .42, .35, True, dirt=.05), woodi=scan('oak_veneer_01', '#4a3022', .9, .7, .3, True), sill=flat('#a5a39b', .45, dirt=.2),
          alu=dict(col=tuple(lin('#cfd2ce').tolist()), rough=.38, metal=.35), seal=flat('#1a1c1e', .8), steel=dict(col=(.56, .57, .58), rough=.3, metal=.9), iron=dict(col=tuple(lin('#45494e').tolist()), rough=.45, metal=.6), white=flat('#eeede8', .35), whitem=flat('#e6e5df', .6), black=flat('#17181a', .45), bezel=flat('#101113', .25), lid=dict(col=tuple(lin('#34363a').tolist()), rough=.42, metal=.55), keys=dict(tex=PR, rough=.55), book=dict(tex=PR, rough=.6),
-         page=flat('#dcd3bd', .9), lam=flat('#cdc5b6', .42, dirt=.04), brass=dict(col=(.70, .52, .25), rough=.32, metal=.9), green=flat('#1c3325', .32), grey=flat('#8d9297', .5), rail=flat('#2c2c2f', .45, metal=.5), stain=flat('#3a4a6a', .9), cv=flat('#d9dad7', .5),
-         bulb=lamp('#ffd9a0', 1500.0, 'desk', 2.2), skyl=lamp('#ffffff', 9.0, 'sky', 1.0), ceill=lamp('#fff6e8', 42.0, 'ceil', 1.5))
+         page=flat('#dcd3bd', .9), lam=flat('#cdc5b6', .42, dirt=.04), lams=flat('#8c867b', .5, dirt=.06),      # (`lams`: the side that stands to the window, a darker board: as pale as its doors it stood there by night white as paper beside his dark doorway, seven times his own: 2 Jan 2027)
+          brass=dict(col=(.70, .52, .25), rough=.32, metal=.9), green=flat('#1c3325', .32), grey=flat('#8d9297', .5), rail=flat('#2c2c2f', .45, metal=.5), stain=flat('#3a4a6a', .9), cv=flat('#d9dad7', .5),
+         bulb=lamp('#ffd9a0', 1500.0, 'desk', 2.2), skyl=lamp('#ffffff', 9.0, 'sky', 1.0), ceill=lamp('#fff6e8', 42.0, 'ceil', 1.5), livl=dict(col=tuple(lin('#fff0de').tolist()), unlit=True, glow=1.0, lamp=3.0), cdoor=scan('oak_veneer_01', '#68422d', .9, .42, .35, True, dirt=.05), cdoorm=scan('oak_veneer_01', '#5a3826', .9, .42, .3, True, dirt=.05))
 [M['floor'].update(tile=(1.5, 1.5))]; M['cov'] = [flat(c, .7) for c in ('#7a2a24', '#2a4a6a', '#d8c8a0', '#3a5a3a', '#6a4a2a', '#c8a83a', '#5a2a4a', '#2a6a7a', '#8a6a3a')]; [M.__setitem__('cov%d' % i, c) for i, c in enumerate(M.pop('cov'))]
 S = Set(M, dens=46, cut=3.0); q, box = S.q, S.box; R0 = random.Random(35)
 def lm(k): o, S.lm = S.lm, k; return o
@@ -106,7 +109,7 @@ def shelf():
 def only5():
     """what chapter 5's room has besides: three panes and the grille, the wardrobe, the second screen on its arm, the air-conditioner and its trunking"""
     casement(3); grille(); cx, z = -.08, Z1 - .28; x0, x1, zf = cx - .45, cx + .45, z - .27
-    box('lam', x0, x1, .06, 1.90, zf + .02, Z1 - .004, 'lru', b=.003); box('black', x0 + .02, x1 - .02, 0, .06, zf + .05, zf + .06, 'b'); box('lam', x0 - .006, x1 + .006, 1.90, 1.925, zf - .004, Z1 - .004, 'bulrd', b=.004)
+    box('lam', x0, x1, .06, 1.90, zf + .02, Z1 - .004, 'lu', b=.003); box('lams', x1 - .0005, x1, .06, 1.90, zf + .02, Z1 - .004, 'r'); box('black', x0 + .02, x1 - .02, 0, .06, zf + .05, zf + .06, 'b'); box('lam', x0 - .006, x1 + .006, 1.90, 1.925, zf - .004, Z1 - .004, 'bulrd', b=.004)
     for s in (-1, 1): a, b = sorted((cx + s * .003, cx + s * .447)); box('lam', a, b, .065, 1.895, zf, zf + .019, 'blrud', b=.0025); hx = cx + s * .03; S.cyl('brass', (hx, .92, zf - .024), (hx, 1.08, zf - .024), .0055, 10); [S.cyl('brass', (hx, y, zf), (hx, y, zf - .024), .0045, 8, caps=False) for y in (.94, 1.06)]
     n = len(S.C); box('black', -.06, .06, 0, .012, -.05, .05, 'fbudlr', b=.004); S.cyl('black', (0, .012, 0), (0, .32, 0), .014, 14); S.bend('black', [(0, .30, 0), (0, .40, 0), (0, .42, .016)], .012, 10); box('bezel', -.22, .22, .285, .555, .020, .040, 'fbudlr', b=.004); box('black', -.16, .16, .33, .51, .0, .021, 'budlr', b=.008); box('iron', -.215, .215, .2865, .2935, .0398, .0403, 'f'); S.moved(n, turn=(0, math.degrees(-.18), 0), at=(.12, DT + .018, -1.68))
     # the air-conditioner over the door: a shell with a rounded front, the grille on its top, its trunking to the corner
@@ -116,21 +119,40 @@ def only5():
     for x, f in ((x0, -1), (x1, 1)):
         for (a0, b0), (a1, b1) in zip(P, P[1:]): t = ((x, yc, zb - .06), (x, yc + b0, zb + a0), (x, yc + b1, zb + a1)); S.chart('white', list(t) if f < 0 else [t[0], t[2], t[1]], [(0, 1, 2)], [(0, 0), (.1, 0), (.1, .1)], [(f, 0, 0)] * 3)
     [box('black', x0 + .03, x1 - .03, yc + .1355, yc + .1358, zb - .125 + k * .016, zb - .117 + k * .016, 'u') for k in range(7)]; box('black', x0 + .05, x1 - .05, yc - .1345, yc - .1335, zb - .165, zb - .125, 'd'); box('cv', x1 - .004, X1 - .01, yc - .02, yc + .05, zb - .065, zb - .002, 'bud', b=.006); box('cv', X1 - .075, X1 - .004, .10, yc + .05, zb - .065, zb - .002, 'bl', b=.006)
+def corridor():
+    dx, hw, z0, z1, hc = (DL + DR) / 2, .775, Z1 + TH, Z1 + 4.2, 2.575; a, b = dx - hw, dx + hw; o = lm(1.0)
+    up('floor', a, b, Z1 + .0, z1, 0); down('ceil', a, b, z0, z1, hc)
+    wz('wall', a, DL - .07, 0, hc, z0, 1); wz('wall', DR + .07, b, 0, hc, z0, 1); wz('wall', DL - .07, DR + .07, DH + .07, hc, z0, 1); wx('wall', z0, z1, 0, hc, a, 1); wx('wall', z0, z1, 0, hc, b, -1)
+    for x0, x1, y0, y1, f in ((DL - .07, DL, 0, DH + .07, 'flr'), (DR, DR + .07, 0, DH + .07, 'flr'), (DL, DR, DH, DH + .07, 'fdu')): box('wood', x0, x1, y0, y1, z0 - .004, z0 + .018, f, b=.004)      # the lining, in the door's own wood
+    for x, f in ((DL, 1), (DR, -1)): wx('wood', Z1 + .0, z0, 0, DH, x, f)                                                                                                                         # and the depth of the wall in it
+    down('wood', DL, DR, Z1 + .0, z0, DH); box('skirt', a, DL - .07, 0, .09, z0, z0 + .014, 'fu', b=.002); box('skirt', DR + .07, b, 0, .09, z0, z0 + .014, 'fu', b=.002)
+    box('skirt', a, a + .014, 0, .09, z0, z1, 'ru', b=.002); box('skirt', b - .014, b, 0, .09, z0, z1, 'lu', b=.002); socket(a + .0005, 1.3, z0 + .55, 'x+', sw=True); S.lathe('white', (dx, hc, z0 + 1.55), 'y', [(.14, -.045), (.15, -.02), (.15, 0)][::-1], 28); S.lm = o
+def cleaf():
+    """the outside of his door: a flush leaf of the same wood, its two rails and stile lines, the lever on its plate (the leaf 0.82 by 2.05, its middle where his stands, shut)"""
+    o = lm(1.6); x0, x1, z = DL + .01, DR - .01, Z1 - .0045; wz('cdoor', x0, x1, .006, DH - .004, z, 1); fr = .105
+    for a, b, c, d in ((x0 + fr, x1 - fr, .20, .98), (x0 + fr, x1 - fr, 1.10, DH - .13)):
+        for p in ((a, b, c, c + .014), (a, b, d - .014, d), (a, a + .014, c, d), (b - .014, b, c, d)): box('cdoorm', *p, z, z + .007, 'fudlr', b=.003)
+    box('steel', x0 + .038, x0 + .078, .93, 1.10, z, z + .006, 'fudlr', b=.002); S.cyl('steel', (x0 + .058, 1.03, z + .006), (x0 + .058, 1.03, z + .040), .009, 12); S.bend('steel', [(x0 + .058, 1.03, z + .040), (x0 + .075, 1.03, z + .046), (x0 + .165, 1.03, z + .046)], .0085, 10); S.lm = o
 def basket(): S.model('bsk', O + '2049ca95.glb', at=(X0 + .23, 0, Z1 - .22), turn=(0, 40, 0), w=.38, lm=.8, px=512)
 def build():
+    if COR: S.page = 0; corridor(); cleaf(); return
     S.page = 0; shell(); laptop_at(desk(), *((-.08, -1.43, -.08) if FOUR else (-.2, -1.43, -.08))); lampm(); bed(); beside(); n = len(S.C); shelf()
     if FOUR: S.moved(n, turn=(0, 0, 0), at=(0, .02, 0)); S.page = 1; casement(2)
     else: S.page = 1; only5(); basket()
 def outside():
     """what gives the light, and what of his stands here for its shade: the altar's cabinet, the chair, the cartons, the door's leaf, the curtains, the bin"""
+    if COR:      # (the living room's lamp, seen from nowhere in his film: it stands behind the lens; a little of his own room's light comes out at the door as it opens: left out, for the door is shut when this is followed)
+        S.page = 9; o = lm(.1); dx = (DL + DR) / 2; wz('livl', dx - .775, dx + .775, .15, 2.45, Z1 + 4.9, -1); wz('black', dx - 1.6, dx + 1.6, -.1, 2.9, Z1 + 5.2, -1); wz('black', DL - .1, DR + .1, 0, DH + .1, Z1 - .06, 1); S.lm = o; return
     S.page = 9; o = lm(.2); b = lambda m, x, z, w, d, h, y=0: box(m, x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2)
     S.lathe('bulb', BULB, 'y', [(0, .026), (.018, .018), (.026, 0), (.018, -.018), (0, -.026)], 14); wx('skyl', -2.0, 2.8, .4, 4.4, X1 + 1.6, -1); S.lathe('ceill', (0, H - .061, .1), 'y', [(0, 0), (.185, 0)], 28)
     b('wood', .9, Z1 - .025, .82, .04, DH); [box('out', X1 + TH, X1 + TH + .1, *c) for c in ((-1, 5, -4, WZ0, 'lb'), (-1, 5, WZ1, 5, 'lf'), (-1, WY0, WZ0, WZ1, 'lu'), (WY1, 5, WZ0, WZ1, 'ld'))]
     if FOUR: [b('stain', X1 - .12, z, .05, .42, 1.5, .73) for z in (WZ0 + .08, WZ1 - .08)]; S.lm = o; return      # (his curtains, drawn half across)
     b('wood', 1.36, .40, .48, 1.40, .70); b('black', -.32, -.98, .46, .46, .08, .42); b('black', -.32, -.78, .42, .06, .5, .55); b('page', .705, -1.58, .62, .34, .26); b('black', -.78, -1.58, .2, .2, .26); [b('stain', X1 - .12, z, .05, .16, 1.3, .93) for z in (WZ0 - .06, WZ1 + .06)]
     S.lm = o
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.4; OUT, KEY = ('hisr4', 'ph_hisr4') if FOUR else ('hisrm', 'ph_hisrm'); ENV = [(.35, 1.25, .25)]; ENVX = -.6; LG = ['desk', 'sky', 'ceil']; SHARE = {p: (('desk',), ('sky',), ('ceil',)) for p in 'ab'}; LEAN = dict(b=512, bm=256, am=1024) if FOUR else dict(am=1024, bm=1024, b=1024); SIZES = {'hisrmprint.png': (1024, 1024)}
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.4; OUT, KEY = ('hiscor', 'ph_hiscor') if COR else ('hisr4', 'ph_hisr4') if FOUR else ('hisrm', 'ph_hisrm'); ENV = [(.35, 1.25, .25)]; ENVX = -.6; LG = ['desk', 'sky', 'ceil']; SHARE = {p: (('desk',), ('sky',), ('ceil',)) for p in 'ab'}; LEAN = dict(b=512, bm=256, am=1024) if FOUR else dict(am=1024, bm=1024, b=1024); SIZES = {'hisrmprint.png': (1024, 1024)}
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz)); C = dict(desk=at(.35, 1.45, .25, -.5, -.3, -1), door=at(.9, 1.6, 1.5, -.55, -.25, -1), bed=at(1.0, 1.5, -.9, -1, -.35, .55), win=at(-.5, 1.3, .3, 1, -.05, .05), ward=at(-.6, 1.5, -1.0, .35, -.1, 1), mat=at(.62, .75, .4, 1, .05, 0), low=at(-.1, .95, -.45, -.35, -.2, -1), shelf=at(-.5, 1.6, .3, -1, .05, 0), cor=at(1.15, 1.85, -.02, .6, .25, -.28), key=at(-.2, 1.1, -1.05, .0, -.75, -.6))
+C.update(film=((.9, 1.62, 3.0), (.9, 1.5, 0)), film2=((.9, 1.62, 3.0), (-.3, .84, -1.5)), cback=((.9, 1.5, 2.1), (.9, 1.2, 5.5)))
+if COR: PAGES = 1; LG = []; SHARE = {}; LEAN = {}; SIZES = {}; ENV = [(.9, 1.3, 3.4)]; ENVX = .0
 C = {**C, **{k + 'W': v for k, v in C.items()}}
 if __name__ == '__main__':
     import importlib.util; sp = importlib.util.spec_from_file_location('stage_set', '/home/user/Encounters/masters/up/e2c1/tekong/set.py'); m_ = importlib.util.module_from_spec(sp); sp.loader.exec_module(m_); m_.run(globals())
