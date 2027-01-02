@@ -489,4 +489,8 @@
     buildPetals();
     buildShade();
     paintShade('DAY1');
+    /* THE SAME SHADE, DRAWN BY THE SUN ITSELF (2 Jan 2027, Chad's R445, R450 and R451: light and shadows alone made better, held against his ten photographs of the ground, whose turf lies in the big soft shade of its trees and tents). The sheet above was painted from each thing's outline; here all that stands on the ground, every leaf of his trees, each tent, table and banner, throws its own shade along the
+       same sun (SUNS), once for each of the three hours that have one, soft as far as it falls. Nothing stands elsewhere and nothing is added; the painted sheet stays behind it, and is there again where this is not. Whoever is near throws his own (src/place/who.mjs) */
+    if (ctx.props && ctx.props.sun) { let any = 0; for (const key of ['DAY1', 'DAWN', 'AFTERNOON']) { if (!SUNS[key]) continue; const low = Math.hypot(SUNS[key][0], SUNS[key][2]) / SUNS[key][1]; ctx.props.sun(world, { way: SUNS[key], dark: low > 1.6 ? 0.40 : 0.56, tint: 0x0a1410, fog: true, when: () => shade.look === key ? 1 : 0, skip: (o) => o === shade.m,
+        on: [{ at: [SHADE.x0, 0, SHADE.z0], u: [SHADE.x1 - SHADE.x0, 0, 0], v: [0, 0, SHADE.z1 - SHADE.z0], px: 2048, soft: low > 1.6 ? 0.34 : 0.22, edge: 0.05 }] }); any++; } if (any) shade.m.visible = false; }
 

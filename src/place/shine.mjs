@@ -21,7 +21,12 @@ vec3 plRoom( vec3 v, vec3 n, float r ) { vec3 d = reflect( - v, n ); float r2 = 
 /* A FLOOR THAT IS KEPT (looks.json, `polish`: how rough it is, 0.18 a waxed one, 0.35 a washed one; none said: as it was): what lies at the room's own floor and looks up is as smooth as that, a little more here and less there as feet have left it, and its small dents are flattened by the wax */
 export const POLISH = `
 #ifdef STANDARD
-if ( shF.x > 0.0 && shK.x > 0.0 ) { shW = plP; float fl = smoothstep( 0.9, 0.98, plN.y ) * smoothstep( 0.2, 0.1, abs( plP.y - shF.y ) ) * smoothstep( 0.9, 0.78, roughnessFactor ) * plInRoom();      /* (what is dull lies there dull: a rug, a carpet, a doormat are no floor; every floor of these rooms is 0.62 or smoother) */  if ( fl > 0.0 ) { roughnessFactor = mix( roughnessFactor, min( roughnessFactor, shF.x * mix( 0.85, 1.25, clamp( roughnessFactor * 1.4 - 0.2, 0.0, 1.0 ) ) ), fl ); normal = normalize( mix( normal, nonPerturbedNormal, 0.75 * fl ) ); } }
+if ( shF.x > 0.0 && shK.x > 0.0 ) { shW = plP; float fl = smoothstep( 0.9, 0.98, plN.y ) * smoothstep( 0.2, 0.1, abs( plP.y - shF.y ) ) * smoothstep( 0.9, 0.78, roughnessFactor ) * plInRoom();      /* (what is dull lies there dull: a rug, a carpet, a doormat are no floor; every floor of these rooms is 0.62 or smoother) */  if ( fl > 0.0 ) { roughnessFactor = mix( roughnessFactor, min( roughnessFactor, shF.x * mix( 0.85, 1.25, clamp( roughnessFactor * 1.4 - 0.2, 0.0, 1.0 ) ) ), fl ); normal = normalize( mix( normal, nonPerturbedNormal, 0.75 * fl ) );
+#ifdef PLMIR      /* (his own tiled floor, plMk.z metres a tile: no two lie quite alike, and the joint between them gives nothing back: his photographs of the hall, 2 Jan 2027) */
+  if ( plMk.z > 0.0 ) { vec2 tc = plP.xz / plMk.z, tw = fwidth( tc ), te = abs( fract( tc ) - 0.5 ); float tf = clamp( 1.5 - max( tw.x, tw.y ) * 7.0, 0.0, 1.0 ); vec3 td = fract( vec3( floor( tc ).xyx ) * vec3( 0.1031, 0.1030, 0.0973 ) ); td += dot( td, td.yxz + 33.33 ); td = fract( ( td.xxy + td.yzz ) * td.zyx );
+    normal = normalize( normal + mat3( viewMatrix ) * vec3( td.x - 0.5, 0.0, td.y - 0.5 ) * ( 0.018 * tf * fl ) ); float tj = smoothstep( 0.5 - 0.006 - max( tw.x, tw.y ), 0.5, max( te.x, te.y ) ); roughnessFactor = mix( roughnessFactor * ( 0.9 + 0.2 * td.z ), 0.8, tj * fl * tf ); }
+#endif
+  } }
 if ( metalnessFactor > 0.3 && shK.x > 0.0 ) normal = normalize( mix( normal, nonPerturbedNormal, 0.6 ) );      /* (sheet steel is flat: its scratches broke a lamp's reflection into flakes of paint) */
 #endif
 `;
