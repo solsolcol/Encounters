@@ -1,0 +1,26 @@
+{
+ "id": "02071329-MAIN",
+ "by": "MAIN",
+ "commit": "0e64af467bf0d2c6b8f6292fc2ccb8c3f1b279ba",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "bash -c \"node fixturetest.mjs > $FARM_OUT/fixture.log 2>&1; echo TEST_EXIT $?; grep -v \\\"^ok\\\" $FARM_OUT/fixture.log | tail -n 30; tail -n 3 $FARM_OUT/fixture.log\"",
+   "mins": 170,
+   "want": "build browser"
+  },
+  {
+   "name": "step",
+   "run": "bash -c \"node steptest.mjs > $FARM_OUT/step.log 2>&1; echo TEST_EXIT $?; tail -n 12 $FARM_OUT/step.log\"",
+   "mins": 170,
+   "want": "build browser"
+  },
+  {
+   "name": "restart",
+   "run": "bash -c \"node restarttest.mjs > $FARM_OUT/restart.log 2>&1; echo TEST_EXIT $?; tail -n 12 $FARM_OUT/restart.log\"",
+   "mins": 170,
+   "want": "build browser"
+  }
+ ]
+}
