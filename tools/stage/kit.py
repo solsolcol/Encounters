@@ -303,7 +303,7 @@ def look(out, eye, at, w=390, h=844, fov=72.0, n=40, exposure=0.0, roll=0, m=Non
     t0 = time.time(); bpy.ops.render.render(write_still=True); print('LOOK', out, '%.0fs' % (time.time() - t0), flush=True)
 def stand_occ(file):
     """what already stands in the room, for its shade (tools/stage/occ.py): one mesh a colour, as it stands in the game"""
-    z = np.load(file); V = z['v'].astype(np.float32) / 2000; F, O, C = z['f'].astype(np.int64), z['o'], z['c'] / 255.0; key = (C * 12).round().astype(int) @ A([169, 13, 1]); n = 0
+    z = np.load(file); V = z['v'].astype(np.float32) / (float(z['k']) if 'k' in z.files else 2000); F, O, C = z['f'].astype(np.int64), z['o'], z['c'] / 255.0; key = (C * 12).round().astype(int) @ A([169, 13, 1]); n = 0
     for k in np.unique(key):
         f = F[np.isin(O, np.where(key == k)[0])]; u, ix = np.unique(f, return_inverse=True); me = bpy.data.meshes.new('occ'); p = V[u]; me.from_pydata(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1).tolist(), [], ix.reshape(-1, 3).tolist()); m = bpy.data.materials.new('occ%d' % k); m.use_nodes = True; B = m.node_tree.nodes['Principled BSDF']; B.inputs['Base Color'].default_value = [*C[key == k].mean(0), 1]; B.inputs['Roughness'].default_value = .6; me.materials.append(m); bpy.context.scene.collection.objects.link(bpy.data.objects.new('occ', me)); n += 1
     print('of the room as it stands:', len(C), 'things', len(F), 'triangles')

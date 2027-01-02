@@ -56,8 +56,6 @@ def shell():
     S.cyl('cond', (-4.12, H - r, -RZ + .10), (-1.55, H - r, -RZ + .10), r, 10); S.cyl('cond', (-1.29, H - r, -RZ + .10), (1.29, H - r, -RZ + .10), r, 10); S.cyl('cond', (1.55, H - r, -RZ + .10), (4.12, H - r, -RZ + .10), r, 10)
     S.cyl('cond', (1.02, H, -RZ + r), (1.02, 1.17, -RZ + r), r, 10); [box('cond', 1.02 - .026, 1.02 + .026, y - .008, y + .008, -RZ, -RZ + .010, 'fudlr', b=.002) for y in (2.55, 2.05, 1.55)]; plate(1.02, 1.12, -RZ + .0005, 'z+', 3, .146)
     S.cyl('cond', (-2.62, H, RZ - r), (-2.62, 1.35, RZ - r), r, 10); [box('cond', -2.62 - .026, -2.62 + .026, y - .008, y + .008, RZ - .010, RZ, 'budlr', b=.002) for y in (2.55, 2.05, 1.65)]; plate(-2.62, 1.30, RZ - .0005, 'z-', 2); [plate(x, .34, z, f, kind='socket') for x, z, f in ((-5.2, -RZ + .0005, 'z+'), (4.9, -RZ + .0005, 'z+'), (RX - .0005, 2.75, 'x-'))]
-    for a, b in ((-4.13, -1.54), (-1.30, 1.30), (1.54, 4.13), (4.37, RX), (-RX, -4.37)): S.cyl('cond', (a, 2.62, RZ - .032), (b, 2.62, RZ - .032), .0235, 12, caps=False)      # the water main along the washroom's wall, through each beam
-    for x in (-5.4, -3.6, -2.0, -.3, .9, 2.3, 3.6, 5.2): box('cond', x - .011, x + .011, 2.585, 2.655, RZ - .060, RZ, 'bdulr', b=.002)
     S.lm = o
 def wash():
     """the washroom: tiles to the slab on every side, a strip of louvres under it, screens between the showers, small tiles falling to the drains, a steel trough and its mirror"""
@@ -89,7 +87,7 @@ def furniture():
     if os.path.exists(DB + '/occ-bunk.npz'): stand_occ(DB + '/occ-bunk.npz')
 def build(): S.page = 0; shell(); S.page = 1; wash(); S.page = 0
 def outside(): furniture(); light(); S.page = 0
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.6; FILL = ((.016, .017, .019), 1.6); FILLTO = 'block'; OUT, KEY = 'bunk', 'ph_bunk'; ENV = [(0.0, 1.5, 0.0), (-3.2, 1.5, 5.6)]; ENVX = .4; LG = ['tubes', 'out', 'balc', 'block']; SHARE = dict(a=(('tubes',), ('out',), ('balc', 'block')), b=(('block',), ('tubes',), ('out', 'balc')))
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.6; FILL = ((.056, .061, .075), 1.6); FILLTO = 'block'; OUT, KEY = 'bunk', 'ph_bunk'; ENV = [(0.0, 1.5, 0.0), (-3.2, 1.5, 5.6)]; ENVX = .4; LG = ['tubes', 'out', 'balc', 'block']; SHARE = dict(a=(('tubes',), ('out',), ('balc', 'block')), b=(('block',), ('tubes',), ('out', 'balc')))
 LEAN = dict(a=2048, b=2048, am=1024, bm=1024); SIZES = {'bunkstone.png': (1024, 1024), 'bunktile25.png': (1024, 1024), 'bunkfloor15.png': (512, 512)}
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz)); C = dict(play=at(0, 1.55, -3.3, .02, -.03, 1), encik=at(.4, 1.5, 3.2, -.10, .02, -1), win=at(-1.6, 1.5, .6, -1, -.02, -.28), balc=at(1.2, 1.5, -2.2, 1, -.04, .55), up=at(1.9, .9, -2.0, -.35, .8, .75), door=at(-2.2, 1.5, 1.2, -.28, -.04, 1), wash=at(-3.3, 1.55, 4.45, .10, -.10, 1), trough=at(-3.9, 1.5, 6.1, 1, -.16, -.26), bed=at(-4.9, .9, 2.2, 1, .22, -.25))
 C = {**C, **{k + 'W': v for k, v in C.items()}}

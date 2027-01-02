@@ -2220,6 +2220,18 @@
       treeStand = plantTrees(world, spots, { tint: 0xe0cfb0, shadow: !LOW, lowKeep: 0.45, roughness: 0.9 });
     }
 
+    /* THE FORECOURT, AS SUCH A COURT REALLY IS (2 Jan 2027, Chad's R391, R344, R346, R367, R454): masters/up/e3c1/court/court.py, on these very numbers and in these paints: the big worn slabs, the paler path with its kerbs, grass under the walls, limewashed panels in their mouldings between the piers, stone copings, the gate's two pillars, the fourteen steps with their cheek
+       walls, the ring round the great tree, the flank of the second hall. Its light is this chapter's own low sun of the morning, followed once: the long soft shade of the gate, the wall, the trees and the jars lies on the stones on a phone as well, where no lamp throws one. What his own flat faces were is laid aside, never taken out, and is drawn if the new ones never land; every
+       gold thing, every roof, the nagas, the guardians, the temple, the jars, the hedges and the trees stay his */
+    { const PR = ctx.props; if (PR && PR.place && PR.has && PR.has('ph_wcourt')) { const was = [], B9 = new THREE.Box3(), c9 = new THREE.Vector3(), d9 = new THREE.Vector3(), flat = (o) => { const g = o.geometry, q = g.parameters || {}, m = o.material; B9.setFromObject(o); B9.getCenter(c9); B9.getSize(d9);
+        if (m === matPave || (g.type === 'PlaneGeometry' && q.width === 2.6 && q.height === 14.6) || (m === matGrass && o.position.y > 0) || (g.type === 'CircleGeometry' && q.radius === 1.8 && Math.abs(c9.x - BODHI.x) < 0.01)) return true;
+        if (m === matStone) return c9.y < 0.1 || (Math.abs(c9.y - 2.48) < 0.01 && d9.y < 0.2) || (Math.abs(d9.x - STAIR.hw * 2) < 0.01 && B9.max.z < STAIR.foot + 0.01 && B9.min.z > -0.01) || (c9.x > UBO.x0 && Math.abs(c9.y - 0.35) < 0.01);
+        if (m === matWall) return Math.abs(d9.y - 2.4) < 0.01 || (c9.x > UBO.x0 && Math.abs(d9.y - 5.4) < 0.01);
+        if (m === matWhite) return g.type === 'ExtrudeGeometry' || (Math.abs(d9.y - 2.7) < 0.01 && Math.abs(d9.x - 0.56) < 0.01) || (Math.abs(d9.y - 4.2) < 0.01 && Math.abs(c9.z - GATE.z) < 0.01) || (Math.abs(c9.z - GATE.z) < 0.01 && Math.abs(d9.y - 0.5) < 0.01 && d9.x > 1.2) || (g.type === 'CylinderGeometry' && Math.abs(c9.x - BODHI.x) < 0.01 && Math.abs(c9.z - BODHI.z) < 0.01 && Math.abs(d9.y - 0.55) < 0.01);
+        return false; };
+      for (const o of world.children) if (o.isMesh && o.visible && !o.isInstancedMesh && !Array.isArray(o.material) && flat(o)) was.push(o);
+      PR.place(world, 'ph_wcourt', { light: ['ph_wcourta', 'ph_wcourtb'], shade: 'ph_wcourts', env: 'ph_wcourtenv', ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => was }); } }
+
     /* ------------------------------------------------------------ the zones */
     function mkZone(x, z) {
       const g = new THREE.Group(); g.position.set(x, SALA.floor + 0.02, z); g.visible = false; world.add(g);
