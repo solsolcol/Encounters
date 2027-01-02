@@ -2410,6 +2410,7 @@
     function courtLamps(k) { for (const L of courtL) { L.mat.opacity = L.o0 * k; if (L.pm) L.pm.opacity = L.p0 * k; L.sp.visible = k > 0.01; } }
     /* (one of the court's two lamps by itself: the bag-tied film's "one, then the other", R75's debug V10) */
     function courtLamp(i, k) { const L = courtL[i]; if (!L) return; L.mat.opacity = L.o0 * k; if (L.pm) L.pm.opacity = L.p0 * k; L.sp.visible = k > 0.01; }
+    courtLamps(0);      // (dark till the evening of the hunt, from the first frame on and by every way into the chapter: the opening had them lit when one came back by Continue and dark when one came from the list, 2 Jan 2027)
 
     /* ================================================================ WHERE EACH PHASE PUTS THINGS AND PEOPLE
        (the plan's 4: each phase a save, and a Continue lands at its start). Every place is named here, so a film, the

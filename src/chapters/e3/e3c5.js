@@ -1074,11 +1074,11 @@
        desk's top drawer, the chair, the cartons, the door, the curtain, the clocks, his board and its papers, the altar and the three. Its light was followed once for each of its three lamps apart: his desk lamp, the sky in the window, the lamp on the ceiling; each hour of his (LOOKS) turns them, and they ease as his do */
     function hisRoom(was) {
       const P = ctx.props; if (!P || !P.place || !(P.has && P.has('ph_hisrm'))) return;
-      const K = 'ph_hisrm', all = (c) => ['a', 'b', 'c'].map(q => K + q + c);
-      P.place(worldR, K, { pages: [0, 1], light: all(''), mix: all('m'), shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[ROOM.x0, -0.01, ROOM.z0], [ROOM.x1, ROOM.H, ROOM.z1], [0.35, 1.25, 0.25]]], with: () => was, then: (g, U) => {
+      const K = 'ph_hisrm', all = (c) => ['a', 'b'].map(q => K + q + c);
+      P.place(worldR, K, { light: all(''), mix: all('m'), shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[ROOM.x0, -0.01, ROOM.z0], [ROOM.x1, ROOM.H, ROOM.z1], [0.35, 1.25, 0.25]]], with: () => was, then: (g, U) => {
         roomLive.ceilGlow.length = 0;
         roomLive.real = (k) => { const S = k.sky || ROOMSKY.NIGHT, d = [1, 0.78, 0.5].map(v => v * k.lamp * ROOMK.desk), c = [1, 0.97, 0.9].map(v => v * k.ceil * ROOMK.ceil), pg = [d, S, c], lum = (S[0] + S[1] + S[2]) / 3 * 0.25 + k.lamp * 0.10 + k.ceil * 0.35;
-          U.lamps({ pages: [pg, pg, pg], back: [[lum + S[0] * 0.1, lum + S[1] * 0.1, lum + S[2] * 0.1]], lit: { desk: Math.max(0.02, k.lamp), ceil: Math.max(0.02, k.ceil) } }); };
+          U.lamps({ pages: [pg, pg], back: [[lum + S[0] * 0.1, lum + S[1] * 0.1, lum + S[2] * 0.1]], lit: { desk: Math.max(0.02, k.lamp), ceil: Math.max(0.02, k.ceil) } }); };
         roomLive.real(roomLive.lookK); roomLive.realU = U; } });
     }
 

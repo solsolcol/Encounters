@@ -4,9 +4,10 @@ Every wall, opening, pane, bed, desk, shelf stands where his stood (src/chapters
 From photographs (kept on the working machine only): StackedHomes' tours of two such flats (aluminium casements under a pelmet, bar grilles, a beam over the window, the air-conditioner with its trunking in the corner), our own photographs of flats' bedrooms. No maker's name.
 Three lamps, each followed by itself, so that his hours turn them (lookFrame): his desk lamp, the sky in the window, the lamp on the ceiling.
 Free models: the bed (Messy Bed, thethieme), the laundry basket (chanmagomed), the desk lamp (KaramellGlass), all CC BY; surfaces Poly Haven's (CC0)
-   python room.py look|bake|out|env|behind [camera ..]"""
+FOUR=1: chapter 4's own room, a month before: its window of two panes, its shelf two centimetres higher, no wardrobe, no second screen, no air-conditioner, none of chapter 5's cabinet, chair or cartons. Each of the two is lit by itself (ph_hisrm, ph_hisr4): nothing throws a shade in a room where it does not stand
+   [FOUR=1] python room.py look|bake|out|env|behind [camera ..]"""
 import sys, os, math, random; sys.path.insert(0, '/home/user/Encounters/tools/stage'); sys.path.insert(0, '/home/user/Encounters/masters/up/e2c1/tekong'); from kit import *; from PIL import Image, ImageDraw, ImageFont
-G = '/home/user/gm/'; TX = '/home/user/tx/'; T2 = G + 'tx/'; O = '/home/user/obja/glb/'; F_ = G + 'fonts/'
+FOUR = os.environ.get('FOUR') == '1'; G = '/home/user/gm/'; TX = '/home/user/tx/'; T2 = G + 'tx/'; O = '/home/user/obja/glb/'; F_ = G + 'fonts/'
 def lin(h): c = A([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); return np.where(c < .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
 def tint(h, tex): a = np.asarray(Image.open(tex).convert('RGB').resize((64, 64), Image.BOX)).astype(float) / 255; a = np.where(a < .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4).mean((0, 1)); return tuple((lin(h) / a).tolist())
 def scan(n, h, tile, rough=.8, bump=.7, one=False, **k): f = (T2 + n + '_diff_1k.jpg', T2 + n + '_nor_gl_1k.jpg') if one else (TX + n + '_diff.jpg', TX + n + '_nor_gl.jpg'); return dict(tex=f[0], nor=f[1], tile=(tile, tile), col=tint(h, f[0]), rough=rough, bump=bump, **k)
@@ -117,16 +118,18 @@ def only5():
     [box('black', x0 + .03, x1 - .03, yc + .1355, yc + .1358, zb - .125 + k * .016, zb - .117 + k * .016, 'u') for k in range(7)]; box('black', x0 + .05, x1 - .05, yc - .1345, yc - .1335, zb - .165, zb - .125, 'd'); box('cv', x1 - .004, X1 - .01, yc - .02, yc + .05, zb - .065, zb - .002, 'bud', b=.006); box('cv', X1 - .075, X1 - .004, .10, yc + .05, zb - .065, zb - .002, 'bl', b=.006)
 def basket(): S.model('bsk', O + '2049ca95.glb', at=(X0 + .23, 0, Z1 - .22), turn=(0, 40, 0), w=.38, lm=.8, px=512)
 def build():
-    S.page = 0; shell(); laptop_at(desk(), *((-.2, -1.43, -.08))); lampm(); bed(); beside(); shelf()
-    S.page = 1; only5(); basket()
-    S.page = 2; casement(2)
+    S.page = 0; shell(); laptop_at(desk(), *((-.08, -1.43, -.08) if FOUR else (-.2, -1.43, -.08))); lampm(); bed(); beside(); n = len(S.C); shelf()
+    if FOUR: S.moved(n, turn=(0, 0, 0), at=(0, .02, 0)); S.page = 1; casement(2)
+    else: S.page = 1; only5(); basket()
 def outside():
     """what gives the light, and what of his stands here for its shade: the altar's cabinet, the chair, the cartons, the door's leaf, the curtains, the bin"""
     S.page = 9; o = lm(.2); b = lambda m, x, z, w, d, h, y=0: box(m, x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2)
     S.lathe('bulb', BULB, 'y', [(0, .026), (.018, .018), (.026, 0), (.018, -.018), (0, -.026)], 14); wx('skyl', -2.0, 2.8, .4, 4.4, X1 + 1.6, -1); S.lathe('ceill', (0, H - .061, .1), 'y', [(0, 0), (.185, 0)], 28)
-    b('wood', 1.36, .40, .48, 1.40, .70); b('black', -.32, -.98, .46, .46, .08, .42); b('black', -.32, -.78, .42, .06, .5, .55); b('page', .705, -1.58, .62, .34, .26); b('wood', .9, Z1 - .025, .82, .04, DH); b('black', -.78, -1.58, .2, .2, .26); [b('stain', X1 - .12, z, .05, .16, 1.3, .93) for z in (WZ0 - .06, WZ1 + .06)]; box('out', X1 + TH, X1 + TH + .1, -1, 5, -4, WZ0, 'lb'); box('out', X1 + TH, X1 + TH + .1, -1, 5, WZ1, 5, 'lf'); box('out', X1 + TH, X1 + TH + .1, -1, WY0, WZ0, WZ1, 'lu'); box('out', X1 + TH, X1 + TH + .1, WY1, 5, WZ0, WZ1, 'ld')
+    b('wood', .9, Z1 - .025, .82, .04, DH); [box('out', X1 + TH, X1 + TH + .1, *c) for c in ((-1, 5, -4, WZ0, 'lb'), (-1, 5, WZ1, 5, 'lf'), (-1, WY0, WZ0, WZ1, 'lu'), (WY1, 5, WZ0, WZ1, 'ld'))]
+    if FOUR: [b('stain', X1 - .12, z, .05, .42, 1.5, .73) for z in (WZ0 + .08, WZ1 - .08)]; S.lm = o; return      # (his curtains, drawn half across)
+    b('wood', 1.36, .40, .48, 1.40, .70); b('black', -.32, -.98, .46, .46, .08, .42); b('black', -.32, -.78, .42, .06, .5, .55); b('page', .705, -1.58, .62, .34, .26); b('black', -.78, -1.58, .2, .2, .26); [b('stain', X1 - .12, z, .05, .16, 1.3, .93) for z in (WZ0 - .06, WZ1 + .06)]
     S.lm = o
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 3; TOP = 2.4; OUT, KEY = 'hisrm', 'ph_hisrm'; ENV = [(.35, 1.25, .25)]; ENVX = -.6; LG = ['desk', 'sky', 'ceil']; SHARE = {p: (('desk',), ('sky',), ('ceil',)) for p in 'abc'}; LEAN = dict(c=512, cm=256, am=1024, bm=1024, b=1024); SIZES = {'hisrmprint.png': (1024, 1024)}
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.4; OUT, KEY = ('hisr4', 'ph_hisr4') if FOUR else ('hisrm', 'ph_hisrm'); ENV = [(.35, 1.25, .25)]; ENVX = -.6; LG = ['desk', 'sky', 'ceil']; SHARE = {p: (('desk',), ('sky',), ('ceil',)) for p in 'ab'}; LEAN = dict(b=512, bm=256, am=1024) if FOUR else dict(am=1024, bm=1024, b=1024); SIZES = {'hisrmprint.png': (1024, 1024)}
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz)); C = dict(desk=at(.35, 1.45, .25, -.5, -.3, -1), door=at(.9, 1.6, 1.5, -.55, -.25, -1), bed=at(1.0, 1.5, -.9, -1, -.35, .55), win=at(-.5, 1.3, .3, 1, -.05, .05), ward=at(-.6, 1.5, -1.0, .35, -.1, 1), mat=at(.62, .75, .4, 1, .05, 0), low=at(-.1, .95, -.45, -.35, -.2, -1), shelf=at(-.5, 1.6, .3, -1, .05, 0), cor=at(1.15, 1.85, -.02, .6, .25, -.28), key=at(-.2, 1.1, -1.05, .0, -.75, -.6))
 C = {**C, **{k + 'W': v for k, v in C.items()}}
 if __name__ == '__main__':
