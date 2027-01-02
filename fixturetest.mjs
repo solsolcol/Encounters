@@ -47,6 +47,8 @@ await p.goto(PAGE + sep + 'ch=chtest', { waitUntil: 'load' });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 120000 });
 
 const out = {};
+/* (2 Jan 2027: two parts of this test ask inside the page, each with an `out` of its own, and bring the answers back as L and W. They are kept here under the same names, so that the count at the end finds every question where it was answered: before this it named twenty-three that stood answered in its own log) */
+const INPAGE = {};
 out.bootedFixture = await p.evaluate(() => window.__enc.chapter.id === 99);
 out.noChapterAssets = await p.evaluate(() => window.__enc.chapter.assets.length === 0);
 // the fixture has walls, so the engine got blockers out of a world it did not build
@@ -2974,6 +2976,7 @@ const L = await p.evaluate(async () => {
   out.curEnd = c2;
   return out;
 });
+Object.assign(INPAGE, L);
 K.galleryLongNotReadAtOnce = !!(L.atEnd && L.notRead && L.shown && L.cursorPaced);
 K.galleryLockedRefusesAll = !!(L.allRefused && L.cursorClimbs && L.thumbLocked);
 K.galleryRefusedSwipeFreesWheel = !!L.sideFree;
@@ -3061,6 +3064,7 @@ const W = await p.evaluate(async () => {
   out.swipeLeavesNoShift = !pg.classList.contains('drag') && !pg.style.transform;
   return out;
 });
+Object.assign(INPAGE, W);
 K.galleryWheelScrolls = W.scrolls;
 K.galleryWheelStopsAtEnd = W.spinStopsAtEnd;
 K.galleryWheelEndNames = W.endNames;
@@ -6340,6 +6344,7 @@ K.soundNotAsked = false;      // (until it is seen; 28 Dec 2026: it stood among 
       R.endGaveBack = !T.style.getPropertyValue('--barX') && !B.style.getPropertyValue('--barX');
       R.refusedInPlay = kit.bars(0.5) === false && !T.style.getPropertyValue('--barX');
       return R;`);
+    K.tagPhoneRan = true;      // (answered both ways: until 2 Jan 2027 it was written only when it had failed)
   } catch (e) {
     console.log('tag phone threw', e && e.message);
     K.tagPhoneRan = false;
@@ -6372,7 +6377,7 @@ for (const [k, v] of Object.entries(out.kit || {})) if (v !== true) errs.push(`E
 /* (2 Jan 2027: A QUESTION THAT WAS NEVER ASKED IS A NO. A copy of this test that had lost a hundred and seventy of its lines, twenty questions with them, ran for two hours of one night and was believed; what it did say was wrong because of what it had lost. Whoever adds a question raises the number; one that stands in this text and got no answer is named) */
 const ASKS = 605, TEXT = fs.readFileSync(new URL(import.meta.url), 'utf8'), WRITTEN = new Set([...TEXT.matchAll(/^\s*(K|out)\.(\w+) =/gm)].map(m => m[1] + '.' + m[2]));
 if (WRITTEN.size < ASKS) errs.push(`ERR this copy of the test asks ${WRITTEN.size} questions, not ${ASKS}: it has lost some of its lines`);
-for (const q of WRITTEN) { const [w, n] = q.split('.'); if (!((w === 'K' ? K : out)[n] !== undefined)) errs.push(`ERR never answered: ${q}`); }
+for (const q of WRITTEN) { const [w, n] = q.split('.'); if (!((w === 'K' ? K : out)[n] !== undefined || (w === 'out' && INPAGE[n] !== undefined))) errs.push(`ERR never answered: ${q}`); }
 console.log('errors:', errs.length ? errs : 'none');
 await b.close();
 if (errs.length) process.exit(1);

@@ -5,6 +5,8 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def kind(c, r):
     k = r['k']; s = SK.get(c, {}).get(k)
     if r['sk']: return 'people'
+    if r['ty'] == 'Shader' and r['tr']: return 'light'      # (a glow, a beam, a bloom: light seen through, no surface. 2 Jan 2027: the gold rings' bloom had stood here as the largest bare surface of episode 5 chapter 1, 13 in a hundred of its pictures)
+    if r['ty'] == 'Shader': return 'model' if r['tri'] > 200 else 'light'      # (a far body or a model with a paint of its own; a phone's or a screen's picture)
     if k.startswith(('place:', 'stood')) or 'props:' in k and not r['c']: return 'stage'
     if k.startswith('props:') : return 'stage'
     if r['ty'] == 'Basic' and not r['file']: return 'light' if r['em'] or r['tr'] or not r['map'] or r['s'] > .0 and r['ty'] == 'Basic' else 'thin'
