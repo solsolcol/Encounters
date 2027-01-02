@@ -4035,6 +4035,18 @@
       pb.add(doorLeaf(mDoorSteel, wb, DOOR_BACK.h - 0.01, false));
     }
 
+    /* DARREN'S CAFÉ AS SUCH A CAFÉ REALLY IS (2 Jan 2027, Chad's R391, R392 "Many chapters still look bad", R346 "Many of them lack proper textures and details and geometry", R363, R454). Modelled whole from photographs of shophouse cafés of this very quarter and of two others (masters/up/e5c2/cafe/cafe.py), on these very numbers: his brick, his lime wash over its green, his joists
+       and boards, his glass front's steel, the back bar, the chiller, the shades, each where it stands here, its light followed once for each of its lamps apart (the one over the seat, the three over the counter, the street's white through the glass), so that a lamp that dips takes its own light with it. What is his and is moved, sat on or read stays his: the tables, the chairs, the
+       bench, the counter, the till, the doors, the glass, the plants. What the new one stands for stays behind it, undrawn, and is drawn if its file never lands */
+    { const P9 = ctx.props, K9 = 'ph_cafe'; if (P9 && P9.place && P9.has && P9.has(K9)) { const OLD9 = new Set([mConcrete, mCeil, mJoist, mBrick, mDado, mLime, mJoistDark, mSubway, mSteel, mSteelBr, mWhiteCab, mOakDark, mRubber, mShadeBlack, mShadeIn, mBrass, mBulbOn, mBulbOff, mCord]);
+      P9.place(cafeG, K9, { light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
+        with: () => { const L = [], b = new THREE.Box3(), c = new THREE.Vector3();
+          for (const o of cafeG.children) if (o.isMesh && !o.isSkinnedMesh && OLD9.has(o.material) && !/^(place|dress|fill|props):/.test(o.name)) { o.updateWorldMatrix(true, false); b.setFromObject(o).getCenter(c); if (c.z > STORE.z1 - 0.3) L.push(o); }      /* (the store behind, its rack and cartons, stays as it is) */
+          for (const q of pools) if (q.q.parent === cafeG && /^(seat|counter|street)$/.test(q.look || '')) { const v = q.q.position; if (Math.abs(v.x) < 2.6 && v.z > -6.6 && v.z < 3 && (v.y < 0.02 || v.y > 3.5 || q.q.rotation.x === 0)) L.push(q.q); }      /* (the light once painted on the floor, the boards and the walls: it is worked out now; what lies on his counter, table and bench stays) */
+          return L; },
+        then: (g, U) => { let was = ''; const c = (k) => [k, k, k], follow = () => { const a = lightK('seat'), b = lightK('counter'), t = lightK('street'), sig = [a, b, t].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
+          U.lamps({ pages: [[c(a), c(b), c(t)], [c(a), c(b), c(t)]], back: [c(0.4 * a + 0.5 * b + 0.1 * t), c(0.4 * a + 0.5 * b + 0.1 * t)], lit: { seat: c(Math.max(0.03, a)), counter: c(Math.max(0.03, b)), street: c(0) } }); }; U.follow = follow; U.again = () => { was = ''; follow(); }; follow(); } }); } }
+
     /* ================================================================ THE STREET AND ALL ROUND IT AT NIGHT (R52, 6 Dec 2026: "Match
        the real aljunied, do your research , get photos, and do it properly and accurately"). The real place, measured from the
        map (OpenStreetMap), two satellite pictures, the 2021 street map and forty photographs (docs/research/V30.0-ALJUNIED.md,
