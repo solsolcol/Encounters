@@ -1,0 +1,153 @@
+{
+ "id": "02073406-MAIN",
+ "by": "MAIN",
+ "commit": "6042df65128ace490929505ee8f5487f121ba4c6",
+ "rank": 4,
+ "most": 17,
+ "jobs": [
+  {
+   "name": "unseen ch1",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs ch1 > $FARM_OUT/ch1.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/ch1.log; tail -n 5 $FARM_OUT/ch1.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen ch2",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs ch2 > $FARM_OUT/ch2.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/ch2.log; tail -n 5 $FARM_OUT/ch2.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen ch3",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs ch3 > $FARM_OUT/ch3.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/ch3.log; tail -n 5 $FARM_OUT/ch3.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen ch4",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs ch4 > $FARM_OUT/ch4.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/ch4.log; tail -n 5 $FARM_OUT/ch4.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen ch5",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs ch5 > $FARM_OUT/ch5.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/ch5.log; tail -n 5 $FARM_OUT/ch5.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e2c1",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e2c1 > $FARM_OUT/e2c1.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e2c1.log; tail -n 5 $FARM_OUT/e2c1.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e2c2",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e2c2 > $FARM_OUT/e2c2.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e2c2.log; tail -n 5 $FARM_OUT/e2c2.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e2c3",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e2c3 > $FARM_OUT/e2c3.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e2c3.log; tail -n 5 $FARM_OUT/e2c3.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e2c4",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e2c4 > $FARM_OUT/e2c4.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e2c4.log; tail -n 5 $FARM_OUT/e2c4.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e2c5",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e2c5 > $FARM_OUT/e2c5.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e2c5.log; tail -n 5 $FARM_OUT/e2c5.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e3c1",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e3c1 > $FARM_OUT/e3c1.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e3c1.log; tail -n 5 $FARM_OUT/e3c1.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e3c2",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e3c2 > $FARM_OUT/e3c2.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e3c2.log; tail -n 5 $FARM_OUT/e3c2.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e3c3",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e3c3 > $FARM_OUT/e3c3.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e3c3.log; tail -n 5 $FARM_OUT/e3c3.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e3c4",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e3c4 > $FARM_OUT/e3c4.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e3c4.log; tail -n 5 $FARM_OUT/e3c4.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e3c5",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e3c5 > $FARM_OUT/e3c5.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e3c5.log; tail -n 5 $FARM_OUT/e3c5.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e4c1",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e4c1 > $FARM_OUT/e4c1.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e4c1.log; tail -n 5 $FARM_OUT/e4c1.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e4c2",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e4c2 > $FARM_OUT/e4c2.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e4c2.log; tail -n 5 $FARM_OUT/e4c2.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e4c3",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e4c3 > $FARM_OUT/e4c3.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e4c3.log; tail -n 5 $FARM_OUT/e4c3.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e4c4",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e4c4 > $FARM_OUT/e4c4.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e4c4.log; tail -n 5 $FARM_OUT/e4c4.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e4c5",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e4c5 > $FARM_OUT/e4c5.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e4c5.log; tail -n 5 $FARM_OUT/e4c5.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e5c1",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e5c1 > $FARM_OUT/e5c1.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e5c1.log; tail -n 5 $FARM_OUT/e5c1.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e5c2",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e5c2 > $FARM_OUT/e5c2.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e5c2.log; tail -n 5 $FARM_OUT/e5c2.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e5c3",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e5c3 > $FARM_OUT/e5c3.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e5c3.log; tail -n 5 $FARM_OUT/e5c3.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "unseen e5c4",
+   "run": "bash -c 'PROVE=6 WALK=90 ENC_DIST=dist timeout 3300 node tools/gpu/unseen.mjs e5c4 > $FARM_OUT/e5c4.log 2>&1; echo UNSEEN_EXIT $? >> $FARM_OUT/e5c4.log; tail -n 5 $FARM_OUT/e5c4.log | cut -c1-300'",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
