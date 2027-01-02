@@ -743,7 +743,7 @@
             lit: { led: c(Math.max(0.03, s.led * ld)), ceil: c(Math.max(0.05, s.ceil)), mall: c(day ? ml : 0.015), both: c(day ? ml : 0.55 * nt), sign: c(day ? ml : 0.20), nite: zero } });
           for (const q of shut) q.visible = !!s.night;
           const hC = Math.max(0.02, 2.8 * (1 - s.u)), n = Math.min(39, Math.ceil(hC / PITCH)); for (const [I, V, f] of curtain) { I.count = n; for (let i = 0; i < n; i++) I.setMatrixAt(i, mm.makeTranslation(0, 2.8 - hC + 0.05 + i * PITCH, 0)); I.instanceMatrix.needsUpdate = true; I.visible = s.u < 0.995;
-            const q = f > 0 ? c(day ? 0.52 * ml : 0.17 * cu, day ? null : N) : c(cu + 0.15 * cl); V.up.value.set(q[0], q[1], q[2]); V.low.value.set(q[0] * 0.8, q[1] * 0.8, q[2] * 0.8); }
+            const q = f > 0 ? c(day ? 0.52 * ml : 0.17 * cu, day ? null : N) : c(cu + 0.05 * cl); V.up.value.set(q[0], q[1], q[2]); V.low.value.set(q[0] * 0.8, q[1] * 0.8, q[2] * 0.8); }
           if (barU) { const q = c(0.10 + 0.2 * cl + (day ? 0.25 * ml : 0.02)); barU.up.value.set(...q); barU.low.value.set(q[0] * 0.6, q[1] * 0.6, q[2] * 0.6); } };
         ownHour = hour; U.follow = hour; U.levels = X; U.again = () => { was = ''; hour(); }; U.now = () => ({ ...o.state(), h: hemi ? +hemi.intensity.toFixed(3) : 1 }); hour(); } });
     }
