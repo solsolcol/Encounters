@@ -5394,6 +5394,7 @@ await until(() => window.__enc.getState() === 'play', 120000).catch(() => {});
    kitReset putting the declaration back at once; taken away, its texture let go, nothing drawn, and the picture as it was */
 /* (2 Jan 2027: the test's own world under this and all that follows: `swapsBack` above leaves chapter 1's standing, which since build 301 wears a lighting design with a colour of its own. And the eye stood where it has the yard's whole length before it: the soft focus is asked of two cards at a metre and a half and at four,
    and where the checks above had left him a wall stood nearer than the second) */
+/* (2 Jan 2027, found by asking the page what it saw: the scenes' own checks above end on the outcome card, and no film begins behind a card: back to play first, as a player's own tap on it would) */ if (await p.evaluate(() => window.__enc.getState() !== 'play')) { await p.evaluate(() => window.__enc.restart()); await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 60000, polling: 50 }); await settle(); } 
 await p.evaluate(() => window.__enc.rebuildStage()); await settle(); await p.evaluate(() => { const E = window.__enc; E.yaw.position.x = 0; E.yaw.position.z = 9; E.yaw.rotation.y = 0; E.pitch.rotation.x = 0; }); await settle();
 K.gradeSeam = await (async () => {
   const vp = p.viewportSize();

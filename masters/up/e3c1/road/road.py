@@ -31,7 +31,7 @@ def prints():
     W.save(G + 'wrprint.png'); return C
 P3 = prints(); prt = lambda **k: dict(tex=G + 'wrprint.png', uv='cell', **k)
 HUE = dict(wblue='#8fbccb', wcream='#dccfa9', wpink='#d3ab9c', wgrey='#b4b6b0', wgreen='#a3bda6', wwhite='#d6d3c8', wyel='#dcc27c')
-M.update({k: P(v, .85, 2.4, dirt=.6) for k, v in HUE.items()}); M.update(slab=scan('asphalt_02', '#8f8c85', 4.6, .92, .9, wash=1, dirt=.45), apron=scan('painted_concrete_02', '#9c978d', 3.4, .9, .9, wash=1, dirt=.5), asph=scan('worn_asphalt', '#6a6661', 4.2, .9, .9, dirt=.4), joint=flat('#3f3b36', .95), pave=scan('painted_concrete_02', '#a8a398', 2.3, .88, .8, dirt=.6), boardw=scan('raw_plank_wall', '#7d5f45', 2.4, .8, .9, dirt=.5),
+M.update({k: P(v, .85, 2.4, dirt=.6) for k, v in HUE.items()}); M.update(slab=scan('asphalt_02', '#9f9583', 4.6, .92, .9, wash=1, dirt=.45), apron=scan('painted_concrete_02', '#b0a591', 3.4, .9, .9, wash=1, dirt=.5), asph=scan('worn_asphalt', '#6a6661', 4.2, .9, .9, dirt=.4), joint=flat('#3f3b36', .95), pave=scan('painted_concrete_02', '#a8a398', 2.3, .88, .8, dirt=.6), boardw=scan('raw_plank_wall', '#7d5f45', 2.4, .8, .9, dirt=.5),
     earth9=scan('red_dirt_mud_01', '#94755e', 2.4, .95, .9, dirt=.3), kr=P('#a8382b', .7, 1.2, dirt=.6), kw=P('#d2cfc4', .7, 1.2, dirt=.6), roll=dict(scan('corrugated_iron_02', '#8b9498', .9, .5, 1.0, dirt=.7), turn=1), rollg=dict(scan('corrugated_iron_02', '#5f7f78', .9, .5, 1.0, dirt=.7), turn=1), prt=prt(rough=.5, dirt=.2), tarp=prt(rough=.75, dirt=.25), goods=prt(rough=.5, dirt=.1),
     tblue=flat('#2d6aa3', .7, dirt=.25), tgreen=flat('#2f7a58', .7, dirt=.25), tred=flat('#ab4434', .7, dirt=.25), torange=flat('#d8762c', .7, dirt=.25), curt=flat('#bdb196', .95), wire=flat('#17181a', .7), pvc=flat('#b9bdbb', .5, dirt=.4), inox=dict(col=(.62, .64, .66), rough=.28, metal=.85, dirt=.15), dish=flat('#9c3226', .6), vent=P('#79b3cb', .8, 1.6, dirt=.5), ventp=P('#c98fa3', .8, 1.6, dirt=.5),
     buck=flat('#df7426', .35), robe=flat('#d98a1e', .9), cello=flat('#f0c65a', .18), mari=flat('#eca11f', .85), mari2=flat('#e2c648', .85), lotus=flat('#e3b3c2', .6), lotusw=flat('#ece6dc', .6), stem=flat('#4f7038', .7), ember=dict(col=(1, .30, .07), unlit=True, glow=1.2, lamp=6.0), tubel=dict(col=(1, .93, .80), unlit=True, glow=1.0, lamp=12.0), shoplit=dict(col=(1, .84, .60), unlit=True, glow=.8, lamp=5.0),
@@ -52,7 +52,8 @@ S.wash = ways
 def c2(m, n, a, b, c, d): x0, y0, x1, y1 = P3[n]; q(m, a, b, c, d, uv=[(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
 # ================================================================ THE GROUND
 def ground():
-    o = lm(1.0); up('apron', -15.3, 21.8, 15.18, RZ9, .014); [up('joint', x - .012, x + .012, 15.18, RZ9, .0165) for x in (-11.2, -7.4, -3.6, 3.6, 7.4, 11.2, 15.0, 18.8)]; up('joint', -15.3, 21.8, 18.38, 18.40, .0165); S.lm = .8
+    o = lm(1.0); up('apron', -15.3, 21.8, 15.18, RZ9, .014); box('apron', -3.5, 3.5, -.02, .030, 14.87, 15.20, 'ufb'); [up('joint', -3.5, 3.5, z0, z0 + .022, .0306) for z0 in (14.99, 15.045)];      # (the gate's own sill, with the groove its leaf ran in: between his paving and the concrete lay a hand's breadth of dark ground)
+    [up('joint', x - .012, x + .012, 15.18, RZ9, .0165) for x in (-11.2, -7.4, -3.6, 3.6, 7.4, 11.2, 15.0, 18.8)]; up('joint', -15.3, 21.8, 18.38, 18.40, .0165); S.lm = .8
     for i in range(10): z = RZ9 + i * 4.44; S.lm = .8 if i < 5 else .4; [up('slab', a, b, z, z + 4.44, .014) for a, b in ((-SX, 0), (0, SX))]; up('joint', -SX, SX, z - .012, z + .012, .0165)
     S.lm = .4; up('joint', -.011, .011, RZ9, CZ0, .0165); up('asph', -70, 70, CZ0, CZ1, .010); [up('lanew', x, x + 2.0, 69.63, 69.77, .0135) for x in range(-60, 60, 5)]
     for s in (-1, 1):

@@ -236,6 +236,8 @@ class Set:
             E = T.nodes.new('ShaderNodeEmission'); E.inputs[1].default_value = d.get('nlamp', 0) if os.environ.get('NIGHT') else d.get('lamp', d.get('glow', 1.0))      # (lamp: what it gives the room by day; nlamp: at night; glow: how bright it is drawn)
             if src: ln(src, E.inputs[0])
             else: E.inputs[0].default_value = col
+            if d.get('thru') or d.get('gobo'):      # (thru: a far view that stops no sun: the light comes from beyond the card it is painted on; gobo: nothing one sees, only the sun is stopped by it: a light thrown back by two panes across a road)
+                Y = T.nodes.new('ShaderNodeLightPath'); X = T.nodes.new('ShaderNodeMixShader'); C0 = T.nodes.new('ShaderNodeBsdfTransparent'); ln(Y.outputs['Is Shadow Ray'], X.inputs[0]); ln(E.outputs[0], X.inputs[1 if d.get('thru') else 2]); ln(C0.outputs[0], X.inputs[2 if d.get('thru') else 1]); ln(X.outputs[0], T.nodes['Material Output'].inputs[0]); return m
             ln(E.outputs[0], T.nodes['Material Output'].inputs[0]); return m
         if src: ln(src, B.inputs['Base Color'])
         else: B.inputs['Base Color'].default_value = col

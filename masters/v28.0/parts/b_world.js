@@ -883,7 +883,9 @@
     buildHouse();
     buildEstate();
     buildLift();
-    buildRoom();
+    /* (2 Jan 2027, Chad's R391, R392, R363: his teacher's receiving room is a real upstairs room now: below, ph_room3) what stood for it is gathered by itself, so that it can be laid aside whole when the new one lands, and is drawn if it never does */
+    flush(world); const room3Was = new THREE.Group(); room3Was.name = 'room3Was'; world.add(room3Was);
+    { const n0 = world.children.length; buildRoom(); const own = world.children.slice(n0).filter(o => o.visible && !solids.includes(o)); flush(room3Was); for (const o of own) room3Was.add(o); }
     buildGlass();
     flush(world);
     /* DAY COMES IN AT THE WINDOW HE ALREADY HAS (v35.0, R240). The receiving room was one even white, wall, ceiling and floor: in all four endings a man in a box with nothing in it. It is the same room; what a room does with one window's light is laid on it, painted (v9.4: no light added): every wall a little darker with each step
@@ -921,6 +923,12 @@
       lay(256, 160, [255, 232, 196], [], [R.x0 + K * 1.6, 0.55, 239.9], [R.x0 + K * 1.6, 0.55, 241.9], [R.x0 + K * 1.6, 2.25, 241.9], [R.x0 + K * 1.6, 2.25, 239.9],
         { add: true, row: (r, w, v) => { const y = 0.55 + v * 1.7, b = 0.34 * box2(y, 0.84, 1.86, 0.0264) * (1 - 0.35 * v), o = 239.9 - 0.30 * (y - 1.2); if (b > 0.0005) for (let i = 0; i < w; i++) { const q = (o + (i + 0.5) / w * 2 - 240.1) / 1.8 * 1024; if (q > 0 && q < 1024) { const n = Math.floor(q); r[i] = b * (PZ[n] + (PZ[n + 1] - PZ[n]) * (q - n)); } } } });
     }
+
+    /* HIS TEACHER'S RECEIVING ROOM, AS SUCH A ROOM REALLY IS (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R392 "Many chapters still look bad", R344): two and a half minutes of film in a white box with nothing in it. Modelled whole from photographs of old shophouses' upper floors (masters/up/e4c5/room3/room3.py): limewash on brick, pale
+       boards with their gaps and nails, white joists under the floor above, a deep window with louvred shutters folded back and white bars, the shophouses across the road in it, a panelled door, a clock, the wires run on the wall, a woven mat. The window, the door, the table, the cushions, the empty altar shelf, the fan, the cabinet and the pictures stand where he had them; its light is the same window's, followed
+       once, and what the panes across throw back falls on the same wall before the collector's face */
+    { const P3 = ctx.props; if (P3 && P3.place && P3.has && P3.has('ph_room3')) P3.place(world, 'ph_room3', { light: ['ph_room3a'], shade: 'ph_room3s', env: 'ph_room3env', sun: [4, 0.24, -0.95], warm: [1, 0.90, 0.74], gain: 1, power: 1.2, top: 1.9, film: 1.25, lamp: 1, fog: false, who: 0.62,
+        with: () => [room3Was, ...world.children.filter(o => o.name === 'the receiving room\'s light')] }); }
 
     /* ================================================================ THE THINGS (masters/v28.0/props/RECORD.md: each one
        made once, prepared in metres on its base's middle, its front along +z; every number is a place). With the mends

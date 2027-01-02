@@ -250,6 +250,7 @@
           }
           homeReceipts(1 + Math.min(roomLive.receipts.length - 1, Math.floor(day * 0.9)));
           homeCal(Math.floor(day * 0.8));
+          wallUp(t >= T.h2b && t < T.h2c ? 3 : 1);
           if (t < T.h2b || t >= T.h2c) {                     // the altar from the bed, locked off; then the three alone in the afternoon
             /* (CP13, the films' second vision review: on a phone the altar was a thin band across the middle — the three
                60–100 px tall, the window and the block over them filling half the frame. A narrow screen draws in on

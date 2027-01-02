@@ -10,3 +10,4 @@ pw,ph=p.size; cw=min(pw,ph*k); ch=cw/k; l,t=(pw-cw)*float(sys.argv[7]),(ph-ch)*f
 g=q@[.3,.59,.11]; q=(g[...,None]*.42+q*.58); q=.07+q*.86; q=np.clip(1.12*q**.66*[1.05,1.0,.86],0,1)      # (a print of some years: a little faded, a little warm)
 o=np.pad(q,((y0,H-y1),(x0,W-x1),(0,0)),mode='edge') if min(y0,H-y1,x0,W-x1)>=0 else q; Image.fromarray((o*255).astype('uint8')).save('/tmp/framepic.out','WEBP',quality=86)
 `, pic, u0, v0, u1, v1, process.env.AR || 1, process.env.LX || .3, process.env.LY || .55].map(String)); tex.setImage(new Uint8Array(fs.readFileSync('/tmp/framepic.out'))).setMimeType('image/webp'); await io.write(out, doc); console.log(out, fs.statSync(out).size);
+if (/(^|\/)assets\/ph_[^/]+\.glb$/.test(out)) execFileSync(process.execPath, [new URL('../stage/laid.mjs', import.meta.url).pathname, 'take', 'framepic', out]);      // (the one that changes a file of the game's says so: tools/stage/laid.mjs)

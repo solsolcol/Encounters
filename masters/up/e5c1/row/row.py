@@ -175,7 +175,7 @@ def front(kind, x0, x1, hue, s, lod):
         a, b = (d0, c - .003) if s2 < 0 else (c + .003, d1); q(tb, (a, GY + .02, z - .03), (b, GY + .02, z - .03), (b, hd - .04, z - .03), (a, hd - .04, z - .03)); [box(tb, a + .09, b - .09, y0, y1, z - .03, z - .012, 'fudlr') for y0, y1 in ((GY + .14, GY + .66), (GY + .78, GY + 1.34), (GY + 1.46, hd - .16))]; S.cyl('gold', (c + s2 * .06, GY + 1.06, z - .01), (c + s2 * .06, GY + 1.06, z + .03), .026, 10)
     for a, b in ((x0, W0), (W1, d0 - .09), (d1 + .09, 2 * c - W1), (2 * c - W0, x1)): q(wall, (a, GY, z), (b, GY, z), (b, tp, z), (a, tp, z))
     q(wall, (x0, tp, z), (x1, tp, z), (x1, SOF, z), (x0, SOF, z))
-def unit(w, hue, s, kind, lod, lit=(), sign=None):
+def onehouse(w, hue, s, kind, lod, lit=(), sign=None):
     """one house of the row, its middle at nought, the street before it"""
     x0, x1 = -w / 2, w / 2; wall = 'w%d' % hue; tb = ('tgreen', 'tred', 'tblue', 'tbrown')[s % 4]; t2 = ('tcream', 'tcream', tb)[s % 3]; z = .004; n = 3; ww = 1.05; P = (w - .5) / n; y0, sp, rise, top = .74, 2.34, .34, 3.02; C = [x0 + .25 + P * (i + .5) for i in range(n)]
     beam(x0, x1, z, lod); E = [x0] + [v for c in C for v in (c - ww / 2, c + ww / 2)] + [x1]
@@ -245,14 +245,14 @@ def build():
     while z + 6 < 41: up.append((z + 3.0, 6.0)); z += 6
     n = len(S.C); S.lm = 1.9; hers(); S.lm = 1.0; putat(n, -.65, 1); n = len(S.C); S.lm = .9; shop(); S.lm = 1; putat(n, -.65, 1)
     kinds = ('shut', 'shut', 'house', 'shut', 'house', 'shut')
-    for i, (zc, w) in enumerate(zs): n = len(S.C); lod = 0 if i < 2 else 1; S.lm = (1.5, 1.0, .45, .32, .26, .22)[i]; unit(w, (1, 3, 2, 5, 4, 0)[i], i + 1, kinds[i], lod, lit=((1,), (), (0, 2), (1,), (), (2,))[i], sign=('sign0', 'sign1', None, 'sign2', None, 'sign3')[i]); putat(n, zc, 1)
-    for i, (zc, w) in enumerate(up): n = len(S.C); lod = 0 if i < 1 else 1; S.lm = (1.3, .6, .32, .26, .22, .2)[min(i, 5)]; unit(w, (2, 5, 1, 4, 3, 0)[i % 6], i + 2, ('shut', 'house', 'shut', 'shut', 'house', 'shut')[i % 6], lod, lit=((0,), (1, 2), (), (2,), (), (1,))[i % 6], sign=('sign4', None, 'sign1', 'sign3', None, 'sign2')[i % 6]); putat(n, zc, 1)
+    for i, (zc, w) in enumerate(zs): n = len(S.C); lod = 0 if i < 2 else 1; S.lm = (1.5, 1.0, .45, .32, .26, .22)[i]; onehouse(w, (1, 3, 2, 5, 4, 0)[i], i + 1, kinds[i], lod, lit=((1,), (), (0, 2), (1,), (), (2,))[i], sign=('sign0', 'sign1', None, 'sign2', None, 'sign3')[i]); putat(n, zc, 1)
+    for i, (zc, w) in enumerate(up): n = len(S.C); lod = 0 if i < 1 else 1; S.lm = (1.3, .6, .32, .26, .22, .2)[min(i, 5)]; onehouse(w, (2, 5, 1, 4, 3, 0)[i % 6], i + 2, ('shut', 'house', 'shut', 'shut', 'house', 'shut')[i % 6], lod, lit=((0,), (1, 2), (), (2,), (), (1,))[i % 6], sign=('sign4', None, 'sign1', 'sign3', None, 'sign2')[i % 6]); putat(n, zc, 1)
     for i, e in enumerate([-4.45 - 6 * k for k in range(7)] + [3.15 + 6 * k for k in range(7)]):
         if abs(e) > 41: continue
         n = len(S.C); lod = 0 if -11 < e < 10 else 1; S.lm = 1.4 if not lod else .35; party(0, 0 if e in (-4.45, 3.15) else i % 5, lod); putat(n, e, 1)
     # the row across the road
     zz = [e for e in [3.15 + 6 * k for k in range(-7, 7)]]; 
-    for i, e in enumerate(np.arange(-40.45, 39, 6.0)): n = len(S.C); S.lm = .42 if -14 < e < 12 else .22; unit(6.0, (4, 2, 5, 1, 3, 0)[i % 6], i, ('shut', 'house', 'shut')[i % 3], 1, lit=((1,), (), (0, 2), (), (2,), (0,), ())[i % 7], sign=('sign2', None, 'sign0', 'sign3', None, 'sign4', 'sign1')[i % 7]); party(3.0, i % 5, 1); putat(n, e + 3.0, -1)
+    for i, e in enumerate(np.arange(-40.45, 39, 6.0)): n = len(S.C); S.lm = .42 if -14 < e < 12 else .22; onehouse(6.0, (4, 2, 5, 1, 3, 0)[i % 6], i, ('shut', 'house', 'shut')[i % 3], 1, lit=((1,), (), (0, 2), (), (2,), (0,), ())[i % 7], sign=('sign2', None, 'sign0', 'sign3', None, 'sign4', 'sign1')[i % 7]); party(3.0, i % 5, 1); putat(n, e + 3.0, -1)
     # the walk's lamps, where they hang today; and the far walk's
     n = len(S.C); S.lm = 1.6; 
     for zl in (-3.10, -7.45, -13.45, -19.45, -25.45, -31.45, 6.15, 12.15, 18.15, 24.15): lamp(-zl, -1.27)
@@ -268,7 +268,7 @@ def build():
     # street lamps' heads, where his stand; the two ends of the street closed by blocks
     S.lm = .4; [box('sod', x - .16, x + .16, GY + 6.52, GY + 6.56, z - .34, z + .34, 'd') for x, z in ((5.45, -24), (5.45, 9.5), (5.45, 30), (11.65, -10), (11.65, 15))]
     for s, zE in ((1, -40.9), (-1, 39.7)):
-        for i in range(5): n = len(S.C); S.lm = .18; unit(6.0, (3, 1, 4, 2, 5)[i], i + 3, 'shut', 1, lit=((1,), (), (0,), (), (2,))[i]); S.moved(n, turn=(0, 0 if s > 0 else 180, 0), at=(-3.5 + i * 6.0, 0, zE))
+        for i in range(5): n = len(S.C); S.lm = .18; onehouse(6.0, (3, 1, 4, 2, 5)[i], i + 3, 'shut', 1, lit=((1,), (), (0,), (), (2,))[i]); S.moved(n, turn=(0, 0 if s > 0 else 180, 0), at=(-3.5 + i * 6.0, 0, zE))
     S.lm = 1.0
     for i, c in enumerate(S.C): P = c[1]; m = P.mean(0); near = m[0] < 6.5 and -12.5 < m[2] < 9.6 and c[0] not in ('road',); S.C[i] = (*c[:6], 0 if near else 1, c[7])
 def outside():

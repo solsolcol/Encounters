@@ -10423,3 +10423,10 @@ The faster paint lost the graphics chip in nine chapters of twenty-four on a rea
 
 - **A test that says everything is broken is asked first whether it works.**
 - **A paint is changed: every chapter's paints are tried alone on a real card before it is switched on.**
+
+## A test that stops twice at one place is asked what it sees, before anything is blamed (2 Jan 2027)
+
+Build 310 waited two hours on the engine's long test, which stopped at the same check in three runs of fourteen minutes each. The first time the fault was called "the eye stands before a wall", the second "the card was busy"; both were guesses. One line in the test that asks the page for its own state at the moment of the wait
+(`WHERE ... {"state":"result", ... "dlg":["card"]}`) gave the cause in one run: the checks before it end on the outcome card, and no film begins behind a card. So: every wait of a test that can run out says, when it does, what state the game was in, what screen was up, where the eye stood; and a run that fails is never begun again unchanged.
+The same night a name of mine hid one of the modelling kit's own tools (`unit`): a set's own names are held against the kit's before it is first drawn (tools/stage/words.py, in every build). And in that night the whole Chinatown street's lamps never burnt: one paint said `lampn` where the kit reads `nlamp`; nobody complained, the evening was only dark, 10 against his 45. The same check refuses a word nobody reads, and the bake refuses a night with no lamp in it. It was found by laying his picture beside mine with the brightness of each written on it: that is done for every hour of a place, not for its best one.
+

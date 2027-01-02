@@ -12,6 +12,9 @@ def planned(S, f, save):
 def run(g):
     NI = bool(os.environ.get('NIGHT')); what = sys.argv[1]; S, M, OUT, KEY, SUN, POW, COL = (g[k] for k in ('S', 'M', 'OUT', 'KEY', 'SUN', 'POW', 'COL')); [v.setdefault('dirt', 0 if v.get('unlit') or v.get('kind') in ('glass', 'pane') else .7 if k in ('asphalt', 'pave', 'tile', 'floor') else .30) for k, v in M.items()]      # (a camp is painted every year: Chad's R320, "i think you made the bmtc building look too old")
     if g.get('FILL'): S.evenly = g['FILL']      # ((red, green, blue), metres): the even light of a place in the dark, soft in its corners
+    import re; KW = set(re.findall(r"'(\w+)'", open('/home/user/Encounters/tools/stage/kit.py', encoding='utf-8').read() + open('/home/user/Encounters/masters/up/e2c1/tekong/set.py', encoding='utf-8').read())); odd = ['%s: %s' % (k, w) for k, v in M.items() for w in v if w not in KW]
+    if odd: raise SystemExit('A PAINT CARRIES A WORD NOBODY READS: ' + ', '.join(odd[:8]))      # (2 Jan 2027, Chad's R397, R410: `lampn` for `nlamp`: the lamps of a whole street never burnt in its night, and no check said so)
+    if NI and not g.get('MOON') and not any(v.get('nlamp') for v in M.values()): raise SystemExit('A NIGHT WITH NO LAMP: no paint of this place has `nlamp`')
     for t_ in (g['TOP'].values() if isinstance(g.get('TOP'), dict) else [g.get('TOP', 1.7)]):
       if not (.005 if g.get('DIM') else .5) <= t_ <= (.5 if g.get('DIM') else 8): raise SystemExit('TOP is the brightest the even light may be (1 to 5), and this place says %s: a name of its own (a roof?) stands in its place' % g['TOP'])      # (1 Jan 2027: the company block's TOP was its roof, 15.6 m, and its shade was drawn at a seventh of its light for two days)
     fresh(); g['build'](); PG = [chr(97 + i) for i in range(g.get('PAGES', 1))]; SKY = g.get('SKYK', .8); print(len(S.C), 'charts'); n0 = len(S.C)

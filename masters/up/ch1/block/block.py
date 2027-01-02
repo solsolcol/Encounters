@@ -58,7 +58,7 @@ def plant(n, x, y, z, h, turn=0):
 def potted(x, y, z, r=.10, h=.16, m='pot'): o = low(.4); S.lathe(m, (x, y, z), 'y', [(0, 0), (r * .72, 0), (r, h), (r * .86, h), (r * .84, h - .02), (0, h - .02)], 10); S.lm = o
 def aircon(x, y, z, side=0):
     o = low(.45); box('acu', x - .40, x + .40, y, y + .55, z, z + .29, 'fudlr'); S.lathe('grid', (x - .10, y + .275, z + .292), 'z', [(0, 0), (.215, 0), (.225, -.004)], 16); [F('dark', x - .31, x + .11, y + .275 + t - .004, y + .275 + t + .004, z + .296) for t in np.linspace(-.18, .18, 6)]; [box('steel', x + e - .02, x + e + .02, y - .05, y, z - .05, z + .29, 'fdlr') for e in (-.28, .28)]; S.tube('pipe', [(x + .40, y + .12, z + .06), (x + .47, y + .12, z + .06), (x + .47, y - .45, z + .02)], .018, 6); S.lm = o
-def unit(x0, w, y, zb, k, flip=False, ground=False):
+def oneflat(x0, w, y, zb, k, flip=False, ground=False):
     """one flat's front, along a corridor: a window, its door and gate, a second window; its meters and pipes; a tube on the ceiling"""
     e = (lambda t: x0 + (w - t if flip else t)); lits = ['litW', None, 'litC', 'litW', None, None, 'litW', 'litC', None]; cur = ['curtA', None, 'curtB', None, 'curtC', None][k % 6]
     window(e(1.0), y + .98, 1.28, 1.14, zb, k % 3, lits[k % 9], ['gateW', 'gateK', 'gateW'][k % 3], cur); door(e(2.32), y, zb, k, lits[(k * 2) % 9] if k % 7 == 3 else None); window(e(3.78), y + .98, 1.5, 1.14, zb, (k + 1) % 3, lits[(k * 4 + 1) % 9], ['gateK', 'gateW'][k % 2], ['curtB', 'curtA', None][(k + 1) % 3])
@@ -76,7 +76,7 @@ def corridor(x0, x1, y, zf, paints, n, seed, deep=1.92, top=False):
         x = x0 + i * w
         if 0 < i < n: box('cream', x - .10, x + .10, y + 1.085, yc, zf - .19, zf - .005, 'fblr'); box('soffit', x - .10, x + .10, yc - .20, yc, zb, zf - .16, 'dlr')
         S.tube('pipe', [(x + .22, y - .24, zf + .035), (x + .22, y + .10, zf + .035)], .028, 7) if i < n else None      # (the corridor's own rain spout)
-    for i in range(n): unit(x0 + i * w, w, y, zb, seed + i * 2, flip=bool((i + seed) % 2))
+    for i in range(n): oneflat(x0 + i * w, w, y, zb, seed + i * 2, flip=bool((i + seed) % 2))
     q('wall', (x0 + .002, y, zf - .16), (x0 + .002, y, zb), (x0 + .002, yc, zb), (x0 + .002, yc, zf - .16)); q('wall', (x1 - .002, y, zb), (x1 - .002, y, zf - .16), (x1 - .002, yc, zf - .16), (x1 - .002, yc, zb))
 def bay(x0, x1, y0, h, zf, k, left=True):
     """a bedroom's front between its pillars: mint below, a dark sliding window in its frame under a concrete sunshade, sometimes a grille, a condenser, washing on poles"""
@@ -131,7 +131,7 @@ def groundFloor():
     x0, x1, zf, zb = 1.36, 18.82, -.81, -3.38; q('apron', (x0 - .6, .14, .62), (x1 + .2, .14, .62), (x1 + .2, .14, zf), (x0 - .6, .14, zf)); q('tile', (x0, .141, zf), (x1, .141, zf), (x1, .141, zb), (x0, .141, zb)); box('apron', x0 - .6, x1 + .2, -.05, .14, .56, .62, 'f'); F('wall', x0, x1, .14, 2.94, zb); q('soffit', (x0, 2.94, zb), (x1, 2.94, zb), (x1, 2.94, zf - .2), (x0, 2.94, zf - .2)); F('teal', x0, x1, .14, .95, zb + .012)
     box('drainc', x0 - .6, x1 + .2, .002, .01, .74, 1.02, 'u') if 'drainc' in M else None; [box('grid', x, x + .025, .01, .025, .72, 1.04, 'u') for x in np.arange(x0 - .6, x1 + .2, .12)] if S.lm > 9 else None
     for i, x in enumerate((.82, 6.81, 12.81, 18.70)): box('cream', x - .16, x + .16, 1.12, 2.98, zf - .66, zf, 'fblr', b=.02); box('teal', x - .165, x + .165, .14, 1.04, zf - .665, zf + .005, 'fblr', b=.02); box('white', x - .163, x + .163, 1.04, 1.12, zf - .663, zf + .003, 'fblr'); box('soffit', x - .14, x + .14, 2.66, 2.94, zb, zf - .6, 'dlr')
-    n = 3; w = (x1 - x0) / n; [unit(x0 + i * w, w, .14, zb, 3 + i * 4, flip=bool(i % 2), ground=True) for i in range(n)]
+    n = 3; w = (x1 - x0) / n; [oneflat(x0 + i * w, w, .14, zb, 3 + i * 4, flip=bool(i % 2), ground=True) for i in range(n)]
     o = low(.4)
     for x, z, h, p in ((3.9, zb + .30, .62, 'a'), (4.25, zb + .28, .44, 'c'), (9.7, zb + .3, .8, 'b'), (10.1, zb + .34, .5, 'd'), (10.45, zb + .3, .36, 'a'), (15.1, zb + .3, .7, 'c'), (17.9, zf - .3, .9, 'b'), (18.15, zf - .5, .6, 'd'), (2.1, zf - .28, .75, 'b'), (2.5, zf - .3, .5, 'a')): r = .10 + h * .06; potted(x, .14, z, r, r * 1.5, 'pot' if h > .5 else 'potW'); plant(p, x, .14 + r * 1.35, z, h, x)
     for x in (7.9, 13.9): [box('wood', x - .42, x + .42, y, y + .022, zb + .05, zb + .36, 'fudlr') for y in (.30, .52, .74)]; [box('wood', x + e - .02, x + e + .02, .14, .80, zb + .05, zb + .36, 'flr') for e in (-.42, .42)]; [box(['dark', 'clB', 'clC', 'clA', 'clF'][(i + int(x)) % 5], x - .36 + i * .15, x - .26 + i * .15, y + .022, y + .10, zb + .12, zb + .34, 'fulr') for i in range(5) for y in (.30, .52)]      # (shoes by a door)
@@ -163,7 +163,7 @@ def build():
     for i, y in enumerate(FL): corridor(s0, s1, y, 0, [(s0, s1, yell)], 1, 2 + i * 5)
     box('edge', s0, s1, RT - .275, RT, -.02, .05, 'fd')
     for j, (a, b) in enumerate(((0, 3.72), (3.72, 7.43))): [bay(a, b, y, h, 0, j * 2 + i * 3 + 2, left=(j == 0)) for i, (y, h) in enumerate([(0, 3.21)] + [(f, H) for f in FL])]
-    zb = -2.2; q('apron', (s0, .14, .9), (s1 + .2, .14, .9), (s1 + .2, .14, 0), (s0, .14, 0)); q('tile', (s0, .141, 0), (s1, .141, 0), (s1, .141, zb), (s0, .141, zb)); F('wall', s0, s1, .14, 2.94, zb); F('teal', s0, s1, .14, .95, zb + .012); q('soffit', (s0, 2.94, zb), (s1, 2.94, zb), (s1, 2.94, -.2), (s0, 2.94, -.2)); unit(s0, s1 - s0, .14, zb, 11, ground=True); [box('cream', x - .16, x + .16, .14, 2.98, -.5, 0, 'fblr', b=.02) for x in (s0 + .1, s1 - .1)]; box('apron', s0, s1 + .2, -.05, .14, .84, .9, 'f')
+    zb = -2.2; q('apron', (s0, .14, .9), (s1 + .2, .14, .9), (s1 + .2, .14, 0), (s0, .14, 0)); q('tile', (s0, .141, 0), (s1, .141, 0), (s1, .141, zb), (s0, .141, zb)); F('wall', s0, s1, .14, 2.94, zb); F('teal', s0, s1, .14, .95, zb + .012); q('soffit', (s0, 2.94, zb), (s1, 2.94, zb), (s1, 2.94, -.2), (s0, 2.94, -.2)); oneflat(s0, s1 - s0, .14, zb, 11, ground=True); [box('cream', x - .16, x + .16, .14, 2.98, -.5, 0, 'fblr', b=.02) for x in (s0 + .1, s1 - .1)]; box('apron', s0, s1 + .2, -.05, .14, .84, .9, 'f')
     q('wall', (s0 + .002, .14, 0), (s0 + .002, .14, zb), (s0 + .002, 2.94, zb), (s0 + .002, 2.94, 0)); q('wall', (s1 - .002, .14, zb), (s1 - .002, .14, 0), (s1 - .002, 2.94, 0), (s1 - .002, 2.94, zb))
     for x0, x1, k, s in ((8.2, 10.4, 0, 12), (9.6, 12.4, 1, 19), (8.0, 9.9, 2, 27)): washing(x0, x1, FL[k] + 2.24, -.29, s)
     for x, k, h, p in ((11.4, 0, .5, 'a'), (11.8, 0, .6, 'b'), (8.3, 1, .5, 'c'), (11.2, 2, .55, 'd'), (11.6, 2, .4, 'a'), (12.6, 2, .5, 'c')): potted(x, FL[k] + 1.085, -.09, .085, .13); plant(p, x, FL[k] + 1.19, -.09, h, x * 2)
