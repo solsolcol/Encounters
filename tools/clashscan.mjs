@@ -34,6 +34,9 @@
              acts, the rails' hold, each against the engine's keys that are live in that chapter
      mark    one letter of the saved mark (`got('x')`) booked by two different functions
      sheet   a key of the string sheet that is the shape of a chapter's or a voice line's own row
+     look    one name among a place's settings (src/place/looks.json, asked for as of('name') in src/place/index.mjs) read for two things, or a
+             setting a chapter gives that nothing reads (2 Jan 2027: `body`, which had darkened people since 30 December, was taken a second time
+             for how deep a body's shade lies on the grass, and everybody on the festival ground went dark; Chad's R397, R409, R427)
    Exit code 1 on any finding not in ALLOWED (read, understood and kept, with its reason).
      node tools/clashscan.mjs [--all] [--weak]
      node tools/clashscan.mjs [--with] <chapter.js or parts folder> ...     a chapter before it is built, alone with the engine (seconds), or --with the
@@ -55,6 +58,7 @@ const abs = (f) => path.resolve(ROOT, f), read = (f) => fs.readFileSync(abs(f), 
 /* findings read and kept: `kind|file or files|name` -> why */
 const ALLOWED = new Map([
   ['prog|across|phoLookD:whole', "Grandmaster Pho's look, in episode 4 chapter 3 and as every chapter since writes it: for his whole face and hands the two write the same shader (the flecks' lines are only for the rest of him, under a key of their own)"],
+  ['look|place/index.mjs|curve', "one thing read twice: whether a chapter's light was laid under the film's curve, where its lamps' burning is worked out and where its hours are"],
   ['label|e2/e2c3.js|prompt Hold the torch on him', "two men on the ground, each held in the torch in his turn: his own aim and the mark over the man say which"],
   ['mark|e4/e4c5.js|n', "the nine are first seen on one of two ways, at a place he presses or walking in on them: one event, booked by whichever comes first"],
   ['mark|e5/e5c2.js|v', "the letters are emptied as each phase begins: in 'close' it is his look at Darren, in 'safe' his look at him taken, and neither phase reads the other's"],
@@ -271,6 +275,12 @@ function gameChecks(files, own) {
     const a = n.arguments[0], v = F.strs(a, F.scopeAt(n))[0]; if (v === HOLE) return; if (!st.has(v)) st.set(v, new Map()); st.get(v).set(F.name + '|' + F.text(a), F.line(n)); });
   for (const [v, m] of st) if (m.size > 1) add('store', 'across', v, 0, `the saved key '${v}' is reached as ${[...m].map(([k, l]) => { const [f, t] = k.split('|'); return t + ' in ' + short(f) + ':' + l; }).join(' and ')}`);
   return { store: st }; }
+/* the settings of a place: one name, one meaning, and nothing given that nobody reads */
+const GRADES = ['name', 'k', 'keep', 'at', 'films', 'fine', 'sky', 'mirror', 'shadow', 'high'];
+function lookChecks() { const P = 'src/place/index.mjs', L = 'src/place/looks.json'; if (!fs.existsSync(abs(P)) || !fs.existsSync(abs(L))) return; const t = read(P), at = new Map(); for (const m of t.matchAll(/\bof\('([A-Za-z0-9_]+)'/g)) { if (!at.has(m[1])) at.set(m[1], []); at.get(m[1]).push(t.slice(0, m.index).split('\n').length); }
+  for (const [k, l] of at) if (l.length > 1) add('look', 'place/index.mjs', k, l[1], `the setting '${k}' is asked for in ${l.length} places (lines ${l.join(' and ')}): one name for two things, or one thing read twice`);
+  const num = (read('src/main.js').match(/const GRADE_NUM = \[([^\]]*)\]/) || ['', ''])[1].split(',').map(q => q.trim().replace(/'/g, '')), known = new Set([...at.keys(), ...num, ...GRADES]); if (at.size < 10 || num.length < 5) add('look', 'place/index.mjs', '(the reader)', 0, 'the settings could not be read: this check looks at nothing');
+  const walk = (c, o) => { for (const k in o) { if ((k === 'at' || k === 'films') && o[k] && typeof o[k] === 'object') { for (const a in o[k]) if (o[k][a] && typeof o[k][a] === 'object') walk(c, o[k][a]); } else if (!known.has(k)) add('look', 'place/looks.json', c + ':' + k, 0, `${c} gives the setting '${k}', which nothing reads`); } }; const J = JSON.parse(read(L)); for (const c in J) if (J[c] && typeof J[c] === 'object') walk(c, J[c]); }
 const CANVAS = /^(fillStyle|strokeStyle|lineWidth|lineCap|lineJoin|font|textAlign|textBaseline|globalAlpha|globalCompositeOperation|shadow\w+|filter|imageSmoothing\w+|miterLimit|lineDashOffset|direction|letterSpacing|fontKerning)$/;
 
 /* the page: ids made in code, custom properties, the HUD's registry */
@@ -395,8 +405,8 @@ if (FLAG('--parts')) {
 
 /* ================================================================== --prove */
 if (FLAG('--prove')) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'clashscan-prove-')); fs.mkdirSync(path.join(tmp, 'src/chapters/e5'), { recursive: true }); fs.mkdirSync(path.join(tmp, 'assets/audio'), { recursive: true }); fs.mkdirSync(path.join(tmp, 'masters/v0/props'), { recursive: true });
-  for (const f of ['src/main.js', 'src/vision.js', 'src/fontpick.js', 'src/strings.js', 'src/voicelines.js', 'src/hudlayout.json', 'shell.html', 'build.py']) if (fs.existsSync(abs(f))) fs.copyFileSync(abs(f), path.join(tmp, f));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'clashscan-prove-')); fs.mkdirSync(path.join(tmp, 'src/chapters/e5'), { recursive: true }); fs.mkdirSync(path.join(tmp, 'assets/audio'), { recursive: true }); fs.mkdirSync(path.join(tmp, 'masters/v0/props'), { recursive: true }); fs.mkdirSync(path.join(tmp, 'src/place'), { recursive: true });
+  for (const f of ['src/main.js', 'src/vision.js', 'src/fontpick.js', 'src/strings.js', 'src/voicelines.js', 'src/hudlayout.json', 'shell.html', 'build.py', 'src/place/index.mjs', 'src/place/looks.json']) if (fs.existsSync(abs(f))) fs.copyFileSync(abs(f), path.join(tmp, f));
   for (const f of fs.readdirSync(abs('assets/audio'))) if (/^u55b/.test(f)) fs.writeFileSync(path.join(tmp, 'assets/audio', f), '');
   const put = (rel, a, b) => { const p = path.join(tmp, rel), t = fs.readFileSync(p, 'utf8'); if (t.split(a).length !== 2) throw new Error('prove: anchor not unique in ' + rel + ': ' + a.slice(0, 60)); fs.writeFileSync(p, t.replace(a, () => b)); };
   const real = read('src/chapters/e5/e5c5.js'); fs.writeFileSync(path.join(tmp, 'src/chapters/e5/e5c5.js'), real); fs.writeFileSync(path.join(tmp, 'src/chapters/e5/e5c4.js'), read('src/chapters/e5/e5c4.js'));
@@ -422,6 +432,7 @@ if (FLAG('--prove')) {
     function pvMarkA() { got('Q'); } function pvMarkB() { got('Q'); }
     hotspots.push({ id: 'rack', prompt: 'Press the planted thing', onInteract() { return pvMarkA(); } }, { id: 'pvh', prompt: 'Press the planted thing', onInteract() { return pvMarkB(); } });
     const BED_NAMES = [`);
+  put('src/place/index.mjs', "of('gleam', 0.6)", "of('gleam', 0.6) + 0 * of('lee', 0)"); { const p = path.join(tmp, 'src/place/looks.json'), J = JSON.parse(fs.readFileSync(p, 'utf8')); J.ch1.pvNobody = 1; fs.writeFileSync(p, JSON.stringify(J)); }
   put('src/chapters/e5/e5c5.js', "'ac', 'cor', 'city',", "'ac', 'u55bac', 'cor', 'city',");
   fs.appendFileSync(path.join(tmp, 'src/chapters/e5/e5c4.js'), '\nwindow.pvShared = 2;\n');
   put('shell.html', '</style>', '#hud .pvPiece{--pvW:2;color:red}#hud .pvTwice{left:3px}#hud .pvTwice,#hud .pvOther{left:5px}</style>');
@@ -435,7 +446,7 @@ if (FLAG('--prove')) {
     ['hide', 'a table hidden and asked', /hide .*pvTable\.far/], ['prop', 'a function laid twice', /prop .*pvObj\.tick/], ['window', 'one name on window, two files', /window .*window\.pvShared/], ['window', "a verb written on the engine's kit", /window .*writes pvVerb/], ['window', 'a thing written on three.js', /window .*writes pvThing/],
     ['store', 'the save key again', /store .*mz\.encounters\.checkpoint.*PVSAVE/], ['id', "the page's own id made in code", /id .*'hud', which the page already has/], ['id', 'one id made by two functions', /id .*two functions each make.*'pvBox'/], ['css', 'a property of the page and of a piece', /css .*--pvW/], ['rule', 'a style written over by another', /rule .*pvTwice is given left twice/], ['hud', 'a thing placed two ways', /hud .*placed two ways/], ['hud', "a row's id twice", /hud .*two rows/],
     ['asset', 'one file, two keys', /asset .*pvtwin/], ['asset', 'a record that names another file', /asset .*pvother\.glb/], ['sound', 'a voice line twice', /sound .*has two rows/], ['sound', "a bed with a sound's name", /sound .*bed 'u55bac'/], ['label', 'the torch key on a button', /label .*'pv1' is pressed by KeyF/], ['label', 'one key, two buttons', /label .*'pv2' and 'pv3', are pressed by KeyG/],
-    ['label', "a hotspot's id twice", /label .*carry the id 'rack'/], ['label', 'two things under one prompt', /label .*both be offered as "Press the planted thing"/], ['label', 'one key, two acts', /label .*'one' and 'two' of one body/], ['mark', 'a saved letter booked twice', /mark .*'Q' is booked in 2/], ['sheet', "a string shaped as a chapter's", /sheet .*e5c5\.pvRow/]];
+    ['label', "a hotspot's id twice", /label .*carry the id 'rack'/], ['label', 'two things under one prompt', /label .*both be offered as "Press the planted thing"/], ['label', 'one key, two acts', /label .*'one' and 'two' of one body/], ['mark', 'a saved letter booked twice', /mark .*'Q' is booked in 2/], ['sheet', "a string shaped as a chapter's", /sheet .*e5c5\.pvRow/], ['look', 'a setting read for two things', /look .*'lee' is asked for in 2/], ['look', 'a setting nothing reads', /look .*pvNobody/]];
   let miss = 0; for (const [k, what, re] of want) { const ok = out.split('\n').some(l => re.test(l)); if (!ok) miss++; console.log(`${ok ? 'caught' : 'MISSED'}  ${k.padEnd(6)} ${what}`); }
   console.log(`clashscan --prove: ${want.length - miss} of ${want.length} planted clashes caught`); if (miss && ALL) console.log(out.slice(0, 6000)); process.exit(miss ? 1 : 0);
 }
@@ -449,7 +460,7 @@ process.on('uncaughtException', (e) => { console.log(e instanceof SyntaxError ? 
 for (const g of given) { const q = path.resolve(g); if (fs.statSync(q).isDirectory()) { const J = join(q), F = new File(shipped.find(f => path.basename(f) === OUTKEY + '.js') || 'src/chapters/' + OUTKEY + '.js', J.src); WHERE.set(short(F.name), J.at); K.push(F); } else K.push(new File(shipped.find(f => path.basename(f) === path.basename(q)) || (path.relative(ROOT, q).startsWith('..') ? 'src/chapters/' + path.basename(q) : path.relative(ROOT, q)), fs.readFileSync(q, 'utf8'))); }
 if (!given.length || FLAG('--with')) { const mine = new Set(K.map(F => path.basename(F.name))); for (const f of shipped) if (!mine.has(path.basename(f))) K.push(new File(f, read(f))); }
 const E = engine.map(f => new File(f, read(f))), files = [...E, ...K], own = (f) => K.some(F => F.name === f);
-shaderChecks(files, own); for (const F of files) scopeChecks(F); gameChecks(files, own);
+shaderChecks(files, own); for (const F of files) scopeChecks(F); gameChecks(files, own); if (!given.length) lookChecks();
 const labels = registryChecks(K); pageChecks(files, read('shell.html'), JSON.parse(read('src/hudlayout.json'))); for (const F of K) labelChecks(F, labels);
 let bad = 0, kept = 0; const seen = new Set();
 for (const f of findings) { const id = `${f.kind}|${f.file}|${f.name}`; if (f.weak) { console.log(`weak  ${f.kind.padEnd(6)} ${f.file}${f.line ? ':' + f.line : ''}  ${f.what}`); continue; } if (seen.has(id + f.what)) continue; seen.add(id + f.what); const why = ALLOWED.get(id) || ALLOWED.get(`${f.kind}|*|${f.name}`); if (why) { kept++; if (!ALL) continue; } else bad++;

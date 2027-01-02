@@ -124,7 +124,7 @@
     }
     function onePassCheck() {
       const users = new Map();
-      world.traverse(o => { if (!o.material) return; for (const m of [].concat(o.material)) if (m && m.forceSinglePass) { if (!users.has(m)) users.set(m, []); users.get(m).push(o); } });
+      world.traverse(o => { if (!o.material) return; for (const m of [].concat(o.material)) if (m && m.forceSinglePass && m.name !== 'props:shade' /* (the sun's own shade on the ground: one flat card, and a program of its own is given one pass by three itself) */) { if (!users.has(m)) users.set(m, []); users.get(m).push(o); } });
       for (const [m, os] of users) {
         const bad = !m.isMeshBasicMaterial || !!m.envMap ? m.type : (os.find(o => !o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.isBatchedMesh || !flatCard(o.geometry)) || null);
         if (!bad) continue;
