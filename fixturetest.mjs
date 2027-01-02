@@ -5392,8 +5392,9 @@ await until(() => window.__enc.getState() === 'play', 120000).catch(() => {});
    error, its grain read off the picture itself (the difference between neighbouring pixels well over the ungraded picture's);
    kit.grade at once (colour taken out: the picture grey) and eased on wall time (half-way read between its ends, then home);
    kitReset putting the declaration back at once; taken away, its texture let go, nothing drawn, and the picture as it was */
-/* (2 Jan 2027: the test's own world under this and all that follows: `swapsBack` above leaves chapter 1's standing, which since build 301 wears a lighting design with a colour of its own) */
-await p.evaluate(() => window.__enc.rebuildStage()); await settle();
+/* (2 Jan 2027: the test's own world under this and all that follows: `swapsBack` above leaves chapter 1's standing, which since build 301 wears a lighting design with a colour of its own. And the eye stood where it has the yard's whole length before it: the soft focus is asked of two cards at a metre and a half and at four,
+   and where the checks above had left him a wall stood nearer than the second) */
+await p.evaluate(() => window.__enc.rebuildStage()); await settle(); await p.evaluate(() => { const E = window.__enc; E.yaw.position.x = 0; E.yaw.position.z = 9; E.yaw.rotation.y = 0; E.pitch.rotation.x = 0; }); await settle();
 K.gradeSeam = await (async () => {
   const vp = p.viewportSize();
   const grab = async () => sharp(await p.screenshot({ clip: { x: Math.round(vp.width / 2 - 160), y: Math.round(vp.height / 2 - 100), width: 320, height: 200 } })).removeAlpha().raw().toBuffer();
@@ -5447,12 +5448,14 @@ K.gradeSeam = await (async () => {
      softened was flat (hf 0) and focusInFilm read nothing, build 129's run alone) */
   await p.evaluate(() => window.__enc.cine.seek(0.05));
   await fr(3);
+  /* (2 Jan 2027: a picture that has something in it to be softened, whatever world stands there: a check four metres off, for these two pictures) */
+  await p.evaluate(() => { const E = window.__enc, { T } = window.__fxKit, cam = E.camera, cv = document.createElement('canvas'); cv.width = cv.height = 512; const c = cv.getContext('2d'); for (let y = 0; y < 512; y += 4) for (let x = 0; x < 512; x += 4) { c.fillStyle = (x + y) & 4 ? '#5a5a5a' : '#0a0a0a'; c.fillRect(x, y, 4, 4); } const tx = new T.CanvasTexture(cv), m = new T.Mesh(new T.PlaneGeometry(9, 9), new T.MeshBasicMaterial({ map: tx, fog: false })); m.quaternion.copy(cam.getWorldQuaternion(new T.Quaternion())); m.position.set(0, 0, -4).applyQuaternion(m.quaternion).add(cam.getWorldPosition(new T.Vector3())); m.frustumCulled = false; E.scene.add(m); window.__softCard = m; }); await fr(3);
   const S0 = await grab();
   await p.evaluate(() => window.__enc.kit.focus({ dist: 0.3, range: 0.05, blur: 5 }, { secs: 0 }));
   await p.waitForFunction((d) => window.__enc.focus().drawn >= d + 2, fr0, { timeout: 60000, polling: 30 }).catch(() => {});
   await fr(2);
   const S1 = await grab();
-  const f2 = await p.evaluate(() => window.__enc.focus());
+  const f2 = await p.evaluate(() => { const m = window.__softCard; m.removeFromParent(); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); return window.__enc.focus(); });
   R.focusInFilm = filmOn && f2.live === true && f2.rt === true && f2.drawn >= fr0 + 2 && hf(S1) < 0.7 * hf(S0);
   /* (25 Dec 2026) AN OUTLINE KEPT (kit.focus's `edge`): not asked, its small pass is never drawn (none in this film so far). Then a white card a metre and a half before the lens, its side leaning, a fine check of grey and black four metres behind it, the focus on the card: along the card's side, how far the picture of it goes
      from the one drawn with no focus at all. As it was, the soft room was cut into the side two points at a time; asked, the side is the side the game drew, the check beside it as soft as before, one small pass a frame; not asked again, no pass more, and the picture is the one before to the byte */
@@ -5506,7 +5509,7 @@ K.gradeSeam = await (async () => {
      draws on and tells nobody */
   const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, own = !S.dlodCount, frs = (n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
     /* (24 Dec 2026, read at last on build 175's run alone: by here the world is chapter 1's, swapped in on purpose a while above, and it has no counter of the fixture's. The seam is ANY stage's: one that has none is given its own for this step, and gives it back) */
-    const c = S.dlodCount || { on: 0, off: 0 }, n0 = own ? E.depthLod() : 0; if (own) { S.depthLod = (on) => { if (on) c.on++; else c.off++; }; await frs(4); }
+    const c0 = S.dlodCount || { on: 0, off: 0 }, was = { on: c0.on, off: c0.off }, n0 = E.depthLod(), c = { get on() { return c0.on - was.on; }, get off() { return c0.off - was.off; } }; if (own) S.depthLod = (on) => { if (on) c0.on++; else c0.off++; }; await frs(4);      // (2 Jan 2027: counted from here, whosever world it is: the passes drawn in another world before were counted against this one's)
     const a = { n: E.depthLod() - n0, on: c.on, off: c.off, drawn: E.focus().drawn };
     const keep = S.depthLod; delete S.depthLod;
     await frs(3); const b = { n: E.depthLod() - n0, on: c.on, off: c.off, drawn: E.focus().drawn }; if (!own) S.depthLod = keep; return { a, b, own }; })

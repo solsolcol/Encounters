@@ -4489,6 +4489,7 @@
         box(ROAD_L, 0.16, 0.2, 0, 0.08, 2.5, kerbM, SG, false);
         { const dm = M({ color: 0x1a1a1c, roughness: 0.96 }); const d = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_L, 0.3), dm);
           d.rotation.x = -Math.PI / 2; d.position.set(0, -0.02, 2.75); SG.add(d); }
+        const was9 = SG.children.slice();      // (all of his street so far: what the modelled one, realStreet below, stands for)
         if (plantTrees) treeStands.push(plantTrees(SG, [-60, -47, -34.5, -22, -5.5, 4.5, 17.5, 27, 39, 55, 66]
           .map((x, i) => ({ x, y: 0.1, z: 15.55, h: 7.4 + (i % 3) * 0.9 })), { seed: 181, tint: 0xd8e0c8, lowKeep: 0.65 }));
         parseOnce('cars').then(gl => {
@@ -4507,11 +4508,23 @@
             const car = new THREE.Mesh(geo, src.material);
             car.position.set(x, -0.02, kz > 8 ? kz - wd / 2 : kz + wd / 2); car.rotation.y = i % 2 ? Math.PI : 0;
             car.castShadow = false; car.receiveShadow = false;
-            SG.add(car); owned.push({ dispose: () => geo.dispose() });
+            SG.add(car); owned.push({ dispose: () => geo.dispose() }); realCar(car, i);
           });
         }).catch(e => { console.warn('e3c4: the parked cars did not load', e); ctx.loadFail && ctx.loadFail('cars', e); });
+        realStreet(SG, was9);
         return SG;
       }
+      /* HIS STREET AS SUCH A STREET REALLY IS (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R392, R344): every house of it where his stood, as wide, as many floors, of his plaster's colour, under his shop's name; modelled from photographs of conserved ones (masters/up/e3c4/street/street.py). What stood for it is laid aside, never
+         taken out, and comes back if the file never lands. The antique shop's own front, its board and its room, the lamps that come on one after another, the trees, the dark window of ending A and everybody in the street stay his. Its light was followed for the afternoon and for its lamps apart: his own hours turn them (streetHour) */
+      function realStreet(SG, was) {
+        const PR = ctx.props; if (!PR || !PR.place || !(PR.has && PR.has('ph_cht'))) return;
+        PR.place(SG, 'ph_cht', { light: ['ph_chta', 'ph_chtb'], night: ['ph_chtan', 'ph_chtbn'], nightTop: 1.6, shade: 'ph_chts', env: 'ph_chtenv', film: 1.25, shine: 1, sun: [-3, 6, 8], power: 3.1, top: 3.0, lamp: 1, fog: false, who: 0.62, with: () => was.filter(o => o !== tLive.reflShut), then: (g, U) => {
+          tLive.street9 = U; tLive.hour9 = ''; const old = tLive.reflShut; g.traverse(q => { if (q.isMesh && q.name === 'place:rslat') { tLive.reflShut = q; q.visible = old ? old.visible : true; } }); if (old && tLive.reflShut !== old) old.visible = false;
+          if (PR.blocks) { const B = PR.blocks(SG, [[-48, 46, 36, 16], [-10, 56, 32, 19], [26, 44, 34, 14], [54, 54, 30, 17]].map(([x, z, w, rows], i) => ({ at: [x, 0, z], turn: Math.PI, w, rows, tone: [[1, 0.98, 0.93], [0.92, 0.97, 1.02], [1.03, 0.95, 0.88], [0.96, 1, 0.95]][i], shift: i * 3 + 1 })).concat([[-30, -54, 40, 17], [30, -52, 36, 15]].map(([x, z, w, rows], i) => ({ at: [x, 0, z], turn: 0, w, rows, shift: i * 5 + 2 }))), { seed: 4108 }); tLive.blocks9 = B; }
+          streetHour(); } });
+        if (PR.dress && (tLive.pots || []).length) PR.dress(SG, tLive.pots.map((q, i) => [['ph_potted_plant_02', 'ph_potted_plant_04', 'ph_potted_plant_01'][i % 3], q.x, q.z > 9 ? 0.15 : 0, q.z, i * 2.1, { h: [0.86, 0.62, 1.0][i % 3] }]));      // (in the pots' own places)
+      }
+      function realCar(car, i) { const PR = ctx.props; if (!PR || !PR.dress || !(PR.has && PR.has('ph_cht'))) return; const f = 'ph_car' + ['sedan', 'mpv', 'hatch', 'compact', 'suv', 'van', 'wagon'][i % 7], q = PR.dress(car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(Q => { const L = (Q || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) PR.stood(m, { sun: [-3, 6, 8], gain: 0.8, env: 'ph_chtenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); PR.aside([car]); }); }
       buildStreetT();
       // (v22.3, L4-3: the street's own pots inside the way's reach have their column too — one stood at x 3.55 with none)
       for (const p of tLive.pots || []) if (Math.abs(p.x) < 4.3 && p.z > 0 && p.z < TWAY.z1) solidOnly(0.44, 1.0, 0.44, p.x, 0.5, p.z);
@@ -7280,6 +7293,8 @@
       const mWhite = M({ color: 0xeceae4, roughness: 0.6 });
       const mDark = M({ color: 0x1e1e22, roughness: 0.5, metalness: 0.2 });
       const mSheet = M({ color: 0x5a6a8a, roughness: 0.95 }), mPillow = M({ color: 0xd8dcd6, roughness: 0.95 }), mBlanket = M({ color: 0x3a4a6a, roughness: 0.96 });
+      /* (2 Jan 2027, hisRoom below: what the modelled room stands for, gathered as it is made: `since(n)`: all that was added to the room from there on) */
+      const was = [], here = () => R.children.length, since = (n) => { for (const o of R.children.slice(n)) was.push(o); }; let n0 = here();
       const tiled = (w, h, mat, per, x, y, z, ry = 0, rx = 0) => {
         const geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv;
         for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / per, uv.getY(i) * h / per);
@@ -7301,6 +7316,7 @@
       const fr = M({ color: 0xd8dad6, roughness: 0.4, metalness: 0.3 });
       for (const [w, h, y, z] of [[0.06, WY1 - WY0 + 0.06, (WY0 + WY1) / 2, WZ0], [0.06, WY1 - WY0 + 0.06, (WY0 + WY1) / 2, WZ1], [0.06, 0.05, WY0, (WZ0 + WZ1) / 2],
                                   [0.06, 0.05, WY1, (WZ0 + WZ1) / 2], [0.05, WY1 - WY0, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2]]) box(0.06, h, w === 0.06 && h === 0.05 ? WZ1 - WZ0 : w === 0.05 ? 0.04 : 0.06, x1, y, z, fr, R, false);
+      since(n0);
       { const g = new THREE.Mesh(new THREE.PlaneGeometry(WZ1 - WZ0, WY1 - WY0), new THREE.MeshBasicMaterial({ color: 0x0a1220, transparent: true, opacity: 0.32, depthWrite: false }));
         mats.push(g.material); g.position.set(x1 + 0.01, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2); g.rotation.y = -Math.PI / 2; g.renderOrder = 6; R.add(g);
         const real = !!(ctx.props && ctx.props.blocks && ctx.props.has && ctx.props.has('ph_e5blk'));
@@ -7314,16 +7330,16 @@
         for (let i = 0; i < 6; i++) { const s = i < 3 ? -1 : 1, k = i % 3;
           const p = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 1.5), cm); p.position.set(x1 - 0.12 - 0.03 * (k % 2), 1.48, s < 0 ? WZ0 - 0.05 + k * 0.13 : WZ1 + 0.05 - k * 0.13);
           p.rotation.y = -Math.PI / 2 + (k % 2 ? 0.45 : -0.45); R.add(p); }
-        box(0.03, 0.03, WZ1 - WZ0 + 0.7, x1 - 0.12, 2.25, (WZ0 + WZ1) / 2, mDark, R, false); }
+        was.push(box(0.03, 0.03, WZ1 - WZ0 + 0.7, x1 - 0.12, 2.25, (WZ0 + WZ1) / 2, mDark, R, false)); }
       // the moon through the glass, on the floor and the bed (painted)
       const glowP = (w, h, color, op, x, y, z, rx, ry) => {
         const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tLive.tGlow, color, transparent: true, opacity: op, depthWrite: false,
           blending: THREE.AdditiveBlending, toneMapped: false, fog: false }));
         mats.push(m.material); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0, 'YXZ'); m.renderOrder = 4; m.userData.op = op; R.add(m); return m;
       };
-      glowP(1.4, 1.8, 0x8aa4d8, 0.16, 0.7, 0.012, 0.45, -Math.PI / 2);
+      was.push(glowP(1.4, 1.8, 0x8aa4d8, 0.16, 0.7, 0.012, 0.45, -Math.PI / 2));
       // THE DESK under the back wall, a pedestal of drawers at its right end, the top one his to open and shut
-      const DT = 0.74, DX0 = -1.0, DX1 = 0.3, DZ = -1.49;
+      const DT = 0.74, DX0 = -1.0, DX1 = 0.3, DZ = -1.49; n0 = here();
       box(DX1 - DX0, 0.035, 0.62, (DX0 + DX1) / 2, DT, DZ, mWood, R, false);
       box(0.03, DT, 0.58, DX0 + 0.03, DT / 2, DZ, mWood, R, false);
       box(0.42, DT - 0.04, 0.58, DX1 - 0.21, (DT - 0.04) / 2, DZ, mWood, R, false);
@@ -7331,6 +7347,7 @@
       // phone, as a lit bar floating across the bottom of every desk shot)
       box(DX1 - 0.42 - (DX0 + 0.045), 0.72, 0.015, (DX1 - 0.42 + DX0 + 0.045) / 2, 0.36, DZ - 0.27, mWood, R, false);   // (v22.3, L5-6: to the floor — the skirting still showed under it)
       for (const y of [0.42, 0.22]) box(0.38, 0.17, 0.012, DX1 - 0.21, y, DZ + 0.296, mWood, R, false);
+      since(n0);
       { const dr = new THREE.Group(); dr.position.set(DX1 - 0.21, 0.6, DZ); R.add(dr);
         box(0.38, 0.14, 0.012, 0, 0, 0.296, mWood, dr, false);                       // its front
         box(0.34, 0.1, 0.5, 0, -0.005, 0.03, M({ color: 0x6a5038, roughness: 0.7 }), dr, false);
@@ -7345,15 +7362,17 @@
         const a2 = cyl(0.008, 0.008, 0.3, 0.13, 0.38, 0.1, mDark, 8, L); a2.rotation.set(0.6, 0, -0.9);
         const sh = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.13, 20, 1, true), mg); sh.position.set(0.25, 0.37, 0.2); sh.rotation.set(-0.55, 0, 0.35); L.add(sh);
         const b = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff0c8, toneMapped: false })); mats.push(b.material);
-        b.position.set(0.24, 0.33, 0.21); L.add(b); roomLive.bulb = b; }
+        b.position.set(0.24, 0.33, 0.21); was.push(...L.children); L.add(b); roomLive.bulb = b; }
       roomLive.glow.push(glowP(1.25, 1.0, 0xffcc80, 0.55, -0.42, DT + 0.022, -1.38, -Math.PI / 2));
       roomLive.glow.push(glowP(1.9, 1.6, 0xffc070, 0.32, -0.55, 1.15, z0 + 0.012));
+      was.push(...roomLive.glow);      // (his lamp's two painted pools: its light is followed now)
       roomLive.glow.push(glowP(0.42, 0.42, 0xfff0c8, 0.6, -0.58, DT + 0.33, -1.42));
       // his laptop, open, the screen on the page he keeps coming back to
       { const lp = new THREE.Group(); lp.position.set(-0.08, DT + 0.018, -1.43); lp.rotation.y = -0.08; R.add(lp);
         box(0.33, 0.014, 0.23, 0, 0.007, 0, M({ color: 0x3a3c40, roughness: 0.4, metalness: 0.5 }), lp, false);
         const hinge = new THREE.Group(); hinge.position.set(0, 0.014, -0.112); hinge.rotation.x = -0.3; lp.add(hinge);
         box(0.33, 0.215, 0.008, 0, 0.108, 0, M({ color: 0x2a2c30, roughness: 0.4, metalness: 0.5 }), hinge, false);
+        was.push(lp.children[0], hinge.children[0]);
         const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.195), new THREE.MeshBasicMaterial({ map: tex(makeSearchT(THREE, cnv)), toneMapped: false })); mats.push(scr.material);
         scr.position.set(0, 0.108, 0.0045); hinge.add(scr); roomLive.screen = scr;
         roomLive.glow.push(glowP(0.7, 0.5, 0xb8d0ff, 0.12, -0.08, DT + 0.021, -1.2, -Math.PI / 2)); }
@@ -7369,28 +7388,42 @@
       { const tm = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.33), M({ map: tex(makeFuT(THREE, cnv)), roughness: 0.9 })); tm.position.set(-0.32, 1.6, z0 + 0.008); tm.rotation.z = 0.03; R.add(tm);
         const pin = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), M({ color: 0xc82a20, roughness: 0.4 })); pin.position.set(-0.32, 1.75, z0 + 0.012); R.add(pin); }
       // THE BED along the left wall, its head to the back; the clock by it; a shelf over it with books and a small Buddha
+      n0 = here();
       box(0.96, 0.3, 2.0, x0 + 0.48, 0.15, 0.4, mWood, R, false);
       box(0.92, 0.18, 1.96, x0 + 0.48, 0.39, 0.4, mSheet, R, false);
       { const p = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 10), mPillow); p.scale.set(1.3, 0.32, 0.8); p.position.set(x0 + 0.48, 0.52, -0.42); R.add(p); }
       { const bl = box(0.94, 0.06, 1.25, x0 + 0.48, 0.5, 0.7, mBlanket, R, false); bl.rotation.z = 0.02;
         const fold = box(0.94, 0.07, 0.22, x0 + 0.48, 0.53, 0.1, mBlanket, R, false); fold.rotation.x = -0.15; }
-      box(0.4, 0.5, 0.38, x0 + 0.24, 0.25, -1.18, mWood, R, false);
+      box(0.4, 0.5, 0.38, x0 + 0.24, 0.25, -1.18, mWood, R, false); since(n0);
       { const ck = new THREE.Group(); ck.position.set(x0 + 0.3, 0.5, -1.1); ck.rotation.y = 0.5; R.add(ck);
         box(0.15, 0.065, 0.06, 0, 0.033, 0, mDark, ck, false);
         const [c, x] = sized(cnv, 256, 112); roomLive.clockC = c; roomLive.clockX = x;
         const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; tex(t); roomLive.clockTex = t;
         const f = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.055), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); mats.push(f.material);
         f.position.set(0, 0.034, 0.031); ck.add(f); roomClock('23:47'); }
+      n0 = here();
       box(1.1, 0.025, 0.22, x0 + 0.13, 1.62, 0.3, mWood, R, false).rotation.y = Math.PI / 2;
       { const r = rng(5113); let z = -0.15;
         for (let i = 0; i < 9; i++) { const h = 0.16 + r() * 0.08, w = 0.025 + r() * 0.02;
           box(0.16, h, w, x0 + 0.12, 1.633 + h / 2, z, M({ color: [0x7a2a24, 0x2a4a6a, 0xd8c8a0, 0x3a5a3a, 0x6a4a2a][i % 5], roughness: 0.8 }), R, false); z += w + 0.004; } }
+      since(n0);
       thai('buddha', x0 + 0.14, 1.633, 0.6, { s: 0.22, parent: R, cast: false, ry: Math.PI / 2 });
       // the door, shut, on the front wall
       box(0.86, 2.05, 0.04, 0.9, 1.025, z1 - 0.025, mWood, R, false);
       box(0.1, 0.02, 0.03, 0.55, 1.0, z1 - 0.06, M({ color: 0xb8b4a8, roughness: 0.3, metalness: 0.8 }), R, false);
       // the ceiling's lamp, off
       cyl(0.18, 0.2, 0.06, 0, H - 0.03, 0.1, mWhite, 24, R);
+      hisRoom(was);
+    }
+    /* HIS ROOM AS SUCH A BEDROOM OF OURS REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346), modelled whole from photographs: chapter 5's own room a month before (masters/up/e3c5/room/room.py, FOUR=1). Every wall, opening, pane, bed, desk and shelf stands where his stood; what stood for each is laid aside, never taken out, and comes back if the file
+       never lands. The desk's top drawer, the lamp's bulb and its glow, the clocks, the mug, his phone, the talisman, the curtains and the door stay his. Its light was followed once for each of its lamps apart; his lamp turns it (roomLive.lampK, the ending's own clock) */
+    function hisRoom(was) {
+      const P = ctx.props; if (!P || !P.place || !(P.has && P.has('ph_hisr4'))) return;
+      const K = 'ph_hisr4', all = (c) => ['a', 'b'].map(q => K + q + c), SKY = [0.20, 0.24, 0.38];
+      P.place(eRoom, K, { light: all(''), mix: all('m'), shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[-1.6, -0.01, -1.8], [1.6, 2.7, 1.8], [0.35, 1.25, 0.25]]], with: () => was, then: (g, U) => {
+        let on = -1; roomLive.real = (k) => { if (k === on) return; on = k; const pg = [[k, 0.78 * k, 0.5 * k], SKY, [0, 0, 0]], lum = (SKY[0] + SKY[1] + SKY[2]) / 3 * 0.25 + k * 0.10;
+          U.lamps({ pages: [pg, pg], back: [[lum + SKY[0] * 0.1, lum + SKY[1] * 0.1, lum + SKY[2] * 0.1]], lit: { desk: Math.max(0.02, k), ceil: 0.02 } }); };
+        roomLive.real(roomLive.lampK == null ? 1 : roomLive.lampK); roomLive.realU = U; } });
     }
     function roomClock(s) {
       if (roomLive.clockShown === s) return;
@@ -7471,7 +7504,9 @@
                          pools: [pool(6.5, 8.5, 0xffb060, 0.2, x, 0.008, 12.6), pool(1.1, 1.1, 0xffe0a8, 0.0, x, 7.0, 14.0)] });
       }
     }
-    function eLamps(k, stagger) {                                                   // k 0..1; stagger: each its own moment
+    let streetK = 1;
+    function eLamps(k, stagger) {
+      streetK = k;                                                   // k 0..1; stagger: each its own moment
       lampsG.visible = k > 0.001;
       if (!lampsG.visible) return;
       for (const u of lampUnits) {
@@ -7530,7 +7565,10 @@
     const eYaw = (x, z, tx, tz) => Math.atan2(-(tx - x), -(tz - z));
     const ePitch = (x, y, z, tx, ty, tz) => Math.atan2(ty - y, Math.hypot(tx - x, tz - z));
     const eMix = (a, b, k) => a + angTo(a, b) * k;
-    function eDay(p) { if (endLive.day !== p && kit) { endLive.day = p; kit.daylight(p, 0); } }
+    function eDay(p) { if (endLive.day !== p && kit) { endLive.day = p; kit.daylight(p, 0); } streetHour(); }
+    /* (the modelled street at his hours: how much of the afternoon lies on it, of what colour, whether its sun stands, how far its lamps and windows burn; read beside his own pictures of each) */
+    function streetHour() { const U = tLive.street9; if (!U || !U.hour) return; const d = endLive.day, H9 = d === T_DUSK ? { amb: [0.34, 0.29, 0.36], sun: 0, night: 0.85 * Math.max(0.35, streetK), sky: [0.20, 0.17, 0.24], lit: 0.5 } : d === T_EVE ? { amb: [0.11, 0.13, 0.24], sun: 0, night: Math.max(0.2, streetK), sky: [0.06, 0.07, 0.13], lit: 0.75 } : { amb: [1, 1, 1], sun: 1, night: 0, sky: [0.86, 0.82, 0.74], lit: 0 }, key = H9.amb.join() + H9.night.toFixed(2); if (tLive.hour9 === key) return; tLive.hour9 = key; U.hour({ amb: H9.amb, sun: H9.sun, night: H9.night });
+      if (tLive.blocks9) tLive.blocks9.hour({ sky: H9.sky, lamps: H9.lit * 0.9, lit: H9.lit * 0.3, rooms: H9.lit, glass: H9.sky.map(v => v * 0.4) }); }
     function eLens(f) { if (Math.abs(camera.fov - f) > 1e-3) { camera.fov = f; camera.updateProjectionMatrix(); } }
     // where the camera is looking, for a thing put in front of it
     function eBasis() {
@@ -7897,6 +7935,7 @@
         for (const g of roomLive.glow) g.material.opacity = g.userData.op * lk;
         if (roomLive.bulb) roomLive.bulb.material.color.setHex(0x2a2418).lerp(_ecol.setHex(0xfff0c8), lk);
         if (roomLive.screen) roomLive.screen.visible = lampOn;
+        roomLive.lampK = lk; if (roomLive.real) roomLive.real(lk);
         roomClock(t < EB.bed ? '23:47' : t < 40.2 ? '3:00' : '3:01');
         // the bundle on the desk, the bag beside it; opened; the takrut taken up; put back, wrapped, into the drawer
         const open = eS(EB.unwrap0, EB.unwrap1, t) * (1 - eS(EB.drop0, EB.drop1, t));

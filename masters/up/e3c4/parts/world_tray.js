@@ -700,6 +700,7 @@
         box(ROAD_L, 0.16, 0.2, 0, 0.08, 2.5, kerbM, SG, false);
         { const dm = M({ color: 0x1a1a1c, roughness: 0.96 }); const d = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_L, 0.3), dm);
           d.rotation.x = -Math.PI / 2; d.position.set(0, -0.02, 2.75); SG.add(d); }
+        const was9 = SG.children.slice();      // (all of his street so far: what the modelled one, realStreet below, stands for)
         if (plantTrees) treeStands.push(plantTrees(SG, [-60, -47, -34.5, -22, -5.5, 4.5, 17.5, 27, 39, 55, 66]
           .map((x, i) => ({ x, y: 0.1, z: 15.55, h: 7.4 + (i % 3) * 0.9 })), { seed: 181, tint: 0xd8e0c8, lowKeep: 0.65 }));
         parseOnce('cars').then(gl => {
@@ -718,11 +719,23 @@
             const car = new THREE.Mesh(geo, src.material);
             car.position.set(x, -0.02, kz > 8 ? kz - wd / 2 : kz + wd / 2); car.rotation.y = i % 2 ? Math.PI : 0;
             car.castShadow = false; car.receiveShadow = false;
-            SG.add(car); owned.push({ dispose: () => geo.dispose() });
+            SG.add(car); owned.push({ dispose: () => geo.dispose() }); realCar(car, i);
           });
         }).catch(e => { console.warn('e3c4: the parked cars did not load', e); ctx.loadFail && ctx.loadFail('cars', e); });
+        realStreet(SG, was9);
         return SG;
       }
+      /* HIS STREET AS SUCH A STREET REALLY IS (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R392, R344): every house of it where his stood, as wide, as many floors, of his plaster's colour, under his shop's name; modelled from photographs of conserved ones (masters/up/e3c4/street/street.py). What stood for it is laid aside, never
+         taken out, and comes back if the file never lands. The antique shop's own front, its board and its room, the lamps that come on one after another, the trees, the dark window of ending A and everybody in the street stay his. Its light was followed for the afternoon and for its lamps apart: his own hours turn them (streetHour) */
+      function realStreet(SG, was) {
+        const PR = ctx.props; if (!PR || !PR.place || !(PR.has && PR.has('ph_cht'))) return;
+        PR.place(SG, 'ph_cht', { light: ['ph_chta', 'ph_chtb'], night: ['ph_chtan', 'ph_chtbn'], nightTop: 1.6, shade: 'ph_chts', env: 'ph_chtenv', film: 1.25, shine: 1, sun: [-3, 6, 8], power: 3.1, top: 3.0, lamp: 1, fog: false, who: 0.62, with: () => was.filter(o => o !== tLive.reflShut), then: (g, U) => {
+          tLive.street9 = U; tLive.hour9 = ''; const old = tLive.reflShut; g.traverse(q => { if (q.isMesh && q.name === 'place:rslat') { tLive.reflShut = q; q.visible = old ? old.visible : true; } }); if (old && tLive.reflShut !== old) old.visible = false;
+          if (PR.blocks) { const B = PR.blocks(SG, [[-48, 46, 36, 16], [-10, 56, 32, 19], [26, 44, 34, 14], [54, 54, 30, 17]].map(([x, z, w, rows], i) => ({ at: [x, 0, z], turn: Math.PI, w, rows, tone: [[1, 0.98, 0.93], [0.92, 0.97, 1.02], [1.03, 0.95, 0.88], [0.96, 1, 0.95]][i], shift: i * 3 + 1 })).concat([[-30, -54, 40, 17], [30, -52, 36, 15]].map(([x, z, w, rows], i) => ({ at: [x, 0, z], turn: 0, w, rows, shift: i * 5 + 2 }))), { seed: 4108 }); tLive.blocks9 = B; }
+          streetHour(); } });
+        if (PR.dress && (tLive.pots || []).length) PR.dress(SG, tLive.pots.map((q, i) => [['ph_potted_plant_02', 'ph_potted_plant_04', 'ph_potted_plant_01'][i % 3], q.x, q.z > 9 ? 0.15 : 0, q.z, i * 2.1, { h: [0.86, 0.62, 1.0][i % 3] }]));      // (in the pots' own places)
+      }
+      function realCar(car, i) { const PR = ctx.props; if (!PR || !PR.dress || !(PR.has && PR.has('ph_cht'))) return; const f = 'ph_car' + ['sedan', 'mpv', 'hatch', 'compact', 'suv', 'van', 'wagon'][i % 7], q = PR.dress(car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(Q => { const L = (Q || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) PR.stood(m, { sun: [-3, 6, 8], gain: 0.8, env: 'ph_chtenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); PR.aside([car]); }); }
       buildStreetT();
       // (v22.3, L4-3: the street's own pots inside the way's reach have their column too — one stood at x 3.55 with none)
       for (const p of tLive.pots || []) if (Math.abs(p.x) < 4.3 && p.z > 0 && p.z < TWAY.z1) solidOnly(0.44, 1.0, 0.44, p.x, 0.5, p.z);

@@ -333,6 +333,35 @@
     "ph_biza",
     "ph_bizb"
    ]
+  },
+  {
+   "title": "Messy Bed",
+   "by": "thethieme",
+   "url": "https://sketchfab.com/3d-models/none-b49dc1778b0b430cabdbad327d6e2e0d",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_hisrm",
+    "ph_hisr4"
+   ]
+  },
+  {
+   "title": "Desk lamp",
+   "by": "KaramellGlass",
+   "url": "https://sketchfab.com/3d-models/none-7377ec591df04445a1aae370017aaa13",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_hisrm",
+    "ph_hisr4"
+   ]
+  },
+  {
+   "title": "laundry basket",
+   "by": "chanmagomed",
+   "url": "https://sketchfab.com/3d-models/none-2049ca95ca424b66a8e1948660c68b7e",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_hisrm"
+   ]
   }
  ],
  "own": [
@@ -363,7 +392,7 @@
   "ph_deck",
   "ph_burner",
   "ph_burnday",
-  "ph_mem1", "ph_court", "ph_own", "ph_own1", "ph_yard", "ph_yroom", "ph_e5flat"
+  "ph_mem1", "ph_court", "ph_own", "ph_own1", "ph_yard", "ph_yroom", "ph_e5flat", "ph_hisrm", "ph_hisr4"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",
