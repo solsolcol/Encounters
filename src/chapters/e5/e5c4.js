@@ -4756,7 +4756,7 @@
         for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
       }
       flush(hisG);
-      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { hours: true, light: ['ph_e5flata', 'ph_e5flatb'], shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
+      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { paints: { wall: [1.56, 1.65, 1.66], ceil: [0.34, 0.30, 0.27], outl: [0.42, 0.39, 0.33], out: [0.14, 0.12, 0.10], steel: [0.36, 0.40, 0.46], alu: [1.25, 1.35, 1.5] }, /* (held against his own, paint by paint, in his films and four ways round while one walks: tools/place/paintfit.sh, 2 Jan 2027; its light evened by tools/stage/evenlight.py) */ hours: true, light: ['ph_e5flata', 'ph_e5flatb'], shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
         with: () => [hisWas], then: (g, U) => { U.hour({ amb: FLATMORNING.amb, sun: FLATMORNING.sun, night: 0, lamps: 1 }); } });
     }
     /* the morning's light in his rooms, read off his own pictures of it (docs/V35.0-STANDARD.md): he is at home in this chapter at that hour alone */

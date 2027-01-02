@@ -3778,7 +3778,7 @@
       flush(streetG);
       /* THE ROW AS SUCH A ROW REALLY IS (1 Jan 2027, Chad's R363, R391, R392: "buildings, floor, wall, environments, objects, props"): the shophouses, the five-foot way, the road and the terrace across it, modelled from photographs of ours (masters/up/e5c1/row/row.py): arched windows under fanlights with louvred shutters, moulded pilasters with tiles set in them, eaves of clay on their brackets, painted
          signboards, roller shutters, the coffee shop half shut with its light on, the drain and its covers; its light followed once, at his hour. It stands where the old one stood, metre for metre; that stays behind it, undrawn. At her window at night it is as dim as a street is from a lit room */
-      if (ctx.props && ctx.props.place) ctx.props.place(streetG, 'ph_row', { light: ['ph_rowa', 'ph_rowb'], shade: 'ph_rows', env: 'ph_rowenv', film: 1.25, shine: 1, sun: [0, 1, 0], gain: 3, power: 0.0001, top: 2.2, lamp: 1, fog: false,
+      if (ctx.props && ctx.props.place) ctx.props.place(streetG, 'ph_row', { paints: { slat: [0.20, 0.27, 0.38], slat2: [0.14, 0.17, 0.26], five: [2.2, 2.1, 1.95] }, light: ['ph_rowa', 'ph_rowb'], shade: 'ph_rows', env: 'ph_rowenv', film: 1.25, shine: 1, sun: [0, 1, 0], gain: 3, power: 0.0001, top: 2.2, lamp: 1, fog: false,
         with: () => [...streetG.children.filter(o => o !== things.streetDoorPivot && !/^place:/.test(o.name)), ...STREETPOOLS.map(r => r.q)], then: (g, U) => { things.row = { g, U, top: U.top.value, k: 1 }; } });
     }
 
@@ -4120,7 +4120,7 @@
         for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
       }
       flush(hisG);
-      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { paints: { wall: [0.88, 0.86, 0.84], ceil: 0.62, box: 0.55, btile: 1.4, splash: 1.4, cab: 1.22 }      /* (paint by paint from his own pictures of these rooms: tools/place/paintfit.py, R360) */, light: ['ph_e5flata', 'ph_e5flatb'], night: ['ph_e5flatan', 'ph_e5flatbn'], nightTop: 2.0, shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
+      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { paints: { wall: [0.88, 0.86, 0.84], ceil: 0.62, box: [0.38, 0.36, 0.33], drape: [1.5, 1.65, 1.33], btile: 1.4, splash: 1.4, cab: 1.22 }      /* (paint by paint from his own pictures of these rooms: tools/place/paintfit.py, R360) */, light: ['ph_e5flata', 'ph_e5flatb'], night: ['ph_e5flatan', 'ph_e5flatbn'], nightTop: 2.0, shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
         with: () => [hisWas]      /* (his sun's long gold patches on the floor at dawn stay: laid aside with the rest, the morning of his endings had gone grey; found beside his own, 2 Jan 2027, R360) */, then: (g, U) => { things.flat = { U, k: '', tile: null }; g.traverse(q => { if (q.isMesh && q.name === 'place:tile' && !things.flat.tile) things.flat.tile = { m: q.material, c: q.material.color.clone() }; }); } });
     }
     /* how much of the sky's light and of the sun his rooms have at each of his hours: 11:52 pm and three in the morning by a high moon through the glass (sheets of their own, with the frames' shadows in them) and a little of the city's glow, ten past seven by the low sun (read off his own pictures, docs/V35.0-STANDARD.md) */

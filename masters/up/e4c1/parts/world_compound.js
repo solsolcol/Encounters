@@ -696,7 +696,7 @@
         for (const o of shell.children.slice()) if (!keep(o)) wasR.add(o);
         C.add(was); shell.add(wasR);
         if (ctx.props && ctx.props.place) { const how = { hours: true, sun: [-30, 9, 14], warm: YARDLIT.warm, gain: 1, power: YARDLIT.power, top: 1.9, who: 0.6, film: YARDLIT.film };
-          ctx.props.place(C, 'ph_yard', { ...how, paints: { earth: [1, 0.66, 0.47], track: [1, 0.66, 0.47] },      /* (HIS RED EARTH, 2 Jan 2027, R360: under a blue sky the modelled ground had gone mauve: brought to his own, 77 44 34 near the lens after the rain, by measure on his pictures) */ light: ['ph_yarda', 'ph_yardb'], shade: 'ph_yards', env: 'ph_yardenv', with: () => [was], then: (g, U) => { yardU.push(U); yardHour(true); U.follow = () => yardHour(); } });
+          ctx.props.place(C, 'ph_yard', { ...how, paints: { earth: [1, 0.66, 0.47], track: [1, 0.54, 0.31], verge: [0.58, 0.60, 0.25], asphalt: [0.30, 0.27, 0.20], grass: [0.82, 1.02, 0.35] },      /* (HIS RED EARTH, 2 Jan 2027, R360: under a blue sky the modelled ground had gone mauve: brought to his own, 77 44 34 near the lens after the rain, by measure on his pictures) */ light: ['ph_yarda', 'ph_yardb'], shade: 'ph_yards', env: 'ph_yardenv', with: () => [was], then: (g, U) => { yardU.push(U); yardHour(true); U.follow = () => yardHour(); } });
           ctx.props.place(shell, 'ph_yroom', { ...how, light: ['ph_yrooma'], shade: 'ph_yrooms', env: 'ph_yroomenv', with: () => [wasR], then: (g, U) => { yardU.push(U); yardHour(true); } }); } }
     }
     /* the modelled yard's hour: how much of each colour of the sky's light and of the sun stands now against the arrival (YARD0, the hour it was lit at), read off the chapter's own two lamps */

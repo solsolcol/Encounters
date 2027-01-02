@@ -8331,7 +8331,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       ["ph_monobloc", -3.31, 0.0, 4.48, 1.571, {"h": 0.82}, [0.409, 0.359, 0.306], [0.172, 0.151, 0.129]],
       ["ph_palmpot", -1.58, 0.0, 4.58, 0.7, {"h": 1.05}, [0.402, 0.345, 0.292], [0.169, 0.145, 0.123]]];
     const stays = (o) => { if (o.userData.stay || !o.visible || (o.material && o.material.visible === false) || /^(place:|dress:|props:)/.test(o.name)) return true; let k = false; o.traverse(q => { if (q.isSkinnedMesh || q.userData.stay) k = true; }); return k; };
-    const lit = { who: 0.62, film: FILM, shine: 16, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [[[-14.05, 0, -0.05], [14.05, 3.6, 5.05], [0, 1.5, 2.5]], [[-4.55, -0.05, -7.05], [4.55, 2.9, 0], [0, 1.45, -3.2]]] };
+    const lit = { paints: { ceil2: [0.38, 0.31, 0.26], rib: [0.52, 0.49, 0.52], gtile: [1.60, 1.80, 2.10], rooms: [1.35, 1.30, 1.80] }      /* (held against his own, paint by paint, in his films and four ways round while one walks: tools/place/paintfit.sh, 2 Jan 2027) */, who: 0.62, film: FILM, shine: 16, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [[[-14.05, 0, -0.05], [14.05, 3.6, 5.05], [0, 1.5, 2.5]], [[-4.55, -0.05, -7.05], [4.55, 2.9, 0], [0, 1.45, -3.2]]] };
     return P.place(H.mallG, KEY, { ...lit, light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, with: () => [...H.shell, ...H.mallG.children.filter(o => !stays(o))], then: () => {
       for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
     } });
@@ -8349,7 +8349,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       ["ph_palmpot", 9.51, 0.0, 14.15, 2.1, {"h": 1.3}, [1.668, 1.809, 1.89], [0.7, 0.76, 0.794]],
       ["ph_palmpot", 9.51, 0.0, 5.55, 1.0, {"h": 1.2}, [0.506, 0.469, 0.425], [0.213, 0.197, 0.178]]];
     const B = [[6.1, -0.05, 4.95], [9.9, 3.6, 15.05], [8, 1.5, 10]];
-    return P.place(H.mallG, KEY, { who: 0.62, film: FILM, shine: 5 /* (16, the corridor's, gave the whole bright street back in this floor: a white sheet from the doors to the lens, 1 Jan 2027) */, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [B, B], light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, then: () => {
+    return P.place(H.mallG, KEY, { paints: { gtile: [1.50, 1.65, 1.90], rooms: [1.35, 1.30, 1.80] }      /* (held against his own, paint by paint, in his films and four ways round while one walks: tools/place/paintfit.sh, 2 Jan 2027) */, who: 0.62, film: FILM, shine: 5 /* (16, the corridor's, gave the whole bright street back in this floor: a white sheet from the doors to the lens, 1 Jan 2027) */, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', boxes: [B, B], light: [KEY + 'a'], shade: KEY + 's', top: TOP, lamp: 1, then: () => {
       for (const T of THINGS) { const q = P.dress(H.mallG, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(L => { for (const m of (L || []).flat()) if (m) { m.userData.stay = 1; P.stood(m, { film: FILM, sun: [0, 1, 0], gain: GAIN, power: 0.0001, env: KEY + 'env', up: T[6].map(v => v * GAIN), low: T[7].map(v => v * GAIN), vis: 0 }); } }); }
     } });
   }

@@ -467,7 +467,7 @@
         areas: [{ x: [-0.46, 0.46], z: [-0.46, 0.48], n: 9800, h: 0.032, w: 0.0041, seg: 2, soft: 0.14 }, { x: [-0.95, 0.95], z: [-0.60, 1.30], n: 9600, h: 0.037, w: 0.0058, seg: 2, soft: 0.34, not: [-0.34, 0.34, -0.34, 0.36] }, { x: [-2.3, 2.6], z: [-1.1, 3.02], n: 12500, h: 0.040, w: 0.0095, seg: 1, soft: 0.8, not: [-0.62, 0.62, -0.28, 0.96] }, { x: [-5.5, 5.5], z: [-1.8, 3.04], n: 7200, h: 0.050, w: 0.0185, seg: 1, not: [-1.6, 1.8, -0.4, 2.3] }] }));
       lay(0, 'ph_1pk', { sun: [-2.0, 2.9, 15.0], gain: 0.95, power: 1.8, top: 1.8, lamp: 1 }, /^props:|^trees|^kite/);
       /* the landing: nothing but its own tube lights it */
-      lay(1, 'ph_1st', { sun: [0, 1, 0], gain: 0.74, power: 1.8, top: 1.7, lamp: 1 }, /^props:|^letterbox|^bicycle|^plant/);
+      lay(1, 'ph_1st', { paints: { floor: [0.62, 0.70, 0.78], step: [0.80, 0.87, 1.0] }, sun: [0, 1, 0], gain: 0.74, power: 1.8, top: 1.7, lamp: 1 }, /^props:|^letterbox|^bicycle|^plant/);
       for (const [k, x, y, z, r] of [['ph_shoerack', 0.60, 0.02, -2.90, 0], ['ph_slides', 1.24, 0.02, -2.50, 0.5]]) { const q = PR.dress(P2, [[k, x, y, z, r, { soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) { show(1, m); PR.stood(m, { sun: [0, 1, 0], gain: 0.95, power: 1.8, env: 'ph_1stenv', up: [0.30, 0.34, 0.31], low: [0.10, 0.115, 0.105], vis: 0 }); } }); }
       /* the playground: its own sky, block 464 of the same estate across the road, the set of slides the estates have */
       show(2, PR.dome(P3, { r: 54, y: 1.2, top: 0x5f8fc6, mid: 0xa3c2de, low: 0xdfe6e8, cloud: 0.9, way: 0.44, sky: 'ph_sky1', sun: [-6, 17, 8], lit: 0.96 }));
