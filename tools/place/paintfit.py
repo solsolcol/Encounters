@@ -31,6 +31,10 @@ for l in open(words, encoding='utf-8', errors='replace'):      # (see.mjs says t
 R = []
 for n, L in D.items():
     r = np.array([v[0] for v in L]); w = np.array([v[1] for v in L], float); o = np.exp(np.median(np.log(np.maximum(r, 1e-3)), 0)); s = np.exp(np.abs(np.log(np.maximum(r, 1e-3)) - np.log(o)).mean()); R.append((w.sum() * float(np.abs(np.log(o)).mean()), n, o, s, len(L), int(w.sum()), L))
+if '--each' in sys.argv:      # (one paint, moment by moment: a paint that is off alike in all is the paint's; one that is off in some is the light's)
+    for z, n, o, s, k, w, L in R:
+        if sys.argv[sys.argv.index('--each') + 1] in n: print(n[:44]); [print('   %-30s x %.2f %.2f %.2f  %4d squares' % (v[2], *v[0], v[1])) for v in sorted(L, key=lambda v: v[2])]
+    sys.exit()
 for z, n, o, s, k, w, L in sorted(R, reverse=True, key=lambda v: v[0])[:int(os.environ.get('TOP', 40))]:
     big = max(L, key=lambda v: v[1]); sc = lambda v: (np.clip(v, 0, 1) ** (1 / 2.2) * 255).round().astype(int).tolist()
     print('%-34s x %.2f %.2f %.2f   the moments differ by %.2f   %d moments, %d squares   e.g. %s ours %s his %s' % (n[:34], *o, s, k, w, big[2], sc(big[3]), sc(big[4])))

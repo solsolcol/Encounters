@@ -33,11 +33,12 @@ class Set:
             for j in range(J):
                 k = [(i / I, j / J), ((i + 1) / I, j / J), ((i + 1) / I, (j + 1) / J), (i / I, (j + 1) / J)]
                 s.chart(m, [at(*x) for x in k], [(0, 1, 2, 3)], [(x[0] * w, x[1] * h) for x in k], nn, None if U is None else [tu(*x) for x in k])
-    def box(s, m, x0, x1, y0, y1, z0, z1, f='fbudlr', b=0.0, mats=None):
+    def box(s, m, x0, x1, y0, y1, z0, z1, f='fbudlr', b=0.0, mats=None, but=''):
         """faces: f toward the viewer, b away, u up, d down, l, r. b: a cut edge, metres. mats: another paint for a face. AN EDGE IS CUT ONLY BETWEEN TWO FACES THAT ARE DRAWN (2 Jan 2027): a side stops short of its edge to leave room for the cut, and where the face beyond it is not drawn (a post standing on a floor, a slab under its planks, a case against a wall) nothing was
-        laid in that room: a slit as wide as the cut, and the floor beyond was seen through the post. There the side runs on to its full edge (tools/stage/lips.py closed them in the models already lit)"""
+        laid in that room: a slit as wide as the cut, and the floor beyond was seen through the post. There the side runs on to its full edge (tools/stage/lips.py closed them in the models already lit).
+        but: faces somebody else lays (planks on a table: they end where the cut begins): their cut edges are laid, they themselves are not"""
         x0, x1 = min(x0, x1), max(x0, x1); y0, y1 = min(y0, y1), max(y0, y1); z0, z1 = min(z0, z1), max(z0, z1); g = lambda k: (mats or {}).get(k, m)
-        B = lambda k: b if k in f or LIPS_OLD else 0.0; X0, X1, Y0, Y1, Z0, Z1 = x0 + B('l'), x1 - B('r'), y0 + B('d'), y1 - B('u'), z0 + B('b'), z1 - B('f')
+        B = lambda k: b if k in f or k in but or LIPS_OLD else 0.0; X0, X1, Y0, Y1, Z0, Z1 = x0 + B('l'), x1 - B('r'), y0 + B('d'), y1 - B('u'), z0 + B('b'), z1 - B('f')
         if 'f' in f: s.q(g('f'), (X0, Y0, z1), (X1, Y0, z1), (X1, Y1, z1), (X0, Y1, z1))
         if 'b' in f: s.q(g('b'), (X1, Y0, z0), (X0, Y0, z0), (X0, Y1, z0), (X1, Y1, z0))
         if 'u' in f: s.q(g('u'), (X0, y1, Z1), (X1, y1, Z1), (X1, y1, Z0), (X0, y1, Z0))
@@ -49,7 +50,7 @@ class Set:
                  ('fl', (x0, Y0, Z1), (X0, Y0, z1), (X0, Y1, z1), (x0, Y1, Z1)), ('fr', (X1, Y0, z1), (x1, Y0, Z1), (x1, Y1, Z1), (X1, Y1, z1)), ('bl', (X0, Y0, z0), (x0, Y0, Z0), (x0, Y1, Z0), (X0, Y1, z0)), ('br', (x1, Y0, Z0), (X1, Y0, z0), (X1, Y1, z0), (x1, Y1, Z0)),
                  ('lu', (x0, Y1, Z0), (x0, Y1, Z1), (X0, y1, Z1), (X0, y1, Z0)), ('ru', (x1, Y1, Z1), (x1, Y1, Z0), (X1, y1, Z0), (X1, y1, Z1)), ('ld', (X0, y0, Z0), (X0, y0, Z1), (x0, Y0, Z1), (x0, Y0, Z0)), ('rd', (X1, y0, Z1), (X1, y0, Z0), (x1, Y0, Z0), (x1, Y0, Z1))]
             for k, *p in E:
-                if k[0] in f and k[1] in f: s.q(g(k[0]), *p)
+                if (k[0] in f or k[0] in but) and (k[1] in f or k[1] in but) and (k[0] in f or k[1] in f): s.q(g(k[0] if k[0] in f else k[1]), *p)
     def lathe(s, m, at, axis, prof, n=20, arc=(0, 2 * math.pi), smooth=True):
         """a profile [(r, h), ...] turned about an axis through `at` ('x', 'y', 'z'): columns, rims, lamps. The outside is on the profile's right as h grows"""
         ax = {'x': (A([0, 1., 0]), A([0, 0, 1.]), A([1., 0, 0])), 'y': (A([0, 0, 1.]), A([1., 0, 0]), A([0, 1., 0])), 'z': (A([1., 0, 0]), A([0, 1., 0]), A([0, 0, 1.]))}[axis] if isinstance(axis, str) else axis
@@ -239,6 +240,7 @@ class Set:
             E = T.nodes.new('ShaderNodeEmission'); E.inputs[1].default_value = d.get('nlamp', 0) if os.environ.get('NIGHT') else d.get('lamp', d.get('glow', 1.0))      # (lamp: what it gives the room by day; nlamp: at night; glow: how bright it is drawn)
             if src: ln(src, E.inputs[0])
             else: E.inputs[0].default_value = col
+            if d.get('oneway') and not src: gm = T.nodes.new('ShaderNodeNewGeometry'); mu = T.nodes.new('ShaderNodeMath'); mu.operation = 'SUBTRACT'; mu.inputs[0].default_value = 1; vm = T.nodes.new('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = tuple(col)[:3]; T.links.new(gm.outputs['Backfacing'], mu.inputs[1]); T.links.new(mu.outputs[0], vm.inputs['Scale']); T.links.new(vm.outputs[0], E.inputs[0])      # (oneway: a lamp of light alone that shines only the way it looks: up at a ceiling, and nothing more on the floor. By its colour: how strong it is, is turned lamp by lamp in the bake)
             if d.get('thru') or d.get('gobo'):      # (thru: a far view that stops no sun: the light comes from beyond the card it is painted on; gobo: nothing one sees, only the sun is stopped by it: a light thrown back by two panes across a road)
                 Y = T.nodes.new('ShaderNodeLightPath'); X = T.nodes.new('ShaderNodeMixShader'); C0 = T.nodes.new('ShaderNodeBsdfTransparent'); ln(Y.outputs['Is Shadow Ray'], X.inputs[0]); ln(E.outputs[0], X.inputs[1 if d.get('thru') else 2]); ln(C0.outputs[0], X.inputs[2 if d.get('thru') else 1]); ln(X.outputs[0], T.nodes['Material Output'].inputs[0]); return m
             ln(E.outputs[0], T.nodes['Material Output'].inputs[0]); return m
