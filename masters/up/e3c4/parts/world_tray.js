@@ -135,13 +135,13 @@
         fr.position.set(0, TFRONT.head + 0.3, z); fr.rotation.y = ry; G.add(fr);
       }
       box(OW + 0.1, 0.04, 0.36, 0, TFRONT.head - 0.02, -0.05, mTeakDk, G, false);      // the header's timber lintel
-      box(OW, 0.05, 0.34, 0, 0.025, -0.02, M({ color: 0x8a8682, roughness: 0.7 }), G, false).userData.own9 = 1;   // the granite sill
+      box(OW, 0.05, 0.34, 0, 0.025, -0.02, M({ color: 0x8a8682, roughness: 0.7 }), G, false);   // the granite sill
       // the folding doors: four leaves each side, folded in a zigzag against the inside of each pier
       { const leafMat = M({ map: tTeak, color: 0x5a3a26, roughness: 0.5 }), panelMat = M({ map: tTeak2, color: 0x8a5a38, roughness: 0.55 });
         for (const s of [-1, 1]) {
           const x0 = s * (OW / 2 - 0.03);
           for (let i = 0; i < 4; i++) {
-            const g = new THREE.Group(); g.userData.w9 = 'all'; g.position.set(x0 - s * (i % 2 ? 0.16 : 0.0), 0, -0.22 - i * 0.07); g.rotation.y = s * (i % 2 ? -1.15 : 1.15); G.add(g);
+            const g = new THREE.Group(); g.position.set(x0 - s * (i % 2 ? 0.16 : 0.0), 0, -0.22 - i * 0.07); g.rotation.y = s * (i % 2 ? -1.15 : 1.15); G.add(g);
             box(0.035, 2.66, 0.42, 0, 1.36, 0.0, leafMat, g, false);
             for (const py of [0.75, 1.95]) box(0.04, 0.8, 0.3, 0, py, 0.0, panelMat, g, false);
             box(0.045, 0.06, 0.05, 0, 1.36, -0.16, mBrass, g, false);
@@ -160,7 +160,7 @@
       { const c = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.02, TWAY.z1 - TWAY.z0), M({ color: 0xd4cab8, roughness: 0.9, emissive: 0x4a4236 }));   // (the street's, buildStreetT)
         // (12 mm under the way's own line: the fascia over the shop's opening has its underside there, and the street's
         // ceilings either side 10 mm under it — v22.2, one plane each, so nothing flickers)
-        c.rotation.x = Math.PI / 2; c.position.set(0, TFRONT.way - 0.012, (TWAY.z0 + TWAY.z1) / 2); c.userData.own9 = 1; G.add(c); }
+        c.rotation.x = Math.PI / 2; c.position.set(0, TFRONT.way - 0.012, (TWAY.z0 + TWAY.z1) / 2); G.add(c); }
       // the shop's signboard: on the fascia over the five-foot way, to the street — and a second over the counter, inside
       { const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.69), M({ map: tSign, roughness: 0.4, metalness: 0.15 }));
         sg.position.set(0, 3.7, TWAY.z1 + 0.012); G.add(sg);
@@ -199,7 +199,7 @@
       const mBooks = [0x5a2a1a, 0x2a3a4a, 0x6a5a3a, 0x3a2a2a].map(c => M({ color: c, roughness: 0.85 }));
       const place = (y, zc, w, fn) => { let z = zc - w / 2 + 0.18; while (z < zc + w / 2 - 0.18) {   // (v22.3: 0.12 sank four jars 3–4 cm into the side panels)
         const used = fn(z, y); z += used + 0.06 + r() * 0.08; } };
-      const AG = new THREE.Group(); AG.userData.w9 = 'keep'; G.add(AG);                                    // merged by material once built
+      const AG = new THREE.Group(); G.add(AG);                                    // merged by material once built
       bays.forEach(([za, zb]) => {
         const w = za - zb, zc = (za + zb) / 2;
         SH.boards.slice(0, 5).forEach((y0, bi) => {
@@ -301,7 +301,7 @@
       });
       // his stool and the other, round teak seats on four legs
       for (const x of [TSTOOL.x - TX, TSTOOL.x - TX - 1.1]) {
-        const sg = new THREE.Group(); sg.userData.w9 = 'keep'; sg.position.set(x, 0, TSTOOL.z); G.add(sg);
+        const sg = new THREE.Group(); sg.position.set(x, 0, TSTOOL.z); G.add(sg);
         if (x === TSTOOL.x - TX) tLive.stool = sg;                                   // (an ending knocks it over)
         cyl(0.17, 0.17, 0.04, 0, TSEAT.y - 0.02, 0, mTeak, 18, sg);
         for (let l = 0; l < 4; l++) { const a = l * Math.PI / 2 + Math.PI / 4, lg = cyl(0.018, 0.022, TSEAT.y - 0.04, Math.cos(a) * 0.12, (TSEAT.y - 0.04) / 2, Math.sin(a) * 0.12, mTeakDk, 6, sg); lg.rotation.set(Math.sin(a) * 0.08, 0, -Math.cos(a) * 0.08); }
@@ -326,7 +326,7 @@
         box(0.008, 0.36, 0.004, 0, -0.18, 0, mBrass, pend, false);
         const bob = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.01, 22), mBrass); bob.rotation.x = Math.PI / 2; bob.position.y = -0.38; pend.add(bob);
         tLive.pend = pend; tLive.clockHands = { hG, mG }; }
-      { const al = new THREE.Group(); al.userData.w9 = 'altar'; al.position.set(TALTAR.x, 0, TALTAR.z); G.add(al);
+      { const al = new THREE.Group(); al.position.set(TALTAR.x, 0, TALTAR.z); G.add(al);
         boxT(TALTAR.w, TALTAR.h, TALTAR.d, 0, TALTAR.h / 2, 0, mRedLac, 0.8, al);
         box(TALTAR.w + 0.06, 0.04, TALTAR.d + 0.06, 0, TALTAR.h + 0.02, 0, mGilt, al, false);
         box(0.5, 0.18, 0.3, 0, TALTAR.h + 0.13, -0.05, mRedLac, al, false);            // the step the image sits on
@@ -355,7 +355,7 @@
           mats.push(sm.material); sm.position.set(TALTAR.x + (i - 1) * 0.02, TALTAR.h + 0.3, TALTAR.z + 0.12); sm.userData.ph = i / 3; G.add(sm); tLive.smoke.push(sm);
         }
         solids.push(hidBox(TALTAR.w, 1.2, TALTAR.d, TALTAR.x, 0.6, TALTAR.z, G)); }
-      { const st = new THREE.Group(); st.userData.w9 = 'all'; G.add(st);
+      { const st = new THREE.Group(); G.add(st);
         const n = TSTAIR.n, run = (TSTAIR.zFoot - TSTAIR.zTop) / n, rise = H / n, w = TSTAIR.x1 - TSTAIR.x0, xc = (TSTAIR.x0 + TSTAIR.x1) / 2;
         for (let i = 0; i < n; i++) {
           const z = TSTAIR.zFoot - (i + 0.5) * run, y = (i + 1) * rise;
@@ -370,7 +370,7 @@
         cyl(0.04, 0.04, 1.1, TSTAIR.x0 - 0.02, 0.55, TSTAIR.zFoot, mTeak, 8, st);         // the newel
         solids.push(hidBox(w + 0.05, 1.4, TSTAIR.zFoot - TSTAIR.zTop, xc, 0.7, (TSTAIR.zFoot + TSTAIR.zTop) / 2, G));
         // the dark opening it climbs into
-        const hole = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.6), M({ color: 0x0c0806, roughness: 1 })); hole.rotation.x = Math.PI / 2; hole.position.set(xc, H - 0.002, TSTAIR.zTop + 0.8); hole.userData.w9 = 'all'; G.add(hole); }
+        const hole = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.6), M({ color: 0x0c0806, roughness: 1 })); hole.rotation.x = Math.PI / 2; hole.position.set(xc, H - 0.002, TSTAIR.zTop + 0.8); G.add(hole); }
       { const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.51), M({ map: tCal, roughness: 0.85 })); cal.position.set(-0.7, 1.75, TSHOP.z0 + 0.012); G.add(cal); }
       // the owner's side of the counter: a low cabinet of stock in paper packets and a stool he never sits on
       boxT(1.6, 0.9, 0.4, -0.15, 0.45, TSHOP.z0 + 0.22, mTeakDk, 1.0);
@@ -391,12 +391,6 @@
         const pv = new THREE.Group(); pv.position.set(x, H, z); G.add(pv); pv.add(cord);
         const shade = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.12, 20, 1, true), mEnamel); shade.position.y = -(H - y) - 0.02; pv.add(shade);
         const inner = new THREE.Mesh(new THREE.ConeGeometry(0.168, 0.118, 20, 1, true), mEnamelIn); inner.position.copy(shade.position); pv.add(inner);
-        if (ctx.props && ctx.props.has && ctx.props.has('ph_tray')) { shade.visible = inner.visible = false;      /* (his own two cones are there all the same, out of sight) */
-        /* (2 Jan 2027, Chad's R346 "Many of them lack proper textures and details and geometry": a bare cone hung there; an enamel shade is spun: a rolled rim, a belly, a neck in its porcelain holder; as wide, as high and of the same green as it was) */
-        const spun = (L9, m) => { const q = new THREE.Mesh(new THREE.LatheGeometry(L9.map(([r9, h9]) => new THREE.Vector2(r9, h9)), 30), m); q.position.y = -(H - y) - 0.02; pv.add(q); return q; };
-        spun([[0.168, -0.0605], [0.1715, -0.0620], [0.1725, -0.0590], [0.1700, -0.0565], [0.1500, -0.0430], [0.1180, -0.0190], [0.0800, 0.0080], [0.0480, 0.0300], [0.0340, 0.0420], [0.0290, 0.0520], [0.0285, 0.0640], [0.0, 0.0640]], mEnamel);
-        spun([[0.0, 0.0600], [0.0270, 0.0500], [0.0460, 0.0280], [0.0780, 0.0055], [0.1160, -0.0215], [0.1480, -0.0455], [0.1680, -0.0600]].reverse(), mEnamelIn);
-        spun([[0.0205, 0.0630], [0.0205, 0.0960], [0.0165, 0.1040], [0.0080, 0.1120], [0.0045, 0.1180]], mWhiteW); spun([[0.0150, 0.0600], [0.0170, 0.0100], [0.0, 0.0095]].reverse(), mBrass); }
         const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), mBulb); bulb.position.y = -(H - y) - 0.06; pv.add(bulb);
         const pool = glowPlane(z > -5 ? 2.2 : 1.1, z > -5 ? 2.2 : 1.1, 0xffc070, z > -5 ? 0.1 : 0.16, x, z > -5 ? 0.012 : TCNT.top + 0.004, z > -5 ? z : TCNT.z, -Math.PI / 2);
         tLive.lamps.push({ pv, bulb, pool, ph: x * 1.7 + z });
@@ -746,17 +740,6 @@
       // (v22.3, L4-3: the street's own pots inside the way's reach have their column too — one stood at x 3.55 with none)
       for (const p of tLive.pots || []) if (Math.abs(p.x) < 4.3 && p.z > 0 && p.z < TWAY.z1) solidOnly(0.44, 1.0, 0.44, p.x, 0.5, p.z);
       mergeByMaterial(AG);
-      /* HIS ANTIQUE SHOP AS SUCH A SHOP REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454): masters/up/e3c4/shop/tray.py, on these very numbers and in these colours: pressed cement tiles in his own pattern, lime plaster, a dado of framed teak, the floor above on its joists, the stair's turned balusters, folded doors with their louvres, a carved and gilt fretwork, the counter, the
-         shelves, the altar cabinet, the clock's case. Its light was followed once for each of: the afternoon at the open front (the chapter's own hour turns it), the pendants, and the altar's bulb and candles. What stood for all this is laid aside, never taken out, and comes back if the file never lands; his porcelain, Chad's shelves and trays, the glass, the image, the clock's
-         face, hands and pendulum, the lamps, the fans, the stools stay his own */
-      { const P9 = ctx.props, K9 = 'ph_tray'; if (P9 && P9.place && P9.has && P9.has(K9)) { const TRAY9 = { day: 1, pend: [1.66, 2.24, 2.80], altar: 1.1 }, wood9 = new Set([mTiles, mPlaster, mTeak, mTeakDk, mCeilT, mFfw]), lac9 = new Set([mRedLac, mGilt]), v9 = new THREE.Vector3(), hemi9 = scene.children.find(o => o.isHemisphereLight), c9 = (k) => [k, k, k]; let D9 = null;      /* (his day is written down further on, in light.js: read when the shop lands, never here) */
-        P9.place(G, K9, { light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[TSHOP.x0, -0.01, TSHOP.z0], [TSHOP.x1, TSHOP.H, TSHOP.z1], [0, 1.5, -3.4]]],
-          with: () => { const L = []; G.updateMatrixWorld(true); const go = (o, how) => { const h = o.userData.w9 || how; if (h === 'keep' || /^(place|dress|fill|props):/.test(o.name)) return; if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !walls.includes(o) && !solids.includes(o)) { const m = o.material; v9.setFromMatrixPosition(o.matrixWorld); G.worldToLocal(v9);
-                const round = o.geometry.type === 'CylinderGeometry', inside = v9.x > -3.2 && v9.x < 3.2 && v9.z > -9.2 && v9.z < 2.25, stock = v9.z < -8.6 && v9.z > -9.4 && v9.x > -1.1 && v9.x < 0.8 && v9.y < 1.1, bed = m === mVelvet && !round && v9.y > 0.5;
-                if (h === 'all' || (inside && !round && wood9.has(m)) || (h === 'altar' && lac9.has(m)) || (inside && m.map === tFret) || (inside && o.userData.own9) || stock || bed || o === tLive.sun || o === tLive.shade || tLive.lamps.some(q => q.pool === o) || (tLive.glows.includes(o) && !round)) L.push(o); }
-              for (const q of o.children) go(q, h); }; for (const q of G.children) go(q, ''); return L; },
-          then: (g, U) => { let was = ''; U.follow = () => { D9 = D9 || new THREE.Color(T_DAY.hemi[0]); const F = TRAY9, k = hemi9 ? hemi9.intensity / T_DAY.hemi[2] : 1, d = hemi9 ? [hemi9.color.r / Math.max(0.02, D9.r), hemi9.color.g / Math.max(0.02, D9.g), hemi9.color.b / Math.max(0.02, D9.b)].map(v => Math.min(1.6, v * k) * F.day) : c9(F.day), sig = d.map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig; tLive.tray9 = U;
-            const P = [d, F.pend, c9(F.altar)]; U.lamps({ pages: [P, P], back: [d.map(v => 0.55 * v + 0.28), d.map(v => 0.45 * v + 0.30)], lit: { day: c9(0), pend: c9(1.2), altar: c9(F.altar) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
       tLive.built = true;
     }
     /* the tray shop, alive: its fans, its clock, its lamps, its smoke and its dust (wall time) */

@@ -80,8 +80,7 @@
       const fold = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.03, 0.078), bm); fold.position.set(0, -0.03, 0.002); fold.rotation.x = 0.22; bagG.add(fold); }
     const BAG_H = 0.225;                                                              // the fold's top over the bag's bottom
     const RMZ = -250;
-    const eRoom = new THREE.Group(); eRoom.position.set(0, 0, RMZ); eRoom.visible = false; eRoom.userData.w9 = 'keep'; worldT.add(eRoom);      // (his bedroom is no part of the shop: what the modelled shop lays aside never reaches in here. It had taken his lit page, his lamp, his mug and his clock, 2 Jan 2027)
-   
+    const eRoom = new THREE.Group(); eRoom.position.set(0, 0, RMZ); eRoom.visible = false; worldT.add(eRoom);
     const roomLive = { lamp: 1, glow: [], bulb: null, clockTex: null, clockC: null, clockX: null, clockShown: '', drawer: null, screen: null, analog: null };
     buildRoom();
     function buildRoom() {
