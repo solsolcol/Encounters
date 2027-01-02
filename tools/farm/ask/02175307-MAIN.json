@@ -1,0 +1,152 @@
+{
+ "id": "02175307-MAIN",
+ "by": "MAIN",
+ "commit": "dd6b5d3c71f97d96ba9f60f08fcdd8ad410910ec",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "lean ch1",
+   "run": "bash tools/place/leanfarm.sh ch1",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean ch2",
+   "run": "bash tools/place/leanfarm.sh ch2",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean ch3",
+   "run": "bash tools/place/leanfarm.sh ch3",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean ch4",
+   "run": "bash tools/place/leanfarm.sh ch4",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean ch5",
+   "run": "bash tools/place/leanfarm.sh ch5",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e2c1",
+   "run": "bash tools/place/leanfarm.sh e2c1",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e2c2",
+   "run": "bash tools/place/leanfarm.sh e2c2",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e2c3",
+   "run": "bash tools/place/leanfarm.sh e2c3",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e2c4",
+   "run": "bash tools/place/leanfarm.sh e2c4",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e2c5",
+   "run": "bash tools/place/leanfarm.sh e2c5",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e3c1",
+   "run": "bash tools/place/leanfarm.sh e3c1",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e3c2",
+   "run": "bash tools/place/leanfarm.sh e3c2",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e3c3",
+   "run": "bash tools/place/leanfarm.sh e3c3",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e3c4",
+   "run": "bash tools/place/leanfarm.sh e3c4",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e3c5",
+   "run": "bash tools/place/leanfarm.sh e3c5",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e4c1",
+   "run": "bash tools/place/leanfarm.sh e4c1",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e4c2",
+   "run": "bash tools/place/leanfarm.sh e4c2",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e4c3",
+   "run": "bash tools/place/leanfarm.sh e4c3",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e4c4",
+   "run": "bash tools/place/leanfarm.sh e4c4",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e4c5",
+   "run": "bash tools/place/leanfarm.sh e4c5",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e5c1",
+   "run": "bash tools/place/leanfarm.sh e5c1",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e5c2",
+   "run": "bash tools/place/leanfarm.sh e5c2",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e5c3",
+   "run": "bash tools/place/leanfarm.sh e5c3",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "lean e5c4",
+   "run": "bash tools/place/leanfarm.sh e5c4",
+   "mins": 58,
+   "want": "build browser"
+  }
+ ]
+}
