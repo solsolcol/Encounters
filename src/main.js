@@ -26940,7 +26940,7 @@ function tick(now = 0) {
   if (PADS.on) { if (PLACE.any) padLights(); else { PADS.on = false; padLights(); } }      // v35.0: as many lamps as ever, before the light layer numbers them
   if (PLACE.any) PLACE.sunlit(PROPS.sunny());      // v35.0 (seam 128): where the sun's own shade lies, the light layer's coarser one does not
   if (PLACE.any) PLACE.frame(renderer, (state === 'play' || state === 'cine') && !visionActive());              // v35.0 (seam 127): the place's own shade, for where the lens is
-  PROPS.frame();                             // v35.0 (seam 128): what a window gives back is the sky of this hour
+  PROPS.frame(visionActive() && vis.decl ? vis.r / vis.decl.rmax : 0);      // v35.0 (seam 128): what a window gives back is the sky of this hour
   if (LIGHT.any) LIGHT.lay(peopleAt(), visionActive());    // v35.0 (seam 121): and lit by the lamps where they stand (never while Spirit Vision is open: what it shows is not touched)
   visionFrame();
   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut

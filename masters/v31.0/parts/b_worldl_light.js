@@ -9,7 +9,7 @@
     const RLP = { on: true, gain: 1.0, knee: 0.12, spec: 0.55, pool: 0 };                         // the whole's strength; how soon a lamp's own bright spot is held; the shine's share; what stays of the painted pools the tubes and lamps had (they were the light until now)
     /* a place: its node in the file, its shift from where it was traced; `w` its white [r, g, b, how much of the lamps' own colour stays], `k` its strength, `keep` what stays of the old even light, `s` how much of the shine is given to it */
     const RLAT = {
-      r304: { n: 'room', d: [0, 0, 0],   w: [1.0, 0.82, 0.58, 0.55], k: 1.7, keep: 0.10, s: 1 }, r508: { n: 'room', d: [0, 0, -68], w: [1, 1, 1, 1], k: 1, keep: 0.10, s: 1 }, r214: { n: 'room', d: [200, 0, 0], w: [1, 1, 1, 1], k: 1, keep: 0.10, s: 1 },
+      r304: { n: 'room', d: [0, 0, 0],   w: [1.0, 0.82, 0.58, 0.55], k: 2.1, keep: 0.10, s: 1 }, r508: { n: 'room', d: [0, 0, -68], w: [1, 1, 1, 1], k: 1, keep: 0.10, s: 1 }, r214: { n: 'room', d: [200, 0, 0], w: [1, 1, 1, 1], k: 1, keep: 0.10, s: 1 },
       c3: { n: 'hall', d: [0, 0, 0], w: [1, 1, 1, 1], k: 1, keep: 0.17, s: 1 }, c5: { n: 'hall', d: [0, 0, -60], w: [1, 1, 1, 1], k: 1, keep: 0.17, s: 1 },      // (a sixth: with every tube out the near doors are just to be made out)
       car3: { n: 'car', d: [0, 0, 0], w: [1, 1, 1, 1], k: 1, keep: 0.10, s: 0.5 }, car5: { n: 'car', d: [0, 0, -60], w: [1, 1, 1, 1], k: 1, keep: 0.10, s: 0.5 }, carL: { n: 'carl', d: [0, 0, 0], w: [1, 1, 1, 1], k: 1, keep: 0.10, s: 0.5 },
       lob: { n: 'lobby', d: [0, 0, 0], w: [1.0, 0.82, 0.58, 0.55], k: 3.5, keep: 0.10, s: 0.7 } };
