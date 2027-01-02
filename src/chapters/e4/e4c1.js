@@ -3055,7 +3055,8 @@
         const barU = shop.bar ? P.stood(shop.bar, { film: X.film, sun: [0, 1, 0], power: 0.0001, env: K + 'env', vis: 0 }) : null; if (shop.curtain) P.aside(shop.curtain);
         let was = ''; const mm = new THREE.Matrix4(), at = (T, h) => { let i = 0; while (i < T.length - 1 && T[i + 1][0] <= h) i++; const a = T[i], b = T[Math.min(i + 1, T.length - 1)], k = b === a ? 0 : Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0]))); return a.slice(1).map((v, j) => v + (b[1 + j] - v) * k); };
         const hour = () => { const s = o.state(), h = hemi ? hemi.intensity : 1, sig = [s.led, s.ceil, s.night ? 1 : 0, s.u, h].map(v => (+v).toFixed(3)).join(); if (sig === was) return; was = sig;
-          const [e, r, gg, b, ml, nt, ld, cu] = at(X.hours, h), tone = [r * e, gg * e, b * e], c = (k, t) => [tone[0] * k * (t ? t[0] : 1), tone[1] * k * (t ? t[1] : 1), tone[2] * k * (t ? t[2] : 1)], N = [0.72, 0.86, 1.18], up = Math.pow(Math.max(0, Math.min(1, s.u)), 1.25), led = (0.02 + 0.98 * s.led) * ld, cl = 0.01 + 0.99 * s.ceil, day = s.night ? 0 : 1;
+          const [e, r, gg, b, ml, nt, ld, cu] = at(X.hours, h), tone = [r * e, gg * e, b * e], c = (k, t) => [tone[0] * k * (t ? t[0] : 1), tone[1] * k * (t ? t[1] : 1), tone[2] * k * (t ? t[2] : 1)], N = [0.72, 0.86, 1.18], up = Math.pow(Math.max(0, Math.min(1, s.u)), 1.25), day = s.night ? 0 : 1, led = (0.02 + 0.98 * s.led) * ld, cl = 0.01 + 0.99 * Math.max(s.ceil, day * 0.95 * up * (1 - s.led));      // (the morning that comes in under his shutter fills the shop before he has found the switch, as in his own picture of it)
+         
           const mIn = c((day ? ml * X.w[2] : nt * X.w[2]) * up, day ? null : N), L = c(led * X.w[0]), C = c(cl * X.w[1]), B = X.pageB, out = c((0.5 * led * X.w[0] + 0.5 * cl * X.w[1]) * B * (0.15 + 0.85 * up)), md = c(day * ml * X.w[2] * B), nn = c((s.night ? nt : 0) * X.w[3] * B, N);
           const avg = (led * X.w[0] * 0.45 + cl * X.w[1] * 0.35 + (day ? ml * X.w[2] : 0) * up * 0.2), zero = [0, 0, 0];
           U.lamps({ pages: [[L, C, mIn], [out, md, nn], [zero, zero, c((s.night ? nt : 0) * X.w[3] * X.pageC, N)]], back: [c(avg), c(day * ml * X.w[2] * 0.8 + (s.night ? nt * 0.12 : 0) + 0.06 * led * up, s.night ? N : null)],
@@ -3656,7 +3657,9 @@
       /* (1 Jan 2027) what the modelled shop stands for: all that was built here but his amulets and their price cards, what lies on his counter, the carton, the flowers, the cleaner's bucket, the shutter's own moving parts */
       { const keep9 = new Set([shop.ledger, shop.pen, shop.phone && shop.phone.g, shop.curtain, shop.bar, shop.spill, shop.lapOld]), on9 = (q) => q.position.y > 1.0455 && q.position.y < 1.4 && Math.abs(q.position.x) <= 1.5 && q.position.z > -1.9 && q.position.z < -1.2, small9 = (q) => { const g = q.geometry.parameters || {}; return q.geometry.type === 'PlaneGeometry' && g.width < 0.05 && g.height < 0.05; };
         const stay9 = (q) => keep9.has(q) || on9(q) || (q.material && q.material.visible === false) || (q.isInstancedMesh ? !((q.geometry.parameters || {}).radius < 0.01) : q.isMesh && small9(q)) || (q.isGroup && (q.position.x === 1.35 && q.position.z === 0.9 || q.userData.flowers9)) || (q.isMesh && q.position.x < -4.1 && q.position.x > -4.21 && q.position.z > 7.6 && q.position.z < 7.8);
-        ownShop(S0, { key: 'ph_own1', old: S0.children.filter(q => !stay9(q)), state: () => ({ led: shop.ledK, ceil: shop.ledK, night: false, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1, 1, 1, 1], pageB: 1, pageC: 1, hours: [[0.22, 1.25, 1, 1, 1, 1, 1, 1, 0.09], [0.51, 1.3, 1, 1, 1, 1, 1, 1, 0.14], [0.92, 1.2, 1, 1, 1, 1, 1, 1, 0.17], [0.96, 1.0, 1, 1, 1, 1, 1, 1, 0.2], [1.10, 1.42, 1, 1, 1, 1, 1, 1, 0.17]] } }); }
+        /* (2 Jan 2027, found in a picture: the still pieces of this world are joined after this (mergeStatic), and what had been named here to step aside was by then part of something else: his old shop stood inside the new one, its frames before the new frames, its walls flickering through. So what steps aside is gathered first and joined by itself, as the yard's is) */
+        const was9 = shop.was = new THREE.Group(); was9.name = 'shopWas'; was9.userData.dyn = true; for (const q of S0.children.filter(q => !stay9(q))) was9.add(q); S0.add(was9);
+        ownShop(S0, { key: 'ph_own1', old: [was9], state: () => ({ led: shop.ledK, ceil: shop.ledK, night: false, u: shop.u }), levels: { top: 2.4, film: 1.25, shine: 16, w: [1.3, 1.06, 1, 1], pageB: 1, pageC: 1, hours: [[0.22, 1.25, 1, 1, 1, 1, 1, 1, 0.09], [0.51, 1.3, 1, 1, 1, 1, 1, 1, 0.14], [0.92, 1.2, 1, 1, 1, 1, 1, 1, 0.17], [0.96, 1.0, 1, 1, 1, 1, 1, 1, 0.2], [1.10, 1.42, 1, 1, 1, 1, 1, 1, 0.17]] } }); }
     }
 
     /* ---------------------------------------------------- WORLD T · THE TAXI HOME (K1)
@@ -4684,6 +4687,7 @@
     mergeStatic(worldC, new Set([...walls, ...solids]));
     buildShop();
     buildTaxi();
+    if (shop.was) mergeStatic(shop.was, new Set([...walls, ...solids]));
     mergeStatic(worldS, new Set([...walls, ...solids]));
     mergeStatic(worldT, new Set([...walls, ...solids]));
 

@@ -14,6 +14,7 @@
 
    It is also cheap on purpose: primitives, no GLB, so under SwiftShader it
    costs a fraction of what the same walk costs in the void deck.          */
+import fs from 'node:fs';
 import { chromium } from 'playwright';
 import { LAUNCH, PAGE } from './testlib.mjs';
 import sharp from 'sharp';                                 // v27.0: the vision's hands read off the picture
@@ -6368,6 +6369,10 @@ const MUST = ['bootedFixture', 'noChapterAssets', 'blockersFromChapter', 'cardSh
 for (const k of MUST) if (out[k] !== true) errs.push(`ERR fixture promise broken: ${k}`);
 if (out.conductOnCard !== true) errs.push('ERR fixture promise broken: conductOnCard');
 for (const [k, v] of Object.entries(out.kit || {})) if (v !== true) errs.push(`ERR play kit promise broken: ${k}`);
+/* (2 Jan 2027: A QUESTION THAT WAS NEVER ASKED IS A NO. A copy of this test that had lost a hundred and seventy of its lines, twenty questions with them, ran for two hours of one night and was believed; what it did say was wrong because of what it had lost. Whoever adds a question raises the number; one that stands in this text and got no answer is named) */
+const ASKS = 605, TEXT = fs.readFileSync(new URL(import.meta.url), 'utf8'), WRITTEN = new Set([...TEXT.matchAll(/^\s*(K|out)\.(\w+) =/gm)].map(m => m[1] + '.' + m[2]));
+if (WRITTEN.size < ASKS) errs.push(`ERR this copy of the test asks ${WRITTEN.size} questions, not ${ASKS}: it has lost some of its lines`);
+for (const q of WRITTEN) { const [w, n] = q.split('.'); if (!((w === 'K' ? K : out)[n] !== undefined)) errs.push(`ERR never answered: ${q}`); }
 console.log('errors:', errs.length ? errs : 'none');
 await b.close();
 if (errs.length) process.exit(1);

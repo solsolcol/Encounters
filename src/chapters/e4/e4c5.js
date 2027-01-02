@@ -2099,7 +2099,7 @@
     /* HIS TEACHER'S RECEIVING ROOM, AS SUCH A ROOM REALLY IS (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R392 "Many chapters still look bad", R344): two and a half minutes of film in a white box with nothing in it. Modelled whole from photographs of old shophouses' upper floors (masters/up/e4c5/room3/room3.py): limewash on brick, pale
        boards with their gaps and nails, white joists under the floor above, a deep window with louvred shutters folded back and white bars, the shophouses across the road in it, a panelled door, a clock, the wires run on the wall, a woven mat. The window, the door, the table, the cushions, the empty altar shelf, the fan, the cabinet and the pictures stand where he had them; its light is the same window's, followed
        once, and what the panes across throw back falls on the same wall before the collector's face */
-    { const P3 = ctx.props; if (P3 && P3.place && P3.has && P3.has('ph_room3')) P3.place(world, 'ph_room3', { light: ['ph_room3a'], shade: 'ph_room3s', env: 'ph_room3env', sun: [4, 0.24, -0.95], warm: [1, 0.90, 0.74], gain: 1, power: 1.2, top: 1.9, film: 1.25, lamp: 1, fog: false, who: 0.62,
+    { const P3 = ctx.props; if (P3 && P3.place && P3.has && P3.has('ph_room3')) P3.place(world, 'ph_room3', { light: ['ph_room3a'], shade: 'ph_room3s', env: 'ph_room3env', sun: [4, 0.24, -0.95], warm: [1, 0.90, 0.74], gain: 1, power: 2.0, top: 1.9, film: 1.25, lamp: 1, fog: false, who: 0.62,
         with: () => [room3Was, ...world.children.filter(o => o.name === 'the receiving room\'s light')] }); }
 
     /* ================================================================ THE THINGS (masters/v28.0/props/RECORD.md: each one

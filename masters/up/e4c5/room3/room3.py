@@ -8,7 +8,7 @@ import os, sys, math, random
 D9 = os.path.dirname(os.path.abspath(__file__)); YARD = '/home/user/Encounters/masters/up/e4c1/yard/yard.py'; __file__ = YARD; src_ = open(YARD, encoding='utf-8').read(); exec(compile(src_[:src_.index('def ways(p):')], 'yard.py', 'exec'), globals()); __file__ = D9 + '/room3.py'
 X0, X1, Z0, Z1, H9 = -2.0, 2.0, 237.5, 242.5, 2.80; WZ0, WZ1, WY0, WY1 = 239.0, 241.0, .95, 2.15; DX0, DX1, DH = -1.6, -.75, 2.1; T9 = .30; R9 = random.Random(23)
 M.update(lime=scan('smoothplaster', '#ece8dd', 2.4, .92, .7, True, dirt=.14), limet=scan('smoothplaster', '#e4dfd2', 2.4, .92, .7, True, dirt=.2), **{'board%d' % i: scan('oak_veneer_01', c, 1.2, .52, .8, True, dirt=.3) for i, c in enumerate(('#cbbda4', '#c2b397', '#d2c6af'))}, groove=flat('#4a3f33', .95), whitew=P('#e3dfd4', .55, 1.6, dirt=.35), joist=P('#dedace', .6, 1.3, dirt=.4), shut=P('#aebfbd', .5, 1.2, dirt=.45), bars9=flat('#e6e4dc', .4), pvc=flat('#d9d6cb', .45, dirt=.3), sock=flat('#eeece4', .35),
-    brass=dict(col=tuple(lin('#b08d4a').tolist()), rough=.35, metal=.8), steel9=dict(col=(.55, .56, .57), rough=.35, metal=.8), pane=dict(col=(.62, .70, .72), rough=.06, kind='glass'), view=dict(tex=G + 'room3view.png', uv='cell', unlit=True, glow=1.15, lamp=22.0, seen=1.15, thru=1), skyv=dict(col=(.74, .84, .95), unlit=True, glow=1.3, lamp=70.0, seen=1.3, thru=1), gobo=dict(col=(0, 0, 0), unlit=True, glow=0, lamp=0, gobo=1), mat9=flat('#a98f5c', .9, dirt=.3), matr=flat('#8e3a2c', .9, dirt=.3), matg=flat('#4f6b45', .9, dirt=.3), clockf=flat('#f4f2ea', .4), black9=flat('#1d1c1a', .5))
+    brass=dict(col=tuple(lin('#b08d4a').tolist()), rough=.35, metal=.8), steel9=dict(col=(.55, .56, .57), rough=.35, metal=.8), pane=dict(col=(.62, .70, .72), rough=.06, kind='glass'), view=dict(tex=G + 'room3view.png', uv='cell', unlit=True, glow=1.15, lamp=22.0, seen=1.15, thru=1), skyv=dict(col=(.74, .84, .95), unlit=True, glow=1.3, lamp=70.0, seen=1.3, thru=1), gobo=dict(col=(0, 0, 0), unlit=True, glow=0, lamp=0, gobo=1), mat9=flat('#a98f5c', .9, dirt=.3), matr=flat('#84493a', .92, dirt=.35), matg=flat('#5f6b4c', .92, dirt=.35), teak9=dict(scan('oak_veneer_01', '#5d4330', 1.0, .5, .6, True, dirt=.3)), clockf=flat('#f4f2ea', .4), black9=flat('#1d1c1a', .5))
 def picture():
     """the row across, as our own street's upstairs window sees it, a little paler, as out of a dim room"""
     f = G + 'room3view.png'
@@ -41,15 +41,15 @@ def walls():
         for y0, y1 in ((.10, .58), (.66, 1.11)): n = 10; h = (y1 - y0) / n; [q('shut', (.075, y0 + i * h, .012), (L - .075, y0 + i * h, .012), (L - .075, y0 + (i + 1.05) * h, -.012), (.075, y0 + (i + 1.05) * h, -.012)) for i in range(n)]; [q('shut', (L - .075, y0 + i * h, .012), (.075, y0 + i * h, .012), (.075, y0 + (i + 1.05) * h, -.012), (L - .075, y0 + (i + 1.05) * h, -.012)) for i in range(n)]
         S.moved(n0, turn=(0, -14 * s, 0), at=(x1 + .03, WY0, z))
     # the door: four panels, its frame, a brass knob; the skirting; a picture rail
-    z = Z0; box('whitew', DX0 - .09, DX0, 0, DH + .09, z, z + .028, 'flru', b=.006); box('whitew', DX1, DX1 + .09, 0, DH + .09, z, z + .028, 'flru', b=.006); box('whitew', DX0, DX1, DH, DH + .09, z, z + .028, 'fdu', b=.006); w = (DX1 - DX0 - .03) / 2
+    z = Z0; box('teak9', DX0 - .09, DX0, 0, DH + .09, z, z + .028, 'flru', b=.006); box('teak9', DX1, DX1 + .09, 0, DH + .09, z, z + .028, 'flru', b=.006); box('teak9', DX0, DX1, DH, DH + .09, z, z + .028, 'fdu', b=.006); w = (DX1 - DX0 - .03) / 2
     reveal((DX0, 0, DX1, DH), .0, 'whitew') if 0 else None; dz = z - .05; box('whitew', DX0 + .006, DX1 - .006, .008, DH - .006, dz - .02, dz, 'f'); up('groove', DX0, DX1, dz - .02, z, .002)
     for a, b in ((DX0, z), (DX1, z)): q('whitew', *(((a, 0, dz), (a, 0, z), (a, DH, z), (a, DH, dz)) if a == DX0 else ((a, 0, z), (a, 0, dz), (a, DH, dz), (a, DH, z))))
     down('whitew', DX0, DX1, dz, z, DH)
     for i in range(2):
         for y0, y1 in ((.16, .92), (1.10, 1.96)): a = DX0 + .09 + i * ((DX1 - DX0 - .09) / 2); b = a + (DX1 - DX0) / 2 - .135; [box('whitew', *e, dz, dz + .010, 'fudlr', b=.003) for e in ((a, b, y0, y0 + .022), (a, b, y1 - .022, y1), (a, a + .022, y0 + .022, y1 - .022), (b - .022, b, y0 + .022, y1 - .022))]; box('whitew', a + .05, b - .05, y0 + .05, y1 - .05, dz, dz + .006, 'fudlr', b=.004)
     S.lathe('brass', (DX1 - .07, 1.0, dz), 'z', [(.026, 0), (.026, .004), (.010, .010), (.010, .035), (.024, .045), (.027, .058), (.018, .068), (.0, .070)], 14); [S.cyl('brass', (DX0 + .004, y - .04, z - .046), (DX0 + .004, y + .04, z - .046), .007, 8) for y in (.3, 1.8)]
-    for a, b in ((X0, DX0 - .09), (DX1 + .09, X1)): box('whitew', a, b, 0, .13, Z0, Z0 + .018, 'fu', b=.0); box('whitew', a, b, .13, .145, Z0, Z0 + .011, 'fu')
-    box('whitew', X0, X1, 0, .13, Z1 - .018, Z1, 'bu'); box('whitew', X0, X1, .13, .145, Z1 - .011, Z1, 'bu'); box('whitew', X0, X0 + .018, 0, .13, Z0, Z1, 'ru'); box('whitew', X0, X0 + .011, .13, .145, Z0, Z1, 'ru'); box('whitew', X1 - .018, X1, 0, .13, Z0, Z1, 'lu'); box('whitew', X1 - .011, X1, .13, .145, Z0, Z1, 'lu')
+    for a, b in ((X0, DX0 - .09), (DX1 + .09, X1)): box('teak9', a, b, 0, .10, Z0, Z0 + .018, 'fu', b=.0); box('teak9', a, b, .10, .112, Z0, Z0 + .011, 'fu')
+    box('teak9', X0, X1, 0, .10, Z1 - .018, Z1, 'bu'); box('teak9', X0, X1, .10, .112, Z1 - .011, Z1, 'bu'); box('teak9', X0, X0 + .018, 0, .10, Z0, Z1, 'ru'); box('teak9', X0, X0 + .011, .10, .112, Z0, Z1, 'ru'); box('teak9', X1 - .018, X1, 0, .10, Z0, Z1, 'lu'); box('teak9', X1 - .011, X1, .10, .112, Z0, Z1, 'lu')      # (his own: a skirting of brown wood, four inches)
     S.lm = o
 def ceiling():
     """the floor above, seen from under: its boards, the joists they lie on, all limed white long ago"""
@@ -79,7 +79,8 @@ def outside():
     S.page = 9; o = lm(.1); gx, k9 = 2.95, 4.95 / 4; W_ = lambda z, y: (gx, y + .24 * k9, z - .30 * (y - 1.2) - .95 * k9); ya, yb = .84, 1.86; Z9 = [(240.42, 240.96), (241.03, 241.50)]
     for a, b in ((236.0, Z9[0][0]), (Z9[0][1], Z9[1][0]), (Z9[1][1], 246.0)): q('gobo', W_(a, ya), W_(b, ya), W_(b, yb), W_(a, yb))
     for y0, y1 in ((-4.0, ya), (yb, 7.0)): q('gobo', W_(236.0, y0), W_(246.0, y0), W_(246.0, y1), W_(236.0, y1))
-    blob('black', 0, .17, 240.0, 1.2, .34, .70, 6.0); [blob('black', x, .06, z, .55, .12, .55, 4.0) for x, z in ((0, 240.78), (0, 239.20), (-1.23, 239.95))]; box('black', -2.0, -1.4, 0, 1.95, 241.35, 242.1, 'fbudlr')
+    blob('limet', 0, .17, 240.0, 1.16, .34, .66, 6.0); [blob('matr', x, .06, z, .52, .12, .52, 4.0) for x, z in ((0, 240.78), (0, 239.20), (-1.23, 239.95))]; box('teak9', -1.855, -1.505, .14, 1.94, 241.31, 242.13, 'fbudlr')      # (the cabinet as it stands, a hand from the wall, on its legs)
+   
     box('black', X0 - .3, X1 + T9, H9 + .2, H9 + .3, Z0 - .3, Z1 + .3, 'fbudlr'); box('black', X0 - .3, X0 - .02, 0, H9 + .3, Z0 - .3, Z1 + .3, 'l'); box('black', X0 - .3, X1 + T9, 0, H9 + .3, Z0 - .5, Z0 - .25, 'b'); box('black', X0 - .3, X1 + T9, 0, H9 + .3, Z1 + .02, Z1 + .3, 'f'); S.lm = o
 FILL = ((.40, .39, .37), 1.6); PAGES = 1; SUN = (4, .24, -.95); COL = (1, .90, .74); POW = 2.0; SKYK = 1.0; TOP = 1.9; OUT, KEY = 'room3', 'ph_room3'; ENV = [(0, 1.3, 239.6)]; ENVX = -.3; SIZES = {}
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz))
