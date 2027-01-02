@@ -1,0 +1,15 @@
+{
+ "id": "02105801-MAIN",
+ "by": "MAIN",
+ "commit": "2bc89213874800ade5083796d967838cbf92c3f9",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "build 311",
+   "run": "bash tools/farm/build.sh",
+   "mins": 30,
+   "want": "assets browser"
+  }
+ ]
+}
