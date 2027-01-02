@@ -2230,7 +2230,7 @@
         if (m === matWhite) return g.type === 'ExtrudeGeometry' || (Math.abs(d9.y - 2.7) < 0.01 && Math.abs(d9.x - 0.56) < 0.01) || (Math.abs(d9.y - 4.2) < 0.01 && Math.abs(c9.z - GATE.z) < 0.01) || (Math.abs(c9.z - GATE.z) < 0.01 && Math.abs(d9.y - 0.5) < 0.01 && d9.x > 1.2) || (g.type === 'CylinderGeometry' && Math.abs(c9.x - BODHI.x) < 0.01 && Math.abs(c9.z - BODHI.z) < 0.01 && Math.abs(d9.y - 0.55) < 0.01);
         return false; };
       for (const o of world.children) if (o.isMesh && o.visible && !o.isInstancedMesh && !Array.isArray(o.material) && flat(o)) was.push(o);
-      PR.place(world, 'ph_wcourt', { light: ['ph_wcourta', 'ph_wcourtb'], shade: 'ph_wcourts', env: 'ph_wcourtenv', ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => was }); } }
+      PR.place(world, 'ph_wcourt', { light: ['ph_wcourta', 'ph_wcourtb'], shade: 'ph_wcourts', env: 'ph_wcourtenv', paints: { yslab: [1.34, 1.13, 0.80], ypath: [1.58, 1.29, 0.96], ywhite: [1, 0.93, 0.80] }      /* (his own warm stone: held against his pictures, 2 Jan 2027) */, ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => was }); } }
 
     /* ------------------------------------------------------------ the zones */
     function mkZone(x, z) {

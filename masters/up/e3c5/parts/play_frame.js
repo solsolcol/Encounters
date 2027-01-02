@@ -8,6 +8,7 @@
       lookFrame(false);
       if (roomLive.fan) { roomLive.fanA = (roomLive.fanA + dt * 6.0 * roomLive.fanK) % (Math.PI * 2); roomLive.fan.rotation.y = roomLive.fanA; }
       if (roomLive.louvre) roomLive.louvre.rotation.x = 0.45 + 0.3 * Math.sin(now * 2 * Math.PI / 11);
+      if (roomLive.real) { const to = getState() === 'cine' ? 0 : 1, was = roomLive.playW == null ? to : roomLive.playW, w = was + Math.max(-dt / 1.2, Math.min(dt / 1.2, to - was)); if (w !== roomLive.playW) { roomLive.playW = w; roomLive.real(roomLive.lookK); } }      // (his room while it is walked in: world_room.js, playW)
       if (roomLive.pinwheel) roomLive.pinwheel.rotation.z += dt * 1.6 * roomLive.fanK;
       if (!roomLive.yantDone && kit && getState() === 'play') { roomLive.yantDone = true; yantPrint(); }
       smokeFrame(now);

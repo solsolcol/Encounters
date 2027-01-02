@@ -88,7 +88,7 @@ def furniture():
     if os.path.exists(DK + '/occ-koh.npz'): stand_occ(DK + '/occ-koh.npz')
 def build(): S.page = 0; court(); S.page = 1; rooms(); S.page = 0
 def outside(): furniture(); light(); S.page = 0
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.2; FILL = ((.030, .032, .040), 2.0); FILLTO = 'sky'; OUT, KEY = 'koh', 'ph_koh'; ENV = [(-8.5, 1.6, -11.0), (-9.4, 1.4, -2.6)]; ENVX = .2; LG = ['sky', 'court', 'pend', 'side']; SHARE = dict(a=(('sky',), ('court',), ('pend', 'side')), b=(('sky',), ('pend',), ('side', 'court')))
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.2; FILL = ((.030, .032, .040), 2.0); FILLTO = 'sky'; OUT, KEY = 'koh', 'ph_koh'; ENV = [(-8.5, 1.6, -11.0), (-9.4, 1.4, -2.6)]; ENVX = .2; SHAPE = {'court': (.10, .5)}; LG = ['sky', 'court', 'pend', 'side']; SHARE = dict(a=(('sky',), ('court',), ('pend', 'side')), b=(('sky',), ('pend',), ('side', 'court')))
 LEAN = dict(a=2048, b=2048, am=1024, bm=1024); SIZES = {k: (1024, 1024) for k in ('kohpave40.png', 'kohpath30.png', 'kohin60.png')}; SIZES['kohdado15.png'] = (512, 512)
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz)); C = dict(gate=at(-8.4, 1.62, -16.0, 0, .02, 1), back=at(-8.5, 1.62, -6.6, .1, .05, -1), up=at(-8.0, 1.5, -13.0, -.45, .75, .6), west=at(-5.6, 1.6, -12.0, -1, .03, .35), sit=at(-5.9, 1.5, -2.3, -1, -.06, -.45), dine=at(-7.4, 1.5, -3.4, -.8, -.08, 1), door=at(-9.6, 1.5, -2.0, .35, -.03, -1), table=at(-11.7, 1.45, -2.4, .5, -.14, 1))
 C = {**C, **{k + 'W': v for k, v in C.items()}}
