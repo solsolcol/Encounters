@@ -1,0 +1,15 @@
+{
+ "id": "02004433-MAIN",
+ "by": "MAIN",
+ "commit": "fbd31ad697f7ae034a12c9711cdf87cc84ddfb98",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "ways named ch2",
+   "run": "node -e 'const fs=require(\"fs\"),D=\"dist\";for(const f of fs.readdirSync(D+\"/assets\").filter(f=>/^game\\..*\\.js$/.test(f))){const s=fs.readFileSync(D+\"/assets/\"+f,\"utf8\");let k=0;const n=s.replace(/function ([\\w$]+)\\(([\\w$]+)\\)\\{let ([\\w$]+)=new ([\\w$]+)\\.Group;\\3\\.name=\"gaffer\";/g,(m,a,b,c,d)=>{k++;return \"function \"+a+\"(\"+b+\"){let \"+c+\"=new \"+d+\".Group;\"+c+\".name=\\\"gaffer:\\\"+(\"+b+\".name||\\\"\\\");\"});console.log(\"NAMED\",f,k);if(k)fs.writeFileSync(D+\"/assets/\"+f,n)}'; ENC_DIST=dist timeout 3000 node waystest.mjs ch2; echo WAYS_EXIT $?",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
