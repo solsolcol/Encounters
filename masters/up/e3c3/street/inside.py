@@ -32,7 +32,7 @@ def front(kind, name, how):
     w, y1 = 3.70, 2.72; down = how == 2 or EVE and not (kind == 'grocery' and name == 'mart')
     if not down: S.room(*(('mart', (0, 0, 1, 1)) if name == 'mart' else ('rooms', ROOM[kind][0])), 0, w, .0, y1, -.05, ROOM[kind][1])
     for s in (-1, 1): box('alu', s * w / 2 - .03, s * w / 2 + .03, 0, y1 + .06, -.08, .05, 'flr', b=.006)
-    box('alu', -w / 2, w / 2, y1, y1 + .07, -.08, .05, 'fud', b=.006); box('plaster', -2.0, 2.0, y1 + .07, CH, -.10, -.02, 'f'); box('black', -1.86, 1.86, y1 + .10, y1 + .80, -.02, .15, 'udlr', b=0); sign('signs', name, -1.86, 1.86, y1 + .10, y1 + .80, .152); box('alu', -1.89, 1.89, y1 + .07, y1 + .10, -.02, .165, 'fudlr', b=.004); box('alu', -1.89, 1.89, y1 + .80, y1 + .83, -.02, .165, 'fudlr', b=.004)
+    box('alu', -w / 2, w / 2, y1, y1 + .07, -.08, .05, 'fud', b=.006); box('plaster', -2.0, 2.0, y1 + .07, CH, -.10, -.02, 'f'); box('alu' if HALL else 'black', -1.86, 1.86, y1 + .10, y1 + .80, -.02, .15, 'udlr', b=0); sign('signs', name, -1.86, 1.86, y1 + .10, y1 + .80, .152); box('alu', -1.89, 1.89, y1 + .07, y1 + .10, -.02, .165, 'fudlr', b=.004); box('alu', -1.89, 1.89, y1 + .80, y1 + .83, -.02, .165, 'fudlr', b=.004)
     if down: q('shutter', (-w / 2, .05, -.02), (w / 2, .05, -.02), (w / 2, y1, -.02), (-w / 2, y1, -.02)); box('alu', -w / 2, w / 2, 0, .06, -.05, .02, 'fu', b=.004); [box('black', x - .03, x + .03, .30, .42, -.02, .0, 'fudlr', b=.004) for x in (-1.2, 1.2)]
     elif how == 1:
         for x in (-w / 2 + .95, -.02, w / 2 - .95): box('alu', x - .022, x + .022, .05, y1, -.05, .0, 'flrb', b=.004)
