@@ -1,0 +1,15 @@
+{
+ "id": "02005815-MAIN",
+ "by": "MAIN",
+ "commit": "302d72059ab8dc4d25461f3b724c59c8204e64df",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "against e4c3",
+   "run": "bash tools/farm/against.sh fbd31ad697f7ae034a12c9711cdf87cc84ddfb98 e4c3",
+   "mins": 90,
+   "want": "build browser"
+  }
+ ]
+}
