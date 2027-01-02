@@ -1,0 +1,15 @@
+{
+ "id": "02015854-MAIN",
+ "by": "MAIN",
+ "commit": "659a12fddd1f370a5a62e3067196ad9bb0323570",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "see e5c1 2",
+   "run": "PROVE=2 WALK=40 PART=2/3 SHOTS=$FARM_OUT/see_e5c1_2 SHOTN=6 node tools/gpu/unseen.mjs e5c1 2>&1 | tail -n 60; echo SEE_EXIT ${PIPESTATUS[0]} e5c1 2",
+   "mins": 75,
+   "want": "build browser"
+  }
+ ]
+}
