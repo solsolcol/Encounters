@@ -345,7 +345,7 @@
     }
 
     /* (how strong each of his four lamps lies on the modelled room, held against his own pictures of 26 December: masters/up/ch2/room/room2.py) */
-    const ROOM9 = { street: 2.2, altar: 2.0, hall: 1.45, living: 1.4 };
+    const ROOM9 = { street: 2.2, altar: 2.0, hall: 1.45, living: 1.4, tube: [1.05, 0.80, 0.66] };
     /* ------------------------------------------------------------ lighting */
     /* The sodium streetlight, well outside and low, so it comes through the
        louvres almost flat and lays the room out in bars. It is the only
@@ -1609,7 +1609,7 @@
           world.traverse(o => { if (!o.isMesh || !/^props:(cove|plate|trunk)\b/.test(o.name)) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); if (/^props:cove/.test(o.name) || v9.z > R.z + R.wall) L.push(o); });      /* (the cove is the room's own now; the switches, sockets and the trunking of the bedroom stay) */
           return L; },
         then: (g, U) => { let was = ''; const c = (k) => [k, k, k]; U.follow = () => { const s = street.intensity / S0, a = fireLight.intensity / 3.4, h = hallLight.intensity / 3.4, l = livingGlow.intensity / (LOW ? 0.5 : 0.8), sig = [s, a, h, l].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig; const F = ROOM9;
-            U.lamps({ pages: [[c(s * F.street), c(a * F.altar), c(h * F.hall)], [c(h * F.hall), c(l * F.living), c(s * F.street)]], back: [[0.5 * s * F.street + 0.3 * a * F.altar, 0.4 * s * F.street + 0.1 * a * F.altar, 0.25 * s * F.street + 0.06 * a * F.altar], c(0.8 * h * F.hall + 0.2 * l * F.living)], lit: { hall: c(Math.min(1, 0.02 + 0.98 * h)), street: c(0), altar: c(0), living: c(0) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+            U.lamps({ pages: [[c(s * F.street), c(a * F.altar), F.tube.map(v => v * h * F.hall)], [F.tube.map(v => v * h * F.hall), c(l * F.living), c(s * F.street)]], back: [[0.5 * s * F.street + 0.3 * a * F.altar, 0.4 * s * F.street + 0.1 * a * F.altar, 0.25 * s * F.street + 0.06 * a * F.altar], c(0.8 * h * F.hall + 0.2 * l * F.living)], lit: { hall: c(Math.min(1, 0.02 + 0.98 * h)), street: c(0), altar: c(0), living: c(0) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
 
     return (S = {
       world, noteTex, blockers: blockers(),

@@ -25,7 +25,7 @@ def stone2():
 
 ST2 = stone2()
 M.update(ter2=dict(tex=ST2, tile=(1.6, 1.6), rough=.22, envk=.55, dirt=.10), w2=scan('smoothplaster', '#98a0aa', 2.1, .84, .95, True, dirt=.14), w2h=scan('smoothplaster', '#98a0aa', 2.1, .84, .95, True, dirt=.14), c2=scan('smoothplaster', '#b6bdc5', 2.6, .92, .7, True, dirt=.05), c2h=scan('smoothplaster', '#b6bdc5', 2.6, .92, .7, True, dirt=.05), cov2=flat('#b6bdc5', .85), sk2=flat('#6b727e', .42, dirt=.2), fr2=flat('#c6c0b2', .38, dirt=.10),
-         sodl=lamp('#ffb267', 12000.0, 'street'), altl=lamp('#ff5a30', 8400.0, 'altar'), tubel=lamp('#ffd9a2', 210.0, 'hall', 1.0), livl=lamp('#ffc98e', 26.0, 'living')      # (each as strong where it falls as his own: 44 at the street's lamp, falling by 1.1; 3.4 at the candle, by 1.7; 3.4 at the passage's, by 1.6)
+         sodl=lamp('#ffb267', 12000.0, 'street'), sodg=lamp('#ffb267', 8.5, 'street'), altl=lamp('#ff5a30', 878.0, 'altar'), tubel=lamp('#ffd9a2', 210.0, 'hall', 1.0), livl=lamp('#ffc98e', 26.0, 'living')      # (each as strong where it falls as his own: 44 at the street's lamp, falling by 1.1; 3.4 at the candle, by 1.7; 3.4 at the passage's, by 1.6)
          , glas2=dict(col=(.3, .33, .36), rough=.2, gobo=1), night2=flat('#0a0c12', .95))
 S = Set(M, dens=60, cut=3.0); q, box = S.q, S.box
 
@@ -97,13 +97,15 @@ def outside():
     for i in range(9):
         y = WC + .09 + i * .125; n0 = len(S.C); box('glas2', WA + .04, WB - .04, -.0375, .0375, -.003, .003, 'fbudlr'); S.moved(n0, turn=(math.degrees(-.42), 0, 0), at=(0, y, N0 - .02))
     e, t = A([-.10 - .5, 3.0, -6.2], float), A([-.10 + .6, .3, 1.2], float); d = unit(t - e); r = unit(np.cross(d, A([0, 1, 0], float))); u = np.cross(r, d); k = .075; p = [e + r * a * k + u * b * k for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; p = [tuple(float(c) for c in v) for v in p]; q('sodl', *p); q('sodl', *p[::-1])
-    S.lathe('altl', (1.56, 1.80, 1.25), 'y', [(0, -.016), (.011, -.012), (.013, 0), (.008, .018), (0, .026)], 12); S.lathe('livl', (HA - .6, 1.55, HN + .9), 'y', [(0, -.11), (.09, -.07), (.11, 0), (.09, .07), (0, .11)], 14)
+    wz('sodg', -3.3, 3.1, .1, 6.2, -7.0, 1)      # (what a street of lamps and the lit corridors across it throw in through a window beside the one lamp's bars, soft and level: the wall by the door, the floor and the door's pale frame had nothing but the bars, and beside them his door, lit whole by his own lamp, stood alone: R457)
+    S.lathe('altl', (1.56, 1.80, 1.25), 'y', [(0, -.050), (.036, -.034), (.046, 0), (.036, .034), (0, .050)], 16);      # (as large as the red glass it burns in, so that the shade it throws is soft; its cabinet's roof is left out of the shade: his own picture has its glow on the ceiling)
+    S.lathe('livl', (HA - .6, 1.55, HN + .9), 'y', [(0, -.11), (.09, -.07), (.11, 0), (.09, .07), (0, .11)], 14)
     box('night2', -RX - .5, -RX - RW, -.2, RH + .2, -RZ - .1, RZ + .2, 'l'); box('night2', RX + RW, RX + .5, -.2, RH + .2, -RZ - .1, RZ + RW, 'r'); box('night2', HA, HB + .2, RH + .03, RH + .2, -RZ - .1, HF + .2, 'u'); box('night2', HA, HB + .2, -.2, -.03, -RZ - .1, HF + .2, 'd'); S.lm = o
     if os.path.exists(D2 + '/occ-ch2.npz'): stand_occ(D2 + '/occ-ch2.npz')
 
 
 # (FILL: the street lamp's own colour, thrown about the room by everything it falls on: Chad's R457, "Why zavier's room in ep 1 has surfaces that are totally black? Why is his room so dark?": no surface of it black. Held against his own pictures his walls lacked red light, not blue)
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = .8; FILL = ((.058, .040, .029), 1.5); FILLTO = 'street'; OUT, KEY = 'room2', 'ph_room2'; ENV = [(.35, 1.3, .1), (.9, 1.4, HN + .8)]; ENVX = .4; LG = ['street', 'altar', 'hall', 'living']; SHARE = dict(a=(('street',), ('altar',), ('hall', 'living')), b=(('hall',), ('living',), ('street', 'altar'))); SIZES = {'room2stone.png': (1024, 1024)}
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = .8; FILL = ((.045, .033, .028), 1.5); FILLTO = 'street'; OUT, KEY = 'room2', 'ph_room2'; ENV = [(.35, 1.3, .1), (.9, 1.4, HN + .8)]; ENVX = .4; LG = ['street', 'altar', 'hall', 'living']; SHARE = dict(a=(('street',), ('altar',), ('hall', 'living')), b=(('hall',), ('living',), ('street', 'altar'))); SIZES = {'room2stone.png': (1024, 1024)}
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz))
 C = dict(play=at(.45, 1.5, .55, -.75, -.10, -1), win=at(.9, 1.4, 1.6, -.5, -.05, -1), bed=at(.6, 1.35, .3, -1, -.15, -.35), door=at(-.7, 1.45, -1.2, .6, -.02, 1), hall=at(.95, 1.5, 1.2, .25, -.05, 1), up=at(.2, .6, .9, -.1, .9, -.7), pas=at(-1.6, 1.5, HN + .7, 1, -.05, .1), alt=at(-.9, 1.4, .1, 1, .05, .55))
 C = {**C, **{k + 'W': v for k, v in C.items()}}
