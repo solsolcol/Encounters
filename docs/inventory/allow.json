@@ -331,6 +331,42 @@
   {
    "what": "file gone: p52darrenh (p52darrenh.glb)",
    "his": "R242: \"you can add more things or new things or improve, enhance, refine, upgrade, but not delete or remove anything\": nobody seen: the body that would stand in for the boy should his own never land; the same man's body with a face that moves (p52darrenhf) is that stand-in now"
+  },
+  {
+   "what": "prop gone: Buffer 42 his flat, the next morning<e5c4: 3 -> 2",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 18 his flat, the next morning<e5c4: 2 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 906 his flat, the next morning<e5c4: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 366 his flat, the next morning<e5c4: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 150 his flat, the next morning<e5c4: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 66 his flat, the next morning<e5c4: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 78 his flat, the next morning<e5c4: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 1416 his flat, the next morning<e5c4: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
+  },
+  {
+   "what": "prop gone: Buffer 144 his flat, the next morning<e5c4: 2 -> 1",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: Marcus's flat and the blocks across it, modelled whole for chapter 1 (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks), stand here the next morning too; the merged boxes that stood for them are laid aside under them"
   }
  ],
  "e4c1": [
@@ -345,6 +381,314 @@
   {
    "what": "shots gone from ending D: 15 -> 14",
    "his": "R78 of docs/V33.0-E5C5-PLAN.md (\"The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner\") and R242 (\"improve, enhance, refine, upgrade\"): nothing is gone: it was never a cut: from the same eye the lens stood four degrees wider in one picture as they turn to walk on; it opens there now with the turn"
+  },
+  {
+   "what": "prop gone: Plane 4 -: 141 -> 108",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Box 24 -: 298 -> 231",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Cylinder 28 -: 10 -> 5",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Cylinder 40 -: 25 -> 4",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Capsule 90 -: 3 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Lathe 114 -: 2 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4pickup 112 -: 22 -> 19",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 96 merged<roomShell: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 30 merged<roomShell: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4pickup 72 merged<roomShell: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 76 merged<roomShell: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 12 merged<roomShell: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 360 merged<roomShell: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 8 merged<roomShell: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Lathe 65 -: 2 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Cylinder 64 -: 9 -> 8",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Sphere 30 many -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 36 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 8 merged: 5 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4pickup 560 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 200 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 744 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 808 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 46 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 40 merged: 2 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 120 merged: 6 -> 5",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 441 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4somdej 508 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 264 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 576 merged: 2 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 24 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 1488 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 1668 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 144 merged: 4 -> 2",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 32 merged: 6 -> 2",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 93 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 20 merged: 3 -> 2",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Cylinder 40 many -: 2 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Cylinder 34 -: 9 -> 8",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Sphere 42 many -: 6 -> 4",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Plane 18 -: 3 -> 2",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Sphere 42 -: 3 -> 2",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4pickup 192 merged: 2 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 336 merged: 2 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 1429 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 360 merged: 2 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 648 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4pickup 72 merged: 2 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 1057 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file filmlaptop 102 merged: 2 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 1554 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 108 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 804 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 36 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 642 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 1404 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 6 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 2586 -: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 260 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4banana 600 merged: 2 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 432 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4palm2far 2208 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 152 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 231 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 228 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 520 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 378 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 756 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 198 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 406 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: file e4pickup 288 merged: 2 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 957 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 248 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 1338 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 52 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 6816 merged: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 16 merged: 2 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Lersi Chin's yard, his own amulet shop and the ajahn's receiving room are modelled whole from photographs (masters/up/e4c1/yard, masters/up/e4c2/shop, masters/up/e4c1/samnak), each thing where his stood; what stood for it is laid aside and comes back if a file never lands"
   }
  ],
  "e4c2": [
@@ -703,6 +1047,108 @@
   {
    "what": "mother is seen 0 s in ending B where it was 11.5",
    "his": "R356 of docs/V33.0-E5C5-PLAN.md (\"The mother model needs to be replaced with a better one, i have never been satisfied with this mother model\"): nothing is gone: the new mother stands in the same group on the same marks for the same seconds (src/people/mum.mjs, asset e1mum); the one that stood here stays behind her and is shown where the new one's files do not come"
+  }
+ ],
+ "e5c1": [
+  {
+   "what": "prop gone: Buffer 42 his flat<e5c1: 2 -> 1",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 18 his flat<e5c1: 2 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 906 his flat<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 366 his flat<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 150 his flat<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 66 his flat<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 78 his flat<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 1416 his flat<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 144 his flat<e5c1: 2 -> 1",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 270 his city<e5c1: 2 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 30 his city<e5c1: 2 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 96 his city<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 216 his city<e5c1: 2 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 24 his city<e5c1: 3 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  },
+  {
+   "what": "prop gone: Buffer 3318 his city<e5c1: 1 -> 0",
+   "his": "his R391, R392, R344 (\"The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything\"): nothing is gone: the flat with its balcony and the blocks across it are modelled whole (masters/up/e5c1/flat/flat.py, masters/up/e5c1/blocks): what stood for the city across was merged boxes, and is laid aside under the real blocks"
+  }
+ ],
+ "e3c5": [
+  {
+   "what": "prop gone: Plane 4 -: 435 -> 434",
+   "his": "his R391, R392, R346: nothing is gone: his room is modelled whole (masters/up/e3c5/room/room.py), and one flat piece of the old stands under it, laid aside"
+  }
+ ],
+ "e4c5": [
+  {
+   "what": "prop gone: Buffer 3600 e4c5: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 6 e4c5: 17 -> 13",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 30 e4c5: 15 -> 14",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 3780 e4c5: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 90 e4c5: 3 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 48 e4c5: 3 -> 2",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 318 e4c5: 1 -> 0",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
+  },
+  {
+   "what": "prop gone: Buffer 150 e4c5: 2 -> 1",
+   "his": "his R391 (\"I still dont see a big enough visual upgrade you promised\"), R392 (\"Many chapters still look bad\"), R344 (\"The actual entire environment, buildings, interior, exterior\"): nothing is gone: Grandmaster Pho's upstairs room is modelled whole from photographs (masters/up/e4c5/room3/room3.py), each wall, window and cornice where his stood; what stood for them is laid aside under it, and is there again if that file never lands"
   }
  ]
 }

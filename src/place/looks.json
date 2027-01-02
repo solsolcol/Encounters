@@ -533,13 +533,12 @@
     "bodyShade": 0.55
    },
    "2": {
-    "name": "day",
-    "k": 1.2,
+    "name": "film",
+    "k": 0.6,
     "vignette": 0.12,
     "gain": 1.14,
     "key": 0.3,
-    "who": 0.68,
-    "bodyShade": 0.55
+    "who": 0.68
    }
   },
   "key": 0.3,
