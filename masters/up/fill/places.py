@@ -89,4 +89,4 @@ place('e4c5', (-9, 0, -3), put=[([7.2, 0.14, 0.36], [[-8.7, _y, -5.32, 0]], 'lbo
 # ---- (1 Jan 2027, Chad's R390: "so many screenshots just showing plain colour all over") THE WALLS ONE STANDS BEFORE, found by measure (every place turned right round in, tools/place/plain.py): the café's wall past the clock: what an old coffee shop keeps in frames; his room's wall by the door: a picture and the switches
 place('e5c2', (0, 0, 0), things=[('hanging_picture_frame_02', 2.488, 1.42, 1.86, -90, 0.56), ('hanging_picture_frame_03', 2.488, 1.52, 1.24, -90, 0.42), ('fancy_picture_frame_01', 2.488, 1.50, 2.46, -90, 0.40)])
 place('e3c5', (1.5, 0, 2.4), things=[('hanging_picture_frame_03', 1.588, 1.40, 1.50, -90, 0.46)], put=[([0.146, 0.086, 0.02], [[1.588, 1.22, 1.98, -1.5708]], 'plate', {'n': 2})])
-place('e4c5', (-7.6, 0, -5.0), things=[('fancy_picture_frame_01', -7.86, 1.50, -5.486, 0, 0.42)])
+place('e4c5', (-7.6, 0, -5.0), things=[('fancy_picture_frame_01', -7.44, 1.56, -5.486, 0, 0.42)])

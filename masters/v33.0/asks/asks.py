@@ -459,7 +459,7 @@ A = {
  453: [('No people added to the hall', 'done', 'None was, and none will be'), ('Said so at once', 'said', '')],
  454: [('Say that he is right, and what is missing', 'said', ''), ('A proper physical paint in every modelled place: roughness and metal from real sets, the room itself given back by how rough each part is', 'doing', ''), ('The same for his own surfaces, things and people in every chapter', 'doing', ''), ('Its cost on a phone measured, nothing made less for it', 'doing', '')],
  455: [('Answer him honestly', 'said', ''), ('The physical paint built before any other new look', 'doing', '')],
- 456: [('The eleven notes written down as known', 'done', 'run once, as allowed'), ("That chapter's gate green on the saved version", 'doing', ''), ('Build 311 live', 'doing', '')],
+ 456: [('The eleven notes written down as known', 'done', 'run once, as allowed'), ("That chapter's gate green on the saved version", 'done', 'the command ran once, with his yes'), ('Build 311 live', 'doing', '')],
  457: [('Say why some surfaces are black and the room so dark', 'doing', ''), ('No surface in his room wholly black, as bright as his own game', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),

@@ -675,7 +675,7 @@
         with: () => [hisWas], then: (g, U) => { U.hour({ amb: FLATMORNING.amb, sun: FLATMORNING.sun, night: 0, lamps: 1 }); } });
 //@@COPY 4053-4053 :: }
     /* the morning's light in his rooms, read off his own pictures of it (docs/V35.0-STANDARD.md): he is at home in this chapter at that hour alone */
-    const FLATMORNING = { amb: [1, 1, 1], sun: 1 };
+    const FLATMORNING = { amb: [0.70, 0.70, 0.70], sun: 0.70 };      // (the film's last picture of it: at one it stood a fifth brighter than his own, 2 Jan 2027)
 //@@COPY 4379-4522 :: /* ---------------------------------------------- HIS HOME's things
 
     /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):
