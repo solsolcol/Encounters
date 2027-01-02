@@ -345,7 +345,7 @@
     }
 
     /* (how strong each of his four lamps lies on the modelled room, held against his own pictures of 26 December: masters/up/ch2/room/room2.py) */
-    const ROOM9 = { street: 1.35, streetOut: 1.6, altar: 0.85, hallIn: 3.6, hall: 0.9, living: 1.6, tube: [1.02, 0.78, 0.60] };
+    const ROOM9 = { street: 1.35, streetOut: 1.6, altar: 1.15, hallIn: 3.6, hall: 0.9, living: 1.6, tube: [1.02, 0.78, 0.60] };
     /* ------------------------------------------------------------ lighting */
     /* The sodium streetlight, well outside and low, so it comes through the
        louvres almost flat and lays the room out in bars. It is the only
