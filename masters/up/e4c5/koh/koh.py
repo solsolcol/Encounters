@@ -15,6 +15,9 @@ S = Set(M, dens=54, cut=3.2); q, box = S.q, S.box
 a_, b_ = src_.index('def lm(k):'), src_.index('def living():'); helpers = src_[a_:b_].replace(src_[src_.index('X0, X1, Z0, Z1, H, TH = '):src_.index('up = lambda m')], ''); exec(compile(helpers, 'flat4.py', 'exec'), globals())
 CX0, CX1, CZ0, CZ1, TOPW, ST = -12.5, -4.5, -16.6, -5.8, 8.85, 2.95; GX, DA0, DA1, DHH = -8.5, -8.9, -8.1, 2.10; WA, WB = (-10.95, .85, -10.0, 2.10), (-7.0, .85, -6.05, 2.10); SW9 = [(-16.0, -14.8), (-12.4, -11.2), (-8.8, -7.6)]; UW9 = [(-10.45, -9.25), (-7.75, -6.55)]
 LX0, LX1, LZ0, LZ1, DX1, DZ1, HH = -12.3, -5.1, -5.5, -1.6, -8.5, 1.6, 2.70; TZ0, TZ1, TH9 = -4.7, -2.6, 2.15; VZ0, VZ1, VY0, VY1 = -.75, .75, .9, 2.1
+def band(*a, **k9):
+    """a band, a plinth or a coping runs in one piece, as it is cast: never cut into lengths (the inventory read the lengths as an empty space where his long side had been, 2 Jan 2027)"""
+    c9, S.cut = S.cut, 30.0; box('band', *a, **k9); S.cut = c9
 def hole_z(x, f, z0, z1, y0, y1, d=.10, sill=True):
     """a window's opening in a wall that runs along z: its reveals, and a sill of cast stone that stands out and falls outward"""
     a, b = sorted((x, x - f * d)); o = lm(.8); wz('cwall', a, b, y0, y1, z0, 1); wz('cwall', a, b, y0, y1, z1, -1); down('cwall', a, b, z0, z1, y1)
@@ -30,21 +33,21 @@ def court():
     for x, f in ((CX0, 1), (CX1, -1)):
         H9 = [(a, k * ST + .9, b, k * ST + 2.1) for k in (1, 2) for a, b in SW9] + ([(-9.1, 1.0, -7.7, 2.15)] if f > 0 else []); S.lm = 1.0; wallx('cwall', CZ0, CZ1, .8, 3.4, x, f, H9); S.lm = .55; wallx('cwall', CZ0, CZ1, 3.4, TOPW, x, f, H9)
         for a, y0, b, y1 in H9: S.lm = 1.0; hole_z(x, f, a, b, y0, y1)
-        S.lm = 1.0; wx('dado', CZ0 + .2, CZ1, .15, .8, x + f * .008, f); box('dado', *sorted((x, x + f * .012)), .792, .806, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.003); box('band', *sorted((x, x + f * .022)), 0, .155, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.006); S.lm = .6
-        for k in (1, 2): box('band', *sorted((x, x + f * .06)), k * ST - .13, k * ST + .09, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l') + 'f', b=.010)
-        box('band', *sorted((x - f * .2, x + f * .05)), TOPW, TOPW + .2, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l'), b=.015)
+        S.lm = 1.0; wx('dado', CZ0 + .2, CZ1, .15, .8, x + f * .008, f); box('dado', *sorted((x, x + f * .012)), .792, .806, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.003); band( *sorted((x, x + f * .022)), 0, .155, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.006); S.lm = .6
+        for k in (1, 2): band( *sorted((x, x + f * .06)), k * ST - .13, k * ST + .09, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l') + 'f', b=.010)
+        band( *sorted((x - f * .2, x + f * .05)), TOPW, TOPW + .2, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l'), b=.015)
     # the front of his house, and the two homes over it
     F9 = [WA, (DA0, 0, DA1, DHH), WB]; S.lm = 1.15; wallz('cwall', CX0, CX1, .8, 3.0, CZ1, -1, F9); S.lm = .6; wallz('cwall', CX0, CX1, 3.0, TOPW, CZ1, -1, [(a, k * ST + .9, b, k * ST + 2.1) for k in (1, 2) for a, b in UW9]); S.lm = 1.15
-    for a, b in ((CX0, DA0 - .06), (DA1 + .06, CX1)): wz('dado', a, b, .15, .8, CZ1 - .008, -1); box('dado', a, b, .792, .806, CZ1 - .012, CZ1, 'ub', b=.003); box('band', a, b, 0, .155, CZ1 - .022, CZ1, 'ub', b=.006)
+    for a, b in ((CX0, DA0 - .06), (DA1 + .06, CX1)): wz('dado', a, b, .15, .8, CZ1 - .008, -1); box('dado', a, b, .792, .806, CZ1 - .012, CZ1, 'ub', b=.003); band( a, b, 0, .155, CZ1 - .022, CZ1, 'ub', b=.006)
     for h in (WA, WB): hole_x(CZ1, -1, h[0], h[2], h[1], h[3], d=.103)
     for k in (1, 2):
-        S.lm = .6; box('band', CX0, CX1, k * ST - .13, k * ST + .09, CZ1 - .06, CZ1, 'udb', b=.010)
+        S.lm = .6; band( CX0, CX1, k * ST - .13, k * ST + .09, CZ1 - .06, CZ1, 'udb', b=.010)
         for a, b in UW9: hole_x(CZ1, -1, a, b, k * ST + .9, k * ST + 2.1)
-    box('band', CX0, CX1, TOPW, TOPW + .2, CZ1 - .05, CZ1 + .2, 'udb', b=.015)
+    band( CX0, CX1, TOPW, TOPW + .2, CZ1 - .05, CZ1 + .2, 'udb', b=.015)
     # the low front wall: inside face, top, its ends at the gate's posts; the walkway sees its other face
     S.lm = .9
     for a, b in ((CX0, GX - 1.05), (GX + 1.05, CX1)):
-        wz('cwall', a, b, .8, 1.5, CZ0 + .2, 1); wz('cwall', a, b, 0, 1.5, CZ0, -1); wz('dado', a, b, .15, .8, CZ0 + .208, 1); box('band', a, b, 0, .155, CZ0 + .2, CZ0 + .222, 'uf', b=.006); box('sill', a, b, 1.49, 1.56, CZ0 - .04, CZ0 + .24, 'udfblr', b=.014); wx('cwall', CZ0, CZ0 + .2, 0, 1.5, a if a > GX else b, -1 if a > GX else 1)
+        wz('cwall', a, b, .8, 1.5, CZ0 + .2, 1); wz('cwall', a, b, 0, 1.5, CZ0, -1); wz('dado', a, b, .15, .8, CZ0 + .208, 1); band( a, b, 0, .155, CZ0 + .2, CZ0 + .222, 'uf', b=.006); box('sill', a, b, 1.49, 1.56, CZ0 - .04, CZ0 + .24, 'udfblr', b=.014); wx('cwall', CZ0, CZ0 + .2, 0, 1.5, a if a > GX else b, -1 if a > GX else 1)
     # the drain along the west wall under its grating, the falls to it, a floor trap by the door
     S.lm = 1.2; gx0, gx1 = CX0 + .10, CX0 + .26
     up('dark', gx0, gx1, CZ0 + 1.9, CZ1 - .35, .002); [box('steel', *sorted((x, x + w)), .002, .010, CZ0 + 1.9, CZ1 - .35, 'ulr', b=.002) for x, w in ((gx0 - .012, .020), (gx1 - .008, .020))]

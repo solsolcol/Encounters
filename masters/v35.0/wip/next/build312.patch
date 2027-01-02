@@ -1,0 +1,748 @@
+diff --git a/masters/up/e2c1/parts/light.js b/masters/up/e2c1/parts/light.js
+index 7a9daa3a..37c7e5d8 100644
+--- a/masters/up/e2c1/parts/light.js
++++ b/masters/up/e2c1/parts/light.js
+@@ -84,4 +84,19 @@
+     const nbLight = new THREE.PointLight(0x9fb2d8, 0, 4.2, 1.8);
+     nbLight.position.set(HIS.x + 0.55, 2.3, 1.5);
+     scene.add(nbLight); owned.push(nbLight);
++    /* THE BUNK AND ITS WASHROOM, AS SUCH A BUNK REALLY IS (2 Jan 2027, Chad's R319, R344, R346, R391, R392, R454): masters/up/e2c1/bunk/bunk.py, on these very numbers and in these paints: ground stone poured in bays, gloss paint to the shoulder with its line, deep painted beams, conduit with its boxes, black window frames set into the wall's thickness, a
++       pressed steel door frame; the washroom tiled to the slab, louvres under it, screens with their edges in metal, a steel trough and its mirror. What his were is laid aside, never taken out; the beds, lockers, tables, lamps' fittings, fans, boards, doors and taps stay his. Its light was followed once for each lamp apart (the battens', the washroom's tube, what comes from
++       outside, the balcony's lamp), and the chapter's own numbers turn them on every frame */
++    const BUNK9 = { tubes: 1.7, day: [1, 0.95, 0.86], night: [0.090, 0.129, 0.248], cold: 0.075, balc: 1.4, block: 1.2 };
++    const nb9 = nbLight.clone();
++    function bunkReal() {
++      const P9 = ctx.props, K9 = 'ph_bunk'; if (!(P9 && P9.place && P9.has && P9.has(K9))) return; const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), his = new Set([matWall, matCeil, matFloor, matTile, matTileFloor, matFrame]), c = (k) => [k, k, k];
++      const inside = (o) => { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); return v9.x > -R.x - 0.3 && v9.x < R.x + 0.3 && v9.z > -R.z - 0.3 && v9.z < BLOCK.z1 + 0.3 && v9.y > -0.1 && v9.y < R.h + 0.2; };
++      P9.place(world, K9, { paints: { wall: [0.36, 0.32, 0.26], dado: [0.80, 0.74, 0.62], ceil: [0.60, 0.56, 0.50], beam: [0.60, 0.56, 0.50], terr: [1.40, 1.37, 1.31] }      /* (his walls are a darker, browner paint than such a block's today: held against his own pictures, four ways round) */, light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, fire: () => { if (!(nbLight.intensity > 0.01)) return showerLight; nb9.position.copy(nbLight.position); nb9.intensity = nbLight.intensity * 3.4; return nb9; }      /* (his little lamp by the beds of ending C, or the shower's. As strong as his own floor shows it: his polished stone gives a lamp back as a shine beside its light, which a worked-out floor has from its own lamps alone) */, boxes: [[[-R.x, -0.01, -R.z], [R.x, R.h, R.z], [0, 1.5, 0]], [[BLOCK.x0, -0.01, BLOCK.z0 + R.wall], [BLOCK.x1, R.h, BLOCK.z1], [-3.2, 1.5, 5.6]]],
++        with: () => { const L = []; world.updateMatrixWorld(true); world.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || /^(place|dress|fill):/.test(o.name)) return; const m = o.material, jamb = m && m.color && m.color.getHex() === 0x7f8a84; if ((his.has(m) || jamb || ['dado', 'post', 'conduit', 'plate', 'trunk'].includes(o.userData.piece)) && inside(o)) L.push(o); }); return L; },
++        then: (g, U) => { world.traverse(o => { if (o.isMesh && o.material === matGlass && Math.abs(o.position.x + R.x) < 0.05) o.position.x = -R.x - 0.082; });      /* (the panes stand in their frames, a hand's breadth into the wall) */
++          let was = ''; U.follow = () => { const F = BUNK9, t = lightK * F.tubes, d = 1 - winK, n = nightLight.intensity * F.cold, o = F.day.map((v, i) => v * d + F.night[i] * winK + n * [0.5, 0.58, 0.77][i]), b = balcLight.intensity / 5 * F.balc, k = blockBase > 0 ? F.block * Math.pow(blockBase / (LOW ? 12 : 8), 0.1) * blockLight.intensity / blockBase : 0      /* (the washroom's tube burns at a fifth by his night, and lights white tiles all the same: held against his own pictures of it; how it stutters is his) */, sig = [t, d, n, b, k].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
++            U.lamps({ pages: [[c(t), o, c(Math.max(b, 0.5 * k))], [c(k), c(t), o]], back: [o.map((v, i) => 0.85 * t + 0.4 * v + [0.05, 0.03, 0.02][i] * b + 0.015), c(0.85 * k + 0.05 * t + 0.01)], lit: {} }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } });
++    }
++    bunkReal();
+ 
+diff --git a/masters/up/e2c2/parts/world_night.js b/masters/up/e2c2/parts/world_night.js
+index f6083ddc..05d5d8d9 100644
+--- a/masters/up/e2c2/parts/world_night.js
++++ b/masters/up/e2c2/parts/world_night.js
+@@ -332,6 +332,17 @@
+     const nbLight = new THREE.PointLight(0x9fb2d8, 0, 4.2, 1.8); nbLight.position.set(HIS.x + 0.55, 2.3, 1.5); pocket.add(nbLight);
+     const balcLight = new THREE.PointLight(0xffb060, 0, 14, 1.5); balcLight.position.set(BALC.x1 - 0.4, 2.6, 0); pocket.add(balcLight);
+     const doorLight = blockLight;                        // the light under the door IS the block's tube
++    /* THE BUNK AND ITS WASHROOM, AS SUCH A BUNK REALLY IS (2 Jan 2027, Chad's R319, R344, R346, R391, R392, R454): masters/up/e2c1/bunk/bunk.py, on these very numbers and in these paints: ground stone poured in bays, gloss paint to the shoulder with its line, deep painted beams, conduit with its boxes, black window frames set into the wall's thickness, a
++       pressed steel door frame; the washroom tiled to the slab, louvres under it, screens with their edges in metal, a steel trough and its mirror. What his were is laid aside, never taken out; the beds, lockers, tables, lamps' fittings, fans, boards, doors and taps stay his. Its light was followed once for each lamp apart (the battens', the washroom's tube, what comes from
++       outside, the balcony's lamp), and the chapter's own numbers turn them on every frame */
++    const BUNK9 = { out: [0.025, 0.035, 0.062], cold: 0.05, balc: 1, block: 1 };
++    { const P9 = ctx.props, K9 = 'ph_bunk'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), his = new Set([pWall, pCeil, pFloor, pTile, pTileFloor, pFrame]), c = (k) => [k, k, k];
++      const inside = (o) => { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); pocket.worldToLocal(v9); return v9.x > -R.x - 0.3 && v9.x < R.x + 0.3 && v9.z > -R.z - 0.3 && v9.z < BLOCK.z1 + 0.3 && v9.y > -0.1 && v9.y < R.h + 0.2; };
++      P9.place(pocket, K9, { paints: { wall: [1.06, 1, 0.88] }      /* (his walls are a darker, browner paint than such a block's today: as in chapter 1's bunk) */, light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, fire: () => showerLight, boxes: [[[-R.x, -0.01, -R.z], [R.x, R.h, R.z], [0, 1.5, 0]], [[BLOCK.x0, -0.01, BLOCK.z0 + R.wall], [BLOCK.x1, R.h, BLOCK.z1], [-3.2, 1.5, 5.6]]],
++        with: () => { const L = []; pocket.updateMatrixWorld(true); pocket.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || /^(place|dress|fill):/.test(o.name)) return; const m = o.material, jamb = m && m.color && m.color.getHex() === 0x7f8a84; if ((his.has(m) || jamb || ['dado', 'post', 'conduit', 'plate', 'trunk'].includes(o.userData.piece)) && inside(o)) L.push(o); }); return L; },
++        then: (g, U) => { pocket.traverse(o => { if (o.isMesh && o.material === pGlass && Math.abs(o.position.x + R.x) < 0.05) o.position.x = -R.x - 0.082; });
++          let was = ''; U.follow = () => { const F = BUNK9, n = nightLight.intensity * F.cold, o = F.out.map((v, i) => v + n * [0.5, 0.58, 0.77][i]), b = balcLight.intensity / 5 * F.balc, k = blockLight.intensity / (LOW ? 12 : 8) * F.block, sig = [n, b, k].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
++            U.lamps({ pages: [[c(0), o, c(Math.max(b, 0.5 * k))], [c(k), c(0), o]], back: [o.map((v, i) => 0.4 * v + [0.05, 0.03, 0.02][i] * b + 0.015), c(0.85 * k + 0.01)], lit: {} }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+     let showerOn = false, blockFlicker = 0;
+     function setShowerFx(on) { showerOn = !!on; water.visible = streak.visible = puddle.visible = showerOn; showerLight.intensity = showerOn ? 2.4 : 0; }
+ 
+diff --git a/masters/up/e3c4/parts/endings.js b/masters/up/e3c4/parts/endings.js
+index bf8bbcf7..592d32fd 100644
+--- a/masters/up/e3c4/parts/endings.js
++++ b/masters/up/e3c4/parts/endings.js
+@@ -80,7 +80,7 @@
+       const fold = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.03, 0.078), bm); fold.position.set(0, -0.03, 0.002); fold.rotation.x = 0.22; bagG.add(fold); }
+     const BAG_H = 0.225;                                                              // the fold's top over the bag's bottom
+     const RMZ = -250;
+-    const eRoom = new THREE.Group(); eRoom.position.set(0, 0, RMZ); eRoom.visible = false; worldT.add(eRoom);
++    const eRoom = new THREE.Group(); eRoom.position.set(0, 0, RMZ); eRoom.visible = false; eRoom.userData.w9 = 'keep'; worldT.add(eRoom);      // (his bedroom is no part of the shop: what the modelled shop lays aside never reaches in here. It had taken his lit page, his lamp, his mug and his clock, 2 Jan 2027)
+     const roomLive = { lamp: 1, glow: [], bulb: null, clockTex: null, clockC: null, clockX: null, clockShown: '', drawer: null, screen: null, analog: null };
+     buildRoom();
+     function buildRoom() {
+diff --git a/masters/up/e3c4/parts/world_tray.js b/masters/up/e3c4/parts/world_tray.js
+index 7ec62190..770a2753 100644
+--- a/masters/up/e3c4/parts/world_tray.js
++++ b/masters/up/e3c4/parts/world_tray.js
+@@ -135,13 +135,13 @@
+         fr.position.set(0, TFRONT.head + 0.3, z); fr.rotation.y = ry; G.add(fr);
+       }
+       box(OW + 0.1, 0.04, 0.36, 0, TFRONT.head - 0.02, -0.05, mTeakDk, G, false);      // the header's timber lintel
+-      box(OW, 0.05, 0.34, 0, 0.025, -0.02, M({ color: 0x8a8682, roughness: 0.7 }), G, false);   // the granite sill
++      box(OW, 0.05, 0.34, 0, 0.025, -0.02, M({ color: 0x8a8682, roughness: 0.7 }), G, false).userData.own9 = 1;   // the granite sill
+       // the folding doors: four leaves each side, folded in a zigzag against the inside of each pier
+       { const leafMat = M({ map: tTeak, color: 0x5a3a26, roughness: 0.5 }), panelMat = M({ map: tTeak2, color: 0x8a5a38, roughness: 0.55 });
+         for (const s of [-1, 1]) {
+           const x0 = s * (OW / 2 - 0.03);
+           for (let i = 0; i < 4; i++) {
+-            const g = new THREE.Group(); g.position.set(x0 - s * (i % 2 ? 0.16 : 0.0), 0, -0.22 - i * 0.07); g.rotation.y = s * (i % 2 ? -1.15 : 1.15); G.add(g);
++            const g = new THREE.Group(); g.userData.w9 = 'all'; g.position.set(x0 - s * (i % 2 ? 0.16 : 0.0), 0, -0.22 - i * 0.07); g.rotation.y = s * (i % 2 ? -1.15 : 1.15); G.add(g);
+             box(0.035, 2.66, 0.42, 0, 1.36, 0.0, leafMat, g, false);
+             for (const py of [0.75, 1.95]) box(0.04, 0.8, 0.3, 0, py, 0.0, panelMat, g, false);
+             box(0.045, 0.06, 0.05, 0, 1.36, -0.16, mBrass, g, false);
+@@ -160,7 +160,7 @@
+       { const c = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.02, TWAY.z1 - TWAY.z0), M({ color: 0xd4cab8, roughness: 0.9, emissive: 0x4a4236 }));   // (the street's, buildStreetT)
+         // (12 mm under the way's own line: the fascia over the shop's opening has its underside there, and the street's
+         // ceilings either side 10 mm under it — v22.2, one plane each, so nothing flickers)
+-        c.rotation.x = Math.PI / 2; c.position.set(0, TFRONT.way - 0.012, (TWAY.z0 + TWAY.z1) / 2); G.add(c); }
++        c.rotation.x = Math.PI / 2; c.position.set(0, TFRONT.way - 0.012, (TWAY.z0 + TWAY.z1) / 2); c.userData.own9 = 1; G.add(c); }
+       // the shop's signboard: on the fascia over the five-foot way, to the street — and a second over the counter, inside
+       { const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.69), M({ map: tSign, roughness: 0.4, metalness: 0.15 }));
+         sg.position.set(0, 3.7, TWAY.z1 + 0.012); G.add(sg);
+@@ -199,7 +199,7 @@
+       const mBooks = [0x5a2a1a, 0x2a3a4a, 0x6a5a3a, 0x3a2a2a].map(c => M({ color: c, roughness: 0.85 }));
+       const place = (y, zc, w, fn) => { let z = zc - w / 2 + 0.18; while (z < zc + w / 2 - 0.18) {   // (v22.3: 0.12 sank four jars 3–4 cm into the side panels)
+         const used = fn(z, y); z += used + 0.06 + r() * 0.08; } };
+-      const AG = new THREE.Group(); G.add(AG);                                    // merged by material once built
++      const AG = new THREE.Group(); AG.userData.w9 = 'keep'; G.add(AG);                                    // merged by material once built
+       bays.forEach(([za, zb]) => {
+         const w = za - zb, zc = (za + zb) / 2;
+         SH.boards.slice(0, 5).forEach((y0, bi) => {
+@@ -301,7 +301,7 @@
+       });
+       // his stool and the other, round teak seats on four legs
+       for (const x of [TSTOOL.x - TX, TSTOOL.x - TX - 1.1]) {
+-        const sg = new THREE.Group(); sg.position.set(x, 0, TSTOOL.z); G.add(sg);
++        const sg = new THREE.Group(); sg.userData.w9 = 'keep'; sg.position.set(x, 0, TSTOOL.z); G.add(sg);
+         if (x === TSTOOL.x - TX) tLive.stool = sg;                                   // (an ending knocks it over)
+         cyl(0.17, 0.17, 0.04, 0, TSEAT.y - 0.02, 0, mTeak, 18, sg);
+         for (let l = 0; l < 4; l++) { const a = l * Math.PI / 2 + Math.PI / 4, lg = cyl(0.018, 0.022, TSEAT.y - 0.04, Math.cos(a) * 0.12, (TSEAT.y - 0.04) / 2, Math.sin(a) * 0.12, mTeakDk, 6, sg); lg.rotation.set(Math.sin(a) * 0.08, 0, -Math.cos(a) * 0.08); }
+@@ -326,7 +326,7 @@
+         box(0.008, 0.36, 0.004, 0, -0.18, 0, mBrass, pend, false);
+         const bob = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.01, 22), mBrass); bob.rotation.x = Math.PI / 2; bob.position.y = -0.38; pend.add(bob);
+         tLive.pend = pend; tLive.clockHands = { hG, mG }; }
+-      { const al = new THREE.Group(); al.position.set(TALTAR.x, 0, TALTAR.z); G.add(al);
++      { const al = new THREE.Group(); al.userData.w9 = 'altar'; al.position.set(TALTAR.x, 0, TALTAR.z); G.add(al);
+         boxT(TALTAR.w, TALTAR.h, TALTAR.d, 0, TALTAR.h / 2, 0, mRedLac, 0.8, al);
+         box(TALTAR.w + 0.06, 0.04, TALTAR.d + 0.06, 0, TALTAR.h + 0.02, 0, mGilt, al, false);
+         box(0.5, 0.18, 0.3, 0, TALTAR.h + 0.13, -0.05, mRedLac, al, false);            // the step the image sits on
+@@ -355,7 +355,7 @@
+           mats.push(sm.material); sm.position.set(TALTAR.x + (i - 1) * 0.02, TALTAR.h + 0.3, TALTAR.z + 0.12); sm.userData.ph = i / 3; G.add(sm); tLive.smoke.push(sm);
+         }
+         solids.push(hidBox(TALTAR.w, 1.2, TALTAR.d, TALTAR.x, 0.6, TALTAR.z, G)); }
+-      { const st = new THREE.Group(); G.add(st);
++      { const st = new THREE.Group(); st.userData.w9 = 'all'; G.add(st);
+         const n = TSTAIR.n, run = (TSTAIR.zFoot - TSTAIR.zTop) / n, rise = H / n, w = TSTAIR.x1 - TSTAIR.x0, xc = (TSTAIR.x0 + TSTAIR.x1) / 2;
+         for (let i = 0; i < n; i++) {
+           const z = TSTAIR.zFoot - (i + 0.5) * run, y = (i + 1) * rise;
+@@ -370,7 +370,7 @@
+         cyl(0.04, 0.04, 1.1, TSTAIR.x0 - 0.02, 0.55, TSTAIR.zFoot, mTeak, 8, st);         // the newel
+         solids.push(hidBox(w + 0.05, 1.4, TSTAIR.zFoot - TSTAIR.zTop, xc, 0.7, (TSTAIR.zFoot + TSTAIR.zTop) / 2, G));
+         // the dark opening it climbs into
+-        const hole = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.6), M({ color: 0x0c0806, roughness: 1 })); hole.rotation.x = Math.PI / 2; hole.position.set(xc, H - 0.002, TSTAIR.zTop + 0.8); G.add(hole); }
++        const hole = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.6), M({ color: 0x0c0806, roughness: 1 })); hole.rotation.x = Math.PI / 2; hole.position.set(xc, H - 0.002, TSTAIR.zTop + 0.8); hole.userData.w9 = 'all'; G.add(hole); }
+       { const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.51), M({ map: tCal, roughness: 0.85 })); cal.position.set(-0.7, 1.75, TSHOP.z0 + 0.012); G.add(cal); }
+       // the owner's side of the counter: a low cabinet of stock in paper packets and a stool he never sits on
+       boxT(1.6, 0.9, 0.4, -0.15, 0.45, TSHOP.z0 + 0.22, mTeakDk, 1.0);
+@@ -391,6 +391,12 @@
+         const pv = new THREE.Group(); pv.position.set(x, H, z); G.add(pv); pv.add(cord);
+         const shade = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.12, 20, 1, true), mEnamel); shade.position.y = -(H - y) - 0.02; pv.add(shade);
+         const inner = new THREE.Mesh(new THREE.ConeGeometry(0.168, 0.118, 20, 1, true), mEnamelIn); inner.position.copy(shade.position); pv.add(inner);
++        if (ctx.props && ctx.props.has && ctx.props.has('ph_tray')) { shade.visible = inner.visible = false;      /* (his own two cones are there all the same, out of sight) */
++        /* (2 Jan 2027, Chad's R346 "Many of them lack proper textures and details and geometry": a bare cone hung there; an enamel shade is spun: a rolled rim, a belly, a neck in its porcelain holder; as wide, as high and of the same green as it was) */
++        const spun = (L9, m) => { const q = new THREE.Mesh(new THREE.LatheGeometry(L9.map(([r9, h9]) => new THREE.Vector2(r9, h9)), 30), m); q.position.y = -(H - y) - 0.02; pv.add(q); return q; };
++        spun([[0.168, -0.0605], [0.1715, -0.0620], [0.1725, -0.0590], [0.1700, -0.0565], [0.1500, -0.0430], [0.1180, -0.0190], [0.0800, 0.0080], [0.0480, 0.0300], [0.0340, 0.0420], [0.0290, 0.0520], [0.0285, 0.0640], [0.0, 0.0640]], mEnamel);
++        spun([[0.0, 0.0600], [0.0270, 0.0500], [0.0460, 0.0280], [0.0780, 0.0055], [0.1160, -0.0215], [0.1480, -0.0455], [0.1680, -0.0600]].reverse(), mEnamelIn);
++        spun([[0.0205, 0.0630], [0.0205, 0.0960], [0.0165, 0.1040], [0.0080, 0.1120], [0.0045, 0.1180]], mWhiteW); spun([[0.0150, 0.0600], [0.0170, 0.0100], [0.0, 0.0095]].reverse(), mBrass); }
+         const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), mBulb); bulb.position.y = -(H - y) - 0.06; pv.add(bulb);
+         const pool = glowPlane(z > -5 ? 2.2 : 1.1, z > -5 ? 2.2 : 1.1, 0xffc070, z > -5 ? 0.1 : 0.16, x, z > -5 ? 0.012 : TCNT.top + 0.004, z > -5 ? z : TCNT.z, -Math.PI / 2);
+         tLive.lamps.push({ pv, bulb, pool, ph: x * 1.7 + z });
+@@ -740,6 +746,17 @@
+       // (v22.3, L4-3: the street's own pots inside the way's reach have their column too — one stood at x 3.55 with none)
+       for (const p of tLive.pots || []) if (Math.abs(p.x) < 4.3 && p.z > 0 && p.z < TWAY.z1) solidOnly(0.44, 1.0, 0.44, p.x, 0.5, p.z);
+       mergeByMaterial(AG);
++      /* HIS ANTIQUE SHOP AS SUCH A SHOP REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454): masters/up/e3c4/shop/tray.py, on these very numbers and in these colours: pressed cement tiles in his own pattern, lime plaster, a dado of framed teak, the floor above on its joists, the stair's turned balusters, folded doors with their louvres, a carved and gilt fretwork, the counter, the
++         shelves, the altar cabinet, the clock's case. Its light was followed once for each of: the afternoon at the open front (the chapter's own hour turns it), the pendants, and the altar's bulb and candles. What stood for all this is laid aside, never taken out, and comes back if the file never lands; his porcelain, Chad's shelves and trays, the glass, the image, the clock's
++         face, hands and pendulum, the lamps, the fans, the stools stay his own */
++      { const P9 = ctx.props, K9 = 'ph_tray'; if (P9 && P9.place && P9.has && P9.has(K9)) { const TRAY9 = { day: 1, pend: [1.66, 2.24, 2.80], altar: 1.1 }, wood9 = new Set([mTiles, mPlaster, mTeak, mTeakDk, mCeilT, mFfw]), lac9 = new Set([mRedLac, mGilt]), v9 = new THREE.Vector3(), hemi9 = scene.children.find(o => o.isHemisphereLight), c9 = (k) => [k, k, k]; let D9 = null;      /* (his day is written down further on, in light.js: read when the shop lands, never here) */
++        P9.place(G, K9, { light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[TSHOP.x0, -0.01, TSHOP.z0], [TSHOP.x1, TSHOP.H, TSHOP.z1], [0, 1.5, -3.4]]],
++          with: () => { const L = []; G.updateMatrixWorld(true); const go = (o, how) => { const h = o.userData.w9 || how; if (h === 'keep' || /^(place|dress|fill|props):/.test(o.name)) return; if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !walls.includes(o) && !solids.includes(o)) { const m = o.material; v9.setFromMatrixPosition(o.matrixWorld); G.worldToLocal(v9);
++                const round = o.geometry.type === 'CylinderGeometry', inside = v9.x > -3.2 && v9.x < 3.2 && v9.z > -9.2 && v9.z < 2.25, stock = v9.z < -8.6 && v9.z > -9.4 && v9.x > -1.1 && v9.x < 0.8 && v9.y < 1.1, bed = m === mVelvet && !round && v9.y > 0.5;
++                if (h === 'all' || (inside && !round && wood9.has(m)) || (h === 'altar' && lac9.has(m)) || (inside && m.map === tFret) || (inside && o.userData.own9) || stock || bed || o === tLive.sun || o === tLive.shade || tLive.lamps.some(q => q.pool === o) || (tLive.glows.includes(o) && !round)) L.push(o); }
++              for (const q of o.children) go(q, h); }; for (const q of G.children) go(q, ''); return L; },
++          then: (g, U) => { let was = ''; U.follow = () => { D9 = D9 || new THREE.Color(T_DAY.hemi[0]); const F = TRAY9, k = hemi9 ? hemi9.intensity / T_DAY.hemi[2] : 1, d = hemi9 ? [hemi9.color.r / Math.max(0.02, D9.r), hemi9.color.g / Math.max(0.02, D9.g), hemi9.color.b / Math.max(0.02, D9.b)].map(v => Math.min(1.6, v * k) * F.day) : c9(F.day), sig = d.map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig; tLive.tray9 = U;
++            const P = [d, F.pend, c9(F.altar)]; U.lamps({ pages: [P, P], back: [d.map(v => 0.55 * v + 0.28), d.map(v => 0.45 * v + 0.30)], lit: { day: c9(0), pend: c9(1.2), altar: c9(F.altar) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+       tLive.built = true;
+     }
+     /* the tray shop, alive: its fans, its clock, its lamps, its smoke and its dust (wall time) */
+diff --git a/masters/up/e3c4/parts/world_yin.js b/masters/up/e3c4/parts/world_yin.js
+index aa5d1075..e6af7c7b 100644
+--- a/masters/up/e3c4/parts/world_yin.js
++++ b/masters/up/e3c4/parts/world_yin.js
+@@ -119,7 +119,7 @@
+       wallRun(D, YSHOP.x1 - 0.001, cz, -Math.PI / 2);             // the right wall, facing −x
+       // a cornice where the walls meet the ceiling
+       for (const [len, x, z, ry] of [[W, 0, YSHOP.z0 + 0.03, 0], [D, YSHOP.x0 + 0.03, cz, Math.PI / 2], [D, YSHOP.x1 - 0.03, cz, Math.PI / 2]]) {
+-        const c = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.06), mPlaster); c.position.set(x, H - 0.035, z); c.rotation.y = ry; G.add(c);
++        const c = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.06), mPlaster); c.position.set(x, H - 0.035, z); c.rotation.y = ry; c.userData.own9 = 1; G.add(c);
+       }
+ 
+       /* ---- the front: glass either side of the door on a tiled sill, a header, the door frame, the beads */
+@@ -555,7 +555,7 @@
+         }
+         // and behind her, at the end of the counter, a low cabinet with her table lamp on it, lit (closes her corner;
+         // CP5a: a lamp in an open shop is on — the shade glows, a warm pool on the cabinet and the wall)
+-        solids.push(box(0.8, 0.86, 0.32, 2.0, 0.43, -4.02, mWood, G, false));
++        solids.push(box(0.8, 0.86, 0.32, 2.0, 0.43, -4.02, mWood, G, false)); solids[solids.length - 1].userData.own9 = 1;
+         cyl(0.06, 0.08, 0.04, 2.1, 0.88, -4.02, mBrass, 12, G);
+         cyl(0.01, 0.01, 0.3, 2.1, 1.05, -4.02, mBrass, 6, G);
+         cyl(0.08, 0.14, 0.14, 2.1, 1.22, -4.02, M({ color: 0x8a3422, roughness: 0.7, side: THREE.DoubleSide, emissive: 0xff8a4a, emissiveIntensity: 0.55 }), 14, G);
+@@ -633,6 +633,17 @@
+         yLive.tube = { material: mTube };                // the stutter writes this one material: both its tubes
+         const mTube2 = new THREE.MeshBasicMaterial({ color: 0xeef4ff }); mats.push(mTube2);
+         yLive.tubeGlow2 = []; fitting(-6.5, mTube2, yLive.tubeGlow2); yLive.tube2 = { material: mTube2 }; }   // behind the fan
++      /* HER SHOP AS SUCH A UNIT REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454 and R457 "surfaces that are totally black"): masters/up/e3c4/shop/yin.py, on these very numbers and in these colours: waxed vinyl tiles each laid a quarter turn from the last, grooved boards under a rail, plaster rolled many times, the mall's hung ceiling in its tees, the counter of framed
++         panels, the stand, the shelf on its brackets, the chest, the front's sill and posts. Its light was followed once for each of: the tube that stutters, the other tube, all that burns red and low (the bulb over the altar, its candles, the lamp on her chest), and the grey day of the mall; each burns as its own does on that frame. What stood for all this is laid aside, never
++         taken out, and comes back if the file never lands; Chad's shelves, the altar and its cloth, the papers, the curtain, the beads, the glass and everything on the shelves stay his own */
++      { const P9 = ctx.props, K9 = 'ph_yin'; if (P9 && P9.place && P9.has && P9.has(K9)) { const YIN9 = { tube: 1.5, tube2: 1.5, red: 1.3, mall: 1.2 }, shell9 = new Set([mFloor, mPlasterR, mWoodDkR, mCeil]), wood9 = new Set([mWood, mWoodDk]), v9 = new THREE.Vector3(), b9 = new THREE.Box3(), c9 = (k) => [k, k, k];
++        P9.place(G, K9, { light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], night: [K9 + 'an', K9 + 'bn'], nightTop: 0.6, shade: K9 + 's', env: K9 + 'env', hours: true, sun: [0, 1, 0], power: 0.0001, top: 1.6, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[YSHOP.x0, -0.01, YSHOP.z0], [YSHOP.x1, YSHOP.H, YSHOP.z1 + 0.2], [0, 1.4, -3.9]]],
++          with: () => { const L = []; G.updateMatrixWorld(true); for (const o of G.children) { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || walls.includes(o) || /^(place|dress|fill|props):/.test(o.name)) continue; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b9.copy(o.geometry.boundingBox).applyMatrix4(o.matrix); b9.getCenter(v9); const s9 = [b9.max.x - b9.min.x, b9.max.y - b9.min.y, b9.max.z - b9.min.z];
++              if (v9.z > 0.24 || v9.z < -8.2 || Math.abs(v9.x) > 2.6) continue; const base = o.material && (o.material.map === tCeil || shell9.has(o.material)), round = o.geometry.type === 'CylinderGeometry', wood = wood9.has(o.material);
++              const wain = wood && s9[1] < 0.1 && Math.max(s9[0], s9[2]) > 4, sill = wood && v9.z > -0.05 && v9.z < 0.22, hers = wood && !round && v9.x > 0.88 && v9.x < 1.6 && v9.z > -3.8 && v9.z < -1.4 && v9.y < 0.96, stand = wood && !round && v9.x > 1.58 && v9.z > -1.4 && v9.z < -0.28, shelf = wood && !round && v9.x > 2.1 && v9.y > 1.35 && v9.y < 1.5 && v9.z < -1.5 && v9.z > -3.8, bed = o.material === mVelvet && s9[2] > 1.8;
++              if (base || o.userData.own9 || wain || sill || hers || stand || shelf || bed || yLive.tubeGlow.includes(o) || yLive.tubeGlow2.includes(o)) L.push(o); } return L; },
++          then: (g, U) => { let was = ''; U.follow = () => { const F = YIN9, on = (L) => L.length ? L[0].material.opacity / Math.max(0.01, L[0].userData.op) : 1, a = on(yLive.tubeGlow) * F.tube, b = on(yLive.tubeGlow2) * F.tube2, r = on(yLive.redGlow) * F.red, sig = [a, b, r].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig; const P = [c9(a), c9(b), c9(r)], m = F.mall;
++            U.lamps({ pages: [P, P], back: [[0.30 * a + 0.20 * b + 0.16 * r + 0.03 * m, 0.28 * a + 0.19 * b + 0.05 * r + 0.03 * m, 0.24 * a + 0.16 * b + 0.03 * r + 0.035 * m], [0.30 * a + 0.20 * b + 0.16 * r + 0.03 * m, 0.28 * a + 0.19 * b + 0.05 * r + 0.03 * m, 0.24 * a + 0.16 * b + 0.03 * r + 0.035 * m]], lit: { tube: c9(a), tube2: c9(b), red: c9(r), mall: c9(m) } }); U.hour({ amb: [1, 1, 1], sun: 0, night: m }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+       // an old ceiling fan over the back of the shop, turning slowly; the cold (CP5) slows it to a stop
+       { const fan = new THREE.Group(); fan.position.set(0.2, H, -5.7); G.add(fan);
+         cyl(0.012, 0.012, 0.32, 0, -0.16, 0, mBrass, 8, fan);
+diff --git a/masters/up/e4c5/koh/koh.py b/masters/up/e4c5/koh/koh.py
+index 0eedd2cc..892ea7d2 100644
+--- a/masters/up/e4c5/koh/koh.py
++++ b/masters/up/e4c5/koh/koh.py
+@@ -15,6 +15,9 @@ S = Set(M, dens=54, cut=3.2); q, box = S.q, S.box
+ a_, b_ = src_.index('def lm(k):'), src_.index('def living():'); helpers = src_[a_:b_].replace(src_[src_.index('X0, X1, Z0, Z1, H, TH = '):src_.index('up = lambda m')], ''); exec(compile(helpers, 'flat4.py', 'exec'), globals())
+ CX0, CX1, CZ0, CZ1, TOPW, ST = -12.5, -4.5, -16.6, -5.8, 8.85, 2.95; GX, DA0, DA1, DHH = -8.5, -8.9, -8.1, 2.10; WA, WB = (-10.95, .85, -10.0, 2.10), (-7.0, .85, -6.05, 2.10); SW9 = [(-16.0, -14.8), (-12.4, -11.2), (-8.8, -7.6)]; UW9 = [(-10.45, -9.25), (-7.75, -6.55)]
+ LX0, LX1, LZ0, LZ1, DX1, DZ1, HH = -12.3, -5.1, -5.5, -1.6, -8.5, 1.6, 2.70; TZ0, TZ1, TH9 = -4.7, -2.6, 2.15; VZ0, VZ1, VY0, VY1 = -.75, .75, .9, 2.1
++def band(*a, **k9):
++    """a band, a plinth or a coping runs in one piece, as it is cast: never cut into lengths (the inventory read the lengths as an empty space where his long side had been, 2 Jan 2027)"""
++    c9, S.cut = S.cut, 30.0; box('band', *a, **k9); S.cut = c9
+ def hole_z(x, f, z0, z1, y0, y1, d=.10, sill=True):
+     """a window's opening in a wall that runs along z: its reveals, and a sill of cast stone that stands out and falls outward"""
+     a, b = sorted((x, x - f * d)); o = lm(.8); wz('cwall', a, b, y0, y1, z0, 1); wz('cwall', a, b, y0, y1, z1, -1); down('cwall', a, b, z0, z1, y1)
+@@ -30,21 +33,21 @@ def court():
+     for x, f in ((CX0, 1), (CX1, -1)):
+         H9 = [(a, k * ST + .9, b, k * ST + 2.1) for k in (1, 2) for a, b in SW9] + ([(-9.1, 1.0, -7.7, 2.15)] if f > 0 else []); S.lm = 1.0; wallx('cwall', CZ0, CZ1, .8, 3.4, x, f, H9); S.lm = .55; wallx('cwall', CZ0, CZ1, 3.4, TOPW, x, f, H9)
+         for a, y0, b, y1 in H9: S.lm = 1.0; hole_z(x, f, a, b, y0, y1)
+-        S.lm = 1.0; wx('dado', CZ0 + .2, CZ1, .15, .8, x + f * .008, f); box('dado', *sorted((x, x + f * .012)), .792, .806, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.003); box('band', *sorted((x, x + f * .022)), 0, .155, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.006); S.lm = .6
+-        for k in (1, 2): box('band', *sorted((x, x + f * .06)), k * ST - .13, k * ST + .09, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l') + 'f', b=.010)
+-        box('band', *sorted((x - f * .2, x + f * .05)), TOPW, TOPW + .2, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l'), b=.015)
++        S.lm = 1.0; wx('dado', CZ0 + .2, CZ1, .15, .8, x + f * .008, f); box('dado', *sorted((x, x + f * .012)), .792, .806, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.003); band( *sorted((x, x + f * .022)), 0, .155, CZ0 + .2, CZ1, 'u' + ('r' if f > 0 else 'l'), b=.006); S.lm = .6
++        for k in (1, 2): band( *sorted((x, x + f * .06)), k * ST - .13, k * ST + .09, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l') + 'f', b=.010)
++        band( *sorted((x - f * .2, x + f * .05)), TOPW, TOPW + .2, CZ0, CZ1, 'ud' + ('r' if f > 0 else 'l'), b=.015)
+     # the front of his house, and the two homes over it
+     F9 = [WA, (DA0, 0, DA1, DHH), WB]; S.lm = 1.15; wallz('cwall', CX0, CX1, .8, 3.0, CZ1, -1, F9); S.lm = .6; wallz('cwall', CX0, CX1, 3.0, TOPW, CZ1, -1, [(a, k * ST + .9, b, k * ST + 2.1) for k in (1, 2) for a, b in UW9]); S.lm = 1.15
+-    for a, b in ((CX0, DA0 - .06), (DA1 + .06, CX1)): wz('dado', a, b, .15, .8, CZ1 - .008, -1); box('dado', a, b, .792, .806, CZ1 - .012, CZ1, 'ub', b=.003); box('band', a, b, 0, .155, CZ1 - .022, CZ1, 'ub', b=.006)
++    for a, b in ((CX0, DA0 - .06), (DA1 + .06, CX1)): wz('dado', a, b, .15, .8, CZ1 - .008, -1); box('dado', a, b, .792, .806, CZ1 - .012, CZ1, 'ub', b=.003); band( a, b, 0, .155, CZ1 - .022, CZ1, 'ub', b=.006)
+     for h in (WA, WB): hole_x(CZ1, -1, h[0], h[2], h[1], h[3], d=.103)
+     for k in (1, 2):
+-        S.lm = .6; box('band', CX0, CX1, k * ST - .13, k * ST + .09, CZ1 - .06, CZ1, 'udb', b=.010)
++        S.lm = .6; band( CX0, CX1, k * ST - .13, k * ST + .09, CZ1 - .06, CZ1, 'udb', b=.010)
+         for a, b in UW9: hole_x(CZ1, -1, a, b, k * ST + .9, k * ST + 2.1)
+-    box('band', CX0, CX1, TOPW, TOPW + .2, CZ1 - .05, CZ1 + .2, 'udb', b=.015)
++    band( CX0, CX1, TOPW, TOPW + .2, CZ1 - .05, CZ1 + .2, 'udb', b=.015)
+     # the low front wall: inside face, top, its ends at the gate's posts; the walkway sees its other face
+     S.lm = .9
+     for a, b in ((CX0, GX - 1.05), (GX + 1.05, CX1)):
+-        wz('cwall', a, b, .8, 1.5, CZ0 + .2, 1); wz('cwall', a, b, 0, 1.5, CZ0, -1); wz('dado', a, b, .15, .8, CZ0 + .208, 1); box('band', a, b, 0, .155, CZ0 + .2, CZ0 + .222, 'uf', b=.006); box('sill', a, b, 1.49, 1.56, CZ0 - .04, CZ0 + .24, 'udfblr', b=.014); wx('cwall', CZ0, CZ0 + .2, 0, 1.5, a if a > GX else b, -1 if a > GX else 1)
++        wz('cwall', a, b, .8, 1.5, CZ0 + .2, 1); wz('cwall', a, b, 0, 1.5, CZ0, -1); wz('dado', a, b, .15, .8, CZ0 + .208, 1); band( a, b, 0, .155, CZ0 + .2, CZ0 + .222, 'uf', b=.006); box('sill', a, b, 1.49, 1.56, CZ0 - .04, CZ0 + .24, 'udfblr', b=.014); wx('cwall', CZ0, CZ0 + .2, 0, 1.5, a if a > GX else b, -1 if a > GX else 1)
+     # the drain along the west wall under its grating, the falls to it, a floor trap by the door
+     S.lm = 1.2; gx0, gx1 = CX0 + .10, CX0 + .26
+     up('dark', gx0, gx1, CZ0 + 1.9, CZ1 - .35, .002); [box('steel', *sorted((x, x + w)), .002, .010, CZ0 + 1.9, CZ1 - .35, 'ulr', b=.002) for x, w in ((gx0 - .012, .020), (gx1 - .008, .020))]
+diff --git a/masters/v28.0/parts/b_world.js b/masters/v28.0/parts/b_world.js
+index 72c2613a..1bbf460f 100644
+--- a/masters/v28.0/parts/b_world.js
++++ b/masters/v28.0/parts/b_world.js
+@@ -301,12 +301,12 @@
+       wallX(mFace, W.turnZ + 0.1, 0.2, W.endX - 0.2, COURT.x0 - 0.1, [], 0, s);
+       const gp = GATE.w / 2 + GATE.post / 2 + 0.005;
+       const gl = GATE.x - gp - GATE.post / 2, gr = GATE.x + gp + GATE.post / 2;
+-      flush(world);      // (his court's low wall goes with his court)
++      kohOn();      // (his court's low wall goes with his court)
+       wallX(mCourtWall, W.turnZ + 0.1, 0.2, COURT.x0 - 0.1, gl, [], 0, GATE.frontH);
+       wallX(mCourtWall, W.turnZ + 0.1, 0.2, gr, COURT.x1 + 0.1, [], 0, GATE.frontH);
+       box(mBand, (COURT.x0 + gl) / 2 - 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, gl - COURT.x0 + 0.1, 0.06, 0.26);      // the copings
+       box(mBand, (gr + COURT.x1) / 2 + 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, COURT.x1 - gr + 0.1, 0.06, 0.26);
+-      flush(kohWas);
++      kohOff();
+       /* above his court's low wall the walkway is open to the court: the storey above's slab ends at the court's line */
+       wallZ(mFace, W.endX - 0.1, 0.2, W.z0, W.turnZ + 0.2, [], 0, s);                                          // the walkway's west end
+       /* the end wall at the lift (z 1.2): the lift's doors in it (LIFT.door each side of the middle) */
+@@ -489,7 +489,7 @@
+       sk([-6.15, L.z1 - 0.006], [D.x1 + 0.006, L.z1 - 0.006]);
+       /* the house's outer faces seen from the estate past the terrace (its west end): the block's paint, to the roof */
+       box(mFace, TERRACE.out - 0.08, h + 0.3 + (STOREY * 3 - h) / 2, (TERRACE.z0 + TERRACE.z1) / 2, 0.15, STOREY * 3 - h, TERRACE.z1 - TERRACE.z0 + 1.2);   // the terrace above's parapets, to the roof
+-      box(mBand, (TERRACE.out + L.x0) / 2, h + 0.15, (TERRACE.z0 + TERRACE.z1) / 2, L.x0 - TERRACE.out + 0.2, 0.3, TERRACE.z1 - TERRACE.z0 + 1.2);
++      kohOff(); box(mBand, (TERRACE.out + L.x0) / 2, h + 0.15, (TERRACE.z0 + TERRACE.z1) / 2, L.x0 - TERRACE.out + 0.2, 0.3, TERRACE.z1 - TERRACE.z0 + 1.2); kohOn();      // (his terrace's own slab is no part of what the modelled house has: it stays)
+     }
+ 
+     /* ================================================================ THE ESTATE ROUND THE BLOCK (seen past the
+@@ -880,17 +880,20 @@
+     /* the glass of every window, drawn last (see-through: after the opaque) */
+     function buildGlass() { for (const g of glass) quadUV(g.mat, g.a, g.b, g.c, g.d); }
+ 
+-    /* (2 Jan 2027: what stands for Mr Koh's court and rooms is gathered by itself, so that it can be laid aside whole when the modelled ones land (below, ph_koh), and is drawn if they never do) */
+-    const kohWas = new THREE.Group(), kohOld = new Set(); kohWas.name = 'kohWas'; world.add(kohWas);
++    /* (2 Jan 2027: what stands for Mr Koh's court and rooms stays in the same batches as ever; where it lies in each is written down, so that those points alone are no longer drawn when the modelled ones land (below, ph_koh), and are drawn if they never do. Batches of its own were tried first: eleven of his came out parted, and the inventory rightly said so) */
++    const kohAt = new Map(), kohOld = new Set(), kohMesh = new Map(); let kohN = new Map();
++    function kohOn() { kohN = new Map([...batches.values()].map(B => [B, B.p.length / 3])); }
++    function kohOff() { for (const B of batches.values()) { const a = kohN.get(B) || 0, b = B.p.length / 3; if (b > a) { if (!kohAt.has(B.mat)) kohAt.set(B.mat, []); kohAt.get(B.mat).push([a, b]); } } }
+     buildWalkway();
+-    flush(world);
++    kohOn();
+     buildCourt();
+     buildHouse();
+-    flush(kohWas);
++    kohOff();
+     buildEstate();
+     buildLift();
+     /* (2 Jan 2027, Chad's R391, R392, R363: his teacher's receiving room is a real upstairs room now: below, ph_room3) what stood for it is gathered by itself, so that it can be laid aside whole when the new one lands, and is drawn if it never does */
+-    flush(world); const room3Was = new THREE.Group(); room3Was.name = 'room3Was'; world.add(room3Was);
++    { const n9 = world.children.length; flush(world); for (const o of world.children.slice(n9)) if (o.isMesh && kohAt.has(o.material)) kohMesh.set(o.material, o); }
++    const room3Was = new THREE.Group(); room3Was.name = 'room3Was'; world.add(room3Was);
+     { const n0 = world.children.length; buildRoom(); const own = world.children.slice(n0).filter(o => o.visible && !solids.includes(o)); flush(room3Was); for (const o of own) room3Was.add(o); }
+     buildGlass();
+     flush(world);
+@@ -1259,7 +1262,7 @@
+     const KOH9 = { sky: 1.15, court: 0.7, pend: 0.26, side: 0.4 };
+     { const P9 = ctx.props, K9 = 'ph_koh'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), c9 = (k) => [k, k, k], hemi9 = scene.children.find(o => o.isHemisphereLight); for (const m of [mPave, mPath, mCourtWall, mBand, mFloorIn, mCeil, mWallIn, mSkirt]) kohOld.add(m);
+       P9.place(world, K9, { light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.2, film: 1.25, who: 0.62, lamp: 1, fog: true, boxes: [[[COURT.x0, -0.01, COURT.z0], [COURT.x1, COURT.wallTop, HOUSE.face - 0.2], [-8.5, 1.6, -11.0]], [[LIVING.x0, -0.01, LIVING.z0], [LIVING.x1, HOUSE.ceil, DINING.z1], [-9.4, 1.4, -2.6]]],
+-        with: () => { const L = []; for (const o of kohWas.children) o.traverse(q => { if (q.isMesh && kohOld.has(q.material)) L.push(q); });
++        with: () => { const L = []; for (const [m, o] of kohMesh) { if (!kohOld.has(m)) continue; const n = o.geometry.attributes.position.count, A = kohAt.get(m), rest = []; for (let i = 0; i < n; i++) if (!A.some(([a, b]) => i >= a && i < b)) rest.push(i); if (rest.length) { o.geometry.setIndex(rest); o.userData.parted = n - rest.length; } else L.push(o); }      /* (a batch that is his house alone is laid aside whole; of one that holds other places too, only his house's points) */
+           world.updateMatrixWorld(true); world.traverse(o => { if (!o.isMesh || !['cove', 'plate', 'trunk', 'dado'].includes(o.userData.piece)) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); if (v9.x > LIVING.x0 - 0.3 && v9.x < LIVING.x1 + 0.3 && v9.z > COURT.z0 && v9.z < DINING.z1 + 0.3 && v9.y < 3) L.push(o); }); return L; },
+         then: (g, U) => { let was = ''; const on = (L) => L ? L.mat.opacity / L.o0 : 0; const w9 = (k) => [0.88 * k, k, 1.22 * k]; /* (his rooms are whiter than a warm bulb leaves them) */ U.follow = () => { const F = KOH9, h = hemi9 ? hemi9.intensity : 0.6, s = hemi9 ? [hemi9.color.r * h * F.sky, hemi9.color.g * h * F.sky, hemi9.color.b * h * F.sky] : c9(0.3), c = (on(courtL[0]) + on(courtL[1])) / 2 * F.court, p = on(lights[LAMP_FLICK]) * F.pend, t = on(lights[0]) * F.side, sig = [...s, c, p, t].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
+           U.lamps({ pages: [[s, c9(c), c9((p + t) / 2)], [s, w9(p), w9(Math.max(t, 0.6 * c))]], back: [s.map((v, i) => 0.9 * v + [0.10, 0.07, 0.04][i] * c + 0.01), s.map((v, i) => 0.25 * v + [0.5, 0.44, 0.34][i] * (0.4 * p + 0.6 * t) + 0.01)], lit: { side: c9(Math.max(0.04, t)) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+diff --git a/masters/v30.0/parts/b_world.js b/masters/v30.0/parts/b_world.js
+index fe260485..19686500 100644
+--- a/masters/v30.0/parts/b_world.js
++++ b/masters/v30.0/parts/b_world.js
+@@ -904,6 +904,20 @@
+       pb.add(doorLeaf(mDoorSteel, wb, DOOR_BACK.h - 0.01, false));
+     }
+ 
++    /* DARREN'S CAFÉ AS SUCH A CAFÉ REALLY IS (2 Jan 2027, Chad's R391, R392 "Many chapters still look bad", R346 "Many of them lack proper textures and details and geometry", R363, R454). Modelled whole from photographs of shophouse cafés of this very quarter and of two others (masters/up/e5c2/cafe/cafe.py), on these very numbers: his brick, his lime wash over its green, his joists
++       and boards, his glass front's steel, the back bar, the chiller, the shades, each where it stands here, its light followed once for each of its lamps apart (the one over the seat, the three over the counter, the street's white through the glass), so that a lamp that dips takes its own light with it. What is his and is moved, sat on or read stays his: the tables, the chairs, the
++       bench, the counter, the till, the doors, the glass, the plants. What the new one stands for stays behind it, undrawn, and is drawn if its file never lands */
++    { const P9 = ctx.props, K9 = 'ph_cafe'; if (P9 && P9.place && P9.has && P9.has(K9)) { const OLD9 = new Set([mConcrete, mCeil, mJoist, mBrick, mDado, mLime, mJoistDark, mSubway, mSteel, mSteelBr, mWhiteCab, mOakDark, mRubber, mShadeBlack, mShadeIn, mBrass, mBulbOn, mBulbOff, mCord]);
++      /* (its three lamps as strong as his own pictures of 26 December have them, and as white: eight moments held against his, paint by paint, tools/place/paintfit.py; his brick and his boards are greyer than the real ones, his ceiling lighter) */
++      const CAFE9 = [2.4, 2.5, 2.9], CAFE9S = [5.0, 4.0, 2.8];      /* (the second: what comes in from the street at night, warm as its lamps are: where he walks about with the cafe's own lamps low it lights the walls alone, and they stood blue there; his are warm and beige) */
++      P9.place(cafeG, K9, { paints: { lime5: [0.66, 0.64, 0.63], brick5: [0.36, 0.56, 0.60], dado5: [1.5, 0.8, 1.05], joist5: [1.8, 2.2, 2.6], board5: [1.8, 2.2, 2.8], floor5: [1.16, 1.14, 1.10], tile5: 1.2, ss5: 0.35 }, light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
++        with: () => { const L = [], b = new THREE.Box3(), c = new THREE.Vector3();
++          for (const o of cafeG.children) if (o.isMesh && !o.isSkinnedMesh && OLD9.has(o.material) && !/^(place|dress|fill|props):/.test(o.name)) { o.updateWorldMatrix(true, false); b.setFromObject(o).getCenter(c); if (c.z > STORE.z1 - 0.3) L.push(o); }      /* (the store behind, its rack and cartons, stays as it is) */
++          for (const q of pools) if (q.q.parent === cafeG && /^(seat|counter|street)$/.test(q.look || '')) { const v = q.q.position; if (Math.abs(v.x) < 2.6 && v.z > -6.6 && v.z < 3 && (v.y < 0.02 || v.y > 3.5 || q.q.rotation.x === 0)) L.push(q.q); }      /* (the light once painted on the floor, the boards and the walls: it is worked out now; what lies on his counter, table and bench stays) */
++          return L; },
++        then: (g, U) => { let was = ''; const c = (k) => CAFE9.map(v => v * k), follow = () => { const a = lightK('seat'), b = lightK('counter'), t = lightK('street'), sig = [a, b, t].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
++          const s9 = CAFE9S.map(v => v * t); U.lamps({ pages: [[c(a), c(b), s9], [c(a), c(b), s9]], back: [c(0.4 * a + 0.5 * b + 0.1 * t), c(0.4 * a + 0.5 * b + 0.1 * t)], lit: { seat: [1, 1, 1].map(v => v * Math.max(0.03, a)), counter: [1, 1, 1].map(v => v * Math.max(0.03, b)), street: [0, 0, 0] } }); }; U.follow = follow; U.again = () => { was = ''; follow(); }; follow(); } }); } }
++
+     /* ================================================================ THE STREET AND ALL ROUND IT AT NIGHT (R52, 6 Dec 2026: "Match
+        the real aljunied, do your research , get photos, and do it properly and accurately"). The real place, measured from the
+        map (OpenStreetMap), two satellite pictures, the 2021 street map and forty photographs (docs/research/V30.0-ALJUNIED.md,
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+index d1414dc9..291711cb 100644
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -967,6 +967,21 @@
+     const nbLight = new THREE.PointLight(0x9fb2d8, 0, 4.2, 1.8);
+     nbLight.position.set(HIS.x + 0.55, 2.3, 1.5);
+     scene.add(nbLight); owned.push(nbLight);
++    /* THE BUNK AND ITS WASHROOM, AS SUCH A BUNK REALLY IS (2 Jan 2027, Chad's R319, R344, R346, R391, R392, R454): masters/up/e2c1/bunk/bunk.py, on these very numbers and in these paints: ground stone poured in bays, gloss paint to the shoulder with its line, deep painted beams, conduit with its boxes, black window frames set into the wall's thickness, a
++       pressed steel door frame; the washroom tiled to the slab, louvres under it, screens with their edges in metal, a steel trough and its mirror. What his were is laid aside, never taken out; the beds, lockers, tables, lamps' fittings, fans, boards, doors and taps stay his. Its light was followed once for each lamp apart (the battens', the washroom's tube, what comes from
++       outside, the balcony's lamp), and the chapter's own numbers turn them on every frame */
++    const BUNK9 = { tubes: 1.7, day: [1, 0.95, 0.86], night: [0.090, 0.129, 0.248], cold: 0.075, balc: 1.4, block: 1.2 };
++    const nb9 = nbLight.clone();
++    function bunkReal() {
++      const P9 = ctx.props, K9 = 'ph_bunk'; if (!(P9 && P9.place && P9.has && P9.has(K9))) return; const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), his = new Set([matWall, matCeil, matFloor, matTile, matTileFloor, matFrame]), c = (k) => [k, k, k];
++      const inside = (o) => { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); return v9.x > -R.x - 0.3 && v9.x < R.x + 0.3 && v9.z > -R.z - 0.3 && v9.z < BLOCK.z1 + 0.3 && v9.y > -0.1 && v9.y < R.h + 0.2; };
++      P9.place(world, K9, { paints: { wall: [0.36, 0.32, 0.26], dado: [0.80, 0.74, 0.62], ceil: [0.60, 0.56, 0.50], beam: [0.60, 0.56, 0.50], terr: [1.40, 1.37, 1.31] }      /* (his walls are a darker, browner paint than such a block's today: held against his own pictures, four ways round) */, light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, fire: () => { if (!(nbLight.intensity > 0.01)) return showerLight; nb9.position.copy(nbLight.position); nb9.intensity = nbLight.intensity * 3.4; return nb9; }      /* (his little lamp by the beds of ending C, or the shower's. As strong as his own floor shows it: his polished stone gives a lamp back as a shine beside its light, which a worked-out floor has from its own lamps alone) */, boxes: [[[-R.x, -0.01, -R.z], [R.x, R.h, R.z], [0, 1.5, 0]], [[BLOCK.x0, -0.01, BLOCK.z0 + R.wall], [BLOCK.x1, R.h, BLOCK.z1], [-3.2, 1.5, 5.6]]],
++        with: () => { const L = []; world.updateMatrixWorld(true); world.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || /^(place|dress|fill):/.test(o.name)) return; const m = o.material, jamb = m && m.color && m.color.getHex() === 0x7f8a84; if ((his.has(m) || jamb || ['dado', 'post', 'conduit', 'plate', 'trunk'].includes(o.userData.piece)) && inside(o)) L.push(o); }); return L; },
++        then: (g, U) => { world.traverse(o => { if (o.isMesh && o.material === matGlass && Math.abs(o.position.x + R.x) < 0.05) o.position.x = -R.x - 0.082; });      /* (the panes stand in their frames, a hand's breadth into the wall) */
++          let was = ''; U.follow = () => { const F = BUNK9, t = lightK * F.tubes, d = 1 - winK, n = nightLight.intensity * F.cold, o = F.day.map((v, i) => v * d + F.night[i] * winK + n * [0.5, 0.58, 0.77][i]), b = balcLight.intensity / 5 * F.balc, k = blockBase > 0 ? F.block * Math.pow(blockBase / (LOW ? 12 : 8), 0.1) * blockLight.intensity / blockBase : 0      /* (the washroom's tube burns at a fifth by his night, and lights white tiles all the same: held against his own pictures of it; how it stutters is his) */, sig = [t, d, n, b, k].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
++            U.lamps({ pages: [[c(t), o, c(Math.max(b, 0.5 * k))], [c(k), c(t), o]], back: [o.map((v, i) => 0.85 * t + 0.4 * v + [0.05, 0.03, 0.02][i] * b + 0.015), c(0.85 * k + 0.05 * t + 0.01)], lit: {} }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } });
++    }
++    bunkReal();
+ 
+     /* ---------------------------------------------- the board, the clock */
+     const board = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.95), matBoard);
+diff --git a/src/chapters/e2/e2c2.js b/src/chapters/e2/e2c2.js
+index 803bf1ba..ba9edf50 100644
+--- a/src/chapters/e2/e2c2.js
++++ b/src/chapters/e2/e2c2.js
+@@ -1221,6 +1221,17 @@
+     const nbLight = new THREE.PointLight(0x9fb2d8, 0, 4.2, 1.8); nbLight.position.set(HIS.x + 0.55, 2.3, 1.5); pocket.add(nbLight);
+     const balcLight = new THREE.PointLight(0xffb060, 0, 14, 1.5); balcLight.position.set(BALC.x1 - 0.4, 2.6, 0); pocket.add(balcLight);
+     const doorLight = blockLight;                        // the light under the door IS the block's tube
++    /* THE BUNK AND ITS WASHROOM, AS SUCH A BUNK REALLY IS (2 Jan 2027, Chad's R319, R344, R346, R391, R392, R454): masters/up/e2c1/bunk/bunk.py, on these very numbers and in these paints: ground stone poured in bays, gloss paint to the shoulder with its line, deep painted beams, conduit with its boxes, black window frames set into the wall's thickness, a
++       pressed steel door frame; the washroom tiled to the slab, louvres under it, screens with their edges in metal, a steel trough and its mirror. What his were is laid aside, never taken out; the beds, lockers, tables, lamps' fittings, fans, boards, doors and taps stay his. Its light was followed once for each lamp apart (the battens', the washroom's tube, what comes from
++       outside, the balcony's lamp), and the chapter's own numbers turn them on every frame */
++    const BUNK9 = { out: [0.025, 0.035, 0.062], cold: 0.05, balc: 1, block: 1 };
++    { const P9 = ctx.props, K9 = 'ph_bunk'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), his = new Set([pWall, pCeil, pFloor, pTile, pTileFloor, pFrame]), c = (k) => [k, k, k];
++      const inside = (o) => { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); pocket.worldToLocal(v9); return v9.x > -R.x - 0.3 && v9.x < R.x + 0.3 && v9.z > -R.z - 0.3 && v9.z < BLOCK.z1 + 0.3 && v9.y > -0.1 && v9.y < R.h + 0.2; };
++      P9.place(pocket, K9, { paints: { wall: [1.06, 1, 0.88] }      /* (his walls are a darker, browner paint than such a block's today: as in chapter 1's bunk) */, light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, fire: () => showerLight, boxes: [[[-R.x, -0.01, -R.z], [R.x, R.h, R.z], [0, 1.5, 0]], [[BLOCK.x0, -0.01, BLOCK.z0 + R.wall], [BLOCK.x1, R.h, BLOCK.z1], [-3.2, 1.5, 5.6]]],
++        with: () => { const L = []; pocket.updateMatrixWorld(true); pocket.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || /^(place|dress|fill):/.test(o.name)) return; const m = o.material, jamb = m && m.color && m.color.getHex() === 0x7f8a84; if ((his.has(m) || jamb || ['dado', 'post', 'conduit', 'plate', 'trunk'].includes(o.userData.piece)) && inside(o)) L.push(o); }); return L; },
++        then: (g, U) => { pocket.traverse(o => { if (o.isMesh && o.material === pGlass && Math.abs(o.position.x + R.x) < 0.05) o.position.x = -R.x - 0.082; });
++          let was = ''; U.follow = () => { const F = BUNK9, n = nightLight.intensity * F.cold, o = F.out.map((v, i) => v + n * [0.5, 0.58, 0.77][i]), b = balcLight.intensity / 5 * F.balc, k = blockLight.intensity / (LOW ? 12 : 8) * F.block, sig = [n, b, k].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
++            U.lamps({ pages: [[c(0), o, c(Math.max(b, 0.5 * k))], [c(k), c(0), o]], back: [o.map((v, i) => 0.4 * v + [0.05, 0.03, 0.02][i] * b + 0.015), c(0.85 * k + 0.01)], lit: {} }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+     let showerOn = false, blockFlicker = 0;
+     function setShowerFx(on) { showerOn = !!on; water.visible = streak.visible = puddle.visible = showerOn; showerLight.intensity = showerOn ? 2.4 : 0; }
+ 
+diff --git a/src/chapters/e3/e3c4.js b/src/chapters/e3/e3c4.js
+index 83c2be4a..b0c197d7 100644
+--- a/src/chapters/e3/e3c4.js
++++ b/src/chapters/e3/e3c4.js
+@@ -506,7 +506,7 @@
+       wallRun(D, YSHOP.x1 - 0.001, cz, -Math.PI / 2);             // the right wall, facing −x
+       // a cornice where the walls meet the ceiling
+       for (const [len, x, z, ry] of [[W, 0, YSHOP.z0 + 0.03, 0], [D, YSHOP.x0 + 0.03, cz, Math.PI / 2], [D, YSHOP.x1 - 0.03, cz, Math.PI / 2]]) {
+-        const c = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.06), mPlaster); c.position.set(x, H - 0.035, z); c.rotation.y = ry; G.add(c);
++        const c = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.06), mPlaster); c.position.set(x, H - 0.035, z); c.rotation.y = ry; c.userData.own9 = 1; G.add(c);
+       }
+ 
+       /* ---- the front: glass either side of the door on a tiled sill, a header, the door frame, the beads */
+@@ -942,7 +942,7 @@
+         }
+         // and behind her, at the end of the counter, a low cabinet with her table lamp on it, lit (closes her corner;
+         // CP5a: a lamp in an open shop is on — the shade glows, a warm pool on the cabinet and the wall)
+-        solids.push(box(0.8, 0.86, 0.32, 2.0, 0.43, -4.02, mWood, G, false));
++        solids.push(box(0.8, 0.86, 0.32, 2.0, 0.43, -4.02, mWood, G, false)); solids[solids.length - 1].userData.own9 = 1;
+         cyl(0.06, 0.08, 0.04, 2.1, 0.88, -4.02, mBrass, 12, G);
+         cyl(0.01, 0.01, 0.3, 2.1, 1.05, -4.02, mBrass, 6, G);
+         cyl(0.08, 0.14, 0.14, 2.1, 1.22, -4.02, M({ color: 0x8a3422, roughness: 0.7, side: THREE.DoubleSide, emissive: 0xff8a4a, emissiveIntensity: 0.55 }), 14, G);
+@@ -1020,6 +1020,17 @@
+         yLive.tube = { material: mTube };                // the stutter writes this one material: both its tubes
+         const mTube2 = new THREE.MeshBasicMaterial({ color: 0xeef4ff }); mats.push(mTube2);
+         yLive.tubeGlow2 = []; fitting(-6.5, mTube2, yLive.tubeGlow2); yLive.tube2 = { material: mTube2 }; }   // behind the fan
++      /* HER SHOP AS SUCH A UNIT REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454 and R457 "surfaces that are totally black"): masters/up/e3c4/shop/yin.py, on these very numbers and in these colours: waxed vinyl tiles each laid a quarter turn from the last, grooved boards under a rail, plaster rolled many times, the mall's hung ceiling in its tees, the counter of framed
++         panels, the stand, the shelf on its brackets, the chest, the front's sill and posts. Its light was followed once for each of: the tube that stutters, the other tube, all that burns red and low (the bulb over the altar, its candles, the lamp on her chest), and the grey day of the mall; each burns as its own does on that frame. What stood for all this is laid aside, never
++         taken out, and comes back if the file never lands; Chad's shelves, the altar and its cloth, the papers, the curtain, the beads, the glass and everything on the shelves stay his own */
++      { const P9 = ctx.props, K9 = 'ph_yin'; if (P9 && P9.place && P9.has && P9.has(K9)) { const YIN9 = { tube: 1.5, tube2: 1.5, red: 1.3, mall: 1.2 }, shell9 = new Set([mFloor, mPlasterR, mWoodDkR, mCeil]), wood9 = new Set([mWood, mWoodDk]), v9 = new THREE.Vector3(), b9 = new THREE.Box3(), c9 = (k) => [k, k, k];
++        P9.place(G, K9, { light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], night: [K9 + 'an', K9 + 'bn'], nightTop: 0.6, shade: K9 + 's', env: K9 + 'env', hours: true, sun: [0, 1, 0], power: 0.0001, top: 1.6, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[YSHOP.x0, -0.01, YSHOP.z0], [YSHOP.x1, YSHOP.H, YSHOP.z1 + 0.2], [0, 1.4, -3.9]]],
++          with: () => { const L = []; G.updateMatrixWorld(true); for (const o of G.children) { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || walls.includes(o) || /^(place|dress|fill|props):/.test(o.name)) continue; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b9.copy(o.geometry.boundingBox).applyMatrix4(o.matrix); b9.getCenter(v9); const s9 = [b9.max.x - b9.min.x, b9.max.y - b9.min.y, b9.max.z - b9.min.z];
++              if (v9.z > 0.24 || v9.z < -8.2 || Math.abs(v9.x) > 2.6) continue; const base = o.material && (o.material.map === tCeil || shell9.has(o.material)), round = o.geometry.type === 'CylinderGeometry', wood = wood9.has(o.material);
++              const wain = wood && s9[1] < 0.1 && Math.max(s9[0], s9[2]) > 4, sill = wood && v9.z > -0.05 && v9.z < 0.22, hers = wood && !round && v9.x > 0.88 && v9.x < 1.6 && v9.z > -3.8 && v9.z < -1.4 && v9.y < 0.96, stand = wood && !round && v9.x > 1.58 && v9.z > -1.4 && v9.z < -0.28, shelf = wood && !round && v9.x > 2.1 && v9.y > 1.35 && v9.y < 1.5 && v9.z < -1.5 && v9.z > -3.8, bed = o.material === mVelvet && s9[2] > 1.8;
++              if (base || o.userData.own9 || wain || sill || hers || stand || shelf || bed || yLive.tubeGlow.includes(o) || yLive.tubeGlow2.includes(o)) L.push(o); } return L; },
++          then: (g, U) => { let was = ''; U.follow = () => { const F = YIN9, on = (L) => L.length ? L[0].material.opacity / Math.max(0.01, L[0].userData.op) : 1, a = on(yLive.tubeGlow) * F.tube, b = on(yLive.tubeGlow2) * F.tube2, r = on(yLive.redGlow) * F.red, sig = [a, b, r].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig; const P = [c9(a), c9(b), c9(r)], m = F.mall;
++            U.lamps({ pages: [P, P], back: [[0.30 * a + 0.20 * b + 0.16 * r + 0.03 * m, 0.28 * a + 0.19 * b + 0.05 * r + 0.03 * m, 0.24 * a + 0.16 * b + 0.03 * r + 0.035 * m], [0.30 * a + 0.20 * b + 0.16 * r + 0.03 * m, 0.28 * a + 0.19 * b + 0.05 * r + 0.03 * m, 0.24 * a + 0.16 * b + 0.03 * r + 0.035 * m]], lit: { tube: c9(a), tube2: c9(b), red: c9(r), mall: c9(m) } }); U.hour({ amb: [1, 1, 1], sun: 0, night: m }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+       // an old ceiling fan over the back of the shop, turning slowly; the cold (CP5) slows it to a stop
+       { const fan = new THREE.Group(); fan.position.set(0.2, H, -5.7); G.add(fan);
+         cyl(0.012, 0.012, 0.32, 0, -0.16, 0, mBrass, 8, fan);
+@@ -3924,13 +3935,13 @@
+         fr.position.set(0, TFRONT.head + 0.3, z); fr.rotation.y = ry; G.add(fr);
+       }
+       box(OW + 0.1, 0.04, 0.36, 0, TFRONT.head - 0.02, -0.05, mTeakDk, G, false);      // the header's timber lintel
+-      box(OW, 0.05, 0.34, 0, 0.025, -0.02, M({ color: 0x8a8682, roughness: 0.7 }), G, false);   // the granite sill
++      box(OW, 0.05, 0.34, 0, 0.025, -0.02, M({ color: 0x8a8682, roughness: 0.7 }), G, false).userData.own9 = 1;   // the granite sill
+       // the folding doors: four leaves each side, folded in a zigzag against the inside of each pier
+       { const leafMat = M({ map: tTeak, color: 0x5a3a26, roughness: 0.5 }), panelMat = M({ map: tTeak2, color: 0x8a5a38, roughness: 0.55 });
+         for (const s of [-1, 1]) {
+           const x0 = s * (OW / 2 - 0.03);
+           for (let i = 0; i < 4; i++) {
+-            const g = new THREE.Group(); g.position.set(x0 - s * (i % 2 ? 0.16 : 0.0), 0, -0.22 - i * 0.07); g.rotation.y = s * (i % 2 ? -1.15 : 1.15); G.add(g);
++            const g = new THREE.Group(); g.userData.w9 = 'all'; g.position.set(x0 - s * (i % 2 ? 0.16 : 0.0), 0, -0.22 - i * 0.07); g.rotation.y = s * (i % 2 ? -1.15 : 1.15); G.add(g);
+             box(0.035, 2.66, 0.42, 0, 1.36, 0.0, leafMat, g, false);
+             for (const py of [0.75, 1.95]) box(0.04, 0.8, 0.3, 0, py, 0.0, panelMat, g, false);
+             box(0.045, 0.06, 0.05, 0, 1.36, -0.16, mBrass, g, false);
+@@ -3949,7 +3960,7 @@
+       { const c = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.02, TWAY.z1 - TWAY.z0), M({ color: 0xd4cab8, roughness: 0.9, emissive: 0x4a4236 }));   // (the street's, buildStreetT)
+         // (12 mm under the way's own line: the fascia over the shop's opening has its underside there, and the street's
+         // ceilings either side 10 mm under it — v22.2, one plane each, so nothing flickers)
+-        c.rotation.x = Math.PI / 2; c.position.set(0, TFRONT.way - 0.012, (TWAY.z0 + TWAY.z1) / 2); G.add(c); }
++        c.rotation.x = Math.PI / 2; c.position.set(0, TFRONT.way - 0.012, (TWAY.z0 + TWAY.z1) / 2); c.userData.own9 = 1; G.add(c); }
+       // the shop's signboard: on the fascia over the five-foot way, to the street — and a second over the counter, inside
+       { const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.69), M({ map: tSign, roughness: 0.4, metalness: 0.15 }));
+         sg.position.set(0, 3.7, TWAY.z1 + 0.012); G.add(sg);
+@@ -3988,7 +3999,7 @@
+       const mBooks = [0x5a2a1a, 0x2a3a4a, 0x6a5a3a, 0x3a2a2a].map(c => M({ color: c, roughness: 0.85 }));
+       const place = (y, zc, w, fn) => { let z = zc - w / 2 + 0.18; while (z < zc + w / 2 - 0.18) {   // (v22.3: 0.12 sank four jars 3–4 cm into the side panels)
+         const used = fn(z, y); z += used + 0.06 + r() * 0.08; } };
+-      const AG = new THREE.Group(); G.add(AG);                                    // merged by material once built
++      const AG = new THREE.Group(); AG.userData.w9 = 'keep'; G.add(AG);                                    // merged by material once built
+       bays.forEach(([za, zb]) => {
+         const w = za - zb, zc = (za + zb) / 2;
+         SH.boards.slice(0, 5).forEach((y0, bi) => {
+@@ -4090,7 +4101,7 @@
+       });
+       // his stool and the other, round teak seats on four legs
+       for (const x of [TSTOOL.x - TX, TSTOOL.x - TX - 1.1]) {
+-        const sg = new THREE.Group(); sg.position.set(x, 0, TSTOOL.z); G.add(sg);
++        const sg = new THREE.Group(); sg.userData.w9 = 'keep'; sg.position.set(x, 0, TSTOOL.z); G.add(sg);
+         if (x === TSTOOL.x - TX) tLive.stool = sg;                                   // (an ending knocks it over)
+         cyl(0.17, 0.17, 0.04, 0, TSEAT.y - 0.02, 0, mTeak, 18, sg);
+         for (let l = 0; l < 4; l++) { const a = l * Math.PI / 2 + Math.PI / 4, lg = cyl(0.018, 0.022, TSEAT.y - 0.04, Math.cos(a) * 0.12, (TSEAT.y - 0.04) / 2, Math.sin(a) * 0.12, mTeakDk, 6, sg); lg.rotation.set(Math.sin(a) * 0.08, 0, -Math.cos(a) * 0.08); }
+@@ -4115,7 +4126,7 @@
+         box(0.008, 0.36, 0.004, 0, -0.18, 0, mBrass, pend, false);
+         const bob = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.01, 22), mBrass); bob.rotation.x = Math.PI / 2; bob.position.y = -0.38; pend.add(bob);
+         tLive.pend = pend; tLive.clockHands = { hG, mG }; }
+-      { const al = new THREE.Group(); al.position.set(TALTAR.x, 0, TALTAR.z); G.add(al);
++      { const al = new THREE.Group(); al.userData.w9 = 'altar'; al.position.set(TALTAR.x, 0, TALTAR.z); G.add(al);
+         boxT(TALTAR.w, TALTAR.h, TALTAR.d, 0, TALTAR.h / 2, 0, mRedLac, 0.8, al);
+         box(TALTAR.w + 0.06, 0.04, TALTAR.d + 0.06, 0, TALTAR.h + 0.02, 0, mGilt, al, false);
+         box(0.5, 0.18, 0.3, 0, TALTAR.h + 0.13, -0.05, mRedLac, al, false);            // the step the image sits on
+@@ -4144,7 +4155,7 @@
+           mats.push(sm.material); sm.position.set(TALTAR.x + (i - 1) * 0.02, TALTAR.h + 0.3, TALTAR.z + 0.12); sm.userData.ph = i / 3; G.add(sm); tLive.smoke.push(sm);
+         }
+         solids.push(hidBox(TALTAR.w, 1.2, TALTAR.d, TALTAR.x, 0.6, TALTAR.z, G)); }
+-      { const st = new THREE.Group(); G.add(st);
++      { const st = new THREE.Group(); st.userData.w9 = 'all'; G.add(st);
+         const n = TSTAIR.n, run = (TSTAIR.zFoot - TSTAIR.zTop) / n, rise = H / n, w = TSTAIR.x1 - TSTAIR.x0, xc = (TSTAIR.x0 + TSTAIR.x1) / 2;
+         for (let i = 0; i < n; i++) {
+           const z = TSTAIR.zFoot - (i + 0.5) * run, y = (i + 1) * rise;
+@@ -4159,7 +4170,7 @@
+         cyl(0.04, 0.04, 1.1, TSTAIR.x0 - 0.02, 0.55, TSTAIR.zFoot, mTeak, 8, st);         // the newel
+         solids.push(hidBox(w + 0.05, 1.4, TSTAIR.zFoot - TSTAIR.zTop, xc, 0.7, (TSTAIR.zFoot + TSTAIR.zTop) / 2, G));
+         // the dark opening it climbs into
+-        const hole = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.6), M({ color: 0x0c0806, roughness: 1 })); hole.rotation.x = Math.PI / 2; hole.position.set(xc, H - 0.002, TSTAIR.zTop + 0.8); G.add(hole); }
++        const hole = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.6), M({ color: 0x0c0806, roughness: 1 })); hole.rotation.x = Math.PI / 2; hole.position.set(xc, H - 0.002, TSTAIR.zTop + 0.8); hole.userData.w9 = 'all'; G.add(hole); }
+       { const cal = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.51), M({ map: tCal, roughness: 0.85 })); cal.position.set(-0.7, 1.75, TSHOP.z0 + 0.012); G.add(cal); }
+       // the owner's side of the counter: a low cabinet of stock in paper packets and a stool he never sits on
+       boxT(1.6, 0.9, 0.4, -0.15, 0.45, TSHOP.z0 + 0.22, mTeakDk, 1.0);
+@@ -4180,6 +4191,12 @@
+         const pv = new THREE.Group(); pv.position.set(x, H, z); G.add(pv); pv.add(cord);
+         const shade = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.12, 20, 1, true), mEnamel); shade.position.y = -(H - y) - 0.02; pv.add(shade);
+         const inner = new THREE.Mesh(new THREE.ConeGeometry(0.168, 0.118, 20, 1, true), mEnamelIn); inner.position.copy(shade.position); pv.add(inner);
++        if (ctx.props && ctx.props.has && ctx.props.has('ph_tray')) { shade.visible = inner.visible = false;      /* (his own two cones are there all the same, out of sight) */
++        /* (2 Jan 2027, Chad's R346 "Many of them lack proper textures and details and geometry": a bare cone hung there; an enamel shade is spun: a rolled rim, a belly, a neck in its porcelain holder; as wide, as high and of the same green as it was) */
++        const spun = (L9, m) => { const q = new THREE.Mesh(new THREE.LatheGeometry(L9.map(([r9, h9]) => new THREE.Vector2(r9, h9)), 30), m); q.position.y = -(H - y) - 0.02; pv.add(q); return q; };
++        spun([[0.168, -0.0605], [0.1715, -0.0620], [0.1725, -0.0590], [0.1700, -0.0565], [0.1500, -0.0430], [0.1180, -0.0190], [0.0800, 0.0080], [0.0480, 0.0300], [0.0340, 0.0420], [0.0290, 0.0520], [0.0285, 0.0640], [0.0, 0.0640]], mEnamel);
++        spun([[0.0, 0.0600], [0.0270, 0.0500], [0.0460, 0.0280], [0.0780, 0.0055], [0.1160, -0.0215], [0.1480, -0.0455], [0.1680, -0.0600]].reverse(), mEnamelIn);
++        spun([[0.0205, 0.0630], [0.0205, 0.0960], [0.0165, 0.1040], [0.0080, 0.1120], [0.0045, 0.1180]], mWhiteW); spun([[0.0150, 0.0600], [0.0170, 0.0100], [0.0, 0.0095]].reverse(), mBrass); }
+         const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), mBulb); bulb.position.y = -(H - y) - 0.06; pv.add(bulb);
+         const pool = glowPlane(z > -5 ? 2.2 : 1.1, z > -5 ? 2.2 : 1.1, 0xffc070, z > -5 ? 0.1 : 0.16, x, z > -5 ? 0.012 : TCNT.top + 0.004, z > -5 ? z : TCNT.z, -Math.PI / 2);
+         tLive.lamps.push({ pv, bulb, pool, ph: x * 1.7 + z });
+@@ -4529,6 +4546,17 @@
+       // (v22.3, L4-3: the street's own pots inside the way's reach have their column too — one stood at x 3.55 with none)
+       for (const p of tLive.pots || []) if (Math.abs(p.x) < 4.3 && p.z > 0 && p.z < TWAY.z1) solidOnly(0.44, 1.0, 0.44, p.x, 0.5, p.z);
+       mergeByMaterial(AG);
++      /* HIS ANTIQUE SHOP AS SUCH A SHOP REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454): masters/up/e3c4/shop/tray.py, on these very numbers and in these colours: pressed cement tiles in his own pattern, lime plaster, a dado of framed teak, the floor above on its joists, the stair's turned balusters, folded doors with their louvres, a carved and gilt fretwork, the counter, the
++         shelves, the altar cabinet, the clock's case. Its light was followed once for each of: the afternoon at the open front (the chapter's own hour turns it), the pendants, and the altar's bulb and candles. What stood for all this is laid aside, never taken out, and comes back if the file never lands; his porcelain, Chad's shelves and trays, the glass, the image, the clock's
++         face, hands and pendulum, the lamps, the fans, the stools stay his own */
++      { const P9 = ctx.props, K9 = 'ph_tray'; if (P9 && P9.place && P9.has && P9.has(K9)) { const TRAY9 = { day: 1, pend: [1.66, 2.24, 2.80], altar: 1.1 }, wood9 = new Set([mTiles, mPlaster, mTeak, mTeakDk, mCeilT, mFfw]), lac9 = new Set([mRedLac, mGilt]), v9 = new THREE.Vector3(), hemi9 = scene.children.find(o => o.isHemisphereLight), c9 = (k) => [k, k, k]; let D9 = null;      /* (his day is written down further on, in light.js: read when the shop lands, never here) */
++        P9.place(G, K9, { light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[TSHOP.x0, -0.01, TSHOP.z0], [TSHOP.x1, TSHOP.H, TSHOP.z1], [0, 1.5, -3.4]]],
++          with: () => { const L = []; G.updateMatrixWorld(true); const go = (o, how) => { const h = o.userData.w9 || how; if (h === 'keep' || /^(place|dress|fill|props):/.test(o.name)) return; if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !walls.includes(o) && !solids.includes(o)) { const m = o.material; v9.setFromMatrixPosition(o.matrixWorld); G.worldToLocal(v9);
++                const round = o.geometry.type === 'CylinderGeometry', inside = v9.x > -3.2 && v9.x < 3.2 && v9.z > -9.2 && v9.z < 2.25, stock = v9.z < -8.6 && v9.z > -9.4 && v9.x > -1.1 && v9.x < 0.8 && v9.y < 1.1, bed = m === mVelvet && !round && v9.y > 0.5;
++                if (h === 'all' || (inside && !round && wood9.has(m)) || (h === 'altar' && lac9.has(m)) || (inside && m.map === tFret) || (inside && o.userData.own9) || stock || bed || o === tLive.sun || o === tLive.shade || tLive.lamps.some(q => q.pool === o) || (tLive.glows.includes(o) && !round)) L.push(o); }
++              for (const q of o.children) go(q, h); }; for (const q of G.children) go(q, ''); return L; },
++          then: (g, U) => { let was = ''; U.follow = () => { D9 = D9 || new THREE.Color(T_DAY.hemi[0]); const F = TRAY9, k = hemi9 ? hemi9.intensity / T_DAY.hemi[2] : 1, d = hemi9 ? [hemi9.color.r / Math.max(0.02, D9.r), hemi9.color.g / Math.max(0.02, D9.g), hemi9.color.b / Math.max(0.02, D9.b)].map(v => Math.min(1.6, v * k) * F.day) : c9(F.day), sig = d.map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig; tLive.tray9 = U;
++            const P = [d, F.pend, c9(F.altar)]; U.lamps({ pages: [P, P], back: [d.map(v => 0.55 * v + 0.28), d.map(v => 0.45 * v + 0.30)], lit: { day: c9(0), pend: c9(1.2), altar: c9(F.altar) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+       tLive.built = true;
+     }
+     /* the tray shop, alive: its fans, its clock, its lamps, its smoke and its dust (wall time) */
+@@ -7281,7 +7309,7 @@
+       const fold = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.03, 0.078), bm); fold.position.set(0, -0.03, 0.002); fold.rotation.x = 0.22; bagG.add(fold); }
+     const BAG_H = 0.225;                                                              // the fold's top over the bag's bottom
+     const RMZ = -250;
+-    const eRoom = new THREE.Group(); eRoom.position.set(0, 0, RMZ); eRoom.visible = false; worldT.add(eRoom);
++    const eRoom = new THREE.Group(); eRoom.position.set(0, 0, RMZ); eRoom.visible = false; eRoom.userData.w9 = 'keep'; worldT.add(eRoom);      // (his bedroom is no part of the shop: what the modelled shop lays aside never reaches in here. It had taken his lit page, his lamp, his mug and his clock, 2 Jan 2027)
+     const roomLive = { lamp: 1, glow: [], bulb: null, clockTex: null, clockC: null, clockX: null, clockShown: '', drawer: null, screen: null, analog: null };
+     buildRoom();
+     function buildRoom() {
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+index ce8d9d86..b767c5af 100644
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -1473,12 +1473,12 @@
+       wallX(mFace, W.turnZ + 0.1, 0.2, W.endX - 0.2, COURT.x0 - 0.1, [], 0, s);
+       const gp = GATE.w / 2 + GATE.post / 2 + 0.005;
+       const gl = GATE.x - gp - GATE.post / 2, gr = GATE.x + gp + GATE.post / 2;
+-      flush(world);      // (his court's low wall goes with his court)
++      kohOn();      // (his court's low wall goes with his court)
+       wallX(mCourtWall, W.turnZ + 0.1, 0.2, COURT.x0 - 0.1, gl, [], 0, GATE.frontH);
+       wallX(mCourtWall, W.turnZ + 0.1, 0.2, gr, COURT.x1 + 0.1, [], 0, GATE.frontH);
+       box(mBand, (COURT.x0 + gl) / 2 - 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, gl - COURT.x0 + 0.1, 0.06, 0.26);      // the copings
+       box(mBand, (gr + COURT.x1) / 2 + 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, COURT.x1 - gr + 0.1, 0.06, 0.26);
+-      flush(kohWas);
++      kohOff();
+       /* above his court's low wall the walkway is open to the court: the storey above's slab ends at the court's line */
+       wallZ(mFace, W.endX - 0.1, 0.2, W.z0, W.turnZ + 0.2, [], 0, s);                                          // the walkway's west end
+       /* the end wall at the lift (z 1.2): the lift's doors in it (LIFT.door each side of the middle) */
+@@ -1661,7 +1661,7 @@
+       sk([-6.15, L.z1 - 0.006], [D.x1 + 0.006, L.z1 - 0.006]);
+       /* the house's outer faces seen from the estate past the terrace (its west end): the block's paint, to the roof */
+       box(mFace, TERRACE.out - 0.08, h + 0.3 + (STOREY * 3 - h) / 2, (TERRACE.z0 + TERRACE.z1) / 2, 0.15, STOREY * 3 - h, TERRACE.z1 - TERRACE.z0 + 1.2);   // the terrace above's parapets, to the roof
+-      box(mBand, (TERRACE.out + L.x0) / 2, h + 0.15, (TERRACE.z0 + TERRACE.z1) / 2, L.x0 - TERRACE.out + 0.2, 0.3, TERRACE.z1 - TERRACE.z0 + 1.2);
++      kohOff(); box(mBand, (TERRACE.out + L.x0) / 2, h + 0.15, (TERRACE.z0 + TERRACE.z1) / 2, L.x0 - TERRACE.out + 0.2, 0.3, TERRACE.z1 - TERRACE.z0 + 1.2); kohOn();      // (his terrace's own slab is no part of what the modelled house has: it stays)
+     }
+ 
+     /* ================================================================ THE ESTATE ROUND THE BLOCK (seen past the
+@@ -2052,17 +2052,20 @@
+     /* the glass of every window, drawn last (see-through: after the opaque) */
+     function buildGlass() { for (const g of glass) quadUV(g.mat, g.a, g.b, g.c, g.d); }
+ 
+-    /* (2 Jan 2027: what stands for Mr Koh's court and rooms is gathered by itself, so that it can be laid aside whole when the modelled ones land (below, ph_koh), and is drawn if they never do) */
+-    const kohWas = new THREE.Group(), kohOld = new Set(); kohWas.name = 'kohWas'; world.add(kohWas);
++    /* (2 Jan 2027: what stands for Mr Koh's court and rooms stays in the same batches as ever; where it lies in each is written down, so that those points alone are no longer drawn when the modelled ones land (below, ph_koh), and are drawn if they never do. Batches of its own were tried first: eleven of his came out parted, and the inventory rightly said so) */
++    const kohAt = new Map(), kohOld = new Set(), kohMesh = new Map(); let kohN = new Map();
++    function kohOn() { kohN = new Map([...batches.values()].map(B => [B, B.p.length / 3])); }
++    function kohOff() { for (const B of batches.values()) { const a = kohN.get(B) || 0, b = B.p.length / 3; if (b > a) { if (!kohAt.has(B.mat)) kohAt.set(B.mat, []); kohAt.get(B.mat).push([a, b]); } } }
+     buildWalkway();
+-    flush(world);
++    kohOn();
+     buildCourt();
+     buildHouse();
+-    flush(kohWas);
++    kohOff();
+     buildEstate();
+     buildLift();
+     /* (2 Jan 2027, Chad's R391, R392, R363: his teacher's receiving room is a real upstairs room now: below, ph_room3) what stood for it is gathered by itself, so that it can be laid aside whole when the new one lands, and is drawn if it never does */
+-    flush(world); const room3Was = new THREE.Group(); room3Was.name = 'room3Was'; world.add(room3Was);
++    { const n9 = world.children.length; flush(world); for (const o of world.children.slice(n9)) if (o.isMesh && kohAt.has(o.material)) kohMesh.set(o.material, o); }
++    const room3Was = new THREE.Group(); room3Was.name = 'room3Was'; world.add(room3Was);
+     { const n0 = world.children.length; buildRoom(); const own = world.children.slice(n0).filter(o => o.visible && !solids.includes(o)); flush(room3Was); for (const o of own) room3Was.add(o); }
+     buildGlass();
+     flush(world);
+@@ -2431,7 +2434,7 @@
+     const KOH9 = { sky: 1.15, court: 0.7, pend: 0.26, side: 0.4 };
+     { const P9 = ctx.props, K9 = 'ph_koh'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), c9 = (k) => [k, k, k], hemi9 = scene.children.find(o => o.isHemisphereLight); for (const m of [mPave, mPath, mCourtWall, mBand, mFloorIn, mCeil, mWallIn, mSkirt]) kohOld.add(m);
+       P9.place(world, K9, { light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.2, film: 1.25, who: 0.62, lamp: 1, fog: true, boxes: [[[COURT.x0, -0.01, COURT.z0], [COURT.x1, COURT.wallTop, HOUSE.face - 0.2], [-8.5, 1.6, -11.0]], [[LIVING.x0, -0.01, LIVING.z0], [LIVING.x1, HOUSE.ceil, DINING.z1], [-9.4, 1.4, -2.6]]],
+-        with: () => { const L = []; for (const o of kohWas.children) o.traverse(q => { if (q.isMesh && kohOld.has(q.material)) L.push(q); });
++        with: () => { const L = []; for (const [m, o] of kohMesh) { if (!kohOld.has(m)) continue; const n = o.geometry.attributes.position.count, A = kohAt.get(m), rest = []; for (let i = 0; i < n; i++) if (!A.some(([a, b]) => i >= a && i < b)) rest.push(i); if (rest.length) { o.geometry.setIndex(rest); o.userData.parted = n - rest.length; } else L.push(o); }      /* (a batch that is his house alone is laid aside whole; of one that holds other places too, only his house's points) */
+           world.updateMatrixWorld(true); world.traverse(o => { if (!o.isMesh || !['cove', 'plate', 'trunk', 'dado'].includes(o.userData.piece)) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); if (v9.x > LIVING.x0 - 0.3 && v9.x < LIVING.x1 + 0.3 && v9.z > COURT.z0 && v9.z < DINING.z1 + 0.3 && v9.y < 3) L.push(o); }); return L; },
+         then: (g, U) => { let was = ''; const on = (L) => L ? L.mat.opacity / L.o0 : 0; const w9 = (k) => [0.88 * k, k, 1.22 * k]; /* (his rooms are whiter than a warm bulb leaves them) */ U.follow = () => { const F = KOH9, h = hemi9 ? hemi9.intensity : 0.6, s = hemi9 ? [hemi9.color.r * h * F.sky, hemi9.color.g * h * F.sky, hemi9.color.b * h * F.sky] : c9(0.3), c = (on(courtL[0]) + on(courtL[1])) / 2 * F.court, p = on(lights[LAMP_FLICK]) * F.pend, t = on(lights[0]) * F.side, sig = [...s, c, p, t].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
+           U.lamps({ pages: [[s, c9(c), c9((p + t) / 2)], [s, w9(p), w9(Math.max(t, 0.6 * c))]], back: [s.map((v, i) => 0.9 * v + [0.10, 0.07, 0.04][i] * c + 0.01), s.map((v, i) => 0.25 * v + [0.5, 0.44, 0.34][i] * (0.4 * p + 0.6 * t) + 0.01)], lit: { side: c9(Math.max(0.04, t)) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
+index 60833bbc..65e50bbc 100644
+--- a/src/chapters/e5/e5c2.js
++++ b/src/chapters/e5/e5c2.js
+@@ -4035,6 +4035,20 @@
+       pb.add(doorLeaf(mDoorSteel, wb, DOOR_BACK.h - 0.01, false));
+     }
+ 
++    /* DARREN'S CAFÉ AS SUCH A CAFÉ REALLY IS (2 Jan 2027, Chad's R391, R392 "Many chapters still look bad", R346 "Many of them lack proper textures and details and geometry", R363, R454). Modelled whole from photographs of shophouse cafés of this very quarter and of two others (masters/up/e5c2/cafe/cafe.py), on these very numbers: his brick, his lime wash over its green, his joists
++       and boards, his glass front's steel, the back bar, the chiller, the shades, each where it stands here, its light followed once for each of its lamps apart (the one over the seat, the three over the counter, the street's white through the glass), so that a lamp that dips takes its own light with it. What is his and is moved, sat on or read stays his: the tables, the chairs, the
++       bench, the counter, the till, the doors, the glass, the plants. What the new one stands for stays behind it, undrawn, and is drawn if its file never lands */
++    { const P9 = ctx.props, K9 = 'ph_cafe'; if (P9 && P9.place && P9.has && P9.has(K9)) { const OLD9 = new Set([mConcrete, mCeil, mJoist, mBrick, mDado, mLime, mJoistDark, mSubway, mSteel, mSteelBr, mWhiteCab, mOakDark, mRubber, mShadeBlack, mShadeIn, mBrass, mBulbOn, mBulbOff, mCord]);
++      /* (its three lamps as strong as his own pictures of 26 December have them, and as white: eight moments held against his, paint by paint, tools/place/paintfit.py; his brick and his boards are greyer than the real ones, his ceiling lighter) */
++      const CAFE9 = [2.4, 2.5, 2.9], CAFE9S = [5.0, 4.0, 2.8];      /* (the second: what comes in from the street at night, warm as its lamps are: where he walks about with the cafe's own lamps low it lights the walls alone, and they stood blue there; his are warm and beige) */
++      P9.place(cafeG, K9, { paints: { lime5: [0.66, 0.64, 0.63], brick5: [0.36, 0.56, 0.60], dado5: [1.5, 0.8, 1.05], joist5: [1.8, 2.2, 2.6], board5: [1.8, 2.2, 2.8], floor5: [1.16, 1.14, 1.10], tile5: 1.2, ss5: 0.35 }, light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
++        with: () => { const L = [], b = new THREE.Box3(), c = new THREE.Vector3();
++          for (const o of cafeG.children) if (o.isMesh && !o.isSkinnedMesh && OLD9.has(o.material) && !/^(place|dress|fill|props):/.test(o.name)) { o.updateWorldMatrix(true, false); b.setFromObject(o).getCenter(c); if (c.z > STORE.z1 - 0.3) L.push(o); }      /* (the store behind, its rack and cartons, stays as it is) */
++          for (const q of pools) if (q.q.parent === cafeG && /^(seat|counter|street)$/.test(q.look || '')) { const v = q.q.position; if (Math.abs(v.x) < 2.6 && v.z > -6.6 && v.z < 3 && (v.y < 0.02 || v.y > 3.5 || q.q.rotation.x === 0)) L.push(q.q); }      /* (the light once painted on the floor, the boards and the walls: it is worked out now; what lies on his counter, table and bench stays) */
++          return L; },
++        then: (g, U) => { let was = ''; const c = (k) => CAFE9.map(v => v * k), follow = () => { const a = lightK('seat'), b = lightK('counter'), t = lightK('street'), sig = [a, b, t].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
++          const s9 = CAFE9S.map(v => v * t); U.lamps({ pages: [[c(a), c(b), s9], [c(a), c(b), s9]], back: [c(0.4 * a + 0.5 * b + 0.1 * t), c(0.4 * a + 0.5 * b + 0.1 * t)], lit: { seat: [1, 1, 1].map(v => v * Math.max(0.03, a)), counter: [1, 1, 1].map(v => v * Math.max(0.03, b)), street: [0, 0, 0] } }); }; U.follow = follow; U.again = () => { was = ''; follow(); }; follow(); } }); } }
++
+     /* ================================================================ THE STREET AND ALL ROUND IT AT NIGHT (R52, 6 Dec 2026: "Match
+        the real aljunied, do your research , get photos, and do it properly and accurately"). The real place, measured from the
+        map (OpenStreetMap), two satellite pictures, the 2021 street map and forty photographs (docs/research/V30.0-ALJUNIED.md,
+diff --git a/src/main.js b/src/main.js
+index 137869a7..55f2ec07 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -16464,7 +16464,7 @@ const BUILD_VERSION = '__VERSION__';
+ /* (v30.0, build 42; Chad, 9 Dec 2026, R111: "And why does the version number not show the build number on the live
+    site?": the build of the chapter in work, written by build.py (BUILD), beside the version under the Credits link
+    and on ?diag: which build a phone has is read off its title screen) */
+-const BUILD_NUMBER = '__BUILD__';
++const BUILD_NUMBER = '__BUILD__', GPU_NAME = () => { try { const gl = renderer.getContext(), d = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)).replace(/\|/g, ' '); } catch (e) { return '?'; } };
+ { const v = $('ver'); if (v) v.textContent = 'v' + BUILD_VERSION + ' · build ' + BUILD_NUMBER; }
+ // the two strings that are attributes rather than element text
+ (() => {
+@@ -25020,7 +25020,7 @@ async function warmWorld(items) {
+      temple-floor shot faded in). Built now, hidden, it is warmed with the
+      rest of the viewmodel under the cover; nothing about it is drawn. */
+   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
+-  try { if (PLACE.any) { PLACE.dress(); PLACE.ready(renderer); } } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
++  try { if (PLACE.any) { PLACE.dress(); PLACE.ready(renderer); PLACE.sameAsk(renderer, BUILD_NUMBER + '|' + GPU_NAME()); } } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
+   try { PROPS.warm(); } catch (e) { console.warn('props: warm', e); }      // v35.0 (seam 128): the sun's shade of each set is drawn once under the cover, so that nothing of it is made as the film comes to it
+   /* v35.0 (30 Dec 2026, the wait before a chapter measured part by part: tools/gpu/loadtime.mjs): EVERY LIGHT STATE'S PROGRAMS ARE ASKED FOR AT ONCE, HERE, before the pictures go up. The graphics process makes programs beside the page, several at a time where the chip can;
+      but each state was asked for, drawn and stood waiting for before the next was asked for at all, so they were made one state after another, and with the film light in the older chapters half their wait was that. Now they are all made while the pictures are sent, and every state
+@@ -25038,6 +25038,8 @@ async function warmWorld(items) {
+     const par = renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
+     if (par) await cap(Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]), 15000);
+     else { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); }
++    /* (2 Jan 2027: does this chip draw the lean paint as the whole one? asked once a build, under the curtain: src/place/same.mjs. If not, everything is made again the whole way) */
++    if (PLACE.any && !PLACE.sameTry(renderer)) { if (par) await cap(Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]), 15000); else { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); } }
+   } catch {}
+   /* v27.0 (R51, Chad, 18 Nov 2026: "in the intro cutscene, when the camera pans across the hdb towards the corridor and
+      door of the flat, there is a huge long stutter that happens"). A chapter that declares a SPIRIT VISION draws its world,
+@@ -27387,7 +27389,7 @@ async function skelLab(key, o = {}) {
+ }
+ window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+-  cuesOf: (f) => cuesOf(f), silent: () => ({ place: PLACE.any ? PLACE.unmet() : null, things: PROPS.unmet(), faces: FACED && FACED.unmet ? FACED.unmet() : null }),      // (what is laid by a name and met nobody: tools/silent.mjs)
++  cuesOf: (f) => cuesOf(f), silent: () => ({ place: PLACE.any ? PLACE.unmet((PROPS.told && PROPS.told.was) || []) : null, things: PROPS.unmet(), faces: FACED && FACED.unmet ? FACED.unmet() : null }),      // (what is laid by a name and met nobody: tools/silent.mjs)
+   faced: () => (FACED ? FACED.told() : null), facedOf: () => FACED, props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => { NEARS.byProgram(k !== 4); PLACE.strength(k === 4 ? 1 : k); }, placeEach: (f) => PLACE.each(f), placeLooks: () => PLACE.looks(), gaffer: () => PLACE.gaffer(), placeRoom: (p) => PLACE.shine.room(p), placeShoot: (at, s) => PLACE.shine.shoot(renderer, at, s), placeShine: () => PLACE.shine.told, placeWho: (k) => PLACE.whoTest(k), placeStamp: () => PLACE.stampTest(),      // v35.0 (seam 127)
+   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
+   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
+diff --git a/src/place/index.mjs b/src/place/index.mjs
+index ace86b6c..b42bf799 100644
+--- a/src/place/index.mjs
++++ b/src/place/index.mjs
+@@ -4,7 +4,7 @@
+    WHAT IT DOES, in the paint of whatever stands there, with no light added and nothing drawn twice: the soft dark where a wall meets a floor, under a table, behind a cupboard; the shade a roof or a tree throws, soft at its edge, on a phone too; less sky under a roof than outside it. A place is as bright where the lens stands as it was: what is laid is measured against that.
+    NOTHING OF A CHAPTER IS CHANGED: no film, lens, light, model, picture or save; a chapter without a file is drawn to the last bit as before; `?opt=place:0` takes it off. Paint that gives its own light (a lamp, a screen, Grandmaster Pho) is left alone. */
+ import { AO } from './ao.mjs'; import { unpack } from './unpack.mjs'; import { whoLib, WHO_HEAD } from './who.mjs'; import { mirrorLib, MIR_HEAD } from './mirror.mjs';
+-import { ownDice, dicedAll } from './dice.mjs'; import { LEAN, LEAN_HEAD, LEAN_IF, PLEAN, LREAD, LLIGHT, LTONE, radiance, evenly, folkOf, folkLamps, FOLK_WHO } from './lean.mjs';
++import { ownDice, dicedAll } from './dice.mjs'; import { sameHere, pick as pickSame, saidBefore } from './same.mjs'; import { LEAN, LEAN_HEAD, LEAN_IF, PLEAN, LREAD, LLIGHT, LTONE, radiance, evenly, folkOf, folkLamps, FOLK_WHO } from './lean.mjs';
+ import SKINS from './skins.json'; import { shineLib, SHINE, SHINE_HEAD, POLISH } from './shine.mjs'; import { fineLib, FINE_HEAD, FINE_ON, FINE_READ, FINE_VERT } from './fine.mjs';
+ import LOOKS from './looks.json'; import FG from './filmgain.json'; import { CURVE } from './curve.mjs'; import { gafferLib, GF_HEAD, GF_FOLK, GF_GLEAM, GF_AIR } from './gaffer.mjs';
+ const HEAD = `
+@@ -182,7 +182,7 @@ const TONE = `
+ #undef TONE_MAPPING
+ #include <tonemapping_fragment>
+ `;      /* (the engine's own line stays where it was, with nothing left for it to do: whoever lays a skin's own colour after the tone finds its place whichever of the two came first. Until 31 Dec 2026 it was taken out: where the light of the place reached Grandmaster Pho's moving face before its own paint was laid on it, the program could not be made, and the picture in the phone stayed black) */
+-/* (the lean lamps keep the old name `directLight` standing, unused: a chapter's own lamp on its people is written in it, e4c4's famLit: without it four people of that chapter had no paint at all, found by the twenty-four comparisons, 1 Jan 2027) */ /* (OFF until every one of the 24 has proved it the same picture, his R405: `?opt=lean:1` lays it) */ let LEANS = /[?&]opt=[^&]*lean:1/.test(globalThis.location ? location.search : ''); /* (INSIDE A PAINT, a test's: `?opt=peek:0` the lamps on what is dull, 1 what comes back from all round, 2 the lamps' gleam, 3 the room's mirror, 4 his picture of the point, 5 how shut in, the sun, the film's share: shown raw in the picture's place, in the old words and the lean ones at the same point: where the two part, 1 Jan 2027) */ const PEEK9 = (globalThis.location ? location.search : '').match(/[?&]opt=[^&]*peek:(\d)/)?.[1] ?? null;
++/* (the lean lamps keep the old name `directLight` standing, unused: a chapter's own lamp on its people is written in it, e4c4's famLit: without it four people of that chapter had no paint at all, found by the twenty-four comparisons, 1 Jan 2027) */ /* (ON since 2 Jan 2027: all 24 older chapters proved it the same picture, 330 moments of them, and every chip is asked itself before it is used there: same.mjs. `?opt=lean:0` the whole words) */ let LEANS = !/[?&]opt=[^&]*lean:0/.test(globalThis.location ? location.search : ''); const LEANBAD = /[?&]opt=[^&]*leanbad:1/.test(globalThis.location ? location.search : ''); /* (INSIDE A PAINT, a test's: `?opt=peek:0` the lamps on what is dull, 1 what comes back from all round, 2 the lamps' gleam, 3 the room's mirror, 4 his picture of the point, 5 how shut in, the sun, the film's share: shown raw in the picture's place, in the old words and the lean ones at the same point: where the two part, 1 Jan 2027) */ const PEEK9 = (globalThis.location ? location.search : '').match(/[?&]opt=[^&]*peek:(\d)/)?.[1] ?? null;
+ const peek9 = (f) => { const pick = (L) => `\npk9 = vec3( ${L[+PEEK9] || L[0]} );\n`, R9 = 'reflectedLight.'; f = f.replace('#include <common>', () => '#include <common>\nvec3 pk9 = vec3( 0.0 );\n'); f = f.replace('/* (his picture of this point, as a share of mine', (x) => pick(['di', 'hu', 'gl', 'ra', 'h9', 'plAO, plKy, plFw', 'ir', 'plNw * 0.5 + 0.5', 'plN * 0.5 + 0.5', 'hh']) + x); const at = '60.0 );      /* (his picture of this point: curve.mjs, plHis.'; f = f.replace(at, () => '60.0 );' + pick([R9 + 'directDiffuse', R9 + 'indirectDiffuse', R9 + 'directSpecular', R9 + 'indirectSpecular', 'plHs * ( mi9 + 1e-5 ) - mi9 + mi9 - ' + R9 + 'directSpecular - ' + R9 + 'indirectSpecular', 'plAO, plKy, plFw', 'irradiance', 'plNw * 0.5 + 0.5', 'plN * 0.5 + 0.5', 'plHh']) + at.slice(8)); return f.replace('#include <tonemapping_fragment>', () => '#include <tonemapping_fragment>\ngl_FragColor.rgb = pk9;\n'); };
+ const LAMPS9 = (c, folk) => { const old = folk ? FLESHED(LAMPSOF(c)) : LAMPSOF(c), L = LEANS && folk && LEAN(c); return L ? LEAN_IF + '\nIncidentLight directLight;\n' + L[0] + '\n#else\n' + old.slice(0, old.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )')) + '\n#endif\n' + L[1] : old; };
+ const KIND = /#include <lights_(?:physical|lambert|phong|toon)_fragment>/;
+@@ -228,10 +228,12 @@ export function placeLib(THREE, { scene, camera, bytes, has, beside, off = false
+   function stamp() { for (const q of kept) { const v = q[0].value, w = q[1]; let same = w.length > 0; if (typeof v === 'number') { if (w[0] !== v) { w[0] = v; same = false; } } else if (Array.isArray(v) && v[0] && typeof v[0] === 'object') {      /* (30 Dec 2026: a LIST of places, the film's lamps: told apart by what is in it. By the list itself it never changed, so each kind of surface kept the lamps of the first shot it was drawn in, and faces stood dark in every later one. 2 Jan 2027: ANY list, of fours, of threes, of grids: that day's mending knew fours alone, and the ways the people's shadows fall (plWv, threes) went on standing as they were at each paint's first picture: in a lamp's own light nobody's shadow fell where they stood. Found by the kneeling man at the red torch) */ for (let i = 0, k = 0; i < v.length; i++) { const a = v[i], e = a.elements, n9 = e ? e.length : a.isVector2 ? 2 : a.isVector4 ? 4 : 3; for (let j = 0; j < n9; j++, k++) { const x9 = e ? e[j] : j === 0 ? (a.isColor ? a.r : a.x) : j === 1 ? (a.isColor ? a.g : a.y) : j === 2 ? (a.isColor ? a.b : a.z) : a.w; if (w[k] !== x9) { w[k] = x9; same = false; } } } } else { const a = v.elements || v, m = nums(v); if (a.length !== undefined) { for (let i = 0; i < m; i++) if (w[i] !== a[i]) { w[i] = a[i]; same = false; } } else { if (w[0] !== v.x) { w[0] = v.x; same = false; } if (w[1] !== v.y) { w[1] = v.y; same = false; } if (m > 2 && w[2] !== v.z) { w[2] = v.z; same = false; } if (m > 3 && w[3] !== v.w) { w[3] = v.w; same = false; } } } if (!same) q[0].encVer = ++VER; } }
+   /* (the test's: every one of these numbers nudged by itself and put back: which of them would change and the card not be told. 2 Jan 2027: twice a kind of list was let through that never looked changed) */
+   function stampTest() { stamp(); const deaf = []; for (const q of kept) { const v = q[0].value, was = q[0].encVer; let undo; if (typeof v === 'number') { q[0].value = v + 1; undo = () => { q[0].value = v; }; } else { const list = Array.isArray(v) || ArrayBuffer.isView(v); if (list && !v.length) continue; const t = list ? v[v.length - 1] : v; if (typeof t === 'number') { v[v.length - 1] = t + 1; undo = () => { v[v.length - 1] = t; }; } else { const a = t.elements || t, k = t.elements ? a.length - 1 : t.isColor ? 'b' : 'z' in t ? 'z' : 'y', o = a[k]; a[k] = o + 1; undo = () => { a[k] = o; }; } } stamp(); if (q[0].encVer === was) deaf.push(q[2]); undo(); stamp(); } return { numbers: kept.length, deaf }; }
++  let sameTag = ''; const leanWords = (v) => { if (LEANS === v) return; LEANS = v; scene.traverse(o => { for (const m of [].concat(o.material || [])) if (m && dressed.has(m)) m.needsUpdate = true; }); };
+   let key = '', V = [], cur = null, run = 0, n = 0, soft = 1, soft0 = 1; const dressed = new WeakSet(), told = { key: '', places: 0, paints: 0, at: -1, mb: 0 };
+   const smo = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+   function put(sh, own) { const cut = globalThis.__plcut; if (cut) { own = Object.assign({}, own); if (cut.skin) delete own.skT; if (cut.shine) delete own.shT; if (cut.flesh) delete own.plSf; }      /* (the lab's: what each part costs, tools/place/cost.mjs CUT=) */ for (const k in own) if (own[k] && own[k].value !== undefined) sh.uniforms[k] = own[k]; let f = sh.fragmentShader; if (!f.includes('#include <lights_fragment_begin>') || !KIND.test(f) || !f.includes('#include <aomap_fragment>')) return;
+     if (!f.includes('#include <normal_fragment_maps>')) return; /* (a chapter that has written its own words for how a lamp falls on somebody keeps them: e2c4's cyclist, whose own lamp stands before him, 1 Jan 2027) */ const lt = LEANS && !own.plSf && f.includes('#include <lights_pars_begin>') && /#include <lights_fragment_begin>\s*#include <lights_fragment_maps>\s*#include <lights_fragment_end>\s*(?:\/\/[^\n]*\s*)?#include <aomap_fragment>\s*vec3 (?:totalDiffuse|outgoingLight)\b/.test(f), fk = LEANS && own.plSf ? folkOf : (c) => c; if (!own.plSf) told[lt ? 'lean' : 'whole'] = (told[lt ? 'lean' : 'whole'] || 0) + 1;      /* (lt: a thing's own lean paint, lean.mjs; not where a chapter lays light of its own between the old steps: a torch, a family's room: those go the old way, or its light would be lost. fk: the layer's own words for people) */ f = f.replace('#include <common>', () => '#include <common>' + (own.skT ? '\n#define PLSKIN\n' : '') + fk(HEAD) + (LEANS && own.plSf ? FOLK_WHO : WHO_HEAD) + FREE + (lt ? '' : LEAN_HEAD) + (own.skT ? SHEAD : '') + (own.shT ? SHINE_HEAD : '') + (own.shT && own.plMt ? '\n#define PLMIR\n' + MIR_HEAD : '') + (own.plSf ? FLESH : '') + (lt ? PLEAN : '')).replace('#include <normal_fragment_maps>', () => '#include <normal_fragment_maps>' + (lt ? LREAD + READ + '\n#endif\n' : fk(READ)) + (own.skT ? SKIN : '') + (own.shT ? POLISH : '') + 'plNw = normalize( inverseTransformDirection( normal, viewMatrix ) + plNo );\n');
++    if (LEANS && LEANBAD) f = f.replace('#include <colorspace_fragment>', 'gl_FragColor.rgb *= 0.93;\n#include <colorspace_fragment>');      // (a test's: the lean words made wrong on purpose)
+     f = f.replace('#include <colorspace_fragment>', '#include <colorspace_fragment>\n#ifdef TONE_MAPPING\n  gl_FragColor.rgb += ( fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) - 0.5 ) / 255.0;\n#endif\n');      // (T4, 2 Jan 2027: a soft dark never in steps)
+     if (own.skT) f = f.replace('#include <map_fragment>', () => THREE.ShaderChunk.map_fragment.replace('diffuseColor *= sampledDiffuseColor;', 'if ( skB.z != 0.0 ) sampledDiffuseColor = mix( sampledDiffuseColor, textureLod( map, vMapUv, 12.0 ) * ( skB.z < 0.0 ? 1.27 : 1.0 ), abs( skB.z ) );\n\tdiffuseColor *= sampledDiffuseColor;'));      // (`f` under nought: the bedroom's and the bunk's wall, whose drawing has a dark band that was meant for the foot of a pillar: its mean without the band, which is the wall one saw. `f`: how much of a drawn sheet gives way to its own mean colour: the concrete's, laid one and a half times up a wall and thirty times over a car park, put the damp stain of its foot across the middle of every wall as a black bar)
+     f = f.replace('#include <lights_fragment_begin>', () => (own.plSf ? 'plFlesh = plSf * plSkinOf( diffuseColor.rgb );\n' + PALE + fk(LAMPS9(THREE.ShaderChunk.lights_fragment_begin, true)) : (lt ? LLIGHT.replace('RADIANCE9', () => radiance(!!own.shT)).replace('EVENLIGHT9', () => evenly(!!own.shT)) : '') + LAMPS9(THREE.ShaderChunk.lights_fragment_begin, false))).replace('#include <lights_fragment_end>', () => fk(EVEN) + (own.plSf ? KEYED + (LEANS ? folkLamps(GF_FOLK) : GF_FOLK) : GF_GLEAM) + '#include <lights_fragment_end>\nplHd = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n').replace('#include <aomap_fragment>', () => '#include <aomap_fragment>' + fk(LAY) + (own.plSf ? BURNT : '') + HIS9 + (lt ? '\n#endif\n' : '')).replace('#include <tonemapping_fragment>', () => lt ? TONE.replace('#ifdef PLGLASS\n  plFw = max(', LTONE.slice(1) + '#ifdef PLGLASS\n  plFw = max(').replace('\n#endif\n#undef TONE_MAPPING', '\n#endif\n#endif\n#undef TONE_MAPPING') : fk(TONE)); if (own.shT) f = f.replace('#include <lights_fragment_maps>', () => SHINE(THREE.ShaderChunk.lights_fragment_maps)); if (cut) { if (cut.ao) f = f.replace(/texture\( plT, u \+ n \* plD\.[xyz] \* plIn \)/g, 'vec4( 0.6 )'); if (cut.light) f = f.replace(/texture\( plG[01], g \)/g, 'vec4( 0.5 )'); if (cut.who) f = f.replace('float plWho( vec3 p, vec3 n ) {', 'float plWho( vec3 p, vec3 n ) { return 1.0;'); } if (PEEK9 !== null) f = peek9(f); sh.fragmentShader = f; sh.vertexShader = sh.vertexShader.replace('#include <common>', () => '#include <common>\nattribute float aOc; varying float vOc;' + FINE_VERT[0]).replace('#include <begin_vertex>', () => '#include <begin_vertex>\nvOc = aOc;' + FINE_VERT[1]); }
+@@ -297,7 +299,10 @@ export function placeLib(THREE, { scene, camera, bytes, has, beside, off = false
+     begin(k) { run++; key = k; MET.skins.clear(); MET.film.clear(); MET.seen.clear(); for (const v of V) { v.t.dispose(); if (v.g0) { v.g0.dispose(); v.g1.dispose(); } } U.plG0.value = U.plG1.value = W.plG0.value = W.plG1.value = none; U.plGk.value.set(0, 1, 1, 0); WH.free(); MR.free(); for (const f of (LOOKS[k] && LOOKS[k].mirror) || []) MR.floor(new THREE.Box3(new THREE.Vector3(f[0], f[4] - 0.1, f[1]), new THREE.Vector3(f[2], f[4], f[3])), 'his own', f[5] || 0, f[6] || 0); V = []; made.clear(); told.boxes = 0; cur = null; told.key = k; told.places = 0; told.at = -1; told.mb = 0; U.plT.value = none; U.plK.value.set(0, 0, 0, 0); W.plK.value.set(0, 0, 0, 0); FN.free(); GA.free(); AO.free(); folkOn = null; const a = 'place_' + k; if (off || !has(a)) return null; const my = run, ao = has('ao_' + k) ? bytes('ao_' + k).then(b => AO.read(b)).catch(e => { console.warn('ao:', k, String(e && e.message || e)); }) : null; if (ao && beside) beside('ao_' + k, ao); const p = Promise.all([ao, FN.begin(k)]).catch(e => { console.warn('fine:', k, String(e && e.message || e)); }).then(() => read(a, my)).catch(e => { console.warn('place:', k, String(e && e.message || e)); }); if (beside) beside(a, p); const q = SH.begin(k); if (q && beside) beside('shine_' + k, q); return p; },
+     frame(renderer, live = true) { soft = hisOwn() ? 0 : soft0; if (V.length) { camera.updateWorldMatrix(true, false); look(false); } else if (n % 30 === 0) lamps(null, 0); if (++n % 40 === 0 && (turn() !== dressTurn || n - dressAt > 240)) { dressAt = n; dressTurn = turn(); dress(); } if (renderer) { SH.frame(live && soft > 0, shK, shF, MR.own()); if (live && soft > 0) WH.frame(renderer); else WH.off(); MR.frame(renderer, live && soft > 0); keyLight(); W.plEx.value = 1 + (W.plEx.value * folkK - 1) * (1 - eyeK); if (GA.on) W.plKs.value.set(0, 0, 0, 0); }      /* (a face's own lamps stand in for the room's one key; how strong the light on people may be: as ever) */ if (LEANS) pack9(); stamp(); }, after(renderer) { if (V.length) { WH.after(renderer); MR.after(renderer); } }, mirror: MR.told, mirrorOff: MR.off, who: WH.told, stampTest, around: () => { _a.setFromMatrixPosition(camera.matrixWorld); return aroundAt(_a); }, whoTest: WH.test,
+     ready(renderer) { GA.prepare(FN.looks()); return V.length ? WH.ready(renderer) + MR.ready(renderer) : 0; },
+-    unmet() { const T = (LOOKS[key] && SKINS.chapters && SKINS.chapters[key]) || {}, G9 = FG[key] || {}, L9 = LOOKS[key] || {}; const cut9 = (k) => { const i = k.lastIndexOf('|'); return [i < 0 ? '' : k.slice(0, i), k.slice(i + 1)]; }, near9 = (k) => { const [n, q] = cut9(k); return [...MET.seen].filter(z => { const [a, b] = cut9(z); return z !== k && !MET.skins.has(z) && ((n && a === n) || b === q); }).slice(0, 4); }; return { surfaces: Object.keys(T).filter(k => T[k] !== '-' && !MET.skins.has(k)).map(k => [k, near9(k)]), levels: Object.keys(G9).filter(n => n !== 'own').flatMap(n => Object.keys(G9[n]).filter(f => !MET.film.has(n + ':' + f)).map(f => n + ':' + f)), looks: Object.keys(L9.at || {}).filter(n => +n >= V.length), sheets: FN.unmet(), shades: AO.unmet(), lamps: GA.unmet ? GA.unmet() : [], places: V.length }; },      /* (under the curtain: the people's shadows, their sheet and its programs) */
++    /* THE CHIP ASKED ITSELF (same.mjs). `sameAsk`: the few whole paints it takes are asked for with all the others, so that they are made beside them; `sameTry`: the drawing and the comparing, when all are ready: false when this chip does not draw the two alike (everything goes the whole way then, and is to be made again) */
++    sameAsk(renderer, tag) { sameTag = tag; if (!LEANS || !V.length) return 0; const was = saidBefore(globalThis.localStorage, tag, key); if (was !== null) { if (!was) leanWords(false); told.chip = { asked: 'before', ok: was, of: key }; return 0; } const L = pickSame(THREE, scene, (m) => dressed.has(m)); leanWords(false); for (const o of L) try { renderer.compile(o, camera, scene); } catch (e) { /* it is asked again when it is drawn */ } leanWords(true); return L.length; },
++    sameTry(renderer) { if (!LEANS || !V.length || (told.chip && told.chip.asked === 'before' && told.chip.of === key)) return true; try { const v = sameHere(THREE, { renderer, scene, camera, lean: (m) => dressed.has(m), words: leanWords, memory: globalThis.localStorage, tag: sameTag, chapter: key, told, set: () => { if (V.length) look(false); keyLight(); if (LEANS) pack9(); stamp(); } }); return v.ok !== false; } catch (e) { console.warn('place: the chip asked', e); leanWords(false); told.chip = { asked: 'failed', ok: false }; return false; } },
++    unmet(was = []) { const T = (LOOKS[key] && SKINS.chapters && SKINS.chapters[key]) || {}, G9 = FG[key] || {}, L9 = LOOKS[key] || {}; const cut9 = (k) => { const i = k.lastIndexOf('|'); return [i < 0 ? '' : k.slice(0, i), k.slice(i + 1)]; }, near9 = (k) => { const [n, q] = cut9(k); return [...MET.seen].filter(z => { const [a, b] = cut9(z); return z !== k && !MET.skins.has(z) && ((n && a === n) || b === q); }).slice(0, 4); }; const W9 = new Set(was.flatMap(m => { if (!m || !m.color) return []; const a = keyOf(m), p9 = m.map && m.map.image; return p9 && p9.width ? [a, a + '@' + p9.width + 'x' + p9.height] : [a]; })); return { surfaces: Object.keys(T).filter(k => T[k] !== '-' && !MET.skins.has(k)).map(k => [k, near9(k), W9.has(k) ? 1 : 0])      /* (the third: this very paint lies on a thing that was laid aside for a better one (src/props `aside` keeps each): it is where it should be, out of sight. Until 2 Jan 2027 that was guessed by its likeness to other paints, and a ceiling laid aside was called lost because another thing in the chapter was white too) */, levels: Object.keys(G9).filter(n => n !== 'own').flatMap(n => Object.keys(G9[n]).filter(f => !MET.film.has(n + ':' + f)).map(f => n + ':' + f)), looks: Object.keys(L9.at || {}).filter(n => +n >= V.length), sheets: FN.unmet(), shades: AO.unmet(), lamps: GA.unmet ? GA.unmet() : [], places: V.length }; },      /* (under the curtain: the people's shadows, their sheet and its programs) */
+     pictures() { const L = [...FN.pictures(), ...[...SK.values()].map(e => e.value)]; for (const v of V) for (const t of [v.t, v.g0, v.g1]) if (t) L.push(t); return L; },      /* (what it brings to the chip: sent up as it lands, main.js aheadPics) */
+     each(fn) { for (const v of V) fn(v, FN, U, W, lightAt); }, looks: () => LOOKS[key], gaffer: () => GA, /* (2: the layer as it is, its paints in the old words: how the lean ones are held against them, picture by picture, at one and the same moment: tools/place/leansame.py) */ strength(s) { const le = s !== 2; if (le !== LEANS && (s === 2 || told.old2)) { LEANS = le; told.old2 = s === 2; scene.traverse(o => { for (const m of [].concat(o.material || [])) if (m && m.customProgramCacheKey && Object.prototype.hasOwnProperty.call(m, 'customProgramCacheKey')) m.needsUpdate = true; }); } soft0 = soft = s > 1 ? 1 : s; } });
+ }
+diff --git a/tools/silent.mjs b/tools/silent.mjs
+index 72db44a2..9f87b2cd 100644
+--- a/tools/silent.mjs
++++ b/tools/silent.mjs
+@@ -6,7 +6,7 @@ import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
+ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), A = process.argv.slice(2), i9 = A.indexOf('--into'), INTO = i9 >= 0 ? path.resolve(A[i9 + 1]) : fs.mkdtempSync(path.join(os.tmpdir(), 'silent-')), ALL = 'ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c3 e5c4'.split(' '), want = A.filter((a, i) => !a.startsWith('--') && !['--into', '--from'].includes(A[i - 1])), CH = want[0] === 'all' ? ALL : want, DIST = process.env.ENC_DIST || 'dist';
+ const MAYF = path.join(ROOT, 'docs/silent.json'), MAY = fs.existsSync(MAYF) ? JSON.parse(fs.readFileSync(MAYF, 'utf8')) : {}; fs.mkdirSync(INTO, { recursive: true }); let bad = 0;
+ for (const c of CH) { const given = A.includes('--from') ? path.resolve(A[A.indexOf('--from') + 1]) : null, f = given || path.join(INTO, c + '.json'), r = given ? {} : spawnSync(process.execPath, ['tools/inventory-run.mjs', c, '--dist', DIST], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1e8, env: { ...process.env, ENC_DIST: DIST, SILENT: f } }); if (!fs.existsSync(f)) { bad++; console.log(c + ': could not be gone through: ' + (r.stderr || r.stdout || '').slice(-300)); continue; }
+-  const J = JSON.parse(fs.readFileSync(f, 'utf8')), P = J.place || {}, may = MAY[c] || {}, gone = (P.surfaces || []).filter(q => !q[1].length).length, /* (a surface whose paint is nowhere in the chapter any more belongs to a thing laid aside for a better one: counted, no fault; one whose paint is there under another name, or with another number, is a surface lost) */ L = [...(P.surfaces || []).filter(q => q[1].length).map(q => `surface lost: ${q[0]} · the paint is there as ${q[1].join('  or  ')}`), ...(P.looks || []).map(k => 'look of no place: ' + k), ...(J.things || []).map(k => 'no such file in the build: ' + k), ...(J.faces || []).map(k => 'face: ' + k), ...((P.lamps && P.lamps.none) || []).map(k => 'a pool of light with no lamp hung for it: ' + k)], N = L.filter(k => !may[k]), old = Object.keys(may).filter(k => !L.includes(k)); if (N.length) bad++;
++  const J = JSON.parse(fs.readFileSync(f, 'utf8')), P = J.place || {}, may = MAY[c] || {}, gone = (P.surfaces || []).filter(q => !q[1].length || q[2]).length, /* (a surface whose paint the game itself laid aside with its thing (the third word), or whose paint is nowhere in the chapter any more, belongs to a thing laid aside for a better one: counted, no fault; one whose paint is there under another name, or with another number, is a surface lost) */ L = [...(P.surfaces || []).filter(q => q[1].length && !q[2]).map(q => `surface lost: ${q[0]} · the paint is there as ${q[1].join('  or  ')}`), ...(P.looks || []).map(k => 'look of no place: ' + k), ...(J.things || []).map(k => 'no such file in the build: ' + k), ...(J.faces || []).map(k => 'face: ' + k), ...((P.lamps && P.lamps.none) || []).map(k => 'a pool of light with no lamp hung for it: ' + k)], N = L.filter(k => !may[k]), old = Object.keys(may).filter(k => !L.includes(k)); if (N.length) bad++;
+   const S = P.shades || {}, sh = (P.sheets || []).map(q => `place ${q.place} ${q.not} of ${q.of}`).join(', ');
+   console.log(`${c}: ${gone ? gone + ' surfaces of things laid aside, ' : ''}${N.length ? N.length + ' LAID ON NOBODY' : 'every row met'}${L.length - N.length ? `, ${L.length - N.length} with their reason` : ''}${old.length ? `; docs/silent.json names ${old.length} that are met now` : ''} | shades: ${(S.not || []).length} of ${S.of || 0} shapes not there, ${(S.bare || []).length} models without one | walls whose light has moved: ${sh || 'none has any'}${process.env.LONG && (P.levels || []).length ? ' | levels this walk did not come to: ' + P.levels.join(' ') : ''}`); for (const k of N.slice(0, 60)) console.log('     ' + k); if (process.env.LONG) { for (const k of (S.bare || []).slice(0, 40)) console.log('       no shade: ' + k); for (const q of P.sheets || []) for (const k of q.some) console.log(`       place ${q.place} wall: ${k}`); } }
+ console.log(bad ? bad + ' chapters have something laid on nobody' : 'nothing is laid on nobody'); process.exit(bad ? 1 : 0);
+diff --git a/tools/stage/laid.json b/tools/stage/laid.json
+index a6295397..2854d0ce 100644
+--- a/tools/stage/laid.json
++++ b/tools/stage/laid.json
+@@ -65,14 +65,14 @@
+   "ph_boxes.glb": ["before this check","ef65571e35a4"],
+   "ph_brass_pot_01.glb": ["before this check","a19a707d1ca4"],
+   "ph_brass_vase_01.glb": ["before this check","c2be987d10b5"],
+-  "ph_bunk.glb": ["card2836874/0","090e4e1a015c"],
+-  "ph_bunka.webp": ["card2836874/0","3c3346cb6848"],
+-  "ph_bunkam.webp": ["card2836874/0","ef36c55929a5"],
+-  "ph_bunkb.webp": ["card2836874/0","71f4d7f99f21"],
+-  "ph_bunkbm.webp": ["card2836874/0","1755f52c896b"],
+-  "ph_bunkenv.webp": ["card2836874/0","33108b1d98d6"],
+-  "ph_bunkenvx.webp": ["card2836874/0","c9e4b5785045"],
+-  "ph_bunks.webp": ["card2836874/0","d63cad7472e1"],
++  "ph_bunk.glb": ["card3980108/0","b93a6574a004"],
++  "ph_bunka.webp": ["card3980108/0","b2aadce877a0"],
++  "ph_bunkam.webp": ["card3980108/0","1ed1be921a5f"],
++  "ph_bunkb.webp": ["card3980108/0","5f072bb6c862"],
++  "ph_bunkbm.webp": ["card3980108/0","bf3814fb362d"],
++  "ph_bunkenv.webp": ["card3980108/0","2a2f1642ff52"],
++  "ph_bunkenvx.webp": ["card3980108/0","f2b1f27fb2eb"],
++  "ph_bunks.webp": ["card3980108/0","d63cad7472e1"],
+   "ph_burnday.glb": ["before this check","749fd5283a10"],
+   "ph_burndaya.webp": ["before this check","62936e5dbba6"],
+   "ph_burndayan.webp": ["before this check","04a00df44d4c"],
