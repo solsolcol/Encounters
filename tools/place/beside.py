@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""beside.py <chapter> <folder of new pictures> [out.jpg] [--only film:second,..] [--most 24] [--wide 7] · A CHAPTER'S NEW PICTURES BESIDE HIS OWN GAME OF 26 DECEMBER AND THE LIVE ONE, WITH THE LIGHT OF EACH MEASURED
+"""beside.py <chapter> <folder of new pictures> [out.jpg] [--only film:second,..] [--most 24] [--wide 7] [--base /root: where his and the live pictures stand] · A CHAPTER'S NEW PICTURES BESIDE HIS OWN GAME OF 26 DECEMBER AND THE LIVE ONE, WITH THE LIGHT OF EACH MEASURED
 (2 Jan 2027, Chad's R360 "Some chapters look completely off from what i intended", R440, R457 "Why is his room so dark?"). Run on the rented card, where the pictures are (/root/h24 his, /root/s310s /root/s24 /root/s24x live).
 For every moment: how bright (the middle of the picture, 0 to 255), its colour (red, green, blue), how much of it is wholly black, and how far the new one stands from his: DARK / BRIGHT beyond a tenth, BLACK where more of it is black than in his, WARM / COLD / GREEN / PINK where its colour has moved.
 The last line is what one number each lamp's light must be turned by for the whole chapter: his, over new."""
@@ -16,7 +16,7 @@ def find(*D):
             m = re.search(ch + r'-(.+?)-phone-([0-9.]+)-1\.jpg$', f)
             if m and 'pbr' not in f and 'surf' not in f.split('/')[-1]: R.setdefault((m[1], float(m[2])), f)
     return R
-H, L, N = find('/root/h24'), find('/root/s310s', '/root/s24', '/root/s24x'), find(new); lin = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
+BASE = opt.get('base', '/root'); H, L, N = find(BASE + '/h24', BASE + '/rr/his'), find(BASE + '/s310s', BASE + '/s24', BASE + '/s24x', BASE + '/rr/live'), find(new); lin = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
 def read(f):
     a = cv2.imread(f); h, w = a.shape[:2]; b = a[int(h * .10):int(h * .88)]; s = cv2.resize(b, (78, 132), interpolation=cv2.INTER_AREA)[:, :, ::-1].astype(float); return a, s.mean(), s.reshape(-1, 3).mean(0), (b.max(2) < 9).mean() * 100, lin(s / 255).mean()
 K = [k for k in sorted(set(N) & (set(H) | set(L))) if not only or '%s:%g' % k in only]; I = []; R = []
@@ -32,7 +32,7 @@ for k in K:
         if dc[1] > 2: W.append('GREEN')
         if dc[1] < -2: W.append('PINK')
     print('%-16s %-28s %-28s %-28s %s' % ('%s %g' % k, *(f(x) for x in X), ' '.join(W))); R.append((ref[4], n[4], len(W))); I.append((len(W), k, X, W))
-r = np.array(R); print('%d moments, %d of them off · the whole chapter: his light / new = %.2f (linear)' % (len(R), (r[:, 2] > 0).sum(), r[:, 0].sum() / max(1e-6, r[:, 1].sum())))
+r = np.array(R).reshape(-1, 3); print('%d moments, %d of them off · the whole chapter: his light / new = %.2f (linear)' % (len(R), (r[:, 2] > 0).sum(), r[:, 0].sum() / max(1e-6, r[:, 1].sum())))
 if len(I) > most: I = sorted(sorted(I, key=lambda q: -q[0])[:most], key=lambda q: q[1])
 T = []
 for _, k, X, W in I:

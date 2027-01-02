@@ -517,6 +517,7 @@
 },
 "ch3": {
 "matTarmac|9c9a94/0.95/0.01/m": "asphalt bare=1 v=0.95 f=0.9",
+"matCanvas|ffffff/0.95/0/m": "linen v=0.55 n=1.1",
 "matPole|9aa1a8/0.45/0.75": "metal v=0.35",
 "matKerb|ffffff/0.95/0/m": "cement v=0.45",
 "matCloth|8c1410/0.86/0.02": "linen",
