@@ -62,7 +62,9 @@ uniform sampler2D shP2; varying vec2 vU2;
 #endif
 #include <common>
 #include <fog_pars_fragment>
-void main() { vec2 e = shPx; float a = ( texture2D( shP, vU + e * vec2( 0.9, 0.35 ), shB ).r + texture2D( shP, vU + e * vec2( -0.35, 0.9 ), shB ).r + texture2D( shP, vU + e * vec2( -0.9, -0.35 ), shB ).r + texture2D( shP, vU + e * vec2( 0.35, -0.9 ), shB ).r ) * 0.25;
+/* (2 Jan 2027, Chad's R334 and R395, no hard edge: ITS SOFT EDGE FELL IN FOUR STEPS WHEREVER THE LENS STOOD NEAR. Four points of the sheet were read, each softened by so many levels more than the distance asks; near, the distance asks for less than nothing, the two cancelled, and the grass of the wai khru ground had three lines across it where its shade should fade. What each point is softened by is never less than the edge is wide now, near or far) */
+void main() { vec2 e = shPx, sz = vec2( textureSize( shP, 0 ) ), gx = dFdx( vU ), gy = dFdy( vU ); float w9 = exp2( shB ); gx *= max( 1.0, w9 / max( length( gx * sz ), 1e-5 ) ); gy *= max( 1.0, w9 / max( length( gy * sz ), 1e-5 ) );
+  float a = ( textureGrad( shP, vU + e * vec2( 0.9, 0.35 ), gx, gy ).r + textureGrad( shP, vU + e * vec2( -0.35, 0.9 ), gx, gy ).r + textureGrad( shP, vU + e * vec2( -0.9, -0.35 ), gx, gy ).r + textureGrad( shP, vU + e * vec2( 0.35, -0.9 ), gx, gy ).r ) * 0.25;
   vec2 b = min( vU, 1.0 - vU ); a *= smoothstep( 0.0, max( shE, 0.0001 ), min( b.x, b.y ) );
   #ifdef SHTWO
   { vec2 q = step( vec2( 0.0 ), vU2 ) * step( vU2, vec2( 1.0 ) ); a *= 1.0 - q.x * q.y * texture2D( shP2, vU2 ).r; }

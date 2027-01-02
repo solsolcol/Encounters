@@ -18,7 +18,16 @@ def calm(name, out, wide, fine):
 
 
 CF = calm('smooth_concrete_floor', 'cafefloor3.png', .30, .17)
-M.update(floor5=dict(tex=CF, nor=TX + 'smooth_concrete_floor_nor_gl.jpg', tile=(2.6, 2.6), col=tint('#98938a', CF), rough=.20, bump=.25, dirt=.05), joint5=flat('#4d4a45', .8), brick5=scan('red_brick_03', '#7c4632', 1.0, .86, 1.0, dirt=.10), lime5=scan('plastered_wall_04', '#ddd6c6', 2.4, .90, .55, dirt=.06), dado5=dict(col=tuple(lin('#2f4a3e').tolist()), nor=TX + 'painted_plaster_wall_nor_gl.jpg', tile=(.8, .8), bump=.25, rough=.40), rail5=scan('wood_cabinet_worn_long', '#4a3020', .9, .38, .4),
+def across(name, out, keep=.42):
+    """a scanned wood laid on its side (its grain along a rail instead of up it: seen near in the game the rail was a row of dark blots), calmer than the scan's old cabinet, its relief turned with it"""
+    f, g = G + out + '.png', G + out + 'n.png'
+    if not (os.path.exists(f) and os.path.exists(g)):
+        a = np.asarray(Image.open(TX + name + '_diff.jpg').convert('RGB').transpose(Image.ROTATE_90)).astype(float); m = a.mean((0, 1)); Image.fromarray(np.clip(m + (a - m) * keep, 0, 255).astype(np.uint8)).save(f); a = np.asarray(Image.open(TX + name + '_nor_gl.jpg').convert('RGB').transpose(Image.ROTATE_90)).astype(float); b = a.copy(); b[..., 0], b[..., 1] = 255 - a[..., 1], a[..., 0]; Image.fromarray(b.astype(np.uint8)).save(g)
+    return f, g
+
+
+RW, RWN = across('wood_cabinet_worn_long', 'caferail')
+M.update(floor5=dict(tex=CF, nor=TX + 'smooth_concrete_floor_nor_gl.jpg', tile=(2.6, 2.6), col=tint('#98938a', CF), rough=.20, bump=.25, dirt=.05), joint5=flat('#4d4a45', .8), brick5=scan('red_brick_03', '#7c4632', 1.0, .86, 1.0, dirt=.10), lime5=scan('plastered_wall_04', '#ddd6c6', 2.4, .90, .55, dirt=.06), dado5=dict(col=tuple(lin('#2f4a3e').tolist()), nor=TX + 'painted_plaster_wall_nor_gl.jpg', tile=(.8, .8), bump=.25, rough=.40), rail5=dict(tex=RW, nor=RWN, tile=(1.9, .95), col=tint('#4a3020', RW), rough=.38, bump=.35),
          board5=dict(col=tuple(lin('#dbd6c8').tolist()), nor=TX + 'planks_brown_10_nor_gl.jpg', tile=(1.0, 1.0), bump=.5, rough=.72, dirt=.06), joist5=dict(col=tuple(lin('#d8d3c5').tolist()), nor=TX + 'planks_brown_10_nor_gl.jpg', tile=(1.0, 1.0), bump=.5, rough=.72, dirt=.08), gap5=flat('#5d584d', .9),
          blk5=flat('#1c1d1e', .40), blkm=dict(col=tuple(lin('#232425').tolist()), rough=.34, metal=.0), ss5=dict(col=(.58, .59, .60), rough=.30, metal=1.0), ss5d=dict(col=(.40, .41, .42), rough=.36, metal=1.0), dark5=flat('#141414', .8), cab5=flat('#e6e3da', .34), tile5=flat('#e9e6dc', .10), grout5=flat('#a9a497', .9), oak5=scan('wood_cabinet_worn_long', '#6a4a2e', .8, .42, .5),
          enam=flat('#17181a', .16), enami=flat('#efeadd', .26), brass5=dict(col=tuple(lin('#a98a52').tolist()), rough=.30, metal=.9), cord5=flat('#161616', .75), bulb5=flat('#e9e6df', .18), on5=dict(col=(1, .74, .42), unlit=True, glow=2.2, lamp=520.0, lg='counter'), on5s=dict(col=(1, .74, .42), unlit=True, glow=2.2, lamp=520.0, lg='seat'),
