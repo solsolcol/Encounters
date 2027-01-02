@@ -1,0 +1,15 @@
+{
+ "id": "02150046-MAIN",
+ "by": "MAIN",
+ "commit": "9da39d3390736c9b6b5dc787914b98bdf5154335",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "parcel 311",
+   "run": "bash tools/farm/build.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
