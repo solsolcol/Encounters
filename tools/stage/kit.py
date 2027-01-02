@@ -128,8 +128,8 @@ class Set:
     # ---- another's model stood in the set (it throws its shade in the bake; the game draws its own file there)
     def thing(s, file, x, y, z, ry=0.0, h=None, w=None, d=None, k=None, name=None, only=None, bake=True): s.things.append(dict(file=file, at=[x, y, z], ry=ry, h=h, w=w, d=d, k=k, name=name, only=only, bake=bake))
     # ---- another's model made the set's own (31 Dec 2026, Chad's R392, "those laptop on table and computers"): its faces laid out on the light's sheet with everything else, so that it is lit, shaded and mirrored point by point and not by one number: for what the lens goes close to
-    def model(s, key, file, at=(0, 0, 0), turn=(0, 0, 0), h=None, w=None, d=None, k=None, tris=None, lm=1.0, only=None, skip=None, angle=66, px=1024, col=None, over=None, nor=False, fix=None):
-        """`at`: where its foot's middle stands; `tris`: thinned to so many; `only`, `skip`: which of its paints, by name; `over`: {a paint's name (or a part of it): {rough, metal, col, unlit ..}}; `nor`: its relief too; `fix`: a hand on its picture (an array, 0..1) before it is kept. Its paints are `key:<name>`"""
+    def model(s, key, file, at=(0, 0, 0), turn=(0, 0, 0), h=None, w=None, d=None, k=None, tris=None, lm=1.0, only=None, skip=None, angle=66, px=1024, col=None, over=None, nor=False, fix=None, frame=None):
+        """`at`: where its foot's middle stands; `tris`: thinned to so many; `only`, `skip`: which of its paints, by name; `over`: {a paint's name (or a part of it): {rough, metal, col, unlit ..}}; `nor`: its relief too; `fix`: a hand on its picture (an array, 0..1) before it is kept; `frame`: (a point of its own measure, how much of each of its ways, where that point stands): for parts of one model laid one by one. Its paints are `key:<name>`"""
         import re; from PIL import Image; H = Set.__dict__.get('_held') or {}; Set._held = H; ck = (file, tris, only, skip, angle)
         if ck not in H:
             old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=file); new = [o for o in bpy.data.objects if o not in old]; M = [o for o in new if o.type == 'MESH']; bpy.context.view_layer.update(); R = []; n0 = sum(len(o.data.polygons) for o in M)
@@ -184,6 +184,7 @@ class Set:
                 for g, v in (over or {}).items():
                     if re.search(g, m.name if m else 'x'): e.update(v)
                 s.M[nm] = e
+            if frame: g9 = A(frame[1], float); N9 = N / g9; N = N9 / np.maximum(np.linalg.norm(N9, axis=1, keepdims=True), 1e-9); s.C.append((nm, (P - A(frame[0], float)) * g9 + A(frame[2], float), F, U, (L - L.min(0)) * float(g9.mean()), N, s.page, s.lm)); continue
             s.C.append((nm, (P - c0) * k, F, U, (L - L.min(0)) * k, N, s.page, s.lm))
         s.lm = lm0; s.moved(n1, turn=turn, at=at); return n1
     # ---- laid out: every chart its place on the light's sheet
@@ -324,6 +325,7 @@ def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048)
         for m in o.data.materials: n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = im; [setattr(q, 'select', False) for q in m.node_tree.nodes]; n.select = True; m.node_tree.nodes.active = n
         bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; o.data.uv_layers.active = o.data.uv_layers['lm']; o.data.uv_layers['lm'].active_render = True; got = {}
         for what, n, f in (('all', spp, {'DIRECT', 'INDIRECT'}), ('sun', sun_spp, {'DIRECT'})):
+            if not n: got[what] = np.zeros((size, size, 3), np.float32); continue      # (a night by the moon: its light stays in the sheet, there is no sun to take out)
             t = time.time(); cy.samples = n; k = W.default_value; em = []
             if what == 'sun':
                 W.default_value = 0

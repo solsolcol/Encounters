@@ -720,13 +720,14 @@
        material's alphaTest is that moment, so as cityOut runs from 1 to 0 they go dark one by one, and nothing is drawn
        on a canvas mid-film (an unlit material, and its alphaTest stays above 0: no new program at any point) */
     function buildCityOut() {
-      if (!roomLive.view || roomLive.cityOv) return;
+      if (!roomLive.view || roomLive.cityOv || roomLive.blocks) return;      // (real rooms across: each goes out by itself, cityOut)
       const v = roomLive.view;
       const o = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), B({ map: tex(makeWindowLitT(THREE, cnv)), toneMapped: false, fog: false, alphaTest: 0.2 }));
       o.position.copy(v.position); o.position.x -= 0.03; o.rotation.copy(v.rotation); o.visible = false; worldR.add(o);
       roomLive.cityOv = o;
     }
     function cityOut(k) {                                       // k 1 → 0: the night's windows → 'late'; k < 0 hides it
+      if (roomLive.blocks) { const S = WIN_STATES[roomLive.viewState] || WIN_STATES.late; roomLive.blocks.lit.value = k < 0 ? S.lit : WIN_STATES.late.lit + (WIN_STATES.night.lit - WIN_STATES.late.lit) * cl01(k); return; }
       const o = roomLive.cityOv; if (!o) return;
       if (k < 0) { o.visible = false; return; }
       o.visible = true; o.material.alphaTest = 0.2 + 0.8 * (1 - cl01(k)) + 0.001;

@@ -115,8 +115,12 @@
                                   [0.06, 0.05, WY1, (WZ0 + WZ1) / 2], [0.05, WY1 - WY0, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2]]) box(0.06, h, w === 0.06 && h === 0.05 ? WZ1 - WZ0 : w === 0.05 ? 0.04 : 0.06, x1, y, z, fr, R, false);
       { const g = new THREE.Mesh(new THREE.PlaneGeometry(WZ1 - WZ0, WY1 - WY0), new THREE.MeshBasicMaterial({ color: 0x0a1220, transparent: true, opacity: 0.32, depthWrite: false }));
         mats.push(g.material); g.position.set(x1 + 0.01, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2); g.rotation.y = -Math.PI / 2; g.renderOrder = 6; R.add(g);
-        const v = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshBasicMaterial({ map: tex(makeNightBlocksT(THREE, cnv)), toneMapped: false, fog: false }));
-        mats.push(v.material); v.position.set(x1 + 6.5, 2.4, 0.4); v.rotation.y = -Math.PI / 2; R.add(v); }
+        const real = !!(ctx.props && ctx.props.blocks && ctx.props.has && ctx.props.has('ph_e5blk'));
+        const v = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshBasicMaterial({ map: tex(makeNightBlocksT(THREE, cnv, real)), toneMapped: false, fog: false }));
+        mats.push(v.material); v.position.set(x1 + 6.5, 2.4, 0.4); v.rotation.y = -Math.PI / 2; R.add(v);
+        /* THE BLOCKS ACROSS AS OURS ARE (2 Jan 2027, Chad's R344, R391), where his painting had them, the very ones of chapter 5 (src/props/blocks.mjs, 'his room'): his painting keeps its sky and its stars behind them */
+        const B = real ? ctx.props.blocks(R, 'his room', { hour: { sky: [0.028, 0.034, 0.05], lamps: 0.5, rooms: 0.85, glass: [0.012, 0.016, 0.026], lit: 0.22 }, fail: () => { v.material.map = tex(makeNightBlocksT(THREE, cnv)); v.material.needsUpdate = true; } }) : null;
+        if (B) B.behind(v); }
       // its curtains, drawn half across, in folds
       { const cm = M({ color: 0x8a96a8, roughness: 0.96, side: THREE.DoubleSide });
         for (let i = 0; i < 6; i++) { const s = i < 3 ? -1 : 1, k = i % 3;

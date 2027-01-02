@@ -17,7 +17,7 @@
     };
     const yard = { board: null, boardN: 14, water: null, waterMats: [], tvMat: null, standFan: null, stands: [], dresses: [], kitGeos: [], kitMats: [] };
     function buildCompound() {
-      const C = worldC, LOWQ = LOW;
+      const C = worldC, LOWQ = LOW, stay = new Set(), hisOwn = (o) => { stay.add(o); return o; };      /* (1 Jan 2027: what stays as he gave it when the yard is laid in modelled whole, at the end of this function) */
       const m4 = new THREE.Matrix4();
       const mesh = (g, m, x, y, z, p = C) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = !LOW; o.receiveShadow = true; p.add(o); return o; };
       const bx = (w, h, d, m, x, y, z, p = C) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
@@ -149,7 +149,7 @@
       for (const zz of [RZ0 + 0.35, RZ1 - 0.35]) { const l = flat(RL, 0.12, mLine); l.rotation.x = -Math.PI / 2; l.position.set(0, ROADY + 0.004, zz); }
       for (let x = -RL / 2; x < RL / 2; x += 6) { const l = flat(3.0, 0.1, mYel); l.rotation.x = -Math.PI / 2; l.position.set(x + 1.5, ROADY + 0.004, (RZ0 + RZ1) / 2); }
       /* the bunds between the paddies: a grid of low grassy dykes, the compound and the road left clear */
-      { const r = rng(4661), bund = (x0, z0, x1, z1) => { (yard.bunds = yard.bunds || []).push([x0, z0, x1, z1]); const L = Math.hypot(x1 - x0, z1 - z0), b = bx(L, 0.36, 0.7, mGrassD, (x0 + x1) / 2, CMP.WATER_Y + 0.1, (z0 + z1) / 2); b.rotation.y = -Math.atan2(z1 - z0, x1 - x0); b.castShadow = false; };
+      { const r = rng(4661), bund = (x0, z0, x1, z1) => { (yard.bunds = yard.bunds || []).push([x0, z0, x1, z1]); const L = Math.hypot(x1 - x0, z1 - z0), b = hisOwn(bx(L, 0.36, 0.7, mGrassD, (x0 + x1) / 2, CMP.WATER_Y + 0.1, (z0 + z1) / 2)); b.rotation.y = -Math.atan2(z1 - z0, x1 - x0); b.castShadow = false; };
         for (const zz of [-32, -55, -80, 40, 62, 86]) bund(-120, zz + (r() - 0.5) * 3, 120, zz + (r() - 0.5) * 3);
         for (const zz of [-18.5]) bund(-60, zz, 60, zz);
         for (const xx of [-24, -48, -74, -100, 22, 46, 70, 96]) { bund(xx, -110, xx + (r() - 0.5) * 4, -17); bund(xx + (r() - 0.5) * 3, 27, xx + (r() - 0.5) * 3, 110); }
@@ -223,8 +223,8 @@
           for (let i = 0; i < P.count; i++) { const zz = P.getZ(i) / 0.95, xx = P.getX(i) / 0.4; P.setY(i, -0.48 * (1 - zz * zz) + 0.1 * xx * xx); }
           hg.computeVertexNormals();
           const hm = new THREE.Mesh(hg, M({ map: tex(makeDressCloth(THREE, cnv, 4671, '#2a5a8a', 'rgba(230,200,80,0.8)')), roughness: 0.9, side: THREE.DoubleSide }));
-          hm.position.set(-10.05, 1.55, -9.65); C.add(hm);
-          for (const zz of [-8.7, -10.6]) { const rp = cyl(0.008, 0.008, 0.2, M({ color: 0xd8c8a0, roughness: 0.8 }), -10.05, 1.6, zz, 4); rp.rotation.x = Math.PI / 2; } }
+          hm.position.set(-10.05, 1.55, -9.65); C.add(hisOwn(hm));
+          for (const zz of [-8.7, -10.6]) { const rp = hisOwn(cyl(0.008, 0.008, 0.2, M({ color: 0xd8c8a0, roughness: 0.8 }), -10.05, 1.6, zz, 4)); rp.rotation.x = Math.PI / 2; } }
         /* THE TAKHIAN'S DRESSES (v24.5, L5-8: the hotspot says "The dresses on the tree" and both lines speak of them — the
            tree stood bare; yard.dresses was declared and never filled). The folk custom for the female spirit believed to
            live in a takhian (plan §4.1), shown respectfully and never explained: three coloured cloths wound round the trunk,
@@ -327,14 +327,14 @@
              incense with three sticks, a jasmine garland — 1.95 m out, clear of the buttress fins in that direction (they
              reach 1.4–1.8 m at the ground) */
           const SX = TX + 0.05, SZ = TZ + 1.95, mW = M({ color: 0x7a5232, roughness: 0.8 });
-          bx(0.52, 0.035, 0.34, mW, SX, 0.56, SZ); for (const [dx, dz] of [[-0.23, -0.14], [0.23, -0.14], [-0.23, 0.14], [0.23, 0.14]]) bx(0.035, 0.54, 0.035, mW, SX + dx, 0.27, SZ + dz);
+          const nSh = C.children.length; bx(0.52, 0.035, 0.34, mW, SX, 0.56, SZ); for (const [dx, dz] of [[-0.23, -0.14], [0.23, -0.14], [-0.23, 0.14], [0.23, 0.14]]) bx(0.035, 0.54, 0.035, mW, SX + dx, 0.27, SZ + dz);
           bx(0.5, 0.004, 0.36, M({ color: 0xa8141c, roughness: 0.9 }), SX, 0.58, SZ);
           cyl(0.03, 0.025, 0.12, M({ color: 0xd8d0c0, roughness: 0.4 }), SX - 0.15, 0.64, SZ - 0.04, 12);
           for (let k = 0; k < 5; k++) mesh(new THREE.SphereGeometry(0.028, 10, 8), M({ color: k % 2 ? 0xf0a020 : 0xe86818, roughness: 0.8 }), SX - 0.15 + Math.cos(k * 1.26) * 0.03, 0.73 + (k % 2) * 0.02, SZ - 0.04 + Math.sin(k * 1.26) * 0.03);
           cyl(0.026, 0.022, 0.09, M({ color: 0xc81e28, roughness: 0.15, transparent: true, opacity: 0.85 }), SX + 0.02, 0.623, SZ + 0.05, 12);
           cyl(0.05, 0.045, 0.07, M({ color: 0x8a6a3a, roughness: 0.7 }), SX + 0.16, 0.613, SZ - 0.02, 14);
           for (let k = 0; k < 3; k++) { const st = cyl(0.0025, 0.0025, 0.2, M({ color: 0xa83a28, roughness: 0.7 }), SX + 0.14 + k * 0.02, 0.74, SZ - 0.02, 4); st.rotation.z = (k - 1) * 0.08; }
-          const gar = mesh(new THREE.TorusGeometry(0.07, 0.012, 6, 18), M({ color: 0xf4f0e2, roughness: 0.7 }), SX + 0.02, 0.585, SZ + 0.12); gar.rotation.x = Math.PI / 2;
+          const gar = mesh(new THREE.TorusGeometry(0.07, 0.012, 6, 18), M({ color: 0xf4f0e2, roughness: 0.7 }), SX + 0.02, 0.585, SZ + 0.12); gar.rotation.x = Math.PI / 2; C.children.slice(nSh).forEach(hisOwn);
           solids.push(hidBox(0.56, 0.9, 0.4, SX, 0.45, SZ, C)); }
         const mJar = M({ color: 0x4a2a18, roughness: 0.25, metalness: 0.05 });
         for (const [jx, jz, s3] of [[-13.0, -5.0, 1], [-12.4, -4.7, 0.85], [-6.2, -9.6, 0.9]]) {
@@ -356,16 +356,16 @@
         bx(0.9, 0.55, 0.45, mTeakY, -8.95, 0.27, -10.45); solids.push(hidBox(0.9, 0.6, 0.45, -8.95, 0.3, -10.45, C));
         bx(0.62, 0.42, 0.36, mDark, -8.95, 0.78, -10.45);
         const tvM = B({ color: 0x5a7aa0 }); yard.tvMat = tvM;
-        { const scr = flat(0.52, 0.32, tvM); scr.position.set(-8.95, 0.79, -10.265); }
+        { const scr = hisOwn(flat(0.52, 0.32, tvM)); scr.position.set(-8.95, 0.79, -10.265); }
         for (let k = 0; k < 3; k++) { const sk = mesh(new THREE.CapsuleGeometry(0.2, 0.3, 4, 8), M({ color: 0xe8e2d0, roughness: 0.95 }), -6.95, 0.22 + (k === 2 ? 0.36 : 0), -10.2 + k * 0.42 - (k === 2 ? 0.63 : 0)); sk.rotation.z = Math.PI / 2; sk.scale.set(1, 1, 0.8); }
-        { const cm = flat(1.6, 1.0, M({ map: tex(makeChilliMat(THREE, cnv)), roughness: 0.9 })); cm.rotation.set(-Math.PI / 2, 0, 0.1); cm.position.set(-7.0, 0.012, -1.6); }
+        { const cm = hisOwn(flat(1.6, 1.0, M({ map: tex(makeChilliMat(THREE, cnv)), roughness: 0.9 }))); cm.rotation.set(-Math.PI / 2, 0, 0.1); cm.position.set(-7.0, 0.012, -1.6); }
         /* the laundry line, between the two back posts and a pole, over the back of the plot where nobody walks */
         { const ly = 2.05, lz = -11.9, x0l = -13.6, x1l = -8.4;
           cyl(0.04, 0.05, 2.1, mTeakO, x0l, 1.05, lz); cyl(0.04, 0.05, 2.1, mTeakO, x1l, 1.05, lz);
-          bx(x1l - x0l, 0.008, 0.008, M({ color: 0x3a3a3a, roughness: 0.6 }), (x0l + x1l) / 2, ly, lz);
+          hisOwn(bx(x1l - x0l, 0.008, 0.008, M({ color: 0x3a3a3a, roughness: 0.6 }), (x0l + x1l) / 2, ly, lz));
           const cl = [['#d8d4c8', 0.55, 0.7], ['#b4282c', 0.5, 0.9], ['#2a6a9a', 0.62, 0.55], ['#e8c040', 0.48, 0.62], ['#5a8a4a', 0.9, 0.75], ['#ece8e0', 0.5, 0.5]];
           let px = x0l + 0.5;
-          cl.forEach(([col, w, h], k) => { const pc = flat(w, h, M({ color: new THREE.Color(col), roughness: 0.9, side: THREE.DoubleSide })); pc.position.set(px + w / 2, ly - h / 2, lz); pc.rotation.y = (k % 2 ? 0.05 : -0.04); px += w + 0.18; });
+          cl.forEach(([col, w, h], k) => { const pc = hisOwn(flat(w, h, M({ color: new THREE.Color(col), roughness: 0.9, side: THREE.DoubleSide }))); pc.position.set(px + w / 2, ly - h / 2, lz); pc.rotation.y = (k % 2 ? 0.05 : -0.04); px += w + 0.18; });
         }
       }
 
@@ -399,12 +399,12 @@
         }
         /* the water dispenser and its cups, the standing fan */
         bx(0.32, 0.95, 0.32, mWhite, SL.x0 + 0.4, SL.floor + 0.475, SL.z0 + 0.4);
-        lathe([[0, 0], [0.13, 0], [0.135, 0.3], [0.08, 0.38], [0.04, 0.4], [0.04, 0.43]], M({ color: 0x5aa0d8, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.75 }), SL.x0 + 0.4, SL.floor + 0.95, SL.z0 + 0.4, 18);
-        cyl(0.032, 0.026, 0.3, mWhite, SL.x0 + 0.62, SL.floor + 0.8, SL.z0 + 0.4, 10);
+        hisOwn(lathe([[0, 0], [0.13, 0], [0.135, 0.3], [0.08, 0.38], [0.04, 0.4], [0.04, 0.43]], M({ color: 0x5aa0d8, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.75 }), SL.x0 + 0.4, SL.floor + 0.95, SL.z0 + 0.4, 18));
+        hisOwn(cyl(0.032, 0.026, 0.3, mWhite, SL.x0 + 0.62, SL.floor + 0.8, SL.z0 + 0.4, 10));
         solids.push(hidBox(0.4, 1.4, 0.4, SL.x0 + 0.45, 0.7, SL.z0 + 0.4, C));
         { const fx = SL.x1 - 0.55, fz = SL.z0 + 0.55;
-          cyl(0.2, 0.22, 0.04, M({ color: 0x3a4a6a, roughness: 0.5 }), fx, SL.floor + 0.02, fz, 18);
-          cyl(0.016, 0.016, 1.15, mSteel, fx, SL.floor + 0.6, fz, 8);
+          hisOwn(cyl(0.2, 0.22, 0.04, M({ color: 0x3a4a6a, roughness: 0.5 }), fx, SL.floor + 0.02, fz, 18));
+          hisOwn(cyl(0.016, 0.016, 1.15, mSteel, fx, SL.floor + 0.6, fz, 8));
           const head = new THREE.Group(); head.position.set(fx, SL.floor + 1.22, fz); C.add(head); head.userData.dyn = true;
           const mot = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.14, 12), M({ color: 0x3a4a6a, roughness: 0.5 })); mot.rotation.x = Math.PI / 2; mot.position.z = -0.08; head.add(mot);
           head.add(new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.006, 6, 32), mSteel));
@@ -431,8 +431,8 @@
         const mRoomW = M({ map: tex(makeConcreteT(THREE, cnv, 4681, '#bcd6c8')), roughness: 0.9 });
         const body = bx(w, RX0.top - RX0.base, d, mRoomW, xc, (RX0.top + RX0.base) / 2, zc); walls.push(hidBox(w + 0.2, 3, d + 0.2, xc, 1.5, zc, C)); void body;
         const DX = 7.9, dw = 0.9, dh = 2.05;
-        { const o = flat(dw, dh, mDark); o.position.set(DX, RX0.base + dh / 2, RX0.z1 + 0.012); }
-        { const gl = flat(dw * 0.9, dh * 0.6, B({ map: tGlowY, color: 0x9ad8b8, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })); gl.position.set(DX, RX0.base + dh * 0.62, RX0.z1 + 0.016); }
+        { const o = hisOwn(flat(dw, dh, mDark)); o.position.set(DX, RX0.base + dh / 2, RX0.z1 + 0.012); }
+        { const gl = hisOwn(flat(dw * 0.9, dh * 0.6, B({ map: tGlowY, color: 0x9ad8b8, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }))); gl.position.set(DX, RX0.base + dh * 0.62, RX0.z1 + 0.016); }
         bx(0.07, dh + 0.07, 0.06, mTeakY, DX - dw / 2 - 0.035, RX0.base + (dh + 0.07) / 2, RX0.z1 + 0.03);
         bx(0.07, dh + 0.07, 0.06, mTeakY, DX + dw / 2 + 0.035, RX0.base + (dh + 0.07) / 2, RX0.z1 + 0.03);
         bx(dw + 0.14, 0.07, 0.06, mTeakY, DX, RX0.base + dh + 0.035, RX0.z1 + 0.03);
@@ -444,9 +444,9 @@
           const wave = (w2, h2, n, a) => { const g = new THREE.PlaneGeometry(w2, h2, 14, 1), ps = g.attributes.position;
             for (let i = 0; i < ps.count; i++) { const u = (ps.getX(i) + w2 / 2) / w2; ps.setZ(i, a * Math.sin(u * Math.PI * 2 * n)); }
             ps.needsUpdate = true; g.computeVertexNormals(); return g; };
-          mesh(wave(dw + 0.04, 0.3, 6, 0.012), mC, DX, RX0.base + dh - 0.15, zc2 + 0.006);
-          for (const s2 of [-1, 1]) mesh(wave(0.24, dh - 0.36, 2.5, 0.016), mC, DX + s2 * (dw / 2 - 0.12), RX0.base + (dh - 0.3) / 2 + 0.02, zc2);
-          cyl(0.009, 0.009, dw + 0.12, mSteel, DX, RX0.base + dh - 0.01, zc2 + 0.012, 8).rotation.z = Math.PI / 2; }
+          hisOwn(mesh(wave(dw + 0.04, 0.3, 6, 0.012), mC, DX, RX0.base + dh - 0.15, zc2 + 0.006));
+          for (const s2 of [-1, 1]) hisOwn(mesh(wave(0.24, dh - 0.36, 2.5, 0.016), mC, DX + s2 * (dw / 2 - 0.12), RX0.base + (dh - 0.3) / 2 + 0.02, zc2));
+          hisOwn(cyl(0.009, 0.009, dw + 0.12, mSteel, DX, RX0.base + dh - 0.01, zc2 + 0.012, 8)).rotation.z = Math.PI / 2; }
         for (let k = 0; k < 3; k++) bx(1.5, RX0.base * (3 - k) / 3, 0.3, mConc, DX, RX0.base * (3 - k) / 6, RX0.z1 + 0.15 + k * 0.3);
         solids.push(hidBox(1.5, 0.5, 0.9, DX, 0.25, RX0.z1 + 0.45, C));
         quad([DX - 1.0, 2.95, RX0.z1], [DX + 1.0, 2.95, RX0.z1], [DX + 1.0, 2.7, RX0.z1 + 1.1], [DX - 1.0, 2.7, RX0.z1 + 1.1], mZinc, C, 1.2);
@@ -511,7 +511,7 @@
           for (let k = 0; k <= 9; k++) bx(0.025, 1.3, 0.025, mGreenP, -s2 * (0.05 + k * 0.19), 0.85, 0, gt);
         }
         bx(GATE.w + 0.6, 0.12, 0.16, mConcW, 0, 3.08, GATE.z);
-        { const sg = flat(2.6, 0.81, M({ map: tex(makeGateSign(THREE, cnv)), roughness: 0.7 })); sg.position.set(0, 2.62, GATE.z + 0.09); }
+        { const sg = hisOwn(flat(2.6, 0.81, M({ map: tex(makeGateSign(THREE, cnv)), roughness: 0.7 }))); sg.position.set(0, 2.62, GATE.z + 0.09); }
         bx(2.7, 0.88, 0.05, mSteel, 0, 2.62, GATE.z + 0.06);
         for (const s2 of [-1, 1]) { bx(0.06, 0.5, 0.06, mSteel, s2 * 1.1, 3.05, GATE.z + 0.06); }
         /* the low wall either side, then posts and wire round the rest */
@@ -570,7 +570,7 @@
         }
         const sag = (a, b, s3, rad = 0.012) => {
           const pts = []; for (let k = 0; k <= 12; k++) { const u = k / 12; pts.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - s3 * 4 * u * (1 - u), a[2] + (b[2] - a[2]) * u)); }
-          const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, rad, 3), mWire); m.castShadow = false; C.add(m);
+          const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, rad, 3), mWire); m.castShadow = false; C.add(hisOwn(m));
         };
         for (let i = 0; i < poles.length - 1; i++) for (const dx of [-0.75, 0, 0.75]) sag([poles[i] + dx, ROADY + PH - 0.42, PZ], [poles[i + 1] + dx, ROADY + PH - 0.42, PZ], 1.1);
         for (let i = 0; i < poles.length - 1; i++) sag([poles[i], ROADY + PH - 1.6, PZ - 0.12], [poles[i + 1], ROADY + PH - 1.6, PZ - 0.12], 1.3);
@@ -687,6 +687,29 @@
         const way = (x0, z0, x1, z1, w) => { const L = Math.hypot(x1 - x0, z1 - z0); const d = flat(w, L + w, worn); d.rotation.set(-Math.PI / 2, 0, Math.atan2(-(x1 - x0), -(z1 - z0))); d.position.set((x0 + x1) / 2, 0.004, (z0 + z1) / 2); };
         way(0, 9.4, 0, 1.0, 2.8); way(1.8, -1.6, RDOOR.x - 0.4, RDOOR.z + 1.4, 1.7); way(-2.2, -1.4, CMP.HOUSE.verX + 2.4, -6.0, 1.5);
         way(0.6, 7.8, 8.6, 5.0, 2.4); way(-1.6, 1.0, CMP.SPIRIT.x + 0.6, CMP.SPIRIT.z - 0.4, 1.1); }
+      /* LERSI CHIN'S YARD AS SUCH A COUNTRY COMPOUND REALLY IS (1 Jan 2027, Chad's R391 and R392: "I still dont see a big enough visual upgrade you promised"; "Many chapters still look bad"; R363). Modelled whole from photographs (masters/up/e4c1/yard/yard.py): the red earth with its trodden ways, ruts and wet, the teak house of framed boards
+         under its hollowed tiled gable, the sala with its rafters and slatted benches under red iron, the concrete room with its barred louvres, the gate and the folded iron leaves, the wall and the wire, the spirit house, the shelter, the road with its slotted poles. Every one stands where his stood; his sign, water, rice, trees, the tree's dresses and its shelf,
+         the cars, the washing, the hammock, the mat, the screen, the fan, the curtain and the wires stay as he gave them (hisOwn); what stood for the rest is laid aside, never taken out, and comes back if the file never lands. The room's outside is a place of its own, under his roomShell: it is set aside with it while he is inside.
+         Its sun and its sky are the chapter's own as they burn on that frame (yardHour), against the arrival's */
+      { const keep = (o) => o.userData.dyn || !o.visible || stay.has(o) || !(o.isMesh || o.isInstancedMesh), shell = yard.roomShell, was = yard.was = new THREE.Group(), wasR = yard.wasR = new THREE.Group(); was.name = 'yardWas'; wasR.name = 'roomWas'; was.userData.dyn = wasR.userData.dyn = true;
+        for (const o of C.children.slice()) if (!keep(o)) was.add(o);
+        for (const o of shell.children.slice()) if (!keep(o)) wasR.add(o);
+        C.add(was); shell.add(wasR);
+        if (ctx.props && ctx.props.place) { const how = { hours: true, sun: [-30, 9, 14], warm: YARDLIT.warm, gain: 1, power: YARDLIT.power, top: 1.9, who: 0.6, film: YARDLIT.film };
+          ctx.props.place(C, 'ph_yard', { ...how, light: ['ph_yarda', 'ph_yardb'], shade: 'ph_yards', env: 'ph_yardenv', with: () => [was], then: (g, U) => { yardU.push(U); yardHour(true); } });
+          ctx.props.place(shell, 'ph_yroom', { ...how, light: ['ph_yrooma'], shade: 'ph_yrooms', env: 'ph_yroomenv', with: () => [wasR], then: (g, U) => { yardU.push(U); yardHour(true); } }); } }
+    }
+    /* the modelled yard's hour: how much of each colour of the sky's light and of the sun stands now against the arrival (YARD0, the hour it was lit at), read off the chapter's own two lamps */
+    const yardU = [], YARDLIT = { warm: [1, 0.74, 0.46], power: 1.46, film: 1.25, sun: 0.9 }, YARDHOURS = [[0.95, 0.50, [0.95, 0.90, 0.85]], [0.82, 0.68, [0.95, 0.92, 0.88]], [0.58, 1.32, [0.62, 0.68, 0.76]], [0.86, 1.22, [1.5, 1.6, 1.7]], [1.0, 0.53, [0.95, 0.90, 0.85]]];      // (how strong his sky burns, how blue it is: the level of each colour)
+    let yardWas = '', yardSky = null, yardKey = null;
+    function yardHour(force) {
+      if (!yardU.length) return;
+      if (!yardSky) { let r = worldC; while (r.parent) r = r.parent; r.traverse(q => { if (q.isHemisphereLight && !yardSky) yardSky = q; if (q.isDirectionalLight && !yardKey) yardKey = q; }); if (!yardSky || !yardKey) return; }
+      const h = yardSky, k = yardKey, sig = [h.color.r, h.color.g, h.color.b, h.intensity, k.color.r, k.color.g, k.color.b, k.intensity].map(v => v.toFixed(3)).join(); if (sig === yardWas && !force) return; yardWas = sig;
+      const s = [k.color.r * k.intensity / 1.25, k.color.g * k.intensity / 0.674, k.color.b * k.intensity / 0.2435], q = h.color.b / Math.max(0.01, h.color.r);
+      /* (each of his hours has its level and its colour here, read off his own pictures of 26 December beside these, and eases into the next as his sky does: YARDHOURS) */
+      const amb = [0, 0, 0]; let W = 0; for (const [i9, q9, c] of YARDHOURS) { const d = (h.intensity - i9) * (h.intensity - i9) * 4 + (q - q9) * (q - q9) + 1e-5, w = 1 / (d * d); W += w; c.forEach((v, n) => { amb[n] += v * w; }); } const low = Math.min(1, h.intensity / 0.5);
+      for (const U of yardU) { U.hour({ amb: amb.map(v => v / W * low), sun: 1, night: 0, lamps: 1 }); U.sc.value.x *= s[0] * YARDLIT.sun; U.sc.value.y *= s[1] * YARDLIT.sun; U.sc.value.z *= s[2] * YARDLIT.sun; }
     }
 
     /* a motorbike (an underbone, the country's workhorse): two wheels, the frame, a seat, the bars, a basket */

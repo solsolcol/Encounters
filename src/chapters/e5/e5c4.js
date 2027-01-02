@@ -938,7 +938,7 @@
     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
        mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
        the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf d8d5a5e8cff5, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf e623e2e2f35a, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 181806dbaaba, p53lilyh 1805e9d41f3f, p53lilyhf e25fae3cf76f, p54benny 5e0fbd0a6930, p54bennyh c1b4bec48d64, p54bennyhf b60096a661a7, p54desmond f18106de5ec2, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 55904768d115, p54jasonh 825cf5460a0a, p54jasonhf b5ebc9a11748, p54lily facb11346218, p54mala dc639d9926c9, p54meiling 2c8ab8642fda, p54meilingh 95b9c5147b97, p54meilinghf e18642a0a963, p54ravi 6bb411b946f9, p54rose 07a89750a177, p54roseh de1abd6021f2, p54rosehf 6d0156c2f71f, p54ryan 8640f9522bca, p54ryanh 242b99d91848, p54ryanhf 3e5ee4f53add, p55zav fbb0e10c990c, p55zavn 805c56a692a5 */
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malahf d8d5a5e8cff5, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravihf e623e2e2f35a, p4ravim 5548c13b8088, p53desmondh 84fc0ee54ef1, p53desmondhf 181806dbaaba, p53lilyh 1805e9d41f3f, p53lilyhf e25fae3cf76f, p54benny 5e0fbd0a6930, p54bennyh c1b4bec48d64, p54bennyhf b60096a661a7, p54desmond f18106de5ec2, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 55904768d115, p54jasonh 825cf5460a0a, p54jasonhf b5ebc9a11748, p54lily facb11346218, p54mala dc639d9926c9, p54meiling 2c8ab8642fda, p54meilingh 95b9c5147b97, p54meilinghf e18642a0a963, p54ravi 6bb411b946f9, p54rose 07a89750a177, p54roseh de1abd6021f2, p54rosehf 6d0156c2f71f, p54ryan 8640f9522bca, p54ryanh 242b99d91848, p54ryanhf 3e5ee4f53add, p55zav 4ba4ec078793, p55zavn 805c56a692a5 */
     const TWINS54 = {
       p4malah: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]] },
       p4malahf: { 0: [210757671, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]], 1: [3588168921, [-0.07300027466658529, 0.620075075533311, -0.037110507522812586, 0.1119418927579577, 0.9050263985106968, 0.14539017914365063]], 2: [1147578894, [-0.09555345316934723, 0.6296578875087746, -0.07007049775688953, 0.13458662678914762, 0.9564806054872279, 0.25583666493728446]], 3: [1073847151, [-0.034638508255256814, 0.8201849421674245, 0.08661152989288003, 0.07370220038453322, 0.8535721915341655, 0.11502426221503341]] },
@@ -4421,6 +4421,15 @@
     /* ================================================================ HIS HOME (the plan's 5.4): a high-floor condominium
        flat at night and at dawn. New on purpose: episode 3 chapter 5's night was his HDB bedroom, and this must not look
        like it */
+    /* (flush() for some paints only, what is laid so far: a piece that a modelled place will stand for is merged apart from what stays) */
+    function flushOnly(parent, list) {
+      const keep = new Map(batches); batches.clear(); for (const m of list) if (keep.has(m)) { batches.set(m, keep.get(m)); keep.delete(m); }
+      flush(parent); for (const [m, b] of keep) batches.set(m, b);
+    }
+    /* HIS FLAT AS SUCH A CONDOMINIUM FLAT REALLY IS, the very model chapter 1 of this episode stands in, by morning here (2 Jan 2027, Chad's R391 and R392, R363: "even in buildings, floor, wall, environments, objects, props"). Modelled whole from photographs (masters/up/e5c1/flat/flat.py): the living room under its plaster box with the curtains drawn back to the ends of the glass, the kitchen's
+       shadow-gapped fronts, its stone top, sink, hob and hood, the glass wall on its flush track, the balcony's tiles and its glass rail between steel posts, the passage, the bedroom, and the neighbours' balconies round his. Every wall, opening, pane and counter stands where his stood; what stood for each is merged apart (hisWas), laid
+       aside, never taken out, and comes back if the file never lands. His doors, furniture, altar, bag, kettle, the oven's clock, the bathroom with its shower and the corridor stay as he gave them */
+    const HISREAL = !!(ctx.props && ctx.props.has && ctx.props.has('ph_e5flat')), hisWas = HISREAL ? new THREE.Group() : hisG; if (HISREAL) { hisWas.name = 'flatWas'; hisG.add(hisWas); }
     {
       const H = FLAT.ceil;
       /* the floors: large porcelain tiles through the flat, the bathroom's own tiles, the corridor's carpet, the balcony */
@@ -4461,6 +4470,7 @@
       wallRun(mBathTile, 'z', BATH.x0 - 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 1 });
       wallRun(mBathTile, 'z', BATH.x1 + 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 2 });
       wallRun(mBathTile, 'x', BATH.z0 - 0.075, 0.15, BATH.x0, BATH.x1, 0, H, [], { sides: 1 });
+      if (HISREAL) flushOnly(hisWas, [mPorcelain, mHisWall, mHisCeil, mSlab]);
       /* THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower scene to actually look like he is taking a shower"): its glass
          screen (moved from x 5.0, which left a stall 0.6 m wide, to SHOWER.x1), on a chrome channel at its foot and a bar to the
          wall at its top; a chrome RAIN HEAD on its arm from the side wall, its face of nozzles; the MIXER on the side wall
@@ -4508,6 +4518,7 @@
         pool(SHOWER.x0 + 0.004, 1.5, (SHOWER.z0 + SHOWER.z1) / 2, 1.0, 1.6, 0xffeedd, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'bath' });
         pool((SHOWER.x0 + SHOWER.x1) / 2, 1.4, SHOWER.z0 + 0.004, 0.85, 1.8, 0xffeedd, 0.14, { rx: 0, parent: hisG, look: 'bath' });
         pool((SHOWER.x0 + SHOWER.x1) / 2, 0.006, (SHOWER.z0 + SHOWER.z1) / 2, 0.8, 0.95, 0xffeedd, 0.18, { parent: hisG, look: 'bath' }); }
+      if (HISREAL) flushOnly(hisG, [mGlassHis]);                                              // (the shower's own glass stays his)
       /* the skirting */
       /* (R84: the -z wall's skirting stops at his front door's jambs, x -4.25 and -3.35: it ran on across the doorway, a
          white board 8 cm high in front of the door's foot, photographed from his living room) */
@@ -4549,6 +4560,7 @@
       wallRun(mCorrWall, 'x', LIV.z0 - 0.075, 0.15, CORR.x0, LIV.x0 - 0.15, 0, 2.6, [], { solid: false, sides: 2 });   // the corridor's near wall past his flat
       for (const x of [BALC.x0, BALC.x1]) boxW(mSlab, x, H / 2, (BALC.z0 + BALC.z1) / 2, 0.25, H + 0.3, BALC.z1 - BALC.z0 + 0.12, 63);
       solidXZ(LIV.x0, LIV.z1 - 0.06, BED.x1, LIV.z1 + 0.06, 2.6);                            // the glass is solid in play (ending D's door is a film's)
+      if (HISREAL) flushOnly(hisWas, [mHisSkirt, mGloss, mStoneTop, mAlu, mSteelSink, mHisWall, mSlab, mGlassHis, mPorcelain]);
       /* THE CORRIDOR: the carpet, its walls, the window at its end over the city, his neighbours' doors (models) */
       wallRun(mCorrWall, 'x', CORR.z0 - 0.075, 0.15, CORR.x0, CORR.x1, 0, 2.6, [], { solid: false, sides: 1 });
       wallRun(mCorrWall, 'z', CORR.x1 + 0.075, 0.15, CORR.z0, CORR.z1, 0, 2.6, [], { solid: false, sides: 2 });
@@ -4570,6 +4582,7 @@
         glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, 'corr', hisG); }
       for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
       boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
+      if (HISREAL) flushOnly(hisG, [mGlassHis]);                                              // (the corridor's window stays his)
       /* HIS BLOCK'S FACE round his windows (the neighbours' balconies beside and over and under his, the tower's walls),
          seen from his balcony and along his glass */
       for (let k = -3; k <= 3; k++) {
@@ -4589,6 +4602,7 @@
          the concrete's grey and the white paint fighting over 2.8 m² each (coplanar.mjs). Each face stands 3 mm back inside
          his wall now, v19.3's law; its outer face is where it was) */
       boxW(mSlab, HX - 4.75 - 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63); boxW(mSlab, HX + 8.35 + 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63);
+      if (HISREAL) flushOnly(hisWas, [mSlab, mAlu, mGlassHis, mDarkRoom]);
       /* R103 (Chad, 2 Dec 2026: "For the cutscene back at the player's apartment, improve the look of the corridor, its still
          too basic and plain"). A Singapore residential corridor at night, as the real kind of place is (v24.22), every piece
          made in code (R13: a few clean shapes each, never a block of colour: each has its own texture and its proud edges):
@@ -4742,7 +4756,11 @@
         for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
       }
       flush(hisG);
+      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { hours: true, light: ['ph_e5flata', 'ph_e5flatb'], shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
+        with: () => [hisWas], then: (g, U) => { U.hour({ amb: FLATMORNING.amb, sun: FLATMORNING.sun, night: 0, lamps: 1 }); } });
     }
+    /* the morning's light in his rooms, read off his own pictures of it (docs/V35.0-STANDARD.md): he is at home in this chapter at that hour alone */
+    const FLATMORNING = { amb: [1, 1, 1], sun: 1 };
     /* ---------------------------------------------- HIS HOME's things (the plan's 5.4, 9.4, 9.8, 9.9) */
     const HIS = {
       door:    { x: HX - 3.8, z: LIV.z0, w: 0.8, hingeX: HX - 4.2 },     // his front door (the corridor's side at -z)

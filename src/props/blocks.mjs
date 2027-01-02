@@ -1,0 +1,64 @@
+/* blocks.mjs · THE BLOCKS ACROSS, SEEN OUT OF ANY WINDOW (2 Jan 2027, Chad's R344: "The actual entire environment, buildings, interior, exterior, outside, other outside buildings, basically everything"; R391, R392).
+   Out of every window of an older chapter stood a picture of rectangles. Here stand our own blocks, where that picture had them, as wide and as high and at the distance a storey of it says: every storey with its corridor as DEEP as it is (parapet, floor, back wall with its doors behind their gates, ceiling
+   with its lamps), or its windows under their hoods; a condominium's balconies; and behind each pane a real room, lit or dark. What the faces are made of was modelled once and taken twice, by the sky and by its own lamps alone (masters/up/e5c1/blocks/sheets.py and lay.py, where the photographs they were made from are named).
+     const B = ctx.props.blocks(host, 'his room' (a view by its name: VIEWS) or [{ at: [x, y, z] the middle of its foot on the near face, turn, w, rows, deck: 3 (the void deck's height), kind: 'corr' | 'face' | 'cond', tone: [r, g, b], roof: 1.2, back: 11 }], { seed })
+     B.hour({ sky: [r, g, b] how the open sky lights them, lamps: how strong their corridor lamps burn, lit: 0..1 how many rooms are lit, rooms: how bright, glass: [r, g, b] what a dark pane gives back })      (each of these may be given alone; the rest stays)
+   Nothing of it takes the chapter's lamps or its fog: it is what is outside. Null where the pictures are not in this build: what stood there stays. */
+const Z = { w: 12.8, h: 61.2667, hn: 26.2, plain: 0.1333, ceil: 12.4, rail: 14.0167, para: 19.4833, face: 24.55, cond: 36.8167, corr: 49.0833, ceilN: 0.1333, condN: 1.75, corrN: 14.0167 };      // (where each row of the two sheets begins, in metres from its foot: written by lay.py)
+const KEYS = ['ph_e5blk', 'ph_e5blkn', 'ph_e5win'], BAY = 3.2, ST = 3.0;
+/* A VIEW THAT MORE THAN ONE CHAPTER HAS, by its name: the eye it was painted for, its blocks, how far back the painted sky goes */
+const VIEWS = {
+  'his room': { eye: [0.6, 1.2, 0.4], sky: 16.8, seed: 5149, list: [[-34.8, 32.8, 19, [1, 0.98, 0.93], 0.05, 2], [2.4, 28.4, 17, [0.92, 0.97, 1.02], 0, 0], [37.4, 32.8, 20, [1.03, 0.95, 0.88], -0.06, -3]].map(([z, w, rows, tone, lean, dx], i) => ({ at: [60.6 + dx, -25.2, z], turn: -Math.PI / 2 + lean, w, rows, tone, shift: i * 3 + 1 })) }      // (episode 3: three blocks, a storey 2.6 degrees high in his painting: sixty metres off)
+};
+export function blocksOf(THREE, { pic, has, keep, live, dice = (f) => f }) {
+  const tex = (k) => pic(k).then(dice((t) => { if (!live() || !t) return null; t = t.clone(); keep(t); t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }));
+  const grid = () => ({ p: [], u: [], c: [], e: [] });
+  const quad = (T, a, b, c, d, u0, v0, u1, v1, k, e) => { for (const [P, U, V] of [[a, u0, v0], [b, u1, v0], [c, u1, v1], [a, u0, v0], [c, u1, v1], [d, u0, v1]]) { T.p.push(P[0], P[1], P[2]); T.u.push(U, V); if (k) T.c.push(k[0], k[1], k[2]); if (e) T.e.push(e[0], e[1]); } };
+  const day = (v) => 1 - v / Z.h, night = (v) => 1 - v / Z.hn;
+  /* one face: F(along, up, in) is a point of it. Its storeys run by themselves along a picture that goes on with no seam */
+  function face(S, F, o, sh, rnd) {
+    const A = (a, b, c, d, u0, v0, u1, v1, k) => quad(S.wall, a, b, c, d, u0 / Z.w, day(v0), u1 / Z.w, day(v1), k), N = (a, b, c, d, u0, v0, u1, v1) => quad(S.lamps, a, b, c, d, u0 / Z.w, night(v0), u1 / Z.w, night(v1));
+    const tone = o.tone || [1, 1, 1], dim = tone.map(v => v * 0.72), rows = o.rows, deck = o.deck == null ? ST : o.deck, e = o.w / 2, cols = Math.max(1, Math.floor((o.w - 2) / BAY)), e0 = -cols * BAY / 2, yf = deck, yt = yf + rows * ST, yb = yt + (o.roof == null ? 1.2 : o.roof), corr = o.kind !== 'face' && o.kind !== 'cond', cond = o.kind === 'cond', deep = o.kind === 'face' ? 0 : cond ? 1.0 : 1.35;
+    const plain = (u0, u1, y0, y1, dn = 0, k = tone) => { for (let y = y0; y < y1 - 0.01; y += 12) { const h = Math.min(12, y1 - y); A(F(u0, y, dn), F(u1, y, dn), F(u1, y + h, dn), F(u0, y + h, dn), u0 + sh * BAY, Z.plain, u1 + sh * BAY, Z.plain + h, k); } };
+    const pane = (u, y, dn, w, h) => { const cell = Math.floor(rnd() * 8) % 8; quad(S.rooms, F(u - w / 2, y - h / 2, dn), F(u + w / 2, y - h / 2, dn), F(u + w / 2, y + h / 2, dn), F(u - w / 2, y + h / 2, dn), 0, 0, 1, 1, null, [cell, rnd()]); };
+    const u0 = sh * BAY, u1 = u0 + cols * BAY, top = deep ? yt - (corr ? 0.15 : 0.2) : yt;
+    if (deck > 0.1) { for (let i = 0; i <= cols; i++) { const q = e0 + i * BAY; plain(q - 0.16, q + 0.16, 0, yf); } plain(-e, e0 - 0.16, 0, yf); plain(-e0 + 0.16, e, 0, yf); A(F(e0, 0, 7), F(-e0, 0, 7), F(-e0, yf, 7), F(e0, yf, 7), u0, Z.plain, u1, Z.plain + yf, tone.map(v => v * 0.42)); N(F(e0, 0, 6.95), F(-e0, 0, 6.95), F(-e0, yf, 6.95), F(e0, yf, 6.95), u0, Z.corrN + 0.3, u1, Z.corrN + 2.7); }      // (the void deck: pillars, and a wall far in)
+    plain(-e, e, top, yb); plain(-e, e0, yf, top); plain(-e0, e, yf, top);
+    if (!deep) for (let j = 0; j < rows; j += 4) { const h = Math.min(4, rows - j) * ST, y = yf + j * ST; A(F(e0, y, 0), F(-e0, y, 0), F(-e0, y + h, 0), F(e0, y + h, 0), u0, Z.face, u1, Z.face + h, tone); for (let q = j; q < Math.min(j + 4, rows); q++) for (let i = 0; i < cols; i++) pane(e0 + BAY / 2 + i * BAY, yf + q * ST + 1.5, -0.03, 2.2, 1.45); }
+    else {
+      for (const q of [e0, -e0]) A(...(q > 0 ? [F(q, yf, deep), F(q, yf, 0), F(q, top, 0), F(q, top, deep)] : [F(q, yf, 0), F(q, yf, deep), F(q, top, deep), F(q, top, 0)]), 0.4, Z.plain + 0.4, 0.4 + deep, Z.plain + 11.6, dim);
+      const back = corr ? Z.corr : Z.cond, hb = corr ? 2.85 : 2.8, nb = corr ? Z.corrN : Z.condN;
+      for (let j = 0; j < rows; j++) { const y = yf + j * ST, n = (j + sh) % 4, k = n * ST, v = back + k, r = corr ? Z.para + n * 1.2 : Z.rail + n * 1.3;
+        A(F(e0, y, deep), F(-e0, y, deep), F(-e0, y + hb, deep), F(e0, y + hb, deep), u0, v, u1, v + hb, tone);                                 // the wall at the back
+        A(F(e0, y, 0), F(-e0, y, 0), F(-e0, y, deep), F(e0, y, deep), u0, Z.plain + 1, u1, Z.plain + 1 + deep, dim);                           // its floor
+        A(F(e0, y + hb, deep), F(-e0, y + hb, deep), F(-e0, y + hb, 0), F(e0, y + hb, 0), u0, Z.ceil, u1, Z.ceil + 1.35, tone);                 // its ceiling
+        if (corr) { A(F(e0, y - 0.15, 0), F(-e0, y - 0.15, 0), F(-e0, y + 1.05, 0), F(e0, y + 1.05, 0), u0, r, u1, r + 1.2, tone); A(F(e0, y + 1.05, 0), F(-e0, y + 1.05, 0), F(-e0, y + 1.05, 0.1), F(e0, y + 1.05, 0.1), u0, r + 1.1, u1, r + 1.19, tone); }      // its parapet
+        else { A(F(e0, y - 0.2, 0), F(-e0, y - 0.2, 0), F(-e0, y + 0.08, 0), F(e0, y + 0.08, 0), u0, r, u1, r + 0.28, tone); quad(S.rails, F(e0, y + 0.08, 0), F(-e0, y + 0.08, 0), F(-e0, y + 1.1, 0), F(e0, y + 1.1, 0), u0 / Z.w, day(r + 0.28), u1 / Z.w, day(r + 1.3)); }
+        N(F(e0, y, deep - 0.04), F(-e0, y, deep - 0.04), F(-e0, y + hb, deep - 0.04), F(e0, y + hb, deep - 0.04), u0, nb + k, u1, nb + k + hb); N(F(e0, y + hb - 0.03, deep), F(-e0, y + hb - 0.03, deep), F(-e0, y + hb - 0.03, 0), F(e0, y + hb - 0.03, 0), u0, corr ? Z.ceilN : 0, u1, corr ? Z.ceilN + 1.35 : 0);      // its lamps, on the wall and on the ceiling
+        for (let i = 0; i < cols; i++) corr ? pane(e0 + i * BAY + (((i + sh) % 4) % 2 ? 0.95 : 2.25), y + 1.52, deep - 0.06, 1.3, 1.05) : pane(e0 + BAY / 2 + i * BAY, y + 1.45, deep - 0.06, 2.6, 2.0); } }
+    return { e, yb, yt };
+  }
+  const ROOM = (U) => (sh) => { sh.uniforms.uLit = U.lit; sh.uniforms.uGlass = U.glass; sh.vertexShader = 'attribute vec2 aRoom;\nvarying float vRoom;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n  vMapUv = vec2( ( mod( aRoom.x, 4.0 ) + 0.012 + uv.x * 0.976 ) * 0.25, 1.0 - ( floor( aRoom.x / 4.0 ) + 0.016 + uv.y * 0.968 ) * 0.5 ); vRoom = aRoom.y;');
+    sh.fragmentShader = 'uniform float uLit; uniform vec3 uGlass; varying float vRoom;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = mix( uGlass * ( 0.62 + 0.38 * dot( sampledDiffuseColor.rgb, vec3( 0.3333 ) ) ), diffuseColor.rgb, clamp( ( uLit - vRoom ) * 60.0 + 0.5, 0.0, 1.0 ) );'); };
+  function blocks(host, list, how = {}) {
+    const view = typeof list === 'string' ? VIEWS[list] : null; if (view) { list = view.list; how = { seed: view.seed, ...how }; }
+    if (!pic || !KEYS.every(k => has(k))) return null;
+    const S = { wall: grid(), lamps: grid(), rails: grid(), rooms: grid() }; let s9 = (how.seed || 51060) >>> 0; const rnd = () => { s9 = (s9 + 0x6D2B79F5) >>> 0; let t = Math.imul(s9 ^ (s9 >>> 15), 1 | s9); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    list.forEach((o, i) => { const a = o.turn || 0, c = Math.cos(a), s = Math.sin(a), [x, y, z] = o.at, deepAll = o.back == null ? 11 : o.back, F = (u, h, dn) => [x + u * c - dn * s, y + h, z - u * s - dn * c], sh = o.shift == null ? i * 3 + 1 : o.shift, { e, yb, yt } = face(S, F, o, sh, rnd), tone = o.tone || [1, 1, 1];
+      const end = (q, k) => { for (let h0 = 0; h0 < yb - 0.01; h0 += 12) { const h = Math.min(12, yb - h0), P = q > 0 ? [F(q, h0, 0), F(q, h0, deepAll), F(q, h0 + h, deepAll), F(q, h0 + h, 0)] : [F(q, h0, deepAll), F(q, h0, 0), F(q, h0 + h, 0), F(q, h0 + h, deepAll)]; quad(S.wall, ...P, 0.4 / Z.w, day(Z.plain), (0.4 + deepAll) / Z.w, day(Z.plain + h), tone.map(v => v * k)); } };
+      end(e, 0.86); end(-e, 0.66);
+      for (const [q, w, h] of [[-e * 0.42, 5.2, 3.2], [e * 0.5, 3.6, 2.4]]) { const P = [F(q - w / 2, yb - 0.4, 2), F(q + w / 2, yb - 0.4, 2), F(q + w / 2, yb + h, 2), F(q - w / 2, yb + h, 2)]; quad(S.wall, ...P, 0.4 / Z.w, day(Z.plain + 1), (0.4 + w) / Z.w, day(Z.plain + 1 + h), tone.map(v => v * 0.8)); } });      // (the tank and the lift's motor room on its roof)
+    const U = { lit: { value: 0.2 }, glass: { value: new THREE.Color(0.02, 0.025, 0.035) } }, B = (o) => { const m = keep(new THREE.MeshBasicMaterial({ toneMapped: false, fog: false, ...o })); m.visible = false; return m; };
+    const M = { wall: B({ vertexColors: true }), lamps: B({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), rails: B({ transparent: true, opacity: 0.6, depthWrite: false }), rooms: B({}) };
+    M.rooms.onBeforeCompile = ROOM(U); M.rooms.customProgramCacheKey = () => 'blocks-rooms';
+    const g = new THREE.Group(); g.name = 'the blocks across'; const order = how.order || 0;
+    for (const k in S) { const T = S[k]; if (!T.p.length) continue; const q = keep(new THREE.BufferGeometry()); q.setAttribute('position', new THREE.Float32BufferAttribute(T.p, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(T.u, 2)); if (T.c.length) q.setAttribute('color', new THREE.Float32BufferAttribute(T.c, 3)); if (T.e.length) q.setAttribute('aRoom', new THREE.Float32BufferAttribute(T.e, 2)); q.computeBoundingSphere(); q.computeBoundingBox();
+      const m = new THREE.Mesh(q, M[k]); m.name = 'blocks:' + k; m.matrixAutoUpdate = false; m.updateMatrix(); m.castShadow = m.receiveShadow = false; m.renderOrder = order; g.add(m); }
+    host.add(g); const set = (c, v) => (typeof v === 'number' ? c.setScalar(v) : c.setRGB(v[0], v[1], v[2]));
+    const api = { g, ready: false, lit: U.lit, /* his painted sky, as large to the eye as it was, behind them */ behind(...ms) { const [x, y, z] = view.eye, k = view.sky; for (const m of ms) { m.position.set(x + (m.position.x - x) * k, y + (m.position.y - y) * k, z + (m.position.z - z) * k); m.scale.multiplyScalar(k); } return api; }, hour({ sky, lamps, lit, rooms, glass } = {}) { if (sky != null) { set(M.wall.color, sky); set(M.rails.color, sky); } if (lamps != null) { set(M.lamps.color, lamps); M.lamps.userData.on = (typeof lamps === 'number' ? lamps : Math.max(...lamps)) > 0.004; if (api.ready) M.lamps.visible = M.lamps.userData.on; } if (lit != null) U.lit.value = lit; if (rooms != null) set(M.rooms.color, rooms); if (glass != null) set(U.glass.value, glass); return api; } };
+    api.hour({ sky: 0.5, lamps: 0, lit: 0.2, rooms: 1, ...(how.hour || {}) });
+    Promise.all(KEYS.map(tex)).then(dice(([d, n, w]) => { if (!live()) return; if (!d || !n || !w) { host.remove(g); if (how.fail) how.fail(); return; } w.wrapS = THREE.ClampToEdgeWrapping; M.wall.map = M.rails.map = d; M.lamps.map = n; M.rooms.map = w; for (const k in M) { M[k].visible = k !== 'lamps' || M.lamps.userData.on !== false; M[k].needsUpdate = true; } api.ready = true; if (how.then) how.then(api); })).catch(e => { console.warn('blocks:', String(e && e.message || e)); if (live()) { host.remove(g); if (how.fail) how.fail(); } });
+    return api;
+  }
+  return { blocks };
+}

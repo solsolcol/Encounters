@@ -81,13 +81,18 @@
     // and A's grey afternoons (CP8): an overcast sky, the facades flat
     grey:  { sky: [[0, '#8e949c'], [0.55, '#a6aab0'], [1, '#bec0c4']], lit: 0, stars: 0, strip: 0, deck: 0, ground: '#4a4c4c' }
   };
-  function makeWindowT(THREE, cnv, state) {
+  /* how the sky of each of those hours lies on the blocks across, how strong their corridor lamps burn, how bright a lit room is, and what a dark pane gives back (read beside his painting of the same hour) */
+  const BLOCKHOUR = {
+    dusk: { sky: [0.17, 0.13, 0.14], lamps: 0.55, rooms: 0.9, glass: [0.10, 0.075, 0.08] }, night: { sky: [0.028, 0.034, 0.05], lamps: 0.5, rooms: 0.85, glass: [0.012, 0.016, 0.026] }, late: { sky: [0.018, 0.022, 0.034], lamps: 0.42, rooms: 0.8, glass: [0.008, 0.011, 0.018] },
+    dawn: { sky: [0.34, 0.33, 0.37], lamps: 0.2, rooms: 0.6, glass: [0.22, 0.2, 0.22] }, day: { sky: [0.92, 0.9, 0.85], lamps: 0, rooms: 0.3, glass: [0.3, 0.36, 0.42] }, grey: { sky: [0.62, 0.64, 0.66], lamps: 0, rooms: 0.3, glass: [0.3, 0.32, 0.34] }
+  };
+  function makeWindowT(THREE, cnv, state, bare) {      // (bare: the sky alone, where the blocks across stand as real ones: blocksAcross)
     const S = WIN_STATES[state] || WIN_STATES.night, [c, x] = sized(cnv, 1024, 640), r = rng(5149), rs = rng(5161);
     const g = x.createLinearGradient(0, 0, 0, 640); for (const [k, col] of S.sky) g.addColorStop(k, col);
     x.fillStyle = g; x.fillRect(0, 0, 1024, 640);
     for (let i = 0; i < S.stars; i++) { x.fillStyle = `rgba(200,210,255,${(0.2 + rs() * 0.4).toFixed(2)})`; x.fillRect(rs() * 1024, rs() * 180, 1.5, 1.5); }
     const day = state === 'dawn' || state === 'day', sun = state === 'day';
-    for (const [x0, w, top] of [[40, 300, 120], [400, 260, 170], [700, 300, 90]]) {
+    for (const [x0, w, top] of bare ? [] : [[40, 300, 120], [400, 260, 170], [700, 300, 90]]) {
       x.fillStyle = sun ? '#8a8e94' : day ? '#4a4e58' : state === 'dusk' ? '#1a1c26' : '#10141c'; x.fillRect(x0, top, w, 640 - top);
       if (day) { x.fillStyle = sun ? 'rgba(255,240,215,0.18)' : 'rgba(255,220,190,0.10)'; x.fillRect(x0 + w * 0.55, top, w * 0.45, 640 - top); }
       const floors = Math.floor((600 - top) / 26);

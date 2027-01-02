@@ -7303,8 +7303,12 @@
                                   [0.06, 0.05, WY1, (WZ0 + WZ1) / 2], [0.05, WY1 - WY0, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2]]) box(0.06, h, w === 0.06 && h === 0.05 ? WZ1 - WZ0 : w === 0.05 ? 0.04 : 0.06, x1, y, z, fr, R, false);
       { const g = new THREE.Mesh(new THREE.PlaneGeometry(WZ1 - WZ0, WY1 - WY0), new THREE.MeshBasicMaterial({ color: 0x0a1220, transparent: true, opacity: 0.32, depthWrite: false }));
         mats.push(g.material); g.position.set(x1 + 0.01, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2); g.rotation.y = -Math.PI / 2; g.renderOrder = 6; R.add(g);
-        const v = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshBasicMaterial({ map: tex(makeNightBlocksT(THREE, cnv)), toneMapped: false, fog: false }));
-        mats.push(v.material); v.position.set(x1 + 6.5, 2.4, 0.4); v.rotation.y = -Math.PI / 2; R.add(v); }
+        const real = !!(ctx.props && ctx.props.blocks && ctx.props.has && ctx.props.has('ph_e5blk'));
+        const v = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshBasicMaterial({ map: tex(makeNightBlocksT(THREE, cnv, real)), toneMapped: false, fog: false }));
+        mats.push(v.material); v.position.set(x1 + 6.5, 2.4, 0.4); v.rotation.y = -Math.PI / 2; R.add(v);
+        /* THE BLOCKS ACROSS AS OURS ARE (2 Jan 2027, Chad's R344, R391), where his painting had them, the very ones of chapter 5 (src/props/blocks.mjs, 'his room'): his painting keeps its sky and its stars behind them */
+        const B = real ? ctx.props.blocks(R, 'his room', { hour: { sky: [0.028, 0.034, 0.05], lamps: 0.5, rooms: 0.85, glass: [0.012, 0.016, 0.026], lit: 0.22 }, fail: () => { v.material.map = tex(makeNightBlocksT(THREE, cnv)); v.material.needsUpdate = true; } }) : null;
+        if (B) B.behind(v); }
       // its curtains, drawn half across, in folds
       { const cm = M({ color: 0x8a96a8, roughness: 0.96, side: THREE.DoubleSide });
         for (let i = 0; i < 6; i++) { const s = i < 3 ? -1 : 1, k = i % 3;
@@ -10392,12 +10396,12 @@
   }
   /* the blocks across from his window at night: a deep sky, three slabs of flats with their corridors lit and a few
      windows yellow, the void deck glow at their feet */
-  function makeNightBlocksT(THREE, cnv) {
+  function makeNightBlocksT(THREE, cnv, bare) {      // (bare: its sky alone)
     const [c, x] = sized(cnv, 1024, 640), r = rng(5149);
     const g = x.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, '#05070f'); g.addColorStop(0.6, '#0e1426'); g.addColorStop(1, '#1a2034');
     x.fillStyle = g; x.fillRect(0, 0, 1024, 640);
     for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(200,210,255,${(0.2 + r() * 0.4).toFixed(2)})`; x.fillRect(r() * 1024, r() * 180, 1.5, 1.5); }
-    for (const [x0, w, top] of [[40, 300, 120], [400, 260, 170], [700, 300, 90]]) {
+    for (const [x0, w, top] of bare ? [] : [[40, 300, 120], [400, 260, 170], [700, 300, 90]]) {
       x.fillStyle = '#10141c'; x.fillRect(x0, top, w, 640 - top);
       const floors = Math.floor((600 - top) / 26);
       for (let f = 0; f < floors; f++) {

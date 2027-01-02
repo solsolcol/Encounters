@@ -49,7 +49,7 @@ uniform mediump vec4 l9D; uniform mediump float l9N;
 mediump float l9Lum( mediump vec3 c ) { return dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); }
 mediump float l9Lobe( mediump vec3 d, mediump vec3 n ) { mediump float l = length( d ), r = min( 0.985, l ), p = 1.0 + 2.0 * r, a = ( 1.0 - r ) / ( 1.0 + r ); return a + ( 1.0 - a ) * ( p + 1.0 ) * pow( max( 0.5 + 0.5 * dot( d, n ) / max( l, 0.001 ), 0.0 ), p ); }
 /* a gleam: the library's own (GGX, one bounce), in four numbers instead of a record */
-vec3 l9Gleam( mediump vec3 l, mediump vec3 v, mediump vec3 n, mediump float ro, mediump vec3 f0, mediump float f9 ) { float a = ro * ro, a2 = a * a; vec3 h = normalize( vec3( l ) + v ); float nh = max( dot( vec3( n ), h ), 0.0 ), q = nh * nh * ( a2 - 1.0 ) + 1.0; mediump float nl = max( dot( n, l ), 0.0 ), nv = max( dot( n, v ), 0.0 ), vh = max( dot( vec3( v ), h ), 0.0 ); mediump float fr = exp2( ( - 5.55473 * vh - 6.98316 ) * vh ); return ( f0 * ( 1.0 - fr ) + f9 * fr ) * ( 0.5 * a2 / ( 3.14159265 * q * q * max( nl * sqrt( a2 + ( 1.0 - a2 ) * nv * nv ) + nv * sqrt( a2 + ( 1.0 - a2 ) * nl * nl ), 1e-6 ) ) ); }
+vec3 l9Gleam( highp vec3 l, highp vec3 v, highp vec3 n, mediump float ro, mediump vec3 f0, mediump float f9 ) { highp float a = float( ro ) * ro, a2 = a * a; highp vec3 h = normalize( l + v ); highp float nh = max( dot( n, h ), 0.0 ), q = nh * nh * ( a2 - 1.0 ) + 1.0; mediump float nl = max( dot( n, l ), 0.0 ), nv = max( dot( n, v ), 0.0 ), vh = max( dot( v, h ), 0.0 ); mediump float fr = exp2( ( - 5.55473 * vh - 6.98316 ) * vh ); return ( f0 * ( 1.0 - fr ) + f9 * fr ) * ( 0.5 * a2 / ( 3.14159265 * q * q * max( nl * sqrt( a2 + ( 1.0 - a2 ) * nv * nv ) + nv * sqrt( a2 + ( 1.0 - a2 ) * nl * nl ), 1e-6 ) ) ); }
 mediump float l9Fall( highp float d, highp float dist, mediump float decay ) { highp float t = 1.0 / max( pow( d, decay ), 0.01 ); if ( dist > 0.0 ) { dist = d / dist; dist *= dist; dist = saturate( 1.0 - dist * dist ); t *= dist * dist; } return t; }
 /* the place at this point: how far inside it (plFw, plGw), how shut in (plAO), whether the sun or the key lamp sees it (plKy), its own sheet of the film's light (plFc, plFsh) */
 void l9Read( highp vec3 p, mediump vec3 n ) {
@@ -82,7 +82,7 @@ const lamp = (col, pe) => `mediump float nl = saturate( dot( gn, l ) ); if ( L9G
     }`;
 export const LLIGHT = `
 #ifdef PLEAN
-{ mediump vec3 gn = normal, gv = isOrthographic ? vec3( 0.0, 0.0, 1.0 ) : normalize( vViewPosition ), hu = vec3( 0.0 ), di = vec3( 0.0 ), gl = vec3( 0.0 ), sa = vec3( 0.0 ), sb = vec3( 0.0 );
+{ /* (WHOLE, not half: the two ways a gleam and a mirror are worked out from. Steel is so sharp a mirror that the rounding of half-width numbers stood in it as little steps: the pot on his altar, 20 of 255. 1 Jan 2027) */ highp vec3 gn = normal, gv = isOrthographic ? vec3( 0.0, 0.0, 1.0 ) : normalize( vViewPosition ); mediump vec3 hu = vec3( 0.0 ), di = vec3( 0.0 ), gl = vec3( 0.0 ), sa = vec3( 0.0 ), sb = vec3( 0.0 );
 #ifdef STANDARD
   mediump vec3 f0 = material.specularColorBlended, gs9 = vec3( 0.0 ); mediump float ro = material.roughness, ge = 0.0, f9 = material.specularF90; mediump vec2 fab = texture2D( dfgLUT, vec2( ro, saturate( dot( gn, gv ) ) ) ).rg; bool gs = plFw < 0.995 || ro < 0.62 || l9Lum( diffuseColor.rgb ) < 0.05;      // (which of the lamps the sheet already has are gone through for their gleam alone; a sun, and a lamp it has not, leave theirs on everything)
 #else
@@ -91,21 +91,21 @@ export const LLIGHT = `
 #ifdef STANDARD
   /* WHAT IS POLISHED gives back the designed lamps, as far as their light gets there (told further down by what the place has here, against what they would give with nothing in the way: ge). First of all, while the chip's hands are empty */
   if ( gfF.w > 0.0 && ( plN.y > 0.9 || ro < 0.45 ) ) { mediump float wet = smoothstep( 0.9, 0.98, plN.y ) * gfK.w, rw = mix( ro, min( ro, 0.24 ), clamp( wet, 0.0, 1.0 ) );
-    for ( int i = 0; i < 4; i ++ ) { if ( float( i ) >= gfF.w ) break; highp vec4 A = gfA[ i ], B = gfB[ i ]; highp float tt = dot( B.xyz, B.xyz ); highp vec3 q = A.xyz - plP; if ( A.w >= 0.0 && tt > 1e-6 ) q += B.xyz * clamp( - dot( q, B.xyz ) / tt, 0.0, 1.0 ); highp float d2 = dot( q, q ); mediump vec3 l = q / sqrt( max( d2, 1e-4 ) ); mediump float nl = max( dot( plN, l ), 0.0 ); mediump vec3 e = gfC[ i ].rgb * ( ( A.w < 0.0 ? smoothstep( - A.w, mix( - A.w, 1.0, 0.55 ), - dot( l, B.xyz ) ) : 1.0 ) / max( d2, 0.1 ) ); ge += l9Lum( e ) * nl; if ( nl > 0.0 ) { l = normalize( ( viewMatrix * vec4( l, 0.0 ) ).xyz ); gs9 += min( e * max( dot( gn, l ), 0.0 ) * l9Gleam( l, gv, gn, rw, f0, f9 ), 4000.0 ); } }
+    for ( int i = 0; i < 4; i ++ ) { if ( float( i ) >= gfF.w ) break; highp vec4 A = gfA[ i ], B = gfB[ i ]; highp float tt = dot( B.xyz, B.xyz ); highp vec3 q = A.xyz - plP; if ( A.w >= 0.0 && tt > 1e-6 ) q += B.xyz * clamp( - dot( q, B.xyz ) / tt, 0.0, 1.0 ); highp float d2 = dot( q, q ); highp vec3 l = q / sqrt( max( d2, 1e-4 ) ); mediump float nl = max( dot( plN, l ), 0.0 ); mediump vec3 e = gfC[ i ].rgb * ( ( A.w < 0.0 ? smoothstep( - A.w, mix( - A.w, 1.0, 0.55 ), - dot( l, B.xyz ) ) : 1.0 ) / max( d2, 0.1 ) ); ge += l9Lum( e ) * nl; if ( nl > 0.0 ) { l = normalize( ( viewMatrix * vec4( l, 0.0 ) ).xyz ); gs9 += min( e * max( dot( gn, l ), 0.0 ) * l9Gleam( l, gv, gn, rw, f0, f9 ), 4000.0 ); } }
     gs9 *= 1.0 + 1.6 * wet; }
 #endif
 #if NUM_POINT_LIGHTS > 0
-  for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { mediump vec4 F = l9P[ i ]; if ( F.y < 0.0 ) continue; highp vec3 q = pointLights[ i ].position + vViewPosition; highp float d = length( q ); mediump vec3 l = q / max( d, 1e-4 ); mediump float t = l9Fall( d, pointLights[ i ].distance, pointLights[ i ].decay );
+  for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { mediump vec4 F = l9P[ i ]; if ( F.y < 0.0 ) continue; highp vec3 q = pointLights[ i ].position + vViewPosition; highp float d = length( q ); highp vec3 l = q / max( d, 1e-4 ); mediump float t = l9Fall( d, pointLights[ i ].distance, pointLights[ i ].decay );
     ${lamp('pointLights[ i ].color', 'plPe[ i ].rgb')} }
 #endif
 #if NUM_SPOT_LIGHTS > 0
-  for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) { mediump vec4 F = l9S[ i ]; if ( F.y < 0.0 ) continue; highp vec3 q = spotLights[ i ].position + vViewPosition; highp float d = length( q ); mediump vec3 l = q / max( d, 1e-4 ); mediump float t = l9Fall( d, spotLights[ i ].distance, spotLights[ i ].decay ) * smoothstep( spotLights[ i ].coneCos, spotLights[ i ].penumbraCos, dot( vec3( l ), spotLights[ i ].direction ) ); if ( t <= 0.0 ) continue;
+  for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) { mediump vec4 F = l9S[ i ]; if ( F.y < 0.0 ) continue; highp vec3 q = spotLights[ i ].position + vViewPosition; highp float d = length( q ); highp vec3 l = q / max( d, 1e-4 ); mediump float t = l9Fall( d, spotLights[ i ].distance, spotLights[ i ].decay ) * smoothstep( spotLights[ i ].coneCos, spotLights[ i ].penumbraCos, dot( vec3( l ), spotLights[ i ].direction ) ); if ( t <= 0.0 ) continue;
     ${lamp('spotLights[ i ].color', 'plSe[ i ].rgb')} }
 #endif
 #if NUM_DIR_LIGHTS > 0
   #pragma unroll_loop_start
   for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) {
-  { mediump vec3 l = directionalLights[ i ].direction; mediump float nl = saturate( dot( gn, l ) ); mediump vec3 c = directionalLights[ i ].color * nl; hu += c; mediump float k = l9D[ i ], a = abs( k ), s = l9Q * ( k < 0.0 ? plKy : 1.0 ); if ( a > 50.0 ) { a -= 100.0; s *= mix( 1.0, mix( L9LEE, 1.0, plOp ), plWb ); } s *= mix( 1.0, a, plGw ); if ( L9FILM > 0.0 ) s *= mix( 1.0, l9N * ( k < 0.0 ? 1.0 : plKy ), plFw ); c *= s * plHim( l );
+  { highp vec3 l = directionalLights[ i ].direction; mediump float nl = saturate( dot( gn, l ) ); mediump vec3 c = directionalLights[ i ].color * nl; hu += c; mediump float k = l9D[ i ], a = abs( k ), s = l9Q * ( k < 0.0 ? plKy : 1.0 ); if ( a > 50.0 ) { a -= 100.0; s *= mix( 1.0, mix( L9LEE, 1.0, plOp ), plWb ); } s *= mix( 1.0, a, plGw ); if ( L9FILM > 0.0 ) s *= mix( 1.0, l9N * ( k < 0.0 ? 1.0 : plKy ), plFw ); c *= s * plHim( l );
 #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )
     if ( receiveShadow ) c *= getShadow( directionalShadowMap[ i ], directionalLightShadows[ i ].shadowMapSize, directionalLightShadows[ i ].shadowIntensity, directionalLightShadows[ i ].shadowBias, directionalLightShadows[ i ].shadowRadius, vDirectionalShadowCoord[ i ] );
 #endif

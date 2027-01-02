@@ -3785,6 +3785,15 @@
     /* ================================================================ HIS HOME (the plan's 5.4): a high-floor condominium
        flat at night and at dawn. New on purpose: episode 3 chapter 5's night was his HDB bedroom, and this must not look
        like it */
+    /* (flush() for some paints only, what is laid so far: a piece that a modelled place will stand for is merged apart from what stays) */
+    function flushOnly(parent, list) {
+      const keep = new Map(batches); batches.clear(); for (const m of list) if (keep.has(m)) { batches.set(m, keep.get(m)); keep.delete(m); }
+      flush(parent); for (const [m, b] of keep) batches.set(m, b);
+    }
+    /* HIS FLAT AS SUCH A CONDOMINIUM FLAT REALLY IS (2 Jan 2027, Chad's R391 and R392, R363: "even in buildings, floor, wall, environments, objects, props"). Modelled whole from photographs (masters/up/e5c1/flat/flat.py): the living room under its plaster box with the curtains drawn back to the ends of the glass, the kitchen's
+       shadow-gapped fronts, its stone top, sink, hob and hood, the glass wall on its flush track, the balcony's tiles and its glass rail between steel posts, the passage, the bedroom, and the neighbours' balconies round his. Every wall, opening, pane and counter stands where his stood; what stood for each is merged apart (hisWas), laid
+       aside, never taken out, and comes back if the file never lands. His doors, furniture, altar, bag, kettle, the oven's clock, the bathroom with its shower and the corridor stay as he gave them */
+    const HISREAL = !!(ctx.props && ctx.props.has && ctx.props.has('ph_e5flat')), hisWas = HISREAL ? new THREE.Group() : hisG; if (HISREAL) { hisWas.name = 'flatWas'; hisG.add(hisWas); }
     {
       const H = FLAT.ceil;
       /* the floors: large porcelain tiles through the flat, the bathroom's own tiles, the corridor's carpet, the balcony */
@@ -3825,6 +3834,7 @@
       wallRun(mBathTile, 'z', BATH.x0 - 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 1 });
       wallRun(mBathTile, 'z', BATH.x1 + 0.075, 0.15, BATH.z0, BATH.z1, 0, H, [], { sides: 2 });
       wallRun(mBathTile, 'x', BATH.z0 - 0.075, 0.15, BATH.x0, BATH.x1, 0, H, [], { sides: 1 });
+      if (HISREAL) flushOnly(hisWas, [mPorcelain, mHisWall, mHisCeil, mSlab]);
       /* THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower scene to actually look like he is taking a shower"): its glass
          screen (moved from x 5.0, which left a stall 0.6 m wide, to SHOWER.x1), on a chrome channel at its foot and a bar to the
          wall at its top; a chrome RAIN HEAD on its arm from the side wall, its face of nozzles; the MIXER on the side wall
@@ -3872,6 +3882,7 @@
         pool(SHOWER.x0 + 0.004, 1.5, (SHOWER.z0 + SHOWER.z1) / 2, 1.0, 1.6, 0xffeedd, 0.16, { rx: 0, ry: Math.PI / 2, parent: hisG, look: 'bath' });
         pool((SHOWER.x0 + SHOWER.x1) / 2, 1.4, SHOWER.z0 + 0.004, 0.85, 1.8, 0xffeedd, 0.14, { rx: 0, parent: hisG, look: 'bath' });
         pool((SHOWER.x0 + SHOWER.x1) / 2, 0.006, (SHOWER.z0 + SHOWER.z1) / 2, 0.8, 0.95, 0xffeedd, 0.18, { parent: hisG, look: 'bath' }); }
+      if (HISREAL) flushOnly(hisG, [mGlassHis]);                                              // (the shower's own glass stays his)
       /* the skirting */
       /* (R84: the -z wall's skirting stops at his front door's jambs, x -4.25 and -3.35: it ran on across the doorway, a
          white board 8 cm high in front of the door's foot, photographed from his living room) */
@@ -3913,6 +3924,7 @@
       wallRun(mCorrWall, 'x', LIV.z0 - 0.075, 0.15, CORR.x0, LIV.x0 - 0.15, 0, 2.6, [], { solid: false, sides: 2 });   // the corridor's near wall past his flat
       for (const x of [BALC.x0, BALC.x1]) boxW(mSlab, x, H / 2, (BALC.z0 + BALC.z1) / 2, 0.25, H + 0.3, BALC.z1 - BALC.z0 + 0.12, 63);
       solidXZ(LIV.x0, LIV.z1 - 0.06, BED.x1, LIV.z1 + 0.06, 2.6);                            // the glass is solid in play (ending D's door is a film's)
+      if (HISREAL) flushOnly(hisWas, [mHisSkirt, mGloss, mStoneTop, mAlu, mSteelSink, mHisWall, mSlab, mGlassHis, mPorcelain]);
       /* THE CORRIDOR: the carpet, its walls, the window at its end over the city, his neighbours' doors (models) */
       wallRun(mCorrWall, 'x', CORR.z0 - 0.075, 0.15, CORR.x0, CORR.x1, 0, 2.6, [], { solid: false, sides: 1 });
       wallRun(mCorrWall, 'z', CORR.x1 + 0.075, 0.15, CORR.z0, CORR.z1, 0, 2.6, [], { solid: false, sides: 2 });
@@ -3934,6 +3946,7 @@
         glow(HX - 3.32, 1.09, LIV.z0 - 0.176, 0.016, 0x40ff80, 0.75, hisG, 'corr'); }
       for (const x of [HX - 4.22, HX - 3.38]) boxW(mVeneer, x, 1.06, LIV.z0 - 0.075, 0.06, 2.12, 0.2, 63);   // the door's jambs (its leaf's edges in them)
       boxW(mVeneer, HX - 3.8, 2.15, LIV.z0 + 0.03, 0.9, 0.06, 0.02, 63);
+      if (HISREAL) flushOnly(hisG, [mGlassHis]);                                              // (the corridor's window stays his)
       /* HIS BLOCK'S FACE round his windows (the neighbours' balconies beside and over and under his, the tower's walls),
          seen from his balcony and along his glass */
       for (let k = -3; k <= 3; k++) {
@@ -3953,6 +3966,7 @@
          the concrete's grey and the white paint fighting over 2.8 m² each (coplanar.mjs). Each face stands 3 mm back inside
          his wall now, v19.3's law; its outer face is where it was) */
       boxW(mSlab, HX - 4.75 - 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63); boxW(mSlab, HX + 8.35 + 0.0015, 0, 3.0, 0.3 - 0.003, 24, 3.0, 63);
+      if (HISREAL) flushOnly(hisWas, [mSlab, mAlu, mGlassHis, mDarkRoom]);
       /* R103 (Chad, 2 Dec 2026: "For the cutscene back at the player's apartment, improve the look of the corridor, its still
          too basic and plain"). A Singapore residential corridor at night, as the real kind of place is (v24.22), every piece
          made in code (R13: a few clean shapes each, never a block of colour: each has its own texture and its proud edges):
@@ -4106,7 +4120,11 @@
         for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
       }
       flush(hisG);
+      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { light: ['ph_e5flata', 'ph_e5flatb'], night: ['ph_e5flatan', 'ph_e5flatbn'], nightTop: 2.0, shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
+        with: () => [hisWas, ...(things.sunPatches || []).map(r => r.q)], then: (g, U) => { things.flat = { U, k: '' }; } });
     }
+    /* how much of the sky's light and of the sun his rooms have at each of his hours: 11:52 pm and three in the morning by a high moon through the glass (sheets of their own, with the frames' shadows in them) and a little of the city's glow, ten past seven by the low sun (read off his own pictures, docs/V35.0-STANDARD.md) */
+    const FLATHOUR = { HOME: { amb: [0.09, 0.1, 0.12], sun: 0, night: 0.88 }, NIGHT: { amb: [0.045, 0.05, 0.064], sun: 0, night: 0.85 }, DAWN: { amb: [1.5, 1.46, 1.42], sun: 1.15, night: 0 } };
 
     /* ================================================================ HIS CITY (the plan's 5.4; R108: no painted windows).
        Towers as built slabs with every window its own pane (one instanced mesh: a pane each, lit warm, lit cool or dark,
@@ -4114,7 +4132,9 @@
        foot of his block, the ground. All inside 155 m of his glass (the far plane, v8.9) */
     const towerWins = [];                                                // [x, y, z, ry, w, h] of every window pane
     const TOWERS = [];
-    let stripMesh = null; const towerMats = []; let mTowerStrip = null;                        // (R103: the blocks' paints and their corridors' light, set by the look)
+    let stripMesh = null; const towerMats = []; let mTowerStrip = null, STRIPN = 18; const REALBLK = !!(ctx.props && ctx.props.has) && ['ph_e5blk', 'ph_e5blkn', 'ph_e5win'].every(k => ctx.props.has(k));
+    const BLKSHEET = { w: 12.8, h: 61.2667, hn: 26.2, plain: 0.1333, ceil: 12.4, rail: 14.0167, para: 19.4833, face: 24.55, cond: 36.8167, corr: 49.0833, ceilN: 0.1333, condN: 1.75, corrN: 14.0167 };      // (written by masters/up/e5c1/blocks/lay.py: where each row of the sheets begins, in metres from its foot)
+    // (R103: the blocks' paints and their corridors' light, set by the look)
     /* R103 (Chad, 2 Dec 2026: "Also improve the look of the blocks opposite his house that can be seen through the windows").
        The blocks as Singapore's are, made in code (R13: each a few clean shapes, with real texture, never a block of colour):
        every face PAINTED by the storey (a pale paint over its slab's band, a pilaster between the bays: one picture a bay,
@@ -4166,6 +4186,35 @@
                     corr: PAINT.hdb.map((h, i) => towerMat(h, 'corr', 51080 + i)) };
       towerMats.push(...MAT.hdb, ...MAT.condo, ...MAT.corr);
       const mRoofBox = M({ color: 0x6c6e70, roughness: 0.95, emissive: 0x2a2c30 });
+      /* THE BLOCKS AS OURS ARE (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R344 "the actual entire environment … other outside buildings"; they fill his glass through most of every ending). Every block stands where it stood, as wide, as high, as turned; its faces are
+         modelled now (masters/up/e5c1/blocks/sheets.py: the corridor's wall with its doors behind their gates, shoe racks, plants, a bicycle, the washing; the parapet and what hangs over it; the ceiling with its lamps; window hoods, air-conditioners on their ledges, pipes; a condominium's balconies and glass rails), each picture taken
+         twice, by the sky and by its own lamps alone. And an HDB block's corridor is as DEEP as it is (1.35 m: parapet, floor, back wall, ceiling, storey by storey), a condominium's balconies a metre, so that looking up he sees the lit ceilings and looking down the floors. Where the pictures never land, the old faces stand */
+      const BLK = REALBLK ? { p: [], n: [], u: [], c: [] } : null, BLKN = { p: [], n: [], u: [] }, BLKR = { p: [], n: [], u: [] };
+      const bq = (T, a, b, c, d, u0, v0, u1, v1, k) => { let nx = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]); const l = Math.hypot(nx, ny, nz) || 1;
+        for (const [P0, U0, V0] of [[a, u0, v0], [b, u1, v0], [c, u1, v1], [a, u0, v0], [c, u1, v1], [d, u0, v1]]) { T.p.push(P0[0], P0[1], P0[2]); T.n.push(nx / l, ny / l, nz / l); T.u.push(U0, V0); if (T.c) T.c.push(k[0], k[1], k[2]); } };
+      /* one face of a block. F(u, y, dn): a point of it, `dn` metres in from its plane; `deep`: 0 a flat face with its windows, else how far its corridor or its balconies go in */
+      function blkFace(F, span, rows, ya, yb, hdb, corr, deep, tone, sh) {
+        const Z = BLKSHEET, cols = Math.max(0, Math.floor((span - 2) / 3.2)), e = span / 2, e0 = -cols * 1.6, yf = ya + 3.0, yt = yf + rows * 3.0, W = [], dim = tone.map(v => v * 0.72);
+        const plain = (u0, u1, y0, y1, dn = 0) => { for (let y = y0; y < y1 - 0.01; y += 12) { const h = Math.min(12, y1 - y); bq(BLK, F(u0, y, dn), F(u1, y, dn), F(u1, y + h, dn), F(u0, y + h, dn), u0 + sh * 3.2, Z.plain, u1 + sh * 3.2, Z.plain + h, tone); } };
+        const top = deep ? yt - (corr ? 0.15 : 0.2) : yt; plain(-e, e, ya, yf); plain(-e, e, top, yb);
+        if (!deep) { const row = hdb ? Z.face : Z.cond; plain(-e, e0, yf, yt); plain(-e0, e, yf, yt);
+          for (let j = 0; j < rows; j += 4) { const h = Math.min(4, rows - j) * 3.0, y = yf + j * 3.0; if (cols) bq(BLK, F(e0, y, 0), F(-e0, y, 0), F(-e0, y + h, 0), F(e0, y + h, 0), sh * 3.2, row, sh * 3.2 + cols * 3.2, row + h, tone); }
+          for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) W.push([e0 + 1.6 + i * 3.2, yf + j * 3.0 + (hdb ? 1.5 : 1.45), -0.03, hdb ? 2.2 : 2.6, hdb ? 1.45 : 2.0]); return W; }
+        plain(-e, e0, yf, top); plain(-e0, e, yf, top);
+        for (const q of [e0, -e0]) { const a = q > 0 ? [F(q, yf, deep), F(q, yf, 0), F(q, top, 0), F(q, top, deep)] : [F(q, yf, 0), F(q, yf, deep), F(q, top, deep), F(q, top, 0)]; bq(BLK, ...a, 0.4, Z.plain + 0.4, 0.4 + deep, Z.plain + 11.6, dim); }     // (the recess's two ends)
+        const u0 = sh * 3.2, u1 = u0 + cols * 3.2, back = corr ? Z.corr : Z.cond, hb = corr ? 2.85 : 2.8;
+        for (let j = 0; j < rows; j++) { const y = yf + j * 3.0, k = ((j + sh) % 4) * 3.0, v = back + k, r = corr ? Z.para + ((j + sh) % 4) * 1.2 : Z.rail + ((j + sh) % 4) * 1.3;
+          bq(BLK, F(e0, y, deep), F(-e0, y, deep), F(-e0, y + hb, deep), F(e0, y + hb, deep), u0, v, u1, v + hb, tone);                                                                                   // the wall at the back
+          bq(BLK, F(e0, y, 0), F(-e0, y, 0), F(-e0, y, deep), F(e0, y, deep), u0, Z.plain + 1, u1, Z.plain + 1 + deep, dim);                                                                             // the floor
+          bq(BLK, F(e0, y + hb, deep), F(-e0, y + hb, deep), F(-e0, y + hb, 0), F(e0, y + hb, 0), u0, Z.ceil, u1, Z.ceil + 1.35, tone);                                                                    // the ceiling
+          if (corr) { bq(BLK, F(e0, y - 0.15, 0), F(-e0, y - 0.15, 0), F(-e0, y + 1.05, 0), F(e0, y + 1.05, 0), u0, r, u1, r + 1.2, tone); bq(BLK, F(e0, y + 1.05, 0), F(-e0, y + 1.05, 0), F(-e0, y + 1.05, 0.1), F(e0, y + 1.05, 0.1), u0, r + 1.1, u1, r + 1.19, tone); }      // its parapet
+          else { bq(BLK, F(e0, y - 0.2, 0), F(-e0, y - 0.2, 0), F(-e0, y + 0.08, 0), F(e0, y + 0.08, 0), u0, r, u1, r + 0.28, tone); bq(BLKR, F(e0, y + 0.08, 0), F(-e0, y + 0.08, 0), F(-e0, y + 1.1, 0), F(e0, y + 1.1, 0), u0, r + 0.28, u1, r + 1.3); }
+          const nb = corr ? Z.corrN : Z.condN; towerStrips.push([F(e0, y, deep - 0.05), F(-e0, y, deep - 0.05), F(-e0, y + hb, deep - 0.05), F(e0, y + hb, deep - 0.05), 0, TOWERS.length - 1]);          // (its lamps' light, a storey at a time: the lights across go out by these)
+          bq(BLKN, F(e0, y, deep - 0.05), F(-e0, y, deep - 0.05), F(-e0, y + hb, deep - 0.05), F(e0, y + hb, deep - 0.05), u0, nb + k, u1, nb + k + hb); bq(BLKN, F(e0, y + hb - 0.03, deep), F(-e0, y + hb - 0.03, deep), F(-e0, y + hb - 0.03, 0), F(e0, y + hb - 0.03, 0), u0, corr ? Z.ceilN : 0, u1, corr ? Z.ceilN + 1.35 : 0);
+          for (let i = 0; i < cols; i++) { const odd = ((i + sh) % 4) % 2; W.push(corr ? [e0 + i * 3.2 + (odd ? 0.95 : 2.25), y + 1.52, deep - 0.06, 1.3, 1.05] : [e0 + 1.6 + i * 3.2, y + 1.45, deep - 0.06, 2.6, 2.0]); } }
+        if (!corr) for (let i = 0; i <= cols; i += 2) { const q = e0 + i * 3.2 - ((i + sh) % 2 ? 3.2 : 0); if (q < e0 + 0.2 || q > -e0 - 0.2) continue;                                                            // (the blade walls between one home's balcony and the next)
+          bq(BLK, F(q - 0.09, yf, 0.02), F(q + 0.09, yf, 0.02), F(q + 0.09, top, 0.02), F(q - 0.09, top, 0.02), 0.4, Z.plain + 0.4, 0.58, Z.plain + 11.6, tone); bq(BLK, F(q - 0.09, yf, deep), F(q - 0.09, yf, 0.02), F(q - 0.09, top, 0.02), F(q - 0.09, top, deep), 0.4, Z.plain + 0.4, 0.4 + deep, Z.plain + 11.6, dim); bq(BLK, F(q + 0.09, yf, 0.02), F(q + 0.09, yf, deep), F(q + 0.09, top, deep), F(q + 0.09, top, 0.02), 0.4, Z.plain + 0.4, 0.4 + deep, Z.plain + 11.6, dim); }
+        return W; }
       let blockNo = 401 + ((r2() * 300) | 0);
       for (const [x, z] of sites) {
         const w = 18 + r() * 14, d = 16 + r() * 12, top = -10 + r() * 70, ry = (r() - 0.5) * 0.5;
@@ -4191,11 +4240,15 @@
           if (i === 1) quad(m, P(hw, ya, hd), P(hw, ya, -hd), P(hw, yb, -hd), P(hw, yb, hd), u0, 0);
           if (i === 2) quad(m, P(hw, ya, -hd), P(-hw, ya, -hd), P(-hw, yb, -hd), P(hw, yb, -hd), u0, 0);
           if (i === 3) quad(m, P(-hw, ya, -hd), P(-hw, ya, hd), P(-hw, yb, hd), P(-hw, yb, -hd), u0, 0); };
-        for (let i = 0; i < 4; i++) faceQuad(i, i === corrFace ? MAT.corr[pi % MAT.corr.length] : mat);
+        if (!REALBLK) for (let i = 0; i < 4; i++) faceQuad(i, i === corrFace ? MAT.corr[pi % MAT.corr.length] : mat);
         quad(mRoofBox, P(-hw, yb, hd), P(hw, yb, hd), P(hw, yb, -hd), P(-hw, yb, -hd));
         /* its windows: on a 3.2 m bay by a 3 m storey, every face, a hair proud of it; a condo's wide and tall, an HDB
            block's a pair's width, its corridor's small and high in the corridor's shadow */
-        for (let fi = 0; fi < 4; fi++) {
+        if (REALBLK) { const tone = new THREE.Color(PAINT[kind][pi]), T3 = [tone.r, tone.g, tone.b].map(v => Math.min(1, v / 0.62)), at = TOWERS.length * 7, rows = Math.max(0, Math.floor((yb - ya - 6) / 3.0));
+          for (let fi = 0; fi < 4; fi++) { const [fr, off, side] = faces[fi], nx = Math.sin(ry + fr), nz = Math.cos(ry + fr), sees = (nx * (HX - x - nx * off) + nz * (0 - z - nz * off)) > 4;
+            const F = (u, y, dn) => { const o = off - dn; return P(fr === 0 ? u : fr === Math.PI ? -u : fr > 0 ? o : -o, y, fr === 0 ? o : fr === Math.PI ? -o : fr > 0 ? -u : u); };
+            for (const [u, y, dn, ww, wh] of blkFace(F, side ? d : w, rows, ya, yb, hdb, fi === corrFace, fi === corrFace ? 1.35 : !hdb && sees ? 1.0 : 0, T3, (at + fi) % 4)) { const p = F(u, y, dn); towerWins.push([p[0], p[1], p[2], ry + fr, ww, wh, TOWERS.length - 1, hdb ? 0 : 4]); } } }
+        else for (let fi = 0; fi < 4; fi++) {
           const [fr, off, side] = faces[fi];
           const span = side ? d : w, cols = Math.floor((span - 2) / 3.2), rows = Math.floor((yb - ya - 6) / 3.0);
           const isCorr = fi === corrFace, ww = isCorr ? 1.3 : hdb ? 2.2 : 2.6, wh = isCorr ? 0.75 : hdb ? 1.45 : 2.0, wy = isCorr ? 1.95 : hdb ? 1.5 : 1.45;
@@ -4234,7 +4287,13 @@
         const h = x.createRadialGradient(64, 4, 1, 64, 4, 22); h.addColorStop(0, 'rgba(255,255,255,1)'); h.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = h; x.fillRect(30, 0, 68, 32);
         const t = wPic(c, 3.2, 0.35, 4); t.wrapT = THREE.ClampToEdgeWrapping;
         mTowerStrip = B({ map: t, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, color: 0xe8f2f8 });
-        for (const [a, b, cc, dd, u0] of towerStrips) quad(mTowerStrip, a, b, cc, dd, u0, 0); }
+        if (REALBLK) { const geoOf = (T) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(T.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(T.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(T.u, 2)); if (T.c) g.setAttribute('color', new THREE.Float32BufferAttribute(T.c, 3)); g.computeBoundingSphere(); g.computeBoundingBox(); owned.push(g); return g; };
+          const mBlk = M({ color: 0xffffff, vertexColors: true, roughness: 0.92, emissive: 0x5a6070, emissiveIntensity: 0.26 }), mRail = M({ color: 0xffffff, roughness: 0.3, emissive: 0x5a6070, emissiveIntensity: 0.26, transparent: true, opacity: 0.7, depthWrite: false }); towerMats.push(mBlk, mRail);
+          mTowerStrip = B({ transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, color: 0xe8f2f8 });
+          for (const [T, m, n] of [[BLK, mBlk, 'the blocks across'], [BLKN, mTowerStrip, 'their lamps'], [BLKR, mRail, 'their glass rails']]) { if (!T.p.length) continue; const q = new THREE.Mesh(geoOf(T), m); q.name = n; q.matrixAutoUpdate = false; q.updateMatrix(); cityG.add(q); owned.push(q); }
+          const lay = (key, H, done2) => { parsePend++; loadImageTexture(key, 'image/webp').then(t => { parsePend--; if (!t || !alive) return; madeTex.push(t); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(1 / BLKSHEET.w, -1 / H); t.offset.set(0, 1); t.anisotropy = 8; t.needsUpdate = true; done2(t); }, () => { parsePend--; }); };
+          lay('ph_e5blk', BLKSHEET.h, t => { for (const m of [mBlk, mRail]) { m.map = m.emissiveMap = t; m.needsUpdate = true; } }); lay('ph_e5blkn', BLKSHEET.hn, t => { mTowerStrip.map = t; mTowerStrip.needsUpdate = true; }); STRIPN = 36; }
+        else for (const [a, b, cc, dd, u0] of towerStrips) quad(mTowerStrip, a, b, cc, dd, u0, 0); }
       /* the ground under the city, and his block's own foot: the pool (lit from inside), its deck, a path */
       floor(mGround, HX - 160, -20, HX + 160, 160, GH);
       floor(mDeck, HX - 9, 9, HX + 13, 27, GH + 0.02);
@@ -4261,6 +4320,13 @@
       x.fillStyle = '#23272b'; x.fillRect(0, 0, 64, 4); x.fillRect(0, 60, 64, 4); x.fillRect(0, 0, 4, 64); x.fillRect(60, 0, 4, 64); x.fillRect(30, 0, 4, 64); x.fillRect(0, 17, 64, 3);
       return tex(done(THREE, c, false)); })();
     const winMat = B({ color: 0xffffff, map: winTex });
+    /* (2 Jan 2027: eight rooms of ours seen in through their windows, modelled and lit by their own ceiling lamp: a kitchen, a bedroom, a shelf of books, curtains that glow, grilles; which one a pane has is its own, never by the draw of anything else. By day the glass is pale and the room behind it hardly seen) */
+    const winDay = { value: 0 };
+    if (REALBLK) { const cell = new Float32Array(towerWins.length); for (let i = 0; i < cell.length; i++) cell[i] = (towerWins[i][7] || 0) + (((i * 2246822519) >>> 0) >>> 7) % 4; winGeo.setAttribute('aCell', new THREE.InstancedBufferAttribute(cell, 1));
+      winMat.onBeforeCompile = (sh) => { sh.uniforms.uWinDay = winDay; sh.vertexShader = 'attribute float aCell;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n  vMapUv = vec2( ( mod( aCell, 4.0 ) + 0.012 + uv.x * 0.976 ) * 0.25, 1.0 - ( floor( aCell / 4.0 ) + 0.016 + uv.y * 0.968 ) * 0.5 );');
+        sh.fragmentShader = 'uniform float uWinDay;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = mix( diffuseColor.rgb, diffuse * vec3( 0.62 + 0.3 * dot( sampledDiffuseColor.rgb, vec3( 0.333 ) ) ), uWinDay );'); };
+      winMat.customProgramCacheKey = () => 'e5c1-rooms';
+      parsePend++; loadImageTexture('ph_e5win', 'image/webp').then(t => { parsePend--; if (!t || !alive) return; madeTex.push(t); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8; t.needsUpdate = true; winMat.map = t; winMat.needsUpdate = true; }, () => { parsePend--; }); }
     const winIM = new THREE.InstancedMesh(winGeo, winMat, towerWins.length); winIM.name = 'the city windows'; owned.push(winIM);
     {
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
@@ -4284,7 +4350,7 @@
       if (winIM.instanceColor) winIM.instanceColor.needsUpdate = true;
       /* (R103: the blocks' own paint seen by the city's glow at night, by the day at dawn; the corridors lit at night only) */
       for (const m of towerMats) m.emissiveIntensity = look === 'DAWN' ? 0.05 : 0.26;
-      if (mTowerStrip) mTowerStrip.opacity = look === 'DAWN' ? 0 : look === 'NIGHT' ? 0.75 : 0.85;
+      if (mTowerStrip) mTowerStrip.opacity = look === 'DAWN' ? 0 : look === 'NIGHT' ? 0.75 : 0.85; winDay.value = look === 'DAWN' ? 1 : 0;
     }
     cityWindows('HOME');
     /* THE WINDOWS ACROSS GO OUT (v35.0, R238 to R242: an addition; docs/V35.0-E5C1.md, "its picture is glass"). While his teacher talks to him at three in the morning the blocks opposite go dark. First as windows do at that hour, one here, one there; then the rest in an order, block after block toward him, in each block
@@ -4322,7 +4388,7 @@
         winIM.setColorAt(i, _wc); }
       winIM.instanceColor.needsUpdate = true;
       for (const m of towerMats) { m.emissiveIntensity = 0.26 * (1 - 0.9 * sm); m.color.copy(m.userData.day0 || (m.userData.day0 = m.color.clone())).multiplyScalar(1 - 0.8 * sm); }
-      if (stripMesh) { const a = stripMesh.geometry.attributes.color, A = a.array; for (let i = 0; i < towerStrips.length; i++) { const on = u < CITYOUT.S[i] ? 1 : 0; if (A[i * 18] !== on) A.fill(on, i * 18, i * 18 + 18); } a.needsUpdate = true; }
+      if (stripMesh) { const a = stripMesh.geometry.attributes.color, A = a.array; for (let i = 0; i < towerStrips.length; i++) { const on = u < CITYOUT.S[i] ? 1 : 0; if (A[i * STRIPN] !== on) A.fill(on, i * STRIPN, i * STRIPN + STRIPN); } a.needsUpdate = true; }
       for (const [p, T] of CITYOUT.P) { const k = u < T ? 1 : 0; p.m.opacity = p.o0 * k; p.q.visible = k > 0; }
       for (const p of pools) if (p.look === 'cityglow') { const k = (lookOver.cityglow != null ? lookOver.cityglow : 1) * (1 - Math.min(1, 1.05 * u * u)); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }      // (and the city's light on his own floor and ceiling)
       carIM.count = Math.round(CARS * (1 - Math.max(0, Math.min(1, (u - 0.2) / 0.7))));
@@ -5099,6 +5165,7 @@
       const his = _camW.x > 100;
       hisSideG.visible = hisG.visible = cityG.visible = his; herSideG.visible = streetG.visible = herFlatG.visible = herThingsG.visible = frontWallG.visible = !his;
       if (his) carsTick(now);
+      if (things.flat && things.flat.k !== lookNameW) { const h = FLATHOUR[lookNameW] || FLATHOUR.HOME; things.flat.k = lookNameW; things.flat.U.hour({ amb: h.amb, sun: h.sun, night: h.night, lamps: 1 }); }
       if (things.row) { const R = things.row, k = lookNameW === 'BLUE' ? 1 : 0.3; if (R.k !== k) { R.k = k; R.U.top.value = R.top * k; for (const m of R.U.lit) m.color.copy(m.userData.full).multiplyScalar(Math.sqrt(k)); } }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);

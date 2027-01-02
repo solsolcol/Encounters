@@ -5201,18 +5201,22 @@ out.fixtureTeaching = await p.waitForFunction(() =>
 /* v34.0 (25 Dec 2026, the hundred-and-fourteenth seam) · A CHAPTER'S LAMPS ARE ITS OWN (`render.ownLamps`): a lamp another chapter's world left at the scene's top is taken out before the world of a chapter that declares
    it is built, the engine's own three let be; since 29 Dec 2026 (Chad's R345) of every chapter's, said or not; only one that says `ownLamps: false` finds the lamp where it was left */
 const ownLampsProof = await p.evaluate(() => {
-  const E = window.__enc, C = window.__CHAPTERS__.chtest, had = C.render, on = (L) => E.scene.children.includes(L), lamp = E.scene.children.find(o => o.isDirectionalLight), three = E.scene.children.filter(o => o.isLight && !o.isPointLight && !o.isSpotLight), R = {};
+  const E = window.__enc, C = window.__CHAPTERS__.chtest, had = C.render, on = (L) => E.scene.children.includes(L), lamp = E.scene.children.find(o => o.isDirectionalLight), three = E.scene.children.filter(o => o.isLight && !o.isPointLight && !o.isSpotLight && !o.userData.pad), R = {};      // (the engine's own three; the stand-ins that keep a paint's lamps at one number, all at nought, are none of them: since build 301)
   const L = lamp.clone(); L.intensity = 0.001; E.scene.add(L); R.laid = on(L) && three.length === 3;
   E.rebuildStage(); R.taken = !on(L); R.engineKept = three.every(on);
   C.render = { phoneRatio: had.phoneRatio, ownLamps: false }; E.rebuildStage(); R.saidNoKeepsIt = on(L) && three.every(on);
   C.render = { phoneRatio: had.phoneRatio }; E.rebuildStage(); R.absentTakesItToo = !on(L) && three.every(on);      // (29 Dec 2026, Chad's R345: so for every chapter)
   C.render = had; E.rebuildStage(); R.takenAgain = !on(L);
   E.rebuildStage(window.__CHAPTERS__.ch1); R.goneForAnother = !on(L) && three.every(on); E.scene.remove(L);
+  E.rebuildStage();      // (2 Jan 2027: and the test's own world put back: chapter 1's had been left standing for all that came after, and since chapter 1 has a colour of its own, its colour lay over the test's pictures: `gradeSeam` and `lifeLook` said no to a picture no player ever sees)
   /* (and the light states a device learnt while that lamp still stood in the chapter are not made again for it) */
   const KEY = 'mz.encounters.lightsets', N = '2,9,0,0,1,0,0,0', was = localStorage.getItem(KEY);
   try { const all = JSON.parse(was || '{}'); for (const k of ['chtest', 'chtest:low']) all[k] = [...(all[k] || []), N]; localStorage.setItem(KEY, JSON.stringify(all)); R.oldListPassed = !E.lightMem().includes(N); C.render = { phoneRatio: had.phoneRatio, ownLamps: false }; R.saidNoKeepsIts = E.lightMem().includes(N); } finally { C.render = had; if (was === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, was); }
   return R;
 }).catch(e => ({ threw: String(e && e.message || e) }));
+/* (2 Jan 2027: every number of the place's light that is handed to the card only when it changed IS seen to change: nudged one by one) */
+const numbersProof = await p.evaluate(() => window.__enc.placeStamp()).catch(e => ({ threw: String(e && e.message || e) }));
+K.placeNumbers = numbersProof.numbers > 30 && Array.isArray(numbersProof.deaf) && numbersProof.deaf.length === 0; if (!K.placeNumbers) console.log('the light\'s numbers the card would not be told of:', JSON.stringify(numbersProof));
 K.ownLampsSeam = Object.values(ownLampsProof).every(v => v === true); if (!K.ownLampsSeam) console.log('own lamps proof parts:', JSON.stringify(ownLampsProof));
 
 // and the world survives being swapped back to the real chapter, in place
@@ -5388,6 +5392,8 @@ await until(() => window.__enc.getState() === 'play', 120000).catch(() => {});
    error, its grain read off the picture itself (the difference between neighbouring pixels well over the ungraded picture's);
    kit.grade at once (colour taken out: the picture grey) and eased on wall time (half-way read between its ends, then home);
    kitReset putting the declaration back at once; taken away, its texture let go, nothing drawn, and the picture as it was */
+/* (2 Jan 2027: the test's own world under this and all that follows: `swapsBack` above leaves chapter 1's standing, which since build 301 wears a lighting design with a colour of its own) */
+await p.evaluate(() => window.__enc.rebuildStage()); await settle();
 K.gradeSeam = await (async () => {
   const vp = p.viewportSize();
   const grab = async () => sharp(await p.screenshot({ clip: { x: Math.round(vp.width / 2 - 160), y: Math.round(vp.height / 2 - 100), width: 320, height: 200 } })).removeAlpha().raw().toBuffer();

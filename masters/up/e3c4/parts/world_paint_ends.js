@@ -56,12 +56,12 @@
   }
   /* the blocks across from his window at night: a deep sky, three slabs of flats with their corridors lit and a few
      windows yellow, the void deck glow at their feet */
-  function makeNightBlocksT(THREE, cnv) {
+  function makeNightBlocksT(THREE, cnv, bare) {      // (bare: its sky alone)
     const [c, x] = sized(cnv, 1024, 640), r = rng(5149);
     const g = x.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, '#05070f'); g.addColorStop(0.6, '#0e1426'); g.addColorStop(1, '#1a2034');
     x.fillStyle = g; x.fillRect(0, 0, 1024, 640);
     for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(200,210,255,${(0.2 + r() * 0.4).toFixed(2)})`; x.fillRect(r() * 1024, r() * 180, 1.5, 1.5); }
-    for (const [x0, w, top] of [[40, 300, 120], [400, 260, 170], [700, 300, 90]]) {
+    for (const [x0, w, top] of bare ? [] : [[40, 300, 120], [400, 260, 170], [700, 300, 90]]) {
       x.fillStyle = '#10141c'; x.fillRect(x0, top, w, 640 - top);
       const floors = Math.floor((600 - top) / 26);
       for (let f = 0; f < floors; f++) {

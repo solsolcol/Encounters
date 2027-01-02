@@ -363,7 +363,7 @@
   "ph_deck",
   "ph_burner",
   "ph_burnday",
-  "ph_mem1", "ph_court"
+  "ph_mem1", "ph_court", "ph_own", "ph_own1", "ph_yard", "ph_yroom", "ph_e5flat"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",

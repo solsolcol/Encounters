@@ -650,7 +650,32 @@
 //@@COPY 4264-4265 :: const tint = (hex, k = 1)
 //@@COPY 4713-4762 :: /* R110 (idea 9): HIS BEDROOM DOOR'S LEAF
 //@@COPY 5016-5041 :: /* (R97, 2 Dec 2026: "When grandmaster passes the holy water
-//@@COPY 3729-4053 :: /* ================================================================ HIS HOME (the plan's 5.4)
+//@@COPY 3729-3731 :: /* ================================================================ HI
+    /* (flush() for some paints only, what is laid so far: a piece that a modelled place will stand for is merged apart from what stays) */
+    function flushOnly(parent, list) {
+      const keep = new Map(batches); batches.clear(); for (const m of list) if (keep.has(m)) { batches.set(m, keep.get(m)); keep.delete(m); }
+      flush(parent); for (const [m, b] of keep) batches.set(m, b);
+    }
+    /* HIS FLAT AS SUCH A CONDOMINIUM FLAT REALLY IS, the very model chapter 1 of this episode stands in, by morning here (2 Jan 2027, Chad's R391 and R392, R363: "even in buildings, floor, wall, environments, objects, props"). Modelled whole from photographs (masters/up/e5c1/flat/flat.py): the living room under its plaster box with the curtains drawn back to the ends of the glass, the kitchen's
+       shadow-gapped fronts, its stone top, sink, hob and hood, the glass wall on its flush track, the balcony's tiles and its glass rail between steel posts, the passage, the bedroom, and the neighbours' balconies round his. Every wall, opening, pane and counter stands where his stood; what stood for each is merged apart (hisWas), laid
+       aside, never taken out, and comes back if the file never lands. His doors, furniture, altar, bag, kettle, the oven's clock, the bathroom with its shower and the corridor stay as he gave them */
+    const HISREAL = !!(ctx.props && ctx.props.has && ctx.props.has('ph_e5flat')), hisWas = HISREAL ? new THREE.Group() : hisG; if (HISREAL) { hisWas.name = 'flatWas'; hisG.add(hisWas); }
+//@@COPY 3732-3771 :: {
+      if (HISREAL) flushOnly(hisWas, [mPorcelain, mHisWall, mHisCeil, mSlab]);
+//@@COPY 3772-3818 :: /* THE SHOWER (R103, Chad, 2 Dec 2026: "improve the shower scene to ac
+      if (HISREAL) flushOnly(hisG, [mGlassHis]);                                              // (the shower's own glass stays his)
+//@@COPY 3819-3859 :: /* the skirting */
+      if (HISREAL) flushOnly(hisWas, [mHisSkirt, mGloss, mStoneTop, mAlu, mSteelSink, mHisWall, mSlab, mGlassHis, mPorcelain]);
+//@@COPY 3860-3880 :: /* THE CORRIDOR: the carpet, its walls, the window at its end over the
+      if (HISREAL) flushOnly(hisG, [mGlassHis]);                                              // (the corridor's window stays his)
+//@@COPY 3881-3899 :: /* HIS BLOCK'S FACE round his windows (the neighbours' balconies besid
+      if (HISREAL) flushOnly(hisWas, [mSlab, mAlu, mGlassHis, mDarkRoom]);
+//@@COPY 3900-4052 :: /* R103 (Chad, 2 Dec 2026: "For the cutscene back at the player's apar
+      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { hours: true, light: ['ph_e5flata', 'ph_e5flatb'], shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
+        with: () => [hisWas], then: (g, U) => { U.hour({ amb: FLATMORNING.amb, sun: FLATMORNING.sun, night: 0, lamps: 1 }); } });
+//@@COPY 4053-4053 :: }
+    /* the morning's light in his rooms, read off his own pictures of it (docs/V35.0-STANDARD.md): he is at home in this chapter at that hour alone */
+    const FLATMORNING = { amb: [1, 1, 1], sun: 1 };
 //@@COPY 4379-4522 :: /* ---------------------------------------------- HIS HOME's things
 
     /* ================================================================ THE LOOKS of the world (the head's PRESETS, by name):

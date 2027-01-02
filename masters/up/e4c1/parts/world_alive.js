@@ -3,6 +3,7 @@
     function yardFrame(now) {
       if (worldOf(yaw.position.x) !== 'C') { yard.last = 0; return; }
       const dt = yard.last ? Math.min(0.1, Math.max(0, now - yard.last)) : 0; yard.last = now;
+      yardHour();
       const fl = kit && kit.flashNow ? kit.flashNow() : 0;
       for (const wm of yard.waterMats) {
         const U = wm.uniforms; U.uTime.value = now % 1000; U.uFlash.value = fl; U.uSkyK.value.copy(domeLive.tint);
