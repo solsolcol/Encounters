@@ -1,0 +1,15 @@
+{
+ "id": "02031305-MAIN",
+ "by": "MAIN",
+ "commit": "f2252d3168f27682eb7d93bcd939d3bf59b2698e",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "twice e3c1",
+   "run": "JSF=tools/place/twice.js NOPIC=1 JSALL=1 timeout 2400 node tools/place/see.mjs e3c1 $RUNNER_TEMP/t opening=4.7,14.4,22.5,30.8,38.0,46.3,52.8,59.6 A=4.4,15.8,22.2,25.6,30.5,38.1,47.9 B=4.0,14.7,20.8,24.2,29.1,36.7,46.5 C=4.6,16.8,23.4,26.8,31.7,39.3,49.1 D=6.1,22.2,30.2,33.6,38.5,46.1,55.9 phase:=0,1,2,3 2>&1 | grep -v CONSOLE | tail -n 80; JSF=tools/place/stands.js NOPIC=1 JSALL=1 timeout 2400 node tools/place/see.mjs e3c1 $RUNNER_TEMP/s opening=4.7,14.4,22.5,30.8,38.0,46.3,52.8,59.6 A=4.4,15.8,22.2,25.6,30.5,38.1,47.9 B=4.0,14.7,20.8,24.2,29.1,36.7,46.5 C=4.6,16.8,23.4,26.8,31.7,39.3,49.1 D=6.1,22.2,30.2,33.6,38.5,46.1,55.9 phase:=0,1,2,3 2>&1 | grep -v CONSOLE | tail -n 60; echo TWICE_EXIT 0",
+   "mins": 90,
+   "want": "build browser"
+  }
+ ]
+}
