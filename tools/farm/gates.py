@@ -2,7 +2,7 @@
 """gates.py ask [chapter ...] [--commit=<sha>] | gather <ask> <a parcel's folder> · A BUILD THAT CHANGES EVERY CHAPTER, ITS GATES ON TWENTY MACHINES AT ONCE (v35.0, 29 Dec 2026): tools/filmcheck/gate.sh makes, for every older chapter a build changes, the motion check on both frames, the inventory and his cameras, one after another:
 two hours for twenty-four chapters on the one machine that makes the build. Here each chapter's is a job of its own on the last pushed commit (every machine makes the same build, to the byte), a commit line `Gates: on the farm` tells the build's own machine to leave them, and `gather` lays their answers into the
 parcel (res/), where tools/ship.py and tools/netlifydeploy.py read them as ever: one that is missing or did not pass stops the build."""
-import glob, os, re, shutil, subprocess, sys
+import glob, hashlib, json, os, re, shutil, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); ALL = 'ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c3 e5c4'.split()
 AT = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--commit=')]; sys.argv = [a for a in sys.argv if not a.startswith('--commit=')]      # (2 Jan 2027: a build's gates run again on that very build, after the tree has gone on)
 if AT and not re.fullmatch(r'[0-9a-f]{40}', AT[0]): sys.exit('--commit= wants the whole forty letters: ' + AT[0])
@@ -24,4 +24,8 @@ if sys.argv[1] == 'gather':
     w = subprocess.run([sys.executable, '-I', 'tools/farm/farm.py', 'words', sys.argv[2]], cwd=R, capture_output=True, text=True).stdout      # (a machine that fell over leaves nothing, and nothing was taken for no fault: 1 Jan 2027)
     for c in ALL:
         if re.search(r'^== gate %s: ' % c, w, re.M): bad += ['%s-%s.txt (never came)' % (k, c) for k in ('filmcheck', 'inventory', 'his') if not os.path.exists('%s/%s-%s.txt' % (to, k, c))]
+    # (2 Jan 2027: a pass is for one build and no other: sixteen of build 310's were of the build before its last change, this said "every gate passed", and the deploy was refused an hour later. The parcel's own list of files says which build it is)
+    if os.path.exists(to + '/sha1.txt'):
+        names = hashlib.sha1('\n'.join(sorted({l.split(None, 1)[1][7:].split('/')[0] for l in open(to + '/sha1.txt').read().strip().split('\n') if l.split(None, 1)[1].startswith('assets/')})).encode()).hexdigest()      # (the folder's own list, as filmcheck.mjs and gate.py make it)
+        bad += [os.path.relpath(f, to) + ' (a pass of another build)' for f in glob.glob(to + '/passes/**/*.json', recursive=True) if json.load(open(f)).get('build') != names]
     print(n, 'files laid;', 'every gate passed' if not bad else 'NOT PASSED: ' + ' '.join(sorted(bad)))
