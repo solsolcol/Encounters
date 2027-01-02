@@ -105,7 +105,7 @@ def outside():
 
 
 # (FILL: the street lamp's own colour, thrown about the room by everything it falls on: Chad's R457, "Why zavier's room in ep 1 has surfaces that are totally black? Why is his room so dark?": no surface of it black. Held against his own pictures lamp by lamp, fourteen moments of them (lampfit.js): what lies in the dark there is his night's blue, a little under half of it blue; the street's orange stays in its bars)
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = .8; FILL = ((.042, .049, .069), 1.5); FILLTO = 'street'; OUT, KEY = 'room2', 'ph_room2'; ENV = [(.35, 1.3, .1), (.9, 1.4, HN + .8)]; ENVX = .4; LG = ['street', 'altar', 'hall', 'living']; SHARE = dict(a=(('street',), ('altar',), ('hall', 'living')), b=(('hall',), ('living',), ('street', 'altar'))); SIZES = {'room2stone.png': (1024, 1024)}
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = .8; FILL = ((.031, .038, .053), 1.5); FILLTO = 'street'; OUT, KEY = 'room2', 'ph_room2'; ENV = [(.35, 1.3, .1), (.9, 1.4, HN + .8)]; ENVX = .4; LG = ['street', 'altar', 'hall', 'living']; SHARE = dict(a=(('street',), ('altar',), ('hall', 'living')), b=(('hall',), ('living',), ('street', 'altar'))); SIZES = {'room2stone.png': (1024, 1024)}
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz))
 C = dict(play=at(.45, 1.5, .55, -.75, -.10, -1), win=at(.9, 1.4, 1.6, -.5, -.05, -1), bed=at(.6, 1.35, .3, -1, -.15, -.35), door=at(-.7, 1.45, -1.2, .6, -.02, 1), hall=at(.95, 1.5, 1.2, .25, -.05, 1), up=at(.2, .6, .9, -.1, .9, -.7), pas=at(-1.6, 1.5, HN + .7, 1, -.05, .1), alt=at(-.9, 1.4, .1, 1, .05, .55))
 C = {**C, **{k + 'W': v for k, v in C.items()}}

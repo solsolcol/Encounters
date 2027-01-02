@@ -506,7 +506,7 @@
       wallRun(D, YSHOP.x1 - 0.001, cz, -Math.PI / 2);             // the right wall, facing −x
       // a cornice where the walls meet the ceiling
       for (const [len, x, z, ry] of [[W, 0, YSHOP.z0 + 0.03, 0], [D, YSHOP.x0 + 0.03, cz, Math.PI / 2], [D, YSHOP.x1 - 0.03, cz, Math.PI / 2]]) {
-        const c = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.06), mPlaster); c.position.set(x, H - 0.035, z); c.rotation.y = ry; G.add(c);
+        const c = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, 0.06), mPlaster); c.position.set(x, H - 0.035, z); c.rotation.y = ry; c.userData.own9 = 1; G.add(c);
       }
 
       /* ---- the front: glass either side of the door on a tiled sill, a header, the door frame, the beads */
@@ -942,7 +942,7 @@
         }
         // and behind her, at the end of the counter, a low cabinet with her table lamp on it, lit (closes her corner;
         // CP5a: a lamp in an open shop is on — the shade glows, a warm pool on the cabinet and the wall)
-        solids.push(box(0.8, 0.86, 0.32, 2.0, 0.43, -4.02, mWood, G, false));
+        solids.push(box(0.8, 0.86, 0.32, 2.0, 0.43, -4.02, mWood, G, false)); solids[solids.length - 1].userData.own9 = 1;
         cyl(0.06, 0.08, 0.04, 2.1, 0.88, -4.02, mBrass, 12, G);
         cyl(0.01, 0.01, 0.3, 2.1, 1.05, -4.02, mBrass, 6, G);
         cyl(0.08, 0.14, 0.14, 2.1, 1.22, -4.02, M({ color: 0x8a3422, roughness: 0.7, side: THREE.DoubleSide, emissive: 0xff8a4a, emissiveIntensity: 0.55 }), 14, G);
@@ -1020,6 +1020,17 @@
         yLive.tube = { material: mTube };                // the stutter writes this one material: both its tubes
         const mTube2 = new THREE.MeshBasicMaterial({ color: 0xeef4ff }); mats.push(mTube2);
         yLive.tubeGlow2 = []; fitting(-6.5, mTube2, yLive.tubeGlow2); yLive.tube2 = { material: mTube2 }; }   // behind the fan
+      /* HER SHOP AS SUCH A UNIT REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454 and R457 "surfaces that are totally black"): masters/up/e3c4/shop/yin.py, on these very numbers and in these colours: waxed vinyl tiles each laid a quarter turn from the last, grooved boards under a rail, plaster rolled many times, the mall's hung ceiling in its tees, the counter of framed
+         panels, the stand, the shelf on its brackets, the chest, the front's sill and posts. Its light was followed once for each of: the tube that stutters, the other tube, all that burns red and low (the bulb over the altar, its candles, the lamp on her chest), and the grey day of the mall; each burns as its own does on that frame. What stood for all this is laid aside, never
+         taken out, and comes back if the file never lands; Chad's shelves, the altar and its cloth, the papers, the curtain, the beads, the glass and everything on the shelves stay his own */
+      { const P9 = ctx.props, K9 = 'ph_yin'; if (P9 && P9.place && P9.has && P9.has(K9)) { const YIN9 = { tube: 1, tube2: 1, red: 1, mall: 1 }, shell9 = new Set([mFloor, mPlasterR, mWoodDkR, mCeil]), wood9 = new Set([mWood, mWoodDk]), v9 = new THREE.Vector3(), b9 = new THREE.Box3(), c9 = (k) => [k, k, k];
+        P9.place(G, K9, { light: [K9 + 'a', K9 + 'b'], mix: [K9 + 'am', K9 + 'bm'], night: [K9 + 'an', K9 + 'bn'], nightTop: 0.6, shade: K9 + 's', env: K9 + 'env', hours: true, sun: [0, 1, 0], power: 0.0001, top: 1.6, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[YSHOP.x0, -0.01, YSHOP.z0], [YSHOP.x1, YSHOP.H, YSHOP.z1 + 0.2], [0, 1.4, -3.9]]],
+          with: () => { const L = []; G.updateMatrixWorld(true); for (const o of G.children) { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || walls.includes(o) || /^(place|dress|fill|props):/.test(o.name)) continue; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b9.copy(o.geometry.boundingBox).applyMatrix4(o.matrix); b9.getCenter(v9); const s9 = [b9.max.x - b9.min.x, b9.max.y - b9.min.y, b9.max.z - b9.min.z];
+              if (v9.z > 0.24 || v9.z < -8.2 || Math.abs(v9.x) > 2.6) continue; const base = o.material && (o.material.map === tCeil || shell9.has(o.material)), round = o.geometry.type === 'CylinderGeometry', wood = wood9.has(o.material);
+              const wain = wood && s9[1] < 0.1 && Math.max(s9[0], s9[2]) > 4, sill = wood && v9.z > -0.05 && v9.z < 0.22, hers = wood && !round && v9.x > 0.88 && v9.x < 1.6 && v9.z > -3.8 && v9.z < -1.4 && v9.y < 0.96, stand = wood && !round && v9.x > 1.58 && v9.z > -1.4 && v9.z < -0.28, shelf = wood && !round && v9.x > 2.1 && v9.y > 1.35 && v9.y < 1.5 && v9.z < -1.5 && v9.z > -3.8, bed = o.material === mVelvet && s9[2] > 1.8;
+              if (base || o.userData.own9 || wain || sill || hers || stand || shelf || bed || yLive.tubeGlow.includes(o) || yLive.tubeGlow2.includes(o)) L.push(o); } return L; },
+          then: (g, U) => { let was = ''; U.follow = () => { const F = YIN9, on = (L) => L.length ? L[0].material.opacity / Math.max(0.01, L[0].userData.op) : 1, a = on(yLive.tubeGlow) * F.tube, b = on(yLive.tubeGlow2) * F.tube2, r = on(yLive.redGlow) * F.red, sig = [a, b, r].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig; const P = [c9(a), c9(b), c9(r)], m = F.mall;
+            U.lamps({ pages: [P, P], back: [[0.30 * a + 0.20 * b + 0.16 * r + 0.03 * m, 0.28 * a + 0.19 * b + 0.05 * r + 0.03 * m, 0.24 * a + 0.16 * b + 0.03 * r + 0.035 * m], [0.30 * a + 0.20 * b + 0.16 * r + 0.03 * m, 0.28 * a + 0.19 * b + 0.05 * r + 0.03 * m, 0.24 * a + 0.16 * b + 0.03 * r + 0.035 * m]], lit: { tube: c9(a), tube2: c9(b), red: c9(r), mall: c9(m) } }); U.hour({ amb: [1, 1, 1], sun: 0, night: m }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
       // an old ceiling fan over the back of the shop, turning slowly; the cold (CP5) slows it to a stop
       { const fan = new THREE.Group(); fan.position.set(0.2, H, -5.7); G.add(fan);
         cyl(0.012, 0.012, 0.32, 0, -0.16, 0, mBrass, 8, fan);

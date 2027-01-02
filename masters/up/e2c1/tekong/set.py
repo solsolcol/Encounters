@@ -41,6 +41,8 @@ def run(g):
                 if d.get('lg'): [setattr(n.inputs[1], 'default_value', d.get('lamp', d.get('glow', 1)) if on(d, l) else 0) for n in m.node_tree.nodes if n.type == 'EMISSION']
             only = g.get('ONLYIN', {}); [setattr(o, 'hide_render', only.get(k, l) != l) for k, o in O.items()]; print('LAMP', l, flush=True)
             bake(S, G + 'bake/' + OUT + '-', {k + '.' + l: o for k, o in O.items() if only.get(k, l) == l}, spp=int(os.environ.get('N', 48)), sun_spp=1, sun=SUN, power=POW, size=S.size)
+            import numpy as np9; best9 = max(float(np9.percentile(np9.load(G + 'bake/' + OUT + '-' + k + '.' + l + '.npz')['all'].max(2).astype(float), 99.9)) for k in O if only.get(k, l) == l)      # (2 Jan 2027: A LAMP THAT LIGHTS NOTHING STOPS THE RUN. The army washroom's tube had been shut inside a copy of his own batten; each page had its other lamps, so nothing was wholly black, and the room stood dark in the game)
+            if best9 < 2e-3 and not os.environ.get('BLACKOK'): raise SystemExit('LAMP ' + l + ' LIGHTS NOTHING (%.5f at its brightest): is it shut in something that stands for its own fitting?' % best9)
     elif what == 'bake': bake(S, G + 'bake/' + OUT + '-', {(k + 'n' if NI else k): v for k, v in O.items()}, spp=int(os.environ.get('N', 48)), sun_spp=0 if NI and g.get('MOON') else int(os.environ.get('NS', 32)), sun=SUN, power=POW, size=S.size)
     if what == 'out':
         VS = []; lean = lambda im, k: im.resize((g['LEAN'][k],) * 2, Image.BOX) if k in g.get('LEAN', {}) else im      # (LEAN: {'an': 1024}: a page of soft light needs no 2048 points a side, and a phone holds each at twenty megabytes)
