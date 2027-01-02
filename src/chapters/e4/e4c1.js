@@ -1799,7 +1799,7 @@
         wash.position.set(0, 1.35, z0 + 0.01); room.wash = wash;
       }
       /* THE MODELLED ROOM: two lights worked out by themselves, the tube's (the day's picture) and the candles' (the night's); roomFrame says how much of each there is, at every moment of the storm */
-      if (ctx.props && ctx.props.place) ctx.props.place(R, 'ph_sam', { light: ['ph_sama'], night: ['ph_saman'], top: 2.2, nightTop: 2.2, nightTint: [0.76, 1, 1.1], shade: 'ph_sams', env: 'ph_samenv', sun: [0, 1, 0], power: 0.0001, gain: 1, film: 1.25, lamp: 1, fog: false, who: 0.62, boxes: [[[x0, 0, z0], [x1, H, z1], [0, 1.3, 0.2]]], with: () => [was], then: (g, U) => { room.u9 = U; U.follow = roomHour9; } });
+      if (ctx.props && ctx.props.place) ctx.props.place(R, 'ph_sam', { back: 0.5, paints: { tabd: [1.14, 0.53, 0.31], tabb: [1.14, 0.53, 0.31] }      /* (the low table is his dark red-brown wood by candle light too: R360) */, light: ['ph_sama'], night: ['ph_saman'], top: 2.2, nightTop: 2.2, nightTint: [0.76, 1, 1.1], shade: 'ph_sams', env: 'ph_samenv', sun: [0, 1, 0], power: 0.0001, gain: 1, film: 1.25, lamp: 1, fog: false, who: 0.62, boxes: [[[x0, 0, z0], [x1, H, z1], [0, 1.3, 0.2]]], with: () => [was], then: (g, U) => { room.u9 = U; U.follow = roomHour9; } });
     }
 
     /* ITS HOUR, asked once his lamps stand for this picture (the engine's U.follow): the tube's light follows the chapter's own sky light, in its colour and its strength (the room, the power cut, the lightning, the hush: look.js), and flickers and dies with the tube; the candles' burns with the candles, and alone when the tube is out */

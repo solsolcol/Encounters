@@ -4120,8 +4120,8 @@
         for (const x of CORRBAR.xs) pool(x, 0.006, zc, 1.35, 0.16, CORRBAR.light, 0.16, { parent: hisG, look: 'corr' });
       }
       flush(hisG);
-      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { light: ['ph_e5flata', 'ph_e5flatb'], night: ['ph_e5flatan', 'ph_e5flatbn'], nightTop: 2.0, shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
-        with: () => [hisWas]      /* (his sun's long gold patches on the floor at dawn stay: laid aside with the rest, the morning of his endings had gone grey; found beside his own, 2 Jan 2027, R360) */, then: (g, U) => { things.flat = { U, k: '' }; } });
+      if (HISREAL && ctx.props && ctx.props.place) ctx.props.place(hisG, 'ph_e5flat', { paints: { wall: [0.88, 0.86, 0.84], ceil: 0.62, box: 0.55, btile: 1.4, splash: 1.4, cab: 1.22 }      /* (paint by paint from his own pictures of these rooms: tools/place/paintfit.py, R360) */, light: ['ph_e5flata', 'ph_e5flatb'], night: ['ph_e5flatan', 'ph_e5flatbn'], nightTop: 2.0, shade: 'ph_e5flats', env: 'ph_e5flatenv', sun: [1.6, 1, 3], warm: [1, 0.8, 0.55], gain: 1, power: 4.45, top: 3.4, film: 1.25, who: 0.62, lamp: 1, fog: false,
+        with: () => [hisWas]      /* (his sun's long gold patches on the floor at dawn stay: laid aside with the rest, the morning of his endings had gone grey; found beside his own, 2 Jan 2027, R360) */, then: (g, U) => { things.flat = { U, k: '', tile: null }; g.traverse(q => { if (q.isMesh && q.name === 'place:tile' && !things.flat.tile) things.flat.tile = { m: q.material, c: q.material.color.clone() }; }); } });
     }
     /* how much of the sky's light and of the sun his rooms have at each of his hours: 11:52 pm and three in the morning by a high moon through the glass (sheets of their own, with the frames' shadows in them) and a little of the city's glow, ten past seven by the low sun (read off his own pictures, docs/V35.0-STANDARD.md) */
     const FLATHOUR = { HOME: { amb: [0.115, 0.125, 0.15], sun: 0, night: 1.2 }, NIGHT: { amb: [0.07, 0.076, 0.096], sun: 0, night: 1.35 }, DAWN: { amb: [1.5, 1.46, 1.42], sun: 1.15, night: 0 } };
@@ -5165,7 +5165,7 @@
       const his = _camW.x > 100;
       hisSideG.visible = hisG.visible = cityG.visible = his; herSideG.visible = streetG.visible = herFlatG.visible = herThingsG.visible = frontWallG.visible = !his;
       if (his) carsTick(now);
-      if (things.flat && things.flat.k !== lookNameW) { const h = FLATHOUR[lookNameW] || FLATHOUR.HOME; things.flat.k = lookNameW; things.flat.U.hour({ amb: h.amb, sun: h.sun, night: h.night, lamps: 1 }); }
+      if (things.flat && things.flat.k !== lookNameW) { const h = FLATHOUR[lookNameW] || FLATHOUR.HOME; things.flat.k = lookNameW; things.flat.U.hour({ amb: h.amb, sun: h.sun, night: h.night, lamps: 1 }); const T9 = things.flat.tile, d9 = lookNameW === 'DAWN'; if (T9) T9.m.color.setRGB(T9.c.r * (d9 ? 0.78 : 1), T9.c.g * (d9 ? 0.70 : 1), T9.c.b * (d9 ? 0.44 : 1)); }      /* (at dawn his floor is gold, not white: the tiles under his sun's patches a little warmer and a little darker then) */
       if (things.row) { const R = things.row, k = lookNameW === 'BLUE' ? 1 : 0.3; if (R.k !== k) { R.k = k; R.U.top.value = R.top * k; for (const m of R.U.lit) m.color.copy(m.userData.full).multiplyScalar(Math.sqrt(k)); } }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);

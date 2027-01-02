@@ -316,7 +316,7 @@
       /* THE ROAD OUTSIDE THE GATE (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R344, R346 "where it is very plain and flat and empty"): whoever turned round inside the gate saw this one brown strip on a bare plain. Modelled whole from photographs of a southern temple's road (masters/up/e3c1/road/road.py): the concrete before the wall with its alms
          stall and its breakfast cart, red and white kerbs, two rows of shophouses, a garden wall of pierced blocks and the old house behind it, poles and bundled wires, a cross street, the town's hills in the haze. Nothing stands before the gate, so that his walk in is shot as he shot it. His strip is laid aside when it lands, and is drawn if it never does */
       const PR = ctx.props; if (PR && PR.place && PR.has && PR.has('ph_wroad')) { ROADOUT.on = true;
-        PR.place(world, 'ph_wroad', { light: ['ph_wroada', 'ph_wroadb'], shade: 'ph_wroads', env: 'ph_wroadenv', ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => [road] });
+        PR.place(world, 'ph_wroad', { paints: { apron: [0.88, 0.62, 0.42], slab: [1.1, 0.82, 0.56] }      /* (the ground before his gate is brown: brought to his own pictures, R360) */, light: ['ph_wroada', 'ph_wroadb'], shade: 'ph_wroads', env: 'ph_wroadenv', ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => [road] });
         for (const T of ROAD_THINGS) { const q = PR.dress(world, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) PR.stood(m, { sun: ROADLIT.sun, gain: ROADLIT.gain, power: ROADLIT.power, warm: ROADLIT.warm, film: ROADLIT.film, env: 'ph_wroadenv', up: T[6], low: T[7], vis: T[8] }); }); } }
     }
 

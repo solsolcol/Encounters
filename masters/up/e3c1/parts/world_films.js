@@ -269,7 +269,7 @@
           const page = (w, hh) => { const c = document.createElement('canvas'); c.width = w; c.height = hh; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; madeTex.push(t); return { c, t }; };
           const pages = [page(1024, 576), page(1024, 576)], two = new THREE.Group(); two.visible = false; two.userData.stay = 1; offM.add(two);
           [[0.318, 1.122, 1.192, 2.737], [1.015, 1.122, 1.242, -2.843]].forEach(([mx, my, mz, ry], i) => { const sc = fplane(0.655, 0.3684, 0, 0, 0, basic({ map: pages[i].t }), two); sc.position.set(mx + Math.sin(ry) * 0.0122, my, mz + Math.cos(ry) * 0.0122); sc.rotation.set(0, ry, 0); });
-          ctx.props.place(offM, 'ph_off', { light: ['ph_offa', 'ph_offb'], shade: 'ph_offs', env: 'ph_offenv', film: 1.25, shine: 2, sun: [0, 1, 0], gain: 1.7, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => [...offM.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), offOld, city2], then: () => { two.visible = true; root.userData.code.pages = pages; offM.userData.again = 1; } });
+          ctx.props.place(offM, 'ph_off', { paints: { ceil: [0.80, 1.05, 1.6], floor: [0.76, 0.82, 0.54] }      /* (his office at night: a blue-white ceiling over a yellow wood floor: R360) */, light: ['ph_offa', 'ph_offb'], shade: 'ph_offs', env: 'ph_offenv', film: 1.25, shine: 2, sun: [0, 1, 0], gain: 1.7, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => [...offM.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), offOld, city2], then: () => { two.visible = true; root.userData.code.pages = pages; offM.userData.again = 1; } });
         }
       }
 

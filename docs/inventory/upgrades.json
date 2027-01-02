@@ -2,7 +2,9 @@
  "why": [
   "2027-01-01T19:34 the list as it stands on 1 January 2027, build 309, before the speed work goes out",
   "2027-01-01T22:13 the Golden Mile's opening written again as a played scene (his R433 to R438): eighteen shots, a hall, two people who look at him on the bus, chairs; the passing cars' and his bus's wheels turn",
-  "2027-01-01T22:38 the Golden Mile's opening written again as a played scene (his R433 to R438); the bus's tyres and rims, the temple porch's rosettes, turned the right way out"
+  "2027-01-01T22:38 the Golden Mile's opening written again as a played scene (his R433 to R438); the bus's tyres and rims, the temple porch's rosettes, turned the right way out",
+  "2027-01-02T08:40 build 311: the boy's flat (ch4, ch5), the cookhouse (e2c2), the ajahn's room, his own colours turned back film by film; nothing taken away",
+  "2027-01-02T09:10 build 311: the boy's flat (ch4, ch5), the cookhouse (e2c2), the ajahn's room, his own colours turned back lamp by lamp and paint by paint; nothing taken away"
  ],
  "engine": {
   "ambient occlusion on every thing (29 and 31 Dec)": 1,
@@ -303,6 +305,7 @@
     "ph_rug": 1,
     "ph_scroll": 1,
     "ph_calendar": 1,
+    "ph_flat4": 1,
     "ph_clock": 1,
     "ph_mem1": 1,
     "ph_mem1a": 1,
@@ -379,7 +382,8 @@
    "models": {
     "e1mum": 1,
     "e1mumn": 1,
-    "e1mumhf": 2
+    "e1mumhf": 2,
+    "ph_flat4": 1
    },
    "laid": {
     "ph_chinese_console_table": 1,
@@ -441,7 +445,8 @@
     "film_ch5": 1,
     "film_ch5_0": 1,
     "fine_ch5": 1,
-    "place_ch5": 1
+    "place_ch5": 1,
+    "shine_ch5": 1
    },
    "faces": {
     "e1mumhf": 1
@@ -583,7 +588,8 @@
     "ph_electric_stove": 1,
     "ph_fire_alarm": 1,
     "ph_plastic_broom": 1,
-    "ph_drinkwater": 1
+    "ph_drinkwater": 1,
+    "ph_cook": 1
    },
    "laid": {
     "ph_waterdisp_far": 2,
@@ -835,6 +841,11 @@
   },
   "e3c1": {
    "models": {
+    "ph_wroad": 2,
+    "ph_wroada": 1,
+    "ph_wroadb": 1,
+    "ph_wroads": 1,
+    "ph_wroadenv": 2,
     "ph_off": 1,
     "ph_offa": 1,
     "ph_offb": 1,
@@ -844,7 +855,17 @@
     "ph_bizaa": 1,
     "ph_bizab": 1,
     "ph_bizas": 1,
-    "ph_bizaenv": 1
+    "ph_bizaenv": 1,
+    "ph_scooter": 9,
+    "ph_palmpot": 8,
+    "ph_foldtable": 1,
+    "ph_monobloc": 3,
+    "ph_gascyl": 1,
+    "ph_plchair": 1,
+    "ph_coconut": 4,
+    "ph_carvan": 1,
+    "ph_carsedan": 1,
+    "ph_carhatch": 1
    },
    "laid": {},
    "materials": {
@@ -1190,6 +1211,18 @@
   "e3c4": {
    "models": {
     "ownerhf": 2,
+    "ph_cht": 3,
+    "ph_chta": 1,
+    "ph_chtb": 1,
+    "ph_chtan": 1,
+    "ph_chtbn": 1,
+    "ph_chts": 1,
+    "ph_chtenv": 2,
+    "ph_potted_plant_02": 1,
+    "ph_potted_plant_04": 1,
+    "ph_potted_plant_01": 1,
+    "ph_e5blk": 1,
+    "ph_hisr4": 2,
     "ph_off": 1,
     "ph_offa": 1,
     "ph_offb": 1,
@@ -1366,6 +1399,11 @@
   "e3c5": {
    "models": {
     "ownerhf": 2,
+    "ph_hisrm": 2,
+    "ph_hiscor": 2,
+    "ph_hiscora": 1,
+    "ph_hiscors": 1,
+    "ph_hiscorenv": 1,
     "ph_gmev": 1
    },
    "laid": {
@@ -1493,7 +1531,22 @@
   },
   "e4c1": {
    "models": {
-    "ponghf": 2
+    "ponghf": 2,
+    "ph_sam": 1,
+    "ph_sama": 1,
+    "ph_saman": 1,
+    "ph_sams": 1,
+    "ph_samenv": 1,
+    "ph_yard": 1,
+    "ph_yarda": 1,
+    "ph_yardb": 1,
+    "ph_yards": 1,
+    "ph_yardenv": 1,
+    "ph_yroom": 1,
+    "ph_yrooma": 1,
+    "ph_yrooms": 1,
+    "ph_yroomenv": 1,
+    "ph_own1": 1
    },
    "laid": {},
    "materials": {
@@ -1627,7 +1680,8 @@
     "film_e4c1_4": 1,
     "film_e4c1_6": 1,
     "fine_e4c1": 1,
-    "place_e4c1": 1
+    "place_e4c1": 1,
+    "shine_e4c1": 1
    },
    "faces": {
     "ponghf": 1
@@ -1636,7 +1690,8 @@
   "e4c2": {
    "models": {
     "lersichinhf": 2,
-    "ponghf": 2
+    "ponghf": 2,
+    "ph_own": 1
    },
    "laid": {},
    "materials": {
@@ -1692,7 +1747,8 @@
     "film_e4c2_0_1": 1,
     "film_e4c2_0_2": 1,
     "fine_e4c2": 1,
-    "place_e4c2": 1
+    "place_e4c2": 1,
+    "shine_e4c2": 1
    },
    "faces": {
     "lersichinhf": 1,
@@ -1790,7 +1846,8 @@
     "film_e4c3_2": 1,
     "film_e4c3_3": 1,
     "fine_e4c3": 1,
-    "place_e4c3": 1
+    "place_e4c3": 1,
+    "shine_e4c3": 1
    },
    "faces": {
     "phohf": 1
@@ -1852,7 +1909,8 @@
     "film_e4c4_0": 1,
     "film_e4c4_0_1": 1,
     "fine_e4c4": 1,
-    "place_e4c4": 1
+    "place_e4c4": 1,
+    "shine_e4c4": 1
    },
    "faces": {
     "p44ravihf": 1,
@@ -1871,6 +1929,10 @@
     "ph_condobn": 1,
     "ph_condos": 1,
     "ph_condoenv": 1,
+    "ph_room3": 2,
+    "ph_room3a": 1,
+    "ph_room3s": 1,
+    "ph_room3env": 1,
     "ph_linen": 1
    },
    "laid": {
@@ -1936,7 +1998,8 @@
     "film_e4c5_2": 1,
     "film_e4c5_3": 1,
     "fine_e4c5": 1,
-    "place_e4c5": 1
+    "place_e4c5": 1,
+    "shine_e4c5": 1
    },
    "faces": {
     "phohf": 1
@@ -1951,7 +2014,17 @@
     "ph_rowa": 1,
     "ph_rowb": 1,
     "ph_rows": 1,
-    "ph_rowenv": 1
+    "ph_rowenv": 1,
+    "ph_e5flat": 2,
+    "ph_e5flata": 1,
+    "ph_e5flatb": 1,
+    "ph_e5flatan": 1,
+    "ph_e5flatbn": 1,
+    "ph_e5flats": 1,
+    "ph_e5flatenv": 1,
+    "ph_e5blk": 2,
+    "ph_e5blkn": 2,
+    "ph_e5win": 2
    },
    "laid": {
     "ph_hanging_picture_frame_02": 3,
@@ -2280,7 +2353,12 @@
     "p4ravihf": 2,
     "p4malahf": 2,
     "p55zavn": 1,
-    "p52darrenhf": 1
+    "p52darrenhf": 1,
+    "ph_e5flat": 2,
+    "ph_e5flata": 1,
+    "ph_e5flatb": 1,
+    "ph_e5flats": 1,
+    "ph_e5flatenv": 1
    },
    "laid": {
     "ph_hanging_picture_frame_02": 2,

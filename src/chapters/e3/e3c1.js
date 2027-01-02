@@ -554,7 +554,7 @@
       /* THE ROAD OUTSIDE THE GATE (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R344, R346 "where it is very plain and flat and empty"): whoever turned round inside the gate saw this one brown strip on a bare plain. Modelled whole from photographs of a southern temple's road (masters/up/e3c1/road/road.py): the concrete before the wall with its alms
          stall and its breakfast cart, red and white kerbs, two rows of shophouses, a garden wall of pierced blocks and the old house behind it, poles and bundled wires, a cross street, the town's hills in the haze. Nothing stands before the gate, so that his walk in is shot as he shot it. His strip is laid aside when it lands, and is drawn if it never does */
       const PR = ctx.props; if (PR && PR.place && PR.has && PR.has('ph_wroad')) { ROADOUT.on = true;
-        PR.place(world, 'ph_wroad', { light: ['ph_wroada', 'ph_wroadb'], shade: 'ph_wroads', env: 'ph_wroadenv', ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => [road] });
+        PR.place(world, 'ph_wroad', { paints: { apron: [0.88, 0.62, 0.42], slab: [1.1, 0.82, 0.56] }      /* (the ground before his gate is brown: brought to his own pictures, R360) */, light: ['ph_wroada', 'ph_wroadb'], shade: 'ph_wroads', env: 'ph_wroadenv', ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => [road] });
         for (const T of ROAD_THINGS) { const q = PR.dress(world, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) PR.stood(m, { sun: ROADLIT.sun, gain: ROADLIT.gain, power: ROADLIT.power, warm: ROADLIT.warm, film: ROADLIT.film, env: 'ph_wroadenv', up: T[6], low: T[7], vis: T[8] }); }); } }
     }
 
@@ -4433,7 +4433,7 @@
           const page = (w, hh) => { const c = document.createElement('canvas'); c.width = w; c.height = hh; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; madeTex.push(t); return { c, t }; };
           const pages = [page(1024, 576), page(1024, 576)], two = new THREE.Group(); two.visible = false; two.userData.stay = 1; offM.add(two);
           [[0.318, 1.122, 1.192, 2.737], [1.015, 1.122, 1.242, -2.843]].forEach(([mx, my, mz, ry], i) => { const sc = fplane(0.655, 0.3684, 0, 0, 0, basic({ map: pages[i].t }), two); sc.position.set(mx + Math.sin(ry) * 0.0122, my, mz + Math.cos(ry) * 0.0122); sc.rotation.set(0, ry, 0); });
-          ctx.props.place(offM, 'ph_off', { light: ['ph_offa', 'ph_offb'], shade: 'ph_offs', env: 'ph_offenv', film: 1.25, shine: 2, sun: [0, 1, 0], gain: 1.7, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => [...offM.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), offOld, city2], then: () => { two.visible = true; root.userData.code.pages = pages; offM.userData.again = 1; } });
+          ctx.props.place(offM, 'ph_off', { paints: { ceil: [0.80, 1.05, 1.6], floor: [0.76, 0.82, 0.54] }      /* (his office at night: a blue-white ceiling over a yellow wood floor: R360) */, light: ['ph_offa', 'ph_offb'], shade: 'ph_offs', env: 'ph_offenv', film: 1.25, shine: 2, sun: [0, 1, 0], gain: 1.7, power: 0.0001, top: 2.4, lamp: 1, fog: false, with: () => [...offM.children.filter(o => !o.userData.stay && !/^place:/.test(o.name)), offOld, city2], then: () => { two.visible = true; root.userData.code.pages = pages; offM.userData.again = 1; } });
         }
       }
 

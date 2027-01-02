@@ -9,6 +9,7 @@ def cr(a, b): return float(a[0] * b[1] - a[1] * b[0])
 def unit(v): v = A(v, float); return v / (np.linalg.norm(v) or 1)
 TRACE = bool(os.environ.get('TRACE'))
 FULL = 110.0      # (points a metre, the finest a place's light is laid)
+LIPS_OLD = __import__('os').environ.get('LIPS') == 'old'      # (only for tools/stage/lips.py: a place as its model stands today)
 class Set:
     def __init__(s, mats, dens=14.0, cut=26.0):
         s.M = mats; s.C = []; s.dens = dens; s.cut = cut; s.page = 0; s.lm = 1.0; s.things = []; s.lamps = []
@@ -33,9 +34,10 @@ class Set:
                 k = [(i / I, j / J), ((i + 1) / I, j / J), ((i + 1) / I, (j + 1) / J), (i / I, (j + 1) / J)]
                 s.chart(m, [at(*x) for x in k], [(0, 1, 2, 3)], [(x[0] * w, x[1] * h) for x in k], nn, None if U is None else [tu(*x) for x in k])
     def box(s, m, x0, x1, y0, y1, z0, z1, f='fbudlr', b=0.0, mats=None):
-        """faces: f toward the viewer, b away, u up, d down, l, r. b: a cut edge, metres. mats: another paint for a face"""
+        """faces: f toward the viewer, b away, u up, d down, l, r. b: a cut edge, metres. mats: another paint for a face. AN EDGE IS CUT ONLY BETWEEN TWO FACES THAT ARE DRAWN (2 Jan 2027): a side stops short of its edge to leave room for the cut, and where the face beyond it is not drawn (a post standing on a floor, a slab under its planks, a case against a wall) nothing was
+        laid in that room: a slit as wide as the cut, and the floor beyond was seen through the post. There the side runs on to its full edge (tools/stage/lips.py closed them in the models already lit)"""
         x0, x1 = min(x0, x1), max(x0, x1); y0, y1 = min(y0, y1), max(y0, y1); z0, z1 = min(z0, z1), max(z0, z1); g = lambda k: (mats or {}).get(k, m)
-        X0, X1, Y0, Y1, Z0, Z1 = x0 + b, x1 - b, y0 + b, y1 - b, z0 + b, z1 - b
+        B = lambda k: b if k in f or LIPS_OLD else 0.0; X0, X1, Y0, Y1, Z0, Z1 = x0 + B('l'), x1 - B('r'), y0 + B('d'), y1 - B('u'), z0 + B('b'), z1 - B('f')
         if 'f' in f: s.q(g('f'), (X0, Y0, z1), (X1, Y0, z1), (X1, Y1, z1), (X0, Y1, z1))
         if 'b' in f: s.q(g('b'), (X1, Y0, z0), (X0, Y0, z0), (X0, Y1, z0), (X1, Y1, z0))
         if 'u' in f: s.q(g('u'), (X0, y1, Z1), (X1, y1, Z1), (X1, y1, Z0), (X0, y1, Z0))
