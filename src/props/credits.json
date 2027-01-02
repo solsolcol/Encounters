@@ -392,7 +392,7 @@
   "ph_deck",
   "ph_burner",
   "ph_burnday",
-  "ph_mem1", "ph_court", "ph_own", "ph_own1", "ph_yard", "ph_yroom", "ph_e5flat", "ph_hisrm", "ph_hisr4"
+  "ph_mem1", "ph_court", "ph_own", "ph_own1", "ph_yard", "ph_yroom", "ph_e5flat", "ph_hisrm", "ph_hisr4", "ph_cht"
  ],
  "polyhaven": [
   "ph_alarm_clock_01",

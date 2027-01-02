@@ -1077,7 +1077,7 @@
       const K = 'ph_hisrm', all = (c) => ['a', 'b'].map(q => K + q + c);
       P.place(worldR, K, { light: all(''), mix: all('m'), shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[ROOM.x0, -0.01, ROOM.z0], [ROOM.x1, ROOM.H, ROOM.z1], [0.35, 1.25, 0.25]]], with: () => was, then: (g, U) => {
         roomLive.ceilGlow.length = 0;
-        roomLive.real = (k) => { const S = k.sky || ROOMSKY.NIGHT, d = [1, 0.79, 0.62].map(v => v * k.lamp * ROOMK.desk), c = [1, 0.97, 0.9].map(v => v * k.ceil * ROOMK.ceil), pg = [d, S, c], lum = (S[0] + S[1] + S[2]) / 3 * 0.25 + k.lamp * 0.10 + k.ceil * 0.35;
+        roomLive.real = (k) => { const S = k.sky || ROOMSKY.NIGHT, d = [1, 0.79, 0.62].map(v => v * k.lamp * ROOMK.desk), c = [1, 0.97, 0.9].map((v, i) => v * k.ceil * ROOMK.ceil + S[i] * 0.07), pg = [d, S, c], lum = (S[0] + S[1] + S[2]) / 3 * 0.25 + k.lamp * 0.10 + k.ceil * 0.35;
           U.lamps({ pages: [pg, pg], back: [[lum + S[0] * 0.1, lum + S[1] * 0.1, lum + S[2] * 0.1]], lit: { desk: Math.max(0.02, k.lamp), ceil: Math.max(0.02, k.ceil) } }); };
         roomLive.real(roomLive.lookK); roomLive.realU = U; } });
     }

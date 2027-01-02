@@ -220,7 +220,7 @@
       const P = ctx.props; if (!P || !P.place || !(P.has && P.has('ph_hisr4'))) return;
       const K = 'ph_hisr4', all = (c) => ['a', 'b'].map(q => K + q + c), SKY = [2.2, 2.3, 2.85], DESK = [0.155, 0.122, 0.096];      // (worked out from his own pictures of this film, moment by moment: tools/place/hourfit.js; the lamp a little stronger than they ask, the sky as much less)
       P.place(eRoom, K, { light: all(''), mix: all('m'), shade: K + 's', env: K + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.4, film: 1.25, who: 0.62, lamp: 1, boxes: [[[-1.6, -0.01, -1.8], [1.6, 2.7, 1.8], [0.35, 1.25, 0.25]]], with: () => was, then: (g, U) => {
-        let on = -1; roomLive.real = (k) => { if (k === on) return; on = k; const pg = [DESK.map(v => v * k), SKY, [0, 0, 0]], lum = (SKY[0] + SKY[1] + SKY[2]) / 3 * 0.25 + k * 0.10;
+        let on = -1; roomLive.real = (k) => { if (k === on) return; on = k; const pg = [DESK.map(v => v * k), SKY, SKY.map(v => v * 0.07)], lum = (SKY[0] + SKY[1] + SKY[2]) / 3 * 0.25 + k * 0.10;
           U.lamps({ pages: [pg, pg], back: [[lum + SKY[0] * 0.1, lum + SKY[1] * 0.1, lum + SKY[2] * 0.1]], lit: { desk: Math.max(0.02, k), ceil: 0.02 } }); };
         roomLive.real(roomLive.lampK == null ? 1 : roomLive.lampK); roomLive.realU = U; } });
     }
@@ -366,7 +366,7 @@
     const eMix = (a, b, k) => a + angTo(a, b) * k;
     function eDay(p) { if (endLive.day !== p && kit) { endLive.day = p; kit.daylight(p, 0); } streetHour(); }
     /* (the modelled street at his hours: how much of the afternoon lies on it, of what colour, whether its sun stands, how far its lamps and windows burn; read beside his own pictures of each) */
-    function streetHour() { const U = tLive.street9; if (!U || !U.hour) return; const d = endLive.day, H9 = d === T_DUSK ? { amb: [0.34, 0.29, 0.36], sun: 0, night: 0.85 * Math.max(0.35, streetK), sky: [0.20, 0.17, 0.24], lit: 0.5 } : d === T_EVE ? { amb: [0.11, 0.13, 0.24], sun: 0, night: Math.max(0.2, streetK), sky: [0.06, 0.07, 0.13], lit: 0.75 } : { amb: [1, 1, 1], sun: 1, night: 0, sky: [0.86, 0.82, 0.74], lit: 0 }, key = H9.amb.join() + H9.night.toFixed(2); if (tLive.hour9 === key) return; tLive.hour9 = key; U.hour({ amb: H9.amb, sun: H9.sun, night: H9.night });
+    function streetHour() { const U = tLive.street9; if (!U || !U.hour) return; const d = endLive.day, H9 = d === T_DUSK ? { amb: [0.34, 0.29, 0.36], sun: 0, night: 0.85 * Math.max(0.35, streetK), sky: [0.20, 0.17, 0.24], lit: 0.5 } : d === T_EVE ? { amb: [0.11, 0.13, 0.24], sun: 0, night: Math.max(0.2, streetK), sky: [0.06, 0.07, 0.13], lit: 0.75 } : { amb: [1, 1, 1], sun: 1, night: 0, sky: [0.86, 0.82, 0.74], lit: 0 }, key = H9.amb.join() + H9.night.toFixed(2); if (tLive.hour9 === key) return; tLive.hour9 = key; U.hour({ amb: H9.amb, sun: H9.sun, night: H9.night }); for (const [u, up, low] of tLive.cars9 || []) { const A9 = H9.amb, n = H9.night; u.up.value.set(up.x * A9[0] + 0.05 * n, up.y * A9[1] + 0.047 * n, up.z * A9[2] + 0.04 * n); u.low.value.set(low.x * A9[0] + 0.03 * n, low.y * A9[1] + 0.027 * n, low.z * A9[2] + 0.022 * n); u.vis.value = H9.sun; }      /* (the parked cars with it) */
       if (tLive.blocks9) tLive.blocks9.hour({ sky: H9.sky, lamps: H9.lit * 0.9, lit: H9.lit * 0.3, rooms: H9.lit, glass: H9.sky.map(v => v * 0.4) }); }
     function eLens(f) { if (Math.abs(camera.fov - f) > 1e-3) { camera.fov = f; camera.updateProjectionMatrix(); } }
     // where the camera is looking, for a thing put in front of it

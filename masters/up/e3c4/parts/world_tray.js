@@ -735,7 +735,7 @@
           streetHour(); } });
         if (PR.dress && (tLive.pots || []).length) PR.dress(SG, tLive.pots.map((q, i) => [['ph_potted_plant_02', 'ph_potted_plant_04', 'ph_potted_plant_01'][i % 3], q.x, q.z > 9 ? 0.15 : 0, q.z, i * 2.1, { h: [0.86, 0.62, 1.0][i % 3] }]));      // (in the pots' own places)
       }
-      function realCar(car, i) { const PR = ctx.props; if (!PR || !PR.dress || !(PR.has && PR.has('ph_cht'))) return; const f = 'ph_car' + ['sedan', 'mpv', 'hatch', 'compact', 'suv', 'van', 'wagon'][i % 7], q = PR.dress(car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(Q => { const L = (Q || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) PR.stood(m, { sun: [-3, 6, 8], gain: 0.8, env: 'ph_chtenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); PR.aside([car]); }); }
+      function realCar(car, i) { const PR = ctx.props; if (!PR || !PR.dress || !(PR.has && PR.has('ph_cht'))) return; const f = 'ph_car' + ['sedan', 'mpv', 'hatch', 'compact', 'suv', 'van', 'wagon'][i % 7], q = PR.dress(car, [[f, 0, 0, 0, 0, { soft: false }]]); if (q) q.then(Q => { const L = (Q || []).flat().filter(Boolean); if (!L.length) return; for (const m of L) { const u = PR.stood(m, { sun: [-3, 6, 8], gain: 0.8, env: 'ph_chtenv', up: [0.62, 0.66, 0.72], low: [0.24, 0.24, 0.25], vis: 1 }); if (u) (tLive.cars9 = tLive.cars9 || []).push([u, u.up.value.clone(), u.low.value.clone()]); } PR.aside([car]); tLive.hour9 = ''; streetHour(); }); }
       buildStreetT();
       // (v22.3, L4-3: the street's own pots inside the way's reach have their column too — one stood at x 3.55 with none)
       for (const p of tLive.pots || []) if (Math.abs(p.x) < 4.3 && p.z > 0 && p.z < TWAY.z1) solidOnly(0.44, 1.0, 0.44, p.x, 0.5, p.z);

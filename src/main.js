@@ -955,6 +955,9 @@ function restFor(ch) { const r = ch && ch.render ? ch.render.restHidden : null; 
    NEVER ASKED, and so always drawn: what says it must not be left out (frustumCulled off, a body apart), what draws or asks something of its own as it is drawn (its own onBeforeRender), what moves its own points in a shader of its own or on the page. Only in a frame of a film or of play: everything drawn under a curtain, to be made ready,
    is drawn whole. A group given 0 holds no light. What is left out shows not one point: the chapter that declares it proves it (tools/gpu/unseen.mjs with PROVE=2, whole, both screens). `?opt=onlySeen:0` sends everything. Absent, nothing is asked. `seeFor` is a pure function the fixture proves */
 let seeing = false;
+/* (2 Jan 2027, Chad's R402 "it is very laggy on phones", R404 "not even in the slightest", R405) THE SAME QUESTION IN THE OLDER CHAPTERS, OF THINGS ALONE: in the chapters of src/chapters (main.js LOOK24) whatever three itself would draw is asked a second time by its own box, and a long place by its stretches (src/props/baked.mjs): a row of houses, a road, a wall that stands beside or behind the picture is not
+   sent. Nobody's body is ever asked (`people`), nor through which opening a thing is seen: that is the finale's own word. Nothing that is left out has a point in the picture: proved by the card itself in every one of the twenty-four (tools/gpu/unseen.mjs, PROVE). `?opt=seeThings:0`: as it was */
+const thingsSeen = () => !seeing && OPT.seeThings && !!LOOK24[CH_KEY];
 function seeFor(ch) { return !!(ch && ch.render && ch.render.onlySeen === true); }
 function restFrame() { resting = OPT.restHidden && (restHid === true || (OPT.restAll && restHid === null)) && (state === 'play' || state === 'cine'); restDeep = 0; }
 function applyRender() {
@@ -1465,7 +1468,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { readAside: true, picsAhead: true, poseSeen: true, onlySeen: true, nearFirst: true, restHidden: true, restAll: true, progFirst: true, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, picTwins: false, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, askStates: true, padLights: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
+const OPT = { readAside: true, picsAhead: true, poseSeen: true, onlySeen: true, seeThings: true, nearFirst: true, restHidden: true, restAll: true, progFirst: true, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, picTwins: false, gradeLean: true, depthLod: true, depthLists: true, depthFar: true, preroll: true, streak: true, askAhead: true, askStates: true, padLights: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, film: null };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -2294,7 +2297,7 @@ function cullSpheres(cam, shadowFrame, frustum) {
 /* v35.0 (seam 119, `onlySeen`, above) */
 THREE.Object3D.prototype.encPart = null;
 const see = (() => {
-  const F = new Float64Array(20), REACH = 0.5, has = Object.prototype.hasOwnProperty, c = new THREE.Vector3(), S = { turn: 0, asked: 0, left: 0 };
+  const F = new Float64Array(20), REACH = 0.5, has = Object.prototype.hasOwnProperty, c = new THREE.Vector3(), S = { turn: 0, asked: 0, left: 0, people: true };
   /* wholly on the far side of one of these planes? a box; or every bone of a body and its reach */
   const boxOut = (A, q) => { for (let i = 0; i < A.length; i += 4) { const a = A[i], b = A[i + 1], d = A[i + 2]; if (a * q.x + b * q.y + d * q.z + A[i + 3] + Math.abs(a) * q.hx + Math.abs(b) * q.hy + Math.abs(d) * q.hz < 0) return true; } return false; };
   const bodyOut = (A, B, r) => { for (let i = 0; i < A.length; i += 4) { const a = A[i], b = A[i + 1], d = A[i + 2], k = A[i + 3] + r; let all = true; for (let j = 0; j < B.length; j++) { if (!B[j]) continue; const e = B[j].matrixWorld.elements; if (a * e[12] + b * e[13] + d * e[14] + k >= 0) { all = false; break; } } if (all) return true; } return false; };
@@ -2333,7 +2336,7 @@ const see = (() => {
     const out = (P, i) => { for (let j = 0; j < P.length; j += 4) if (P[j] * q.s[i] + P[j + 1] * q.s[i + 1] + P[j + 2] * q.s[i + 2] + P[j + 3] + q.s[i + 3] < 0) return true; return false; };
     for (let i = 0; i < n * 4; i += 4) { if (!Number.isFinite(q.s[i])) return true; if (out(F, i)) continue; if (part === null) return true; for (const p of part) if (!out(p, i)) return true; } return n === 0; };
   S.may = (o, part) => {
-    S.asked++; S.range = null; if (o.encEach === true) { if (eachSeen(o, part)) return true; S.left++; return false; }
+    S.asked++; S.range = null; if (S.people === false && o.isSkinnedMesh) return true; if (o.encEach === true) { if (eachSeen(o, part)) return true; S.left++; return false; }
     if (o.isSkinnedMesh) {
       const sk = o.skeleton, r = o.encReach === undefined ? REACH : o.encReach; if (!(r >= 0) || !sk || o.bindMode === 'detached') return true;
       let s = sk.__see; if (s === undefined) s = sk.__see = { turn: -1, part: null, r: 0, on: true };
@@ -13019,7 +13022,7 @@ function kitWarm(o = {}) {
   const tw = o.word === false ? 0 : setTimeout(() => { shown = true; worldWord(true); }, 450);
   try { shadowCasterSync(); } catch {}
   return warmWorld([]).catch(() => {}).then(() => {
-    if (seeing) try { see.ready(scene); } catch {}
+    if (seeing || thingsSeen()) try { see.ready(scene); } catch {}
     try { picsFree(); } catch {}                 // v26.11: and the page's copy of each picture now on the chip let go
     clearTimeout(tw); if (shown) worldWord(false);
     return performance.now() - t0;
@@ -15181,7 +15184,7 @@ const PLACE = ownDice(placeLib)(THREE, { phase: () => kitPhase, sight: () => vis
 const HAND = ownDice(handLib)(THREE, { bytes: (a) => assetBytes(a), has: (a) => HOSTED && !!ASSET_MAP[a], beside: loadBeside, off: /[?&]opt=[^&]*place:0/.test(location.search) });
 /* v35.0 · THE HUNDRED-AND-TWENTY-EIGHTH SEAM, `ctx.props` (Chad's R307 and R308, 28 Dec 2026): a window, a door, a fan, a locker that a chapter had drawn of plain boxes is drawn by one made properly, in the same box, said in one line (src/props/index.mjs). A chapter that says nothing is as it was; `?opt=props:0`: every chapter is */
 const SKYV = new THREE.Vector3();
-const PROPS = ownDice(propsLib)(THREE, { scene, low: LOW, gl: renderer, whole: () => sphereCullAll(true), pic: (k) => loadBeside(k, ownPicture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
+const PROPS = ownDice(propsLib)(THREE, { scene, low: LOW, gl: renderer, cells: cellsOf, whole: () => sphereCullAll(true), pic: (k) => loadBeside(k, ownPicture(k)), has: (a) => HOSTED && !!ASSET_MAP[a], off: /[?&]opt=[^&]*props:0/.test(location.search), load: (k) => loadBeside(k, assetBytes(k).then(B => new Promise((ok, no) => new GLTFLoaderMO().parse(B, '', g => { rescueTextures(g, B); ok(g.scene); }, no)))) });
 placeNow = () => PLACE.told.at;
 const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
@@ -25175,7 +25178,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
       if (warmedAt >= 0 && loadSeq === warmedAt) { if (packsIn) return lift(); LOADBAR.got(1); setTimeout(gate, 60); return; }   // warmed, and nothing new since: up, once the sounds are in too
       warming = true; LOADBAR.step(0);
       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
-      warmWorld(items).then(() => { if (seeing) try { see.ready(scene); } catch {} try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+      warmWorld(items).then(() => { if (seeing || thingsSeen()) try { see.ready(scene); } catch {} try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
       return;
     }
     /* v15.3 (Chad: "The loading text should always appear and be present
@@ -26946,7 +26949,7 @@ function tick(now = 0) {
   if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
   /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
   if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
-  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 119): a frame of the game itself; whatever is drawn to be made ready is drawn whole
+  see.people = seeing; renderer.encSee = (seeing || thingsSeen()) && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 119): a frame of the game itself; whatever is drawn to be made ready is drawn whole
   try {
   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
   if (visGo) {
@@ -27509,7 +27512,7 @@ window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBo
                  get renderer() { return renderer; }, get scene() { return scene; },
                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
-                 farFor, frontFor, restFor, seeFor, seeThrough, cellsOf, see, seeing: () => seeing, resting: () => resting,
+                 farFor, frontFor, restFor, seeFor, seeThrough, cellsOf, see, seeing: () => seeing, thingsSeen, resting: () => resting,
                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
                  opt: OPT, newLoader: () => new GLTFLoaderMO(), cullInstances: (sh) => cullInstances(camera, !!sh), cullBySphere, cullTurns, get camera() { return camera; }, shadowCasterSync,
                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
