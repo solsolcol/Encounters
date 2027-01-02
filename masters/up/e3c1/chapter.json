@@ -12,6 +12,7 @@
   "play.js",
   "world_films.js",
   "world_paint.js",
+  "road_things.js",
   "films.js",
   "endings.js",
   "tail.js"
@@ -27,6 +28,7 @@
   "world_paint.js": "  /* ============================================================= textures",
   "films.js": "  /* ============================================================== THE FILM",
   "endings.js": "  /* ============================================================ THE ENDINGS",
-  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c1 = Object.assign(DATA, {"
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e3c1 = Object.assign(DATA, {",
+  "road_things.js": "  /* (made by masters/up/e3c1/road/road.py `out`"
  }
 }

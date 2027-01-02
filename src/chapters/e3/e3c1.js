@@ -237,6 +237,8 @@
   const smooth = k => k * k * (3 - 2 * k);
 
   function build(ctx) {
+    /* (the road outside the gate: how its light is laid: the chapter's own dawn, its sun's way and colour) */
+    const ROADLIT = { sun: [16, 6.5, 18], warm: [1, 0.72, 0.46], gain: 1, power: 1.5, top: 1.9, film: 1.25 }, ROADOUT = { on: false }, INHOUSE = (x, z) => ROADOUT.on && z > 21 && ((x < 7 && x > -19 && z > 24) || (x > 5 && x < 31 && z < 67) || z > 64);
     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, plantTrees,
             assetBytes, rescueTextures, redoShadows, cnv, makeHellNote, makeGrass, makeSoftDot,
             getState, startDecision, worldSfx, soundOff, warmSounds, HEAD_RE } = ctx;
@@ -549,6 +551,11 @@
       // the road outside the gate, where the film walks in
       const road = new THREE.Mesh(new THREE.PlaneGeometry(10, 60), new THREE.MeshStandardMaterial({ color: 0x8a7e6c, roughness: 1 }));
       road.rotation.x = -Math.PI / 2; road.position.set(0, 0.003, 45); road.receiveShadow = true; world.add(road);
+      /* THE ROAD OUTSIDE THE GATE (2 Jan 2027, Chad's R391 "I still dont see a big enough visual upgrade you promised", R344, R346 "where it is very plain and flat and empty"): whoever turned round inside the gate saw this one brown strip on a bare plain. Modelled whole from photographs of a southern temple's road (masters/up/e3c1/road/road.py): the concrete before the wall with its alms
+         stall and its breakfast cart, red and white kerbs, two rows of shophouses, a garden wall of pierced blocks and the old house behind it, poles and bundled wires, a cross street, the town's hills in the haze. Nothing stands before the gate, so that his walk in is shot as he shot it. His strip is laid aside when it lands, and is drawn if it never does */
+      const PR = ctx.props; if (PR && PR.place && PR.has && PR.has('ph_wroad')) { ROADOUT.on = true;
+        PR.place(world, 'ph_wroad', { light: ['ph_wroada', 'ph_wroadb'], shade: 'ph_wroads', env: 'ph_wroadenv', ...ROADLIT, lamp: 1, fog: true, who: 0.6, with: () => [road] });
+        for (const T of ROAD_THINGS) { const q = PR.dress(world, [[T[0], T[1], T[2], T[3], T[4], { ...T[5], soft: false }]]); if (q) q.then(R => { for (const m of (R || []).flat()) if (m) PR.stood(m, { sun: ROADLIT.sun, gain: ROADLIT.gain, power: ROADLIT.power, warm: ROADLIT.warm, film: ROADLIT.film, env: 'ph_wroadenv', up: T[6], low: T[7], vis: T[8] }); }); } }
     }
 
     /* ------------------------------------------------------ the compound wall
@@ -2199,7 +2206,8 @@
         if (Math.abs(x) < 7 && z > 14) continue;                     // keep the road and the film's walk-in clear
         if (x > -16 && x < 22.5 && z > -24.5 && z < 16) continue;    // v16.9: not inside the compound (its north wall moved back 10.5 m)
         if (Math.hypot(x - CHEDI.x, z - CHEDI.z) < 9) continue;      // v16.4: nothing grows against the chedi
-        spots.push({ x, z, h: 8.5 * (0.8 + hash(i, 17) * 0.6) });
+        const out = INHOUSE(x, z);      // (2 Jan 2027: a town stands there now: a tree that would grow through a roof stands beside the rows, none the fewer)
+        spots.push({ x: out ? (x < 0 ? -21 - hash(i, 23) * 9 : 28 + hash(i, 23) * 8) : x, z: out ? 20 + hash(i, 29) * 40 : z, h: 8.5 * (0.8 + hash(i, 17) * 0.6) });
       }
       /* the bodhi's crown — `always`: on a phone the stand is thinned to 45 %
          and the bodhi went with it, leaving a planter of cloths round nothing
@@ -5908,6 +5916,37 @@ vec3 frameCol(float d, vec2 q, float w){ float t = d / w;
     return done(THREE, c, false);
   }
 
+  /* (made by masters/up/e3c1/road/road.py `out`: what others modelled, where each stands outside the gate, and the light of its spot: [file, x, y, z, turn, size, light from above, from below, how much sun]) */
+  const ROAD_THINGS = [["ph_scooter", -5.0, 0.15, 31.0, 1.466, {"h": 1.08}, [0.2, 0.203, 0.245], [0.09, 0.091, 0.11], 0.0],
+    ["ph_scooter", -5.05, 0.15, 32.1, 1.606, {"h": 1.08}, [0.184, 0.188, 0.228], [0.083, 0.085, 0.103], 0.0],
+    ["ph_scooter", -4.95, 0.15, 33.2, 1.536, {"h": 1.08}, [0.217, 0.22, 0.265], [0.098, 0.099, 0.119], 0.0],
+    ["ph_scooter", -5.05, 0.15, 38.9, 1.658, {"h": 1.08}, [0.189, 0.188, 0.224], [0.085, 0.085, 0.101], 0.0],
+    ["ph_scooter", -5.0, 0.15, 40.0, 1.501, {"h": 1.08}, [0.208, 0.208, 0.248], [0.094, 0.094, 0.112], 0.0],
+    ["ph_scooter", -10.2, 0.014, 20.6, 2.793, {"h": 1.08}, [0.378, 0.4, 0.502], [0.17, 0.18, 0.226], 0.19],
+    ["ph_scooter", 7.3, 0.014, 16.5, 0.07, {"h": 1.08}, [0.322, 0.309, 0.357], [0.145, 0.139, 0.161], 0.05],
+    ["ph_scooter", 8.3, 0.014, 16.45, -0.105, {"h": 1.08}, [0.272, 0.261, 0.3], [0.123, 0.118, 0.135], 0.03],
+    ["ph_scooter", 9.25, 0.014, 16.5, 0.052, {"h": 1.08}, [0.329, 0.32, 0.377], [0.148, 0.144, 0.169], 0.0],
+    ["ph_palmpot", 3.95, 0.014, 16.1, 0.0, {"h": 1.45}, [0.292, 0.284, 0.324], [0.132, 0.128, 0.146], 0.48],
+    ["ph_palmpot", -3.95, 0.014, 16.1, 1.222, {"h": 1.5}, [0.287, 0.278, 0.316], [0.129, 0.125, 0.142], 0.83],
+    ["ph_palmpot", 5.75, 0.15, 26.3, 0.349, {"h": 1.25}, [0.39, 0.401, 0.499], [0.176, 0.18, 0.225], 0.02],
+    ["ph_palmpot", 5.8, 0.15, 28.3, 2.269, {"h": 1.05}, [0.399, 0.411, 0.51], [0.179, 0.185, 0.229], 0.43],
+    ["ph_palmpot", 5.75, 0.15, 33.0, 3.491, {"h": 1.35}, [0.404, 0.416, 0.515], [0.182, 0.187, 0.232], 0.0],
+    ["ph_palmpot", 5.8, 0.15, 35.6, 5.236, {"h": 1.0}, [0.392, 0.403, 0.499], [0.176, 0.181, 0.225], 0.0],
+    ["ph_palmpot", 5.75, 0.15, 38.6, 0.873, {"h": 1.2}, [0.384, 0.392, 0.481], [0.173, 0.176, 0.216], 0.0],
+    ["ph_palmpot", -5.9, 0.15, 30.1, 0.175, {"h": 1.1}, [0.114, 0.115, 0.139], [0.051, 0.052, 0.062], 0.0],
+    ["ph_foldtable", -13.6, 0.014, 20.5, 0.105, {"h": 0.74}, [0.346, 0.368, 0.472], [0.156, 0.166, 0.212], 0.0],
+    ["ph_monobloc", -14.5, 0.014, 20.3, 1.466, {"h": 0.82}, [0.416, 0.444, 0.567], [0.187, 0.2, 0.255], 0.0],
+    ["ph_monobloc", -12.7, 0.014, 20.6, -1.676, {"h": 0.82}, [0.363, 0.382, 0.48], [0.163, 0.172, 0.216], 0.0],
+    ["ph_monobloc", -13.5, 0.014, 21.3, 3.211, {"h": 0.82}, [0.352, 0.381, 0.488], [0.158, 0.172, 0.22], 0.0],
+    ["ph_gascyl", -10.85, 0.014, 17.1, 0.4, {"h": 0.72}, [0.257, 0.245, 0.28], [0.116, 0.11, 0.126], 0.59],
+    ["ph_plchair", -7.2, 0.014, 16.9, 0.14, {"h": 0.8}, [0.222, 0.211, 0.238], [0.1, 0.095, 0.107], 0.07],
+    ["ph_coconut", 13.2, 0.0, 25.2, 0.349, {"h": 7.6}, [0.365, 0.379, 0.472], [0.164, 0.17, 0.213], 0.0],
+    ["ph_coconut", 23.5, 0.0, 24.6, 2.443, {"h": 8.8}, [0.293, 0.306, 0.385], [0.132, 0.138, 0.173], 0.13],
+    ["ph_coconut", 20.4, 0.0, 38.4, 4.538, {"h": 8.2}, [0.362, 0.355, 0.421], [0.163, 0.16, 0.189], 0.94],
+    ["ph_coconut", -19.0, 0.0, 23.6, 1.396, {"h": 9.0}, [0.404, 0.433, 0.56], [0.182, 0.195, 0.252], 0.0],
+    ["ph_carvan", 13.6, 0.014, 18.6, 1.588, {"h": 1.9}, [0.262, 0.264, 0.322], [0.118, 0.119, 0.145], 0.0],
+    ["ph_carsedan", 2.55, 0.014, 48.0, 3.142, {"h": 1.45}, [0.226, 0.224, 0.263], [0.102, 0.101, 0.118], 0.0],
+    ["ph_carhatch", -2.5, 0.014, 57.5, 0.017, {"h": 1.45}, [0.162, 0.161, 0.19], [0.073, 0.073, 0.085], 0.0]];
   /* ============================================================== THE FILM
      ~62 s, his own voice over five memories and then the wat: the camp gate
      the day he left NS, the office at night, the warehouse of his own boxes,

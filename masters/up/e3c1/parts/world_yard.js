@@ -756,7 +756,8 @@
         if (Math.abs(x) < 7 && z > 14) continue;                     // keep the road and the film's walk-in clear
         if (x > -16 && x < 22.5 && z > -24.5 && z < 16) continue;    // v16.9: not inside the compound (its north wall moved back 10.5 m)
         if (Math.hypot(x - CHEDI.x, z - CHEDI.z) < 9) continue;      // v16.4: nothing grows against the chedi
-        spots.push({ x, z, h: 8.5 * (0.8 + hash(i, 17) * 0.6) });
+        const out = INHOUSE(x, z);      // (2 Jan 2027: a town stands there now: a tree that would grow through a roof stands beside the rows, none the fewer)
+        spots.push({ x: out ? (x < 0 ? -21 - hash(i, 23) * 9 : 28 + hash(i, 23) * 8) : x, z: out ? 20 + hash(i, 29) * 40 : z, h: 8.5 * (0.8 + hash(i, 17) * 0.6) });
       }
       /* the bodhi's crown — `always`: on a phone the stand is thinned to 45 %
          and the bodhi went with it, leaving a planter of cloths round nothing
