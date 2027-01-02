@@ -1,0 +1,56 @@
+{
+ "id": "02145830-MAIN",
+ "by": "MAIN",
+ "commit": "9da39d3390736c9b6b5dc787914b98bdf5154335",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "census ch2",
+   "run": "bash tools/place/censusfarm.sh ch2",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census e2c1",
+   "run": "bash tools/place/censusfarm.sh e2c1",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census e2c2",
+   "run": "bash tools/place/censusfarm.sh e2c2",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census e3c1",
+   "run": "bash tools/place/censusfarm.sh e3c1",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census e3c4",
+   "run": "bash tools/place/censusfarm.sh e3c4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census e4c4",
+   "run": "bash tools/place/censusfarm.sh e4c4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census e4c5",
+   "run": "bash tools/place/censusfarm.sh e4c5",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census e5c2",
+   "run": "bash tools/place/censusfarm.sh e5c2",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
