@@ -1,7 +1,7 @@
 """kit.py · A PLACE MODELLED FROM PHOTOGRAPHS (29 Dec 2026, Chad's R320, R321, R323, R328): the pieces a set is built of in Blender's module, in the GAME's own metres and axes (x right, y up, z toward the viewer),
 so a number read off his film is a number here. Every flat face is a chart of its own: its paint is laid in metres, its worked-out light in a second set of coordinates packed here. A set's script (masters/up/<ch>/<set>/set.py) builds, this lays it out,
 looks at it through his own cameras (look), works out the light (bake) and writes it for the game (out). Run: /home/user/bpyenv/bin/python <set.py> look|bake|out ..."""
-import bpy, math, json, os, sys, time, numpy as np
+import bpy, math, json, os, re, sys, time, numpy as np
 from mathutils import Matrix, Vector
 from mathutils.geometry import tessellate_polygon
 A = np.asarray
@@ -451,6 +451,57 @@ def round_look(out, eye, w=512, n=48, exposure=-.7):
     try: c.data.panorama_type = 'EQUIRECTANGULAR'
     except Exception: c.data.cycles.panorama_type = 'EQUIRECTANGULAR'
     c.location = (eye[0], -eye[2], eye[1]); c.rotation_euler = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_euler(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; r.resolution_x = w; r.resolution_y = w // 2; sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = exposure; r.image_settings.file_format = 'PNG'; r.filepath = out; bpy.ops.render.render(write_still=True); print('ENV', out, flush=True)
+SURL = [0, .256, .416, .553, .676, .790, .898, 1.0]      # (how rough each of the eight rounds is: lod = 7 * rough ** 1.43, src/props/baked.mjs says the same)
+def surround(out, eyes, w=512, n=96):
+    """WHAT A SURFACE GIVES BACK (2 Jan 2027, Chad's R454: "There is no proper physical based rendering in our game"). All that is seen from a spot, laid out flat, WITH ITS LAMPS AS STRONG AS THEY ARE (round_look keeps a picture of them, white at the most: a lamp in a floor was no brighter than the ceiling round it), and the same seven times over, each as a rougher surface gives it back (GGX, as the paint's own light is), so a tile, a varnished board and a wall each look up the one that is theirs. Kept as the logarithm of the light, 15 stops in a byte; two rooms one over the other at every size"""
+    from PIL import Image; W = []
+    for m in bpy.data.materials:      # (a day beyond a door is given for the light it sends in, many times what one sees of it: in a floor it stands as it is seen, twice as bright as a white wall, or the floor is a white sheet)
+        if m.name.startswith('mat:day') and m.use_nodes: [setattr(n.inputs[1], 'default_value', min(n.inputs[1].default_value, 2.2)) for n in m.node_tree.nodes if n.type == 'EMISSION']
+    for i, eye in enumerate(eyes):
+        sc = bpy.context.scene; c = bpy.data.objects.new('camx%d' % i, bpy.data.cameras.new('camx%d' % i)); sc.collection.objects.link(c); sc.camera = c; c.data.type = 'PANO'
+        try: c.data.panorama_type = 'EQUIRECTANGULAR'
+        except Exception: c.data.cycles.panorama_type = 'EQUIRECTANGULAR'
+        c.location = (eye[0], -eye[2], eye[1]); c.rotation_euler = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_euler(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; r.resolution_x = w; r.resolution_y = w // 2; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '32'; f = out[:-5] + '-%d.exr' % i; r.filepath = f; bpy.ops.render.render(write_still=True)
+        m = bpy.data.images.load(f); a = np.empty(m.size[0] * m.size[1] * 4, np.float32); m.pixels.foreach_get(a); a = a.reshape(m.size[1], m.size[0], 4)[::-1, :, :3]; bpy.data.images.remove(m); os.remove(f); W.append(rounds(np.clip(a, 0, 64), w)); print('ROUND', i, 'middle %.3f' % float(W[-1][-1].mean()), 'brightest %.1f' % float(a.max()), flush=True)
+    sheet_rounds(out, W, w)
+def sheet_rounds(out, W, w=512):
+    from PIL import Image; H = w // 2 * len(W); im = np.zeros((H + H // 2, w, 3), np.float32); x = y = 0
+    for k in range(8):
+        h = (w >> k) // 2
+        for j, R in enumerate(W): im[y + j * h:y + j * h + h, x:x + (w >> k)] = R[k]
+        if k == 0: y = H
+        else: x += w >> k
+    e = np.clip((np.log2(np.maximum(im, 2 ** -9)) + 9) / 15, 0, 1); Image.fromarray((e * 255 + .5).astype(np.uint8), 'RGB').save(out, quality=92, method=6); print('SURROUND', out, os.path.getsize(out) // 1024, 'KB', flush=True)
+def rounds(a, w=512, M=160):
+    """the eight of them, each from the sharpest: M looks a point, spread as GGX spreads them, each into a softened copy as wide as the look stands for"""
+    def half(q): return (q[::2, ::2] + q[1::2, ::2] + q[::2, 1::2] + q[1::2, 1::2]) / 4
+    src = [a]; R = [a]
+    while src[-1].shape[0] > 2: src.append(half(src[-1]))
+    def look(q, d):
+        h, v = q.shape[:2]; x = (np.arctan2(d[..., 2], d[..., 0]) / (2 * math.pi) + .5) * v - .5; y = (.5 - np.arcsin(np.clip(d[..., 1], -1, 1)) / math.pi) * h - .5; x0 = np.floor(x).astype(int); y0 = np.floor(y).astype(int); fx = (x - x0)[..., None]; fy = (y - y0)[..., None]; g = lambda i, j: q[np.clip(j, 0, h - 1), i % v]
+        return (g(x0, y0) * (1 - fx) + g(x0 + 1, y0) * fx) * (1 - fy) + (g(x0, y0 + 1) * (1 - fx) + g(x0 + 1, y0 + 1) * fx) * fy
+    for k in range(1, 8):
+        v = w >> k; h = v // 2; al = SURL[k] ** 2; ph = ((np.arange(v) + .5) / v - .5) * 2 * math.pi; th = (.5 - (np.arange(h) + .5) / h) * math.pi; ct = np.cos(th)[:, None]; N = np.stack([ct * np.cos(ph)[None], np.broadcast_to(np.sin(th)[:, None], (h, v)), ct * np.sin(ph)[None]], -1); up = np.where(np.abs(N[..., 1:2]) < .9, np.array([0., 1, 0]), np.array([1., 0, 0])); T = np.cross(up, N); T /= np.linalg.norm(T, axis=-1, keepdims=True); B = np.cross(N, T); S = np.zeros((h, v, 3)); ws = 0
+        for i in range(M):
+            u = (i + .5) / M; g = i * .6180339887 % 1; c2 = (1 - u) / (1 + (al * al - 1) * u); ch = math.sqrt(c2); sh = math.sqrt(max(0, 1 - c2)); nl = 2 * ch * ch - 1
+            if nl <= 0: continue
+            D = al * al / (math.pi * ((c2 * (al * al - 1) + 1) ** 2)); lod = max(0, .5 * math.log2(max(1e-6, (1 / (M * D / 4)) / (4 * math.pi / (a.shape[0] * a.shape[1]))) ) + .5); H = T * (sh * math.cos(2 * math.pi * g)) + B * (sh * math.sin(2 * math.pi * g)) + N * ch; L = 2 * ch * H - N; S += look(src[min(len(src) - 1, int(round(lod)))], L) * nl; ws += nl
+        R.append((S / ws).astype(np.float32))
+    return R
+SURFJ = None
+def surf_of(d, tex):
+    """a paint's skin: [sheet, its points a picture of the paint's own (or a metre, `bx`), how strong its relief], and the tiles of a tiled one. src/props/baked.mjs: pb, sf, su, bk, bx, ce"""
+    global SURFJ
+    if SURFJ is None: q = '/home/user/Encounters/tools/stage/surfaces.json'; SURFJ = json.load(open(q)) if os.path.exists(q) else {'base': {}, 'cells': {}}
+    e = {}; ro = float(d.get('rough', .8)); me = float(d.get('metal', 0)); k = tex[5:] if tex else None; B = SURFJ['base']
+    if d.get('kind') == 'glass': ro = .05
+    e['pb'] = [round(min(1, max(.04, ro)), 3), round(me if me > .3 else 0, 2)]
+    if d.get('kind') in ('pane', 'glass') or d.get('cut'): return e
+    if k and k in B and k not in ('metal', 'paint', 'wall', 'wood'): e.update(sf='ph_sf' + k, su=1, bk=round(float(d.get('bump', 1)) * .9, 2))
+    elif d.get('uv') != 'cell' or not tex:      # (no picture, or one that says nothing of its finish: the finish of its kind, half a metre a picture, laid by where the thing stands)
+        f = d.get('fin') or ('metal' if me > .3 else 'wood' if d.get('wood') else 'wall' if ro > .55 else 'paint'); e.update(sf='ph_sf' + f, su=2, bx=1, bk={'metal': .10, 'wood': .35, 'wall': .8, 'paint': .35}[f])
+    if k in SURFJ.get('cells', {}): c = SURFJ['cells'][k]; e['ce'] = [c[0], c[1], d.get('lean', .010 if ro < .5 else .006), d.get('tone', .07)]
+    return e
 def notes(M, out, sizes={}):
     """the set's sheets and the notes of its paints, as the game reads them (src/props/baked.mjs)"""
     from PIL import Image; AS = '/home/user/Encounters/assets/'; done = {}
@@ -476,5 +527,6 @@ def notes(M, out, sizes={}):
         elif d.get('metal', 0) > .3: e.update(shine=1, f0=.30, lod=3, env=1.2, pow=30)
         elif d.get('rough', 1) < .5 and not d.get('unlit'): e.update(shine=1, f0=.04, lod=3 if d['rough'] > .3 else 1.5, env=1, pow=24 if d['rough'] > .3 else 90)
         e.update({q_: d[w_] for q_, w_ in (('f0', 'f0'), ('lod', 'lod'), ('env', 'envk'), ('pow', 'powk')) if w_ in d})      # (a metal or a glass that says for itself how it gives the room back)
+        if not d.get('unlit'): e.update(surf_of({'metal': .8, **d} if re.match(r'(alu|steel|inox|chrome|brass|iron|nickel)\d*$', k) and 'metal' not in d else d, e.get('tex')))
         T[k] = e
     json.dump(T, open(out, 'w')); print('sheets', len(done), sum(os.path.getsize(AS + n + '.webp') for n in done.values()) // 1024, 'KB')

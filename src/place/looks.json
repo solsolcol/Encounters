@@ -504,7 +504,8 @@
   "key": 0.55,
   "who": 0.7,
   "curve": 1,
-  "keep": 0.797
+  "keep": 0.797,
+  "polish": 0.2
  },
  "e4c2": {
   "name": "lobby",
@@ -540,7 +541,8 @@
   "key": 0.3,
   "who": 0.68,
   "curve": 1,
-  "keep": 0.904
+  "keep": 0.904,
+  "polish": 0.12
  },
  "e4c4": {
   "name": "room",

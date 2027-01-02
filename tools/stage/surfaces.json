@@ -1,0 +1,98 @@
+{
+"base": {
+"ajtile": 0.22,
+"ceil60": 0.9,
+"gtile": 0.17,
+"metal": 0.4,
+"mosaic": 0.3,
+"osterr": 0.2,
+"ostile": 0.16,
+"paint": 0.4,
+"rowfloor": 0.42,
+"stile": 0.14,
+"wall": 0.6,
+"wood": 0.4
+},
+"cells": {
+"ajtile": [
+2,
+2
+],
+"brownfloortiles": [
+7,
+7
+],
+"concretepavement": [
+6,
+6
+],
+"concretetilefacade": [
+6,
+6
+],
+"granitetile03": [
+3,
+2
+],
+"greytiles": [
+4,
+4
+],
+"gtile": [
+4,
+4
+],
+"longwhitetiles": [
+32,
+10
+],
+"mosaic": [
+12,
+12
+],
+"osterr": [
+2,
+2
+],
+"ostile": [
+2,
+2
+],
+"rectangularfacadetiles": [
+40,
+13
+],
+"rectangularfacadetiles02": [
+21,
+42
+],
+"rectangularpaving": [
+10,
+5
+],
+"redbrickpavers": [
+36,
+36
+],
+"rowfloor": [
+4,
+4
+],
+"rubbertiles": [
+4,
+8
+],
+"squarebrickpaving": [
+20,
+20
+],
+"stile": [
+2,
+2
+],
+"tile30": [
+8,
+8
+]
+}
+}
