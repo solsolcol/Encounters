@@ -1,0 +1,15 @@
+{
+ "id": "02161511-MAIN",
+ "by": "MAIN",
+ "commit": "b06f13730d4871261a696f8fca8fa67991aa5066",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "holes e2c5",
+   "run": "bash tools/place/holesfarm.sh e2c5",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
