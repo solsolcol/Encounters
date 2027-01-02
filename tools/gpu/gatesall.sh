@@ -1,0 +1,17 @@
+#!/bin/bash
+# gatesall.sh <commit> <name> ["<chapters>"] · THE GATES OF EVERY CHAPTER ON ONE BUILD, ON THE RENTED CARD'S MACHINE (2 Jan 2027: sixteen chapters in ten minutes; the free machines need most of an hour). The build in dist/ here must be that commit's own (built after the save, nothing changed since): it is laid
+# in a folder of its own on the card, and the tools and papers of that very commit beside it; then tools/filmcheck/gate.sh, five chapters at once, each its motion check on a desktop and a phone, its inventory and his cameras. Comes home to /tmp/<name>/ (every run's words, passes/), and says who did not pass.
+# Nothing here decides anything: a red one is mended and asked again; the parcel holds every paper, green or red.      [LANES=5] bash tools/gpu/gatesall.sh <sha> g311
+cd "$(git rev-parse --show-toplevel)" || exit 1; C=$1 N=$2 W=${POD_HOME:-/tmp/claude-0/s/917798009212/scratchpad}; P="timeout 60 python3 -I tools/gpu/pod.py"; CH=${3:-ch1 ch2 ch3 ch4 ch5 e2c1 e2c2 e2c3 e2c4 e2c5 e3c1 e3c2 e3c3 e3c4 e3c5 e4c1 e4c2 e4c3 e4c4 e4c5 e5c1 e5c2 e5c3 e5c4 e5c5}
+git cat-file -e "$C^{commit}" || exit 1; [ -d dist ] || { echo "no build in dist/"; exit 1; }
+PODD=/root/s$N bash tools/gpu/poddist.sh 2>&1 | tail -1 | cut -c1-120
+git diff --quiet "$C" -- src tools masters docs/inventory docs/lens *.mjs || { echo "the tree here is not that commit's"; exit 1; }
+git ls-tree -r --name-only "$C" | grep -E '^(src|tools|docs|ghost|hdb)/|^[^/]+$|^masters/[^/]+/(assemble\.py|parts/)|^masters/up/.*\.(js|py|json)$|^masters/v34\.0/faces/[^/]*\.json$' | grep -v "^assets/" > "$W/w$N.lst"; tar czf "$W/w$N.tgz" --ignore-failed-read -T "$W/w$N.lst" 2> /dev/null; echo "the tree: $(wc -l < "$W/w$N.lst") files, $(stat -c %s "$W/w$N.tgz") bytes"      # (of the masters only the parts a chapter is made of: the gates read those); $P put "$W/w$N.tgz" /root/w$N.tgz | tail -1 | cut -c1-60
+cat > /tmp/$N.sh <<EOS
+rm -rf /root/w$N /root/$N; mkdir -p /root/w$N /root/$N; tar xzf /root/w$N.tgz -C /root/w$N; cd /root/w$N; [ -e node_modules ] || ln -s /root/enc/node_modules node_modules; [ -e assets ] || ln -s /root/enc/assets assets; git init -q; . /root/env.sh; export ENC_DIST=/root/s$N
+echo "$CH" | tr ' ' '\n' | xargs -P ${LANES:-5} -I{} bash -c 'for k in 1 2 3; do rm -rf /root/$N/{}; ONLY={} AT=3 PAGES=2 LIMIT=2400 bash tools/filmcheck/gate.sh x /root/$N/{} > /root/$N/{}.log 2>&1; x=\$?; grep -q "LET THIS PAGE" /root/$N/{}/*.txt || break; sleep 20; done; echo "GATE_EXIT \$x {}" >> /root/$N/{}.log; tail -n 1 /root/$N/{}.log'
+mkdir -p /root/$N/all/passes; cd /root/$N; for c in */; do c=\${c%/}; [ \$c = all ] && continue; cp \$c/*.txt all/ 2>/dev/null; cp -r \$c/passes/* all/passes/ 2>/dev/null; done; grep -h GATE_EXIT *.log > all/gates.txt; for l in *.log; do grep -q "GATE_EXIT 0" \$l || { echo "== \$l"; grep -v "^\$" \$l | tail -n 8; }; done; tar czf /root/$N.tgz -C all .; echo GATES_DONE
+EOS
+$P put /tmp/$N.sh /root/$N.sh | tail -1 | cut -c1-60; $P run r$N "bash /root/$N.sh" | tail -1 | cut -c1-60
+for i in $(seq 1 400); do R=$(TAIL=90 timeout 40 python3 -I tools/gpu/pod.py wait r$N 25); echo "$R" | grep -q "^END" && break; done; echo "$R" | cut -c1-220
+mkdir -p /tmp/$N; for k in 1 2 3 4; do timeout 400 python3 -I tools/gpu/pod.py get /root/$N.tgz /tmp/$N.tgz | tail -1 | cut -c1-80; tar tzf /tmp/$N.tgz > /dev/null 2>&1 && break; done; tar xzf /tmp/$N.tgz -C /tmp/$N; echo "green: $(grep -c 'GATE_EXIT 0' /tmp/$N/gates.txt) of $(echo $CH | wc -w)"

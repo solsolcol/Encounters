@@ -31,7 +31,7 @@ def prints():
 PR = prints(); BOOKH = [.17, .188, .206, .224, .17, .188, .206, .224, .17]; BOOKW = [.028, .036, .044] * 3
 M = dict(wall=IN('#bcc7cf'), ceil=IN('#e2e4e0', .9), beam=IN('#dfe1dd', .9), out=IN('#c9c7bf', .9), floor=scan('laminate_floor_02', '#5b3a2a', 1.5, .30, .45, True, dirt=.14), skirt=flat('#b4b2af', .45), wood=scan('oak_veneer_01', '#68422d', .9, .42, .35, True, dirt=.05), woodi=scan('oak_veneer_01', '#4a3022', .9, .7, .3, True), sill=flat('#a5a39b', .45, dirt=.2),
          alu=dict(col=tuple(lin('#cfd2ce').tolist()), rough=.38, metal=.35), seal=flat('#1a1c1e', .8), steel=dict(col=(.56, .57, .58), rough=.3, metal=.9), iron=dict(col=tuple(lin('#45494e').tolist()), rough=.45, metal=.6), white=flat('#eeede8', .35), whitem=flat('#e6e5df', .6), black=flat('#17181a', .45), bezel=flat('#101113', .25), lid=dict(col=tuple(lin('#34363a').tolist()), rough=.42, metal=.55), keys=dict(tex=PR, rough=.55), book=dict(tex=PR, rough=.6),
-         page=flat('#dcd3bd', .9), lam=flat('#cdc5b6', .42, dirt=.04), lams=flat('#8c867b', .5, dirt=.06),      # (`lams`: the side that stands to the window, a darker board: as pale as its doors it stood there by night white as paper beside his dark doorway, seven times his own: 2 Jan 2027)
+         woodk=dict(scan('oak_veneer_01', '#68422d', .9, .42, .35, True, dirt=.05), lift=4.0), page=flat('#dcd3bd', .9), lam=flat('#cdc5b6', .42, dirt=.04), lams=flat('#8c867b', .5, dirt=.06),      # (`lams`: the side that stands to the window, a darker board: as pale as its doors it stood there by night white as paper beside his dark doorway, seven times his own: 2 Jan 2027)
           brass=dict(col=(.70, .52, .25), rough=.32, metal=.9), green=flat('#1c3325', .32), grey=flat('#8d9297', .5), rail=flat('#2c2c2f', .45, metal=.5), stain=flat('#3a4a6a', .9), cv=flat('#d9dad7', .5),
          bulb=lamp('#ffd9a0', 1500.0, 'desk', 2.2), skyl=lamp('#ffffff', 9.0, 'sky', 1.0), ceill=lamp('#fff6e8', 42.0, 'ceil', 1.5), livl=dict(col=tuple(lin('#fff0de').tolist()), unlit=True, glow=1.0, lamp=3.0), cdoor=scan('oak_veneer_01', '#68422d', .9, .42, .35, True, dirt=.05), cdoorm=scan('oak_veneer_01', '#5a3826', .9, .42, .3, True, dirt=.05))
 [M['floor'].update(tile=(1.5, 1.5))]; M['cov'] = [flat(c, .7) for c in ('#7a2a24', '#2a4a6a', '#d8c8a0', '#3a5a3a', '#6a4a2a', '#c8a83a', '#5a2a4a', '#2a6a7a', '#8a6a3a')]; [M.__setitem__('cov%d' % i, c) for i, c in enumerate(M.pop('cov'))]
@@ -136,7 +136,11 @@ def cleaf():
 def basket(): S.model('bsk', O + '2049ca95.glb', at=(X0 + .23, 0, Z1 - .22), turn=(0, 40, 0), w=.38, lm=.8, px=512)
 def build():
     if COR: S.page = 0; corridor(); cleaf(); return
-    S.page = 0; shell(); laptop_at(desk(), *((-.08, -1.43, -.08) if FOUR else (-.2, -1.43, -.08))); lampm(); bed(); beside(); n = len(S.C); shelf()
+    S.page = 0; shell(); n0 = len(S.C); laptop_at(desk(), *((-.08, -1.43, -.08) if FOUR else (-.2, -1.43, -.08)))
+    for i in range(n0, len(S.C)):      # (the inner side of the desk's drawers: a lens stands a hand before it in his film of the shy one, and a third of that picture was black (R440): what light there is under a desk, drawn four times as strong on that one board)
+        c = S.C[i]; m_, lo, hi = A(c[1]).mean(0), A(c[1]).min(0), A(c[1]).max(0)
+        if c[0] == 'wood' and abs(m_[0] - (D1 - .42)) < .004 and hi[1] - lo[1] > .5 and hi[0] - lo[0] < .004: S.C[i] = type(c)(['woodk', *c[1:]])
+    n = 0; lampm(); bed(); beside(); n = len(S.C); shelf()
     if FOUR: S.moved(n, turn=(0, 0, 0), at=(0, .02, 0)); S.page = 1; casement(2)
     else: S.page = 1; only5(); basket()
 def outside():

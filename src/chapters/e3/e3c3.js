@@ -3008,7 +3008,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       /* ---- the far kerb and its drain, the rain trees in the planting strip, the cars at the kerb */
       { const dm = new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.96 }); owned.push({ dispose: () => dm.dispose() });
         const d = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_L, 0.32), dm); d.rotation.x = -Math.PI / 2; d.position.set(0, -0.02, 14.82); shrG.add(d); }
-      box(ROAD_L, 0.16, 0.16, 0, 0.08, 15.06, matKerb, shrG, false);
+      box(ROAD_L, 0.22, 0.16, 0, 0.05, 15.06, matKerb, shrG, false);      // (2 Jan 2027: its foot six centimetres into the road: it stood on nothing, and a hair of sky shone under it in the whole width of the picture)
       if (plantTrees) treeStands.push(plantTrees(shrG, [-60, -47, -34.5, -22, -5.5, 4.5, 15.5, 27, 39, 55, 66]
         .map((x, i) => ({ x, y: 0.1, z: 15.55, h: 7.4 + (i % 3) * 0.9 })), { seed: 81, tint: 0x7a8476, lowKeep: 0.65 }));
       parseOnce('cars').then(gl => {
@@ -3061,7 +3061,7 @@ float nvn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
          from inside it): the tiles, the ceiling and the beam stopped there on nothing */
       for (const s of [-1, 1]) box(0.3, SB.H + 0.3, 2.6, s * 12.15, (SB.H + 0.3) / 2, 1.0, matPaintB, shrG, false);
       // the kerb, the drain, the double yellow lines, the road
-      box(ROAD_L, 0.14, 0.14, 0, 0.07, 2.27, matKerb, shrG, false);
+      box(ROAD_L, 0.20, 0.14, 0, 0.04, 2.27, matKerb, shrG, false);
       { const d = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_L, 0.32), matInk); d.rotation.x = -Math.PI / 2; d.position.set(0, -0.02, 2.5); shrG.add(d); }
       const yel = new THREE.MeshBasicMaterial({ color: 0xc8a020 });
       for (const z of [2.8, 2.92]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_L, 0.06), yel); l.rotation.x = -Math.PI / 2; l.position.set(0, -0.025, z); shrG.add(l); }

@@ -26,8 +26,9 @@ STONE = terrazzo()
 M = dict(terr=dict(tex=STONE, tile=(1.6, 1.6), rough=.24, envk=.55, dirt=.10), wall=IN('#b0a693', .88, dirt=.10), ceil=IN('#cac4b6', .92), box=IN('#cac4b6', .92), skirt=flat('#7d7466', .5, dirt=.15), sill=dict(tex=STONE, tile=(1.1, 1.1), rough=.3, envk=.4), reveal=IN('#a89e8b', .9), jambw=flat('#a79f8f', .5, dirt=.10), jambd=scan('oak_veneer_01', '#3d2a1d', .9, .45, .35, True, dirt=.1),
          alu=dict(col=tuple(lin('#a3a7a6').tolist()), rough=.38, metal=.4), seal=flat('#1a1c1e', .8), iron=dict(col=tuple(lin('#4a4f57').tolist()), rough=.45, metal=.5), steel=dict(col=(.56, .57, .58), rough=.3, metal=.9), white=flat('#e9e6dc', .38), whitem=flat('#dcd8cc', .6), pvc=flat('#b9af9d', .5, dirt=.12), black=flat('#141516', .6), rim=flat('#b9b4a6', .4),
          ktile=scan('tile30', '#cfc8b6', .9, .25, .5, dirt=.35), cream=flat('#e4ddcb', .28, dirt=.10), cream2=flat('#cfc7b2', .4), void=flat('#0b0a0c', .95), outw=P('#b0a693', .85, 3.0, dirt=.5), outd=P('#8b8375', .8, 3.0, dirt=.6), scree=P('#8b867c', .62, 2.2, dirt=.55), cope=scan('concrete_wall_006', '#9c9486', 2.6, .8, .6, dirt=.7), osoff=P('#b5ae9f', .9, 3.0, dirt=.3), nglass=flat('#20262a', .12, envk=.5), ndoor=scan('oak_veneer_01', '#5b3d2a', .9, .5, .4, True, dirt=.3), mbox=flat('#8f9494', .5, metal=.2, dirt=.4), drain=flat('#4d4a44', .9),
-         domel=lamp('#fff2d8', 46.0, 'ceil', 1.0), cove=lamp('#ffb262', 9.0, 'ceil', 1.0), bulbl=lamp('#ffc98a', 420.0, 'lamp', 2.0), shadel=lamp('#ffcf96', 3.4, 'lamp', .62), corrl=lamp('#fff1dc', 60.0, 'corr', 1.0), altb=lamp('#ff5a30', 900.0, 'alt', 1.0), skyl=lamp('#ffffff', 9.0, 'sky'), skyd=lamp('#ffffff', 3.0, 'sky'), pole=dict(col=tuple(lin('#4a4f57').tolist()), rough=.35, metal=.7),
+         domel=lamp('#fff2d8', 46.0, 'ceil', 1.0), cove=lamp('#ffb262', 9.0, 'ceil', 1.0), domeu=lamp('#ffe9c4', 150.0, 'ceil', 1.0), bulbl=lamp('#ffc98a', 420.0, 'lamp', 2.0), shadel=lamp('#ffcf96', 3.4, 'lamp', .62), corrl=lamp('#fff1dc', 60.0, 'corr', 1.0), altb=lamp('#ff5a30', 900.0, 'alt', 1.0), skyl=lamp('#ffffff', 9.0, 'sky'), skyd=lamp('#ffffff', 3.0, 'sky'), pole=dict(col=tuple(lin('#4a4f57').tolist()), rough=.35, metal=.7),
          gobo=dict(col=(.18, .13, .09), rough=.8, gobo=1))
+[M.__setitem__(k, dict(M['wall'])) for k in ('wallw', 'walll', 'wallr', 'walln', 'wallp')]; M['ceilm'] = dict(M['ceil'])
 S = Set(M, dens=60, cut=3.0); q, box = S.q, S.box; R0 = random.Random(45)
 def lm(k): o, S.lm = S.lm, k; return o
 X0, X1, Z0, Z1, H, TH = -3.2, 3.2, -2.6, 2.8, 2.6, .12; WX0, WX1, WY0, WY1 = -2.2, 1.4, .90, 2.20; KZ0, KZ1, KH = -1.9, -.9, 2.05; CX0, CX1, CH = 1.6, 2.5, 2.05; FX0, FX1, FH = -2.65, -1.75, 2.05; PX0, PX1, PZ0, PZ1, PH = 1.31, 2.79, 2.92, 5.86, 2.45; QX0, QX1, QZ0, QZ1, QH = -5.2, -3.32, -2.45, -.35, 2.58; OX0, OX1, OZ0, OZ1, OH = -7.6, 1.17, 2.92, 4.68, 2.55
@@ -60,18 +61,18 @@ def plate(x, y, z, f, n=1, w=.086, kind='switch'):
     S.moved(n0, turn=(0, TURN[f], 0), at=(x, y, z))
 def skirts(m, runs, h=.09, t=.013):
     for f, a, b, c in runs: box(m, *((a, b, 0, h, c, c + t, 'fulr') if f == 'z+' else (a, b, 0, h, c - t, c, 'bulr') if f == 'z-' else (c, c + t, 0, h, a, b, 'rufb') if f == 'x+' else (c - t, c, 0, h, a, b, 'lufb')), b=.002)
-def coffer(x0, x1, z0, z1, h, d, lip, bot, ends=True):
+def coffer(x0, x1, z0, z1, h, d, lip, bot, ends=True, slab='ceil'):
     """the plaster box that runs round a ceiling, `d` wide, its underside at `bot`, its lip hiding a strip of light; the slab's own plaster inside it"""
     g, y9 = .10, bot + lip; i0, i1, k0, k1 = (x0 + d, x1 - d, z0 + d, z1 - d) if ends else (x0 + d, x1 - d, z0, z1); r0, r1, s0, s1 = (x0 + d - g, x1 - d + g, z0 + d - g, z1 - d + g) if ends else (x0 + d - g, x1 - d + g, z0, z1)
-    down('box', x0, i0, z0, z1, bot); down('box', i1, x1, z0, z1, bot); wx('box', k0, k1, bot, y9, i0, 1); wx('box', k0, k1, bot, y9, i1, -1); wx('box', s0, s1, y9, h, r0, 1); wx('box', s0, s1, y9, h, r1, -1); down('ceil', r0, r1, s0, s1, h)
+    down('box', x0, i0, z0, z1, bot); down('box', i1, x1, z0, z1, bot); wx('box', k0, k1, bot, y9, i0, 1); wx('box', k0, k1, bot, y9, i1, -1); wx('box', s0, s1, y9, h, r0, 1); wx('box', s0, s1, y9, h, r1, -1); down(slab, r0, r1, s0, s1, h)
     if ends: down('box', i0, i1, z0, k0, bot); down('box', i0, i1, k1, z1, bot); wz('box', i0, i1, bot, y9, k0, 1); wz('box', i0, i1, bot, y9, k1, -1); wz('box', r0, r1, y9, h, s0, 1); wz('box', r0, r1, y9, h, s1, -1); up('box', r0, r1, s0, k0, y9); up('box', r0, r1, k1, s1, y9)
     up('box', r0, i0, k0 if ends else s0, k1 if ends else s1, y9); up('box', i1, r1, k0 if ends else s0, k1 if ends else s1, y9); w = .035; o = lm(.3)
     up('cove', r0 + .012, r0 + .012 + w, s0 + .02, s1 - .02, y9 + .004); up('cove', r1 - .012 - w, r1 - .012, s0 + .02, s1 - .02, y9 + .004)
     if ends: up('cove', r0 + .06, r1 - .06, s0 + .012, s0 + .012 + w, y9 + .004); up('cove', r0 + .06, r1 - .06, s1 - .012 - w, s1 - .012, y9 + .004)
     S.lm = o
 def living():
-    up('terr', X0, X1, Z0, Z1, 0); up('terr', CX0, CX1, Z1, PZ0, 0); up('terr', FX0, FX1, Z1, OZ0, 0); coffer(X0, X1, Z0, Z1, H, .40, .035, H - .135)
-    wallz('wall', X0, X1, 0, H, Z0, 1, [(WX0, WY0, WX1, WY1)]); wallx('wall', Z0, Z1, 0, H, X0, 1, [(KZ0, 0, KZ1, KH)]); wallx('wall', Z0, Z1, 0, H, X1, -1); wallz('wall', X0, X1, 0, H, Z1, -1, [(CX0, 0, CX1, CH), (FX0, 0, FX1, FH)])
+    up('terr', X0, X1, Z0, Z1, 0); up('terr', CX0, CX1, Z1, PZ0, 0); up('terr', FX0, FX1, Z1, OZ0, 0); coffer(X0, X1, Z0, Z1, H, .40, .035, H - .135, slab='ceilm')
+    wallz('wallw', X0, X1, 0, H, Z0, 1, [(WX0, WY0, WX1, WY1)]); wallx('walll', Z0, Z1, 0, H, X0, 1, [(KZ0, 0, KZ1, KH)]); wallx('wallr', Z0, Z1, 0, H, X1, -1); wallz('walln', X0, X1, 0, H, Z1, -1, [(CX0, 0, CX1, CH), (FX0, 0, FX1, FH)])      # (each wall its own paint of the one colour: his game held them at levels of their own, and the chapter says them: FLAT9.tone)
     for a, f in ((CX0, 1), (CX1, -1)): wx('reveal', Z1, PZ0, 0, CH, a, f)                                                              # the passage's mouth and the kitchen's, plastered round
     down('reveal', CX0, CX1, Z1, PZ0, CH); [wz('reveal', QX1, X0, 0, KH, a, f) for a, f in ((KZ0, 1), (KZ1, -1))]; down('reveal', QX1, X0, KZ0, KZ1, KH); up('terr', QX1, X0, KZ0, KZ1, 0)
     for a, b, f in ((FX0, FX0 + .045, 'r'), (FX1 - .045, FX1, 'l')): box('jambd', a - (.02 if f == 'r' else 0), b + (.02 if f == 'l' else 0), 0, FH + .02, Z1 - .012, OZ0 + .012, 'fblr', b=.003) if 0 else None
@@ -81,7 +82,7 @@ def living():
     skirts('skirt', [('z+', X0, X1, Z0), ('z-', X0, FX0 - .055, Z1), ('z-', FX1 + .055, CX0, Z1), ('z-', CX1, X1, Z1), ('x+', Z0, KZ0, X0), ('x+', KZ1, Z1, X0), ('x-', Z0, Z1, X1)])
     plate(-1.58, 1.28, Z1 - .0005, 'z-', 3, .146); plate(-1.46, 1.28, Z1 - .0005, 'z-', kind='fan'); plate(1.52, 1.28, Z1 - .0005, 'z-'); [plate(x, .34, z, f, kind='socket') for x, z, f in ((X0 + .0005, 1.10, 'x+'), (.62, Z0 + .0005, 'z+'), (.12, Z1 - .0005, 'z-'), (X1 - .0005, -.34, 'x-'))]
     o = lm(.6); box('pvc', -1.572, -1.548, 1.324, H - .135, Z1 - .014, Z1, 'blr', b=.002); box('pvc', X0, X0 + .013, .384, H - .135, 1.09, 1.11, 'rfb', b=.002); box('pvc', .61, .63, .09, .297, Z0, Z0 + .013, 'flr', b=.002); box('pvc', .11, .13, .09, .297, Z1 - .013, Z1, 'blr', b=.002); box('pvc', X1 - .013, X1, .09, .297, -.35, -.33, 'lfb', b=.002); S.lm = o      # (the wires' plastic trunking, painted over with the wall)
-    S.lathe('rim', (.5, H, .2), 'y', [(.175, -.085), (.200, -.072), (.205, -.020), (.205, 0)], 36); o = lm(1.2); S.lathe('domel', (.5, H, .2), 'y', [(0, -.100), (.07, -.099), (.13, -.093), (.172, -.082)], 36); S.lm = o
+    S.lathe('rim', (.5, H, .2), 'y', [(.175, -.085), (.200, -.072), (.205, -.046), (.172, -.044)], 36); o = lm(1.2); S.lathe('domel', (.5, H, .2), 'y', [(0, -.100), (.07, -.099), (.13, -.093), (.172, -.082)], 36); S.lm = o; S.cyl('rim', (.5, H - .046, .2), (.5, H, .2), .030, 16, caps=False)
 def window():
     """his window: one long opening, four leaves of aluminium, each with its own frame, seal, handle and stay; the bars behind them; a polished stone sill; the wall's thickness round it"""
     o = lm(1.2); w = .05; f0, f1 = Z0 - .085, Z0 - .030
@@ -108,7 +109,7 @@ def kitchen():
     a, b, c, d = -5.10, -4.50, -1.08, -.52; box('cream', a, b, .045, 1.50, c + .06, d, 'rlub', b=.018); box('black', a + .02, b - .02, 0, .045, c + .08, d, 'rf'); [box('cream', a, b, y0, y1, c, c + .056, 'bfudlr', b=.016) for y0, y1 in ((.05, 1.03), (1.045, 1.50))]; [box('cream2', b - .065, b - .045, y0, y1, c - .030, c - .010, 'bfudlr', b=.005) for y0, y1 in ((.62, .98), (1.09, 1.34))]; box('steel', a + .07, a + .19, 1.37, 1.40, c - .002, c, 'b')      # the cream fridge, two doors, its handles
 def passage():
     up('terr', PX0, PX1, PZ0, PZ1, 0); coffer(PX0, PX1, PZ0, PZ1, PH, .24, .03, PH - .12, ends=False); d0, d1, e0, e1 = 3.37, 4.17, 4.82, 5.62; dh = 1.975
-    wallz('wall', PX0, PX1, 0, PH, PZ0, 1, [(CX0, 0, CX1, CH)]); wallz('wall', PX0, PX1, 0, PH, PZ1, -1); wallx('wall', PZ0, PZ1, 0, PH, PX1, -1); wallx('wall', PZ0, PZ1, 0, PH, PX0, 1, [(d0, 0, d1, dh), (e0, 0, e1, dh)])
+    wallz('wallp', PX0, PX1, 0, PH, PZ0, 1, [(CX0, 0, CX1, CH)]); wallz('wallp', PX0, PX1, 0, PH, PZ1, -1); wallx('wallp', PZ0, PZ1, 0, PH, PX1, -1); wallx('wallp', PZ0, PZ1, 0, PH, PX0, 1, [(d0, 0, d1, dh), (e0, 0, e1, dh)])
     for a, b in ((d0, d1), (e0, e1)):                                                                                                     # the two bedrooms' frames: painted timber, in the wall's thickness
         for s, z in ((1, a), (-1, b)): u, v = sorted((z - s * .050, z)); box('jambw', PX0, PX0 + .016, 0, dh + .05, u, v, 'rfb', b=.003); wz('jambw', PX0 - TH, PX0, 0, dh, z, s)
         box('jambw', PX0, PX0 + .016, dh, dh + .05, a, b, 'rud', b=.003); down('jambw', PX0 - TH, PX0, a, b, dh)
@@ -147,7 +148,7 @@ def shades():
     S.lathe('gobo', (.95, 0, -2.21), 'y', [(.13, 0), (.19, .30), (.06, .34), (.24, .50), (.30, .66), (.12, .86)], 14); g(-2.66, -2.06, .12, 2.38, -2.52, -2.40); g(1.09, 1.55, .12, 2.38, -2.52, -2.41); g(-4.42, -3.69, 0, 1.90, -2.40, -1.87); g(-5.18, -4.55, 0, .86, -2.17, -1.68); S.lm = o
 def light():
     """the sky, seen from nowhere in his films: outside the window and over the parapet, brighter above the blocks than below; and the altar's bulb in its shrine"""
-    S.page = 9; o = lm(.05); z = Z0 - 6.5; wz('skyl', -10, 10, 1.2, 11, z, 1); wz('skyd', -10, 10, -6, 1.2, z, 1); z = 4.82 + 6.5; wz('skyl', -14, 8, 1.2, 11, z, -1); wz('skyd', -14, 8, -6, 1.2, z, -1); S.lathe('altb', (-2.86, 1.84, -2.15), 'y', [(.004, -.022), (.020, -.008), (.022, .006), (.012, .020), (0, .024)], 12); S.lm = o
+    S.page = 9; o = lm(.05); z = Z0 - 6.5; wz('skyl', -10, 10, 1.2, 11, z, 1); wz('skyd', -10, 10, -6, 1.2, z, 1); z = 4.82 + 6.5; wz('skyl', -14, 8, 1.2, 11, z, -1); wz('skyd', -14, 8, -6, 1.2, z, -1); S.lathe('domeu', (.5, H, .2), 'y', [(.06, -.0435), (.170, -.0435)], 30); S.lathe('altb', (-2.86, 1.84, -2.15), 'y', [(.004, -.022), (.020, -.008), (.022, .006), (.012, .020), (0, .024)], 12); S.lm = o
 def build(): S.page = 0; living(); window(); standing_lamp(); S.page = 1; kitchen(); passage(); landing(); S.page = 0
 def outside(): shades(); light(); S.page = 0      # (the runner calls it after the pages are laid: what only throws shade or light)
 SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = {'a': 2.4, 'b': 2.4}; NTOP = [1.2, .6]; NLG = 'alt'; OUT, KEY = 'flat4', 'ph_flat4'; ENV = [(.3, 1.25, .1), (2.05, 1.3, 4.4)]; ENVX = -.6; LG = ['ceil', 'lamp', 'sky', 'corr', 'alt']; SHARE = {'a': (('ceil',), ('lamp',), ('sky',)), 'b': (('corr',), ('ceil', 'lamp'), ('sky',))}; LEAN = dict(am=1024, bm=1024, an=1024, bn=512, b=1024); SIZES = {'flat4stone.png': (1024, 1024)}
