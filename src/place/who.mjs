@@ -54,5 +54,5 @@ export function whoLib(THREE, { scene, camera, lightAt, turn = () => 0, size = 5
     try { pass(renderer, { me: of, D: new THREE.Vector3(0, 1, 0), now: new THREE.Vector3(), at: new THREE.Vector3(), Dd: new THREE.Vector3(0, 1, 0), mat: new THREE.Matrix4() }, 0); } finally { of.forEach((o, i) => { [o.visible, o.frustumCulled] = was[i]; }); } return of.length; }
   /* (a check's own: 0 none, 1 as ever, 2: what stands in it) */
   const test = (v) => { shut = v === 0; return { ...told, shut, list: list.length, of: S.filter(s => s.key).map(s => ({ id: s.key.id, k: +s.k.toFixed(3), how: +s.how.toFixed(2), D: s.D.toArray().map(x => +x.toFixed(3)), at: s.now.toArray().map(x => +x.toFixed(2)) })) }; };
-  return { U, NOBODY, NONE, D, frame, ready, hold: (v) => { held = v; }, after, off, told, test, free() { if (rt) { rt.depthTexture.dispose(); rt.dispose(); } rt = null; U.plWt.value = EMPTY; list = []; n = 0; listAt = -999; listTurn = -1; off(); } };
+  return { U, NOBODY, NONE, D, people: () => list, frame, ready, hold: (v) => { held = v; }, after, off, told, test, free() { if (rt) { rt.depthTexture.dispose(); rt.dispose(); } rt = null; U.plWt.value = EMPTY; list = []; n = 0; listAt = -999; listTurn = -1; off(); } };
 }

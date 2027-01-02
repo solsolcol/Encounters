@@ -453,7 +453,7 @@ def round_look(out, eye, w=512, n=48, exposure=-.7):
     c.location = (eye[0], -eye[2], eye[1]); c.rotation_euler = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_euler(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; r.resolution_x = w; r.resolution_y = w // 2; sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = exposure; r.image_settings.file_format = 'PNG'; r.filepath = out; bpy.ops.render.render(write_still=True); print('ENV', out, flush=True)
 SURL = [0, .256, .416, .553, .676, .790, .898, 1.0]      # (how rough each of the eight rounds is: lod = 7 * rough ** 1.43, src/props/baked.mjs says the same)
 def surround(out, eyes, w=512, n=96):
-    """WHAT A SURFACE GIVES BACK (2 Jan 2027, Chad's R454: "There is no proper physical based rendering in our game"). All that is seen from a spot, laid out flat, WITH ITS LAMPS AS STRONG AS THEY ARE (round_look keeps a picture of them, white at the most: a lamp in a floor was no brighter than the ceiling round it), and the same seven times over, each as a rougher surface gives it back (GGX, as the paint's own light is), so a tile, a varnished board and a wall each look up the one that is theirs. Kept as the logarithm of the light, 15 stops in a byte; two rooms one over the other at every size"""
+    """WHAT A SURFACE GIVES BACK (2 Jan 2027, Chad's R454: "There is no proper physical based rendering in our game"). All that is seen from a spot, laid out flat, WITH ITS LAMPS AS STRONG AS THEY ARE (round_look keeps a picture of them, white at the most: a lamp in a floor was no brighter than the ceiling round it), and the same seven times over, each as a rougher surface gives it back (GGX, as the paint's own light is), so a tile, a varnished board and a wall each look up the one that is theirs. Kept as the logarithm of the light, 15 stops in a byte; as the six sides of a cube, a room a band"""
     from PIL import Image; W = []
     for m in bpy.data.materials:      # (a day beyond a door is given for the light it sends in, many times what one sees of it: in a floor it stands as it is seen, twice as bright as a white wall, or the floor is a white sheet)
         if m.name.startswith('mat:day') and m.use_nodes: [setattr(n.inputs[1], 'default_value', min(n.inputs[1].default_value, 2.2)) for n in m.node_tree.nodes if n.type == 'EMISSION']
@@ -464,13 +464,23 @@ def surround(out, eyes, w=512, n=96):
         c.location = (eye[0], -eye[2], eye[1]); c.rotation_euler = Vector((1, 0, 0)).to_track_quat('-Z', 'Y').to_euler(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = n; sc.cycles.use_denoising = True; r.resolution_x = w; r.resolution_y = w // 2; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '32'; f = out[:-5] + '-%d.exr' % i; r.filepath = f; bpy.ops.render.render(write_still=True)
         m = bpy.data.images.load(f); a = np.empty(m.size[0] * m.size[1] * 4, np.float32); m.pixels.foreach_get(a); a = a.reshape(m.size[1], m.size[0], 4)[::-1, :, :3]; bpy.data.images.remove(m); os.remove(f); W.append(rounds(np.clip(a, 0, 64), w)); print('ROUND', i, 'middle %.3f' % float(W[-1][-1].mean()), 'brightest %.1f' % float(a.max()), flush=True)
     sheet_rounds(out, W, w)
+FACE = ((lambda a, b: (1 + 0 * a, -b, -a)), (lambda a, b: (-1 + 0 * a, -b, a)), (lambda a, b: (a, 1 + 0 * a, b)), (lambda a, b: (a, -1 + 0 * a, -b)), (lambda a, b: (a, -b, 1 + 0 * a)), (lambda a, b: (-a, -b, -1 + 0 * a)))      # (the six sides as the card itself lays them: +x -x +y -y +z -z)
+def six(R, z):
+    """one of the eight rounds as the six sides of a cube, z points a side"""
+    h, v = R.shape[:2]; g = (np.arange(z) + .5) / z * 2 - 1; a, b = np.meshgrid(g, g); O = []
+    for f in FACE:
+        d = np.stack(f(a, b), -1); d /= np.linalg.norm(d, axis=-1, keepdims=True); x = (np.arctan2(d[..., 2], d[..., 0]) / (2 * math.pi) + .5) * v - .5; y = (.5 - np.arcsin(np.clip(d[..., 1], -1, 1)) / math.pi) * h - .5; x0 = np.floor(x).astype(int); y0 = np.floor(y).astype(int); fx = (x - x0)[..., None]; fy = (y - y0)[..., None]; q = lambda i, j: R[np.clip(j, 0, h - 1), i % v]
+        O.append((q(x0, y0) * (1 - fx) + q(x0 + 1, y0) * fx) * (1 - fy) + (q(x0, y0 + 1) * (1 - fx) + q(x0 + 1, y0 + 1) * fx) * fy)
+    return O
 def sheet_rounds(out, W, w=512):
-    from PIL import Image; H = w // 2 * len(W); im = np.zeros((H + H // 2, w, 3), np.float32); x = y = 0
-    for k in range(8):
-        h = (w >> k) // 2
-        for j, R in enumerate(W): im[y + j * h:y + j * h + h, x:x + (w >> k)] = R[k]
-        if k == 0: y = H
-        else: x += w >> k
+    """a room a band: the sharpest's six sides in a row, 128 points each, and the seven softer, each half the size, in the row beneath"""
+    from PIL import Image; Z = w // 4; im = np.zeros(((Z + Z // 2) * len(W), Z * 6, 3), np.float32)
+    for j, R in enumerate(W):
+        y = (Z + Z // 2) * j; x = 0
+        for k in range(8):
+            z = Z >> k
+            for f, a in enumerate(six(R[k], z)): im[y + (Z if k else 0):y + (Z if k else 0) + z, x + f * z:x + f * z + z] = a
+            x = x + z * 6 if k else 0
     e = np.clip((np.log2(np.maximum(im, 2 ** -9)) + 9) / 15, 0, 1); Image.fromarray((e * 255 + .5).astype(np.uint8), 'RGB').save(out, quality=92, method=6); print('SURROUND', out, os.path.getsize(out) // 1024, 'KB', flush=True)
 def rounds(a, w=512, M=160):
     """the eight of them, each from the sharpest: M looks a point, spread as GGX spreads them, each into a softened copy as wide as the look stands for"""
