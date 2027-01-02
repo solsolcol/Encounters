@@ -1,0 +1,153 @@
+{
+ "id": "02113613-MAIN",
+ "by": "MAIN",
+ "commit": "e248ca8f95d2324179bb1edbb4d605df591600cf",
+ "rank": 4,
+ "most": 18,
+ "jobs": [
+  {
+   "name": "leandesk ch1",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs ch1 $RUNNER_TEMP/ch1 opening=2.2,6.3,12.1,22.3,32.6,41.0,50.0 A=4.5 B=6.4 C=5.6 > $FARM_OUT/ch1.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/ch1 --sheet $FARM_OUT/ch1.jpg --worst 3 > $FARM_OUT/ch1.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/ch1.txt; tail -n 6 $FARM_OUT/ch1.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk ch2",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs ch2 $RUNNER_TEMP/ch2 opening=7.2,26.1 A=3.8 B=5.1,16.6,22.0 C=3.2,8.7 D=3.6,10.6 > $FARM_OUT/ch2.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/ch2 --sheet $FARM_OUT/ch2.jpg --worst 3 > $FARM_OUT/ch2.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/ch2.txt; tail -n 6 $FARM_OUT/ch2.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk ch3",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs ch3 $RUNNER_TEMP/ch3 opening=5.7,19.0,32.4 A=5.6,16.0 B=7.7,18.2 C=8.2 D=5.5,12.3 > $FARM_OUT/ch3.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/ch3 --sheet $FARM_OUT/ch3.jpg --worst 3 > $FARM_OUT/ch3.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/ch3.txt; tail -n 6 $FARM_OUT/ch3.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk ch4",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs ch4 $RUNNER_TEMP/ch4 opening=7.0,25.6 A=10.2,26.2,41.4 B=30.0 C=17.2,40.0 D=18.6,41.3 > $FARM_OUT/ch4.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/ch4 --sheet $FARM_OUT/ch4.jpg --worst 3 > $FARM_OUT/ch4.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/ch4.txt; tail -n 6 $FARM_OUT/ch4.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk ch5",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs ch5 $RUNNER_TEMP/ch5 opening=3.2,10.4,27.3,40.2 A=25.7 B=7.9,28.7 C=14.5 D=5.7,32.3 > $FARM_OUT/ch5.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/ch5 --sheet $FARM_OUT/ch5.jpg --worst 3 > $FARM_OUT/ch5.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/ch5.txt; tail -n 6 $FARM_OUT/ch5.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e2c1",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e2c1 $RUNNER_TEMP/e2c1 opening=4.6,16.8,31.5,36.1,53.7 A=5.6,20.2 B=18.1 C=5.3 D=3.1 > $FARM_OUT/e2c1.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e2c1 --sheet $FARM_OUT/e2c1.jpg --worst 3 > $FARM_OUT/e2c1.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e2c1.txt; tail -n 6 $FARM_OUT/e2c1.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e2c2",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e2c2 $RUNNER_TEMP/e2c2 opening=5.1,14.6,31.5,41.8 A=4.2 B=3.8,13.8 C=7.8,13.3 D=3.5 > $FARM_OUT/e2c2.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e2c2 --sheet $FARM_OUT/e2c2.jpg --worst 3 > $FARM_OUT/e2c2.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e2c2.txt; tail -n 6 $FARM_OUT/e2c2.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e2c3",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e2c3 $RUNNER_TEMP/e2c3 opening=4.8,13.6,21.7,36.3,43.4 A=10.0 B=2.6,9.6 C=17.3 D=3.4 > $FARM_OUT/e2c3.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e2c3 --sheet $FARM_OUT/e2c3.jpg --worst 3 > $FARM_OUT/e2c3.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e2c3.txt; tail -n 6 $FARM_OUT/e2c3.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e2c4",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e2c4 $RUNNER_TEMP/e2c4 opening=5.2,14.8,23.0,32.1 A=11.4,19.0 B=5.3 C=5.9,14.8 D=3.3 > $FARM_OUT/e2c4.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e2c4 --sheet $FARM_OUT/e2c4.jpg --worst 3 > $FARM_OUT/e2c4.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e2c4.txt; tail -n 6 $FARM_OUT/e2c4.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e2c5",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e2c5 $RUNNER_TEMP/e2c5 opening=4.3,10.8,22.4 A=7.5,42.3 B=6.0,33.9 C=6.7 D=5.4,30.7 > $FARM_OUT/e2c5.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e2c5 --sheet $FARM_OUT/e2c5.jpg --worst 3 > $FARM_OUT/e2c5.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e2c5.txt; tail -n 6 $FARM_OUT/e2c5.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e3c1",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e3c1 $RUNNER_TEMP/e3c1 opening=4.7,30.8,59.6 A=22.2,47.9 B=24.2,46.5 C=26.8,49.1 D=33.6 > $FARM_OUT/e3c1.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e3c1 --sheet $FARM_OUT/e3c1.jpg --worst 3 > $FARM_OUT/e3c1.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e3c1.txt; tail -n 6 $FARM_OUT/e3c1.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e3c2",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e3c2 $RUNNER_TEMP/e3c2 opening=5.0,15.2,32.6,46.7,52.3 A=25.7 B=18.9,32.1 C=8.4 D=7.5 > $FARM_OUT/e3c2.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e3c2 --sheet $FARM_OUT/e3c2.jpg --worst 3 > $FARM_OUT/e3c2.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e3c2.txt; tail -n 6 $FARM_OUT/e3c2.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e3c3",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e3c3 $RUNNER_TEMP/e3c3 opening=2.6,21.4 trance=2.7,27.8 roar=11.6 A=16.9,45.9 B=6.8 C=19.7,73.1 > $FARM_OUT/e3c3.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e3c3 --sheet $FARM_OUT/e3c3.jpg --worst 3 > $FARM_OUT/e3c3.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e3c3.txt; tail -n 6 $FARM_OUT/e3c3.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e3c4",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e3c4 $RUNNER_TEMP/e3c4 opening=2.6,21.8 merit=10.3,28.6 runout=5.7 A=13.7,60.4 B=37.8 C=16.1 D=21.6 > $FARM_OUT/e3c4.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e3c4 --sheet $FARM_OUT/e3c4.jpg --worst 3 > $FARM_OUT/e3c4.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e3c4.txt; tail -n 6 $FARM_OUT/e3c4.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e3c5",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e3c5 $RUNNER_TEMP/e3c5 opening=3.1 card=31.6 home=25.2 shy=18.8 A=26.6 B=2.0,93.6 C=54.8 D=20.5,97.2 > $FARM_OUT/e3c5.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e3c5 --sheet $FARM_OUT/e3c5.jpg --worst 3 > $FARM_OUT/e3c5.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e3c5.txt; tail -n 6 $FARM_OUT/e3c5.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e4c1",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e4c1 $RUNNER_TEMP/e4c1 opening=4.8,47.9 storm=8.8 A=48.8,85.7 B=65.0,104.3 C=35.4 D=5.3,49.7 > $FARM_OUT/e4c1.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e4c1 --sheet $FARM_OUT/e4c1.jpg --worst 3 > $FARM_OUT/e4c1.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e4c1.txt; tail -n 6 $FARM_OUT/e4c1.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e4c2",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e4c2 $RUNNER_TEMP/e4c2 opening=4.3 call=24.7 exam=6.2 clear=8.6 A=44.1 B=35.2,63.3 C=24.0,78.5 D=22.7 > $FARM_OUT/e4c2.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e4c2 --sheet $FARM_OUT/e4c2.jpg --worst 3 > $FARM_OUT/e4c2.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e4c2.txt; tail -n 6 $FARM_OUT/e4c2.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e4c3",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e4c3 $RUNNER_TEMP/e4c3 opening=7.9 festival=4.5,44.0 tell=25.0 A=25.2,102.1 B=63.1 C=6.6,102.6 D=63.7 > $FARM_OUT/e4c3.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e4c3 --sheet $FARM_OUT/e4c3.jpg --worst 3 > $FARM_OUT/e4c3.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e4c3.txt; tail -n 6 $FARM_OUT/e4c3.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e4c4",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e4c4 $RUNNER_TEMP/e4c4 opening=3.2,23.4 trance=14.6 A=27.6,62.0 B=41.3 C=3.3,43.3 D=6.0,48.1 > $FARM_OUT/e4c4.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e4c4 --sheet $FARM_OUT/e4c4.jpg --worst 3 > $FARM_OUT/e4c4.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e4c4.txt; tail -n 6 $FARM_OUT/e4c4.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e4c5",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e4c5 $RUNNER_TEMP/e4c5 opening=3.1 devotee=16.6 prepare=15.8 together=16.4 bagtied=2.6,37.8,74.5 A=3.2 B=19.6 C=33.9 > $FARM_OUT/e4c5.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e4c5 --sheet $FARM_OUT/e4c5.jpg --worst 3 > $FARM_OUT/e4c5.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e4c5.txt; tail -n 6 $FARM_OUT/e4c5.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e5c1",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e5c1 $RUNNER_TEMP/e5c1 opening=3.4 keepsake=7.5 cord=37.7 home=33.2 A=75.3 B=3.3,97.9 C=33.2,131.4 D=80.8 > $FARM_OUT/e5c1.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e5c1 --sheet $FARM_OUT/e5c1.jpg --worst 3 > $FARM_OUT/e5c1.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e5c1.txt; tail -n 6 $FARM_OUT/e5c1.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e5c2",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e5c2 $RUNNER_TEMP/e5c2 opening=4.3 turn=25.1 call=21.2,53.4 teach=31.4 A=1.2,36.5 B=44.6 C=32.3 D=16.2 > $FARM_OUT/e5c2.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e5c2 --sheet $FARM_OUT/e5c2.jpg --worst 3 > $FARM_OUT/e5c2.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e5c2.txt; tail -n 6 $FARM_OUT/e5c2.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e5c3",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e5c3 $RUNNER_TEMP/e5c3 opening=2.6,27.8 lift=3.7 A=20.0,52.9 B=32.3,48.3 C=35.9 D=8.6,37.4 > $FARM_OUT/e5c3.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e5c3 --sheet $FARM_OUT/e5c3.jpg --worst 3 > $FARM_OUT/e5c3.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e5c3.txt; tail -n 6 $FARM_OUT/e5c3.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "leandesk e5c4",
+   "run": "bash -c 'DESK=1 KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 ENC_DIST=dist timeout 3000 node tools/place/see.mjs e5c4 $RUNNER_TEMP/e5c4 opening=10.4 fence=61.3 A=42.3,99.8,130.8 B=63.2 C=5.7,65.8,110.9 D=47.7 > $FARM_OUT/e5c4.log 2>&1; python3 tools/place/leansame.py $RUNNER_TEMP/e5c4 --sheet $FARM_OUT/e5c4.jpg --worst 3 > $FARM_OUT/e5c4.txt 2>&1; echo LEAN_EXIT $? >> $FARM_OUT/e5c4.txt; tail -n 6 $FARM_OUT/e5c4.txt | cut -c1-200'",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
