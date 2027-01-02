@@ -1,5 +1,5 @@
 {
- "commit": "f2252d3168f27682eb7d93bcd939d3bf59b2698e",
+ "commit": "56c62fc7dc96109a7b4eb996a57e2fc5d84b4f93",
  "run": "node tools/gpu/phonecost.mjs e3c4 e3c3 e4c5 e5c1 e5c4 e4c1 e4c2 e3c5 e2c2 ch2 e4c4 e5c2 2>&1 | tee $FARM_OUT/cost.txt",
- "at": "02 Jan 03:14:43"
+ "at": "02 Jan 03:19:51"
 }
