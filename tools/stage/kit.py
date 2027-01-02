@@ -8,6 +8,7 @@ A = np.asarray
 def cr(a, b): return float(a[0] * b[1] - a[1] * b[0])
 def unit(v): v = A(v, float); return v / (np.linalg.norm(v) or 1)
 TRACE = bool(os.environ.get('TRACE'))
+FULL = 110.0      # (points a metre, the finest a place's light is laid)
 class Set:
     def __init__(s, mats, dens=14.0, cut=26.0):
         s.M = mats; s.C = []; s.dens = dens; s.cut = cut; s.page = 0; s.lm = 1.0; s.things = []; s.lamps = []
@@ -191,7 +192,7 @@ class Set:
     def pack(s, size=2048, pages=1, pad=2):
         s.size = size; s.uv1 = [None] * len(s.C); s.fill = []
         for pg in range(pages):
-            I = [i for i, c in enumerate(s.C) if c[6] == pg and not s.M[c[0]].get('unlit')]; k = s.dens
+            I = [i for i, c in enumerate(s.C) if c[6] == pg and not s.M[c[0]].get('unlit')]; k = s.dens if os.environ.get('DENS') == 'asked' else max(s.dens, FULL)      # (2 Jan 2027: A PAGE IS FILLED. Laid at the fineness a place asked for, a dozen rooms had five to fifteen hundredths of their page in use and a shade in them was four centimetres to a point: the packer begins at a hundred and ten points a metre, nine millimetres, and comes down until all of it fits: the same page on the phone, the shade three times as fine)
             if not I: s.fill.append(0); continue
             S = A([s.C[i][4].max(0) * s.C[i][7] for i in I])
             while True:

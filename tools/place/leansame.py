@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """leansame.py <folder> [--sheet out.jpg] [--worst n] · ARE THE LEAN PAINTS THE SAME PICTURE AS THE OLD WORDS (1 Jan 2027, Chad's R402 and R374)? Reads see.mjs's pictures taken with K=1,2 (<name>-1.jpg the lean, <name>-2.jpg the old, one and the same moment) and says of each moment: how far apart they are on the whole (of 255), at their
    worst hundredth, and in the worst patch of 24 points a side (a patch tells a fault; a single point is an edge). `--sheet`: the worst n moments, old, lean, and the difference eight times as strong."""
-import sys,glob,os,cv2,numpy as np
+import sys,glob,os
+try: import cv2,numpy as np
+except ImportError:      # (2 Jan 2027: fifteen free machines drew for half an hour and could not read their own pictures at the end: a machine that has no reader of pictures gets one)
+    import subprocess; subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','opencv-python-headless','numpy'],check=True); import importlib,site; importlib.invalidate_caches(); sys.path+=[p9 for p9 in [site.getusersitepackages()] if p9 not in sys.path]; import cv2,numpy as np
 D=sys.argv[1]; out=sys.argv[sys.argv.index('--sheet')+1] if '--sheet' in sys.argv else None; N=int(sys.argv[sys.argv.index('--worst')+1]) if '--worst' in sys.argv else 6; R=[]
 AG='-4.jpg' if '--order' in sys.argv else '-2.jpg'      # (--order: against the same paints drawn in the order they had before, K=4)
 for f in sorted(glob.glob(os.path.join(D,'**','*-1.jpg'),recursive=True)):

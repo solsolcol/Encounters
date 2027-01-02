@@ -189,6 +189,8 @@
         c.fl.material.rotation = -Math.atan2(ax, ay);
       }
       for (const pl of room.pools) pl.material.opacity = ck * (0.12 + 0.35 * dark);
+      /* (v35.0, 2 Jan 2027) THE MODELLED ROOM'S TWO LIGHTS, as his own go: the tube's follows the chapter's own sky light, in its colour and its strength (the room, the power cut, the lightning, the hush: look.js), and flickers and dies with the tube; the candles' burns with the candles, and alone when the tube is out */
+      room.now9 = { tk, ck, dark, fl, t };      // (read by the room's own hour, once his lamps stand for this picture: world_room.js, U.follow)
       if (room.wash) room.wash.material.opacity = ck * (0.05 + 0.4 * dark) + fl * 0.0;
       /* the clock (the pendulum stops at flash 3, §4.5) */
       if (room.clockRun) room.clockT += dt;

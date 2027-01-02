@@ -43,12 +43,16 @@
     function buildRoom() {
       const R = worldR, { x0, x1, z0, z1, H } = RM, Wd = x1 - x0, Dp = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
       const { PLAT, LOWT, ENTRY, CURT, WINL, WINR, CLOCK } = RMC;
-      const add = (o, p = R) => { p.add(o); return o; };
-      const mesh = (g, m, x, y, z, p = R) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = !LOW; o.receiveShadow = true; p.add(o); return o; };
-      const bx = (w, h, d, m, x, y, z, p = R) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
-      const cyl = (rt, rb, h, m, x, y, z, seg = 16, p = R) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m, x, y, z, p);
-      const lathe = (pts, m, x, y, z, seg = 20, p = R) => mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), seg), m, x, y, z, p);
-      const flat = (w, h, m, p = R) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.add(o); return o; };
+      /* (v35.0, 2 Jan 2027; Chad's R391, R392 "Many chapters still look bad", R363: "it must be a total upgrade, even in buildings, floor, wall") THE ROOM ITSELF IS MODELLED NOW (masters/up/e4c1/samnak/samnak.py, the place ph_sam): its walls, floor, boards, windows, doors, seat, table, cabinets and bench, wall for wall where these stand.
+         These stay whole in a group of their own (`was`), joined by itself, and step aside when the modelled room has landed; whatever moves, burns, rattles or tells the story is his own as it was. `at9`: where the next thing is put */
+      const was = room.was = new THREE.Group(); was.name = 'roomWas'; was.userData.dyn = true; R.add(was);
+      let at9 = R;
+      const add = (o, p = at9) => { p.add(o); return o; };
+      const mesh = (g, m, x, y, z, p = at9) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = !LOW; o.receiveShadow = true; p.add(o); return o; };
+      const bx = (w, h, d, m, x, y, z, p = at9) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+      const cyl = (rt, rb, h, m, x, y, z, seg = 16, p = at9) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m, x, y, z, p);
+      const lathe = (pts, m, x, y, z, seg = 20, p = at9) => mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), seg), m, x, y, z, p);
+      const flat = (w, h, m, p = at9) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.add(o); return o; };
       const m4 = new THREE.Matrix4();
       /* (v24.24, Chad: "make things move or vibrate or shake as he chants") a thing that rattles under the chant: kept out of
          the room's merge, its own place and turn kept to come back to, and its own phase (roomFrame).
@@ -117,6 +121,7 @@
 
       /* ---- the floor, the ceiling, the four walls (the door and the curtain cut from the foot of theirs, the windows
          holed) — each wall one ShapeGeometry whose UVs are its own metres, so the dado sits at a metre everywhere */
+      at9 = was;
       const floor = flat(Wd, Dp, M({ map: tTile, roughness: 0.58 })); floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0, cz); floor.receiveShadow = true;
       const mCeil = M({ map: tCeil, roughness: 0.95, emissive: 0xffffff, emissiveMap: tCeil, emissiveIntensity: 0.32 }); room.ceilMat = mCeil;
       const ceil = flat(Wd, Dp, mCeil); ceil.rotation.x = Math.PI / 2; ceil.position.set(cx, H, cz);
@@ -132,6 +137,7 @@
       const wLeft = add(new THREE.Mesh(wallGeo(-z1, -z0, { holes: [[-WINL.z1, WINL.y0, -WINL.z0, WINL.y1]] }), mWall)); wLeft.rotation.y = Math.PI / 2; wLeft.position.x = x0;
       const wRight = add(new THREE.Mesh(wallGeo(z0, z1, { holes: [[WINR.z0, WINR.y0, WINR.z1, WINR.y1]] }), mWall)); wRight.rotation.y = -Math.PI / 2; wRight.position.x = x1;
       for (const w of [wBack, wFront, wLeft, wRight]) w.receiveShadow = true;
+      at9 = R;
       /* the walls' blockers: thick boxes behind each (the doorways too — he leaves by the door's hotspot, never on foot) */
       walls.push(hidBox(Wd + 1, H, 0.3, cx, H / 2, z0 - 0.15, R), hidBox(Wd + 1, H, 0.3, cx, H / 2, z1 + 0.15, R),
                  hidBox(0.3, H, Dp + 1, x0 - 0.15, H / 2, cz, R), hidBox(0.3, H, Dp + 1, x1 + 0.15, H / 2, cz, R));
@@ -147,16 +153,16 @@
       const window_ = (side, Wn, tStorm) => {
         const zc = (Wn.z0 + Wn.z1) / 2, zw = Wn.z1 - Wn.z0, yc = (Wn.y0 + Wn.y1) / 2, yh = Wn.y1 - Wn.y0;
         const xw = side < 0 ? x0 : x1, out = side < 0 ? -1 : 1;
-        const G = new THREE.Group(); R.add(G);
-        bx(0.18, 0.02, zw, mPaint, xw + out * 0.09, Wn.y1 + 0.01, zc, G);                    // the head's underside
-        bx(0.18, yh, 0.02, mPaint, xw + out * 0.09, yc, Wn.z0 - 0.01, G);                    // the jambs
-        bx(0.18, yh, 0.02, mPaint, xw + out * 0.09, yc, Wn.z1 + 0.01, G);
-        bx(0.26, 0.045, zw + 0.1, mPaint, xw + out * 0.07, Wn.y0 - 0.02, zc, G);              // the sill, proud of the wall
+        const G = new THREE.Group(); R.add(G); const F9 = new THREE.Group(); was.add(F9);      // (F9: its wood, sill and iron)
+        bx(0.18, 0.02, zw, mPaint, xw + out * 0.09, Wn.y1 + 0.01, zc, F9);                    // the head's underside
+        bx(0.18, yh, 0.02, mPaint, xw + out * 0.09, yc, Wn.z0 - 0.01, F9);                    // the jambs
+        bx(0.18, yh, 0.02, mPaint, xw + out * 0.09, yc, Wn.z1 + 0.01, F9);
+        bx(0.26, 0.045, zw + 0.1, mPaint, xw + out * 0.07, Wn.y0 - 0.02, zc, F9);              // the sill, proud of the wall
         const fx = xw + out * 0.1;
-        bx(0.05, 0.05, zw, mGreen, fx, Wn.y0 + 0.025, zc, G); bx(0.05, 0.05, zw, mGreen, fx, Wn.y1 - 0.025, zc, G);
-        bx(0.05, yh, 0.05, mGreen, fx, yc, Wn.z0 + 0.025, G); bx(0.05, yh, 0.05, mGreen, fx, yc, Wn.z1 - 0.025, G);
-        bx(0.04, yh - 0.1, 0.04, mGreen, fx, yc, zc, G);                                       // the mullion
-        for (const zz of [Wn.z0 + 0.07, zc - 0.04, zc + 0.04, Wn.z1 - 0.07]) bx(0.012, yh - 0.1, 0.012, mSilver, fx - out * 0.02, yc, zz, G);   // the carriers
+        bx(0.05, 0.05, zw, mGreen, fx, Wn.y0 + 0.025, zc, F9); bx(0.05, 0.05, zw, mGreen, fx, Wn.y1 - 0.025, zc, F9);
+        bx(0.05, yh, 0.05, mGreen, fx, yc, Wn.z0 + 0.025, F9); bx(0.05, yh, 0.05, mGreen, fx, yc, Wn.z1 - 0.025, F9);
+        bx(0.04, yh - 0.1, 0.04, mGreen, fx, yc, zc, F9);                                       // the mullion
+        for (const zz of [Wn.z0 + 0.07, zc - 0.04, zc + 0.04, Wn.z1 - 0.07]) bx(0.012, yh - 0.1, 0.012, mSilver, fx - out * 0.02, yc, zz, F9);   // the carriers
         const NS = 9, sg = new THREE.BoxGeometry(0.006, 0.122, (zw - 0.14) / 2 - 0.02);
         for (const half of [-1, 1]) for (let k = 0; k < NS; k++) {
           const s = new THREE.Mesh(sg, mFrost); s.position.set(fx - out * 0.01, Wn.y0 + 0.1 + k * (yh - 0.2) / (NS - 1), zc + half * ((zw - 0.14) / 4 + 0.03));
@@ -166,8 +172,8 @@
         const bars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.008, 0.008, yh - 0.04, 6), mGreen, 12);
         const m4 = new THREE.Matrix4(); let n = 0;
         for (let k = 0; k < 12; k++) { m4.makeTranslation(xw - out * 0.02, yc, Wn.z0 + 0.06 + k * (zw - 0.12) / 11); bars.setMatrixAt(n++, m4); }
-        bars.count = n; G.add(bars);
-        for (const yy of [Wn.y0 + yh * 0.33, Wn.y0 + yh * 0.66]) bx(0.012, 0.03, zw - 0.04, mGreen, xw - out * 0.02, yy, zc, G);
+        bars.count = n; F9.add(bars);
+        for (const yy of [Wn.y0 + yh * 0.33, Wn.y0 + yh * 0.66]) bx(0.012, 0.03, zw - 0.04, mGreen, xw - out * 0.02, yy, zc, F9);
         /* outside: the storm, painted, and its rain */
         const view = flat(4.6, 3.0, B({ map: tStorm, fog: false, toneMapped: false, color: 0x8a8a96 }), G);
         view.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; view.position.set(xw + out * 1.6, 1.5, zc);
@@ -199,11 +205,12 @@
          yard in the storm under its eave (painted) */
       {
         const xc = (ENTRY.x0 + ENTRY.x1) / 2, w = ENTRY.x1 - ENTRY.x0;
+        at9 = was;
         bx(0.07, ENTRY.h + 0.07, 0.2, mTeak, ENTRY.x0 - 0.035, (ENTRY.h + 0.07) / 2, z1 + 0.06);
         bx(0.07, ENTRY.h + 0.07, 0.2, mTeak, ENTRY.x1 + 0.035, (ENTRY.h + 0.07) / 2, z1 + 0.06);
         bx(w + 0.14, 0.07, 0.2, mTeak, xc, ENTRY.h + 0.035, z1 + 0.06);
         bx(w, 0.035, 0.22, mTeakD, xc, 0.0175, z1 + 0.05);
-        const hinge = new THREE.Group(); hinge.position.set(ENTRY.x0 + 0.01, 0, z1 - 0.03); hinge.rotation.y = Math.PI - 0.16; R.add(hinge);
+        const hinge = new THREE.Group(); hinge.position.set(ENTRY.x0 + 0.01, 0, z1 - 0.03); hinge.rotation.y = Math.PI - 0.16; was.add(hinge);
         const mDoor = M({ map: tDoor, roughness: 0.62 });
         bx(w - 0.02, ENTRY.h - 0.02, 0.04, mDoor, (w - 0.02) / 2, (ENTRY.h - 0.02) / 2, 0, hinge);
         for (const [py, ph] of [[0.5, 0.62], [1.45, 0.82]]) {
@@ -211,6 +218,7 @@
           bx(w - 0.3, ph - 0.06, 0.014, mDoor, (w - 0.02) / 2, py, 0.028, hinge);
         }
         cyl(0.012, 0.012, 0.03, mBrass, w - 0.1, 1.0, 0.04, 10, hinge).rotation.x = Math.PI / 2;
+        at9 = R;
         const tYard = tex(makeStormView(THREE, cnv, 4497, true));
         const v = flat(5.0, 3.2, B({ map: tYard, fog: false, toneMapped: false, color: 0x8a8a96 })); v.rotation.y = Math.PI; v.position.set(xc, 1.25, z1 + 2.4);
         room.views.push(v);
@@ -301,9 +309,11 @@
          curtain on its rod, drawn not quite across — she stands by it (§4.4) */
       {
         const xc = (CURT.x0 + CURT.x1) / 2, w = CURT.x1 - CURT.x0;
+        at9 = was;
         bx(0.07, CURT.h + 0.07, 0.18, mTeak, CURT.x0 - 0.035, (CURT.h + 0.07) / 2, z0 - 0.05);
         bx(0.07, CURT.h + 0.07, 0.18, mTeak, CURT.x1 + 0.035, (CURT.h + 0.07) / 2, z0 - 0.05);
         bx(w + 0.14, 0.07, 0.18, mTeak, xc, CURT.h + 0.035, z0 - 0.05);
+        at9 = R;
         const P = new THREE.Group(); P.position.set(xc, 0, z0 - 0.75); R.add(P);    // the passage: four dark faces and a far glimmer
         const pf = (ww, hh, rx, ry, px, py, pz) => { const o = flat(ww, hh, mDarkRoom, P); o.rotation.set(rx, ry, 0); o.position.set(px, py, pz); return o; };
         pf(w + 0.2, 1.4, -Math.PI / 2, 0, 0, 0.002, 0); pf(w + 0.2, 1.4, Math.PI / 2, 0, 0, CURT.h, 0);
@@ -328,12 +338,14 @@
          what lives on it — the betel set, the palm-leaf books, the holy-water bowl, a flask, his mala in its dish */
       {
         const w = PLAT.x1 - PLAT.x0, d = PLAT.z1 - PLAT.z0, pxc = (PLAT.x0 + PLAT.x1) / 2, pzc = (PLAT.z0 + PLAT.z1) / 2;
+        at9 = was;
         const top = bx(w, 0.05, d, [mTeak, mTeak, M({ map: tPlat, roughness: 0.58 }), mTeak, mTeak, mTeak], pxc, PLAT.top - 0.025, pzc);
         solids.push(top);
         bx(w, PLAT.top - 0.05, 0.04, mTeakD, pxc, (PLAT.top - 0.05) / 2, PLAT.z1 - 0.02);
         bx(0.04, PLAT.top - 0.05, d, mTeakD, PLAT.x0 + 0.02, (PLAT.top - 0.05) / 2, pzc);
         bx(0.04, PLAT.top - 0.05, d, mTeakD, PLAT.x1 - 0.02, (PLAT.top - 0.05) / 2, pzc);
         bx(w + 0.03, 0.02, 0.02, mTeak, pxc, PLAT.top - 0.06, PLAT.z1 + 0.005);        // the nosing
+        at9 = R;
         const T0 = PLAT.top;
         bx(0.9, 0.05, 0.9, mGold, MASTER.x, T0 + 0.025, MASTER.z);
         bx(0.86, 0.075, 0.86, M({ color: 0x8a1a1c, roughness: 0.75 }), MASTER.x, T0 + 0.055, MASTER.z);
@@ -366,12 +378,14 @@
          his water, two candles in brass, the matches, the dish where the teacher's offering goes */
       {
         const w = LOWT.x1 - LOWT.x0, d = LOWT.z1 - LOWT.z0, tx = (LOWT.x0 + LOWT.x1) / 2, tz = (LOWT.z0 + LOWT.z1) / 2;
+        at9 = was;
         const top = bx(w, 0.04, d, [mTeakD, mTeakD, M({ map: tTable, roughness: 0.5 }), mTeakD, mTeakD, mTeakD], tx, LOWT.top - 0.02, tz);
         solids.push(top);
         for (const [lx, lz] of [[LOWT.x0 + 0.05, LOWT.z0 + 0.05], [LOWT.x1 - 0.05, LOWT.z0 + 0.05], [LOWT.x0 + 0.05, LOWT.z1 - 0.05], [LOWT.x1 - 0.05, LOWT.z1 - 0.05]])
           bx(0.05, LOWT.top - 0.04, 0.05, mTeakD, lx, (LOWT.top - 0.04) / 2, lz);
         bx(w - 0.08, 0.06, 0.02, mTeakD, tx, LOWT.top - 0.07, LOWT.z1 - 0.03);
         bx(w - 0.08, 0.06, 0.02, mTeakD, tx, LOWT.top - 0.07, LOWT.z0 + 0.03);
+        at9 = R;
         const T = LOWT.top;
         /* the covered bowl: a brass bowl on a footed tray (phan) under a red cloth that falls in folds to the tray —
            (v24.39) the FALLBACK now: Chad's ghost jar stands in its place (below), and these three hide when it lands, so
@@ -713,14 +727,14 @@
       const mGlassEdge = M({ color: 0x86ae9c, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.6 });
       const cabinet = (side, zA, zB, seed) => {
         const xw = side < 0 ? x0 : x1, dep = 0.42, xc = xw - side * dep / 2, zl = zB - zA, zc = (zA + zB) / 2, Hc = 1.95;
-        const G = new THREE.Group(); R.add(G);
-        bx(dep, 0.06, zl, mCabD, xc, 0.03, zc, G);
-        bx(dep, 0.04, zl, mCab, xc, Hc - 0.02, zc, G);
-        bx(dep + 0.03, 0.035, zl + 0.04, mCabD, xc - side * 0.015, Hc + 0.017, zc, G);
-        for (const zz of [zA, zB]) bx(dep, Hc, 0.03, mCab, xc, Hc / 2, zz + (zz === zA ? 0.015 : -0.015), G);
-        bx(0.03, 0.7, zl - 0.06, mCab, xc - side * (dep / 2 - 0.015), 0.38, zc, G);                         // the cupboard's doors
-        bx(0.006, 0.6, 0.004, mTeakD, xc - side * (dep / 2 - 0.0), 0.38, zc, G);
-        for (const zz of [zc - 0.06, zc + 0.06]) bx(0.02, 0.06, 0.012, mBrass, xc - side * (dep / 2 + 0.005), 0.45, zz, G);
+        const G = new THREE.Group(); R.add(G); const C9 = new THREE.Group(); was.add(C9);      // (C9: its wood)
+        bx(dep, 0.06, zl, mCabD, xc, 0.03, zc, C9);
+        bx(dep, 0.04, zl, mCab, xc, Hc - 0.02, zc, C9);
+        bx(dep + 0.03, 0.035, zl + 0.04, mCabD, xc - side * 0.015, Hc + 0.017, zc, C9);
+        for (const zz of [zA, zB]) bx(dep, Hc, 0.03, mCab, xc, Hc / 2, zz + (zz === zA ? 0.015 : -0.015), C9);
+        bx(0.03, 0.7, zl - 0.06, mCab, xc - side * (dep / 2 - 0.015), 0.38, zc, C9);                         // the cupboard's doors
+        bx(0.006, 0.6, 0.004, mTeakD, xc - side * (dep / 2 - 0.0), 0.38, zc, C9);
+        for (const zz of [zc - 0.06, zc + 0.06]) bx(0.02, 0.06, 0.012, mBrass, xc - side * (dep / 2 + 0.005), 0.45, zz, C9);
         /* (v24.36) the velvet from the cupboard's top to the carcass's (0.735-1.91): an independent reviewer saw the green
            wall in a band over the old board (0.75-1.86) and a line under it */
         const board = flat(zl - 0.03, 1.175, M({ map: tex(makeAmuletBoard(THREE, cnv, seed)), roughness: 0.85 }), G);
@@ -729,9 +743,9 @@
           bx(dep - 0.06, 0.008, zl - 0.06, mGlass, xc + side * 0.01, yy, zc, G);
           bx(0.006, 0.0085, zl - 0.06, mGlassEdge, xc - side * 0.17, yy, zc, G);   // (v24.36) its front edge, green as thick glass is: the shelf a piece stands on is seen
         }
-        bx(dep - 0.01, 0.02, zl - 0.04, mCabD, xc, 0.725, zc, G);          // (v24.36) the cupboard's top under the lowest glass: the wall no longer shows through it
+        bx(dep - 0.01, 0.02, zl - 0.04, mCabD, xc, 0.725, zc, C9);          // (v24.36) the cupboard's top under the lowest glass: the wall no longer shows through it
         const gf = flat(zl - 0.06, Hc - 0.8, mGlass, G); gf.rotation.y = board.rotation.y; gf.position.set(xc - side * (dep / 2 - 0.01), 0.72 + (Hc - 0.8) / 2, zc);
-        bx(0.025, Hc - 0.8, 0.025, mTeak, xc - side * (dep / 2 - 0.012), 0.72 + (Hc - 0.8) / 2, zc, G);
+        bx(0.025, Hc - 0.8, 0.025, mTeak, xc - side * (dep / 2 - 0.012), 0.72 + (Hc - 0.8) / 2, zc, C9);
         cabs.push({ side, xw, xc, dep, zA, zB, zc, zl, G, board, seed });
         const body = hidBox(dep, Hc, zl, xc, Hc / 2, zc, R); solids.push(body);
       };
@@ -879,8 +893,10 @@
         bx(0.012, 0.08, 0.012, mSilver, F.x - 0.04, 0.98, F.z - 0.02).rotation.z = 0.7;
         for (const ox of [-0.16, -0.08]) lathe([[0, 0], [0.026, 0], [0.03, 0.09], [0.031, 0.092]], mGlass, F.x + ox, 0.86, F.z + 0.12, 12);
         cyl(0.07, 0.07, 0.1, M({ color: 0xa81a1a, roughness: 0.35, metalness: 0.4 }), F.x + 0.12, 0.91, F.z + 0.15, 18);
+        at9 = was;
         const bench = bx(0.36, 0.045, 1.2, M({ map: tex(makePlanks(THREE, cnv, 4531)), roughness: 0.62 }), x0 + 0.24, 0.42, 0.2); solids.push(bench);
         for (const [lx, lz] of [[x0 + 0.1, -0.35], [x0 + 0.38, -0.35], [x0 + 0.1, 0.75], [x0 + 0.38, 0.75]]) bx(0.04, 0.4, 0.04, mTeakD, lx, 0.2, lz);
+        at9 = R;
         bx(0.3, 0.12, 0.22, M({ color: 0x3a5a7a, roughness: 0.9 }), x0 + 0.24, 0.5, 0.45).rotation.y = 0.2;
         const mRed = M({ color: 0xc41c1c, roughness: 0.48 });
         const stool = lathe([[0, 0], [0.17, 0], [0.165, 0.005], [0.145, 0.29], [0.155, 0.3], [0.15, 0.31], [0, 0.31]], mRed, -2.28, 0, 1.62, 22);
@@ -904,6 +920,17 @@
         const wash = flat(2.4, 1.7, B({ map: tGlow, color: 0xff9a48, transparent: true, depthWrite: false, opacity: 0.1, blending: THREE.AdditiveBlending }));
         wash.position.set(0, 1.35, z0 + 0.01); room.wash = wash;
       }
+      /* THE MODELLED ROOM: two lights worked out by themselves, the tube's (the day's picture) and the candles' (the night's); roomFrame says how much of each there is, at every moment of the storm */
+      if (ctx.props && ctx.props.place) ctx.props.place(R, 'ph_sam', { light: ['ph_sama'], night: ['ph_saman'], top: 2.2, nightTop: 2.2, nightTint: [0.76, 1, 1.1], shade: 'ph_sams', env: 'ph_samenv', sun: [0, 1, 0], power: 0.0001, gain: 1, film: 1.25, lamp: 1, fog: false, who: 0.62, boxes: [[[x0, 0, z0], [x1, H, z1], [0, 1.3, 0.2]]], with: () => [was], then: (g, U) => { room.u9 = U; U.follow = roomHour9; } });
+    }
+
+    /* ITS HOUR, asked once his lamps stand for this picture (the engine's U.follow): the tube's light follows the chapter's own sky light, in its colour and its strength (the room, the power cut, the lightning, the hush: look.js), and flickers and dies with the tube; the candles' burns with the candles, and alone when the tube is out */
+    const LEVEL9 = [[0.26, 3.0], [0.52, 1.0], [0.78, 1.25], [1.0, 1.28]], level9 = (h) => { let i = 0; while (i < 2 && LEVEL9[i + 1][0] < h) i++; const [a, u] = LEVEL9[i], [b, v] = LEVEL9[i + 1]; return u + (v - u) * Math.max(0, Math.min(1, (h - a) / (b - a))); };      // (how bright his own picture of the room is in each of them: the power cut, the hush, the tube, the lightning; read beside his)
+    function roomHour9() {
+      const U = room.u9, n = room.now9; if (!U || !n) return; let h = room.hemi9; if (!h || !h.parent) { let r = worldR; while (r.parent) r = r.parent; h = null; r.traverse(q => { if (q.isHemisphereLight && !h) h = q; }); room.hemi9 = h; } if (!h) return;
+      const { tk, ck, dark, fl, t } = n, lv = h.intensity / 0.325 * level9(h.intensity), f = (tk < 0.99 && h.intensity > 0.6 && fl < 0.01 ? 0.35 + 0.65 * tk : 1), C = h.color, g = fl * 0.9, flick = 0.94 + 0.06 * Math.sin(t * 21) * Math.sin(t * 8.1);
+      const A9 = [C.r / 0.686 * lv * f + g * 0.66, C.g / 0.871 * lv * f + g * 0.78, C.b / 0.775 * lv * f + g], n9 = ck * (0.12 + 0.88 * dark) * flick, key = A9.map(v => v.toFixed(3)).join() + n9.toFixed(3);
+      if (key !== room.key9) { room.key9 = key; U.hour({ amb: A9, sun: 0, night: n9 }); }
     }
 
     /* a candle: wax, wick, a flame (a sprite pivoting on the wick, leaned by the fan's air in the frame) and its glow */
@@ -947,6 +974,7 @@
        the curtain, the cloth, the storm's planes, the drip) */
     for (const o of [room.cup, room.pendulum, room.hands.hh, room.hands.mh, room.fanBlades, room.fanRibbon.m, room.curtain, room.cloth,
                      room.drip, room.ripple, ...room.ribbons.map(r => r.m), ...room.views, ...room.rains, ...room.floorBands]) if (o) o.userData.dyn = true;
+    if (room.was) mergeStatic(room.was, new Set([...walls, ...solids]));      // (v35.0: what the modelled room stands for, by itself, so that it can step aside whole)
     mergeStatic(worldR, new Set([...walls, ...solids]));
 
     /* ONE DRAW A MATERIAL (CP4): a room built of a few hundred small boxes and lathes asks the GPU for a few hundred
