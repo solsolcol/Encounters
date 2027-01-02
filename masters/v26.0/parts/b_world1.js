@@ -829,7 +829,10 @@
       return C;
     }
     const satinRoofs = new Map();
+    /* THE DAY COMES THROUGH THE CLOTH (2 Jan 2027, Chad's R445 and R451, his ten photographs of the ground: each green tent stands bright green seen from beneath, the sun on its other side). Only the side that looks down, in the cloth's own colour, as strong as the hour's sun (paintShade sets it); its top, its shape and its place are as they were */
+    const CLOTHDAY = { value: 0 }, CLOTHSUN = { DAY1: 0.62, DAWN: 0.34, AFTERNOON: 0.46 };
+    function clothDay(m) { const was = m.onBeforeCompile; m.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r); sh.uniforms.uClothDay = CLOTHDAY; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uClothDay;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * ( uClothDay * smoothstep( 0.05, 0.55, - inverseTransformDirection( normal, viewMatrix ).y ) );'); }; m.customProgramCacheKey = () => 'clothday'; return m; }
     /* (`glow`: a dark sheet seen from below still passes a little of the day: without it the chief canopy's top was a
        black hole over him) */
-    const satinRoof = (hex, glow = 0) => { const k = hex + ':' + glow; let m = satinRoofs.get(k); if (!m) satinRoofs.set(k, m = M({ color: hex, roughness: 0.62, side: THREE.DoubleSide, emissive: glow })); return m; };
+    const satinRoof = (hex, glow = 0) => { const k = hex + ':' + glow; let m = satinRoofs.get(k); if (!m) satinRoofs.set(k, m = clothDay(M({ color: hex, roughness: 0.62, side: THREE.DoubleSide, emissive: glow }))); return m; };
 

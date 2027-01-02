@@ -426,6 +426,7 @@
       world.add(mesh); owned.push(mesh); shade.m = mesh;
     }
     function paintShade(look) {
+      CLOTHDAY.value = CLOTHSUN[look] || 0;
       if (shade.look === look || !shade.x) return;
       shade.look = look;
       const S0 = SHADE, px = S0.px, sun = SUNS[look];
