@@ -1,0 +1,16 @@
+{
+ "id": "02005715-MAIN",
+ "by": "MAIN",
+ "commit": "fbd31ad697f7ae034a12c9711cdf87cc84ddfb98",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "fixture 310 by itself",
+   "run": "ENC_DIST=dist timeout 6900 node fixturetest.mjs; echo FX_EXIT $?",
+   "mins": 118,
+   "want": "build browser"
+  }
+ ],
+ "patch": "02005715-MAIN.patch"
+}
