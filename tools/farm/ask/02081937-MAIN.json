@@ -1,0 +1,15 @@
+{
+ "id": "02081937-MAIN",
+ "by": "MAIN",
+ "commit": "6042df65128ace490929505ee8f5487f121ba4c6",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lean e5c4",
+   "run": "bash tools/place/leanfarm.sh e5c4",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
