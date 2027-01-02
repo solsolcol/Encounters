@@ -2,7 +2,7 @@
 
 A 3D first-person horror game that teaches, made from Master Z's own case files (Triple Gem, Singapore). Twenty-five chapters are live, in five episodes, for phones first. Chad decides; you build.
 
-LIVE NOW: build 310, deploy `6b3869c2fe9e4308a4f80f01`, 1612 files identical; snapshot /home/user/e55-s310a; chapter sha1 ea3d7988118e; from fbd31ad (02 Jan 2027, 03:08 UTC).
+LIVE NOW: build 311, deploy `6b392c49658d273a5844e944`, 1946 files identical; snapshot /home/user/e55-s311a; chapter sha1 ea3d7988118e; from b06f13730d (02 Jan 2027, 16:58 UTC).
 
 ## Begin here
 
