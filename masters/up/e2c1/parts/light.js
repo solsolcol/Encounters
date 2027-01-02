@@ -87,7 +87,7 @@
     /* THE BUNK AND ITS WASHROOM, AS SUCH A BUNK REALLY IS (2 Jan 2027, Chad's R319, R344, R346, R391, R392, R454): masters/up/e2c1/bunk/bunk.py, on these very numbers and in these paints: ground stone poured in bays, gloss paint to the shoulder with its line, deep painted beams, conduit with its boxes, black window frames set into the wall's thickness, a
        pressed steel door frame; the washroom tiled to the slab, louvres under it, screens with their edges in metal, a steel trough and its mirror. What his were is laid aside, never taken out; the beds, lockers, tables, lamps' fittings, fans, boards, doors and taps stay his. Its light was followed once for each lamp apart (the battens', the washroom's tube, what comes from
        outside, the balcony's lamp), and the chapter's own numbers turn them on every frame */
-    const BUNK9 = { tubes: 1.5, day: [1, 0.95, 0.86], night: [0.060, 0.086, 0.165], cold: 0.05, balc: 1.4, block: 1.2 };
+    const BUNK9 = { tubes: 1.6, day: [1, 0.95, 0.86], night: [0.060, 0.086, 0.165], cold: 0.05, balc: 1.4, block: 1.2 };
     function bunkReal() {
       const P9 = ctx.props, K9 = 'ph_bunk'; if (!(P9 && P9.place && P9.has && P9.has(K9))) return; const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), his = new Set([matWall, matCeil, matFloor, matTile, matTileFloor, matFrame]), c = (k) => [k, k, k];
       const inside = (o) => { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); return v9.x > -R.x - 0.3 && v9.x < R.x + 0.3 && v9.z > -R.z - 0.3 && v9.z < BLOCK.z1 + 0.3 && v9.y > -0.1 && v9.y < R.h + 0.2; };
