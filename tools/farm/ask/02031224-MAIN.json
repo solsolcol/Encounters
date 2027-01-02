@@ -1,0 +1,15 @@
+{
+ "id": "02031224-MAIN",
+ "by": "MAIN",
+ "commit": "f2252d3168f27682eb7d93bcd939d3bf59b2698e",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "lean ch2",
+   "run": "KK=1 K=1,2,3 SAME=1 OPTQ=lean:1 timeout 4800 node tools/place/see.mjs ch2 $RUNNER_TEMP/l opening=7.2,26.1 A=3.8 B=5.1,16.6,22.0 C=3.2,8.7 D=3.6,10.6 phase:=0,1,2,3 2>&1 | grep -v CONSOLE | tail -n 4; python3 tools/place/leansame.py $RUNNER_TEMP/l --sheet $FARM_OUT/lean_ch2.jpg; echo LEAN_EXIT $?",
+   "mins": 90,
+   "want": "build browser"
+  }
+ ]
+}
