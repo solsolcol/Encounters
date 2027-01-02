@@ -1,0 +1,15 @@
+{
+ "id": "02161728-MAIN",
+ "by": "MAIN",
+ "commit": "b06f13730d4871261a696f8fca8fa67991aa5066",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "holes e2c5",
+   "run": "bash -c 'HOLE=1 FAST=1 ENC_DIST=dist timeout 1500 node tools/place/see.mjs e2c5 $RUNNER_TEMP/e2c5 opening=4.3,10.8,16.2,22.4,30.4 A=7.5,24.9,42.3,57.8 B=6.0,20.0,33.9,46.4 C=6.7,24.4 D=5.4,18.1,30.7,42.0 play=1 > $FARM_OUT/e2c5.log 2>&1; grep -c HOLE $FARM_OUT/e2c5.log; python3 tools/place/holes.py $FARM_OUT/e2c5.log | tail -n 14; tail -n 1 $FARM_OUT/e2c5.log | cut -c1-200'",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
