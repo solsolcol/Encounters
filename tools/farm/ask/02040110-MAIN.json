@@ -1,0 +1,15 @@
+{
+ "id": "02040110-MAIN",
+ "by": "MAIN",
+ "commit": "0c53ff868d3443d1d93ba9326ccab942c472ed40",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "twins e5c1",
+   "run": "bash tools/farm/switch.sh picTwins e5c1",
+   "mins": 90,
+   "want": "build browser"
+  }
+ ]
+}
