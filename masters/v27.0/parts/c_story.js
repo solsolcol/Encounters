@@ -228,7 +228,8 @@
     /* the tube's own light: its emissive tube, and the room's key dipped with it */
     const tubeMats = [];
     if (have('w4tubelight')) parseOnce('w4tubelight').then(() => { for (const g of (things.w4tubelight || []).slice(0, 1)) g.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) if (m.emissive) { tubeMats.push(m); m.userData.e0 = m.emissiveIntensity; if (m.emissive.getHex() === 0) { m.emissive.set(0xeaf2ff); m.emissiveIntensity = 0.0; m.userData.e0 = 0.0; } } }); }, () => {});
-    function tubeLevel(k) { for (const m of tubeMats) m.emissiveIntensity = (m.userData.e0 || 0) * k; }
+    let tubeK = 1; function tubeLevel(k) { tubeK = k; for (const m of tubeMats) m.emissiveIntensity = (m.userData.e0 || 0) * k; }
+    tube9 = () => tubeK;      // (v35.0: the modelled flat's light goes by the tube itself: a flicker, the blessing)
     function tubeFlicker() {
       const run = play.run, base = PRESETS[lookName] || FLAT;
       const dip = Object.assign({}, base, { key: [base.key[0], base.key[1] * 0.45, base.key[2], base.key[3], base.key[4]], hemi: [base.hemi[0], base.hemi[1], base.hemi[2] * 0.6] });

@@ -400,6 +400,7 @@
       quad(mVent, [c.x0 + 0.02, y0, c.para + 0.15], [c.x0 + 0.02, y0, c.z1], [c.x0 + 0.02, c.soffit, c.z1], [c.x0 + 0.02, c.soffit, c.para + 0.15]);
       /* the corridor's own collision (the opening film walks it; play never does: the gate is shut behind them) */
       solidBox(c.x1 - c.x0, 1.2, 0.15, (c.x0 + c.x1) / 2, 0.5, c.para + 0.075);
+      for (const m of [mFix, mPoolC, mJoint, mGas, mBox, mWater, mValve]) old9.add(m);
     }
 
     /* ================================================================ THE ESTATE AT NIGHT
@@ -828,8 +829,19 @@
     /* ---------------------------------------------- the ground under him: her floor, the corridor 0.10 below it */
     function flatGround(x, z) { return z < FL.face * 0.5 ? FL.corr : 0; }
 
+    const old9 = new Set([mFloor, mKitFloor, mCorrFloor, mCeil, mWall, mWallHers, mWallOut, mKitTile, mSkirt, mFrame, mGrille, mSoffit, mBatten]);      // (what the modelled flat stands in place of: laid aside when it lands, never taken out; the corridor adds its own)
     buildShell();
     buildCorridor();
     buildEstate();
     buildGlass();
     flush(world);
+    /* HER FLAT AND THE CORRIDOR, AS SUCH A FLAT REALLY IS (2 Jan 2027, Chad's R391, R392 "Many chapters still look bad", R344, R346, R363, R454): masters/up/e4c4/flat/mala.py, on these very numbers and in these paints: speckled tiles with their joints, rolled plaster with a cove under the slab, timber frames, sliding windows with their sashes and bars, curtains pushed to
+       their ends, switches, the breaker box and the wires in their trunking; a kitchen one cooks in; outside a ground stone floor with its drain, the parapet under its coping, beams, battens, pipes. Its light was followed once for each lamp apart: the tubes', the flames' at her shrine, and the corridor's battens, which come in through the bars when the tube dies. The tube's own
+       light says how much of it there is, on every frame (`tube9`: a flicker, the blessing). The furniture, the doors, the gate, the glass, the pictures and the plants stay his */
+    const MALA9 = { tube: 1, altar: 1, batt: 1, out: 1 }; let tube9 = () => 1;
+    if (ctx.props && ctx.props.place && ctx.props.has && ctx.props.has('ph_mala')) { const K9 = 'ph_mala', both = (c) => ['a', 'b'].map(q => K9 + q + c);
+      ctx.props.place(world, K9, { light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.6, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[-0.8, -0.01, 0.18], [6.55, 2.55, 5.15], [1.0, 1.3, 2.4]], [[-26, -0.11, -1.75], [26, 2.65, 0], [-2.0, 1.4, -0.9]]],
+        with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old9.has(o.material)) L.push(o); }); return L; },
+        then: (g, U) => { let was = ''; const c = (k) => [k, k, k]; U.follow = () => { const F = MALA9, t = tube9(), sig = t.toFixed(3); if (sig === was) return; was = sig;
+            U.lamps({ pages: [[c(t * F.tube), c(F.altar), c(F.batt)], [c(F.out), c(t * F.tube), c(F.altar)]], back: [[0.85 * t * F.tube + 0.15 * F.altar + 0.04, 0.85 * t * F.tube + 0.08 * F.altar + 0.045, 0.85 * t * F.tube + 0.03 * F.altar + 0.055], c(0.8 * F.out)], lit: { batt: c(1), tube: c(t), dine: c(t), altar: c(1) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } });
+      solidBox(1.83, 1.2, 0.58, 5.635, 0.6, 9.81); solidBox(0.60, 1.2, 0.42, 6.25, 0.6, 9.31); }      // (her kitchen's counter: nobody walks through it)
