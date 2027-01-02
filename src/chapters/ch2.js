@@ -441,7 +441,10 @@
     gapDark.rotation.x = -Math.PI / 2;
     gapDark.position.set(0, 0.012, BED.z - GAP.z);
     gap.add(gapDark);
-    const gapBack = new THREE.Mesh(new THREE.PlaneGeometry(BED.len + 0.1, 0.62), matVoid);
+    /* (2 Jan 2027, Chad's R457, "Why zavier's room in ep 1 has surfaces that are totally black?": its dark stood 0.62 high, a hand's breadth over the mattress, and ended there in a ruled line: seen over the bed it was a black board on the wall. The slot is as dark as ever down where nothing reaches; it takes the wall's light away by degrees, from the blanket's edge down, and is all black a hand below it) */
+    const gapSoft = new THREE.PlaneGeometry(BED.len + 0.1, 0.62, 24, 31), gapVeil = new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, transparent: true, depthWrite: false, vertexColors: true });
+    { const at = gapSoft.attributes.position, n = at.count, c = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const k = Math.max(0, Math.min(1, (0.56 - (at.getY(i) + 0.31)) / 0.24)), e = Math.max(0, Math.min(1, (BED.len / 2 + 0.05 - Math.abs(at.getX(i))) / 0.16)); c[i * 4 + 3] = k * k * (3 - 2 * k) * (0.35 + 0.65 * e); } gapSoft.setAttribute('color', new THREE.BufferAttribute(c, 4)); }
+    const gapBack = new THREE.Mesh(gapSoft, gapVeil);
     gapBack.rotation.y = Math.PI / 2;
     gapBack.position.set(-0.09, 0.31, BED.z - GAP.z);
     gap.add(gapBack);
@@ -1441,6 +1444,7 @@
       shade(g);
       bed.add(g);
       bedModel = g;
+      g.traverse(o => { if (o.isMesh && o.material && o.material.color && !o.material.userData.his9) { o.material.userData.his9 = 1; o.material.color.multiply(new THREE.Color().setRGB(1.0, 0.80, 0.72)); } });      // (2 Jan 2027, R360: its blanket had gone blue in the new light; in his own game it is a grey that leans to olive: held against his pictures, paint by paint)
       /* the primitives go only now, and the mattress and blanket stay in
          the group as INVISIBLE PROXIES: scene D drives their y to make the
          bed take someone's weight beside your head, and updateNotes lays
@@ -1587,7 +1591,7 @@
       PR.put(world, [R.x * 2, 0.07, 0.07], [[0, R.h - 0.035, N + 0.035, 0], [0, R.h - 0.035, R.z - 0.035, Math.PI]], 'cove', { paint: { wall: matCeil } }); PR.put(world, [R.z * 2, 0.07, 0.07], [[-R.x + 0.035, R.h - 0.035, 0, H], [R.x - 0.035, R.h - 0.035, 0, -H]], 'cove', { paint: { wall: matCeil } });
       const things2 = [
         ['ph_vintage_suitcase', 1.61, 2.05, -1.18, -H, { parts: /_01/, w: 0.64 }], ['ph_cardboard_box_01', 1.62, 2.05, -0.66, 0.25, { h: 0.27 }],
-        ['ph_wooden_display_shelves_01', -1.22, 0, R.z - 0.195, H, {}], ['ph_book_encyclopedia_set_01', -1.56, 1.165, R.z - 0.20, Math.PI, { w: 0.31 }], ['ph_carved_wooden_elephant', -1.22, 1.165, R.z - 0.20, 2.6, { h: 0.19 }], ['ph_rubber_duck_toy', -0.87, 1.165, R.z - 0.20, 2.9, { h: 0.2 }], ['ph_cassette_player', -1.22, 0.80, R.z - 0.20, 3.4, { h: 0.24 }], ['ph_chess_set', -1.56, 0.80, R.z - 0.20, 0.1, { w: 0.30 }], ['ph_dirty_football', -0.87, 0.80, R.z - 0.20, 0.6, { h: 0.22 }], ['ph_book_encyclopedia_set_01', -1.22, 0.42, R.z - 0.20, Math.PI, { w: 0.31 }], ['ph_cardboard_box_01', -1.42, 1.555, R.z - 0.20, 1.62, { h: 0.24 }], ['ph_boombox', -0.93, 1.555, R.z - 0.19, Math.PI - 0.1, { w: 0.42 }],
+        ['ph_wooden_display_shelves_01', -1.22, 0, R.z - 0.195, H, { tint: 0x8a6a4c }], ['ph_book_encyclopedia_set_01', -1.56, 1.165, R.z - 0.20, Math.PI, { w: 0.31 }], ['ph_carved_wooden_elephant', -1.22, 1.165, R.z - 0.20, 2.6, { h: 0.19 }], ['ph_rubber_duck_toy', -0.87, 1.165, R.z - 0.20, 2.9, { h: 0.2 }], ['ph_cassette_player', -1.22, 0.80, R.z - 0.20, 3.4, { h: 0.24 }], ['ph_chess_set', -1.56, 0.80, R.z - 0.20, 0.1, { w: 0.30 }], ['ph_dirty_football', -0.87, 0.80, R.z - 0.20, 0.6, { h: 0.22 }], ['ph_book_encyclopedia_set_01', -1.22, 0.42, R.z - 0.20, Math.PI, { w: 0.31 }], ['ph_cardboard_box_01', -1.42, 1.555, R.z - 0.20, 1.62, { h: 0.24 }], ['ph_boombox', -0.93, 1.555, R.z - 0.19, Math.PI - 0.1, { w: 0.42 }],
         ['ph_ukulele_01', -0.50, 0.0, R.z - 0.10, Math.PI, { h: 0.66, lean: [-0.16, 0] }],
         ['ph_alarm_clock_01', 0.96, 0.742, -1.98, -0.35], ['ph_stationery_supplies', -0.12, 0.742, -1.99, 0.2, { w: 0.24 }], ['ph_binder_notebook', 0.62, 0.742, -1.36, 0.35, { w: 0.42 }],
         ['ph_hanging_picture_frame_02', 1.95, 1.34, 3.866, Math.PI, { w: 0.62 }], ['ph_chinese_stool', 3.18, 0, 3.52, 0.2, { h: 0.5 }], ['ph_potted_plant_02', 3.18, 0.5, 3.52, 0.9, { h: 0.62 }]
@@ -1603,7 +1607,7 @@
        louvres and his six bars, so that it "lays the room out in bars" on a phone as well, where no lamp throws a shadow; the altar's candle; the passage's tube; what comes round the corner from the living room. Each burns as strong as the chapter's own burns on that frame. His walls stay where they are, solid and undrawn, and are drawn if the new ones never land; his door, his
        louvres, the curtain, the bed, everything that stands or hangs in the room stays his */
     { const P9 = ctx.props, K9 = 'ph_room2'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), S0 = LOW ? 26 : 44, v9 = new THREE.Vector3();
-      P9.place(world, K9, { paints: { ter2: 2.1, w2: [1, 0.96, 0.84], w2h: [1, 0.96, 0.84] }      /* (his floor is a pale stone, his walls a little warmer than the flat's: held against his own pictures) */, light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 0.8, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[-R.x, -0.01, -R.z], [R.x, R.h, R.z], [0.35, 1.3, 0.1]], [[-3.4, -0.01, R.z + R.wall], [3.6, R.h, R.z + R.wall + 1.56], [0.9, 1.4, R.z + R.wall + 0.8]]],
+      P9.place(world, K9, { paints: { ter2: [4.6, 5.0, 6.2], w2: [0.48, 0.45, 0.50], w2h: [0.72, 0.52, 0.42], c2: [0.80, 0.67, 0.70], c2h: [1.9, 1.6, 1.7], sk2: [1.5, 1.9, 2.4] }      /* (his floor is a pale stone, his walls a little warmer than the flat's: held against his own pictures) */, light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 0.8, film: 1.25, who: 0.62, lamp: 1, fog: false, boxes: [[[-R.x, -0.01, -R.z], [R.x, R.h, R.z], [0.35, 1.3, 0.1]], [[-3.4, -0.01, R.z + R.wall], [3.6, R.h, R.z + R.wall + 1.56], [0.9, 1.4, R.z + R.wall + 0.8]]],
         with: () => { const L = []; for (const o of world.children) { if (!o.isMesh || o.isSkinnedMesh || /^(place|dress|fill):/.test(o.name)) continue; if ([matWall, matCeil, matFloor, skirtMat, jambMat].includes(o.material) || o === hallTube) L.push(o); }
           for (const o of winGroup.children) if (o.isMesh && o.material === matMetal) L.push(o);
           world.traverse(o => { if (!o.isMesh || !['cove', 'plate', 'trunk'].includes(o.userData.piece)) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); if (o.userData.piece === 'cove' || v9.z > R.z + R.wall) L.push(o); });      /* (the cove is the room's own now; the switches, sockets and the trunking of the bedroom stay) */

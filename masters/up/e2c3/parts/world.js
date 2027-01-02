@@ -108,6 +108,7 @@
     const matLitter = nfm({ map: floorTex, color: 0x9a8a6a, roughness: 1 });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), matLitter);
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
+    const woodWas = [ground];                           // (2 Jan 2027: what the modelled wood stands for, laid aside when it lands: world_wood.js)
     const matMud = nfm({ color: 0x0f0c08, roughness: 1 });
     const matSpoil = nfm({ map: litterTex, color: 0x6a5a40, roughness: 1 });
     const matPack = nfm({ color: 0x2c3a2a, roughness: 0.95 });
@@ -122,8 +123,8 @@
       const dx = s.x - CENTRE.x, dz = s.z - CENTRE.z, d = Math.hypot(dx, dz) || 1;
       const ox = dx / d, oz = dz / d;                    // outward
       const g = new THREE.Group(); g.position.set(s.x + ox * 0.95, 0, s.z + oz * 0.95); g.rotation.y = Math.atan2(ox, oz); world.add(g);
-      const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.62), matMud); hole.rotation.x = -Math.PI / 2; hole.position.y = 0.012; g.add(hole);
-      const spoil = box(1.9, 0.20, 0.38, 0, 0.10, 0.48, matSpoil, g); spoil.rotation.x = 0.18;
+      const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.62), matMud); hole.rotation.x = -Math.PI / 2; hole.position.y = 0.012; g.add(hole); woodWas.push(hole);
+      const spoil = box(1.9, 0.20, 0.38, 0, 0.10, 0.48, matSpoil, g); spoil.rotation.x = 0.18; woodWas.push(spoil);
       packs.push(box(0.42, 0.34, 0.26, 0.55, 0.37, 0.50, matPack, g));
       const rifle = box(0.9, 0.05, 0.06, -0.35, 0.24, 0.50, matRifle, g); rifle.rotation.y = 0.12;
     }
@@ -142,7 +143,7 @@
         p.set(x, h * 0.5, z); q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), hash(i, 34) * Math.PI); sc.set(h, h, 1);
         mtx.compose(p, q, sc); ferns.setMatrixAt(i, mtx);
       }
-      ferns.instanceMatrix.needsUpdate = true; ferns.computeBoundingSphere(); ferns.castShadow = false; world.add(ferns);
+      ferns.instanceMatrix.needsUpdate = true; ferns.computeBoundingSphere(); ferns.castShadow = false; world.add(ferns); woodWas.push(ferns);
     }
     /* the strangler fig ahead of his scrape (spot 1) and the fallen log
        (spot 2): the two things the torch finds first, built of primitives */
@@ -150,7 +151,7 @@
     const FIG = { x: -1.2, z: -6.5 };
     {
       const g = new THREE.Group(); g.position.set(FIG.x, 0, FIG.z); world.add(g);
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.62, 9, 10), matBark); trunk.position.y = 4.5; trunk.castShadow = !LOW; g.add(trunk);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.62, 9, 10), matBark); trunk.position.y = 4.5; trunk.castShadow = !LOW; g.add(trunk); woodWas.push(g);
       for (let i = 0; i < 9; i++) {
         const a = i / 9 * Math.PI * 2, r = 0.9 + hash(i, 41) * 0.6;
         const root = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.11, 2.6, 6), matBark);
@@ -160,9 +161,9 @@
     }
     const LOG = { x: -5.2, z: -3.2 };
     {
-      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 4.2, 9), matBark); log.rotation.z = Math.PI / 2; log.rotation.y = 0.5; log.position.set(LOG.x, 0.3, LOG.z); log.castShadow = !LOW; world.add(log); solids.push(log);
+      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 4.2, 9), matBark); log.rotation.z = Math.PI / 2; log.rotation.y = 0.5; log.position.set(LOG.x, 0.3, LOG.z); log.castShadow = !LOW; world.add(log); solids.push(log); woodWas.push(log);
       const matFungus = nfm({ color: 0xc9b58a, roughness: 0.9 });
-      for (let i = 0; i < 5; i++) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.05, 0.05, 8), matFungus); f.position.set(LOG.x + (i - 2) * 0.55, 0.52, LOG.z + (i - 2) * 0.3); f.rotation.z = 0.4; world.add(f); }
+      for (let i = 0; i < 5; i++) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.05, 0.05, 8), matFungus); f.position.set(LOG.x + (i - 2) * 0.55, 0.52, LOG.z + (i - 2) * 0.3); f.rotation.z = 0.4; world.add(f); woodWas.push(f); }
     }
     const GAP = { x: 5.6, z: -7.4 };
 
@@ -199,7 +200,7 @@
        blockers are built from the trees this device actually PLANTED: from
        TREE_AT, every thinned trunk inside the bounds was an invisible wall. */
     const treeStand = plantTrees ? plantTrees(world, TREE_AT.map(([x, z, h], i) => ({ x, z, h, always: i < 2 })),
-      { seed: 23, tint: new THREE.Color(0.72, 0.86, 0.70), roughness: 0.97, lowKeep: 0.6 }) : null;
+      { seed: 23, tint: new THREE.Color(0.72, 0.86, 0.70), roughness: 0.97, lowKeep: 0.6, torchlit: 'wood' }) : null;
     const treeBlockers = (treeStand ? treeStand.userData.planted : []).map(sp => [sp.x, sp.z])
       .filter(([x, z]) => x > DATA.bounds.minX - 0.5 && x < DATA.bounds.maxX + 0.5 && z > DATA.bounds.minZ - 0.5 && z < DATA.bounds.maxZ + 0.5)
       .map(([x, z]) => new THREE.Box3(new THREE.Vector3(x - 0.42, 0, z - 0.42), new THREE.Vector3(x + 0.42, 2.5, z + 0.42)));

@@ -362,6 +362,24 @@
    "files": [
     "ph_hisrm"
    ]
+  },
+  {
+   "title": "Chinese Banyan (Ficus Microcarpa)",
+   "by": "Valery.Li",
+   "url": "https://sketchfab.com/3d-models/none-2a0dbcdf8f5d48f5ad79987c7a8170ce",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_fig"
+   ]
+  },
+  {
+   "title": "Mossy old tree log",
+   "by": "Julian Malik",
+   "url": "https://sketchfab.com/3d-models/none-c65a00ca4a174653beb4c59cb42b9143",
+   "licence": "CC BY 4.0",
+   "files": [
+    "ph_wood"
+   ]
   }
  ],
  "own": [
@@ -394,7 +412,10 @@
   "ph_own",
   "ph_own1",
   "ph_playset",
-  "ph_room3", "ph_hiscor", "ph_flat4", "ph_sam",
+  "ph_room3",
+  "ph_hiscor",
+  "ph_flat4",
+  "ph_sam",
   "ph_bunk",
   "ph_koh",
   "ph_tray",
@@ -485,6 +506,7 @@
   "ph_wooden_display_shelves_01",
   "ph_wooden_ladder",
   "ph_wooden_military_crate",
-  "ph_worn_metal_rack"
+  "ph_worn_metal_rack",
+  "ph_woodkit"
  ]
 }

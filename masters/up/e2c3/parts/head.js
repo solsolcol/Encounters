@@ -79,9 +79,11 @@
     /* the play kit's one data declaration: a torch, ON, white — this
        chapter is about curiosity, so the player gets the whole beam */
     torch: { on: false, item: 'torch', angle: 0.40, intensity: 24, distance: 26, penumbra: 0.6,
+             falls: 1.0, even: 6.5,      // (2 Jan 2027, Chad's R355, faces "totally white and bright": falling by 1.6 it burned whoever stood three metres off and left the trees behind him in the dark. It falls more gently, as strong as ever where the fig stands, six and a half metres off: seam 144)
+             shadow: 1024, at: [0.26, -0.25, -0.22],      // (2 Jan 2027: what stands in its beam throws a shadow, from the hand that holds it: seam 144)
              model: 'flashlight', click: 'torchclick' },   // v11.1: Chad's flashlight in the hand while it is on; F or the button, with its switch. v11.6: OFF and an ITEM — it lies on the ground until he picks it up and equips it
 
-    assets: ['fbosling', 'kamaz', 'forest', 'tree1', 'tree2', 'tree3', 'tree4', 'flashlight'],   // v11.6: the flashlight is a world prop too   // v11.2: Chad's truck and forest for the film; the sleeper statue is gone (the rig sleeps on its own take)
+    assets: ['fbosling', 'kamaz', 'forest', 'tree1', 'tree2', 'tree3', 'tree4', 'flashlight', 'ph_wood', 'ph_fig', 'ph_woodkit'],   // v11.6: the flashlight is a world prop too   // v11.2: Chad's truck and forest for the film; the sleeper statue is gone (the rig sleeps on its own take)
 
     musicVol: 0,
     /* the jungle, all night, keyed to nothing; the episode's dread under it

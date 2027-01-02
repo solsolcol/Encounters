@@ -414,6 +414,7 @@
     function dispose() {
       alive = false;
       if (treeStand) treeStand.userData.disposeTrees?.();
+      if (woodKit) woodKit.userData.disposeTrees?.();
       const geos = new Set(), mats = new Set();
       world.traverse(o => {
         if (o.geometry) geos.add(o.geometry);
@@ -436,7 +437,7 @@
     const readyAt = performance.now();
     return (S = {
       world, noteTex, blockers: blockers(),
-      ready: () => (cmd.ready && buddy.ready && lie.ready && riders.every(r => r.ready) && forestReady && truckReady) || performance.now() - readyAt > 20000,
+      ready: () => (cmd.ready && buddy.ready && lie.ready && riders.every(r => r.ready) && forestReady && truckReady && woodReady) || performance.now() - readyAt > 20000,
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

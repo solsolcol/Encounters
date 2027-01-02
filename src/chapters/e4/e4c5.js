@@ -1473,10 +1473,12 @@
       wallX(mFace, W.turnZ + 0.1, 0.2, W.endX - 0.2, COURT.x0 - 0.1, [], 0, s);
       const gp = GATE.w / 2 + GATE.post / 2 + 0.005;
       const gl = GATE.x - gp - GATE.post / 2, gr = GATE.x + gp + GATE.post / 2;
+      kohOn();      // (his court's low wall goes with his court)
       wallX(mCourtWall, W.turnZ + 0.1, 0.2, COURT.x0 - 0.1, gl, [], 0, GATE.frontH);
       wallX(mCourtWall, W.turnZ + 0.1, 0.2, gr, COURT.x1 + 0.1, [], 0, GATE.frontH);
       box(mBand, (COURT.x0 + gl) / 2 - 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, gl - COURT.x0 + 0.1, 0.06, 0.26);      // the copings
       box(mBand, (gr + COURT.x1) / 2 + 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, COURT.x1 - gr + 0.1, 0.06, 0.26);
+      kohOff();
       /* above his court's low wall the walkway is open to the court: the storey above's slab ends at the court's line */
       wallZ(mFace, W.endX - 0.1, 0.2, W.z0, W.turnZ + 0.2, [], 0, s);                                          // the walkway's west end
       /* the end wall at the lift (z 1.2): the lift's doors in it (LIFT.door each side of the middle) */
@@ -1563,7 +1565,7 @@
       box(mFace, (C.x0 + C.x1) / 2, C.wallTop + 0.45, FZ + 0.05, C.x1 - C.x0, 0.9, 0.2);
       /* THE DADO: 150 mm ceramic tiles to 0.8 m round the court (its walls, his front wall either side of the door, the
          low front wall's inside), over the plinth, 4 mm proud */
-      const mDado = M({ map: pic(tiles(256, 4, [176, 168, 152], '#7c7468', 28527, 0.06, 60), 0.6, 0.6), roughness: 0.35 });
+      const mDado = M({ map: pic(tiles(256, 4, [176, 168, 152], '#7c7468', 28527, 0.06, 60), 0.6, 0.6), roughness: 0.35 }); kohOld.add(mDado);
       const dy0 = 0.15, dy1 = 0.8;
       quad(mDado, [C.x0 + 0.004, dy0, H.face], [C.x0 + 0.004, dy0, C.z0 + 0.2], [C.x0 + 0.004, dy1, C.z0 + 0.2], [C.x0 + 0.004, dy1, H.face], 0, dy0);
       quad(mDado, [C.x1 - 0.004, dy0, C.z0 + 0.2], [C.x1 - 0.004, dy0, H.face], [C.x1 - 0.004, dy1, H.face], [C.x1 - 0.004, dy1, C.z0 + 0.2], 0, dy0);
@@ -1659,7 +1661,7 @@
       sk([-6.15, L.z1 - 0.006], [D.x1 + 0.006, L.z1 - 0.006]);
       /* the house's outer faces seen from the estate past the terrace (its west end): the block's paint, to the roof */
       box(mFace, TERRACE.out - 0.08, h + 0.3 + (STOREY * 3 - h) / 2, (TERRACE.z0 + TERRACE.z1) / 2, 0.15, STOREY * 3 - h, TERRACE.z1 - TERRACE.z0 + 1.2);   // the terrace above's parapets, to the roof
-      box(mBand, (TERRACE.out + L.x0) / 2, h + 0.15, (TERRACE.z0 + TERRACE.z1) / 2, L.x0 - TERRACE.out + 0.2, 0.3, TERRACE.z1 - TERRACE.z0 + 1.2);
+      kohOff(); box(mBand, (TERRACE.out + L.x0) / 2, h + 0.15, (TERRACE.z0 + TERRACE.z1) / 2, L.x0 - TERRACE.out + 0.2, 0.3, TERRACE.z1 - TERRACE.z0 + 1.2); kohOn();      // (his terrace's own slab is no part of what the modelled house has: it stays)
     }
 
     /* ================================================================ THE ESTATE ROUND THE BLOCK (seen past the
@@ -1959,7 +1961,7 @@
       if (ctx.props && ctx.props.place) {
         const old5 = new Set([mGrass, mPaver, mEdge, mKerb, mRoad, mLine, mEpdm, mEpdmG, mMulch, mDeck, mCoping, atlas, mFaceD, mBandS, mLow]);
         const HOUR5 = { DUSK: { amb: [2.9, 2.8, 2.9], sun: 0.56, night: 0.3, lamps: 0.6 }, EVENING: { amb: [0.8, 0.88, 1.2], sun: 0, night: 0.9, lamps: 1 }, NIGHT: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, TRANCE: { amb: [0.22, 0.27, 0.46], sun: 0, night: 1, lamps: 1 }, DAY: { amb: [1.7, 1.7, 1.72], sun: 0.35, night: 0, lamps: 0 } };
-        ctx.props.place(world, 'ph_condo', { light: ['ph_condoa', 'ph_condob'], night: ['ph_condoan', 'ph_condobn'], shade: 'ph_condos', env: 'ph_condoenv', sun: [-26, 10.5, 5.5], warm: [1, 0.80, 0.56], power: 3.6, top: 1.6, nightTop: 1.0,
+        ctx.props.place(world, 'ph_condo', { paints: { asphalt: [0.52, 0.50, 0.36], grass: [0.30, 0.32, 0.18] }, light: ['ph_condoa', 'ph_condob'], night: ['ph_condoan', 'ph_condobn'], shade: 'ph_condos', env: 'ph_condoenv', sun: [-26, 10.5, 5.5], warm: [1, 0.80, 0.56], power: 3.6, top: 1.6, nightTop: 1.0,
           with: () => { const L = []; world.traverse(o => { if (o.isMesh && !o.isInstancedMesh && old5.has(o.material)) L.push(o); }); return L; }, then: (g, U) => { world.traverse(o => { if (o.isMesh && o.material === mWater) { o.position.y -= 0.125; o.updateMatrix(); } });      /* (his water, lit from below as a pool is after sunset, lies under the new one's surface: without it the pool was a black hole in the lawn all evening: 31 Dec 2026, R386, R360) */ EST5.hour = (n) => U.hour(HOUR5[n] || HOUR5.DUSK); EST5.hour(EST5.name); } });
       }
       /* THE WEST SIDE, WHAT THE DINING ROOM'S WINDOW LOOKS OUT ON (31 Dec 2026, Chad's R346, R386). For half a minute of the devotee's film it stood beside his face as two bands, grey and violet: the old lawn that ran out there was laid aside with the rest when the grounds were made anew, and beyond it there never was anything. A lawn again, two uneven rows of rain trees and palms, and past them the slabs of the next estate, their windows lit after dark. All of it painted, coloured by the chapter's own hours as the rest of the estate is */
@@ -2050,13 +2052,20 @@
     /* the glass of every window, drawn last (see-through: after the opaque) */
     function buildGlass() { for (const g of glass) quadUV(g.mat, g.a, g.b, g.c, g.d); }
 
+    /* (2 Jan 2027: what stands for Mr Koh's court and rooms stays in the same batches as ever; where it lies in each is written down, so that those points alone are no longer drawn when the modelled ones land (below, ph_koh), and are drawn if they never do. Batches of its own were tried first: eleven of his came out parted, and the inventory rightly said so) */
+    const kohAt = new Map(), kohOld = new Set(), kohMesh = new Map(); let kohN = new Map();
+    function kohOn() { kohN = new Map([...batches.values()].map(B => [B, B.p.length / 3])); }
+    function kohOff() { for (const B of batches.values()) { const a = kohN.get(B) || 0, b = B.p.length / 3; if (b > a) { if (!kohAt.has(B.mat)) kohAt.set(B.mat, []); kohAt.get(B.mat).push([a, b]); } } }
     buildWalkway();
+    kohOn();
     buildCourt();
     buildHouse();
+    kohOff();
     buildEstate();
     buildLift();
     /* (2 Jan 2027, Chad's R391, R392, R363: his teacher's receiving room is a real upstairs room now: below, ph_room3) what stood for it is gathered by itself, so that it can be laid aside whole when the new one lands, and is drawn if it never does */
-    flush(world); const room3Was = new THREE.Group(); room3Was.name = 'room3Was'; world.add(room3Was);
+    { const n9 = world.children.length; flush(world); for (const o of world.children.slice(n9)) if (o.isMesh && kohAt.has(o.material)) kohMesh.set(o.material, o); }
+    const room3Was = new THREE.Group(); room3Was.name = 'room3Was'; world.add(room3Was);
     { const n0 = world.children.length; buildRoom(); const own = world.children.slice(n0).filter(o => o.visible && !solids.includes(o)); flush(room3Was); for (const o of own) room3Was.add(o); }
     buildGlass();
     flush(world);
@@ -2419,6 +2428,16 @@
     /* (one of the court's two lamps by itself: the bag-tied film's "one, then the other", R75's debug V10) */
     function courtLamp(i, k) { const L = courtL[i]; if (!L) return; L.mat.opacity = L.o0 * k; if (L.pm) L.pm.opacity = L.p0 * k; L.sp.visible = k > 0.01; }
     courtLamps(0);      // (dark till the evening of the hunt, from the first frame on and by every way into the chapter: the opening had them lit when one came back by Continue and dark when one came from the list, 2 Jan 2027)
+    /* MR KOH'S COURT AND HIS ROOMS, AS SUCH A HOME REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454): masters/up/e4c5/koh/koh.py, on these very numbers and in these paints: concrete pavers and their darker path, rendered walls three storeys high with the slab's band at each, the homes' windows set into the wall's thickness with their sills, the dado of small tiles over its plinth,
+       a drain under its grating; inside, polished stone-look tiles that give back the lamps, warm plaster under a run cornice, dark timber at the doors and the floor's edge, switches, the breaker box, a bowl of opal glass on the sitting room's ceiling. Its light was followed once for each of: the sky over the court, the court's two wall lamps, the pendant over the table (the one
+       that flickers) and the table lamp with the bowl; the chapter's own hour and its own lamps turn them on every frame. What his own faces were is laid aside, never taken out */
+    const KOH9 = { sky: 1.15, court: 0.7, pend: 0.26, side: 0.4 };
+    { const P9 = ctx.props, K9 = 'ph_koh'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), c9 = (k) => [k, k, k], hemi9 = scene.children.find(o => o.isHemisphereLight); for (const m of [mPave, mPath, mCourtWall, mBand, mFloorIn, mCeil, mWallIn, mSkirt]) kohOld.add(m);
+      P9.place(world, K9, { paints: { floor9: [6.2, 6.9, 6.6], wall: [1.68, 1.95, 2.30], cwall: [0.90, 0.82, 0.57], dado: [1.65, 1.62, 1.05], path: [3.5, 2.95, 1.90], ceil: [1.12, 1.38, 1.42], pave: [3.45, 2.70, 1.88], band: [1.9, 1.7, 1.25] }      /* (each paint held against his own of 26 December, in his films and four ways round while one walks: tools/place/paintfit.sh, 2 Jan 2027, 17:12) */, light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.2, film: 1.25, who: 0.62, lamp: 1, fog: true, boxes: [[[COURT.x0, -0.01, COURT.z0], [COURT.x1, COURT.wallTop, HOUSE.face - 0.2], [-8.5, 1.6, -11.0]], [[LIVING.x0, -0.01, LIVING.z0], [LIVING.x1, HOUSE.ceil, DINING.z1], [-9.4, 1.4, -2.6]]],
+        with: () => { const L = []; for (const [m, o] of kohMesh) { if (!kohOld.has(m)) continue; const n = o.geometry.attributes.position.count, A = kohAt.get(m), rest = []; for (let i = 0; i < n; i++) if (!A.some(([a, b]) => i >= a && i < b)) rest.push(i); if (rest.length) { o.geometry.setIndex(rest); o.userData.parted = n - rest.length; } else L.push(o); }      /* (a batch that is his house alone is laid aside whole; of one that holds other places too, only his house's points) */
+          world.updateMatrixWorld(true); world.traverse(o => { if (!o.isMesh || !['cove', 'plate', 'trunk', 'dado'].includes(o.userData.piece)) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); if (v9.x > LIVING.x0 - 0.3 && v9.x < LIVING.x1 + 0.3 && v9.z > COURT.z0 && v9.z < DINING.z1 + 0.3 && v9.y < 3) L.push(o); }); return L; },
+        then: (g, U) => { let was = ''; const on = (L) => L ? L.mat.opacity / L.o0 : 0; const w9 = (k) => [0.88 * k, k, 1.22 * k]; /* (his rooms are whiter than a warm bulb leaves them) */ U.follow = () => { const F = KOH9, h = hemi9 ? hemi9.intensity : 0.6, s = hemi9 ? [hemi9.color.r * h * F.sky, hemi9.color.g * h * F.sky, hemi9.color.b * h * F.sky] : c9(0.3), c = (on(courtL[0]) + on(courtL[1])) / 2 * F.court, p = on(lights[LAMP_FLICK]) * F.pend, t = on(lights[0]) * F.side, sig = [...s, c, p, t].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
+          U.lamps({ pages: [[s, c9(c), c9((p + t) / 2)], [s, w9(p), w9(Math.max(t, 0.6 * c))]], back: [s.map((v, i) => 0.9 * v + [0.10, 0.07, 0.04][i] * c + 0.01), s.map((v, i) => 0.25 * v + [0.5, 0.44, 0.34][i] * (0.4 * p + 0.6 * t) + 0.01)], lit: { side: c9(Math.max(0.04, t)) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
 
     /* ================================================================ WHERE EACH PHASE PUTS THINGS AND PEOPLE
        (the plan's 4: each phase a save, and a Continue lands at its start). Every place is named here, so a film, the

@@ -57,7 +57,10 @@
     gapDark.rotation.x = -Math.PI / 2;
     gapDark.position.set(0, 0.012, BED.z - GAP.z);
     gap.add(gapDark);
-    const gapBack = new THREE.Mesh(new THREE.PlaneGeometry(BED.len + 0.1, 0.62), matVoid);
+    /* (2 Jan 2027, Chad's R457, "Why zavier's room in ep 1 has surfaces that are totally black?": its dark stood 0.62 high, a hand's breadth over the mattress, and ended there in a ruled line: seen over the bed it was a black board on the wall. The slot is as dark as ever down where nothing reaches; it takes the wall's light away by degrees, from the blanket's edge down, and is all black a hand below it) */
+    const gapSoft = new THREE.PlaneGeometry(BED.len + 0.1, 0.62, 24, 31), gapVeil = new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, transparent: true, depthWrite: false, vertexColors: true });
+    { const at = gapSoft.attributes.position, n = at.count, c = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const k = Math.max(0, Math.min(1, (0.56 - (at.getY(i) + 0.31)) / 0.24)), e = Math.max(0, Math.min(1, (BED.len / 2 + 0.05 - Math.abs(at.getX(i))) / 0.16)); c[i * 4 + 3] = k * k * (3 - 2 * k) * (0.35 + 0.65 * e); } gapSoft.setAttribute('color', new THREE.BufferAttribute(c, 4)); }
+    const gapBack = new THREE.Mesh(gapSoft, gapVeil);
     gapBack.rotation.y = Math.PI / 2;
     gapBack.position.set(-0.09, 0.31, BED.z - GAP.z);
     gap.add(gapBack);

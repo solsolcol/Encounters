@@ -46,13 +46,13 @@ def floor():
     P = {}; add = lambda x, z: P.setdefault((round(x, 3), round(z, 3)), None)
     random.seed(7)
     for i, (cx, cz, a) in enumerate(SC):
-        st = .055 if i == 0 else .075; nu, nv = int(1.35 / st), int(.95 / st)
+        st = .07 if i == 0 else .10; nu, nv = int(1.35 / st), int(.95 / st)
         for iu in range(-nu, nu + 1):
             for iv in range(-nv, nv + 1):
                 u, v = iu * st, iv * st; add(cx + u * math.cos(a) + v * math.sin(a), cz - u * math.sin(a) + v * math.cos(a))
     R = 0.
     def free(x, z, g): return all(max(abs((x - cx) * math.cos(a) - (z - cz) * math.sin(a)) - 1.35, abs((x - cx) * math.sin(a) + (z - cz) * math.cos(a)) - .95) > g for cx, cz, a in SC)
-    st = .24; n = int(9 / st)
+    st = .32; n = int(9 / st)
     for ix in range(-n, n + 1):
         for iz in range(-n, n + 1):
             x, z = ix * st, 2 + iz * st
@@ -138,9 +138,10 @@ def sky(vs, H, M):
     for i in range(40): z = math.sqrt((i + .5) / 40); r = math.sqrt(1 - z * z); D.append(Vector((math.cos(i * g) * r, math.sin(i * g) * r, z)))
     O = []
     for v, h in zip(vs, H):
-        p = Vector((v.x, -v.y, h[0] + .02)); far = math.hypot(v.x, v.y - 2) > 16
-        if far: O.append(1.); continue
-        n = sum(1 for d in D if any(b.ray_cast(p, d, 2.6)[0] is not None for b in B)); O.append(1 - n / len(D))
+        r = math.hypot(v.x - C[0], v.y - C[1]); track = S(3.2, 1.2, abs(v.x)) * S(6, 9, v.y); roof = 1 - .78 * S(5.5, 13, r) * (1 - .45 * track)      # (under the crowns a fifth of the sky comes down; the clearing and the track are open to it)
+        p = Vector((v.x, -v.y, h[0] + .02)); far = r > 14
+        if far: O.append(roof); continue
+        n = sum(1 for d in D if any(b.ray_cast(p, d, 2.6)[0] is not None for b in B)); O.append((1 - n / len(D)) * roof)
     return O
 if __name__ == '__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True); F, vs, H = floor(); A = prune(fig()); L = log(); O = sky(vs, H, A + L + [F]); ca = F.data.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
@@ -156,7 +157,7 @@ if __name__ == '__main__':
         F.data.materials.append(paint('litter', 'forest_leaves_03')); F.name = 'floor'
         me = bpy.data.meshes.new('earth'); me.from_pydata([(0, 0, -9), (.01, 0, -9), (0, .01, -9)], [], [(0, 1, 2)]); me.uv_layers.new(name='UVMap'); E = bpy.data.objects.new('earth', me); bpy.context.scene.collection.objects.link(E); me.materials.append(paint('earth', 'red_dirt_mud_01'))      # (its pictures, carried to the game)
         for o in A:
-            if 'Bark' in o.name: simplify(o, int(os.environ.get('BARK', 26000)))
+            if 'Bark' in o.name: simplify(o, int(os.environ.get('BARK', 18000)))
         for o in L: simplify(o, 6000)
         def send(objs, name):
             bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in objs]; bpy.context.view_layer.objects.active = objs[0]

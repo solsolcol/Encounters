@@ -2532,8 +2532,8 @@ function plantTrees(parent, spots, opts = {}) {
         }
         owned.push(mat);
         const im = new THREE.InstancedMesh(part.geo, mat, list.length);
-        im.castShadow = !!opts.shadow && !LOW;
-        im.receiveShadow = false;
+        im.castShadow = (!!opts.shadow && !LOW) || (opts.torchlit === 'wood' ? !part.leaf : !!opts.torchlit);      // ('wood': its trunks alone throw it: a crown's shade falls where no beam reaches, and is two thirds of a stand's triangles)
+        im.receiveShadow = !!opts.torchlit;      // (2 Jan 2027, `torchlit`: a stand his torch falls on throws that light's shadow and takes it, on a phone too: seam 144)
         list.forEach(({ sp, i }, n) => {
           /* v14.1: a spot whose `h` is missing or not a number used to compose
              a matrix with a NaN scale, which is not a small tree — it is
@@ -6163,7 +6163,7 @@ function hudFitNow(now) {
     }
   }
   hudFitRead(now, B);
-  if (kitCaps && kitCaps.said) saidRoom(now, B);      // (v35.0, seam 120)
+  if (kitCaps && kitCaps.said) saidRoom(now, B);      // (v35.0, seam 144)
   hudFit.heldSig = hudFitTopSig();
   const cost = performance.now() - now;
   hudFit.reads++; hudFit.ms += cost; if (cost > hudFit.worst) hudFit.worst = cost;
@@ -6612,12 +6612,17 @@ function paintWaypoint() {
 function torchSetup(decl) {
   torchDecl = { color: 0xfff1d6, red: 0xff3a2a, angle: 0.42, intensity: 26, distance: 30,
                 penumbra: 0.55, decay: 1.6, on: false, ...(decl || {}) };
+  if (torchDecl.falls) { torchDecl.intensity *= Math.pow(torchDecl.even || 6, torchDecl.falls - torchDecl.decay); torchDecl.decay = torchDecl.falls; }      // (seam 144, `falls`, `even`: the beam falls by another power, as strong as the chapter's own number makes it at so many metres)
   if (!torchLight) {
     torchLight = new THREE.SpotLight(torchDecl.color, 0, torchDecl.distance, torchDecl.angle,
                                      torchDecl.penumbra, torchDecl.decay);
     torchLight.castShadow = false;               // a spotlight in a fogged forest: no shadow pass
     torchLight.position.set(0.14, -0.12, 0.05);   // a hand's offset from the eye
     torchLight.target.position.set(0, -0.2, -8);
+    /* SEAM 144 (2 Jan 2027, Chad's R367, "Why are there some object, models, props, characters, environments, with no shadows?"): `torch: { shadow: <points>, at: [x, y, z] }`. A chapter whose dark is lit by the torch alone may have it throw shadows, from where the hand holds it (`at`, in the eye's own metres): from the eye itself everything hides its own shadow. One small picture of what stands
+       in the beam, drawn again only on a frame the torch burns in, of what the eye's own picture holds: nothing else casts for it, and no other lamp's shadows are drawn again with it. A chapter that does not ask is as it was */
+    if (torchDecl.shadow) { const S = torchLight.shadow, n = Math.min(torchDecl.shadow, LOW ? 768 : 2048); torchLight.castShadow = true; S.mapSize.set(n, n); S.camera.near = 0.25; S.bias = -0.0004; S.normalBias = 0.03; S.radius = 2.5; }
+    if (torchDecl.at) torchLight.position.set(...torchDecl.at);
     camera.add(torchLight); camera.add(torchLight.target);
   } else {
     torchLight.angle = torchDecl.angle; torchLight.distance = torchDecl.distance;
@@ -16464,7 +16469,7 @@ const BUILD_VERSION = '__VERSION__';
 /* (v30.0, build 42; Chad, 9 Dec 2026, R111: "And why does the version number not show the build number on the live
    site?": the build of the chapter in work, written by build.py (BUILD), beside the version under the Credits link
    and on ?diag: which build a phone has is read off its title screen) */
-const BUILD_NUMBER = '__BUILD__';
+const BUILD_NUMBER = '__BUILD__', GPU_NAME = () => { try { const gl = renderer.getContext(), d = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)).replace(/\|/g, ' '); } catch (e) { return '?'; } };
 { const v = $('ver'); if (v) v.textContent = 'v' + BUILD_VERSION + ' · build ' + BUILD_NUMBER; }
 // the two strings that are attributes rather than element text
 (() => {
@@ -25020,7 +25025,7 @@ async function warmWorld(items) {
      temple-floor shot faded in). Built now, hidden, it is warmed with the
      rest of the viewmodel under the cover; nothing about it is drawn. */
   try { if (rightOriented && !prayerArmL) buildPrayerArm(); } catch {}
-  try { if (PLACE.any) { PLACE.dress(); PLACE.ready(renderer); } } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
+  try { if (PLACE.any) { PLACE.dress(); PLACE.ready(renderer); PLACE.sameAsk(renderer, BUILD_NUMBER + '|' + GPU_NAME()); } } catch (e) { console.warn('place: dress', e); }      // v35.0 (seam 127): whatever has landed wears the place's shade before its program is made
   try { PROPS.warm(); } catch (e) { console.warn('props: warm', e); }      // v35.0 (seam 128): the sun's shade of each set is drawn once under the cover, so that nothing of it is made as the film comes to it
   /* v35.0 (30 Dec 2026, the wait before a chapter measured part by part: tools/gpu/loadtime.mjs): EVERY LIGHT STATE'S PROGRAMS ARE ASKED FOR AT ONCE, HERE, before the pictures go up. The graphics process makes programs beside the page, several at a time where the chip can;
      but each state was asked for, drawn and stood waiting for before the next was asked for at all, so they were made one state after another, and with the film light in the older chapters half their wait was that. Now they are all made while the pictures are sent, and every state
@@ -25038,6 +25043,8 @@ async function warmWorld(items) {
     const par = renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile');
     if (par) await cap(Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]), 15000);
     else { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); }
+    /* (2 Jan 2027: does this chip draw the lean paint as the whole one? asked once a build, under the curtain: src/place/same.mjs. If not, everything is made again the whole way) */
+    if (PLACE.any && !PLACE.sameTry(renderer)) { if (par) await cap(Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(vmScene, vmCam)]), 15000); else { renderer.compile(scene, camera); renderer.compile(vmScene, vmCam); } }
   } catch {}
   /* v27.0 (R51, Chad, 18 Nov 2026: "in the intro cutscene, when the camera pans across the hdb towards the corridor and
      door of the flat, there is a huge long stutter that happens"). A chapter that declares a SPIRIT VISION draws its world,
@@ -26929,9 +26936,11 @@ function tick(now = 0) {
   }
   const sD = performance.now();            // v33.0 (R109): the drawing's own time
   const warmFrame = forceDraw > 0; if (warmFrame) forceDraw--;
-  if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
+  const torchOnly = shadowDirty <= 0 && !!torchLight && torchOn && torchLight.castShadow && !renderer.shadowMap.autoUpdate;      // (seam 144: the torch moves with the eye, so its shadows are drawn on every frame it burns in; every other lamp's stand as they were)
+  if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; } else if (torchOnly) renderer.shadowMap.needsUpdate = true;
+  if (torchLight && torchLight.castShadow) scene.traverseVisible(o => { if (o.isLight && o.castShadow && o !== torchLight && o.shadow) { if (torchOnly) { if (o.shadow.autoUpdate) { o.shadow.autoUpdate = false; o.shadow.__t9 = 1; } } else if (o.shadow.__t9) { o.shadow.autoUpdate = true; o.shadow.__t9 = 0; } } });
   if (CH.filmLife) lifeLay(); else if (lifeOut) lifeOutSet(false);                // v35.0 (seam 111): a hand on the lens, for this one picture
-  cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
+  cullInstances(camera, (renderer.shadowMap.needsUpdate && !torchOnly) || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING (seam 144: what throws a shadow in the torch's own beam and is not in the eye's picture throws it away from the eye)
   /* v27.0: SPIRIT VISION (the fiftieth seam). While its wave is out or moving, the world, his hands and the spirits are
      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
@@ -27387,7 +27396,7 @@ async function skelLab(key, o = {}) {
 }
 window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
-  cuesOf: (f) => cuesOf(f), silent: () => ({ place: PLACE.any ? PLACE.unmet() : null, things: PROPS.unmet(), faces: FACED && FACED.unmet ? FACED.unmet() : null }),      // (what is laid by a name and met nobody: tools/silent.mjs)
+  cuesOf: (f) => cuesOf(f), silent: () => ({ place: PLACE.any ? PLACE.unmet((PROPS.told && PROPS.told.was) || []) : null, things: PROPS.unmet(), faces: FACED && FACED.unmet ? FACED.unmet() : null }),      // (what is laid by a name and met nobody: tools/silent.mjs)
   faced: () => (FACED ? FACED.told() : null), facedOf: () => FACED, props: () => PROPS.told, propsKit: () => PROPS, hand: () => HAND.told, placeKey: (m) => PLACE.keyOf(m), place: () => Object.assign({}, PLACE.told, { who: PLACE.who, sky: SKYC.told }), placeK: (k) => { NEARS.byProgram(k !== 4); PLACE.strength(k === 4 ? 1 : k); }, placeEach: (f) => PLACE.each(f), placeLooks: () => PLACE.looks(), gaffer: () => PLACE.gaffer(), placeRoom: (p) => PLACE.shine.room(p), placeShoot: (at, s) => PLACE.shine.shoot(renderer, at, s), placeShine: () => PLACE.shine.told, placeWho: (k) => PLACE.whoTest(k), placeStamp: () => PLACE.stampTest(),      // v35.0 (seam 127)
   light: () => LIGHT.report(), lightLay: (F) => { if (LIGHT.any) LIGHT.lay(F || peopleAt(), false); }, lightOff: () => LIGHT.off(), lightOf: (n) => LIGHT.of(n),   // v35.0 (seam 121): who is lit, by how many lamps, how bright
   hear: () => ({ ...HEAR.report(), loops: Object.fromEntries([...liveLoops].map(n => [n, packLoops[n] ? packLoops[n].want : 0])) }),       // v35.0 (seam 124): what the film that plays is heard with now
@@ -27750,7 +27759,7 @@ window.__enc = { Raycaster: THREE.Raycaster, skin3: { applyBoneTransform: skinBo
                  /* v5.30: every voice source so far, with start and end —
                     two of his overlapping is the bug, and this is the proof */
                  voices: () => voiceLog.map(r => ({ ...r })),
-                 said: () => ({ log: SAID.log.slice(), words: SAID.words, asked: Object.keys(SAID.asked), now: (kitCaps && kitCaps.said) || '', show: saidShow, clear: () => { kitCaps = SAID.next = null; SAID.own = -1e9; } }),   // v35.0 (seam 120): what was asked to be written, and why it was not (tools/hud/saidtest.mjs); `show`: a line begun, for a page with no voice of its own; `clear`: none, as at first
+                 said: () => ({ log: SAID.log.slice(), words: SAID.words, asked: Object.keys(SAID.asked), now: (kitCaps && kitCaps.said) || '', show: saidShow, clear: () => { kitCaps = SAID.next = null; SAID.own = -1e9; } }),   // v35.0 (seam 144): what was asked to be written, and why it was not (tools/hud/saidtest.mjs); `show`: a line begun, for a page with no voice of its own; `clear`: none, as at first
                  inv: () => ({ gear: { ...inv.gear }, bag: [...inv.bag],
                                held: inv.held?.id || null, open: inv.open }),
                  pulse: () => ({ bpm: Math.round(curBpm),
