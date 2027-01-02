@@ -1,0 +1,15 @@
+{
+ "id": "02002202-MAIN",
+ "by": "MAIN",
+ "commit": "fbd31ad697f7ae034a12c9711cdf87cc84ddfb98",
+ "rank": 4,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "ways e4c4",
+   "run": "ENC_DIST=dist timeout 3300 node waystest.mjs e4c4; echo WAYS_EXIT $?",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
