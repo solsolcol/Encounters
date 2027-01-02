@@ -49,6 +49,7 @@ def run(g):
             for L3 in g['SHARE'][k]:
                 t = 0
                 for l in L3:
+                    S.evenly = g.get('FILL') if l == g.get('FILLTO', g['LG'][0]) else None      # (2 Jan 2027: A PLACE'S OWN EVEN LIGHT IS LAID ONCE, with the lamp that is always on (FILLTO). It was laid with every lamp of a place of several, four times over, and went up and down with each: a boy's bedroom stood blue and its altar lit nothing)
                     if os.path.exists(G + 'bake/' + OUT + '-' + k + '.' + l + '.npz'): t = t + sheet(S, G + 'bake/' + OUT + '-', k + '.' + l, (i,), SUN, POW, COL, top=g.get('TOP', 1.7))[0] * g.get('WEIGH', {}).get(l, 1.0)
                 T3.append(t if not np.isscalar(t) else np.zeros((S.size, S.size, 3), np.float32))
             A_ = sum(T3); Y = [t @ A([.2126, .7152, .0722], np.float32) for t in T3]; sm = np.maximum(sum(Y), 1e-6); v = np.clip(A_ / (g['TOP'][k] if isinstance(g['TOP'], dict) else g['TOP']), 0, 1); print('PAGE', k, 'over its top: %.2f of 100' % (100 * float((v.max(-1) >= .999).sum()) / max(1, float((A_.sum(-1) > 0).sum()))), 'parts', [round(float((y[sm > 1e-5] / sm[sm > 1e-5]).mean()), 3) for y in Y]); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055)

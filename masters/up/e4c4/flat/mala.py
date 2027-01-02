@@ -168,7 +168,7 @@ def furniture():
     if os.path.exists(D9 + '/occ-e4c4.npz'): stand_occ(D9 + '/occ-e4c4.npz')
 def build(): S.page = 0; shell(); fittings(); kitchen(); S.page = 1; corridor(); S.page = 0
 def outside(): furniture(); light(); S.page = 0
-SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.6; FILL = ((.020, .019, .022), 1.5); OUT, KEY = 'mala', 'ph_mala'; ENV = [(1.0, 1.3, 2.4), (-2.0, 1.4, -.9)]; ENVX = .4; LG = ['tube', 'dine', 'altar', 'batt']; SHARE = dict(a=(('tube', 'dine'), ('altar',), ('batt',)), b=(('batt',), ('tube', 'dine'), ('altar',)))
+SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; PAGES = 2; TOP = 2.6; FILL = ((.020, .019, .022), 1.5); FILLTO = 'batt'; OUT, KEY = 'mala', 'ph_mala'; ENV = [(1.0, 1.3, 2.4), (-2.0, 1.4, -.9)]; ENVX = .4; LG = ['tube', 'dine', 'altar', 'batt']; SHARE = dict(a=(('tube', 'dine'), ('altar',), ('batt',)), b=(('batt',), ('tube', 'dine'), ('altar',)))
 LEAN = dict(a=2048, b=2048, am=1024, bm=1024); SIZES = {'mala30b.png': (1024, 1024), 'malacorr.png': (1024, 1024), 'malaw15.png': (512, 512), 'malak15.png': (512, 512), 'malagran.png': (512, 512)}
 at = lambda x, y, z, dx, dy, dz: ((x, y, z), (x + dx, y + dy, z + dz)); C = dict(altar=at(.4, 1.45, 1.4, -.10, -.06, 1), left=at(2.3, 1.45, 2.9, -1, -.06, -.28), win=at(.2, 1.45, 3.9, .35, -.10, -1), hers=at(3.2, 1.5, 2.9, .8, -.14, -.7), dine=at(3.6, 1.5, 4.4, .35, -.12, 1), kit=at(5.1, 1.5, 7.5, .28, -.22, 1), up=at(1.2, 1.1, 1.0, -.2, .75, .8), corr=at(-6.4, 1.5, -.95, 1, -.07, .16), corr2=at(3.2, 1.45, -1.3, -1, -.08, .22), gate=at(.9, 1.5, -1.5, -.55, -.10, 1), night=at(.4, 1.45, 4.4, .15, -.10, -1))
 C = {**C, **{k + 'W': v for k, v in C.items()}}

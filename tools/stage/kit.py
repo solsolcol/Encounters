@@ -341,7 +341,13 @@ def bake(s, out, pages, spp=96, sun_spp=32, sun=(0, 1, 0), power=4.0, size=2048)
                     for q in m.node_tree.nodes:
                         if q.type == 'EMISSION': em.append((q.inputs[1], q.inputs[1].default_value)); q.inputs[1].default_value = 0
                         if q.type == 'BSDF_PRINCIPLED': em.append((q.inputs['Emission Strength'], q.inputs['Emission Strength'].default_value)); q.inputs['Emission Strength'].default_value = 0
-            bpy.ops.object.bake(type='DIFFUSE', pass_filter=f, use_clear=True, margin=0); W.default_value = k; [setattr(i, 'default_value', v) for i, v in em]; a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); got[what] = a.reshape(size, size, 4)[..., :3].copy(); print('BAKE', name, what, n, 'samples %.0fs' % (time.time() - t), flush=True)
+            a = np.zeros(size * size * 4, np.float32)
+            for again in range(4):      # (2 Jan 2027: A CARD WHOSE MEMORY IS SPENT BAKES BLACK AND SAYS NOTHING: five of a bedroom's eight sheets came home empty, and it was wondered at for an hour why its lamps lit nothing. A sheet with no light at all is asked again, and if it stays black the whole run stops and says so)
+                if again: print('BAKE', name, what, 'CAME BACK BLACK: asked again in half a minute', flush=True); time.sleep(30)
+                bpy.ops.object.bake(type='DIFFUSE', pass_filter=f, use_clear=True, margin=0); im.pixels.foreach_get(a)
+                if what == 'sun' or os.environ.get('BLACKOK') or a.reshape(-1, 4)[:, :3].max() > 0: break
+            else: raise SystemExit('BAKE ' + name + ' GIVES NO LIGHT AT ALL after four tries: is the card full, or the lamp shut in?')
+            W.default_value = k; [setattr(i, 'default_value', v) for i, v in em]; got[what] = a.reshape(size, size, 4)[..., :3].copy(); print('BAKE', name, what, n, 'samples %.0fs' % (time.time() - t), flush=True)
         if getattr(s, 'evenly', None) and not os.environ.get('NIGHT'):      # (a dark place's own even light, soft in every corner: how much of the open each point has within a few metres: laid to its light as it is laid down)
             sc.world.light_settings.distance = s.evenly[1]; cy.samples = 192; bpy.ops.object.bake(type='AO', use_clear=True, margin=0); a = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(a); got['ao'] = a.reshape(size, size, 4)[..., :3].copy()
         np.savez_compressed(out + name + ('.' + os.environ['SEED'] if os.environ.get('SEED') else '') + '.npz', **{k: v.astype(np.float16) for k, v in got.items()})

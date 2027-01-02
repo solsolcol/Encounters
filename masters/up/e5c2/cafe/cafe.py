@@ -226,7 +226,7 @@ def outside():
     S.lm = o
 
 
-FILL = ((.016, .014, .012), 1.6); PAGES = 2; SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; TOP = 2.4; OUT, KEY = 'cafe', 'ph_cafe'; ENV = [(0.2, 1.45, -1.2)]; ENVX = -1.0; LG = ['seat', 'counter', 'street']; SHARE = dict(a=(('seat',), ('counter',), ('street',)), b=(('seat',), ('counter',), ('street',)))
+FILL = ((.016, .014, .012), 1.6); FILLTO = 'street'; PAGES = 2; SUN = (0, 1, 0); COL = (1, 1, 1); POW = 1e-6; SKYK = 0.0; TOP = 2.4; OUT, KEY = 'cafe', 'ph_cafe'; ENV = [(0.2, 1.45, -1.2)]; ENVX = -1.0; LG = ['seat', 'counter', 'street']; SHARE = dict(a=(('seat',), ('counter',), ('street',)), b=(('seat',), ('counter',), ('street',)))
 at = lambda e, d, f: (tuple(e), (e[0] + d[0], e[1] + d[1], e[2] + d[2]), 420, 909, f)
 C = dict(play=((1.55, 1.62, 2.2), (.93, 1.54, 1.42)), o43=((.40, 1.15, 8.7), (.56, 1.19, 7.71)), o11=((1.43, 1.58, 4.91), (1.49, 1.53, 3.91)), turn=((.83, 1.18, -1.43), (1.83, 1.12, -1.44)), look=((.60, 1.62, -.85), (1.54, 1.50, -1.17)), call1=((-.29, .90, -3.88), (.43, .69, -3.22)), clock=((1.74, 1.60, -2.06), (2.68, 1.79, -2.35)), bar=((-.9, 1.55, -5.2), (-1.5, 1.15, -6.4)), brick=((.6, 1.5, -1.2), (-2.4, 1.5, -2.4)), up=((.9, 1.5, .8), (-.3, 2.9, -2.6)), frontI=((.2, 1.55, -1.6), (.1, 1.5, 3.0)))
 C = {**C, **{k + 'W': v for k, v in C.items()}}
