@@ -4124,7 +4124,7 @@
         with: () => [hisWas, ...(things.sunPatches || []).map(r => r.q)], then: (g, U) => { things.flat = { U, k: '' }; } });
     }
     /* how much of the sky's light and of the sun his rooms have at each of his hours: 11:52 pm and three in the morning by a high moon through the glass (sheets of their own, with the frames' shadows in them) and a little of the city's glow, ten past seven by the low sun (read off his own pictures, docs/V35.0-STANDARD.md) */
-    const FLATHOUR = { HOME: { amb: [0.09, 0.1, 0.12], sun: 0, night: 0.88 }, NIGHT: { amb: [0.045, 0.05, 0.064], sun: 0, night: 0.85 }, DAWN: { amb: [1.5, 1.46, 1.42], sun: 1.15, night: 0 } };
+    const FLATHOUR = { HOME: { amb: [0.115, 0.125, 0.15], sun: 0, night: 1.2 }, NIGHT: { amb: [0.07, 0.076, 0.096], sun: 0, night: 1.35 }, DAWN: { amb: [1.5, 1.46, 1.42], sun: 1.15, night: 0 } };
 
     /* ================================================================ HIS CITY (the plan's 5.4; R108: no painted windows).
        Towers as built slabs with every window its own pane (one instanced mesh: a pane each, lit warm, lit cool or dark,
