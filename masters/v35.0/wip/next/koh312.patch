@@ -1,0 +1,57 @@
+diff --git a/masters/v28.0/parts/b_world.js b/masters/v28.0/parts/b_world.js
+index 46a5961e..72c2613a 100644
+--- a/masters/v28.0/parts/b_world.js
++++ b/masters/v28.0/parts/b_world.js
+@@ -301,10 +301,12 @@
+       wallX(mFace, W.turnZ + 0.1, 0.2, W.endX - 0.2, COURT.x0 - 0.1, [], 0, s);
+       const gp = GATE.w / 2 + GATE.post / 2 + 0.005;
+       const gl = GATE.x - gp - GATE.post / 2, gr = GATE.x + gp + GATE.post / 2;
++      flush(world);      // (his court's low wall goes with his court)
+       wallX(mCourtWall, W.turnZ + 0.1, 0.2, COURT.x0 - 0.1, gl, [], 0, GATE.frontH);
+       wallX(mCourtWall, W.turnZ + 0.1, 0.2, gr, COURT.x1 + 0.1, [], 0, GATE.frontH);
+       box(mBand, (COURT.x0 + gl) / 2 - 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, gl - COURT.x0 + 0.1, 0.06, 0.26);      // the copings
+       box(mBand, (gr + COURT.x1) / 2 + 0.05, GATE.frontH + 0.03, W.turnZ + 0.1, COURT.x1 - gr + 0.1, 0.06, 0.26);
++      flush(kohWas);
+       /* above his court's low wall the walkway is open to the court: the storey above's slab ends at the court's line */
+       wallZ(mFace, W.endX - 0.1, 0.2, W.z0, W.turnZ + 0.2, [], 0, s);                                          // the walkway's west end
+       /* the end wall at the lift (z 1.2): the lift's doors in it (LIFT.door each side of the middle) */
+@@ -391,7 +393,7 @@
+       box(mFace, (C.x0 + C.x1) / 2, C.wallTop + 0.45, FZ + 0.05, C.x1 - C.x0, 0.9, 0.2);
+       /* THE DADO: 150 mm ceramic tiles to 0.8 m round the court (its walls, his front wall either side of the door, the
+          low front wall's inside), over the plinth, 4 mm proud */
+-      const mDado = M({ map: pic(tiles(256, 4, [176, 168, 152], '#7c7468', 28527, 0.06, 60), 0.6, 0.6), roughness: 0.35 });
++      const mDado = M({ map: pic(tiles(256, 4, [176, 168, 152], '#7c7468', 28527, 0.06, 60), 0.6, 0.6), roughness: 0.35 }); kohOld.add(mDado);
+       const dy0 = 0.15, dy1 = 0.8;
+       quad(mDado, [C.x0 + 0.004, dy0, H.face], [C.x0 + 0.004, dy0, C.z0 + 0.2], [C.x0 + 0.004, dy1, C.z0 + 0.2], [C.x0 + 0.004, dy1, H.face], 0, dy0);
+       quad(mDado, [C.x1 - 0.004, dy0, C.z0 + 0.2], [C.x1 - 0.004, dy0, H.face], [C.x1 - 0.004, dy1, H.face], [C.x1 - 0.004, dy1, C.z0 + 0.2], 0, dy0);
+@@ -878,9 +880,13 @@
+     /* the glass of every window, drawn last (see-through: after the opaque) */
+     function buildGlass() { for (const g of glass) quadUV(g.mat, g.a, g.b, g.c, g.d); }
+ 
++    /* (2 Jan 2027: what stands for Mr Koh's court and rooms is gathered by itself, so that it can be laid aside whole when the modelled ones land (below, ph_koh), and is drawn if they never do) */
++    const kohWas = new THREE.Group(), kohOld = new Set(); kohWas.name = 'kohWas'; world.add(kohWas);
+     buildWalkway();
++    flush(world);
+     buildCourt();
+     buildHouse();
++    flush(kohWas);
+     buildEstate();
+     buildLift();
+     /* (2 Jan 2027, Chad's R391, R392, R363: his teacher's receiving room is a real upstairs room now: below, ph_room3) what stood for it is gathered by itself, so that it can be laid aside whole when the new one lands, and is drawn if it never does */
+@@ -1247,6 +1253,16 @@
+     /* (one of the court's two lamps by itself: the bag-tied film's "one, then the other", R75's debug V10) */
+     function courtLamp(i, k) { const L = courtL[i]; if (!L) return; L.mat.opacity = L.o0 * k; if (L.pm) L.pm.opacity = L.p0 * k; L.sp.visible = k > 0.01; }
+     courtLamps(0);      // (dark till the evening of the hunt, from the first frame on and by every way into the chapter: the opening had them lit when one came back by Continue and dark when one came from the list, 2 Jan 2027)
++    /* MR KOH'S COURT AND HIS ROOMS, AS SUCH A HOME REALLY IS (2 Jan 2027, Chad's R391, R392, R344, R346, R454): masters/up/e4c5/koh/koh.py, on these very numbers and in these paints: concrete pavers and their darker path, rendered walls three storeys high with the slab's band at each, the homes' windows set into the wall's thickness with their sills, the dado of small tiles over its plinth,
++       a drain under its grating; inside, polished stone-look tiles that give back the lamps, warm plaster under a run cornice, dark timber at the doors and the floor's edge, switches, the breaker box, a bowl of opal glass on the sitting room's ceiling. Its light was followed once for each of: the sky over the court, the court's two wall lamps, the pendant over the table (the one
++       that flickers) and the table lamp with the bowl; the chapter's own hour and its own lamps turn them on every frame. What his own faces were is laid aside, never taken out */
++    const KOH9 = { sky: 1.15, court: 0.7, pend: 0.26, side: 0.4 };
++    { const P9 = ctx.props, K9 = 'ph_koh'; if (P9 && P9.place && P9.has && P9.has(K9)) { const both = (c) => ['a', 'b'].map(q => K9 + q + c), v9 = new THREE.Vector3(), c9 = (k) => [k, k, k], hemi9 = scene.children.find(o => o.isHemisphereLight); for (const m of [mPave, mPath, mCourtWall, mBand, mFloorIn, mCeil, mWallIn, mSkirt]) kohOld.add(m);
++      P9.place(world, K9, { light: both(''), mix: both('m'), shade: K9 + 's', env: K9 + 'env', sun: [0, 1, 0], power: 0.0001, top: 2.2, film: 1.25, who: 0.62, lamp: 1, fog: true, boxes: [[[COURT.x0, -0.01, COURT.z0], [COURT.x1, COURT.wallTop, HOUSE.face - 0.2], [-8.5, 1.6, -11.0]], [[LIVING.x0, -0.01, LIVING.z0], [LIVING.x1, HOUSE.ceil, DINING.z1], [-9.4, 1.4, -2.6]]],
++        with: () => { const L = []; for (const o of kohWas.children) o.traverse(q => { if (q.isMesh && kohOld.has(q.material)) L.push(q); });
++          world.updateMatrixWorld(true); world.traverse(o => { if (!o.isMesh || !['cove', 'plate', 'trunk', 'dado'].includes(o.userData.piece)) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); v9.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld); if (v9.x > LIVING.x0 - 0.3 && v9.x < LIVING.x1 + 0.3 && v9.z > COURT.z0 && v9.z < DINING.z1 + 0.3 && v9.y < 3) L.push(o); }); return L; },
++        then: (g, U) => { let was = ''; const on = (L) => L ? L.mat.opacity / L.o0 : 0; const w9 = (k) => [0.88 * k, k, 1.22 * k]; /* (his rooms are whiter than a warm bulb leaves them) */ U.follow = () => { const F = KOH9, h = hemi9 ? hemi9.intensity : 0.6, s = hemi9 ? [hemi9.color.r * h * F.sky, hemi9.color.g * h * F.sky, hemi9.color.b * h * F.sky] : c9(0.3), c = (on(courtL[0]) + on(courtL[1])) / 2 * F.court, p = on(lights[LAMP_FLICK]) * F.pend, t = on(lights[0]) * F.side, sig = [...s, c, p, t].map(v => v.toFixed(3)).join(); if (sig === was) return; was = sig;
++          U.lamps({ pages: [[s, c9(c), c9((p + t) / 2)], [s, w9(p), w9(Math.max(t, 0.6 * c))]], back: [s.map((v, i) => 0.9 * v + [0.10, 0.07, 0.04][i] * c + 0.01), s.map((v, i) => 0.25 * v + [0.5, 0.44, 0.34][i] * (0.4 * p + 0.6 * t) + 0.01)], lit: { side: c9(Math.max(0.04, t)) } }); }; U.again = () => { was = ''; U.follow(); }; U.follow(); } }); } }
+ 
+     /* ================================================================ WHERE EACH PHASE PUTS THINGS AND PEOPLE
+        (the plan's 4: each phase a save, and a Continue lands at its start). Every place is named here, so a film, the
